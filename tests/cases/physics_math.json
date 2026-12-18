@@ -1,0 +1,259 @@
+[
+  {
+    "id": "velocity_from_position_derivative",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-key-equations",
+    "reference": "University Physics Vol 1 Ch 3 Key Equations, instantaneous velocity",
+    "reason": "Position 3t^2+2t+1 has velocity 6t+2; at t=2 this is 14.",
+    "setup": "symbol t: Real",
+    "expr": "subst(diff(3*t^2+2*t+1, t), t = 2)",
+    "exact": "14"
+  },
+  {
+    "id": "acceleration_from_position_second_derivative",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-key-equations",
+    "reference": "University Physics Vol 1 Ch 3 Key Equations, instantaneous acceleration",
+    "reason": "The second derivative of 3t^2+2t+1 is the constant 6, so acceleration at any time is 6.",
+    "setup": "symbol t: Real",
+    "expr": "subst(diff(3*t^2+2*t+1, t, 2), t = 5)",
+    "exact": "6"
+  },
+  {
+    "id": "displacement_from_velocity_integral",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-key-equations",
+    "reference": "University Physics Vol 1 Ch 3 Key Equations, position from velocity",
+    "reason": "Integrating velocity 4t+3 from 0 to 2 gives [2t^2+3t] evaluated as 8+6=14.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(4*t+3, t, 0, 2)",
+    "exact": "14"
+  },
+  {
+    "id": "velocity_change_from_acceleration_integral",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-key-equations",
+    "reference": "University Physics Vol 1 Ch 3 Key Equations, velocity from acceleration",
+    "reason": "Integrating acceleration 6t from 0 to 2 gives [3t^2] evaluated as 12.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(6*t, t, 0, 2)",
+    "exact": "12"
+  },
+  {
+    "id": "free_fall_velocity_clean_gravity",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-key-equations",
+    "reference": "University Physics Vol 1 Ch 3 Key Equations, velocity of free fall",
+    "reason": "With upward positive, v=v0-gt. Taking g=10 and v0=0, after 3 seconds v=-30.",
+    "expr": "0-10*3",
+    "exact": "-30"
+  },
+  {
+    "id": "projectile_horizontal_component",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/3-4-projectile-motion",
+    "reference": "College Physics AP 3.4 Projectile Motion, component resolution",
+    "reason": "Horizontal component is v cos(theta)=20 cos(pi/3)=20*(1/2)=10.",
+    "expr": "numeric(20*cos(pi/3), digits: 16)",
+    "approx": 10.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "projectile_vertical_component",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/3-4-projectile-motion",
+    "reference": "College Physics AP 3.4 Projectile Motion, component resolution",
+    "reason": "Vertical component is v sin(theta)=20 sin(pi/6)=20*(1/2)=10.",
+    "expr": "numeric(20*sin(pi/6), digits: 16)",
+    "approx": 10.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "projectile_range_clean_gravity",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/3-4-projectile-motion",
+    "reference": "College Physics AP 3.4 Projectile Motion, range",
+    "reason": "Range is v^2 sin(2 theta)/g; with v=20, theta=pi/4, g=10 this is 400*1/10=40.",
+    "expr": "numeric(20^2*sin(pi/2)/10, digits: 16)",
+    "approx": 40.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "projectile_maximum_height",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/3-4-projectile-motion",
+    "reference": "College Physics AP 3.4 Projectile Motion, maximum height",
+    "reason": "Maximum height is (v sin theta)^2/(2g); with v=20, theta=pi/6, g=10 this is 100/20=5.",
+    "expr": "numeric((20*sin(pi/6))^2/(2*10), digits: 16)",
+    "approx": 5.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "kinetic_energy_value",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy",
+    "reference": "University Physics Vol 1 7.2 Kinetic Energy, Eq 7.6",
+    "reason": "K=(1/2) m v^2 = (1/2)*4*36 = 72.",
+    "expr": "(1/2)*4*6^2",
+    "exact": "72"
+  },
+  {
+    "id": "work_as_force_displacement_dot",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+    "reference": "University Physics Vol 1 Ch 7 Summary 7.1 Work",
+    "reason": "Work is the dot product F.d = 3*2+4*(-1) = 2.",
+    "expr": "dot([3,4], [2,-1])",
+    "exact": "2"
+  },
+  {
+    "id": "work_variable_force_integral",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+    "reference": "University Physics Vol 1 Ch 7 Summary 7.1 Work",
+    "reason": "Work is the integral of force over displacement: integral of 3x^2 from 0 to 2 is [x^3]=8.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(3*x^2, x, 0, 2)",
+    "exact": "8"
+  },
+  {
+    "id": "spring_potential_energy_value",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+    "reference": "University Physics Vol 1 Ch 7 Summary, spring work",
+    "reason": "Spring potential energy is (1/2) k x^2 = (1/2)*50*(1/5)^2 = 1.",
+    "expr": "(1/2)*50*(1/5)^2",
+    "exact": "1"
+  },
+  {
+    "id": "total_momentum_two_bodies",
+    "source": "https://open.maricopa.edu/mccphy121jg5/chapter/types-of-collisions/",
+    "reference": "University Physics Vol 1 9.4 Types of Collisions, momentum conservation",
+    "reason": "Total momentum is 2*3 + 3*(-1) = 3.",
+    "expr": "2*3+3*(-1)",
+    "exact": "3"
+  },
+  {
+    "id": "elastic_collision_first_velocity",
+    "source": "https://open.maricopa.edu/mccphy121jg5/chapter/types-of-collisions/",
+    "reference": "University Physics Vol 1 9.4 Types of Collisions, elastic",
+    "reason": "For m1=3, m2=1, v1=4, v2=0, elastic formula v1'=((m1-m2)/(m1+m2)) v1 = (2/4)*4 = 2.",
+    "expr": "((3-1)/(3+1))*4",
+    "exact": "2"
+  },
+  {
+    "id": "elastic_collision_second_velocity",
+    "source": "https://open.maricopa.edu/mccphy121jg5/chapter/types-of-collisions/",
+    "reference": "University Physics Vol 1 9.4 Types of Collisions, elastic",
+    "reason": "For m1=3, m2=1, v1=4, v2=0, elastic formula v2'=(2 m1/(m1+m2)) v1 = (6/4)*4 = 6.",
+    "expr": "(2*3/(3+1))*4",
+    "exact": "6"
+  },
+  {
+    "id": "perfectly_inelastic_common_velocity",
+    "source": "https://open.maricopa.edu/mccphy121jg5/chapter/types-of-collisions/",
+    "reference": "University Physics Vol 1 9.4 Types of Collisions, inelastic",
+    "reason": "Sticking together, common velocity is total momentum over total mass: (2*6+4*0)/6 = 2.",
+    "expr": "(2*6+4*0)/(2+4)",
+    "exact": "2"
+  },
+  {
+    "id": "impulse_from_force_integral",
+    "source": "https://open.maricopa.edu/mccphy121jg5/chapter/types-of-collisions/",
+    "reference": "University Physics Vol 1 9.4 Types of Collisions, impulse",
+    "reason": "Impulse is the time integral of force: integral of 4t+2 from 0 to 2 is [2t^2+2t]=8+4=12.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(4*t+2, t, 0, 2)",
+    "exact": "12"
+  },
+  {
+    "id": "harmonic_oscillator_period",
+    "source": "https://openstax.org/books/college-physics/pages/16-introduction-to-oscillatory-motion-and-waves",
+    "reference": "College Physics Ch 16 Oscillatory Motion, period and frequency",
+    "reason": "Period T=2 pi sqrt(m/k); with m=1, k=4 this is 2 pi*(1/2)=pi.",
+    "expr": "numeric(2*pi*sqrt(1/4), digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "harmonic_oscillator_total_energy",
+    "source": "https://openstax.org/books/college-physics/pages/16-introduction-to-oscillatory-motion-and-waves",
+    "reference": "College Physics Ch 16 Oscillatory Motion, energy in SHM",
+    "reason": "Total energy is (1/2) k A^2 = (1/2)*8*9 = 36.",
+    "expr": "(1/2)*8*3^2",
+    "exact": "36"
+  },
+  {
+    "id": "harmonic_oscillator_maximum_speed",
+    "source": "https://openstax.org/books/college-physics/pages/16-introduction-to-oscillatory-motion-and-waves",
+    "reference": "College Physics Ch 16 Oscillatory Motion, simple harmonic motion",
+    "reason": "Maximum speed is A sqrt(k/m) = 3*sqrt(8/2) = 3*2 = 6.",
+    "expr": "3*sqrt(8/2)",
+    "exact": "6"
+  },
+  {
+    "id": "pendulum_period_clean_gravity",
+    "source": "https://openstax.org/books/college-physics/pages/16-introduction-to-oscillatory-motion-and-waves",
+    "reference": "College Physics Ch 16 Oscillatory Motion, simple pendulum",
+    "reason": "Period T=2 pi sqrt(L/g); with L=1, g=10 this is 2 pi/sqrt(10).",
+    "expr": "numeric(2*pi*sqrt(1/10), digits: 16)",
+    "approx": 1.98691765315922,
+    "atol": 1e-14
+  },
+  {
+    "id": "rc_discharge_fraction_two_time_constants",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/21-6-dc-circuits-containing-resistors-and-capacitors",
+    "reference": "College Physics AP 21.6 RC Circuits, discharging a capacitor",
+    "reason": "Discharging voltage fraction is exp(-t/(RC)); at t=2RC this is exp(-2).",
+    "expr": "numeric(exp(-2), digits: 16)",
+    "approx": 0.135335283236613,
+    "atol": 1e-14
+  },
+  {
+    "id": "rc_charging_fraction_one_time_constant",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/21-6-dc-circuits-containing-resistors-and-capacitors",
+    "reference": "College Physics AP 21.6 RC Circuits, charging equation",
+    "reason": "Charging voltage fraction is 1-exp(-t/(RC)); at t=RC this is 1-exp(-1).",
+    "expr": "numeric(1-exp(-1), digits: 16)",
+    "approx": 0.632120558828558,
+    "atol": 1e-14
+  },
+  {
+    "id": "wave_speed_wavelength_frequency",
+    "source": "https://read.uotinitiative.org/read/en-university-physics-volume-1-28crm/contents/16-2-mathematics-of-waves--45d0348360.html",
+    "reference": "University Physics Vol 1 16.2 Mathematics of Waves, wave speed",
+    "reason": "Wave speed v=lambda f = (3/2)*40 = 60.",
+    "expr": "(3/2)*40",
+    "exact": "60"
+  },
+  {
+    "id": "string_wave_speed_tension_density",
+    "source": "https://read.uotinitiative.org/read/en-university-physics-volume-1-28crm/contents/16-2-mathematics-of-waves--45d0348360.html",
+    "reference": "University Physics Vol 1 16.2 Mathematics of Waves, wave speed on a string",
+    "reason": "String wave speed is sqrt(tension/linear density) = sqrt(100/(1/4)) = sqrt(400) = 20.",
+    "expr": "sqrt(100/(1/4))",
+    "exact": "20"
+  },
+  {
+    "id": "torque_z_component_cross_product",
+    "source": "https://open.maricopa.edu/mccphy121jg5/chapter/torque/",
+    "reference": "University Physics Vol 1 10.6 Torque, Eq 10.22",
+    "reason": "Torque z-component is r_x F_y - r_y F_x = 2*4-1*3 = 5.",
+    "expr": "2*4-1*3",
+    "exact": "5"
+  },
+  {
+    "id": "torque_magnitude_angle_formula",
+    "source": "https://open.maricopa.edu/mccphy121jg5/chapter/torque/",
+    "reference": "University Physics Vol 1 10.6 Torque, magnitude rF sin(theta)",
+    "reason": "Magnitude is r F sin(theta) = 2*10*sin(pi/6) = 20*(1/2) = 10.",
+    "expr": "numeric(2*10*sin(pi/6), digits: 16)",
+    "approx": 10.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "circular_orbit_speed_value",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-summary",
+    "reference": "University Physics Vol 1 Ch 13 Summary 13.4 Satellite Orbits",
+    "reason": "Circular orbit speed is sqrt(GM/r); with GM/r=50 this is sqrt(50).",
+    "expr": "numeric(sqrt(50), digits: 16)",
+    "approx": 7.071067811865476,
+    "atol": 1e-14
+  },
+  {
+    "id": "snell_refracted_sine_value",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/25-3-the-law-of-refraction",
+    "reference": "College Physics AP 25.3 Law of Refraction, Snell law Eq 25.7",
+    "reason": "Snell: sin(theta2)=(n1/n2) sin(theta1) = (2/3) sin(pi/6) = (2/3)(1/2) = 1/3.",
+    "expr": "numeric((2/3)*sin(pi/6), digits: 16)",
+    "approx": 0.333333333333333,
+    "atol": 1e-14
+  }
+]

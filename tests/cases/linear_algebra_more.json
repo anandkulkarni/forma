@@ -1,0 +1,245 @@
+[
+  {
+    "id": "inverse_first_column_first_entry",
+    "source": "https://ocw.mit.edu/ans7870/18/18.013a/textbook/chapter32/section04.html",
+    "reference": "MIT 18.013A Section 32.4, item 7 (inverse)",
+    "reason": "det A=3, so A inverse is (1/3)[[2,-1],[-1,2]]; solving A x=(1,0) gives its first column, whose first entry is 2/3.",
+    "expr": "linearSolve([[2,1],[1,2]],[1,0]).solution[1]",
+    "exact": "2/3"
+  },
+  {
+    "id": "inverse_first_column_second_entry",
+    "source": "https://ocw.mit.edu/ans7870/18/18.013a/textbook/chapter32/section04.html",
+    "reference": "MIT 18.013A Section 32.4, item 7 (inverse)",
+    "reason": "The first column of A inverse=(1/3)[[2,-1],[-1,2]] is (2/3,-1/3), so the second entry is -1/3.",
+    "expr": "linearSolve([[2,1],[1,2]],[1,0]).solution[2]",
+    "exact": "-1/3"
+  },
+  {
+    "id": "inverse_matrix_power_off_diagonal",
+    "source": "https://ocw.mit.edu/ans7870/18/18.013a/textbook/chapter32/section04.html",
+    "reference": "MIT 18.013A Section 32.4, item 7 (inverse)",
+    "reason": "A inverse=(1/3)[[2,-1],[-1,2]] since det A=3; its (1,2) entry is -1/3.",
+    "expr": "([[2,1],[1,2]]^(-1))[1,2]",
+    "exact": "-1/3"
+  },
+  {
+    "id": "skew_symmetric_transpose_sum_entry",
+    "source": "https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/3193a0729b90a12dd6b60ab4451ceaff_ZTNniGvY5IQ.pdf",
+    "reference": "MIT RES.18-009, symmetric and antisymmetric matrices (transpose is minus the matrix)",
+    "reason": "K=[[0,2],[-2,0]] is skew-symmetric, so transpose(K)=-K and the (1,2) entry of transpose(K)+K is -2+2=0.",
+    "expr": "(transpose([[0,2],[-2,0]])+[[0,2],[-2,0]])[1,2]",
+    "exact": "0"
+  },
+  {
+    "id": "cramer_two_variable_first_unknown",
+    "source": "https://openstax.org/books/precalculus-2e/pages/9-8-solving-systems-with-cramers-rule",
+    "reference": "OpenStax Precalculus 2e, Section 9.8, Cramer's Rule for 2x2 systems",
+    "reason": "D=4*3-1*2=10 and Dx=6*3-1*7=11, so x=Dx/D=11/10.",
+    "expr": "linearSolve([[4,1],[2,3]],[6,7]).solution[1]",
+    "exact": "11/10"
+  },
+  {
+    "id": "cramer_two_variable_second_unknown",
+    "source": "https://openstax.org/books/precalculus-2e/pages/9-8-solving-systems-with-cramers-rule",
+    "reference": "OpenStax Precalculus 2e, Section 9.8, Cramer's Rule for 2x2 systems",
+    "reason": "D=10 and Dy=4*7-6*2=16, so y=Dy/D=16/10=8/5.",
+    "expr": "linearSolve([[4,1],[2,3]],[6,7]).solution[2]",
+    "exact": "8/5"
+  },
+  {
+    "id": "cramer_three_variable_second_unknown",
+    "source": "https://openstax.org/books/precalculus-2e/pages/9-8-solving-systems-with-cramers-rule",
+    "reference": "OpenStax Precalculus 2e, Section 9.8, Cramer's Rule for three variables",
+    "reason": "Back substitution: z=8/4=2, then 3y=7-z=5, so y=5/3; Cramer's rule gives the same unique second unknown.",
+    "expr": "linearSolve([[2,1,0],[0,3,1],[0,0,4]],[5,7,8]).solution[2]",
+    "exact": "5/3"
+  },
+  {
+    "id": "inverse_three_by_three_first_entry",
+    "source": "https://ocw.mit.edu/ans7870/18/18.013a/textbook/chapter32/section04.html",
+    "reference": "MIT 18.013A Section 32.4, items 6-7 (cofactors and inverse)",
+    "reason": "Solving M x=(1,0,0): y=-z and x=z from the last two rows, then 2x+z=3z=1, so the first inverse entry x is 1/3.",
+    "expr": "linearSolve([[2,0,1],[1,3,2],[0,1,1]],[1,0,0]).solution[1]",
+    "exact": "1/3"
+  },
+  {
+    "id": "inverse_three_by_three_second_entry",
+    "source": "https://ocw.mit.edu/ans7870/18/18.013a/textbook/chapter32/section04.html",
+    "reference": "MIT 18.013A Section 32.4, items 6-7 (cofactors and inverse)",
+    "reason": "For M x=(1,0,0), z=1/3 and the third row gives y=-z, so the second entry of the first inverse column is -1/3.",
+    "expr": "linearSolve([[2,0,1],[1,3,2],[0,1,1]],[1,0,0]).solution[2]",
+    "exact": "-1/3"
+  },
+  {
+    "id": "determinant_two_by_two_unit",
+    "source": "https://openstax.org/books/precalculus-2e/pages/9-8-solving-systems-with-cramers-rule",
+    "reference": "OpenStax Precalculus 2e, Section 9.8, determinant of a 2x2 matrix",
+    "reason": "The 2x2 determinant formula ad-bc gives 3*5-7*2=15-14=1.",
+    "expr": "3*5-7*2",
+    "exact": "1"
+  },
+  {
+    "id": "determinant_two_by_two_signed_entry",
+    "source": "https://openstax.org/books/precalculus-2e/pages/9-8-solving-systems-with-cramers-rule",
+    "reference": "OpenStax Precalculus 2e, Section 9.8, determinant of a 2x2 matrix",
+    "reason": "ad-bc with a=4,b=-1,c=2,d=6 gives 24-(-2)=26.",
+    "expr": "4*6-(-1)*2",
+    "exact": "26"
+  },
+  {
+    "id": "determinant_three_by_three_cofactor",
+    "source": "https://ocw.mit.edu/ans7870/18/18.013a/textbook/chapter32/section04.html",
+    "reference": "MIT 18.013A Section 32.4, item 6 (cofactor expansion)",
+    "reason": "Expanding along the first row: 2*(3*1-2*1)-0+1*(1*1-3*0)=2+1=3.",
+    "expr": "2*(3*1-2*1)+1*(1*1-3*0)",
+    "exact": "3"
+  },
+  {
+    "id": "determinant_of_product_value",
+    "source": "https://ocw.mit.edu/ans7870/18/18.013a/textbook/chapter32/section04.html",
+    "reference": "MIT 18.013A Section 32.4, item 5 (determinant of a product)",
+    "reason": "AB=[[10,5],[8,7]], whose determinant is 70-40=30, matching det A * det B=3*10.",
+    "expr": "([[2,1],[1,2]]*[[4,1],[2,3]])[1,1]*([[2,1],[1,2]]*[[4,1],[2,3]])[2,2]-([[2,1],[1,2]]*[[4,1],[2,3]])[1,2]*([[2,1],[1,2]]*[[4,1],[2,3]])[2,1]",
+    "exact": "30"
+  },
+  {
+    "id": "characteristic_polynomial_at_four",
+    "source": "https://ocw.mit.edu/ans7870/18/18.013a/textbook/chapter32/section04.html",
+    "reference": "MIT 18.013A Section 32.4, item 11 (characteristic polynomial)",
+    "reason": "det(A-tI)=(2-t)^2-1=t^2-4t+3; at t=4 this is 16-16+3=3.",
+    "setup": "symbol t: Real",
+    "expr": "subst((2-t)^2-1,t=4)",
+    "exact": "3"
+  },
+  {
+    "id": "characteristic_polynomial_at_eigenvalue",
+    "source": "https://ocw.mit.edu/ans7870/18/18.013a/textbook/chapter32/section04.html",
+    "reference": "MIT 18.013A Section 32.4, item 11 (characteristic polynomial)",
+    "reason": "Eigenvalues are roots of det(A-tI)=(2-t)^2-1; t=3 gives 1-1=0, confirming 3 is an eigenvalue.",
+    "setup": "symbol t: Real",
+    "expr": "subst((2-t)^2-1,t=3)",
+    "exact": "0"
+  },
+  {
+    "id": "characteristic_triangular_root",
+    "source": "https://ocw.mit.edu/ans7870/18/18.013a/textbook/chapter32/section04.html",
+    "reference": "MIT 18.013A Section 32.4, item 11 (characteristic polynomial)",
+    "reason": "For a triangular matrix det(A-tI)=(3-t)(2-t), which vanishes at the diagonal entry t=2.",
+    "setup": "symbol t: Real",
+    "expr": "subst((3-t)*(2-t),t=2)",
+    "exact": "0"
+  },
+  {
+    "id": "eigenvector_symmetric_first_component",
+    "source": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/c85b4509bb173360f028a6bc4f983476_MIT1_022F18_RelatedResource4.pdf",
+    "reference": "MIT 1.022 spectral theorem notes, Ax=lambda x",
+    "reason": "A(1,1)=(3,3)=3(1,1), so (1,1) is an eigenvector with eigenvalue 3 and first component of A v is 3.",
+    "expr": "([[2,1],[1,2]]*[1,1])[1]",
+    "exact": "3"
+  },
+  {
+    "id": "eigenvector_symmetric_second_component",
+    "source": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/c85b4509bb173360f028a6bc4f983476_MIT1_022F18_RelatedResource4.pdf",
+    "reference": "MIT 1.022 spectral theorem notes, Ax=lambda x",
+    "reason": "A(1,-1)=(1,-1)=1*(1,-1), so the second component of A v is -1.",
+    "expr": "([[2,1],[1,2]]*[1,-1])[2]",
+    "exact": "-1"
+  },
+  {
+    "id": "eigenvector_triangular_first_component",
+    "source": "https://ocw.mit.edu/ans7870/18/18.013a/textbook/chapter32/section04.html",
+    "reference": "MIT 18.013A Section 32.4, item 11 (eigenvalues)",
+    "reason": "The triangular matrix sends (1,0) to (3,0)=3(1,0); the first component is 3.",
+    "expr": "([[3,1],[0,2]]*[1,0])[1]",
+    "exact": "3"
+  },
+  {
+    "id": "matrix_square_off_diagonal",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT OpenCourseWare 18.02 Notes, Section M.1, matrix multiplication",
+    "reason": "A^2=[[5,4],[4,5]] by row-column products, so the (1,2) entry is 2*1+1*2=4.",
+    "expr": "([[2,1],[1,2]]^2)[1,2]",
+    "exact": "4"
+  },
+  {
+    "id": "matrix_cube_off_diagonal",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT OpenCourseWare 18.02 Notes, Section M.1, matrix multiplication",
+    "reason": "A^3=A^2*A=[[14,13],[13,14]], so the off-diagonal entry is 13.",
+    "expr": "([[2,1],[1,2]]^3)[1,2]",
+    "exact": "13"
+  },
+  {
+    "id": "nilpotent_square_entry",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT OpenCourseWare 18.02 Notes, Section M.1, matrix multiplication",
+    "reason": "[[0,1],[0,0]] squared is the zero matrix: the (1,2) entry is 0*1+1*0=0.",
+    "expr": "([[0,1],[0,0]]^2)[1,2]",
+    "exact": "0"
+  },
+  {
+    "id": "diagonal_matrix_cube_entry",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT OpenCourseWare 18.02 Notes, Section M.1, matrix multiplication",
+    "reason": "Powers of a diagonal matrix power each diagonal entry, so the (2,2) entry of diag(2,3)^3 is 27.",
+    "expr": "([[2,0],[0,3]]^3)[2,2]",
+    "exact": "27"
+  },
+  {
+    "id": "trace_two_by_two_diagonal_sum",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/804ab1e53134741d2044d241b50a285e_MIT18_06SCF11_Ses3.1sum.pdf",
+    "reference": "MIT 18.06 Lecture 25, symmetric matrices (trace as diagonal sum)",
+    "reason": "The trace is the diagonal sum 2+2=4, also the eigenvalue sum 3+1.",
+    "expr": "[[2,1],[1,2]][1,1]+[[2,1],[1,2]][2,2]",
+    "exact": "4"
+  },
+  {
+    "id": "trace_product_commutator_zero",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT OpenCourseWare 18.02 Notes, Section M.1, matrix multiplication",
+    "reason": "trace(AB)=10+7=17 and trace(BA)=9+8=17, so their difference is 0 even though AB and BA differ.",
+    "expr": "([[2,1],[1,2]]*[[4,1],[2,3]])[1,1]+([[2,1],[1,2]]*[[4,1],[2,3]])[2,2]-(([[4,1],[2,3]]*[[2,1],[1,2]])[1,1]+([[4,1],[2,3]]*[[2,1],[1,2]])[2,2])",
+    "exact": "0"
+  },
+  {
+    "id": "singular_consistent_system_status",
+    "source": "https://ocw.mit.edu/ans7870/18/18.013a/textbook/chapter32/section04.html",
+    "reference": "MIT 18.013A Section 32.4, item 9 (zero determinant, dependent columns)",
+    "reason": "Rows of [[1,2],[2,4]] are dependent and (3,6) is in the column space, so solutions form an affine family.",
+    "expr": "linearSolve([[1,2],[2,4]],[3,6]).status",
+    "text": "affine"
+  },
+  {
+    "id": "singular_inconsistent_system_status",
+    "source": "https://ocw.mit.edu/ans7870/18/18.013a/textbook/chapter32/section04.html",
+    "reference": "MIT 18.013A Section 32.4, item 9 (zero determinant, dependent columns)",
+    "reason": "The second equation would need to be twice the first, but 7 is not twice 3, so the system is inconsistent.",
+    "expr": "linearSolve([[1,2],[2,4]],[3,7]).status",
+    "text": "inconsistent"
+  },
+  {
+    "id": "orthogonal_transpose_product_diagonal",
+    "source": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/c85b4509bb173360f028a6bc4f983476_MIT1_022F18_RelatedResource4.pdf",
+    "reference": "MIT 1.022 spectral theorem notes, orthogonal matrices",
+    "reason": "Q has orthonormal columns, so Q transpose times Q is the identity and its (1,1) entry is (3/5)^2+(4/5)^2=1.",
+    "expr": "(transpose([[3/5,-4/5],[4/5,3/5]])*[[3/5,-4/5],[4/5,3/5]])[1,1]",
+    "exact": "1"
+  },
+  {
+    "id": "orthogonal_transpose_product_off_diagonal",
+    "source": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/c85b4509bb173360f028a6bc4f983476_MIT1_022F18_RelatedResource4.pdf",
+    "reference": "MIT 1.022 spectral theorem notes, orthogonal matrices",
+    "reason": "Distinct columns of Q are perpendicular: (3/5)(-4/5)+(4/5)(3/5)=0, the (1,2) entry of Q^T Q.",
+    "expr": "(transpose([[3/5,-4/5],[4/5,3/5]])*[[3/5,-4/5],[4/5,3/5]])[1,2]",
+    "exact": "0"
+  },
+  {
+    "id": "symmetric_transpose_difference_entry",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/804ab1e53134741d2044d241b50a285e_MIT18_06SCF11_Ses3.1sum.pdf",
+    "reference": "MIT 18.06 Lecture 25, symmetric matrices A=A^T",
+    "reason": "S=[[2,3],[3,5]] equals its transpose, so the (1,2) entry of transpose(S)-S is 3-3=0.",
+    "expr": "(transpose([[2,3],[3,5]])-[[2,3],[3,5]])[1,2]",
+    "exact": "0"
+  }
+]

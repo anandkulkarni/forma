@@ -1,0 +1,244 @@
+[
+    {
+        "exact": "7/4",
+        "expr": "2-(2^2-3)/(2*2)",
+        "id": "newton_step_square_root_three",
+        "reason": "For f(x)=x^2-3 from x0=2, the Newton update is 2-(4-3)/4=7/4.",
+        "reference": "MIT 2.29 Lecture 3, Newton-Raphson method",
+        "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1a349d72002751e454711956d00c42a6_MIT2_29S15_Lecture3.pdf"
+    },
+    {
+        "exact": "97/56",
+        "expr": "7/4-((7/4)^2-3)/(2*(7/4))",
+        "id": "newton_second_step_square_root_three",
+        "reason": "Applying the Newton update for x^2-3 again from 7/4 gives 7/4-(1/16)/(7/2)=97/56.",
+        "reference": "MIT 2.29 Lecture 3, Newton-Raphson method",
+        "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1a349d72002751e454711956d00c42a6_MIT2_29S15_Lecture3.pdf"
+    },
+    {
+        "exact": "35/27",
+        "expr": "3/2-((3/2)^3-2)/(3*(3/2)^2)",
+        "id": "newton_step_cube_root_two",
+        "reason": "For f(x)=x^3-2 from x0=3/2, f=11/8 and f'=27/4, so the update is 3/2-11/54=35/27.",
+        "reference": "MIT 2.29 Lecture 3, Newton-Raphson method",
+        "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1a349d72002751e454711956d00c42a6_MIT2_29S15_Lecture3.pdf"
+    },
+    {
+        "exact": "5/4",
+        "expr": "(1+3/2)/2",
+        "id": "bisection_second_midpoint_square_root_two",
+        "reason": "For x^2-2 on [1,2] the first midpoint 3/2 has positive value, leaving [1,3/2], whose midpoint is 5/4.",
+        "reference": "MIT 2.29 Lecture 3, bisection method",
+        "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1a349d72002751e454711956d00c42a6_MIT2_29S15_Lecture3.pdf"
+    },
+    {
+        "exact": "7/4",
+        "expr": "(3/2+2)/2",
+        "id": "bisection_second_midpoint_cubic",
+        "reason": "For x^3-x-2 on [1,2] the midpoint 3/2 gives -1/8, so the sign change is on [3/2,2], whose midpoint is 7/4.",
+        "reference": "MIT 2.29 Lecture 3, bisection method",
+        "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1a349d72002751e454711956d00c42a6_MIT2_29S15_Lecture3.pdf"
+    },
+    {
+        "exact": "1/32",
+        "expr": "(2-1)/2^5",
+        "id": "bisection_interval_width_five_steps",
+        "reason": "Each bisection halves the bracket, so after five steps an initial width of 1 becomes 1/2^5=1/32.",
+        "reference": "MIT 2.29 Lecture 3, bisection method",
+        "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1a349d72002751e454711956d00c42a6_MIT2_29S15_Lecture3.pdf"
+    },
+    {
+        "exact": "4/3",
+        "expr": "2-2*(2-1)/(2-(-1))",
+        "id": "secant_step_square_root_two",
+        "reason": "For x^2-2 with iterates 1 and 2, values -1 and 2 give the secant update 2-2*(2-1)/(2-(-1))=4/3.",
+        "reference": "MIT 2.29 Lecture 3, secant method",
+        "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1a349d72002751e454711956d00c42a6_MIT2_29S15_Lecture3.pdf"
+    },
+    {
+        "exact": "23/19",
+        "expr": "3/2-(11/8)*(3/2-1)/(11/8-(-1))",
+        "id": "secant_step_cube_root_two",
+        "reason": "For x^3-2 with iterates 1 and 3/2, values -1 and 11/8 give 3/2-(11/8)(1/2)/(19/8)=23/19.",
+        "reference": "MIT 2.29 Lecture 3, secant method",
+        "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1a349d72002751e454711956d00c42a6_MIT2_29S15_Lecture3.pdf"
+    },
+    {
+        "exact": "3/8",
+        "expr": "(1/4)*(0+2*(1/2)^2+1)",
+        "id": "trapezoidal_two_square",
+        "reason": "With h=1/2 for x^2 on [0,1], T2=(1/4)(0+2*(1/4)+1)=3/8.",
+        "reference": "OpenStax Calculus Volume 2, Section 3.6, Theorem 3.4, equation 3.11",
+        "source": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+    },
+    {
+        "exact": "11/32",
+        "expr": "(1/8)*(0+2*(1/4)^2+2*(1/2)^2+2*(3/4)^2+1)",
+        "id": "trapezoidal_four_square",
+        "reason": "With h=1/4 for x^2 on [0,1], T4=(1/8)(0+2/16+2/4+18/16+1)=11/32.",
+        "reference": "OpenStax Calculus Volume 2, Section 3.6, Theorem 3.4, equation 3.11",
+        "source": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+    },
+    {
+        "exact": "17/24",
+        "expr": "(1/4)*(1+2*(2/3)+1/2)",
+        "id": "trapezoidal_two_reciprocal",
+        "reason": "With h=1/2 for 1/x on [1,2], T2=(1/4)(1+4/3+1/2)=17/24.",
+        "reference": "OpenStax Calculus Volume 2, Section 3.6, Theorem 3.4, equation 3.11",
+        "source": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+    },
+    {
+        "exact": "5/16",
+        "expr": "(1/2)*((1/4)^2+(3/4)^2)",
+        "id": "midpoint_two_square",
+        "reason": "With h=1/2 for x^2 on [0,1], midpoints 1/4 and 3/4 give M2=(1/2)(1/16+9/16)=5/16.",
+        "reference": "OpenStax Calculus Volume 2, Section 3.6, Theorem 3.3, equation 3.10",
+        "source": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+    },
+    {
+        "exact": "24/35",
+        "expr": "(1/2)*(1/(5/4)+1/(7/4))",
+        "id": "midpoint_two_reciprocal",
+        "reason": "With h=1/2 for 1/x on [1,2], midpoints 5/4 and 7/4 give M2=(1/2)(4/5+4/7)=24/35.",
+        "reference": "OpenStax Calculus Volume 2, Section 3.6, Theorem 3.3, equation 3.10",
+        "source": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+    },
+    {
+        "exact": "1/4",
+        "expr": "(1/6)*(0+4*(1/2)^3+1)",
+        "id": "simpson_two_cube",
+        "reason": "With h=1/2 for x^3 on [0,1], S2=(1/6)(0+4/8+1)=1/4, exact for a cubic.",
+        "reference": "OpenStax Calculus Volume 2, Section 3.6, Theorem 3.6, equation 3.14",
+        "source": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+    },
+    {
+        "exact": "77/384",
+        "expr": "(1/12)*(0+4*(1/4)^4+2*(1/2)^4+4*(3/4)^4+1)",
+        "id": "simpson_four_quartic",
+        "reason": "With h=1/4 for x^4 on [0,1], the weighted sum is 77/32 and S4=(1/12)(77/32)=77/384.",
+        "reference": "OpenStax Calculus Volume 2, Section 3.6, Theorem 3.6, equation 3.14",
+        "source": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+    },
+    {
+        "exact": "25/36",
+        "expr": "(1/6)*(1+4*(2/3)+1/2)",
+        "id": "simpson_two_reciprocal",
+        "reason": "With h=1/2 for 1/x on [1,2], S2=(1/6)(1+8/3+1/2)=25/36.",
+        "reference": "OpenStax Calculus Volume 2, Section 3.6, Theorem 3.6, equation 3.14",
+        "source": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+    },
+    {
+        "exact": "1/46080",
+        "expr": "(1/2)^6/720",
+        "id": "taylor_remainder_bound_sine_half",
+        "reason": "For the degree-5 Maclaurin polynomial of sin at x=1/2, the sixth derivative is bounded by 1, giving bound (1/2)^6/6!=1/46080.",
+        "reference": "OpenStax Calculus Volume 2, Section 6.3, Theorem 6.7",
+        "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series"
+    },
+    {
+        "exact": "1/40",
+        "expr": "3/120",
+        "id": "taylor_remainder_bound_exp_one",
+        "reason": "For the degree-4 Maclaurin polynomial of exp at x=1, the fifth derivative on [0,1] is at most e<3, giving bound 3/5!=1/40.",
+        "reference": "OpenStax Calculus Volume 2, Section 6.3, Theorem 6.7",
+        "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series"
+    },
+    {
+        "approx": 0.991704039556061,
+        "atol": 1e-14,
+        "expr": "numeric(sqrt(2*pi*10)*(10/e)^10/3628800, digits: 16)",
+        "id": "stirling_ratio_ten_factorial",
+        "reason": "Stirling's leading term for 10! divided by 3628800 is about 0.991704039556061, rounded to 15 decimals so 1e-14 covers rounding.",
+        "reference": "NIST DLMF 5.11.3",
+        "source": "https://dlmf.nist.gov/5.11"
+    },
+    {
+        "approx": 0.999968239885695,
+        "atol": 1e-14,
+        "expr": "numeric(sqrt(2*pi*10)*(10/e)^10*(1+1/120)/3628800, digits: 16)",
+        "id": "stirling_corrected_ratio_ten_factorial",
+        "reason": "Including the first correction factor 1+1/(12*10) in Stirling's formula, the ratio to 10! is about 0.999968239885695, rounded to 15 decimals so 1e-14 covers rounding.",
+        "reference": "NIST DLMF 5.11.3 and 5.11.4",
+        "source": "https://dlmf.nist.gov/5.11"
+    },
+    {
+        "exact": "9/4",
+        "expr": "(1+(1/2)*1)+(1/2)*(1+(1/2)*1)",
+        "id": "euler_two_steps_exponential_growth",
+        "reason": "For y'=y, y(0)=1, h=1/2: y1=3/2 and y2=3/2+(1/2)(3/2)=9/4.",
+        "reference": "OpenStax Calculus Volume 2, Section 4.2, Theorem 4.1, equation 4.2",
+        "source": "https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods"
+    },
+    {
+        "exact": "5/2",
+        "expr": "3/2+(1/2)*(1/2+3/2)",
+        "id": "euler_two_steps_linear_ode",
+        "reason": "For y'=x+y, y(0)=1, h=1/2: y1=3/2, the next slope is 1/2+3/2=2, so y2=3/2+(1/2)*2=5/2.",
+        "reference": "OpenStax Calculus Volume 2, Section 4.2, Theorem 4.1, equation 4.2",
+        "source": "https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods"
+    },
+    {
+        "exact": "3/4",
+        "expr": "(3+(1/4)*(-2*3))+(1/4)*(-2*(3+(1/4)*(-2*3)))",
+        "id": "euler_two_steps_decay",
+        "reason": "For y'=-2y, y(0)=3, h=1/4: y1=3-3/2=3/2 and y2=3/2-3/4=3/4.",
+        "reference": "OpenStax Calculus Volume 2, Section 4.2, Theorem 4.1, equation 4.2",
+        "source": "https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods"
+    },
+    {
+        "exact": "7/4",
+        "expr": "((0/2+1)/2+1)/2+1",
+        "id": "fixed_point_three_steps_contraction",
+        "reason": "Iterating g(x)=x/2+1 from 0 gives 1, then 3/2, then 7/4.",
+        "reference": "MIT 2.29 Lecture 3, fixed-point iteration",
+        "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1a349d72002751e454711956d00c42a6_MIT2_29S15_Lecture3.pdf"
+    },
+    {
+        "exact": "9/8",
+        "expr": "(3-((3-((3-0)/2))/2))/2",
+        "id": "fixed_point_three_steps_reflection",
+        "reason": "Iterating g(x)=(3-x)/2 from 0 gives 3/2, then 3/4, then 9/8.",
+        "reference": "MIT 2.29 Lecture 3, fixed-point iteration",
+        "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1a349d72002751e454711956d00c42a6_MIT2_29S15_Lecture3.pdf"
+    },
+    {
+        "exact": "3",
+        "expr": "(4*(((5/4)^3-(3/4)^3)/(1/2))-((3/2)^3-(1/2)^3))/3",
+        "id": "richardson_central_difference_cubic",
+        "reason": "Central differences of x^3 at 1 are D(1/2)=13/4 and D(1/4)=49/16; Richardson gives (4*(49/16)-13/4)/3=3, the exact derivative.",
+        "reference": "MIT 2.29 Lecture 10, Richardson extrapolation",
+        "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/b3fb10a0b1c30764ddfdae43833d4e34_MIT2_29S15_Lecture10.pdf"
+    },
+    {
+        "exact": "1/3",
+        "expr": "(4*((1/4)*(0+2*(1/2)^2+1))-(1/2)*(0+1))/3",
+        "id": "richardson_trapezoidal_square",
+        "reason": "Trapezoidal estimates of the integral of x^2 on [0,1] are T1=1/2 and T2=3/8; Richardson gives (4*(3/8)-1/2)/3=1/3, the exact integral.",
+        "reference": "MIT 2.29 Lecture 10, Richardson extrapolation",
+        "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/b3fb10a0b1c30764ddfdae43833d4e34_MIT2_29S15_Lecture10.pdf"
+    },
+    {
+        "exact": "5/2",
+        "expr": "((3/2)^2-1)/(1/2)",
+        "id": "forward_difference_square_half_step",
+        "reason": "The forward difference of x^2 at 1 with h=1/2 is ((3/2)^2-1)/(1/2)=5/2.",
+        "reference": "MIT 18.330 Chapter 2, Section 2.2, numerical differentiation",
+        "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/aab35b69b416758992779e2ad508b286_MIT18_330S12_Chapter2.pdf"
+    },
+    {
+        "exact": "13/4",
+        "expr": "((3/2)^3-(1/2)^3)/(2*(1/2))",
+        "id": "central_difference_cube_half_step",
+        "reason": "The centered difference of x^3 at 1 with h=1/2 is ((3/2)^3-(1/2)^3)/1=13/4.",
+        "reference": "MIT 18.330 Chapter 2, Section 2.2, numerical differentiation",
+        "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/aab35b69b416758992779e2ad508b286_MIT18_330S12_Chapter2.pdf"
+    },
+    {
+        "exact": "25/2",
+        "expr": "((3/2)^4-2*1+(1/2)^4)/(1/2)^2",
+        "id": "central_second_difference_quartic",
+        "reason": "The centered second difference of x^4 at 1 with h=1/2 is ((3/2)^4-2+(1/2)^4)/(1/4)=25/2.",
+        "reference": "MIT 18.330 Chapter 2, Section 2.2, numerical differentiation",
+        "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/aab35b69b416758992779e2ad508b286_MIT18_330S12_Chapter2.pdf"
+    }
+]
