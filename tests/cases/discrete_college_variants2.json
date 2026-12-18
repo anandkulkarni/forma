@@ -1,0 +1,602 @@
+[
+  {
+    "id": "dc4_logic_xor_both_true",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 01 (Sections 1.0-1.7, 3.1-3.3, 3.6)",
+    "reason": "Exclusive or is false when both propositions are true.",
+    "expr": "((2<3) and (not (4<5))) or ((not (2<3)) and (4<5))",
+    "boolean": false
+  },
+  {
+    "id": "dc4_logic_biconditional_mismatch",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 01 (Sections 1.0-1.7, 3.1-3.3, 3.6)",
+    "reason": "A biconditional is false when its two sides have different truth values.",
+    "expr": "((3<2)=(4<5))",
+    "boolean": false
+  },
+  {
+    "id": "dc4_logic_square_below_300_count",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 01 (Sections 1.0-1.7, 3.1-3.3, 3.6)",
+    "reason": "Squares below 300 are 1^2 through 17^2 since 17^2=289 and 18^2=324, giving 17 witnesses.",
+    "expr": "sum(i in 1..25, if i^2<300 then 1 else 0)",
+    "exact": "17"
+  },
+  {
+    "id": "dc4_logic_multiple_of_seven_count",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 01 (Sections 1.0-1.7, 3.1-3.3, 3.6)",
+    "reason": "Multiples of 7 up to 100 are 7,14,...,98, which is 14 numbers.",
+    "expr": "sum(i in 1..100, if i-7*floor(i/7)=0 then 1 else 0)",
+    "exact": "14"
+  },
+  {
+    "id": "dc4_logic_ordered_pair_less_count",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 01 (Sections 1.0-1.7, 3.1-3.3, 3.6)",
+    "reason": "Pairs (i,j) from 1..8 with i<j number C(8,2)=28.",
+    "expr": "sum(i in 1..8, sum(j in 1..8, if i<j then 1 else 0))",
+    "exact": "28"
+  },
+  {
+    "id": "dc4_set_union_size_57_43",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 01 (Sections 1.0-1.7, 3.1-3.3, 3.6)",
+    "reason": "Inclusion-exclusion: 57+43-19=81.",
+    "expr": "57+43-19",
+    "exact": "81"
+  },
+  {
+    "id": "dc4_set_triple_union_61_52_44",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "Triple inclusion-exclusion: 61+52+44-21-18-15+6=109.",
+    "expr": "61+52+44-21-18-15+6",
+    "exact": "109"
+  },
+  {
+    "id": "dc4_set_symmetric_difference_38_29",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 01 (Sections 1.0-1.7, 3.1-3.3, 3.6)",
+    "reason": "Symmetric difference size is 38+29-2*11=45.",
+    "expr": "38+29-2*11",
+    "exact": "45"
+  },
+  {
+    "id": "dc4_set_large_subsets_of_nine",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "Subsets of a 9-set with size at least 7: C(9,7)+C(9,8)+C(9,9)=36+9+1=46.",
+    "expr": "product(i in 3..9,i)/product(i in 1..7,i)+9+1",
+    "exact": "46"
+  },
+  {
+    "id": "dc4_set_even_subsets_fourteen",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "Half of the 2^14 subsets of a 14-set have even size, giving 2^13=8192.",
+    "expr": "2^13",
+    "exact": "8192"
+  },
+  {
+    "id": "dc4_set_triple_cartesian_3_7_5",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "Product rule: 3*7*5=105 triples.",
+    "expr": "3*7*5",
+    "exact": "105"
+  },
+  {
+    "id": "dc4_function_total_count_six_to_four",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 15 (Sections 4.3-4.4, 10.4, 10.6)",
+    "reason": "Each of 6 domain elements has 4 image choices, giving 4^6=4096 functions.",
+    "expr": "4^6",
+    "exact": "4096"
+  },
+  {
+    "id": "dc4_function_injective_count_ten_six",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 15 (Sections 4.3-4.4, 10.4, 10.6)",
+    "reason": "Injective maps from a 6-set to a 10-set: 10*9*8*7*6*5=151200.",
+    "expr": "product(i in 5..10,i)",
+    "exact": "151200"
+  },
+  {
+    "id": "dc4_function_surjective_count_nine_four",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 17 (Sections 15.5-15.7, 15.9-15.10)",
+    "reason": "Onto maps from 9 to 4 by inclusion-exclusion: 4^9-4*3^9+6*2^9-4=186480.",
+    "expr": "4^9-4*3^9+6*2^9-4",
+    "exact": "186480"
+  },
+  {
+    "id": "dc4_relation_equivalence_count_seven",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 15 (Sections 4.3-4.4, 10.4, 10.6)",
+    "reason": "Bell number B7 = 1+63+301+350+140+21+1 = 877 equivalence relations on 7 elements.",
+    "expr": "1+63+301+350+140+21+1",
+    "exact": "877"
+  },
+  {
+    "id": "dc4_divisor_count_720",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 (Sections 9.1-9.2)",
+    "reason": "720=2^4*3^2*5 has (4+1)(2+1)(1+1)=30 divisors; the sum counts them directly.",
+    "expr": "sum(i in 1..720, if 720-i*floor(720/i)=0 then 1 else 0)",
+    "exact": "30"
+  },
+  {
+    "id": "dc4_divisor_sum_180",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 (Sections 9.1-9.2)",
+    "reason": "180=2^2*3^2*5, so sigma(180)=(1+2+4)(1+3+9)(1+5)=546.",
+    "expr": "sum(i in 1..180, if 180-i*floor(180/i)=0 then i else 0)",
+    "exact": "546"
+  },
+  {
+    "id": "dc4_totient_144",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 10 (Sections 9.5, 9.8, 9.11)",
+    "reason": "phi(144)=144*(1-1/2)*(1-1/3)=48.",
+    "expr": "144*(1-1/2)*(1-1/3)",
+    "exact": "48"
+  },
+  {
+    "id": "dc4_totient_231",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 10 (Sections 9.5, 9.8, 9.11)",
+    "reason": "231=3*7*11, so phi(231)=231*(2/3)*(6/7)*(10/11)=120.",
+    "expr": "231*(2/3)*(6/7)*(10/11)",
+    "exact": "120"
+  },
+  {
+    "id": "dc4_linear_congruence_9x_6_mod21",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 09 (Sections 9.6-9.7, 9.9)",
+    "reason": "gcd(9,21)=3 divides 6, so 9x=6 (mod 21) has exactly 3 solutions modulo 21.",
+    "expr": "sum(x in 0..20, if 9*x-21*floor(9*x/21)=6 then 1 else 0)",
+    "exact": "3"
+  },
+  {
+    "id": "dc4_square_roots_one_mod40",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 09 (Sections 9.6-9.7, 9.9)",
+    "reason": "By CRT, x^2=1 mod 40 combines 4 roots mod 8 with 2 roots mod 5, giving 8 roots.",
+    "expr": "sum(x in 0..39, if x^2-40*floor(x^2/40)=1 then 1 else 0)",
+    "exact": "8"
+  },
+  {
+    "id": "dc4_crt_value_mod72",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 09 (Sections 9.6-9.7, 9.9)",
+    "reason": "x=3 mod 8 and x=5 mod 9 give x=59, the unique solution modulo 72.",
+    "expr": "sum(x in 0..71, if (x-8*floor(x/8)=3) and (x-9*floor(x/9)=5) then x else 0)",
+    "exact": "59"
+  },
+  {
+    "id": "dc4_inverse_23_mod47",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 09 (Sections 9.6-9.7, 9.9)",
+    "reason": "23*45=1035=22*47+1, so the inverse of 23 modulo 47 is 45.",
+    "expr": "sum(x in 1..46, if 23*x-47*floor(23*x/47)=1 then x else 0)",
+    "exact": "45"
+  },
+  {
+    "id": "dc4_fermat_3_pow16_mod17",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 10 (Sections 9.5, 9.8, 9.11)",
+    "reason": "Fermat's little theorem: 3^16=1 modulo the prime 17.",
+    "expr": "3^16-17*floor(3^16/17)",
+    "exact": "1"
+  },
+  {
+    "id": "dc4_euler_5_pow8_mod24",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 10 (Sections 9.5, 9.8, 9.11)",
+    "reason": "phi(24)=8 and gcd(5,24)=1, so Euler's theorem gives 5^8=1 modulo 24.",
+    "expr": "5^8-24*floor(5^8/24)",
+    "exact": "1"
+  },
+  {
+    "id": "dc4_wilson_16_factorial_mod17",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 10 (Sections 9.5, 9.8, 9.11)",
+    "reason": "Wilson's theorem: 16!=-1=16 modulo 17.",
+    "expr": "product(i in 1..16,i)-17*floor(product(i in 1..16,i)/17)",
+    "exact": "16"
+  },
+  {
+    "id": "dc4_common_divisors_84_126",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 (Sections 9.1-9.2)",
+    "reason": "Common divisors of 84 and 126 are divisors of gcd=42, and 42 has 8 divisors.",
+    "expr": "sum(i in 1..84, if (84-i*floor(84/i)=0) and (126-i*floor(126/i)=0) then 1 else 0)",
+    "exact": "8"
+  },
+  {
+    "id": "dc4_lcm_84_126",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 (Sections 9.1-9.2)",
+    "reason": "lcm(84,126)=84*126/gcd(84,126)=84*126/42=252.",
+    "expr": "84*126/42",
+    "exact": "252"
+  },
+  {
+    "id": "dc4_prime_count_80",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 (Sections 9.1-9.2)",
+    "reason": "There are 22 primes up to 80; trial division by 2,3,5,7 (primes up to sqrt(80)) identifies them.",
+    "expr": "sum(i in 2..80, if (i=2) or (i=3) or (i=5) or (i=7) or ((i-2*floor(i/2)!=0) and (i-3*floor(i/3)!=0) and (i-5*floor(i/5)!=0) and (i-7*floor(i/7)!=0)) then 1 else 0)",
+    "exact": "22"
+  },
+  {
+    "id": "dc4_mobius_72",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 (Sections 9.1-9.2)",
+    "reason": "72 is divisible by 4=2^2, so 72 is not squarefree and mu(72)=0.",
+    "expr": "if 72-4*floor(72/4)=0 then 0 else 1",
+    "exact": "0"
+  },
+  {
+    "id": "dc4_derangements_seven",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 17 (Sections 15.5-15.7, 15.9-15.10)",
+    "reason": "Inclusion-exclusion derangements of 7: 5040-5040+2520-840+210-42+7-1=1854.",
+    "expr": "5040-5040+2520-840+210-42+7-1",
+    "exact": "1854"
+  },
+  {
+    "id": "dc4_poker_straight_not_flush",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "10 straight rank sequences times 4^5 suit choices, minus 40 straight flushes: 10240-40=10200.",
+    "expr": "10*4^5-40",
+    "exact": "10200"
+  },
+  {
+    "id": "dc4_poker_four_of_a_kind",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "Choose the quadrupled rank (13 ways) and the fifth card from the other 48 cards: 13*48=624.",
+    "expr": "13*48",
+    "exact": "624"
+  },
+  {
+    "id": "dc4_lattice_paths_through_point_3_2",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "Paths from (0,0) to (7,5) through (3,2): C(5,2)*C(7,3)=10*35=350.",
+    "expr": "(product(i in 4..5,i)/product(i in 1..2,i))*(product(i in 5..7,i)/product(i in 1..3,i))",
+    "exact": "350"
+  },
+  {
+    "id": "dc4_binary_strings_14_six_ones",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "Choose positions of the six ones: C(14,6)=3003.",
+    "expr": "product(i in 9..14,i)/product(i in 1..6,i)",
+    "exact": "3003"
+  },
+  {
+    "id": "dc4_ternary_strings_all_symbols_nine",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 17 (Sections 15.5-15.7, 15.9-15.10)",
+    "reason": "Inclusion-exclusion onto strings of length 9 over 3 symbols: 3^9-3*2^9+3=18150.",
+    "expr": "3^9-3*2^9+3",
+    "exact": "18150"
+  },
+  {
+    "id": "dc4_committee_exactly_three_special",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "Choose 3 of 5 special and 3 of 11 others: C(5,3)*C(11,3)=10*165=1650.",
+    "expr": "(product(i in 3..5,i)/product(i in 1..3,i))*(product(i in 9..11,i)/product(i in 1..3,i))",
+    "exact": "1650"
+  },
+  {
+    "id": "dc4_circular_seating_adjacent_pair_ten",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "Treat the pair as a block: 2 orders times (9-1)! circular arrangements of 9 objects = 80640.",
+    "expr": "2*product(i in 1..8,i)",
+    "exact": "80640"
+  },
+  {
+    "id": "dc4_arrangements_parallel",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "PARALLEL has 8 letters with A repeated twice and L three times: 8!/(2!3!)=3360.",
+    "expr": "product(i in 1..8,i)/(2*6)",
+    "exact": "3360"
+  },
+  {
+    "id": "dc4_bounded_solutions_five_vars",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 17 (Sections 15.5-15.7, 15.9-15.10)",
+    "reason": "Solutions to x1+...+x5=18 with each xi<=6 by inclusion-exclusion: C(22,4)-5*C(15,4)+10*C(8,4)=1190.",
+    "expr": "(product(i in 19..22,i)/product(i in 1..4,i))-5*(product(i in 12..15,i)/product(i in 1..4,i))+10*(product(i in 5..8,i)/product(i in 1..4,i))",
+    "exact": "1190"
+  },
+  {
+    "id": "dc4_onto_functions_eight_to_four",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 17 (Sections 15.5-15.7, 15.9-15.10)",
+    "reason": "Onto maps from 8 to 4: 4^8-4*3^8+6*2^8-4=40824.",
+    "expr": "4^8-4*3^8+6*2^8-4",
+    "exact": "40824"
+  },
+  {
+    "id": "dc4_subsets_size_multiple_of_four",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "Subsets of a 10-set with size divisible by 4: C(10,0)+C(10,4)+C(10,8)=1+210+45=256.",
+    "expr": "1+(product(i in 7..10,i)/product(i in 1..4,i))+(product(i in 3..10,i)/product(i in 1..8,i))",
+    "exact": "256"
+  },
+  {
+    "id": "dc4_divisible_by_3_5_7_to_300",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 17 (Sections 15.5-15.7, 15.9-15.10)",
+    "reason": "Inclusion-exclusion with floor counts for divisors 3, 5, 7 up to 300 gives 162.",
+    "expr": "floor(300/3)+floor(300/5)+floor(300/7)-floor(300/15)-floor(300/21)-floor(300/35)+floor(300/105)",
+    "exact": "162"
+  },
+  {
+    "id": "dc4_stars_bars_lower_bounds_five",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "x1+...+x5=25 with each xi>=3: substitute yi=xi-3, sum yi=10, giving C(14,4)=1001.",
+    "expr": "product(i in 11..14,i)/product(i in 1..4,i)",
+    "exact": "1001"
+  },
+  {
+    "id": "dc4_multinomial_twelve_5_4_3",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "Multinomial 12!/(5!4!3!)=27720.",
+    "expr": "product(i in 1..12,i)/(product(i in 1..5,i)*product(i in 1..4,i)*product(i in 1..3,i))",
+    "exact": "27720"
+  },
+  {
+    "id": "dc4_tournament_edges_fifteen",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 11 (Sections 12.1-12.3, 12.6)",
+    "reason": "A tournament on 15 vertices has one directed edge per pair: C(15,2)=105.",
+    "expr": "product(i in 14..15,i)/product(i in 1..2,i)",
+    "exact": "105"
+  },
+  {
+    "id": "dc4_five_regular_vertex_count",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 11 (Sections 12.1-12.3, 12.6)",
+    "reason": "Handshaking: 5n=2*45 gives n=18 vertices.",
+    "expr": "2*45/5",
+    "exact": "18"
+  },
+  {
+    "id": "dc4_complete_bipartite_8_11_edges",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 11 (Sections 12.1-12.3, 12.6)",
+    "reason": "K(8,11) has 8*11=88 edges.",
+    "expr": "8*11",
+    "exact": "88"
+  },
+  {
+    "id": "dc4_complement_edges_thirteen",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 11 (Sections 12.1-12.3, 12.6)",
+    "reason": "Complement edges: C(13,2)-50=78-50=28.",
+    "expr": "13*12/2-50",
+    "exact": "28"
+  },
+  {
+    "id": "dc4_planar_faces_24_60",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 11 (Sections 12.1-12.3, 12.6)",
+    "reason": "Euler's formula: faces = 2-24+60=38 for a connected planar graph.",
+    "expr": "2-24+60",
+    "exact": "38"
+  },
+  {
+    "id": "dc4_cycle_c9_four_colorings",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 11 (Sections 12.1-12.3, 12.6)",
+    "reason": "Chromatic polynomial of C9 at 4 colors: 3^9-3=19680.",
+    "expr": "3^9-3",
+    "exact": "19680"
+  },
+  {
+    "id": "dc4_complete_graph_k6_seven_colorings",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 11 (Sections 12.1-12.3, 12.6)",
+    "reason": "Proper colorings of K6 with 7 colors: 7*6*5*4*3*2=5040.",
+    "expr": "product(i in 2..7,i)",
+    "exact": "5040"
+  },
+  {
+    "id": "dc4_spanning_trees_k9",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 13 (Sections 12.7-12.9, 12.11)",
+    "reason": "Cayley's formula: K9 has 9^(9-2)=9^7=4782969 spanning trees.",
+    "expr": "9^7",
+    "exact": "4782969"
+  },
+  {
+    "id": "dc4_spanning_trees_k3_6",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 13 (Sections 12.7-12.9, 12.11)",
+    "reason": "K(3,6) has 3^(6-1)*6^(3-1)=243*36=8748 spanning trees.",
+    "expr": "3^5*6^2",
+    "exact": "8748"
+  },
+  {
+    "id": "dc4_walks_length_three_k5",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 11 (Sections 12.1-12.3, 12.6)",
+    "reason": "The (1,2) entry of A^3 for K5 counts length-3 walks between distinct vertices: 13.",
+    "expr": "([[0,1,1,1,1],[1,0,1,1,1],[1,1,0,1,1],[1,1,1,0,1],[1,1,1,1,0]]*[[0,1,1,1,1],[1,0,1,1,1],[1,1,0,1,1],[1,1,1,0,1],[1,1,1,1,0]]*[[0,1,1,1,1],[1,0,1,1,1],[1,1,0,1,1],[1,1,1,0,1],[1,1,1,1,0]])[1,2]",
+    "exact": "13"
+  },
+  {
+    "id": "dc4_hypercube_q6_edges",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 11 (Sections 12.1-12.3, 12.6)",
+    "reason": "Q6 is 6-regular on 64 vertices, so it has 6*64/2=6*2^5=192 edges.",
+    "expr": "6*2^5",
+    "exact": "192"
+  },
+  {
+    "id": "dc4_independent_sets_path_twelve",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 13 (Sections 12.7-12.9, 12.11)",
+    "reason": "Independent sets of P12 number F14=377 by the Fibonacci recurrence.",
+    "expr": "144+233",
+    "exact": "377"
+  },
+  {
+    "id": "dc4_vertex_cover_cycle_eleven",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 11 (Sections 12.1-12.3, 12.6)",
+    "reason": "A minimum vertex cover of C11 has ceil(11/2)=6 vertices.",
+    "expr": "ceil(11/2)",
+    "exact": "6"
+  },
+  {
+    "id": "dc4_tree_leaf_count_branch_degrees_5",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 13 (Sections 12.7-12.9, 12.11)",
+    "reason": "Leaves = 2+(5-2)+(4-2)+(4-2)+(3-2)+(3-2)=11 for branch degrees 5,4,4,3,3.",
+    "expr": "2+(5-2)+(4-2)+(4-2)+(3-2)+(3-2)",
+    "exact": "11"
+  },
+  {
+    "id": "dc4_complete_binary_height_200",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 13 (Sections 12.7-12.9, 12.11)",
+    "reason": "Height h holds up to 2^(h+1)-1 nodes; 200 nodes need h=7 since 2^7-1=127<200<=255=2^8-1.",
+    "expr": "ceil(log(201)/log(2))-1",
+    "exact": "7"
+  },
+  {
+    "id": "dc4_linear_recurrence_distinct_roots_5_3",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 07 (Sections 22.1-22.5)",
+    "reason": "Closed form a_n=2*5^n-3^n at n=6: 2*15625-729=30521.",
+    "expr": "2*5^6-3^6",
+    "exact": "30521"
+  },
+  {
+    "id": "dc4_linear_recurrence_repeated_root_4",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 07 (Sections 22.1-22.5)",
+    "reason": "Repeated-root form a_n=(2+3n)4^n at n=5: 17*1024=17408.",
+    "expr": "(2+3*5)*4^5",
+    "exact": "17408"
+  },
+  {
+    "id": "dc4_geometric_sum_ratio_five",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 05 (Sections 14.1-14.6)",
+    "reason": "Sum of 5^k for k=0..8 is (5^9-1)/4=488281.",
+    "expr": "sum(k in 0..8, 5^k)",
+    "exact": "488281"
+  },
+  {
+    "id": "dc4_mergesort_comparisons_32",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 07 (Sections 22.1-22.5)",
+    "reason": "Worst-case mergesort comparisons for 32 items: 32*log2(32)-31=129.",
+    "expr": "32*5-31",
+    "exact": "129"
+  },
+  {
+    "id": "dc4_binary_search_worst_5000",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 07 (Sections 22.1-22.5)",
+    "reason": "Worst-case binary search on 5000 items: ceil(log2(5001))=13 comparisons.",
+    "expr": "ceil(log(5001)/log(2))",
+    "exact": "13"
+  },
+  {
+    "id": "dc4_fibonacci_square_sum_twelve",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 07 (Sections 22.1-22.5)",
+    "reason": "Sum of F_k^2 for k=1..12 equals F12*F13=144*233=33552.",
+    "expr": "144*233",
+    "exact": "33552"
+  },
+  {
+    "id": "dc4_cassini_identity_f12",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 07 (Sections 22.1-22.5)",
+    "reason": "Cassini: F13*F11-F12^2=233*89-144^2=1.",
+    "expr": "233*89-144^2",
+    "exact": "1"
+  },
+  {
+    "id": "dc4_gf_coefficient_inverse_fifth",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 07 (Sections 22.1-22.5)",
+    "reason": "Coefficient of x^9 in 1/(1-x)^5 is C(13,4)=715.",
+    "expr": "product(i in 10..13,i)/product(i in 1..4,i)",
+    "exact": "715"
+  },
+  {
+    "id": "dc4_gf_coefficient_inverse_square_scaled_3",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 07 (Sections 22.1-22.5)",
+    "reason": "Coefficient of x^12 in 1/(1-3x)^2 is 13*3^12=6908733.",
+    "expr": "13*3^12",
+    "exact": "6908733"
+  },
+  {
+    "id": "dc4_catalan_ten_convolution",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 17 (Sections 15.5-15.7, 15.9-15.10)",
+    "reason": "Catalan convolution C10=sum_{i=0}^{9} C_i C_{9-i} with C0..C9=1,1,2,5,14,42,132,429,1430,4862 gives 16796.",
+    "expr": "1*4862+1*1430+2*429+5*132+14*42+42*14+132*5+429*2+1430*1+4862*1",
+    "exact": "16796"
+  },
+  {
+    "id": "dc4_motzkin_seven",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 07 (Sections 22.1-22.5)",
+    "reason": "Motzkin recurrence M7=(15*M6+18*M5)/9=(15*51+18*21)/9=127.",
+    "expr": "(15*51+18*21)/9",
+    "exact": "127"
+  },
+  {
+    "id": "dc4_eulerian_7_3",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 17 (Sections 15.5-15.7, 15.9-15.10)",
+    "reason": "Eulerian <7,3> = 4^7-8*3^7+28*2^7-56=2416 by inclusion-exclusion.",
+    "expr": "4^7-8*3^7+28*2^7-56",
+    "exact": "2416"
+  },
+  {
+    "id": "dc4_compositions_fifteen_1_2_3",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 07 (Sections 22.1-22.5)",
+    "reason": "Compositions of 15 with parts 1,2,3 satisfy a_n=a_(n-1)+a_(n-2)+a_(n-3): 3136+1705+927=5768.",
+    "expr": "3136+1705+927",
+    "exact": "5768"
+  },
+  {
+    "id": "dc4_three_dice_sum_fourteen",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 16 (Sections 15.1-15.4, 15.8)",
+    "reason": "Outcomes of three dice summing to 14 number 15 by direct enumeration.",
+    "expr": "sum(a in 1..6, sum(b in 1..6, sum(c in 1..6, if a+b+c=14 then 1 else 0)))",
+    "exact": "15"
+  },
+  {
+    "id": "dc4_coin_ways_1_2_5_thirty",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 17 (Sections 15.5-15.7, 15.9-15.10)",
+    "reason": "Ways to make 30 with 1,2,5 coins: choose numbers of 5s and 2s with 5a+2b<=30, giving 58.",
+    "expr": "sum(a in 0..6, sum(b in 0..15, if 5*a+2*b<=30 then 1 else 0))",
+    "exact": "58"
+  }
+]

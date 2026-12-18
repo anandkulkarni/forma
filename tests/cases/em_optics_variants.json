@@ -1,0 +1,608 @@
+[
+  {
+    "id": "emo2_field_superposition_opposing",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 5.4 (electric field)",
+    "reason": "Superposition with scaled k=8: E=8*9/3^2-8*4/4^2=8-2=6.",
+    "expr": "8*9/3^2-8*4/4^2",
+    "exact": "6"
+  },
+  {
+    "id": "emo2_ring_axial_field",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 5.5 (calculating electric fields of charge distributions)",
+    "reason": "Ring axial field kQz/(z^2+R^2)^(3/2) with scaled kQ=250, z=3, R=4: 250*3/125=6.",
+    "expr": "250*3/(3^2+4^2)^(3/2)",
+    "exact": "6"
+  },
+  {
+    "id": "emo2_infinite_line_field",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 5.5 (calculating electric fields of charge distributions)",
+    "reason": "Infinite line E=2k lambda/r with scaled k=3, lambda=8, r=4 gives 12.",
+    "expr": "2*3*8/4",
+    "exact": "12"
+  },
+  {
+    "id": "emo2_dipole_potential_energy",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 5.7 (electric dipoles)",
+    "reason": "U=-pE cos(theta)=-4*10*cos(pi/3)=-20.",
+    "expr": "-4*10*cos(pi/3)",
+    "exact": "-20"
+  },
+  {
+    "id": "emo2_cube_face_flux",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/6-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 6.2 (Gauss's law)",
+    "reason": "Total flux Q/epsilon with scaled Q=36, epsilon=4 is 9; one of six cube faces carries 9/6=3/2.",
+    "expr": "(36/4)/6",
+    "exact": "3/2"
+  },
+  {
+    "id": "emo2_cylindrical_gauss_field",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/6-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 6.3 (applying Gauss's law)",
+    "reason": "Cylindrical symmetry E=lambda/(2 pi epsilon r); with scaled 2 pi epsilon=2, lambda=12, r=3, E=2.",
+    "expr": "12/(2*3)",
+    "exact": "2"
+  },
+  {
+    "id": "emo2_shell_interior_potential",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 7.3 (calculating electric potential)",
+    "reason": "Inside a charged shell the potential equals the surface value kQ/R; scaled k=5, Q=12, R=6 gives 10.",
+    "expr": "5*12/6",
+    "exact": "10"
+  },
+  {
+    "id": "emo2_uniform_field_potential_drop",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 7.2 (electric potential)",
+    "reason": "Delta V=-E d cos(theta)=-20*3*cos(pi/3)=-30.",
+    "expr": "-20*3*cos(pi/3)",
+    "exact": "-30"
+  },
+  {
+    "id": "emo2_work_moving_charge",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 7.1 (electric potential energy)",
+    "reason": "Work by the field is -q Delta V; q=2 and Delta V=15 give -30 with the sign convention stated.",
+    "expr": "-2*15",
+    "exact": "-30"
+  },
+  {
+    "id": "emo2_electron_volt_scaled_energy",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 7.6 (applications of electrostatics)",
+    "reason": "Energy gain qV with scaled q=5 through V=12 is 60.",
+    "expr": "5*12",
+    "exact": "60"
+  },
+  {
+    "id": "emo2_parallel_plate_capacitance",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/8-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 8.1 (capacitance)",
+    "reason": "C=epsilon A/d with scaled epsilon=2, A=30, d=5 gives 12.",
+    "expr": "2*30/5",
+    "exact": "12"
+  },
+  {
+    "id": "emo2_cylindrical_capacitance",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/8-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 8.1 (capacitance)",
+    "reason": "C=2 pi epsilon L/ln(b/a); scaled 2 pi epsilon=6, L=4, b/a=e^2 so ln(b/a)=2 and C=12.",
+    "expr": "6*4/log(exp(2))",
+    "exact": "12"
+  },
+  {
+    "id": "emo2_capacitors_parallel_sum",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/8-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 8.2 (capacitors in series and parallel)",
+    "reason": "Parallel capacitances add: 7+5+8=20.",
+    "expr": "7+5+8",
+    "exact": "20"
+  },
+  {
+    "id": "emo2_charge_sharing_voltage",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/8-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 8.2 (capacitors in series and parallel)",
+    "reason": "Charge sharing conserves total charge: V=(30+10)/(4+6)=4.",
+    "expr": "(30+10)/(4+6)",
+    "exact": "4"
+  },
+  {
+    "id": "emo2_dielectric_energy_fixed_charge",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/8-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 8.4 (capacitor with a dielectric)",
+    "reason": "At fixed charge, inserting a dielectric kappa=5 divides stored energy: 90/5=18.",
+    "expr": "90/5",
+    "exact": "18"
+  },
+  {
+    "id": "emo2_current_density",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 9.1 (electrical current)",
+    "reason": "J=I/A=24/6=4.",
+    "expr": "24/6",
+    "exact": "4"
+  },
+  {
+    "id": "emo2_drift_speed_from_current_density",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 9.2 (model of conduction in metals)",
+    "reason": "v_d=J/(nq) with scaled J=120 and nq=30 gives 4.",
+    "expr": "120/30",
+    "exact": "4"
+  },
+  {
+    "id": "emo2_conductivity_from_resistivity",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 9.3 (resistivity and resistance)",
+    "reason": "Conductivity is 1/rho; rho=1/20 gives 20.",
+    "expr": "1/(1/20)",
+    "exact": "20"
+  },
+  {
+    "id": "emo2_ohm_voltage",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 9.4 (Ohm's law)",
+    "reason": "V=IR=7*6=42.",
+    "expr": "7*6",
+    "exact": "42"
+  },
+  {
+    "id": "emo2_power_voltage_squared",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 9.5 (electrical energy and power)",
+    "reason": "P=V^2/R=20^2/8=50.",
+    "expr": "20^2/8",
+    "exact": "50"
+  },
+  {
+    "id": "emo2_terminal_voltage_internal_resistance",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 10.1 (electromotive force)",
+    "reason": "Terminal voltage emf-Ir=24-3*2=18.",
+    "expr": "24-3*2",
+    "exact": "18"
+  },
+  {
+    "id": "emo2_series_resistors_sum",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 10.2 (resistors in series and parallel)",
+    "reason": "Series resistances add: 4+9+7=20.",
+    "expr": "4+9+7",
+    "exact": "20"
+  },
+  {
+    "id": "emo2_current_divider",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 10.2 (resistors in series and parallel)",
+    "reason": "Current through the 3-ohm branch is I*R_other/(R1+R2)=12*9/(3+9)=9.",
+    "expr": "12*9/(3+9)",
+    "exact": "9"
+  },
+  {
+    "id": "emo2_kirchhoff_loop_unknown_drop",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 10.3 (Kirchhoff's rules)",
+    "reason": "Loop rule: unknown drop=30-12-8=10.",
+    "expr": "30-12-8",
+    "exact": "10"
+  },
+  {
+    "id": "emo2_wheatstone_bridge_balance",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 10.4 (electrical measuring instruments)",
+    "reason": "Balanced bridge Rx=R2*R3/R1=6*10/4=15.",
+    "expr": "6*10/4",
+    "exact": "15"
+  },
+  {
+    "id": "emo2_rc_discharge_two_tau",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 10.5 (RC circuits)",
+    "reason": "After two time constants the remaining voltage fraction is exp(-2). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-2), digits: 16)",
+    "approx": 0.135335283236613,
+    "atol": 1e-14
+  },
+  {
+    "id": "emo2_rc_charging_current_one_tau",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 10.5 (RC circuits)",
+    "reason": "Charging current (emf/R)exp(-t/tau) at t=tau with emf/R=4 is 4*exp(-1). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(4*exp(-1), digits: 16)",
+    "approx": 1.471517764685769,
+    "atol": 1e-14
+  },
+  {
+    "id": "emo2_household_circuit_power",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 10.6 (household wiring and electrical safety)",
+    "reason": "P=VI=120*15=1800.",
+    "expr": "120*15",
+    "exact": "1800"
+  },
+  {
+    "id": "emo2_joule_heating_energy",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 9.5 (electrical energy and power)",
+    "reason": "Energy I^2 R t=2^2*5*30=600.",
+    "expr": "2^2*5*30",
+    "exact": "600"
+  },
+  {
+    "id": "emo2_rc_charge_two_tau",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 10.5 (RC circuits)",
+    "reason": "Charge Q(1-exp(-t/tau)) at t=2tau with Q=50 is 50*(1-exp(-2)). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(50*(1-exp(-2)), digits: 16)",
+    "approx": 43.233235838169364,
+    "atol": 1e-14
+  },
+  {
+    "id": "emo2_lorentz_force_thirty_degrees",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/11-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 11.3 (motion of a charged particle in a magnetic field)",
+    "reason": "F=qvB sin(theta)=2*10*6*sin(pi/6)=60.",
+    "expr": "2*10*6*sin(pi/6)",
+    "exact": "60"
+  },
+  {
+    "id": "emo2_velocity_selector_speed",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/11-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 11.7 (applications of magnetic forces and fields)",
+    "reason": "Velocity selector passes v=E/B=90/3=30.",
+    "expr": "90/3",
+    "exact": "30"
+  },
+  {
+    "id": "emo2_hall_voltage_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/11-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 11.6 (the Hall effect)",
+    "reason": "Hall voltage IB/(nqt) with scaled numerator 4*3 and denominator 6 gives 2.",
+    "expr": "4*3/6",
+    "exact": "2"
+  },
+  {
+    "id": "emo2_current_loop_torque_max",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/11-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 11.5 (magnetic force and torque on a current loop)",
+    "reason": "Maximum torque NIAB=5*2*3*4=120.",
+    "expr": "5*2*3*4",
+    "exact": "120"
+  },
+  {
+    "id": "emo2_magnetic_dipole_energy",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/11-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 11.5 (magnetic force and torque on a current loop)",
+    "reason": "U=-mu B cos(theta)=-8*5*cos(pi/3)=-20.",
+    "expr": "-8*5*cos(pi/3)",
+    "exact": "-20"
+  },
+  {
+    "id": "emo2_straight_wire_field_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/12-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 12.2 (magnetic field due to a thin straight wire)",
+    "reason": "B=(mu0/2pi)I/r with scaled mu0/(2pi)=2, I=15, r=5 gives 6.",
+    "expr": "2*15/5",
+    "exact": "6"
+  },
+  {
+    "id": "emo2_loop_center_field_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/12-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 12.1 (the Biot-Savart law)",
+    "reason": "Loop-center B=(mu0/2)NI/R with scaled mu0/2=3, N=4, I=5, R=6 gives 10.",
+    "expr": "3*4*5/6",
+    "exact": "10"
+  },
+  {
+    "id": "emo2_parallel_wire_force_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/12-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 12.3 (magnetic force between two parallel conductors)",
+    "reason": "Force per length (mu0/2pi)I1I2/r with scaled mu0/(2pi)=2, currents 3 and 4, r=2 gives 12.",
+    "expr": "2*3*4/2",
+    "exact": "12"
+  },
+  {
+    "id": "emo2_ampere_enclosed_current_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/12-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 12.4 (Ampere's law)",
+    "reason": "Ampere's law B*(2 pi r)=mu0 I_enc; scaled 2 pi r=4, mu0=2, B=3 gives I_enc=6.",
+    "expr": "3*4/2",
+    "exact": "6"
+  },
+  {
+    "id": "emo2_toroid_field_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/12-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 12.5 (solenoids and toroids)",
+    "reason": "Toroid B=(mu0/2pi)NI/r with scaled mu0/(2pi)=1, N=20, I=3, r=5 gives 12.",
+    "expr": "20*3/5",
+    "exact": "12"
+  },
+  {
+    "id": "emo2_generator_peak_emf",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/13-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 13.6 (electric generators and back emf)",
+    "reason": "Peak generator emf N B A omega=10*2*3*5=300.",
+    "expr": "10*2*3*5",
+    "exact": "300"
+  },
+  {
+    "id": "emo2_motor_back_emf_net_voltage",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/13-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 13.6 (electric generators and back emf)",
+    "reason": "Net voltage after back-emf drop model V-Ir=48-4*3=36.",
+    "expr": "48-4*3",
+    "exact": "36"
+  },
+  {
+    "id": "emo2_induced_electric_field_ring",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/13-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 13.4 (induced electric fields)",
+    "reason": "Inside a changing-field region E=(r/2)dB/dt; r=4 and dB/dt=6 give 12.",
+    "expr": "(4/2)*6",
+    "exact": "12"
+  },
+  {
+    "id": "emo2_mutual_inductance_emf",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 14.1 (mutual inductance)",
+    "reason": "Induced emf magnitude M dI/dt=5*7=35.",
+    "expr": "5*7",
+    "exact": "35"
+  },
+  {
+    "id": "emo2_solenoid_self_inductance_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 14.2 (self-inductance and inductors)",
+    "reason": "L=mu0 n^2 A l with scaled mu0=2, n=3, A=2, l=1/3 gives 12.",
+    "expr": "2*3^2*2*(1/3)",
+    "exact": "12"
+  },
+  {
+    "id": "emo2_rl_current_fraction_two_tau",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 14.4 (RL circuits)",
+    "reason": "RL current fraction 1-exp(-t/tau) at t=2tau is 1-exp(-2). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1-exp(-2), digits: 16)",
+    "approx": 0.864664716763387,
+    "atol": 1e-14
+  },
+  {
+    "id": "emo2_lc_max_current_energy",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 14.5 (oscillations in an LC circuit)",
+    "reason": "Energy conservation gives I_max=V sqrt(C/L)=20*sqrt(9/4)=30.",
+    "expr": "20*sqrt(9/4)",
+    "exact": "30"
+  },
+  {
+    "id": "emo2_resonance_quality_factor",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 15.5 (resonance in an AC circuit)",
+    "reason": "Q=omega L/R=20*3/4=15.",
+    "expr": "20*3/4",
+    "exact": "15"
+  },
+  {
+    "id": "emo2_resonance_bandwidth",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 15.5 (resonance in an AC circuit)",
+    "reason": "Angular bandwidth R/L=6/3=2.",
+    "expr": "6/3",
+    "exact": "2"
+  },
+  {
+    "id": "emo2_rms_voltage_from_peak",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 15.1 (AC sources)",
+    "reason": "V_rms=V0/sqrt(2) with V0=20. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(20/sqrt(2), digits: 16)",
+    "approx": 14.14213562373095,
+    "atol": 1e-14
+  },
+  {
+    "id": "emo2_rlc_phase_tangent",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 15.3 (series RLC circuits)",
+    "reason": "tan(phi)=(X_L-X_C)/R=(11-5)/8=3/4.",
+    "expr": "(11-5)/8",
+    "exact": "3/4"
+  },
+  {
+    "id": "emo2_power_factor_resistance_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 15.4 (power in an AC circuit)",
+    "reason": "Power factor R/Z=6/10=3/5.",
+    "expr": "6/10",
+    "exact": "3/5"
+  },
+  {
+    "id": "emo2_transformer_secondary_current",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 15.6 (transformers)",
+    "reason": "Ideal transformer I2=I1 N1/N2=2*200/50=8.",
+    "expr": "2*200/50",
+    "exact": "8"
+  },
+  {
+    "id": "emo2_displacement_current_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 16.1 (Maxwell's equations and electromagnetic waves)",
+    "reason": "Displacement current epsilon dPhi_E/dt with scaled epsilon=3 and rate 14 gives 42.",
+    "expr": "3*14",
+    "exact": "42"
+  },
+  {
+    "id": "emo2_em_wavelength_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 16.2 (plane electromagnetic waves)",
+    "reason": "lambda=c/f with scaled c=300 and f=60 gives 5.",
+    "expr": "300/60",
+    "exact": "5"
+  },
+  {
+    "id": "emo2_poynting_magnitude_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 16.3 (energy carried by electromagnetic waves)",
+    "reason": "S=EB/mu0 with scaled mu0=2, E=30, B=4 gives 60.",
+    "expr": "30*4/2",
+    "exact": "60"
+  },
+  {
+    "id": "emo2_intensity_from_rms_field_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 16.3 (energy carried by electromagnetic waves)",
+    "reason": "I=E_rms^2/(mu0 c) with scaled mu0 c=20 and E_rms=10 gives 5.",
+    "expr": "10^2/20",
+    "exact": "5"
+  },
+  {
+    "id": "emo2_radiation_pressure_absorber_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 16.4 (momentum and radiation pressure)",
+    "reason": "Perfect absorber pressure I/c with scaled I=90, c=30 gives 3.",
+    "expr": "90/30",
+    "exact": "3"
+  },
+  {
+    "id": "emo2_wave_momentum_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 16.4 (momentum and radiation pressure)",
+    "reason": "Wave momentum p=U/c with scaled U=120, c=30 gives 4.",
+    "expr": "120/30",
+    "exact": "4"
+  },
+  {
+    "id": "emo2_em_frequency_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 16.5 (the electromagnetic spectrum)",
+    "reason": "f=c/lambda with scaled c=300 and lambda=6 gives 50.",
+    "expr": "300/6",
+    "exact": "50"
+  },
+  {
+    "id": "emo2_light_speed_in_medium_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/1-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 1.1 (the propagation of light)",
+    "reason": "v=c/n with scaled c=300 and n=3/2 gives 200.",
+    "expr": "300/(3/2)",
+    "exact": "200"
+  },
+  {
+    "id": "emo2_reflection_angle_sum_residual",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/1-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 1.2 (the law of reflection)",
+    "reason": "Incident and reflected angles are both pi/6, so their sum minus pi/3 is zero.",
+    "expr": "simplify(2*(pi/6)-pi/3)",
+    "exact": "0"
+  },
+  {
+    "id": "emo2_critical_angle_sine_variants",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/1-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 1.4 (total internal reflection)",
+    "reason": "sin(theta_c)=n2/n1=(5/4)/(3/2)=5/6.",
+    "expr": "(5/4)/(3/2)",
+    "exact": "5/6"
+  },
+  {
+    "id": "emo2_dispersion_index_difference",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/1-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 1.5 (dispersion)",
+    "reason": "Index difference between colors 8/5-3/2=1/10.",
+    "expr": "8/5-3/2",
+    "exact": "1/10"
+  },
+  {
+    "id": "emo2_wavelength_in_medium",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/1-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 1.6 (Huygens's principle)",
+    "reason": "Wavelength in medium lambda/n=600/(3/2)=400.",
+    "expr": "600/(3/2)",
+    "exact": "400"
+  },
+  {
+    "id": "emo2_malus_law_thirty_degrees",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/1-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 1.7 (polarization)",
+    "reason": "Malus law I=I0 cos^2(theta)=64*cos(pi/6)^2=48.",
+    "expr": "64*cos(pi/6)^2",
+    "exact": "48"
+  },
+  {
+    "id": "emo2_plane_mirror_image_distance",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/2-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 2.1 (images formed by plane mirrors)",
+    "reason": "Plane-mirror image distance magnitude equals object distance 7.",
+    "expr": "abs(-7)",
+    "exact": "7"
+  },
+  {
+    "id": "emo2_spherical_refraction_image",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/2-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 2.3 (images formed by refraction)",
+    "reason": "Single-surface refraction n1/s+n2/s'=(n2-n1)/R with n1=1, n2=3/2, s=30, R=10 gives s'=90.",
+    "expr": "(3/2)/(((3/2-1)/10)-1/30)",
+    "exact": "90"
+  },
+  {
+    "id": "emo2_diverging_lens_image",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/2-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 2.4 (thin lenses)",
+    "reason": "Thin-lens equation with f=-12 and s=24 gives s'=-8.",
+    "expr": "1/(-1/12-1/24)",
+    "exact": "-8"
+  },
+  {
+    "id": "emo2_microscope_magnification",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/2-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 2.8 (microscopes and telescopes)",
+    "reason": "Microscope magnification -(L/f_o)(25/f_e) with L=160, f_o=4, f_e=5 gives -200.",
+    "expr": "-(160/4)*(25/5)",
+    "exact": "-200"
+  },
+  {
+    "id": "emo2_double_slit_second_order_sine",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 3.2 (mathematics of interference)",
+    "reason": "d sin(theta)=m lambda, so sin(theta)=2*(3/5)/4=3/10.",
+    "expr": "2*(3/5)/4",
+    "exact": "3/10"
+  },
+  {
+    "id": "emo2_multiple_slit_principal_intensity",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 3.3 (multiple-slit interference)",
+    "reason": "Principal maximum intensity scales as N^2 I1; N=6 and I1=2 give 72.",
+    "expr": "6^2*2",
+    "exact": "72"
+  },
+  {
+    "id": "emo2_thin_film_destructive_thickness",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 3.4 (thin-film interference)",
+    "reason": "One phase change: 2nt=(m+1/2)lambda; m=1, lambda=500, n=5/4 gives t=300.",
+    "expr": "((1+1/2)*500)/(2*(5/4))",
+    "exact": "300"
+  },
+  {
+    "id": "emo2_single_slit_intensity_beta_half_pi",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 4.2 (intensity in single-slit diffraction)",
+    "reason": "I=I0(sin(beta)/beta)^2 with I0=80 and beta=pi/2. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(80*(sin(pi/2)/(pi/2))^2, digits: 16)",
+    "approx": 32.422778765548095,
+    "atol": 1e-14
+  },
+  {
+    "id": "emo2_grating_resolving_power",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 4.4 (diffraction gratings)",
+    "reason": "Resolving power R=mN=2*5000=10000.",
+    "expr": "2*5000",
+    "exact": "10000"
+  }
+]

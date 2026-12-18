@@ -1,0 +1,625 @@
+[
+  {
+    "id": "eng39_th_brayton_efficiency_rp64",
+    "source": "https://web.mit.edu/16.unified/www/SPRING/propulsion/notes/node27.html",
+    "reference": "MIT Unified Thermodynamics Sec. 3.7.1, Brayton efficiency",
+    "reason": "Ideal Brayton efficiency 1-rp^(-(gamma-1)/gamma) with rp=64 and gamma=7/5 gives 1-64^(-2/7). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1-64^(-2/7), digits: 16)",
+    "approx": 0.695246586448881,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_th_brayton_temp_ratio_rp16",
+    "source": "https://web.mit.edu/16.unified/www/SPRING/propulsion/notes/node27.html",
+    "reference": "MIT Unified Thermodynamics Sec. 3.7.1, isentropic legs",
+    "reason": "Compressor temperature ratio rp^((gamma-1)/gamma) with rp=16, gamma=7/5 is 16^(2/7). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(16^(2/7), digits: 16)",
+    "approx": 2.208179027347625,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_th_diesel_efficiency",
+    "source": "https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/",
+    "reference": "MIT 16.050 Thermal Energy, power cycles",
+    "reason": "Diesel efficiency 1-(1/r^(gamma-1))*(rc^gamma-1)/(gamma*(rc-1)) with r=18, rc=2, gamma=7/5. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1-(1/18^(2/5))*((2^(7/5)-1)/((7/5)*(2-1))), digits: 16)",
+    "approx": 0.631577531443778,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_th_heat_pump_cop_carnot",
+    "source": "https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/",
+    "reference": "MIT 16.050 Thermal Energy, second law",
+    "reason": "Carnot heat-pump COP Th/(Th-Tc)=320/(320-260)=16/3.",
+    "expr": "320/(320-260)",
+    "exact": "16/3"
+  },
+  {
+    "id": "eng39_th_refrigerator_cop",
+    "source": "https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/",
+    "reference": "MIT 16.050 Thermal Energy, refrigeration",
+    "reason": "Refrigerator COP Qc/W with scaled Qc=450 and W=150 is 3.",
+    "expr": "450/150",
+    "exact": "3"
+  },
+  {
+    "id": "eng39_th_isentropic_pressure_ratio",
+    "source": "https://web.mit.edu/16.unified/www/SPRING/propulsion/notes/node27.html",
+    "reference": "MIT Unified Thermodynamics Sec. 3.7.1",
+    "reason": "Isentropic p2/p1=(T2/T1)^(gamma/(gamma-1)); T ratio 3/2 and gamma=7/5 give (3/2)^(7/2). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((3/2)^(7/2), digits: 16)",
+    "approx": 4.133513940946613,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_th_isothermal_work_scaled",
+    "source": "https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/",
+    "reference": "MIT 16.050 Thermal Energy, first law",
+    "reason": "Scaled isothermal work RT ln(V2/V1) with RT=2 and volume ratio 9 is 2 ln 9. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*log(9), digits: 16)",
+    "approx": 4.394449154672439,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_th_entropy_change_ideal_gas",
+    "source": "https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/",
+    "reference": "MIT 16.050 Thermal Energy, entropy",
+    "reason": "Scaled entropy change cp ln(T2/T1)-R ln(p2/p1) with cp=7,R=2,T ratio 2,p ratio 4 simplifies to 3 ln 2. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(7*log(2)-2*log(4), digits: 16)",
+    "approx": 2.079441541679836,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_th_enthalpy_change_cp",
+    "source": "https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/",
+    "reference": "MIT 16.050 Thermal Energy, enthalpy",
+    "reason": "Scaled enthalpy change cp*dT=(7/2)*36=126.",
+    "expr": "(7/2)*36",
+    "exact": "126"
+  },
+  {
+    "id": "eng39_th_internal_energy_cv",
+    "source": "https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/",
+    "reference": "MIT 16.050 Thermal Energy, internal energy",
+    "reason": "Scaled internal-energy change cv*dT=(5/2)*44=110.",
+    "expr": "(5/2)*44",
+    "exact": "110"
+  },
+  {
+    "id": "eng39_th_mixture_enthalpy_quality",
+    "source": "https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/",
+    "reference": "MIT 16.050 Thermal Energy, two-phase mixtures",
+    "reason": "Mixture enthalpy hf+x*hfg=200+(3/8)*1600=800 in scaled units.",
+    "expr": "200+(3/8)*1600",
+    "exact": "800"
+  },
+  {
+    "id": "eng39_th_turbine_isentropic_efficiency",
+    "source": "https://web.mit.edu/16.unified/www/SPRING/propulsion/notes/node27.html",
+    "reference": "MIT Unified Thermodynamics Sec. 3.7, turbine work",
+    "reason": "Turbine efficiency is actual enthalpy drop over isentropic drop: (1200-700)/(1200-600)=5/6.",
+    "expr": "(1200-700)/(1200-600)",
+    "exact": "5/6"
+  },
+  {
+    "id": "eng39_th_compressor_isentropic_efficiency",
+    "source": "https://web.mit.edu/16.unified/www/SPRING/propulsion/notes/node27.html",
+    "reference": "MIT Unified Thermodynamics Sec. 3.7, compressor work",
+    "reason": "Compressor efficiency is isentropic rise over actual rise: (500-300)/(550-300)=4/5.",
+    "expr": "(500-300)/(550-300)",
+    "exact": "4/5"
+  },
+  {
+    "id": "eng39_th_rankine_efficiency",
+    "source": "https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/",
+    "reference": "MIT 16.050 Thermal Energy, Rankine cycle",
+    "reason": "Rankine efficiency (turbine-pump work)/heat input=(900-30)/2400=29/80 in scaled units.",
+    "expr": "(900-30)/2400",
+    "exact": "29/80"
+  },
+  {
+    "id": "eng39_th_exergy_change_scaled",
+    "source": "https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/",
+    "reference": "MIT 16.050 Thermal Energy, availability",
+    "reason": "Scaled exergy change dh-T0*ds=180-300*(1/5)=120.",
+    "expr": "180-300*(1/5)",
+    "exact": "120"
+  },
+  {
+    "id": "eng39_fl_reynolds_number_pipe",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lecture 15, Reynolds number",
+    "reason": "Re=rho*V*D/mu=900*2*(1/10)/(9/500)=10000.",
+    "expr": "900*2*(1/10)/(9/500)",
+    "exact": "10000"
+  },
+  {
+    "id": "eng39_fl_froude_number",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lectures 23-26, open-channel flow",
+    "reason": "Froude number V/sqrt(gL) with scaled g=10, V=7, L=2 is 7/sqrt(20). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(7/sqrt(10*2), digits: 16)",
+    "approx": 1.565247584249853,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_fl_hydrostatic_pressure_kpa",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lecture 1, fluid statics",
+    "reason": "Hydrostatic pressure rho*g*h/1000 in kPa: 1000*10*3/1000=30.",
+    "expr": "1000*10*3/1000",
+    "exact": "30"
+  },
+  {
+    "id": "eng39_fl_buoyancy_force",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lecture 1, buoyancy",
+    "reason": "Buoyant force rho*g*V=1000*10*(3/500)=60 in scaled units.",
+    "expr": "1000*10*(3/500)",
+    "exact": "60"
+  },
+  {
+    "id": "eng39_fl_darcy_head_loss",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lecture 16, pipe friction losses",
+    "reason": "Darcy head loss f(L/D)V^2/(2g)=(1/50)*200*9/(2*10)=9/5 with scaled g=10.",
+    "expr": "(1/50)*200*9/(2*10)",
+    "exact": "9/5"
+  },
+  {
+    "id": "eng39_fl_minor_loss_head",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lecture 16, minor losses",
+    "reason": "Minor-loss head K*V^2/(2g)=(5/2)*16/(2*10)=2 with scaled g=10.",
+    "expr": "(5/2)*16/(2*10)",
+    "exact": "2"
+  },
+  {
+    "id": "eng39_fl_pump_power_kw",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lecture 17, pipe flow analysis",
+    "reason": "Pump power rho*g*Q*H/(eta*1000) in kW is 1000*10*(1/20)*12/((3/4)*1000)=8.",
+    "expr": "1000*10*(1/20)*12/((3/4)*1000)",
+    "exact": "8"
+  },
+  {
+    "id": "eng39_fl_drag_force_scaled",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lecture 15, drag and Reynolds number",
+    "reason": "Drag (1/2)rho V^2 Cd A with scaled rho=2,V=10,Cd=1/2,A=3/10 gives 15.",
+    "expr": "(1/2)*2*10^2*(1/2)*(3/10)",
+    "exact": "15"
+  },
+  {
+    "id": "eng39_fl_lift_force_scaled",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lecture 7, Bernoulli equation",
+    "reason": "Lift (1/2)rho V^2 Cl A with scaled rho=1,V=20,Cl=4/5,A=1/2 gives 80.",
+    "expr": "(1/2)*1*20^2*(4/5)*(1/2)",
+    "exact": "80"
+  },
+  {
+    "id": "eng39_fl_manometer_pressure_kpa",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lecture 1, manometers",
+    "reason": "Manometer difference (rho_m-rho)g h/1000 in kPa: (13600-1000)*10*(1/20)/1000=63/10.",
+    "expr": "(13600-1000)*10*(1/20)/1000",
+    "exact": "63/10"
+  },
+  {
+    "id": "eng39_fl_venturi_throat_velocity",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lecture 8, mass conservation and Bernoulli",
+    "reason": "Continuity V2=V1*A1/A2=3*(7/3)=7.",
+    "expr": "3*(7/3)",
+    "exact": "7"
+  },
+  {
+    "id": "eng39_fl_bernoulli_pressure_drop",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lecture 7, Bernoulli equation",
+    "reason": "Pressure drop (1/2)rho(V2^2-V1^2) with scaled rho=3,V2=6,V1=2 is 48.",
+    "expr": "(1/2)*3*(6^2-2^2)",
+    "exact": "48"
+  },
+  {
+    "id": "eng39_fl_laminar_friction_factor",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lecture 16, pipe friction",
+    "reason": "Laminar Darcy friction factor 64/Re with Re=1600 is 1/25.",
+    "expr": "64/1600",
+    "exact": "1/25"
+  },
+  {
+    "id": "eng39_fl_poiseuille_flow_scaled",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lecture 14, laminar flow",
+    "reason": "Scaled Poiseuille flow pi*D^4*dp/(128*mu*L) with D=1/10,dp=128,mu=1/100,L=2 simplifies to pi/200. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(pi*(1/10)^4*128/(128*(1/100)*2), digits: 16)",
+    "approx": 0.015707963267949,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_fl_specific_energy",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/",
+    "reference": "MIT 1.060 Lecture 25, specific head",
+    "reason": "Specific energy y+V^2/(2g)=2+36/(2*10)=19/5 with scaled g=10.",
+    "expr": "2+36/(2*10)",
+    "exact": "19/5"
+  },
+  {
+    "id": "eng39_ct_dc_gain_first_order",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/225184619984d867a4e79c2299cce207_sol04.pdf",
+    "reference": "MIT 2.004 Problem Set 4, transfer functions",
+    "reason": "DC gain of 21/(s+3) is 21/3=7.",
+    "expr": "21/3",
+    "exact": "7"
+  },
+  {
+    "id": "eng39_ct_natural_frequency",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/225184619984d867a4e79c2299cce207_sol04.pdf",
+    "reference": "MIT 2.004 Problem Set 4, second-order response",
+    "reason": "Natural frequency sqrt(169)=13 for denominator s^2+... +169.",
+    "expr": "sqrt(169)",
+    "exact": "13"
+  },
+  {
+    "id": "eng39_ct_damping_ratio_critical",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/225184619984d867a4e79c2299cce207_sol04.pdf",
+    "reference": "MIT 2.004 Problem Set 4, damping ratio",
+    "reason": "Damping ratio c/(2 sqrt(k m))=24/(2 sqrt(144))=1, critically damped.",
+    "expr": "24/(2*sqrt(4*36))",
+    "exact": "1"
+  },
+  {
+    "id": "eng39_ct_damped_frequency",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/225184619984d867a4e79c2299cce207_sol04.pdf",
+    "reference": "MIT 2.004 Problem Set 4, damped frequency",
+    "reason": "Damped frequency wn sqrt(1-zeta^2) with wn=10,zeta=3/5 is 8. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(10*sqrt(1-(3/5)^2), digits: 16)",
+    "approx": 8.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_ct_peak_time",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/225184619984d867a4e79c2299cce207_sol04.pdf",
+    "reference": "MIT 2.004 Problem Set 4, peak time",
+    "reason": "Peak time pi/wd with wd=12 is pi/12. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(pi/12, digits: 16)",
+    "approx": 0.261799387799149,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_ct_overshoot_fraction",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/225184619984d867a4e79c2299cce207_sol04.pdf",
+    "reference": "MIT 2.004 Problem Set 4, percent overshoot",
+    "reason": "Overshoot fraction exp(-pi zeta/sqrt(1-zeta^2)) with zeta=5/13 is exp(-5 pi/12). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-pi*(5/13)/sqrt(1-(5/13)^2)), digits: 16)",
+    "approx": 0.27009083814402,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_ct_settling_time_2pct",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/225184619984d867a4e79c2299cce207_sol04.pdf",
+    "reference": "MIT 2.004 Problem Set 4, settling time",
+    "reason": "Two-percent settling time 4/(zeta wn)=4/((3/5)*10)=2/3.",
+    "expr": "4/((3/5)*10)",
+    "exact": "2/3"
+  },
+  {
+    "id": "eng39_ct_first_order_step_tau",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 4, continuous-time systems",
+    "reason": "First-order unit-step response at t=3tau/2 is 1-exp(-3/2). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1-exp(-3/2), digits: 16)",
+    "approx": 0.77686983985157,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_ct_step_steady_state_error",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 10, feedback and control",
+    "reason": "Type-0 step steady-state error 1/(1+Kp) with Kp=15 is 1/16.",
+    "expr": "1/(1+15)",
+    "exact": "1/16"
+  },
+  {
+    "id": "eng39_ct_closed_loop_dc_gain",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 10, feedback and control",
+    "reason": "Unity-feedback DC gain K/(1+K) with K=19 is 19/20.",
+    "expr": "19/(1+19)",
+    "exact": "19/20"
+  },
+  {
+    "id": "eng39_ct_routh_cubic_stable",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 12, feedback and control",
+    "reason": "Cubic s^3+3s^2+5s+14 is stable by Routh since 3*5=15>14.",
+    "expr": "3*5>14",
+    "boolean": true
+  },
+  {
+    "id": "eng39_ct_bode_magnitude_db",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 11, Bode plot",
+    "reason": "Magnitude 100 in decibels is 20 log10(100)=40, written with natural logs. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(20*log(100)/log(10), digits: 16)",
+    "approx": 40.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_ct_first_order_phase_lag",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 11, Bode plot",
+    "reason": "Phase of 1/(1+jw/wc) at w/wc=3/4 is -atan(3/4) radians. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-atan(3/4), digits: 16)",
+    "approx": -0.643501108793284,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_ct_gain_margin_factor",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 13, feedback and control",
+    "reason": "Gain-margin factor is reciprocal of loop magnitude 1/8 at phase crossover, namely 8.",
+    "expr": "1/(1/8)",
+    "exact": "8"
+  },
+  {
+    "id": "eng39_ct_controllability_determinant",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 3, poles and modes",
+    "reason": "Controllability matrix [[0,2],[3,-5]] has determinant 0*(-5)-2*3=-6, so full rank.",
+    "expr": "0*(-5)-2*3",
+    "exact": "-6"
+  },
+  {
+    "id": "eng39_ma_mohr_circle_radius",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 Lecture 3, deformation under force",
+    "reason": "Mohr radius sqrt(((90-30)/2)^2+40^2)=sqrt(2500)=50 in scaled stress units.",
+    "expr": "sqrt(((90-30)/2)^2+40^2)",
+    "exact": "50"
+  },
+  {
+    "id": "eng39_ma_principal_stress_max",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 Lecture 3, deformation under force",
+    "reason": "Maximum principal stress (90+30)/2+50=110 in scaled units.",
+    "expr": "(90+30)/2+sqrt(((90-30)/2)^2+40^2)",
+    "exact": "110"
+  },
+  {
+    "id": "eng39_ma_tresca_equivalent",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 lectures on yielding",
+    "reason": "Tresca equivalent stress sigma1-sigma3=120-(-30)=150 in scaled units.",
+    "expr": "120-(-30)",
+    "exact": "150"
+  },
+  {
+    "id": "eng39_ma_von_mises_shear",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 lectures on yielding",
+    "reason": "Von Mises stress sqrt(sigma^2+3 tau^2) with sigma=60,tau=40 is sqrt(8400). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(60^2+3*40^2), digits: 16)",
+    "approx": 91.6515138991168,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_ma_stress_intensity",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 Lectures 30-31, continuum fracture",
+    "reason": "Stress intensity Y sigma sqrt(pi a) with Y=1,sigma=100,a=1/100 is 10 sqrt(pi). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(100*sqrt(pi*(1/100)), digits: 16)",
+    "approx": 17.72453850905516,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_ma_critical_crack_length",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 Lectures 30-31, continuum fracture",
+    "reason": "Critical crack length (KIC/(Y sigma))^2/pi with KIC=30,Y=1,sigma=100 is (3/10)^2/pi. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((30/100)^2/pi, digits: 16)",
+    "approx": 0.028647889756541,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_ma_goodman_allowable",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 Lectures 35-37, fatigue",
+    "reason": "Goodman allowable alternating stress Se(1-sm/Sut)=200*(1-100/400)=150.",
+    "expr": "200*(1-100/400)",
+    "exact": "150"
+  },
+  {
+    "id": "eng39_ma_fatigue_amplitude",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 Lectures 35-37, fatigue",
+    "reason": "Stress amplitude (smax-smin)/2=(180-(-60))/2=120.",
+    "expr": "(180-(-60))/2",
+    "exact": "120"
+  },
+  {
+    "id": "eng39_ma_basquin_scaled",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 Lectures 35-37, fatigue",
+    "reason": "Scaled Basquin factor (2N)^b with 2N=2000000 and b=-1/10. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2000000^(-1/10), digits: 16)",
+    "approx": 0.23436729115921,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_ma_creep_arrhenius_ratio",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 Lectures 28-29, creep",
+    "reason": "Creep-rate ratio exp(-(Q/R)(1/900-1/1000)) with scaled Q/R=10000. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-10000*(1/900-1/1000)), digits: 16)",
+    "approx": 0.329192987807906,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_ma_hall_petch_yield",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 lectures on strengthening",
+    "reason": "Hall-Petch yield sigma0+k/sqrt(d)=50+300/sqrt(100)=80 in scaled units.",
+    "expr": "50+300/sqrt(100)",
+    "exact": "80"
+  },
+  {
+    "id": "eng39_ma_composite_longitudinal_modulus",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 lectures on composites",
+    "reason": "Longitudinal modulus Ef Vf+Em Vm=200*(3/5)+10*(2/5)=124 in scaled units.",
+    "expr": "200*(3/5)+10*(2/5)",
+    "exact": "124"
+  },
+  {
+    "id": "eng39_ma_composite_transverse_modulus",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 lectures on composites",
+    "reason": "Transverse modulus from 1/E=(3/5)/200+(2/5)/10=43/1000, so E=1000/43.",
+    "expr": "1/((3/5)/200+(2/5)/10)",
+    "exact": "1000/43"
+  },
+  {
+    "id": "eng39_ma_beam_shear_stress",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 Lecture 3, deformation under force",
+    "reason": "Beam shear stress VQ/(I b)=(90*40)/(800*3)=3/2 in scaled units.",
+    "expr": "(90*40)/(800*3)",
+    "exact": "3/2"
+  },
+  {
+    "id": "eng39_ma_resilience_modulus",
+    "source": "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 3.032 lectures on elastic deformation",
+    "reason": "Resilience sigma_y^2/(2E)=300^2/(2*200000)=9/40 in scaled units.",
+    "expr": "300^2/(2*200000)",
+    "exact": "9/40"
+  },
+  {
+    "id": "eng39_ht_plane_conduction_kw",
+    "source": "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 3.185 Sec. 3.2, multilayer wall conduction",
+    "reason": "Plane conduction kA dT/(L*1000) in kW: 50*(1/2)*40/((1/10)*1000)=10.",
+    "expr": "50*(1/2)*40/((1/10)*1000)",
+    "exact": "10"
+  },
+  {
+    "id": "eng39_ht_conduction_resistance",
+    "source": "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 3.185 Sec. 3, heat conduction",
+    "reason": "Conduction resistance L/(kA)=(1/5)/(2*5)=1/50.",
+    "expr": "(1/5)/(2*5)",
+    "exact": "1/50"
+  },
+  {
+    "id": "eng39_ht_series_resistance",
+    "source": "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 3.185 Sec. 3.2, multilayer wall",
+    "reason": "Series resistances 1/20+1/30+1/60 sum to 1/10.",
+    "expr": "1/20+1/30+1/60",
+    "exact": "1/10"
+  },
+  {
+    "id": "eng39_ht_parallel_resistance",
+    "source": "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 3.185 Sec. 3, thermal resistance",
+    "reason": "Parallel resistance 1/(20+30)=1/50 from conductances 20 and 30.",
+    "expr": "1/(20+30)",
+    "exact": "1/50"
+  },
+  {
+    "id": "eng39_ht_convection_rate",
+    "source": "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 3.185 Sec. 5.2, Nusselt and heat-transfer coefficients",
+    "reason": "Newton cooling hA dT=25*2*30=1500 in scaled units.",
+    "expr": "25*2*30",
+    "exact": "1500"
+  },
+  {
+    "id": "eng39_ht_fin_efficiency",
+    "source": "https://ahtt.mit.edu/table-of-contents/",
+    "reference": "A Heat Transfer Textbook Ch. 4, fin design",
+    "reason": "Straight-fin efficiency tanh(mL)/(mL) with mL=3/2. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(tanh(3/2)/(3/2), digits: 16)",
+    "approx": 0.603432169096578,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_ht_radiation_scaled",
+    "source": "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 3.185 Sec. 3.10, radiation",
+    "reason": "Scaled radiation eps*sigma*A*T^4/100000 with eps=4/5,sigma=567/10^10,A=2,T=1000 gives 4536/5000=567/625.",
+    "expr": "(4/5)*(567/10000000000)*2*1000^4/100000",
+    "exact": "567/625"
+  },
+  {
+    "id": "eng39_ht_wien_peak_wavelength",
+    "source": "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 3.185 Sec. 3.10, radiation",
+    "reason": "Wien peak 2898/T micrometres at T=966 K is 3.",
+    "expr": "2898/966",
+    "exact": "3"
+  },
+  {
+    "id": "eng39_ht_lmtd_scaled",
+    "source": "https://ahtt.mit.edu/table-of-contents/",
+    "reference": "A Heat Transfer Textbook, heat exchangers",
+    "reason": "Scaled LMTD ((80-40)/ln(80/40))/100 = 40/(100 ln 2). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(40/(100*log(2)), digits: 16)",
+    "approx": 0.577078016355585,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_ht_ntu",
+    "source": "https://ahtt.mit.edu/table-of-contents/",
+    "reference": "A Heat Transfer Textbook, heat exchangers",
+    "reason": "NTU=UA/Cmin=600/240=5/2.",
+    "expr": "600/240",
+    "exact": "5/2"
+  },
+  {
+    "id": "eng39_ht_effectiveness_cr0",
+    "source": "https://ahtt.mit.edu/table-of-contents/",
+    "reference": "A Heat Transfer Textbook, heat exchangers",
+    "reason": "Effectiveness at Cr=0 is 1-exp(-NTU) with NTU=3. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1-exp(-3), digits: 16)",
+    "approx": 0.950212931632136,
+    "atol": 1e-14
+  },
+  {
+    "id": "eng39_ht_lumped_time_constant",
+    "source": "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 3.185 Sec. 3.4, Newtonian cooling",
+    "reason": "Lumped time constant rho V c/(hA)=8000*(1/1000)*500/(10*(1/10))=4000 seconds.",
+    "expr": "8000*(1/1000)*500/(10*(1/10))",
+    "exact": "4000"
+  },
+  {
+    "id": "eng39_ht_biot_number",
+    "source": "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 3.185 Sec. 3.4, Newtonian cooling",
+    "reason": "Biot number h Lc/k=50*(1/20)/5=1/2.",
+    "expr": "50*(1/20)/5",
+    "exact": "1/2"
+  },
+  {
+    "id": "eng39_ht_fourier_number",
+    "source": "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 3.185 Sec. 3.3, transient conduction",
+    "reason": "Fourier number alpha t/L^2=(1/100000)*250/(1/100)=1/4.",
+    "expr": "(1/100000)*250/(1/100)",
+    "exact": "1/4"
+  },
+  {
+    "id": "eng39_ht_cylindrical_conduction_scaled",
+    "source": "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 3.185 Sec. 3, heat conduction",
+    "reason": "Scaled cylindrical conduction 2 pi k L dT/ln(r2/r1) with k L dT=1/2 and radius ratio 3 is pi/ln 3. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(pi/log(3), digits: 16)",
+    "approx": 2.859600867380127,
+    "atol": 1e-14
+  }
+]

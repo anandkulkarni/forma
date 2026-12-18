@@ -1,0 +1,620 @@
+[
+  {
+    "id": "eec_delta_to_wye_resistance",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l3/",
+    "reference": "MIT 6.002 Lecture 3, network equivalents",
+    "reason": "Balanced delta arms 9 ohm convert to Y arms 9/3 ohm.",
+    "expr": "9/3",
+    "exact": "3"
+  },
+  {
+    "id": "eec_wye_to_delta_resistance",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l3/",
+    "reference": "MIT 6.002 Lecture 3, network equivalents",
+    "reason": "Balanced Y arms 4 ohm convert to delta arms 3*4 ohm.",
+    "expr": "3*4",
+    "exact": "12"
+  },
+  {
+    "id": "eec_parallel_conductance_equivalent",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l3/",
+    "reference": "MIT 6.002 Lecture 3, parallel resistance",
+    "reason": "Conductances 1/6+1/3+1/2 sum to 1 S, so equivalent resistance is 1 ohm.",
+    "expr": "1/(1/6+1/3+1/2)",
+    "exact": "1"
+  },
+  {
+    "id": "eec_current_divider_opposite_branch",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l3/",
+    "reference": "MIT 6.002 Lecture 3, current division",
+    "reason": "For 6 A splitting between 2 and 4 ohm, the 4-ohm branch gets 6*2/(2+4) A.",
+    "expr": "6*2/(2+4)",
+    "exact": "2"
+  },
+  {
+    "id": "eec_superposition_voltage_sum",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l3/",
+    "reference": "MIT 6.002 Lecture 3, superposition",
+    "reason": "Independent-source contributions 7/2 V and -3/2 V add linearly.",
+    "expr": "7/2-3/2",
+    "exact": "2"
+  },
+  {
+    "id": "eec_dependent_source_node_voltage",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l3/",
+    "reference": "MIT 6.002 Lecture 3, node analysis",
+    "reason": "Solving nodal equations 3v1-v2=12 and -v1+2v2=3 gives v1=27/5 V.",
+    "expr": "linearSolve([[3,-1],[-1,2]],[12,3]).solution[1]",
+    "exact": "27/5"
+  },
+  {
+    "id": "eec_balanced_bridge_detector_voltage",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l3/",
+    "reference": "MIT 6.002 Lecture 3, voltage division",
+    "reason": "Equal divider ratios 2/(2+4) and 3/(3+6) make detector voltage zero for a 12 V bridge.",
+    "expr": "12*(2/(2+4)-3/(3+6))",
+    "exact": "0"
+  },
+  {
+    "id": "eec_series_capacitor_equivalent",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l13/",
+    "reference": "MIT 6.002 Lecture 13, capacitor networks",
+    "reason": "Series reciprocals 1/6+1/3=1/2 per microfarad, hence 2 microfarads.",
+    "expr": "1/(1/6+1/3)",
+    "exact": "2"
+  },
+  {
+    "id": "eec_parallel_inductor_equivalent",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l13/",
+    "reference": "MIT 6.002 Lecture 13, inductor networks",
+    "reason": "Parallel reciprocals 1/12+1/6=1/4 per henry, hence 4 H.",
+    "expr": "1/(1/12+1/6)",
+    "exact": "4"
+  },
+  {
+    "id": "eec_capacitor_stored_energy",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l13/",
+    "reference": "MIT 6.002 Lecture 13, capacitor energy",
+    "reason": "Energy (1/2)CV^2 with C=1/500 F and V=20 V is 2/5 J.",
+    "expr": "(1/2)*(1/500)*20^2",
+    "exact": "2/5"
+  },
+  {
+    "id": "eec_inductor_stored_energy",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l13/",
+    "reference": "MIT 6.002 Lecture 13, inductor energy",
+    "reason": "Energy (1/2)LI^2 with L=3/10 H and I=4 A is 12/5 J.",
+    "expr": "(1/2)*(3/10)*4^2",
+    "exact": "12/5"
+  },
+  {
+    "id": "eec_rc_charge_one_time_constant",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l13/",
+    "reference": "MIT 6.002 Lecture 13, RC transient",
+    "reason": "Charging toward 10 V gives 10(1-e^-1) V after one time constant.",
+    "expr": "numeric(10*(1-exp(-1)), digits: 16)",
+    "approx": 6.321205588285577,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_rl_current_two_time_constants",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l13/",
+    "reference": "MIT 6.002 Lecture 13, RL transient",
+    "reason": "Current rising toward 5 A gives 5(1-e^-2) A after two time constants.",
+    "expr": "numeric(5*(1-exp(-2)), digits: 16)",
+    "approx": 4.323323583816936,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_series_rlc_neper_frequency",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l13/",
+    "reference": "MIT 6.002 second-order circuits, damping",
+    "reason": "Alpha=R/(2L)=24/(2*3)=4 nepers per second.",
+    "expr": "24/(2*3)",
+    "exact": "4"
+  },
+  {
+    "id": "eec_phasor_average_power_phase",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l3/",
+    "reference": "MIT 6.002 sinusoidal steady state, average power",
+    "reason": "P=(1/2)(10)(4)cos(pi/3)=10 W.",
+    "expr": "simplify((1/2)*10*4*cos(pi/3))",
+    "exact": "10"
+  },
+  {
+    "id": "eec_fourier_rect_real_part",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 16, Fourier transform",
+    "reason": "Real part of transform of unit pulse on [-1,1] at omega=3 is integral cos(3t)=2sin(3)/3.",
+    "expr": "numeric(2*sin(3)/3, digits: 16)",
+    "approx": 0.094080005373245,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_fourier_rect_imag_part",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 16, Fourier transform",
+    "reason": "Odd sine integrand over symmetric pulse integrates to zero imaginary part.",
+    "expr": "numeric(integrate(-sin(3*t), t, -1, 1), digits: 16)",
+    "approx": 0,
+    "atol": 1e-14,
+    "setup": "symbol t: Real"
+  },
+  {
+    "id": "eec_fourier_exponential_magnitude_squared",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 16, exponential transform",
+    "reason": "For e^-2t u(t), |X(j4)|^2=1/(2^2+4^2)=1/20.",
+    "expr": "1/(2^2+4^2)",
+    "exact": "1/20"
+  },
+  {
+    "id": "eec_fourier_exponential_phase",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 16, exponential transform",
+    "reason": "Phase of 1/(2+4j) is atan(-4/2).",
+    "expr": "numeric(atan(-2), digits: 16)",
+    "approx": -1.10714871779409,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_fourier_parseval_exponential_energy",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 16, Parseval relation",
+    "reason": "Energy integral_0^infty e^-4t dt equals 1/4 by the exponential integral.",
+    "expr": "1/4",
+    "exact": "1/4"
+  },
+  {
+    "id": "eec_fourier_series_complex_coefficient_magnitude",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 15, Fourier series",
+    "reason": "For e^(j3t) represented on its period, the third complex coefficient has unit magnitude; encoded by cos^2+sin^2 at a phase.",
+    "expr": "numeric(sqrt(cos(3/7)^2+sin(3/7)^2), digits: 16)",
+    "approx": 1,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_dtft_geometric_magnitude_squared",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 18, DTFT",
+    "reason": "For (1/2)^n u[n] at Omega=pi/2, |X|^2=1/(1+1/4)=4/5.",
+    "expr": "1/(1+(1/2)^2)",
+    "exact": "4/5"
+  },
+  {
+    "id": "eec_dft_alternating_bin_ramp",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 18, DFT",
+    "reason": "DFT bin 2 of [1,2,3,4] is 1-2+3-4=-2.",
+    "expr": "1-2+3-4",
+    "exact": "-2"
+  },
+  {
+    "id": "eec_dft_parseval_energy_ramp",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 18, DFT Parseval",
+    "reason": "Time energy 1+4+9+16=30 equals frequency energy divided by N.",
+    "expr": "1^2+2^2+3^2+4^2",
+    "exact": "30"
+  },
+  {
+    "id": "eec_fourier_convolution_dc_product",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 16, convolution property",
+    "reason": "DC values multiply under convolution: pulse areas 2 and 3 give DC 6.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "eec_fourier_modulation_sideband_amplitude",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 23, modulation",
+    "reason": "Multiplying amplitude 6 by cosine splits into sidebands of amplitude 3.",
+    "expr": "6/2",
+    "exact": "3"
+  },
+  {
+    "id": "eec_fourier_time_scaling_dc",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 16, time scaling",
+    "reason": "Compressing x(2t) halves DC area from 8 to 4.",
+    "expr": "8/2",
+    "exact": "4"
+  },
+  {
+    "id": "eec_fourier_derivative_magnitude_factor",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 16, differentiation property",
+    "reason": "Differentiation multiplies magnitude at omega=5 by |j5|=5.",
+    "expr": "abs(5)",
+    "exact": "5"
+  },
+  {
+    "id": "eec_fourier_rect_first_null_frequency",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 16, rectangular pulse transform",
+    "reason": "Pulse half-width 1/4 has first transform null at omega=pi/(1/4)=4pi; ratio to pi is 4.",
+    "expr": "(pi/(1/4))/pi",
+    "exact": "4"
+  },
+  {
+    "id": "eec_fourier_triangle_transform_dc",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 16, Fourier transform",
+    "reason": "Triangle base 4 and height 3 has area/DC value 6.",
+    "expr": "(4*3)/2",
+    "exact": "6"
+  },
+  {
+    "id": "eec_laplace_t_exp_transform_value",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 6, Laplace transform",
+    "reason": "L{t e^-2t}=1/(s+2)^2, at s=1 gives 1/9.",
+    "expr": "1/(1+2)^2",
+    "exact": "1/9"
+  },
+  {
+    "id": "eec_laplace_sine_transform_value",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 6, Laplace pairs",
+    "reason": "L{sin(3t)}=3/(s^2+9), at s=4 gives 3/25.",
+    "expr": "3/(4^2+3^2)",
+    "exact": "3/25"
+  },
+  {
+    "id": "eec_laplace_cosine_transform_value",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 6, Laplace pairs",
+    "reason": "L{cos(3t)}=s/(s^2+9), at s=4 gives 4/25.",
+    "expr": "4/(4^2+3^2)",
+    "exact": "4/25"
+  },
+  {
+    "id": "eec_laplace_damped_sine_value",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 6, frequency shift",
+    "reason": "L{e^-t sin(2t)}=2/((s+1)^2+4), at s=1 gives 1/4.",
+    "expr": "2/((1+1)^2+2^2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "eec_laplace_partial_fraction_residue",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 6, partial fractions",
+    "reason": "Residue of (s+3)/((s+1)(s+2)) at s=-1 is (2)/(1)=2.",
+    "expr": "(-1+3)/((-1)+2)",
+    "exact": "2"
+  },
+  {
+    "id": "eec_laplace_initial_value_limit",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 6, initial value theorem",
+    "reason": "For F(s)=(2s+1)/(s+3), limit sF(s) as s grows is 2.",
+    "expr": "2/1",
+    "exact": "2"
+  },
+  {
+    "id": "eec_laplace_final_value_step_system",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 6, final value theorem",
+    "reason": "Step response of 6/(s+2) settles to DC gain 3.",
+    "expr": "6/2",
+    "exact": "3"
+  },
+  {
+    "id": "eec_laplace_pole_real_part_quadratic",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 21, second-order systems",
+    "reason": "Poles of s^2+6s+25 have real part -6/2=-3.",
+    "expr": "-6/2",
+    "exact": "-3"
+  },
+  {
+    "id": "eec_laplace_pole_imag_part_quadratic",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 21, second-order systems",
+    "reason": "Discriminant gives imaginary part sqrt(25-9)=4.",
+    "expr": "sqrt(25-3^2)",
+    "exact": "4"
+  },
+  {
+    "id": "eec_laplace_convolution_exp_value",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 8, convolution",
+    "reason": "Convolution e^-t*u(t) with itself at t=2 is 2e^-2.",
+    "expr": "numeric(2*exp(-2), digits: 16)",
+    "approx": 0.270670566473225,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_laplace_second_order_step_value",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 21, second-order step response",
+    "reason": "Critically damped step response 1-(1+2t)e^-2t at t=1/2 is 1-2/e.",
+    "expr": "numeric(1-2*exp(-1), digits: 16)",
+    "approx": 0.264241117657115,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_laplace_impulse_area_dc_gain",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 6, transfer functions",
+    "reason": "Impulse-response area equals H(0)=8/4=2.",
+    "expr": "8/4",
+    "exact": "2"
+  },
+  {
+    "id": "eec_laplace_transfer_zero_location",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 6, poles and zeros",
+    "reason": "Numerator s-5 vanishes at s=5.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "eec_laplace_roc_rightmost_pole",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 6, region of convergence",
+    "reason": "Causal ROC begins right of rightmost pole among -4 and -1, boundary -1.",
+    "expr": "-1",
+    "exact": "-1"
+  },
+  {
+    "id": "eec_laplace_inverse_exp_at_log2",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Lecture 6, inverse Laplace",
+    "reason": "Inverse of 1/(s+2) at t=ln2 is e^-2ln2=1/4.",
+    "expr": "simplify(exp(-2*log(2)))",
+    "exact": "1/4"
+  },
+  {
+    "id": "eec_sampling_nyquist_rate_bandwidth",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 21, sampling theorem",
+    "reason": "Bandwidth 12 kHz requires Nyquist rate 24 kHz.",
+    "expr": "2*12",
+    "exact": "24"
+  },
+  {
+    "id": "eec_sampling_alias_near_rate",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 21, aliasing",
+    "reason": "47 kHz sampled at 48 kHz aliases to |47-48|=1 kHz.",
+    "expr": "abs(47-48)",
+    "exact": "1"
+  },
+  {
+    "id": "eec_sampling_alias_second_fold",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 21, aliasing",
+    "reason": "75 kHz sampled at 48 kHz folds to |75-96|=21 kHz.",
+    "expr": "abs(75-2*48)",
+    "exact": "21"
+  },
+  {
+    "id": "eec_sampling_quantization_levels_12bit",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 22, quantization",
+    "reason": "12 bits provide 2^12=4096 levels.",
+    "expr": "2^12",
+    "exact": "4096"
+  },
+  {
+    "id": "eec_sampling_quantization_step_range",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 22, quantization",
+    "reason": "Range 8 V over 256 intervals gives step 1/32 V.",
+    "expr": "8/256",
+    "exact": "1/32"
+  },
+  {
+    "id": "eec_sampling_quantization_max_error",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 22, quantization",
+    "reason": "Maximum rounding error is half step: (1/32)/2=1/64 V.",
+    "expr": "(1/32)/2",
+    "exact": "1/64"
+  },
+  {
+    "id": "eec_sampling_sqnr_db_12bit",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 22, quantization noise",
+    "reason": "Full-scale sine SQNR approx 6.02*12+1.76 dB.",
+    "expr": "numeric(6.02*12+1.76, digits: 16)",
+    "approx": 74.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_sampling_bit_rate_stereo",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 22, bit rate",
+    "reason": "48 kHz, 16 bits, 2 channels gives 1536 kbit/s.",
+    "expr": "48*16*2",
+    "exact": "1536"
+  },
+  {
+    "id": "eec_sampling_oversampling_ratio",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 21, oversampling",
+    "reason": "192 kHz versus 24 kHz Nyquist rate is ratio 8.",
+    "expr": "192/24",
+    "exact": "8"
+  },
+  {
+    "id": "eec_sampling_sinc_reconstruction_midpoint",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 21, sinc reconstruction",
+    "reason": "Normalized sinc at half-sample offset sin(pi/2)/(pi/2)=2/pi.",
+    "expr": "numeric(2/pi, digits: 16)",
+    "approx": 0.636619772367581,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_sampling_sample_count_duration",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 21, sampling",
+    "reason": "2.5 s at 8000 samples/s contains 20000 samples.",
+    "expr": "(5/2)*8000",
+    "exact": "20000"
+  },
+  {
+    "id": "eec_sampling_angular_frequency_mapping",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 21, frequency mapping",
+    "reason": "Omega=omega*T=(pi/3)*(1/2)=pi/6 rad/sample.",
+    "expr": "numeric(pi/6, digits: 16)",
+    "approx": 0.523598775598299,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_sampling_guard_band_width",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 21, anti-alias filtering",
+    "reason": "With fs=100 and bandwidth 40, guard band fs/2-B=10.",
+    "expr": "100/2-40",
+    "exact": "10"
+  },
+  {
+    "id": "eec_sampling_decimation_output_rate",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 21, decimation",
+    "reason": "Decimating 96 kHz by 4 gives 24 kHz.",
+    "expr": "96/4",
+    "exact": "24"
+  },
+  {
+    "id": "eec_sampling_interpolation_output_rate",
+    "source": "https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/12e6e5d7567fca2e993ef8563fef5a60_MIT6_003F11_lec21.pdf",
+    "reference": "MIT 6.003 Lecture 21, interpolation",
+    "reason": "Interpolating 12 kHz by 5 gives 60 kHz.",
+    "expr": "12*5",
+    "exact": "60"
+  },
+  {
+    "id": "eec_filter_butterworth_order2_ratio2",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT RES.6-007 Lecture 24, Butterworth filters",
+    "reason": "Order-2 magnitude at omega=2wc is 1/sqrt(1+2^4)=1/sqrt17.",
+    "expr": "numeric(1/sqrt(17), digits: 16)",
+    "approx": 0.242535625036333,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_filter_butterworth_order4_ratio2",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT RES.6-007 Lecture 24, Butterworth filters",
+    "reason": "Order-4 magnitude at omega=2wc is 1/sqrt(1+2^8)=1/sqrt257.",
+    "expr": "numeric(1/sqrt(257), digits: 16)",
+    "approx": 0.062378286155181,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_filter_cutoff_gain_db",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT RES.6-007 Lecture 24, Butterworth cutoff",
+    "reason": "Half-power gain in dB is 10log10(1/2).",
+    "expr": "numeric(10*log(1/2)/log(10), digits: 16)",
+    "approx": -3.010299956639812,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_filter_rolloff_db_per_decade_order3",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT RES.6-007 Lecture 24, Butterworth rolloff",
+    "reason": "Third-order lowpass rolls off at 60 dB/decade.",
+    "expr": "3*20",
+    "exact": "60"
+  },
+  {
+    "id": "eec_filter_bilinear_pole_mapping",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT RES.6-007 Lecture 24, bilinear transform",
+    "reason": "Bilinear map z=(1+sT/2)/(1-sT/2), s=-2,T=1 gives z=0.",
+    "expr": "(1+(-2)/2)/(1-(-2)/2)",
+    "exact": "0"
+  },
+  {
+    "id": "eec_filter_impulse_invariance_pole",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT RES.6-007 Lecture 24, impulse invariance",
+    "reason": "Continuous pole -3 with T=1/2 maps to z=e^-3/2.",
+    "expr": "numeric(exp(-3/2), digits: 16)",
+    "approx": 0.22313016014843,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_filter_fir_linear_phase_delay",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT RES.6-007 Lecture 12, FIR filters",
+    "reason": "Symmetric length-9 FIR delay is (9-1)/2=4 samples.",
+    "expr": "(9-1)/2",
+    "exact": "4"
+  },
+  {
+    "id": "eec_filter_group_delay_phase_slope",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT RES.6-007 Lecture 12, group delay",
+    "reason": "Phase slope -7/2 gives group delay 7/2 samples.",
+    "expr": "7/2",
+    "exact": "7/2"
+  },
+  {
+    "id": "eec_filter_notch_zero_angle",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT RES.6-007 Lecture 12, notch filters",
+    "reason": "Zeros e^{+-j pi/3} have angle pi/3.",
+    "expr": "numeric(pi/3, digits: 16)",
+    "approx": 1.047197551196598,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_filter_comb_first_null_spacing",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT RES.6-007 Lecture 12, comb filters",
+    "reason": "Delay-8 comb null spacing is 2pi/8; normalized by pi gives 1/4.",
+    "expr": "(2*pi/8)/pi",
+    "exact": "1/4"
+  },
+  {
+    "id": "eec_filter_moving_average_zero_angle",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT RES.6-007 Lecture 12, moving-average filter",
+    "reason": "Length-5 moving average first zero is at 2pi/5; normalized by pi gives 2/5.",
+    "expr": "(2*pi/5)/pi",
+    "exact": "2/5"
+  },
+  {
+    "id": "eec_filter_resonant_peak_q",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT 6.003 Lecture 21, resonant filters",
+    "reason": "For Q=5, peak magnitude approx Q/sqrt(1-1/(4Q^2)).",
+    "expr": "numeric(5/sqrt(1-1/(4*25)), digits: 16)",
+    "approx": 5.02518907629606,
+    "atol": 1e-14
+  },
+  {
+    "id": "eec_filter_bandwidth_from_q",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT 6.003 Lecture 21, bandwidth",
+    "reason": "Bandwidth omega0/Q=1000/8=125 rad/s.",
+    "expr": "1000/8",
+    "exact": "125"
+  },
+  {
+    "id": "eec_filter_pole_radius_stability_margin",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT RES.6-007 Lecture 12, stability",
+    "reason": "Pole radius 4/5 leaves margin 1-4/5=1/5 to unit circle.",
+    "expr": "1-4/5",
+    "exact": "1/5"
+  },
+  {
+    "id": "eec_filter_fir_dc_gain_coefficients",
+    "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+    "reference": "MIT RES.6-007 Lecture 12, FIR frequency response",
+    "reason": "DC gain sums coefficients 1/4+1/2+1/4=1.",
+    "expr": "1/4+1/2+1/4",
+    "exact": "1"
+  }
+]

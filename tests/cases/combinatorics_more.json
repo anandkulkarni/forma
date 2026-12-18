@@ -1,0 +1,333 @@
+[
+  {
+    "id": "comb_stirling2_six_two",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/14.%20The%20Sieve%20Formula/The%20Sieve%20Formula.pdf",
+    "reference": "MIT 18.211 Lecture 14, Proposition 4",
+    "reason": "S(6,2)=(2^6-2)/2 by inclusion-exclusion over the two blocks.",
+    "expr": "(2^6-2)/2",
+    "exact": "31"
+  },
+  {
+    "id": "comb_stirling2_six_three",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/14.%20The%20Sieve%20Formula/The%20Sieve%20Formula.pdf",
+    "reference": "MIT 18.211 Lecture 14, Proposition 4",
+    "reason": "S(6,3)=(3^6-3*2^6+3)/3! by the sieve formula.",
+    "expr": "(3^6-3*2^6+3)/6",
+    "exact": "90"
+  },
+  {
+    "id": "comb_stirling2_seven_three",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/14.%20The%20Sieve%20Formula/The%20Sieve%20Formula.pdf",
+    "reference": "MIT 18.211 Lecture 14, Proposition 4",
+    "reason": "S(7,3)=(3^7-3*2^7+3)/3! by the sieve formula.",
+    "expr": "(3^7-3*2^7+3)/6",
+    "exact": "301"
+  },
+  {
+    "id": "comb_stirling2_eight_four",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/14.%20The%20Sieve%20Formula/The%20Sieve%20Formula.pdf",
+    "reference": "MIT 18.211 Lecture 14, Proposition 4",
+    "reason": "S(8,4)=(4^8-4*3^8+6*2^8-4)/4! by the sieve formula.",
+    "expr": "(4^8-4*3^8+6*2^8-4)/24",
+    "exact": "1701"
+  },
+  {
+    "id": "comb_stirling2_recurrence_seven_four",
+    "source": "https://math.mit.edu/~rstan/pubs/pubfiles/79.pdf",
+    "reference": "Stanley, Algebraic Enumeration, Section 9, eq. (9.1)",
+    "reason": "Recurrence S(7,4)=4*S(6,4)+S(6,3)=4*65+90.",
+    "expr": "4*65+90",
+    "exact": "350"
+  },
+  {
+    "id": "comb_surjections_six_to_three",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/14.%20The%20Sieve%20Formula/The%20Sieve%20Formula.pdf",
+    "reference": "MIT 18.211 Lecture 14, proof of Proposition 4",
+    "reason": "Surjections [6]->[3] number 3!*S(6,3)=6*90; equivalently inclusion-exclusion.",
+    "expr": "3^6-3*2^6+3",
+    "exact": "540"
+  },
+  {
+    "id": "comb_stirling1_six_two",
+    "source": "https://math.mit.edu/~rstan/pubs/pubfiles/79.pdf",
+    "reference": "Stanley, Algebraic Enumeration, Section 2, Theorem 2.1",
+    "reason": "c(6,2) is the x^2 coefficient of x(x+1)...(x+5), extracted by the second derivative at 0 over 2!.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x*(x+1)*(x+2)*(x+3)*(x+4)*(x+5),x,2),x=0)/2",
+    "exact": "274"
+  },
+  {
+    "id": "comb_stirling1_seven_three",
+    "source": "https://math.mit.edu/~rstan/pubs/pubfiles/79.pdf",
+    "reference": "Stanley, Algebraic Enumeration, Section 2, Theorem 2.1",
+    "reason": "c(7,3) is the x^3 coefficient of the rising factorial x(x+1)...(x+6).",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x*(x+1)*(x+2)*(x+3)*(x+4)*(x+5)*(x+6),x,3),x=0)/6",
+    "exact": "1624"
+  },
+  {
+    "id": "comb_stirling1_signed_six_three",
+    "source": "https://math.mit.edu/~rstan/pubs/pubfiles/79.pdf",
+    "reference": "Stanley, Algebraic Enumeration, Section 2",
+    "reason": "Signed s(6,3)=(-1)^(6-3)c(6,3)=-225, from the x^3 coefficient of x(x-1)...(x-5).",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x*(x-1)*(x-2)*(x-3)*(x-4)*(x-5),x,3),x=0)/6",
+    "exact": "-225"
+  },
+  {
+    "id": "comb_stirling1_row_sum_six",
+    "source": "https://math.mit.edu/~rstan/pubs/pubfiles/79.pdf",
+    "reference": "Stanley, Algebraic Enumeration, Section 2",
+    "reason": "Row sum of c(6,k) is 6!, since every permutation has some cycle count.",
+    "expr": "120+274+225+85+15+1",
+    "exact": "720"
+  },
+  {
+    "id": "comb_bell_five_row_sum",
+    "source": "https://math.mit.edu/~rstan/pubs/pubfiles/79.pdf",
+    "reference": "Stanley, Algebraic Enumeration, Section 9",
+    "reason": "B5=S(5,1)+...+S(5,5)=1+15+25+10+1.",
+    "expr": "1+15+25+10+1",
+    "exact": "52"
+  },
+  {
+    "id": "comb_bell_six_row_sum",
+    "source": "https://math.mit.edu/~rstan/pubs/pubfiles/79.pdf",
+    "reference": "Stanley, Algebraic Enumeration, Section 9",
+    "reason": "B6 is the sixth Stirling row sum 1+31+90+65+15+1.",
+    "expr": "1+31+90+65+15+1",
+    "exact": "203"
+  },
+  {
+    "id": "comb_bell_seven_recurrence",
+    "source": "https://math.mit.edu/~rstan/pubs/pubfiles/79.pdf",
+    "reference": "Stanley, Algebraic Enumeration, Section 9",
+    "reason": "Bell recurrence B7=sum C(6,k)B_k with B=(1,1,2,5,15,52,203).",
+    "expr": "1+6*1+15*2+20*5+15*15+6*52+203",
+    "exact": "877"
+  },
+  {
+    "id": "comb_bell_eight_row_sum",
+    "source": "https://math.mit.edu/~rstan/pubs/pubfiles/79.pdf",
+    "reference": "Stanley, Algebraic Enumeration, Section 9",
+    "reason": "B8 is the eighth Stirling row sum.",
+    "expr": "1+127+966+1701+1050+266+28+1",
+    "exact": "4140"
+  },
+  {
+    "id": "comb_catalan_seven_closed_form",
+    "source": "https://ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/fb007b3a68f3519c1c4d7bbb5c27723a_MIT18_212S19_lec2.pdf",
+    "reference": "MIT 18.212 Lecture 2, Theorem 4",
+    "reason": "C7=C(14,7)/8.",
+    "expr": "product(i in 8..14,i)/product(i in 1..7,i)/8",
+    "exact": "429"
+  },
+  {
+    "id": "comb_catalan_eight_closed_form",
+    "source": "https://ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/fb007b3a68f3519c1c4d7bbb5c27723a_MIT18_212S19_lec2.pdf",
+    "reference": "MIT 18.212 Lecture 2, Theorem 4",
+    "reason": "C8=C(16,8)/9.",
+    "expr": "product(i in 9..16,i)/product(i in 1..8,i)/9",
+    "exact": "1430"
+  },
+  {
+    "id": "comb_catalan_convolution_six",
+    "source": "https://ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/fb007b3a68f3519c1c4d7bbb5c27723a_MIT18_212S19_lec2.pdf",
+    "reference": "MIT 18.212 Lecture 2, Catalan recurrence",
+    "reason": "C6=sum_{i=0}^5 C_i C_{5-i} with C=(1,1,2,5,14,42).",
+    "expr": "42+14+10+10+14+42",
+    "exact": "132"
+  },
+  {
+    "id": "comb_ballot_five_three",
+    "source": "https://ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/fb007b3a68f3519c1c4d7bbb5c27723a_MIT18_212S19_lec2.pdf",
+    "reference": "MIT 18.212 Lecture 2, reflection principle",
+    "reason": "Ballot count ((5-3)/(5+3))*C(8,5)=14 paths staying positive.",
+    "expr": "(5-3)/(5+3)*(product(i in 6..8,i)/product(i in 1..3,i))",
+    "exact": "14"
+  },
+  {
+    "id": "comb_narayana_six_three",
+    "source": "https://ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/fb007b3a68f3519c1c4d7bbb5c27723a_MIT18_212S19_lec2.pdf",
+    "reference": "MIT 18.212 Lecture 2, Theorem 4",
+    "reason": "Narayana N(6,3)=(1/6)C(6,3)C(6,2)=20*15/6.",
+    "expr": "(20*15)/6",
+    "exact": "50"
+  },
+  {
+    "id": "comb_catalan_generating_value",
+    "source": "https://ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/fb007b3a68f3519c1c4d7bbb5c27723a_MIT18_212S19_lec2.pdf",
+    "reference": "MIT 18.212 Lecture 2, Catalan generating function",
+    "reason": "At x=3/16, (1-sqrt(1-4x))/(2x)=(1-1/2)/(3/8)=4/3.",
+    "expr": "(1-sqrt(1-4*(3/16)))/(2*(3/16))",
+    "exact": "4/3"
+  },
+  {
+    "id": "comb_partition_seven_pentagonal",
+    "source": "https://ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/a01850ea8d13145b190c70cc02976f57_MIT18_212S19_lec21.pdf",
+    "reference": "MIT 18.212 Lecture 21, Theorem 1 (Euler pentagonal)",
+    "reason": "Pentagonal recurrence p(7)=p(6)+p(5)-p(2)-p(0)=11+7-2-1.",
+    "expr": "11+7-2-1",
+    "exact": "15"
+  },
+  {
+    "id": "comb_partition_ten_pentagonal",
+    "source": "https://ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/a01850ea8d13145b190c70cc02976f57_MIT18_212S19_lec21.pdf",
+    "reference": "MIT 18.212 Lecture 21, Theorem 1 (Euler pentagonal)",
+    "reason": "p(10)=p(9)+p(8)-p(5)-p(3)=30+22-7-3.",
+    "expr": "30+22-7-3",
+    "exact": "42"
+  },
+  {
+    "id": "comb_partition_odd_distinct_five",
+    "source": "https://www.ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/0ec992078020a29eedabe02866230a5e_MIT18_212S19_lec20.pdf",
+    "reference": "MIT 18.212 Lecture 20, Theorem 194 (Euler)",
+    "reason": "Odd-part partitions of 5 are 5, 3+1+1, 1+1+1+1+1: three, matching distinct parts, whose generating product coefficient is extracted here.",
+    "expr": "subst(diff((1+x)*(1+x^2)*(1+x^3)*(1+x^4)*(1+x^5),x,5),x=0)/120",
+    "exact": "3",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "comb_partition_distinct_eight",
+    "source": "https://www.ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/0ec992078020a29eedabe02866230a5e_MIT18_212S19_lec20.pdf",
+    "reference": "MIT 18.212 Lecture 20, Definition 193",
+    "reason": "Distinct partitions of 8: 8,7+1,6+2,5+3,5+2+1,4+3+1; extracted as the x^8 coefficient of the distinct-parts product.",
+    "expr": "subst(diff((1+x)*(1+x^2)*(1+x^3)*(1+x^4)*(1+x^5)*(1+x^6)*(1+x^7)*(1+x^8),x,8),x=0)/40320",
+    "exact": "6",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "comb_partition_exactly_three_parts_nine",
+    "source": "https://www.ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/0ec992078020a29eedabe02866230a5e_MIT18_212S19_lec20.pdf",
+    "reference": "MIT 18.212 Lecture 20, partition generating function",
+    "reason": "Exactly-three-parts generating function x^3/((1-x)(1-x^2)(1-x^3)); its x^9 coefficient is seven.",
+    "expr": "subst(diff(x^3/((1-x)*(1-x^2)*(1-x^3)),x,9),x=0)/362880",
+    "exact": "7",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "comb_partition_coins_one_two_three_ten",
+    "source": "https://www.ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/0ec992078020a29eedabe02866230a5e_MIT18_212S19_lec20.pdf",
+    "reference": "MIT 18.212 Lecture 20, partition generating function",
+    "reason": "Coefficient count: sum over c=0..3 of floor((10-3c)/2)+1 choices for 2s and 1s.",
+    "expr": "sum(c in 0..3, floor((10-3*c)/2)+1)",
+    "exact": "14"
+  },
+  {
+    "id": "comb_derangements_five",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/14.%20The%20Sieve%20Formula/The%20Sieve%20Formula.pdf",
+    "reference": "MIT 18.211 Lecture 14, Proposition 2",
+    "reason": "D5=120-120+60-20+5-1 by inclusion-exclusion.",
+    "expr": "120-120+60-20+5-1",
+    "exact": "44"
+  },
+  {
+    "id": "comb_derangements_six",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/14.%20The%20Sieve%20Formula/The%20Sieve%20Formula.pdf",
+    "reference": "MIT 18.211 Lecture 14, Proposition 2",
+    "reason": "D6=720-720+360-120+30-6+1.",
+    "expr": "720-720+360-120+30-6+1",
+    "exact": "265"
+  },
+  {
+    "id": "comb_derangements_seven_recurrence",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/14.%20The%20Sieve%20Formula/The%20Sieve%20Formula.pdf",
+    "reference": "MIT 18.211 Lecture 14, Proposition 2",
+    "reason": "Recurrence D7=6*(D6+D5)=6*(265+44).",
+    "expr": "6*(265+44)",
+    "exact": "1854"
+  },
+  {
+    "id": "comb_exactly_two_fixed_seven",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/14.%20The%20Sieve%20Formula/The%20Sieve%20Formula.pdf",
+    "reference": "MIT 18.211 Lecture 14, Proposition 2",
+    "reason": "Choose the 2 fixed points, derange the rest: C(7,2)*D5=21*44.",
+    "expr": "21*44",
+    "exact": "924"
+  },
+  {
+    "id": "comb_derangement_probability_six",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/14.%20The%20Sieve%20Formula/The%20Sieve%20Formula.pdf",
+    "reference": "MIT 18.211 Lecture 14, Remark 3",
+    "reason": "D6/6!=265/720=53/144.",
+    "expr": "265/720",
+    "exact": "53/144"
+  },
+  {
+    "id": "comb_multiples_two_three_five_hundred",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/14.%20The%20Sieve%20Formula/The%20Sieve%20Formula.pdf",
+    "reference": "MIT 18.211 Lecture 14, Theorem 1",
+    "reason": "Floors: 50+33+20-16-10-6+3.",
+    "expr": "floor(100/2)+floor(100/3)+floor(100/5)-floor(100/6)-floor(100/10)-floor(100/15)+floor(100/30)",
+    "exact": "74"
+  },
+  {
+    "id": "comb_surjections_seven_to_four",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/14.%20The%20Sieve%20Formula/The%20Sieve%20Formula.pdf",
+    "reference": "MIT 18.211 Lecture 14, Theorem 1",
+    "reason": "4^7-4*3^7+6*2^7-4 by excluding missed values.",
+    "expr": "4^7-4*3^7+6*2^7-4",
+    "exact": "8400"
+  },
+  {
+    "id": "comb_bounded_compositions_twelve",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/14.%20The%20Sieve%20Formula/The%20Sieve%20Formula.pdf",
+    "reference": "MIT 18.211 Lecture 14, Theorem 1",
+    "reason": "Solutions x1+x2+x3=12, each at most 5: C(14,2)-3*C(8,2)+3*C(2,2).",
+    "expr": "91-3*28+3*1",
+    "exact": "10"
+  },
+  {
+    "id": "comb_coprime_to_sixty",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/14.%20The%20Sieve%20Formula/The%20Sieve%20Formula.pdf",
+    "reference": "MIT 18.211 Lecture 14, Theorem 1",
+    "reason": "phi(60)=60(1-1/2)(1-1/3)(1-1/5) by inclusion-exclusion over primes 2,3,5.",
+    "expr": "60*(1-1/2)*(1-1/3)*(1-1/5)",
+    "exact": "16"
+  },
+  {
+    "id": "comb_gf_inverse_cube_coeff_five",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, generating functions",
+    "reason": "x^5 coefficient of 1/(1-x)^3 is C(7,2)=21, extracted by fifth derivative over 5!.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/(1-x)^3,x,5),x=0)/120",
+    "exact": "21"
+  },
+  {
+    "id": "comb_gf_trinomial_coeff_four",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, generating functions",
+    "reason": "x^4 coefficient of (1+x+x^2)^3 is 6 by convolution 3+2+1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((1+x+x^2)^3,x,4),x=0)/24",
+    "exact": "6"
+  },
+  {
+    "id": "comb_gf_coin_one_two_coeff_six",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, generating functions",
+    "reason": "x^6 coefficient of 1/((1-x)(1-x^2)) counts 0..3 twos: four ways.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/((1-x)*(1-x^2)),x,6),x=0)/720",
+    "exact": "4"
+  },
+  {
+    "id": "comb_gf_exp_two_coeff_five",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, generating functions",
+    "reason": "x^5 coefficient of exp(2x) is 2^5/5!=4/15.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(exp(2*x),x,5),x=0)/120",
+    "exact": "4/15"
+  },
+  {
+    "id": "comb_gf_fibonacci_coeff_six",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Section 4",
+    "reason": "x^6 coefficient of x/(1-x-x^2) is F6=8 in the Fibonacci generating function.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x/(1-x-x^2),x,6),x=0)/720",
+    "exact": "8"
+  }
+]

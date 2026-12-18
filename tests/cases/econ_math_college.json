@@ -1,0 +1,604 @@
+[
+  {
+    "id": "econ19_quasilinear_demand_x",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, utility maximization and MRS",
+    "reason": "For u=4*sqrt(x)+y with px=1/2 and py=1, tangency gives 2/sqrt(x)=1/2, hence sqrt(x)=4 and x=16.",
+    "expr": "(2/(1/2))^2",
+    "exact": "16"
+  },
+  {
+    "id": "econ19_quasilinear_residual_y",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, budget constraint",
+    "reason": "With income 50, px=1/2, x=16 and py=1, residual spending on y is 50-(1/2)*16=42.",
+    "expr": "50-(1/2)*16",
+    "exact": "42"
+  },
+  {
+    "id": "econ19_perfect_substitutes_corner_x",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, utility functions and choice",
+    "reason": "For u=3x+2y and equal prices 2, utility per dollar is higher for x, so income 60 is spent entirely on x=30.",
+    "expr": "60/2",
+    "exact": "30"
+  },
+  {
+    "id": "econ19_perfect_complements_x",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, indifference curves",
+    "reason": "For u=min(x/2,y), the optimum has x=2y. With px=3, py=4 and income 100, cost is 10y, so y=10 and x=20.",
+    "expr": "2*(100/(3*2+4))",
+    "exact": "20"
+  },
+  {
+    "id": "econ19_perfect_complements_y",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, indifference curves",
+    "reason": "For u=min(x/2,y), x=2y and the budget 3x+4y=100 becomes 10y=100, so y=10.",
+    "expr": "100/(3*2+4)",
+    "exact": "10"
+  },
+  {
+    "id": "econ19_ces_demand_x",
+    "source": "https://ocw.mit.edu/courses/14-04-intermediate-microeconomic-theory-fall-2020/mit14_04f20_exam3.pdf",
+    "reference": "MIT 14.04 Exam 3, Cobb-Douglas and demand systems",
+    "reason": "For CES utility (sqrt(x)+sqrt(y))^2, sigma=2. With px=4, py=1 and income 90, x=90*(1/16)/(1/4+1)=9/2.",
+    "expr": "90*(1/16)/((1/4)+1)",
+    "exact": "9/2"
+  },
+  {
+    "id": "econ19_ces_demand_y",
+    "source": "https://ocw.mit.edu/courses/14-04-intermediate-microeconomic-theory-fall-2020/mit14_04f20_exam3.pdf",
+    "reference": "MIT 14.04 Exam 3, Cobb-Douglas and demand systems",
+    "reason": "For the same CES case, y=90*1/(1/4+1)=72, and expenditure checks: 4*(9/2)+72=90.",
+    "expr": "90/(1/4+1)",
+    "exact": "72"
+  },
+  {
+    "id": "econ19_ces_indirect_utility",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, Cobb-Douglas and monotone transformations",
+    "reason": "At x=9/2 and y=72, CES utility is (sqrt(9/2)+sqrt(72))^2=(15/sqrt(2))^2=225/2.",
+    "expr": "simplify((sqrt(9/2)+sqrt(72))^2)",
+    "exact": "225/2"
+  },
+  {
+    "id": "econ19_cobb_douglas_expenditure",
+    "source": "https://ocw.mit.edu/courses/14-04-intermediate-microeconomic-theory-fall-2020/mit14_04f20_exam3.pdf",
+    "reference": "MIT 14.04 Exam 3, Question 3, indirect utility",
+    "reason": "For u=sqrt(xy), px=4, py=9 and target utility 10, minimum expenditure is 2*10*sqrt(4*9)=120.",
+    "expr": "2*10*sqrt(4*9)",
+    "exact": "120"
+  },
+  {
+    "id": "econ19_hicksian_demand_x",
+    "source": "https://ocw.mit.edu/courses/14-04-intermediate-microeconomic-theory-fall-2020/mit14_04f20_exam3.pdf",
+    "reference": "MIT 14.04 Exam 3, Question 3, demand functions",
+    "reason": "With Cobb-Douglas share 1/2, expenditure 120 and px=4, Hicksian x is (1/2)*120/4=15.",
+    "expr": "(1/2)*120/4",
+    "exact": "15"
+  },
+  {
+    "id": "econ19_slutsky_substitution_effect",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1u7QgZleF_LElj3-IW_az5kyYaq1fvYfj_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 4, deriving demand curves",
+    "reason": "For alpha=1/2, expenditure 120 and px=4, the Hicksian own-price derivative is -(1/2)(1/2)*120/16=-15/8.",
+    "expr": "-(1/2)*(1/2)*120/4^2",
+    "exact": "-15/8"
+  },
+  {
+    "id": "econ19_slutsky_income_effect",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1u7QgZleF_LElj3-IW_az5kyYaq1fvYfj_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 4, deriving demand curves",
+    "reason": "The income-effect term is -x*dx/dm. Here x=15 and dx/dm=(1/2)/4=1/8, giving -15/8.",
+    "expr": "-15*((1/2)/4)",
+    "exact": "-15/8"
+  },
+  {
+    "id": "econ19_labor_leisure_leisure",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, utility maximization",
+    "reason": "For u=log(c)+(1/2)log(l), wage 4 and time 24, tangency gives c=8l; the full-income budget c+4l=96 then gives l=8.",
+    "expr": "96/(8+4)",
+    "exact": "8"
+  },
+  {
+    "id": "econ19_labor_leisure_hours_worked",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, utility maximization",
+    "reason": "Optimal leisure is 8 out of 24 hours, so hours worked are 24-8=16.",
+    "expr": "24-8",
+    "exact": "16"
+  },
+  {
+    "id": "econ19_intertemporal_first_consumption",
+    "source": "https://ocw.mit.edu/courses/14-04-intermediate-microeconomic-theory-fall-2020/mit14_04f20_exam3.pdf",
+    "reference": "MIT 14.04 Exam 3, intertemporal choice background",
+    "reason": "For log utility with discount factor 1/2, first-period consumption takes share 1/(1+1/2)=2/3 of present-value income 90, hence 60.",
+    "expr": "90/(1+1/2)",
+    "exact": "60"
+  },
+  {
+    "id": "econ19_cobb_douglas_marginal_product_labor",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1401-lecture05-2023sep20-v2_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 5, production functions",
+    "reason": "For Y=8*K^(1/3)L^(2/3) at K=27 and L=8, output is 96 and MPL=(2/3)Y/L=8.",
+    "expr": "(2/3)*(8*27^(1/3)*8^(2/3))/8",
+    "exact": "8"
+  },
+  {
+    "id": "econ19_cobb_douglas_marginal_product_capital",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1401-lecture05-2023sep20-v2_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 5, production functions",
+    "reason": "At the same point Y=96, so MPK=(1/3)Y/K=32/27.",
+    "expr": "(1/3)*(8*27^(1/3)*8^(2/3))/27",
+    "exact": "32/27"
+  },
+  {
+    "id": "econ19_technical_rate_substitution",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1401-lecture05-2023sep20-v2_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 5, efficient input combinations",
+    "reason": "The MRTS is MPL/MPK=8/(32/27)=27/4 units of capital per unit of labor.",
+    "expr": "8/(32/27)",
+    "exact": "27/4"
+  },
+  {
+    "id": "econ19_labor_share_cobb_douglas",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5, Question 3, aggregate production",
+    "reason": "Competitive labor payment is MPL*L=8*8=64 out of output 96, a labor share of 2/3.",
+    "expr": "(8*8)/96",
+    "exact": "2/3"
+  },
+  {
+    "id": "econ19_constant_returns_scale_factor",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5, Question 3.2, returns to scale",
+    "reason": "For Y=K^(2/5)L^(3/5), doubling both inputs multiplies output by 2^(2/5+3/5)=2.",
+    "expr": "simplify(2^(2/5+3/5))",
+    "exact": "2"
+  },
+  {
+    "id": "econ19_ces_production_substitution_elasticity",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1401-lecture05-2023sep20-v2_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 5, production functions",
+    "reason": "A CES production function with rho=-1 has elasticity of substitution 1/(1-rho)=1/2.",
+    "expr": "1/(1-(-1))",
+    "exact": "1/2"
+  },
+  {
+    "id": "econ19_cost_minimizing_capital",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1401-lecture05-2023sep20-v2_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 5, cost minimization",
+    "reason": "For q=sqrt(KL), rental rate 4, wage 9 and q=12, cost minimization gives K=q*sqrt(w/r)=18.",
+    "expr": "12*sqrt(9/4)",
+    "exact": "18"
+  },
+  {
+    "id": "econ19_cost_minimizing_labor",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1401-lecture05-2023sep20-v2_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 5, cost minimization",
+    "reason": "For q=sqrt(KL), rental rate 4, wage 9 and q=12, cost minimization gives L=q*sqrt(r/w)=8.",
+    "expr": "12*sqrt(4/9)",
+    "exact": "8"
+  },
+  {
+    "id": "econ19_minimum_cost_sqrt_production",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1401-lecture05-2023sep20-v2_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 5, cost minimization",
+    "reason": "At K=18 and L=8 with input prices 4 and 9, minimum cost is 4*18+9*8=144.",
+    "expr": "4*18+9*8",
+    "exact": "144"
+  },
+  {
+    "id": "econ19_leontief_capital_requirement",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1401-lecture05-2023sep20-v2_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 5, production functions",
+    "reason": "For q=min(K/2,L/3) and q=20, efficient production requires K=2q=40.",
+    "expr": "2*20",
+    "exact": "40"
+  },
+  {
+    "id": "econ19_leontief_labor_requirement",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1401-lecture05-2023sep20-v2_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 5, production functions",
+    "reason": "For q=min(K/2,L/3) and q=20, efficient production requires L=3q=60.",
+    "expr": "3*20",
+    "exact": "60"
+  },
+  {
+    "id": "econ19_leontief_total_cost",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1401-lecture05-2023sep20-v2_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 5, cost of production",
+    "reason": "With rental rate 5, wage 2, K=40 and L=60, total cost is 5*40+2*60=320.",
+    "expr": "5*40+2*60",
+    "exact": "320"
+  },
+  {
+    "id": "econ19_average_product_labor_sqrt",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1401-lecture05-2023sep20-v2_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 5, production functions",
+    "reason": "For Y=12sqrt(L) at L=36, output is 72 and average product is 72/36=2.",
+    "expr": "12*sqrt(36)/36",
+    "exact": "2"
+  },
+  {
+    "id": "econ19_marginal_product_labor_derivative",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1401-lecture05-2023sep20-v2_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 5, marginal product",
+    "reason": "For Y=12sqrt(L), MPL=6/sqrt(L); at L=36 this derivative is 1.",
+    "setup": "symbol l: Real",
+    "expr": "subst(diff(12*sqrt(l), l), l = 36)",
+    "exact": "1"
+  },
+  {
+    "id": "econ19_competitive_supply_quantity",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/1401-lecture05-2023sep20-v2_transcript.pdf",
+    "reference": "MIT 14.01 Lecture 5, profit maximization and supply",
+    "reason": "A price-taking firm with price 10 and marginal cost 2+q/5 sets 10=2+q/5, so q=40.",
+    "expr": "(10-2)*5",
+    "exact": "40"
+  },
+  {
+    "id": "econ19_prisoners_dilemma_temptation_gain",
+    "source": "https://ocw.mit.edu/courses/17-810-game-theory-spring-2021/mit17_810s21_lec3.pdf",
+    "reference": "MIT 17.810 Lecture 3, Nash equilibrium",
+    "reason": "In a prisoners' dilemma with temptation payoff 5 and reward payoff 3, defecting against a cooperator gains 5-3=2.",
+    "expr": "5-3",
+    "exact": "2"
+  },
+  {
+    "id": "econ19_prisoners_dilemma_nash_total_payoff",
+    "source": "https://ocw.mit.edu/courses/17-810-game-theory-spring-2021/mit17_810s21_lec3.pdf",
+    "reference": "MIT 17.810 Lecture 3, Nash equilibrium",
+    "reason": "Mutual defection is the Nash equilibrium; with punishment payoff 1 each, total payoff is 2.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "econ19_coordination_mixed_probability",
+    "source": "https://ocw.mit.edu/courses/17-810-game-theory-spring-2021/mit17_810s21_lec3.pdf",
+    "reference": "MIT 17.810 Lecture 3, mixed-strategy Nash equilibrium",
+    "reason": "With own payoffs 4 and 0 against the first action and 0 and 2 against the second, indifference requires 4q=2(1-q), so q=1/3.",
+    "expr": "2/(4+2)",
+    "exact": "1/3"
+  },
+  {
+    "id": "econ19_coordination_mixed_expected_payoff",
+    "source": "https://ocw.mit.edu/courses/17-810-game-theory-spring-2021/mit17_810s21_lec3.pdf",
+    "reference": "MIT 17.810 Lecture 3, expected utility and mixing",
+    "reason": "At the indifference mix q=1/3, expected payoff from the first action is 4*(1/3)=4/3.",
+    "expr": "4*(1/3)",
+    "exact": "4/3"
+  },
+  {
+    "id": "econ19_matching_pennies_mixed_probability",
+    "source": "https://ocw.mit.edu/courses/17-810-game-theory-spring-2021/mit17_810s21_lec3.pdf",
+    "reference": "MIT 17.810 Lecture 3, Matching Pennies",
+    "reason": "Matching Pennies has no pure-strategy equilibrium; indifference between heads and tails gives mixing probability 1/2.",
+    "expr": "1/(1+1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "econ19_zero_sum_row_mix",
+    "source": "https://ocw.mit.edu/courses/17-810-game-theory-spring-2021/mit17_810s21_lec3.pdf",
+    "reference": "MIT 17.810 Lecture 3, mixed-strategy Nash equilibrium",
+    "reason": "For zero-sum payoffs [[3,0],[0,2]], row mixing p makes column payoffs 3p and 2(1-p) equal, so p=2/5.",
+    "expr": "2/(3+2)",
+    "exact": "2/5"
+  },
+  {
+    "id": "econ19_zero_sum_game_value",
+    "source": "https://ocw.mit.edu/courses/17-810-game-theory-spring-2021/mit17_810s21_lec3.pdf",
+    "reference": "MIT 17.810 Lecture 3, mixed-strategy Nash equilibrium",
+    "reason": "At p=2/5 in the same zero-sum game, the value is 3p=6/5.",
+    "expr": "3*(2/5)",
+    "exact": "6/5"
+  },
+  {
+    "id": "econ19_cournot_asymmetric_quantity_one",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7.1, Cournot competition, eq. (7.6)",
+    "reason": "Demand P=120-Q with costs 20 and 40 gives best responses 2q1+q2=100 and q1+2q2=80; solving gives q1=40.",
+    "expr": "linearSolve([[2,1],[1,2]],[100,80]).solution[1]",
+    "exact": "40"
+  },
+  {
+    "id": "econ19_cournot_asymmetric_quantity_two",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7.1, Cournot competition, eq. (7.6)",
+    "reason": "The same asymmetric Cournot system 2q1+q2=100, q1+2q2=80 gives q2=20.",
+    "expr": "linearSolve([[2,1],[1,2]],[100,80]).solution[2]",
+    "exact": "20"
+  },
+  {
+    "id": "econ19_cournot_asymmetric_price",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7.1, Cournot competition",
+    "reason": "Total Cournot quantity is 40+20=60, so inverse demand P=120-Q gives price 60.",
+    "expr": "120-(40+20)",
+    "exact": "60"
+  },
+  {
+    "id": "econ19_differentiated_bertrand_price",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7.2, Bertrand competition",
+    "reason": "With symmetric demands qi=60-2pi+pj and zero marginal cost, the first-order condition is 60-4p+p=0, so p=20.",
+    "expr": "60/(4-1)",
+    "exact": "20"
+  },
+  {
+    "id": "econ19_differentiated_bertrand_profit",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7.2, Bertrand competition",
+    "reason": "At symmetric price 20, each quantity is 60-40+20=40 and profit is 20*40=800.",
+    "expr": "20*(60-2*20+20)",
+    "exact": "800"
+  },
+  {
+    "id": "econ19_stackelberg_leader_profit",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7.1, quantity competition and best responses",
+    "reason": "With P=120-Q and common cost 20, Stackelberg quantities are 50 and 25, price is 45, and leader profit is (45-20)*50=1250.",
+    "expr": "(120-(50+25)-20)*50",
+    "exact": "1250"
+  },
+  {
+    "id": "econ19_repeated_game_critical_discount",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter13_f12.pdf",
+    "reference": "MIT 14.12 Chapter 13.1, repeated Cournot and trigger strategies",
+    "reason": "With cooperation payoff 3, deviation payoff 5 and punishment payoff 1, grim-trigger cooperation requires delta>=(5-3)/(5-1)=1/2.",
+    "expr": "(5-3)/(5-1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "econ19_first_price_auction_bid_five_bidders",
+    "source": "https://ocw.mit.edu/courses/17-810-game-theory-spring-2021/mit17_810s21_lec3.pdf",
+    "reference": "MIT 17.810 Lecture 3, expected utility in strategic settings",
+    "reason": "With five symmetric bidders and uniform values, the equilibrium bid is (4/5) of value; at value 72 the bid is 288/5.",
+    "expr": "(4/5)*72",
+    "exact": "288/5"
+  },
+  {
+    "id": "econ19_consumption_function_value",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset2.pdf",
+    "reference": "MIT 14.02 Problem Set 2, Question 3, consumption function eq. (3)",
+    "reason": "For C=20+(3/4)(Y-T) at Y=400 and T=40, consumption is 20+(3/4)*360=290.",
+    "expr": "20+(3/4)*(400-40)",
+    "exact": "290"
+  },
+  {
+    "id": "econ19_private_saving_value",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset2.pdf",
+    "reference": "MIT 14.02 Problem Set 2, goods-market equilibrium",
+    "reason": "Private saving is Y-T-C=400-40-290=70.",
+    "expr": "400-40-290",
+    "exact": "70"
+  },
+  {
+    "id": "econ19_investment_function_value",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset2.pdf",
+    "reference": "MIT 14.02 Problem Set 2, Question 3, investment function eq. (4)",
+    "reason": "For I=80+(1/10)Y-500r at Y=500 and r=1/25, investment is 80+50-20=110.",
+    "expr": "80+(1/10)*500-500*(1/25)",
+    "exact": "110"
+  },
+  {
+    "id": "econ19_goods_market_output_with_investment_slope",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5, Question 1.2, equilibrium output",
+    "reason": "Autonomous demand is 20-(3/4)40+80-500/25+50=120 and the spending slope is 3/4+1/10=17/20, so Y=120/(3/20)=800.",
+    "expr": "120/(1-3/4-1/10)",
+    "exact": "800"
+  },
+  {
+    "id": "econ19_spending_multiplier_with_investment_slope",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset2.pdf",
+    "reference": "MIT 14.02 Problem Set 2, Question 3, government spending multiplier",
+    "reason": "With marginal propensities 3/4 from consumption and 1/10 from investment, the multiplier is 1/(1-3/4-1/10)=20/3.",
+    "expr": "1/(1-3/4-1/10)",
+    "exact": "20/3"
+  },
+  {
+    "id": "econ19_tax_multiplier_with_investment_slope",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset2.pdf",
+    "reference": "MIT 14.02 Problem Set 2, goods-market multipliers",
+    "reason": "The tax multiplier is -(3/4)/(1-3/4-1/10)=-5.",
+    "expr": "-(3/4)/(1-3/4-1/10)",
+    "exact": "-5"
+  },
+  {
+    "id": "econ19_money_demand_value",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset2.pdf",
+    "reference": "MIT 14.02 Problem Set 2, Question 2, financial markets",
+    "reason": "For real money demand Y(1/2-2i), at Y=800 and i=1/20 demand is 800*(1/2-1/10)=320.",
+    "expr": "800*(1/2-2*(1/20))",
+    "exact": "320"
+  },
+  {
+    "id": "econ19_lm_interest_rate",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset2.pdf",
+    "reference": "MIT 14.02 Problem Set 2, Question 2, money-market equilibrium",
+    "reason": "If real money supply is 240, Y=800 and demand is Y(1/2-2i), then 240/800=1/2-2i gives i=1/10.",
+    "expr": "(1/2-240/800)/2",
+    "exact": "1/10"
+  },
+  {
+    "id": "econ19_exact_fisher_real_rate",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset4_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 4, Phillips curve and inflation",
+    "reason": "With nominal rate 7/100 and inflation 3/100, the exact real rate is (107/100)/(103/100)-1=4/103.",
+    "expr": "(107/100)/(103/100)-1",
+    "exact": "4/103"
+  },
+  {
+    "id": "econ19_natural_unemployment_rate",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset4_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 4, Question 2, natural unemployment",
+    "reason": "The natural rate is (m+z)/alpha; with m=1/25, z=1/50 and alpha=1 it is 3/50.",
+    "expr": "(1/25+1/50)/1",
+    "exact": "3/50"
+  },
+  {
+    "id": "econ19_potential_output_level",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5, Question 1.1, potential output",
+    "reason": "With labor force 1000 and natural unemployment 3/50, potential output is 1000*(1-3/50)=940.",
+    "expr": "1000*(1-3/50)",
+    "exact": "940"
+  },
+  {
+    "id": "econ19_phillips_output_gap_inflation",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5, Question 1.1, Phillips curve in output form",
+    "reason": "With expected inflation 1/50, alpha=1/2, L=1000 and output gap 50, inflation is 1/50+(1/2)*50/1000=9/200.",
+    "expr": "1/50+(1/2)*50/1000",
+    "exact": "9/200"
+  },
+  {
+    "id": "econ19_price_setting_real_wage",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset4_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 4, Question 1, WS-PS model",
+    "reason": "Price setting P=(1+m)W with markup m=1/4 implies real wage W/P=1/(5/4)=4/5.",
+    "expr": "1/(1+1/4)",
+    "exact": "4/5"
+  },
+  {
+    "id": "econ19_okun_unemployment_change",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset4_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 4, unemployment and output",
+    "reason": "With Okun coefficient 1/2, output growth 1/100 and potential growth 3/100, unemployment rises by -(1/2)(1/100-3/100)=1/100.",
+    "expr": "-(1/2)*(1/100-3/100)",
+    "exact": "1/100"
+  },
+  {
+    "id": "econ19_debt_stabilizing_primary_surplus",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset4_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 4, medium-run macro dynamics",
+    "reason": "Debt ratio 6/5 is stabilized when the primary surplus ratio equals (r-g)b=(1/20-3/100)*(6/5)=3/125.",
+    "expr": "(1/20-3/100)*(6/5)",
+    "exact": "3/125"
+  },
+  {
+    "id": "econ19_solow_steady_capital_alpha_third",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture4.pdf",
+    "reference": "MIT 14.05 Lecture 4, steady state eq. (4)",
+    "reason": "With alpha=1/3, s=27/100 and delta=3/100, steady capital is (s/delta)^(3/2)=9^(3/2)=27.",
+    "expr": "((27/100)/(3/100))^(3/2)",
+    "exact": "27"
+  },
+  {
+    "id": "econ19_solow_steady_output_alpha_third",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture4.pdf",
+    "reference": "MIT 14.05 Lecture 4, steady state",
+    "reason": "Steady output per worker is k^(1/3)=27^(1/3)=3.",
+    "expr": "27^(1/3)",
+    "exact": "3"
+  },
+  {
+    "id": "econ19_solow_steady_consumption_alpha_third",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture4.pdf",
+    "reference": "MIT 14.05 Lecture 4, consumption in steady state",
+    "reason": "Consumption is (1-s)y=(73/100)*3=219/100.",
+    "expr": "(1-27/100)*3",
+    "exact": "219/100"
+  },
+  {
+    "id": "econ19_solow_break_even_investment",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture4.pdf",
+    "reference": "MIT 14.05 Lecture 4, break-even investment",
+    "reason": "Break-even investment is delta*k=(3/100)*27=81/100, equal to saving s*y.",
+    "expr": "(3/100)*27",
+    "exact": "81/100"
+  },
+  {
+    "id": "econ19_solow_marginal_product_capital_steady",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture4.pdf",
+    "reference": "MIT 14.05 Lecture 4, production and steady state",
+    "reason": "For Cobb-Douglas alpha=1/3, MPK=alpha*y/k=(1/3)*3/27=1/27.",
+    "expr": "(1/3)*3/27",
+    "exact": "1/27"
+  },
+  {
+    "id": "econ19_solow_golden_rule_capital_alpha_third",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture8.pdf",
+    "reference": "MIT 14.05 Lecture 8, golden rule comparison",
+    "reason": "Golden-rule capital satisfies alpha*k^(-2/3)=delta; with alpha=1/3 and delta=3/100, k=(100/9)^(3/2)=1000/27. The value is rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(((1/3)/(3/100))^(3/2), digits: 16)",
+    "approx": 37.03703703703704,
+    "atol": 1e-14
+  },
+  {
+    "id": "econ19_solow_golden_rule_saving_rate",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5, Question 4.3, golden-rule saving",
+    "reason": "For Cobb-Douglas production with capital share alpha=1/3, the golden-rule saving rate equals alpha=1/3.",
+    "expr": "1/3",
+    "exact": "1/3"
+  },
+  {
+    "id": "econ19_solow_transition_next_capital",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture4.pdf",
+    "reference": "MIT 14.05 Lecture 4, law of motion for capital",
+    "reason": "With k=8, y=2, s=1/4 and delta=1/8, next capital is (7/8)*8+(1/4)*2=15/2.",
+    "expr": "(1-1/8)*8+(1/4)*2",
+    "exact": "15/2"
+  },
+  {
+    "id": "econ19_solow_transition_with_population_growth",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture4.pdf",
+    "reference": "MIT 14.05 Lecture 4, intensive-form law of motion",
+    "reason": "The same transition numerator is 15/2; dividing by 1+n with n=1/40 gives (15/2)/(41/40)=300/41.",
+    "expr": "(15/2)/(1+1/40)",
+    "exact": "300/41"
+  },
+  {
+    "id": "econ19_solow_capital_growth_rate",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture4.pdf",
+    "reference": "MIT 14.05 Lecture 4, capital growth rate eq. (2)",
+    "reason": "Approximate capital growth is s*y/k-delta-n=(6/25)(1/4)-1/25-1/100=1/100.",
+    "expr": "(6/25)*(1/4)-1/25-1/100",
+    "exact": "1/100"
+  },
+  {
+    "id": "econ19_ramsey_consumption_growth_rate",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture8.pdf",
+    "reference": "MIT 14.05 Lecture 8, Ramsey Euler condition",
+    "reason": "With return 7/100, discount rate 1/50 and curvature 2, consumption growth is (7/100-1/50)/2=1/40.",
+    "expr": "(7/100-1/50)/2",
+    "exact": "1/40"
+  },
+  {
+    "id": "econ19_ramsey_steady_marginal_product",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture8.pdf",
+    "reference": "MIT 14.05 Lecture 8, steady-state Euler condition",
+    "reason": "In Ramsey steady state f'(k)=rho+delta; with rho=1/50 and delta=1/25, MPK is 3/50.",
+    "expr": "1/50+1/25",
+    "exact": "3/50"
+  },
+  {
+    "id": "econ19_ak_model_growth_rate",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture5.pdf",
+    "reference": "MIT 14.05 Lecture 5, Solow model and long-run growth",
+    "reason": "In an AK model with s=1/5, A=1/2, delta=1/25 and n=1/100, per-capita growth is sA-delta-n=1/20.",
+    "expr": "(1/5)*(1/2)-1/25-1/100",
+    "exact": "1/20"
+  },
+  {
+    "id": "econ19_human_capital_steady_exponent",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture5.pdf",
+    "reference": "MIT 14.05 Lecture 5, Solow model with human capital",
+    "reason": "With physical and human capital shares alpha=beta=1/3, the steady-state exponent alpha/(1-alpha-beta) equals 1.",
+    "expr": "(1/3)/(1-1/3-1/3)",
+    "exact": "1"
+  },
+  {
+    "id": "econ19_solow_convergence_speed",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture4.pdf",
+    "reference": "MIT 14.05 Lecture 4, transitional dynamics",
+    "reason": "Log-linear convergence speed is (1-alpha)(delta+n+g); with alpha=1/3 and delta+n+g=3/50, speed is 1/25.",
+    "expr": "(1-1/3)*(3/50)",
+    "exact": "1/25"
+  }
+]

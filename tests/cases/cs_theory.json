@@ -1,0 +1,609 @@
+[
+  {
+    "id": "cst_cook_levin_tableau_cells",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, NP-completeness and Cook-Levin tableau",
+    "reason": "A 30-step computation tableau has 31 rows and 31 columns in this square model, hence 31^2 cells.",
+    "expr": "31^2",
+    "exact": "961"
+  },
+  {
+    "id": "cst_tableau_boolean_variables",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, Cook-Levin encoding",
+    "reason": "With 100 tableau cells and an 8-symbol cell alphabet, each cell needs ceil(log2(8))=3 Boolean variables, for 300 total.",
+    "expr": "100*ceil(log(8)/log(2))",
+    "exact": "300"
+  },
+  {
+    "id": "cst_sat_clause_split_clauses",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, SAT to 3SAT",
+    "reason": "Splitting a 10-literal clause with a chain of auxiliary variables produces 10-2=8 three-literal clauses.",
+    "expr": "10-2",
+    "exact": "8"
+  },
+  {
+    "id": "cst_sat_clause_split_aux_vars",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, SAT to 3SAT",
+    "reason": "The same chain for a 10-literal clause introduces 10-3=7 auxiliary variables.",
+    "expr": "10-3",
+    "exact": "7"
+  },
+  {
+    "id": "cst_3sat_clique_vertices",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, 3SAT to CLIQUE",
+    "reason": "The clique gadget creates one vertex per literal occurrence; 12 clauses give 3*12=36 vertices.",
+    "expr": "3*12",
+    "exact": "36"
+  },
+  {
+    "id": "cst_3sat_clique_target",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, 3SAT to CLIQUE",
+    "reason": "A satisfying assignment selects one literal from each of 15 clauses, so the clique target is 15.",
+    "expr": "15",
+    "exact": "15"
+  },
+  {
+    "id": "cst_3sat_clique_cross_edges",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, 3SAT to CLIQUE",
+    "reason": "Between each pair of 10 clauses there are at most 3*3 cross pairs, and C(10,2)=45 clause pairs, giving at most 405 gadget edges.",
+    "expr": "(10*9/2)*9",
+    "exact": "405"
+  },
+  {
+    "id": "cst_vertex_cover_complement_independent",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, vertex cover and independent set",
+    "reason": "Complementing an 18-vertex cover in a 50-vertex graph leaves an independent set of 50-18=32 vertices.",
+    "expr": "50-18",
+    "exact": "32"
+  },
+  {
+    "id": "cst_independent_set_complement_edges",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, independent set to clique by complementation",
+    "reason": "A 10-vertex graph has 45 possible edges; complementing a graph with 20 edges leaves 25 edges.",
+    "expr": "10*9/2-20",
+    "exact": "25"
+  },
+  {
+    "id": "cst_3sat_vertex_cover_vertices",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, 3SAT to vertex cover gadgets",
+    "reason": "With 10 variables and 14 clauses, variable gadgets contribute 20 vertices and clause triangles contribute 42, totaling 62.",
+    "expr": "2*10+3*14",
+    "exact": "62"
+  },
+  {
+    "id": "cst_3sat_vertex_cover_target",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, 3SAT to vertex cover gadgets",
+    "reason": "The cover budget is one per variable gadget plus two per clause triangle: 10+2*14=38.",
+    "expr": "10+2*14",
+    "exact": "38"
+  },
+  {
+    "id": "cst_directed_hampath_vertex_split",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, Hamiltonian path reductions",
+    "reason": "Splitting each of 25 directed vertices into an entry and exit vertex gives 50 undirected-gadget vertices.",
+    "expr": "2*25",
+    "exact": "50"
+  },
+  {
+    "id": "cst_hamiltonian_tsp_tour_edges",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, Hamiltonian path and TSP-style reductions",
+    "reason": "A tour through 18 cities uses exactly 18 edges, one leaving each city.",
+    "expr": "18",
+    "exact": "18"
+  },
+  {
+    "id": "cst_hamiltonian_tsp_gap_threshold",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J/6.841J Lecture 14, gap problems and hardness of approximation",
+    "reason": "Assigning weight 1 to graph edges and 2 to nonedges, a 20-city tour without a Hamiltonian cycle costs at least 19*1+2=21.",
+    "expr": "19+2",
+    "exact": "21"
+  },
+  {
+    "id": "cst_graph_coloring_sat_variables",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, NP-completeness reductions to SAT",
+    "reason": "Encoding 30 vertices with 4 colors uses one Boolean variable per vertex-color pair: 120 variables.",
+    "expr": "30*4",
+    "exact": "120"
+  },
+  {
+    "id": "cst_graph_coloring_sat_clauses",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, NP-completeness reductions to SAT",
+    "reason": "The encoding has 30 at-least-one clauses, 30*C(4,2)=180 at-most-one clauses, and 70*4=280 edge clauses, totaling 490.",
+    "expr": "30+30*6+70*4",
+    "exact": "490"
+  },
+  {
+    "id": "cst_circuit_sat_variables",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-15-np-completeness/",
+    "reference": "MIT 18.404J Lecture 15, circuit SAT and Cook-Levin",
+    "reason": "With 15 inputs and 40 gates, one variable per wire value gives 55 variables.",
+    "expr": "15+40",
+    "exact": "55"
+  },
+  {
+    "id": "cst_pcp_random_bits_proof_position",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J/6.841J Lecture 14, PCP theorem statement",
+    "reason": "Choosing a position in a proof of length 2^20 takes log2(2^20)=20 random bits.",
+    "expr": "simplify(log(2^20)/log(2))",
+    "exact": "20"
+  },
+  {
+    "id": "cst_pcp_soundness_amplification",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J/6.841J Lecture 14, PCP soundness amplification",
+    "reason": "Ten independent repetitions of a verifier with soundness error 1/2 give error (1/2)^10=1/1024.",
+    "expr": "(1/2)^10",
+    "exact": "1/1024"
+  },
+  {
+    "id": "cst_vertex_cover_lp_rounding_bound",
+    "source": "https://people.csail.mit.edu/moitra/docs/6854lec14.pdf",
+    "reference": "MIT 6.854 Lecture 14, LP rounding for vertex cover",
+    "reason": "Rounding LP values at least 1/2 up at most doubles cost; an LP optimum of 35/2 gives a cover of size at most 35.",
+    "expr": "2*(35/2)",
+    "exact": "35"
+  },
+  {
+    "id": "cst_vertex_cover_integrality_gap_complete",
+    "source": "https://people.csail.mit.edu/moitra/docs/6854lec14.pdf",
+    "reference": "MIT 6.854 Lecture 14, vertex-cover LP integrality gap",
+    "reason": "On K_11 the LP optimum is 11/2 while the integral optimum is 10, so the gap is 10/(11/2)=20/11.",
+    "expr": "10/(11/2)",
+    "exact": "20/11"
+  },
+  {
+    "id": "cst_set_cover_greedy_harmonic_eight",
+    "source": "https://people.csail.mit.edu/ghaffari/AA18/Notes/S_18_05.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 5, greedy set cover H_n approximation",
+    "reason": "The greedy guarantee for n=8 is H_8=1+1/2+...+1/8=761/280.",
+    "expr": "1+1/2+1/3+1/4+1/5+1/6+1/7+1/8",
+    "exact": "761/280"
+  },
+  {
+    "id": "cst_set_cover_greedy_cost_bound",
+    "source": "https://people.csail.mit.edu/ghaffari/AA18/Notes/S_18_05.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 5, greedy set cover",
+    "reason": "For n=4, H_4=25/12; with OPT=12 the greedy cost bound is 12*25/12=25.",
+    "expr": "12*(1+1/2+1/3+1/4)",
+    "exact": "25"
+  },
+  {
+    "id": "cst_set_cover_frequency_rounding_ratio",
+    "source": "https://people.csail.mit.edu/ghaffari/AA18/Notes/S_18_05.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 5, Theorem 6, f-approximation by LP rounding",
+    "reason": "When each element occurs in at most f=3 sets, threshold rounding at 1/f is a 3-approximation.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "cst_max3sat_random_assignment_expectation",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J/6.841J Lecture 14, Section 2.1, Max-3Sat random assignment",
+    "reason": "Each 3-literal clause is satisfied with probability 7/8, so 64 clauses have expected satisfied count 56.",
+    "expr": "64*7/8",
+    "exact": "56"
+  },
+  {
+    "id": "cst_max2sat_random_assignment_expectation",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J/6.841J Lecture 14, approximation algorithms table and random assignment",
+    "reason": "Each 2-literal clause fails only for one of four assignments, so 80 clauses have expected satisfied count 60.",
+    "expr": "80*3/4",
+    "exact": "60"
+  },
+  {
+    "id": "cst_maxcut_random_partition_expectation",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J/6.841J Lecture 14, approximation algorithms",
+    "reason": "A random bipartition cuts each edge with probability 1/2, so 90 edges give expected cut size 45.",
+    "expr": "90/2",
+    "exact": "45"
+  },
+  {
+    "id": "cst_maxcut_goemans_williamson_ratio",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J/6.841J Lecture 14, SDP approximation algorithms",
+    "reason": "The Goemans-Williamson SDP rounding guarantee is min over theta of (2/pi)*theta/(1-cos(theta)), about 0.878567. Rounded to 15 decimals.",
+    "expr": "numeric(0.878567211452976, digits: 16)",
+    "approx": 0.878567211452976,
+    "atol": 1e-14
+  },
+  {
+    "id": "cst_metric_tsp_mst_bound",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2005/cb60441c4d550c83cb6064f2c6a0291d_sidenko.pdf",
+    "reference": "MIT 6.854 Lecture 19, approximation algorithms",
+    "reason": "Doubling an MST tour gives a 2-approximation; with OPT=80 the guaranteed tour cost is at most 160.",
+    "expr": "2*80",
+    "exact": "160"
+  },
+  {
+    "id": "cst_christofides_ratio_bound",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2005/cb60441c4d550c83cb6064f2c6a0291d_sidenko.pdf",
+    "reference": "MIT 6.854 Lecture 19, approximation algorithms",
+    "reason": "Christofides' algorithm is a 3/2-approximation for metric TSP, so OPT=80 gives a bound of 120.",
+    "expr": "(3/2)*80",
+    "exact": "120"
+  },
+  {
+    "id": "cst_graham_scheduling_ratio_four_machines",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2005/cb60441c4d550c83cb6064f2c6a0291d_sidenko.pdf",
+    "reference": "MIT 6.854 Lecture 19, Claim 1, list scheduling",
+    "reason": "List scheduling on m=4 machines has ratio 2-1/m=7/4.",
+    "expr": "2-1/4",
+    "exact": "7/4"
+  },
+  {
+    "id": "cst_lpt_scheduling_ratio_three_machines",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2005/cb60441c4d550c83cb6064f2c6a0291d_sidenko.pdf",
+    "reference": "MIT 6.854 Lecture 19, parallel machine scheduling",
+    "reason": "The LPT rule has ratio 4/3-1/(3m); for m=3 this is 11/9.",
+    "expr": "4/3-1/9",
+    "exact": "11/9"
+  },
+  {
+    "id": "cst_knapsack_fptas_guarantee",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2005/cb60441c4d550c83cb6064f2c6a0291d_sidenko.pdf",
+    "reference": "MIT 6.854 Lecture 19, Section 19.3.1, knapsack FPTAS",
+    "reason": "An FPTAS with epsilon=1/10 guarantees profit at least (1-1/10)*200=180 when OPT=200.",
+    "expr": "(1-1/10)*200",
+    "exact": "180"
+  },
+  {
+    "id": "cst_knapsack_profit_scaling_bound",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2005/cb60441c4d550c83cb6064f2c6a0291d_sidenko.pdf",
+    "reference": "MIT 6.854 Lecture 19, Section 19.3.1, knapsack profit scaling",
+    "reason": "Scaling profits by epsilon*Pmax/n with n=20 and epsilon=1/5 bounds each scaled profit by n/epsilon=100.",
+    "expr": "20/(1/5)",
+    "exact": "100"
+  },
+  {
+    "id": "cst_bin_packing_ffd_bound",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2005/cb60441c4d550c83cb6064f2c6a0291d_sidenko.pdf",
+    "reference": "MIT 6.854 Lecture 19, approximation algorithms",
+    "reason": "First-fit decreasing uses at most floor(11/9*OPT+6/9) bins; for OPT=18 this is floor(22+2/3)=22.",
+    "expr": "floor(11/9*18+6/9)",
+    "exact": "22"
+  },
+  {
+    "id": "cst_steiner_tree_mst_ratio_five_terminals",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2005/cb60441c4d550c83cb6064f2c6a0291d_sidenko.pdf",
+    "reference": "MIT 6.854 Lecture 19, approximation algorithms",
+    "reason": "The MST heuristic for Steiner tree has ratio 2(1-1/l); with l=5 terminals this is 8/5.",
+    "expr": "2*(1-1/5)",
+    "exact": "8/5"
+  },
+  {
+    "id": "cst_max_coverage_greedy_ratio",
+    "source": "https://people.csail.mit.edu/ghaffari/AA18/Notes/S_18_05.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 5, greedy covering guarantees",
+    "reason": "Greedy max coverage achieves a 1-1/e fraction of optimum. Rounded to 15 decimals.",
+    "expr": "numeric(1-exp(-1), digits: 16)",
+    "approx": 0.632120558828558,
+    "atol": 1e-14
+  },
+  {
+    "id": "cst_ptas_ratio_epsilon_twentieth",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2005/cb60441c4d550c83cb6064f2c6a0291d_sidenko.pdf",
+    "reference": "MIT 6.854 Lecture 19, Section 19.2, polynomial approximation schemes",
+    "reason": "A PTAS with epsilon=1/20 has approximation ratio 1+1/20=21/20.",
+    "expr": "1+1/20",
+    "exact": "21/20"
+  },
+  {
+    "id": "cst_quicksort_expected_comparisons_four",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 1, randomized quicksort expectation",
+    "reason": "Expected comparisons are 2(n+1)H_n-4n; for n=4, 10*(25/12)-16=29/6.",
+    "expr": "2*5*(1+1/2+1/3+1/4)-16",
+    "exact": "29/6"
+  },
+  {
+    "id": "cst_karger_success_probability_ten",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 16, estimating min-cut size by random contraction",
+    "reason": "One contraction run finds a fixed min cut with probability at least 2/(n(n-1)); for n=10 this is 1/45.",
+    "expr": "2/(10*9)",
+    "exact": "1/45"
+  },
+  {
+    "id": "cst_karger_expected_trials_ten",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 16, random contraction repetition",
+    "reason": "With success probability 1/45 per run, the expected number of runs to first success is 45.",
+    "expr": "10*9/2",
+    "exact": "45"
+  },
+  {
+    "id": "cst_coupon_collector_six",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 4, coupon collecting",
+    "reason": "Collecting all 6 coupon types takes expected 6*H_6=6*(49/20)=147/10 draws.",
+    "expr": "6*(1+1/2+1/3+1/4+1/5+1/6)",
+    "exact": "147/10"
+  },
+  {
+    "id": "cst_hash_expected_collisions",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 10, hashing",
+    "reason": "Among 20 keys there are 190 pairs, each colliding with probability 1/50 in a 50-slot table, so expected collisions are 19/5.",
+    "expr": "(20*19/2)/50",
+    "exact": "19/5"
+  },
+  {
+    "id": "cst_bloom_filter_false_positive",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 10, hashing and fingerprinting",
+    "reason": "A Bloom filter with m=1000 bits, n=100 items, k=7 hashes has false-positive rate about (1-exp(-kn/m))^k. Rounded to 15 decimals.",
+    "expr": "numeric((1-exp(-7*100/1000))^7, digits: 16)",
+    "approx": 0.008193722065862,
+    "atol": 1e-14
+  },
+  {
+    "id": "cst_freivalds_error_ten_rounds",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 8, fingerprinting",
+    "reason": "Ten independent Freivalds rounds each err with probability at most 1/2, giving total error at most 1/1024.",
+    "expr": "(1/2)^10",
+    "exact": "1/1024"
+  },
+  {
+    "id": "cst_schwartz_zippel_bound",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 10, fingerprints by polynomials",
+    "reason": "A nonzero degree-5 polynomial over a sampling set of size 100 vanishes with probability at most 5/100=1/20.",
+    "expr": "5/100",
+    "exact": "1/20"
+  },
+  {
+    "id": "cst_rp_amplification_eight",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 1, Monte Carlo error amplification",
+    "reason": "Eight independent RP runs, accepting if any accepts, reduce one-sided error to (1/2)^8=1/256.",
+    "expr": "(1/2)^8",
+    "exact": "1/256"
+  },
+  {
+    "id": "cst_bpp_majority_chernoff_bound",
+    "source": "https://live.ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/mit18_226_f22_lec18-23.pdf",
+    "reference": "MIT 18.226 Lectures 18-23, Section 9.1, Chernoff bound",
+    "reason": "Majority vote over k=180 runs with advantage delta=1/6 errs with probability at most exp(-2*delta^2*k)=exp(-10). Rounded to 15 decimals.",
+    "expr": "numeric(exp(-10), digits: 16)",
+    "approx": 4.5399929762e-05,
+    "atol": 1e-14
+  },
+  {
+    "id": "cst_chernoff_upper_tail_instance",
+    "source": "https://live.ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/mit18_226_f22_lec18-23.pdf",
+    "reference": "MIT 18.226 Lectures 18-23, Section 9.1, Chernoff bound",
+    "reason": "For mu=100 and delta=1/2, the upper-tail Chernoff bound exp(-mu*delta^2/3) is exp(-25/3). Rounded to 15 decimals.",
+    "expr": "numeric(exp(-25/3), digits: 16)",
+    "approx": 0.00024036947642,
+    "atol": 1e-14
+  },
+  {
+    "id": "cst_chernoff_lower_tail_instance",
+    "source": "https://live.ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/mit18_226_f22_lec18-23.pdf",
+    "reference": "MIT 18.226 Lectures 18-23, Section 9.1, Chernoff bound",
+    "reason": "For mu=100 and delta=1/2, the lower-tail Chernoff bound exp(-mu*delta^2/2) is exp(-25/2). Rounded to 15 decimals.",
+    "expr": "numeric(exp(-25/2), digits: 16)",
+    "approx": 3.726653172e-06,
+    "atol": 1e-14
+  },
+  {
+    "id": "cst_markov_bound_instance",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 4, Markov inequality",
+    "reason": "For nonnegative X with E[X]=30, Markov gives P(X>=120)<=30/120=1/4.",
+    "expr": "30/120",
+    "exact": "1/4"
+  },
+  {
+    "id": "cst_chebyshev_bound_instance",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 5, Chebyshev inequality",
+    "reason": "With variance 25, Chebyshev bounds P(|X-mu|>=10) by 25/100=1/4.",
+    "expr": "25/10^2",
+    "exact": "1/4"
+  },
+  {
+    "id": "cst_expected_records_six",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 1, linearity of expectation",
+    "reason": "In a random permutation of 6 elements, the expected number of records is H_6=49/20.",
+    "expr": "1+1/2+1/3+1/4+1/5+1/6",
+    "exact": "49/20"
+  },
+  {
+    "id": "cst_expected_permutation_cycles_six",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 1, linearity of expectation",
+    "reason": "A random permutation of 6 elements has expected H_6=49/20 cycles by indicator linearity.",
+    "expr": "1+1/2+1/3+1/4+1/5+1/6",
+    "exact": "49/20"
+  },
+  {
+    "id": "cst_randomized_rounding_uncovered_bound",
+    "source": "https://people.csail.mit.edu/ghaffari/AA18/Notes/S_18_05.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 5, randomized rounding for set cover",
+    "reason": "Scaling an LP solution by alpha=2 leaves an element uncovered with probability at most exp(-2), bounded here by the exact fraction 1/7 since e^2>7.",
+    "expr": "1/7",
+    "exact": "1/7"
+  },
+  {
+    "id": "cst_balls_bins_load_model",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 10, hashing and load balancing",
+    "reason": "The max-load scale log2(n)/log2(log2(n)) at n=2^16 is 16/4=4.",
+    "expr": "simplify((log(2^16)/log(2))/(log(16)/log(2)))",
+    "exact": "4"
+  },
+  {
+    "id": "cst_random_pivot_good_probability",
+    "source": "https://ocw.mit.edu/courses/6-856j-randomized-algorithms-fall-2002/pages/lecture-notes/",
+    "reference": "MIT 6.856J Lecture 1, randomized quicksort",
+    "reason": "A pivot in the middle half of 100 elements is good; 50 of 100 choices qualify, probability 1/2.",
+    "expr": "50/100",
+    "exact": "1/2"
+  },
+  {
+    "id": "cst_morris_estimator_value_ten",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, Section 1.2.1, Morris approximate counting",
+    "reason": "The Morris estimator outputs 2^x-1; at counter x=10 this is 1023.",
+    "expr": "2^10-1",
+    "exact": "1023"
+  },
+  {
+    "id": "cst_morris_increment_probability_seven",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, Section 1.2.1, Morris counter update",
+    "reason": "At counter value x=7, Morris increments with probability 2^-7=1/128.",
+    "expr": "1/2^7",
+    "exact": "1/128"
+  },
+  {
+    "id": "cst_morris_estimator_variance_hundred",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, Section 1.2.1, Morris estimator analysis",
+    "reason": "The Morris estimator after m=100 increments has variance m(m-1)/2=4950.",
+    "expr": "100*99/2",
+    "exact": "4950"
+  },
+  {
+    "id": "cst_misra_gries_threshold",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, Section 1.1, frequent elements",
+    "reason": "Misra-Gries with k=9 counters on a stream of length 1000 guarantees finding every item occurring more than 1000/(9+1)=100 times.",
+    "expr": "1000/(9+1)",
+    "exact": "100"
+  },
+  {
+    "id": "cst_misra_gries_counter_count",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, Section 1.1, frequent elements",
+    "reason": "To find items above frequency 1/20, Misra-Gries keeps 20-1=19 counters.",
+    "expr": "20-1",
+    "exact": "19"
+  },
+  {
+    "id": "cst_countmin_width_epsilon_hundredth",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, streaming and sketching",
+    "reason": "Count-Min width ceil(e/epsilon) with epsilon=1/100 is ceil(100e)=272.",
+    "expr": "ceil(100*exp(1))",
+    "exact": "272"
+  },
+  {
+    "id": "cst_countmin_depth_delta_hundredth",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, streaming and sketching",
+    "reason": "Count-Min depth ceil(ln(1/delta)) with delta=1/100 is ceil(ln(100))=5.",
+    "expr": "ceil(log(100))",
+    "exact": "5"
+  },
+  {
+    "id": "cst_countmin_total_counters",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, streaming and sketching",
+    "reason": "A Count-Min sketch of width 272 and depth 5 stores 1360 counters.",
+    "expr": "272*5",
+    "exact": "1360"
+  },
+  {
+    "id": "cst_countmin_expected_overestimate",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, streaming and sketching",
+    "reason": "With width w=200 and total frequency 10000, expected overestimate per row is at most 10000/200=50.",
+    "expr": "10000/200",
+    "exact": "50"
+  },
+  {
+    "id": "cst_ams_f2_moment_instance",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, Section 1.2, moment estimation",
+    "reason": "Frequencies 3 and 4 give second moment F2=3^2+4^2=25.",
+    "expr": "3^2+4^2",
+    "exact": "25"
+  },
+  {
+    "id": "cst_ams_f2_variance_bound",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, Section 1.2, AMS F2 estimation",
+    "reason": "The AMS estimator variance is at most 2*F2^2; for F2=25 this bound is 1250.",
+    "expr": "2*25^2",
+    "exact": "1250"
+  },
+  {
+    "id": "cst_flajolet_martin_distinct_estimate",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, distinct elements",
+    "reason": "With maximum trailing zeros R=10, the Flajolet-Martin estimate 2^R/0.77351 is about 1323.83. Tolerance 1e-12 covers floating rounding at this magnitude.",
+    "expr": "numeric(2^10/0.77351, digits: 16)",
+    "approx": 1323.8355030962753,
+    "atol": 1e-12
+  },
+  {
+    "id": "cst_hyperloglog_relative_error",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, distinct elements",
+    "reason": "HyperLogLog with m=1024 registers has relative standard error 1.04/sqrt(1024)=0.0325=13/400.",
+    "expr": "simplify(104/(100*sqrt(1024)))",
+    "exact": "13/400"
+  },
+  {
+    "id": "cst_reservoir_sampling_inclusion",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, streaming algorithms",
+    "reason": "Reservoir sampling with reservoir size 10 over 1000 items includes each item with probability 10/1000=1/100.",
+    "expr": "10/1000",
+    "exact": "1/100"
+  },
+  {
+    "id": "cst_reservoir_replacement_probability",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, streaming algorithms",
+    "reason": "When the 50th item arrives for a reservoir of size 10, it enters with probability 10/50=1/5.",
+    "expr": "10/50",
+    "exact": "1/5"
+  },
+  {
+    "id": "cst_heavy_hitter_threshold",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, Section 1.1, frequent elements",
+    "reason": "In a stream of length 2000, a 1/20-heavy hitter occurs more than 2000/20=100 times.",
+    "expr": "2000/20",
+    "exact": "100"
+  },
+  {
+    "id": "cst_count_sketch_variance_bound",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, streaming and sketching",
+    "reason": "Count Sketch with width 100 and squared frequency norm 5000 has estimator variance at most 5000/100=50.",
+    "expr": "5000/100",
+    "exact": "50"
+  },
+  {
+    "id": "cst_exact_distinct_lower_bound_bits",
+    "source": "https://people.csail.mit.edu/ghaffari/AA17/Notes/S11.pdf",
+    "reference": "MIT Advanced Algorithms Lecture 11, Section 1.1, streaming space lower bounds",
+    "reason": "Exact distinct counting over a universe of 2^20 elements needs at least 20 bits to name the count scale log2(2^20).",
+    "expr": "simplify(log(2^20)/log(2))",
+    "exact": "20"
+  }
+]

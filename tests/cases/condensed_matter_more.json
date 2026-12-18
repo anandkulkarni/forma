@@ -1,0 +1,612 @@
+[
+  {
+    "id": "cm2_fcc_primitive_volume",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec2/",
+    "reference": "MIT 8.511 Lecture 2 (graduate), Bravais lattice, reciprocal lattice and diffraction",
+    "reason": "FCC primitive-cell volume is a^3/4; with a=2 this is 8/4=2.",
+    "expr": "2^3/4",
+    "exact": "2"
+  },
+  {
+    "id": "cm2_bcc_primitive_volume",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec2/",
+    "reference": "MIT 8.511 Lecture 2 (graduate), Bravais lattice, reciprocal lattice and diffraction",
+    "reason": "BCC primitive-cell volume is a^3/2; with a=3 this is 27/2.",
+    "expr": "3^3/2",
+    "exact": "27/2"
+  },
+  {
+    "id": "cm2_fcc_atoms_per_cell",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec2/",
+    "reference": "MIT 8.511 Lecture 2 (graduate), Bravais lattice, reciprocal lattice and diffraction",
+    "reason": "Eight corners shared by 8 cells plus six faces shared by 2 give 1+3=4 atoms.",
+    "expr": "8/8+6/2",
+    "exact": "4"
+  },
+  {
+    "id": "cm2_diamond_atoms_per_cell",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec2/",
+    "reference": "MIT 8.511 Lecture 2 (graduate), Bravais lattice, reciprocal lattice and diffraction",
+    "reason": "Diamond adds 4 interior atoms to the FCC count 8/8+6/2, giving 8.",
+    "expr": "8/8+6/2+4",
+    "exact": "8"
+  },
+  {
+    "id": "cm2_sc_packing_fraction",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec2/",
+    "reference": "MIT 8.511 Lecture 2 (graduate), Bravais lattice, reciprocal lattice and diffraction",
+    "reason": "Simple-cubic touching spheres fill pi/6 of the cell. Approx via numeric(digits: 16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(pi/6, digits: 16)",
+    "approx": 0.523598775598299,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm2_bcc_packing_fraction",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec2/",
+    "reference": "MIT 8.511 Lecture 2 (graduate), Bravais lattice, reciprocal lattice and diffraction",
+    "reason": "BCC touching spheres fill sqrt(3)*pi/8 of the conventional cell. Approx via numeric(digits: 16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(sqrt(3)*pi/8, digits: 16)",
+    "approx": 0.680174761587832,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm2_fcc_packing_fraction",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec2/",
+    "reference": "MIT 8.511 Lecture 2 (graduate), Bravais lattice, reciprocal lattice and diffraction",
+    "reason": "FCC touching spheres fill pi/(3*sqrt(2)) of the conventional cell. Approx via numeric(digits: 16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(pi/(3*sqrt(2)), digits: 16)",
+    "approx": 0.740480489693061,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm2_cubic_plane_spacing_236",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec2/",
+    "reference": "MIT 8.511 Lecture 2 (graduate), Bravais lattice, reciprocal lattice and diffraction",
+    "reason": "Cubic spacing d=a/sqrt(h^2+k^2+l^2); a=6 and (2,3,6) give 6/7.",
+    "expr": "6/sqrt(2^2+3^2+6^2)",
+    "exact": "6/7"
+  },
+  {
+    "id": "cm2_bragg_sine",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec2/",
+    "reference": "MIT 8.511 Lecture 2 (graduate), Bravais lattice, reciprocal lattice and diffraction",
+    "reason": "Bragg's law sin(theta)=lambda/(2d); lambda=3 and d=15/4 in scaled units give 2/5.",
+    "expr": "3/(2*(15/4))",
+    "exact": "2/5"
+  },
+  {
+    "id": "cm2_bcc_forbidden_reflection",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec2/",
+    "reference": "MIT 8.511 Lecture 2 (graduate), Bravais lattice, reciprocal lattice and diffraction",
+    "reason": "BCC structure factor over f is 1+exp(i*pi*(h+k+l)); its real form for (1,0,0) is 1+cos(pi)=0.",
+    "expr": "simplify(1+cos(pi*(1+0+0)))",
+    "exact": "0"
+  },
+  {
+    "id": "cm2_fcc_111_structure_factor",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec2/",
+    "reference": "MIT 8.511 Lecture 2 (graduate), Bravais lattice, reciprocal lattice and diffraction",
+    "reason": "For FCC (1,1,1) all four basis phases are multiples of 2*pi, so F/f=4.",
+    "expr": "simplify(1+cos(2*pi)+cos(2*pi)+cos(2*pi))",
+    "exact": "4"
+  },
+  {
+    "id": "cm2_reciprocal_square_magnitude",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec2/",
+    "reference": "MIT 8.511 Lecture 2 (graduate), Bravais lattice, reciprocal lattice and diffraction",
+    "reason": "Square-lattice reciprocal magnitude is 2*pi/a; a=4 gives pi/2, so the residual is 0.",
+    "expr": "simplify(2*pi/4-pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "cm2_debye_waller_factor",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec2/",
+    "reference": "MIT 8.511 Lecture 2 (graduate), Bravais lattice, reciprocal lattice and diffraction",
+    "reason": "Debye-Waller intensity factor exp(-2W) with 2W=1/2 in scaled units is exp(-1/2). Approx via numeric(digits: 16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(exp(-1/2), digits: 16)",
+    "approx": 0.606530659712633,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm2_acoustic_branches",
+    "source": "https://ocw.mit.edu/courses/3-23-electrical-optical-and-magnetic-properties-of-materials-fall-2007/resources/lec7/",
+    "reference": "MIT 3.23 Lecture 7 (graduate), acoustic and optical phonons, Bravais lattices and reciprocal lattice",
+    "reason": "A 3D crystal always has 3 acoustic branches, one per spatial dimension.",
+    "expr": "3*1",
+    "exact": "3"
+  },
+  {
+    "id": "cm2_optical_branches_five_atom_basis",
+    "source": "https://ocw.mit.edu/courses/3-23-electrical-optical-and-magnetic-properties-of-materials-fall-2007/resources/lec7/",
+    "reference": "MIT 3.23 Lecture 7 (graduate), acoustic and optical phonons, Bravais lattices and reciprocal lattice",
+    "reason": "With p=5 atoms per primitive cell, optical branches number 3p-3=12.",
+    "expr": "3*5-3",
+    "exact": "12"
+  },
+  {
+    "id": "cm2_total_branches_five_atom_basis",
+    "source": "https://ocw.mit.edu/courses/3-23-electrical-optical-and-magnetic-properties-of-materials-fall-2007/resources/lec7/",
+    "reference": "MIT 3.23 Lecture 7 (graduate), acoustic and optical phonons, Bravais lattices and reciprocal lattice",
+    "reason": "With p=5 atoms per primitive cell there are 3p=15 phonon branches.",
+    "expr": "3*5",
+    "exact": "15"
+  },
+  {
+    "id": "cm2_monatomic_chain_max_frequency",
+    "source": "https://ocw.mit.edu/courses/3-23-electrical-optical-and-magnetic-properties-of-materials-fall-2007/resources/lec7/",
+    "reference": "MIT 3.23 Lecture 7 (graduate), acoustic and optical phonons, Bravais lattices and reciprocal lattice",
+    "reason": "Monatomic chain omega_max=2*sqrt(K/M); K=18, M=2 in scaled units give 2*3=6.",
+    "expr": "simplify(2*sqrt(18/2)-6)",
+    "exact": "0"
+  },
+  {
+    "id": "cm2_monatomic_chain_midzone_frequency",
+    "source": "https://ocw.mit.edu/courses/3-23-electrical-optical-and-magnetic-properties-of-materials-fall-2007/resources/lec7/",
+    "reference": "MIT 3.23 Lecture 7 (graduate), acoustic and optical phonons, Bravais lattices and reciprocal lattice",
+    "reason": "omega=6*sin(ka/2) in scaled units; ka=pi/3 gives 6*sin(pi/6)=3.",
+    "expr": "simplify(6*sin(pi/6))",
+    "exact": "3"
+  },
+  {
+    "id": "cm2_monatomic_chain_group_velocity",
+    "source": "https://ocw.mit.edu/courses/3-23-electrical-optical-and-magnetic-properties-of-materials-fall-2007/resources/lec7/",
+    "reference": "MIT 3.23 Lecture 7 (graduate), acoustic and optical phonons, Bravais lattices and reciprocal lattice",
+    "reason": "d(6*sin(theta/2))/d(theta) at theta=0 is 3, the scaled long-wavelength group-velocity factor.",
+    "setup": "symbol theta: Real",
+    "expr": "subst(diff(6*sin(theta/2), theta), theta = 0)",
+    "exact": "3"
+  },
+  {
+    "id": "cm2_diatomic_optical_gamma_frequency",
+    "source": "https://ocw.mit.edu/courses/3-23-electrical-optical-and-magnetic-properties-of-materials-fall-2007/resources/lec7/",
+    "reference": "MIT 3.23 Lecture 7 (graduate), acoustic and optical phonons, Bravais lattices and reciprocal lattice",
+    "reason": "Diatomic optical frequency at Gamma is sqrt(2K(1/m+1/M)); K=6,m=1,M=3 give sqrt(16)=4.",
+    "expr": "simplify(sqrt(2*6*(1/1+1/3))-4)",
+    "exact": "0"
+  },
+  {
+    "id": "cm2_diatomic_acoustic_zone_boundary",
+    "source": "https://ocw.mit.edu/courses/3-23-electrical-optical-and-magnetic-properties-of-materials-fall-2007/resources/lec7/",
+    "reference": "MIT 3.23 Lecture 7 (graduate), acoustic and optical phonons, Bravais lattices and reciprocal lattice",
+    "reason": "Acoustic branch at zone boundary is sqrt(2K/M); K=6,M=3 give 2.",
+    "expr": "simplify(sqrt(2*6/3)-2)",
+    "exact": "0"
+  },
+  {
+    "id": "cm2_diatomic_optical_zone_boundary",
+    "source": "https://ocw.mit.edu/courses/3-23-electrical-optical-and-magnetic-properties-of-materials-fall-2007/resources/lec7/",
+    "reference": "MIT 3.23 Lecture 7 (graduate), acoustic and optical phonons, Bravais lattices and reciprocal lattice",
+    "reason": "Optical branch at zone boundary is sqrt(2K/m); K=6,m=1 give 2*sqrt(3), so the residual is 0.",
+    "expr": "simplify(sqrt(2*6/1)-2*sqrt(3))",
+    "exact": "0"
+  },
+  {
+    "id": "cm2_bose_occupation_log3",
+    "source": "https://ocw.mit.edu/courses/3-23-electrical-optical-and-magnetic-properties-of-materials-fall-2007/resources/lec7/",
+    "reference": "MIT 3.23 Lecture 7 (graduate), acoustic and optical phonons, Bravais lattices and reciprocal lattice",
+    "reason": "Bose occupation 1/(exp(x)-1) at x=log(3) is 1/(3-1)=1/2.",
+    "expr": "simplify(1/(exp(log(3))-1))",
+    "exact": "1/2"
+  },
+  {
+    "id": "cm2_einstein_heat_capacity_factor",
+    "source": "https://ocw.mit.edu/courses/3-23-electrical-optical-and-magnetic-properties-of-materials-fall-2007/resources/lec7/",
+    "reference": "MIT 3.23 Lecture 7 (graduate), acoustic and optical phonons, Bravais lattices and reciprocal lattice",
+    "reason": "Einstein Cv/(3Nk)=x^2*exp(x)/(exp(x)-1)^2 at x=log(2) equals 2*(log 2)^2. Approx via numeric(digits: 16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(2*log(2)^2, digits: 16)",
+    "approx": 0.960906027836403,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm2_debye_low_temperature_heat_capacity",
+    "source": "https://ocw.mit.edu/courses/3-23-electrical-optical-and-magnetic-properties-of-materials-fall-2007/resources/lec7/",
+    "reference": "MIT 3.23 Lecture 7 (graduate), acoustic and optical phonons, Bravais lattices and reciprocal lattice",
+    "reason": "Debye low-T Cv/(Nk)=(12*pi^4/5)*(T/theta_D)^3; T/theta_D=1/10 gives 12*pi^4/5000. Approx via numeric(digits: 16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(12*pi^4/5000, digits: 16)",
+    "approx": 0.233781818481606,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm2_drude_conductivity",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec06/",
+    "reference": "MIT 8.512 Lecture 6 (graduate), scaling theory of localization and dimensionless conductance",
+    "reason": "Drude sigma=n*e^2*tau/m; scaled n=6,e=1,tau=2,m=3 give 4.",
+    "expr": "6*1^2*2/3",
+    "exact": "4"
+  },
+  {
+    "id": "cm2_mobility",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec06/",
+    "reference": "MIT 8.512 Lecture 6 (graduate), scaling theory of localization and dimensionless conductance",
+    "reason": "Mobility mu=e*tau/m; scaled e=1,tau=4,m=5 give 4/5.",
+    "expr": "1*4/5",
+    "exact": "4/5"
+  },
+  {
+    "id": "cm2_drude_resistivity",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec06/",
+    "reference": "MIT 8.512 Lecture 6 (graduate), scaling theory of localization and dimensionless conductance",
+    "reason": "Resistivity rho=m/(n*e^2*tau); scaled m=3,n=6,e=1,tau=2 give 1/4.",
+    "expr": "3/(6*1^2*2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "cm2_hall_coefficient",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec14/",
+    "reference": "MIT 8.511 Lecture 14 (graduate), Laughlin argument and quantum Hall edge states",
+    "reason": "Single-band Hall coefficient R_H=-1/(n*e); scaled n=4,e=1 give -1/4.",
+    "expr": "-1/(4*1)",
+    "exact": "-1/4"
+  },
+  {
+    "id": "cm2_hall_angle_tangent",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec14/",
+    "reference": "MIT 8.511 Lecture 14 (graduate), Laughlin argument and quantum Hall edge states",
+    "reason": "tan(theta_H)=mu*B; mu=3/2 and B=2 in scaled units give 3.",
+    "expr": "(3/2)*2",
+    "exact": "3"
+  },
+  {
+    "id": "cm2_cyclotron_frequency",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec14/",
+    "reference": "MIT 8.511 Lecture 14 (graduate), Laughlin argument and quantum Hall edge states",
+    "reason": "Cyclotron frequency omega_c=e*B/m; scaled e=1,B=6,m=3 give 2.",
+    "expr": "1*6/3",
+    "exact": "2"
+  },
+  {
+    "id": "cm2_diffusion_constant",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec06/",
+    "reference": "MIT 8.512 Lecture 6 (graduate), scaling theory of localization and dimensionless conductance",
+    "reason": "Diffusion constant D=v_F*l/3 in 3D; v_F=9,l=2 in scaled units give 6.",
+    "expr": "9*2/3",
+    "exact": "6"
+  },
+  {
+    "id": "cm2_einstein_relation_conductivity",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec06/",
+    "reference": "MIT 8.512 Lecture 6 (graduate), scaling theory of localization and dimensionless conductance",
+    "reason": "Einstein relation sigma=e^2*N(0)*D; scaled e=1,N(0)=3,D=2 give 6.",
+    "expr": "1^2*3*2",
+    "exact": "6"
+  },
+  {
+    "id": "cm2_mean_free_path",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec06/",
+    "reference": "MIT 8.512 Lecture 6 (graduate), scaling theory of localization and dimensionless conductance",
+    "reason": "Mean free path l=v*tau; v=7,tau=3 in scaled units give 21.",
+    "expr": "7*3",
+    "exact": "21"
+  },
+  {
+    "id": "cm2_ioffe_regel_parameter",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec06/",
+    "reference": "MIT 8.512 Lecture 6 (graduate), scaling theory of localization and dimensionless conductance",
+    "reason": "Ioffe-Regel parameter k_F*l with k_F=3/2,l=4 in scaled units is 6, well above the localization threshold 1.",
+    "expr": "(3/2)*4",
+    "exact": "6"
+  },
+  {
+    "id": "cm2_thouless_energy",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec06/",
+    "reference": "MIT 8.512 Lecture 6 (graduate), scaling theory of localization and dimensionless conductance",
+    "reason": "Thouless energy E_Th=D/L^2 in scaled units (hbar=1); D=12,L=2 give 3.",
+    "expr": "12/2^2",
+    "exact": "3"
+  },
+  {
+    "id": "cm2_level_spacing",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec06/",
+    "reference": "MIT 8.512 Lecture 6 (graduate), scaling theory of localization and dimensionless conductance",
+    "reason": "Mean level spacing 1/(N(0)*Vol); scaled N(0)=2,Vol=8 give 1/16.",
+    "expr": "1/(2*8)",
+    "exact": "1/16"
+  },
+  {
+    "id": "cm2_scaling_beta_3d",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec06/",
+    "reference": "MIT 8.512 Lecture 6 (graduate), scaling theory of localization and dimensionless conductance",
+    "reason": "One-loop beta(g)=(d-2)-1/g in scaled form; d=3,g=2 give 1/2.",
+    "expr": "(3-2)-1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "cm2_scaling_beta_2d",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec06/",
+    "reference": "MIT 8.512 Lecture 6 (graduate), scaling theory of localization and dimensionless conductance",
+    "reason": "One-loop beta(g)=(d-2)-1/g; d=2,g=4 give -1/4, flow toward localization.",
+    "expr": "(2-2)-1/4",
+    "exact": "-1/4"
+  },
+  {
+    "id": "cm2_mott_exponent_2d",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-512-theory-of-solids-ii-spring-2009/lecture-notes/MIT8_512s09_lec08.pdf",
+    "reference": "MIT 8.512 Lecture 8 (graduate), Mott variable-range hopping, Eqs. (5)-(9)",
+    "reason": "Mott VRH exponent is 1/(d+1); in d=2 it is 1/3.",
+    "expr": "1/(2+1)",
+    "exact": "1/3"
+  },
+  {
+    "id": "cm2_mott_exponent_3d",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-512-theory-of-solids-ii-spring-2009/lecture-notes/MIT8_512s09_lec08.pdf",
+    "reference": "MIT 8.512 Lecture 8 (graduate), Mott variable-range hopping, Eqs. (5)-(9)",
+    "reason": "Mott VRH exponent is 1/(d+1); in d=3 it is 1/4, the law of Lecture 8 Eq. (8).",
+    "expr": "1/(3+1)",
+    "exact": "1/4"
+  },
+  {
+    "id": "cm2_optimal_hop_length_ratio",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-512-theory-of-solids-ii-spring-2009/lecture-notes/MIT8_512s09_lec08.pdf",
+    "reference": "MIT 8.512 Lecture 8 (graduate), Mott variable-range hopping, Eqs. (5)-(9)",
+    "reason": "Optimal hop length scales as T^(-1/4) in 3D; raising T by 16 multiplies it by 16^(-1/4)=1/2.",
+    "expr": "simplify(16^(-1/4)-1/2)",
+    "exact": "0"
+  },
+  {
+    "id": "cm2_vrh_conductance_factor",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-512-theory-of-solids-ii-spring-2009/lecture-notes/MIT8_512s09_lec08.pdf",
+    "reference": "MIT 8.512 Lecture 8 (graduate), Mott variable-range hopping, Eqs. (5)-(9)",
+    "reason": "VRH conductance factor exp(-(T0/T)^(1/4)) with T0/T=81 is exp(-3). Approx via numeric(digits: 16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(exp(-81^(1/4)), digits: 16)",
+    "approx": 0.049787068367864,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm2_efros_shklovskii_exponent",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-512-theory-of-solids-ii-spring-2009/lecture-notes/MIT8_512s09_lec08.pdf",
+    "reference": "MIT 8.512 Lecture 8 (graduate), Mott variable-range hopping, Eqs. (5)-(9)",
+    "reason": "With a Coulomb gap the hopping exponent becomes 1/2 in any dimension.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "cm2_landauer_conductance",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec06/",
+    "reference": "MIT 8.512 Lecture 6 (graduate), scaling theory of localization and dimensionless conductance",
+    "reason": "Landauer G=(2e^2/h)*sum(T_i); scaled 2e^2/h=2 and transmissions 1/2+1/3+1/6=1 give G=2.",
+    "expr": "2*(1/2+1/3+1/6)",
+    "exact": "2"
+  },
+  {
+    "id": "cm2_quantum_hall_conductance_nu5",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec14/",
+    "reference": "MIT 8.511 Lecture 14 (graduate), Laughlin argument and quantum Hall edge states",
+    "reason": "Integer quantum Hall sigma_xy=nu*e^2/h; scaled e^2/h=1 and nu=5 give 5.",
+    "expr": "5*1",
+    "exact": "5"
+  },
+  {
+    "id": "cm2_filling_factor",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec14/",
+    "reference": "MIT 8.511 Lecture 14 (graduate), Laughlin argument and quantum Hall edge states",
+    "reason": "Filling nu=n*h/(e*B); scaled n=6,h/e=1,B=2 give 3.",
+    "expr": "6*1/2",
+    "exact": "3"
+  },
+  {
+    "id": "cm2_landau_level_energy",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec14/",
+    "reference": "MIT 8.511 Lecture 14 (graduate), Laughlin argument and quantum Hall edge states",
+    "reason": "Landau level E=(n+1/2)*hbar*omega_c; n=2 and scaled hbar*omega_c=4 give 10.",
+    "expr": "(2+1/2)*4",
+    "exact": "10"
+  },
+  {
+    "id": "cm2_magnetic_length_ratio",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec14/",
+    "reference": "MIT 8.511 Lecture 14 (graduate), Laughlin argument and quantum Hall edge states",
+    "reason": "Magnetic length scales as B^(-1/2); quadrupling B halves it.",
+    "expr": "simplify(1/sqrt(4)-1/2)",
+    "exact": "0"
+  },
+  {
+    "id": "cm2_fractional_charge_third",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec14/",
+    "reference": "MIT 8.511 Lecture 14 (graduate), Laughlin argument and quantum Hall edge states",
+    "reason": "At nu=1/3 the quasiparticle charge is e/3, a ratio 1/3 to the electron charge.",
+    "expr": "(1/3)/1",
+    "exact": "1/3"
+  },
+  {
+    "id": "cm2_landau_effective_mass_ratio",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec23_24/",
+    "reference": "MIT 8.512 Lectures 23-24 (graduate), Fermi liquid theory and Landau parameters",
+    "reason": "m*/m=1+F1s/3; F1s=3/2 gives 3/2.",
+    "expr": "1+(3/2)/3",
+    "exact": "3/2"
+  },
+  {
+    "id": "cm2_compressibility_ratio",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec23_24/",
+    "reference": "MIT 8.512 Lectures 23-24 (graduate), Fermi liquid theory and Landau parameters",
+    "reason": "kappa/kappa0=(m*/m)/(1+F0s); m*/m=3/2 and F0s=2 give 1/2.",
+    "expr": "(3/2)/(1+2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "cm2_spin_susceptibility_ratio",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec23_24/",
+    "reference": "MIT 8.512 Lectures 23-24 (graduate), Fermi liquid theory and Landau parameters",
+    "reason": "chi/chi0=(m*/m)/(1+F0a); m*/m=3/2 and F0a=-1/2 give 3.",
+    "expr": "(3/2)/(1-1/2)",
+    "exact": "3"
+  },
+  {
+    "id": "cm2_first_sound_speed_squared_ratio",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec23_24/",
+    "reference": "MIT 8.512 Lectures 23-24 (graduate), Fermi liquid theory and Landau parameters",
+    "reason": "c1^2/v_F^2=(1+F0s)(1+F1s/3)/3; F0s=2,F1s=3/2 give 3*3/2/3=3/2.",
+    "expr": "(1+2)*(1+(3/2)/3)/3",
+    "exact": "3/2"
+  },
+  {
+    "id": "cm2_wilson_ratio",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec23_24/",
+    "reference": "MIT 8.512 Lectures 23-24 (graduate), Fermi liquid theory and Landau parameters",
+    "reason": "Wilson ratio (chi/chi0)/(gamma/gamma0) with chi ratio 3 and gamma ratio m*/m=3/2 is 2.",
+    "expr": "3/(3/2)",
+    "exact": "2"
+  },
+  {
+    "id": "cm2_quasiparticle_weight",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec23_24/",
+    "reference": "MIT 8.512 Lectures 23-24 (graduate), Fermi liquid theory and Landau parameters",
+    "reason": "Z=1/(1-dSigma/domega); scaled slope -2 gives Z=1/3.",
+    "expr": "1/(1-(-2))",
+    "exact": "1/3"
+  },
+  {
+    "id": "cm2_quasiparticle_decay_scaling",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec23_24/",
+    "reference": "MIT 8.512 Lectures 23-24 (graduate), Fermi liquid theory and Landau parameters",
+    "reason": "Decay rate scales as E^2+(pi*T)^2; scaled E=3 and pi*T=4 give 25 in scaled units.",
+    "expr": "3^2+4^2",
+    "exact": "25"
+  },
+  {
+    "id": "cm2_kondo_temperature_factor",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec23_24/",
+    "reference": "MIT 8.512 Lectures 23-24 (graduate), Fermi liquid theory and Landau parameters",
+    "reason": "Kondo scale factor exp(-1/(rho*J)) with rho*J=1/4 is exp(-4). Approx via numeric(digits: 16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(exp(-1/(1/4)), digits: 16)",
+    "approx": 0.018315638888734,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm2_friedel_period_ratio",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec23_24/",
+    "reference": "MIT 8.512 Lectures 23-24 (graduate), Fermi liquid theory and Landau parameters",
+    "reason": "Friedel period pi/k_F halves when k_F doubles from 2 to 4 in scaled units.",
+    "expr": "simplify((pi/4)/(pi/2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "cm2_rkky_sign",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec23_24/",
+    "reference": "MIT 8.512 Lectures 23-24 (graduate), Fermi liquid theory and Landau parameters",
+    "reason": "RKKY coupling oscillates as cos(2*k_F*R); phase pi gives sign -1.",
+    "expr": "simplify(cos(pi))",
+    "exact": "-1"
+  },
+  {
+    "id": "cm2_thomas_fermi_length_ratio",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec23_24/",
+    "reference": "MIT 8.512 Lectures 23-24 (graduate), Fermi liquid theory and Landau parameters",
+    "reason": "Thomas-Fermi length scales as n^(-1/6); raising n by 64 halves it.",
+    "expr": "simplify(64^(-1/6)-1/2)",
+    "exact": "0"
+  },
+  {
+    "id": "cm2_plasmon_frequency",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec23_24/",
+    "reference": "MIT 8.512 Lectures 23-24 (graduate), Fermi liquid theory and Landau parameters",
+    "reason": "Plasma frequency sqrt(n*e^2/(eps*m)); scaled n=18,e=1,eps=2,m=1 give 3.",
+    "expr": "simplify(sqrt(18*1^2/(2*1))-3)",
+    "exact": "0"
+  },
+  {
+    "id": "cm2_debye_screening_length",
+    "source": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_15b/",
+    "reference": "MIT 6.730 Lecture 15b (graduate), semiconductor Fermi energy and band structure",
+    "reason": "Debye length sqrt(eps*kT/(e^2*n)); scaled eps=2,kT=8,e=1,n=4 give 2.",
+    "expr": "simplify(sqrt(2*8/(1^2*4))-2)",
+    "exact": "0"
+  },
+  {
+    "id": "cm2_intrinsic_carrier_density",
+    "source": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_15b/",
+    "reference": "MIT 6.730 Lecture 15b (graduate), semiconductor Fermi energy and band structure",
+    "reason": "n_i=sqrt(Nc*Nv)*exp(-Eg/(2kT)); scaled Nc=9,Nv=16,Eg/(2kT)=2 give 12*exp(-2). Approx via numeric(digits: 16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(sqrt(9*16)*exp(-2), digits: 16)",
+    "approx": 1.624023398839352,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm2_mass_action_hole_density",
+    "source": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_15b/",
+    "reference": "MIT 6.730 Lecture 15b (graduate), semiconductor Fermi energy and band structure",
+    "reason": "Mass action n*p=n_i^2; n_i=6,n=9 in scaled units give p=4.",
+    "expr": "6^2/9",
+    "exact": "4"
+  },
+  {
+    "id": "cm2_intrinsic_fermi_shift",
+    "source": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_15b/",
+    "reference": "MIT 6.730 Lecture 15b (graduate), semiconductor Fermi energy and band structure",
+    "reason": "Intrinsic Fermi shift (3/4)*kT*log(mh/me); scaled kT=1 and mh/me=exp(4) give 3.",
+    "expr": "simplify((3/4)*log(exp(4))-3)",
+    "exact": "0"
+  },
+  {
+    "id": "cm2_depletion_width",
+    "source": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_15b/",
+    "reference": "MIT 6.730 Lecture 15b (graduate), semiconductor Fermi energy and band structure",
+    "reason": "Depletion width sqrt(2*eps*V/(e*N)); scaled eps=2,V=9,e=1,N=1 give 6.",
+    "expr": "simplify(sqrt(2*2*9/(1*1))-6)",
+    "exact": "0"
+  },
+  {
+    "id": "cm2_built_in_potential",
+    "source": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_15b/",
+    "reference": "MIT 6.730 Lecture 15b (graduate), semiconductor Fermi energy and band structure",
+    "reason": "V_bi=(kT/e)*log(Na*Nd/n_i^2); scaled kT/e=2 and ratio exp(3) give 6.",
+    "expr": "simplify(2*log(exp(3))-6)",
+    "exact": "0"
+  },
+  {
+    "id": "cm2_einstein_diffusion_semiconductor",
+    "source": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_15b/",
+    "reference": "MIT 6.730 Lecture 15b (graduate), semiconductor Fermi energy and band structure",
+    "reason": "Einstein relation D=mu*kT/e; mu=6 and scaled kT/e=1/3 give D=2.",
+    "expr": "6*(1/3)",
+    "exact": "2"
+  },
+  {
+    "id": "cm2_drift_current_density",
+    "source": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_15b/",
+    "reference": "MIT 6.730 Lecture 15b (graduate), semiconductor Fermi energy and band structure",
+    "reason": "Drift J=n*e*mu*E; scaled n=2,e=1,mu=3,E=5 give 30.",
+    "expr": "2*1*3*5",
+    "exact": "30"
+  },
+  {
+    "id": "cm2_diffusion_current_density",
+    "source": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_15b/",
+    "reference": "MIT 6.730 Lecture 15b (graduate), semiconductor Fermi energy and band structure",
+    "reason": "Diffusion current magnitude e*D*dn/dx; scaled e=1,D=4,dn/dx=3/2 give 6.",
+    "expr": "1*4*(3/2)",
+    "exact": "6"
+  },
+  {
+    "id": "cm2_exciton_bohr_radius",
+    "source": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_15b/",
+    "reference": "MIT 6.730 Lecture 15b (graduate), semiconductor Fermi energy and band structure",
+    "reason": "Exciton radius eps_r*(m/mu)*a0; scaled eps_r=12,m/mu=4,a0=1 give 48.",
+    "expr": "12*4*1",
+    "exact": "48"
+  },
+  {
+    "id": "cm2_exciton_binding_energy",
+    "source": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_15b/",
+    "reference": "MIT 6.730 Lecture 15b (graduate), semiconductor Fermi energy and band structure",
+    "reason": "Exciton binding Ry*(mu/m)/eps_r^2; scaled Ry=64,mu/m=1/4,eps_r=4 give 1.",
+    "expr": "64*(1/4)/4^2",
+    "exact": "1"
+  },
+  {
+    "id": "cm2_donor_binding_energy",
+    "source": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_15b/",
+    "reference": "MIT 6.730 Lecture 15b (graduate), semiconductor Fermi energy and band structure",
+    "reason": "Hydrogenic donor binding Ry*(m*/m)/eps_r^2; scaled Ry=27,m*/m=1,eps_r=2 give 27/4.",
+    "expr": "27*1/2^2",
+    "exact": "27/4"
+  },
+  {
+    "id": "cm2_recombination_decay_factor",
+    "source": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_15b/",
+    "reference": "MIT 6.730 Lecture 15b (graduate), semiconductor Fermi energy and band structure",
+    "reason": "Excess carriers decay as exp(-t/tau); t/tau=log(5) leaves 1/5.",
+    "expr": "simplify(exp(-log(5))-1/5)",
+    "exact": "0"
+  }
+]

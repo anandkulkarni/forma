@@ -1,0 +1,619 @@
+[
+  {
+    "id": "cm_tb_chain_gamma_energy",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "1D tight binding E=-2t cos(ka); t=3/2, ka=0 gives -3.",
+    "expr": "-2*(3/2)*cos(0)",
+    "exact": "-3"
+  },
+  {
+    "id": "cm_tb_chain_zone_boundary_energy",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "E=-2t cos(ka); t=3/2, ka=pi gives +3.",
+    "expr": "-2*(3/2)*cos(pi)",
+    "exact": "3"
+  },
+  {
+    "id": "cm_tb_chain_midzone_energy",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "E=-2t cos(ka); t=3/2, ka=pi/3, cos=1/2 gives -3/2.",
+    "expr": "simplify(-2*(3/2)*cos(pi/3))",
+    "exact": "-3/2"
+  },
+  {
+    "id": "cm_tb_chain_bandwidth",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "1D nearest-neighbour bandwidth is 4t; t=5/4 gives 5.",
+    "expr": "4*(5/4)",
+    "exact": "5"
+  },
+  {
+    "id": "cm_tb_group_velocity_factor",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "dE/d(ka)=2t sin(ka); t=2 at ka=pi/2 gives 4 (hbar/a units).",
+    "setup": "symbol theta: Real",
+    "expr": "subst(diff(-4*cos(theta), theta), theta = pi/2)",
+    "exact": "4"
+  },
+  {
+    "id": "cm_tb_curvature_band_bottom",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "d2E/d(ka)2=2t cos(ka); t=3 at ka=0 gives 6, inverse effective mass sign positive.",
+    "setup": "symbol theta: Real",
+    "expr": "subst(diff(-6*cos(theta), theta, 2), theta = 0)",
+    "exact": "6"
+  },
+  {
+    "id": "cm_tb_curvature_zone_boundary",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "d2E/d(ka)2=2t cos(ka); t=3 at ka=pi gives -6, hole-like curvature.",
+    "setup": "symbol theta: Real",
+    "expr": "subst(diff(-6*cos(theta), theta, 2), theta = pi)",
+    "exact": "-6"
+  },
+  {
+    "id": "cm_tb_square_gamma_energy",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-511-theory-of-solids-i-fall-2004/assignments/pset_4.pdf",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Problem Set 4, tight-binding band structure",
+    "reason": "Square lattice E=-2t(cos kx a+cos ky a); t=1 at Gamma gives -4.",
+    "expr": "-2*(cos(0)+cos(0))",
+    "exact": "-4"
+  },
+  {
+    "id": "cm_tb_square_corner_energy",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-511-theory-of-solids-i-fall-2004/assignments/pset_4.pdf",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Problem Set 4, tight-binding band structure",
+    "reason": "Square lattice t=1 at (pi,pi): -2(-1-1)=4.",
+    "expr": "-2*(cos(pi)+cos(pi))",
+    "exact": "4"
+  },
+  {
+    "id": "cm_tb_square_saddle_energy",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-511-theory-of-solids-i-fall-2004/assignments/pset_4.pdf",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Problem Set 4, tight-binding band structure",
+    "reason": "Square lattice t=1 at (pi,0): -2(-1+1)=0, the van Hove saddle energy.",
+    "expr": "-2*(cos(pi)+cos(0))",
+    "exact": "0"
+  },
+  {
+    "id": "cm_tb_square_bandwidth",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-511-theory-of-solids-i-fall-2004/assignments/pset_4.pdf",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Problem Set 4, tight-binding band structure",
+    "reason": "Square-lattice bandwidth is 8t; t=3/4 gives 6.",
+    "expr": "8*(3/4)",
+    "exact": "6"
+  },
+  {
+    "id": "cm_tb_cubic_gamma_energy",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "Simple cubic E=-2t sum cos(ki a); t=1/2 at Gamma gives -3.",
+    "expr": "-2*(1/2)*(cos(0)+cos(0)+cos(0))",
+    "exact": "-3"
+  },
+  {
+    "id": "cm_tb_cubic_bandwidth",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "Simple-cubic bandwidth is 12t; t=1/3 gives 4.",
+    "expr": "12*(1/3)",
+    "exact": "4"
+  },
+  {
+    "id": "cm_graphene_dirac_real_structure_factor",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-511-theory-of-solids-i-fall-2004/assignments/pset_4.pdf",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Problem Set 4, tight-binding band structure",
+    "reason": "Graphene NN phase sum at K has real part 1+cos(2pi/3)+cos(4pi/3)=0, the Dirac point.",
+    "expr": "simplify(1+cos(2*pi/3)+cos(4*pi/3))",
+    "exact": "0"
+  },
+  {
+    "id": "cm_graphene_dirac_slope_factor",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-511-theory-of-solids-i-fall-2004/assignments/pset_4.pdf",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Problem Set 4, tight-binding band structure",
+    "reason": "Near K, E=(3ta/2)|q|; slope factor 3t/2 with t=2 (a=1) is 3.",
+    "expr": "3*2/2",
+    "exact": "3"
+  },
+  {
+    "id": "cm_ssh_gap",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "SSH gap at zone boundary is 2|t1-t2|; t1=5/4, t2=3/4 gives 1.",
+    "expr": "2*abs(5/4-3/4)",
+    "exact": "1"
+  },
+  {
+    "id": "cm_ssh_upper_band_gamma",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "SSH E=|t1+t2 exp(-ika)|; at k=0 with t1=5/4,t2=3/4 upper band is 2.",
+    "expr": "abs(5/4+3/4)",
+    "exact": "2"
+  },
+  {
+    "id": "cm_two_band_gap_hypotenuse",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "Two-level E=sqrt(d^2+V^2) with d=3,V=4 gives 5.",
+    "expr": "simplify(sqrt(3^2+4^2)-5)",
+    "exact": "0"
+  },
+  {
+    "id": "cm_nearly_free_electron_gap",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "Nearly-free-electron gap at Bragg plane is 2|V_G|; V_G=7/4 gives 7/2.",
+    "expr": "2*abs(7/4)",
+    "exact": "7/2"
+  },
+  {
+    "id": "cm_1d_dos_van_hove_ratio",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "1D DOS proportional to 1/sqrt(4t^2-E^2), t=1: g(0)/g(sqrt(3))=(1/2)/1=1/2.",
+    "expr": "simplify((1/sqrt(4-0))/(1/sqrt(4-3))-1/2)",
+    "exact": "0"
+  },
+  {
+    "id": "cm_1d_half_filling_fermi_ka",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "Half-filled 1D band fills |ka|<pi/2, so kF a=pi/2. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(pi/2, digits: 16)",
+    "approx": 1.570796326794897,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm_3d_fermi_energy_density_scaling",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "3D EF proportional to n^(2/3); density factor 8 gives EF factor 8^(2/3)=4.",
+    "expr": "simplify(8^(2/3)-4)",
+    "exact": "0"
+  },
+  {
+    "id": "cm_3d_dos_at_fermi",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "3D g(EF)=3n/(2EF); n=6, EF=3 gives 3.",
+    "expr": "3*6/(2*3)",
+    "exact": "3"
+  },
+  {
+    "id": "cm_3d_mean_electron_energy",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "Mean energy per electron at T=0 is 3EF/5; EF=10 gives 6.",
+    "expr": "3*10/5",
+    "exact": "6"
+  },
+  {
+    "id": "cm_sommerfeld_gamma_coefficient",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I (graduate), Lecture 10 / tight-binding band theory",
+    "reason": "Electronic specific-heat gamma=(pi^2/3)kB^2 g(EF); dimensionless coefficient pi^2/3. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(pi^2/3, digits: 16)",
+    "approx": 3.289868133696453,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm_bcs_gap_ratio",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "BCS weak coupling 2Delta0/(kB Tc)=2*1.764=3.528=441/125.",
+    "expr": "2*1764/1000",
+    "exact": "441/125"
+  },
+  {
+    "id": "cm_bcs_gap_from_tc",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "Delta0=1.764 kB Tc; kB=1, Tc=10 gives 17.64=441/25.",
+    "expr": "1764/1000*10",
+    "exact": "441/25"
+  },
+  {
+    "id": "cm_bcs_tc_lambda_half",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "Tc=1.13 ThetaD exp(-1/lambda); ThetaD=100, lambda=1/2 gives 113 exp(-2). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(113*exp(-2), digits: 16)",
+    "approx": 15.292887005737235,
+    "atol": 1e-12
+  },
+  {
+    "id": "cm_bcs_tc_lambda_quarter",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "Tc=1.13 ThetaD exp(-1/lambda); ThetaD=100, lambda=1/4 gives 113 exp(-4). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(113*exp(-4), digits: 16)",
+    "approx": 2.069667194426962,
+    "atol": 1e-12
+  },
+  {
+    "id": "cm_bogoliubov_quasiparticle_energy",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "E=sqrt(xi^2+Delta^2); xi=3, Delta=4 gives 5.",
+    "expr": "simplify(sqrt(3^2+4^2)-5)",
+    "exact": "0"
+  },
+  {
+    "id": "cm_bogoliubov_minimum_gap",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "Minimum quasiparticle energy at xi=0 equals Delta=7/2.",
+    "expr": "sqrt(0+(7/2)^2)",
+    "exact": "7/2"
+  },
+  {
+    "id": "cm_coherence_factor_u_squared",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "u^2=(1+xi/E)/2; xi=3,E=5 gives 4/5.",
+    "expr": "(1+3/5)/2",
+    "exact": "4/5"
+  },
+  {
+    "id": "cm_coherence_factor_v_squared",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "v^2=(1-xi/E)/2; xi=3,E=5 gives 1/5.",
+    "expr": "(1-3/5)/2",
+    "exact": "1/5"
+  },
+  {
+    "id": "cm_coherence_factor_uv",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "uv=Delta/(2E); Delta=4,E=5 gives 2/5.",
+    "expr": "4/(2*5)",
+    "exact": "2/5"
+  },
+  {
+    "id": "cm_bcs_dos_ratio_above_gap",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "BCS DOS ratio E/sqrt(E^2-Delta^2); E=5,Delta=4 gives 5/3.",
+    "expr": "simplify(5/sqrt(5^2-4^2)-5/3)",
+    "exact": "0"
+  },
+  {
+    "id": "cm_condensation_energy_density",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "Condensation energy density (1/2)N0 Delta^2; N0=2,Delta=3 gives 9.",
+    "expr": "(1/2)*2*3^2",
+    "exact": "9"
+  },
+  {
+    "id": "cm_bcs_specific_heat_jump",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "BCS specific-heat jump DeltaC/(gamma Tc)=1.43=143/100.",
+    "expr": "143/100",
+    "exact": "143/100"
+  },
+  {
+    "id": "cm_london_depth_density_scaling",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "London depth proportional to ns^(-1/2); quadrupling ns halves lambda, ratio 1/2.",
+    "expr": "simplify(1/sqrt(4)-1/2)",
+    "exact": "0"
+  },
+  {
+    "id": "cm_meissner_field_one_depth",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "Meissner decay B/B0=exp(-x/lambda); at x=lambda ratio exp(-1). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(exp(-1), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm_meissner_field_two_depths",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "Meissner decay at x=2 lambda gives exp(-2). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(exp(-2), digits: 16)",
+    "approx": 0.135335283236613,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm_bcs_coherence_length_factor",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec10_rev/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lecture 10, superconductors",
+    "reason": "xi0=hbar vF/(pi Delta); hbar=1,vF=pi,Delta=2 gives 1/2.",
+    "expr": "simplify(pi/(pi*2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "cm_gl_kappa_value",
+    "source": "https://ocw.mit.edu/courses/6-763-applied-superconductivity-fall-2005/315865539c8f6e35ab1a8d5ecd19e5e4_lecture16.pdf",
+    "reference": "MIT 6.763 Applied Superconductivity (graduate), Lecture 16, type-II superconductors",
+    "reason": "GL kappa=lambda/xi; lambda=90,xi=30 gives 3, type-II regime.",
+    "expr": "90/30",
+    "exact": "3"
+  },
+  {
+    "id": "cm_gl_type_boundary_kappa",
+    "source": "https://ocw.mit.edu/courses/6-763-applied-superconductivity-fall-2005/315865539c8f6e35ab1a8d5ecd19e5e4_lecture16.pdf",
+    "reference": "MIT 6.763 Applied Superconductivity (graduate), Lecture 16, type-II superconductors",
+    "reason": "Type-I/II boundary kappa=1/sqrt(2). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(1/sqrt(2), digits: 16)",
+    "approx": 0.707106781186547,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm_upper_critical_field_factor",
+    "source": "https://ocw.mit.edu/courses/6-763-applied-superconductivity-fall-2005/315865539c8f6e35ab1a8d5ecd19e5e4_lecture16.pdf",
+    "reference": "MIT 6.763 Applied Superconductivity (graduate), Lecture 16, type-II superconductors",
+    "reason": "Hc2=Phi0/(2pi xi^2); Phi0=2pi,xi=2 gives 1/4.",
+    "expr": "simplify(2*pi/(2*pi*2^2))",
+    "exact": "1/4"
+  },
+  {
+    "id": "cm_hc2_over_hc_kappa_three",
+    "source": "https://ocw.mit.edu/courses/6-763-applied-superconductivity-fall-2005/315865539c8f6e35ab1a8d5ecd19e5e4_lecture16.pdf",
+    "reference": "MIT 6.763 Applied Superconductivity (graduate), Lecture 16, type-II superconductors",
+    "reason": "Hc2/Hc=sqrt(2) kappa; kappa=3 gives 3 sqrt(2). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(3*sqrt(2), digits: 16)",
+    "approx": 4.242640687119286,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm_flux_quantum_pair_ratio",
+    "source": "https://ocw.mit.edu/courses/6-763-applied-superconductivity-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.763 Applied Superconductivity (graduate), Lectures 11-21, Josephson/BCS",
+    "reason": "Flux quantum h/(2e) is half of h/e, ratio 1/2 from Cooper-pair charge 2e.",
+    "expr": "(1/2)/1",
+    "exact": "1/2"
+  },
+  {
+    "id": "cm_josephson_current_phase",
+    "source": "https://ocw.mit.edu/courses/6-763-applied-superconductivity-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.763 Applied Superconductivity (graduate), Lectures 11-21, Josephson/BCS",
+    "reason": "I=Ic sin(phi); Ic=8, phi=pi/6 gives 4.",
+    "expr": "simplify(8*sin(pi/6))",
+    "exact": "4"
+  },
+  {
+    "id": "cm_josephson_frequency_factor",
+    "source": "https://ocw.mit.edu/courses/6-763-applied-superconductivity-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.763 Applied Superconductivity (graduate), Lectures 11-21, Josephson/BCS",
+    "reason": "AC Josephson f=2eV/h; with e/h=1 and V=3, f=6.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "cm_gl_order_parameter_squared",
+    "source": "https://ocw.mit.edu/courses/6-763-applied-superconductivity-fall-2005/315865539c8f6e35ab1a8d5ecd19e5e4_lecture16.pdf",
+    "reference": "MIT 6.763 Applied Superconductivity (graduate), Lecture 16, type-II superconductors",
+    "reason": "GL f=alpha|psi|^2+(beta/2)|psi|^4 minimised at |psi|^2=-alpha/beta; alpha=-2,beta=1 gives 2.",
+    "expr": "-(-2)/1",
+    "exact": "2"
+  },
+  {
+    "id": "cm_critical_field_temperature",
+    "source": "https://ocw.mit.edu/courses/6-763-applied-superconductivity-fall-2005/315865539c8f6e35ab1a8d5ecd19e5e4_lecture16.pdf",
+    "reference": "MIT 6.763 Applied Superconductivity (graduate), Lecture 16, type-II superconductors",
+    "reason": "Hc(T)=Hc0(1-(T/Tc)^2); Hc0=8,T/Tc=1/2 gives 6.",
+    "expr": "8*(1-(1/2)^2)",
+    "exact": "6"
+  },
+  {
+    "id": "cm_mf_ising_tc_square",
+    "source": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/63a2343dc24d8920e481ae5597183948_MIT8_334S14_pset4.pdf",
+    "reference": "MIT 8.334 Statistical Mechanics II (graduate), Problem Set 4 / mean-field Ising theory",
+    "reason": "Mean-field kB Tc=zJ; z=4,J=3/2,kB=1 gives 6.",
+    "expr": "4*(3/2)",
+    "exact": "6"
+  },
+  {
+    "id": "cm_mf_ising_tc_cubic",
+    "source": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/63a2343dc24d8920e481ae5597183948_MIT8_334S14_pset4.pdf",
+    "reference": "MIT 8.334 Statistical Mechanics II (graduate), Problem Set 4 / mean-field Ising theory",
+    "reason": "Mean-field kB Tc=zJ; z=6,J=2 gives 12.",
+    "expr": "6*2",
+    "exact": "12"
+  },
+  {
+    "id": "cm_curie_weiss_susceptibility",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec16_17/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lectures 16-17, ferromagnetism/antiferromagnetism",
+    "reason": "Curie-Weiss chi=C/(T-theta); C=12,T=8,theta=2 gives 2.",
+    "expr": "12/(8-2)",
+    "exact": "2"
+  },
+  {
+    "id": "cm_curie_weiss_ratio_temperatures",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec16_17/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lectures 16-17, ferromagnetism/antiferromagnetism",
+    "reason": "chi proportional to 1/(T-Tc); ratio chi(2Tc)/chi(3Tc) with Tc=1 is (1/1)/(1/2)=2.",
+    "expr": "(1/(2-1))/(1/(3-1))",
+    "exact": "2"
+  },
+  {
+    "id": "cm_mf_magnetization_field_argument",
+    "source": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/63a2343dc24d8920e481ae5597183948_MIT8_334S14_pset4.pdf",
+    "reference": "MIT 8.334 Statistical Mechanics II (graduate), Problem Set 4 / mean-field Ising theory",
+    "reason": "Mean-field m=tanh(beta(zJm+h)); at total argument 1/2, m=tanh(1/2). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(tanh(1/2), digits: 16)",
+    "approx": 0.46211715726001,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm_mf_spontaneous_magnetization_coeff",
+    "source": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/63a2343dc24d8920e481ae5597183948_MIT8_334S14_pset4.pdf",
+    "reference": "MIT 8.334 Statistical Mechanics II (graduate), Problem Set 4 / mean-field Ising theory",
+    "reason": "Near Tc, m approx sqrt(3) sqrt(1-T/Tc); coefficient sqrt(3). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(sqrt(3), digits: 16)",
+    "approx": 1.732050807568877,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm_mf_spontaneous_magnetization_value",
+    "source": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/63a2343dc24d8920e481ae5597183948_MIT8_334S14_pset4.pdf",
+    "reference": "MIT 8.334 Statistical Mechanics II (graduate), Problem Set 4 / mean-field Ising theory",
+    "reason": "m=sqrt(3(1-T/Tc)); T/Tc=11/12 gives sqrt(1/4)=1/2.",
+    "expr": "simplify(sqrt(3*(1-11/12))-1/2)",
+    "exact": "0"
+  },
+  {
+    "id": "cm_landau_minimum_m_squared",
+    "source": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/63a2343dc24d8920e481ae5597183948_MIT8_334S14_pset4.pdf",
+    "reference": "MIT 8.334 Statistical Mechanics II (graduate), Problem Set 4 / mean-field Ising theory",
+    "reason": "Landau F=(a/2)m^2+(b/4)m^4, a<0: m^2=-a/b; a=-4,b=2 gives 2.",
+    "expr": "-(-4)/2",
+    "exact": "2"
+  },
+  {
+    "id": "cm_landau_minimum_free_energy",
+    "source": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/63a2343dc24d8920e481ae5597183948_MIT8_334S14_pset4.pdf",
+    "reference": "MIT 8.334 Statistical Mechanics II (graduate), Problem Set 4 / mean-field Ising theory",
+    "reason": "Landau minimum F=-a^2/(4b); a=-4,b=2 gives -2.",
+    "expr": "-(-4)^2/(4*2)",
+    "exact": "-2"
+  },
+  {
+    "id": "cm_mf_critical_exponent_scaling_rushbrooke",
+    "source": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/63a2343dc24d8920e481ae5597183948_MIT8_334S14_pset4.pdf",
+    "reference": "MIT 8.334 Statistical Mechanics II (graduate), Problem Set 4 / mean-field Ising theory",
+    "reason": "Mean-field alpha=0,beta=1/2,gamma=1 satisfy alpha+2beta+gamma=2.",
+    "expr": "0+2*(1/2)+1",
+    "exact": "2"
+  },
+  {
+    "id": "cm_mf_critical_exponent_widom",
+    "source": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/63a2343dc24d8920e481ae5597183948_MIT8_334S14_pset4.pdf",
+    "reference": "MIT 8.334 Statistical Mechanics II (graduate), Problem Set 4 / mean-field Ising theory",
+    "reason": "Widom gamma=beta(delta-1); beta=1/2,delta=3 gives 1.",
+    "expr": "(1/2)*(3-1)",
+    "exact": "1"
+  },
+  {
+    "id": "cm_mf_critical_exponent_fisher",
+    "source": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/63a2343dc24d8920e481ae5597183948_MIT8_334S14_pset4.pdf",
+    "reference": "MIT 8.334 Statistical Mechanics II (graduate), Problem Set 4 / mean-field Ising theory",
+    "reason": "Fisher gamma=nu(2-eta); nu=1/2,eta=0 gives 1.",
+    "expr": "(1/2)*(2-0)",
+    "exact": "1"
+  },
+  {
+    "id": "cm_brillouin_j_one_value",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec16_17/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lectures 16-17, ferromagnetism/antiferromagnetism",
+    "reason": "Brillouin B1(x)=(3/2)coth(3x/2)-(1/2)coth(x/2); at x=1 via cosh/sinh. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric((3/2)*(cosh(3/2)/sinh(3/2))-(1/2)*(cosh(1/2)/sinh(1/2)), digits: 16)",
+    "approx": 0.575210382604441,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm_curie_constant_j_one_factor",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec16_17/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lectures 16-17, ferromagnetism/antiferromagnetism",
+    "reason": "Curie constant proportional to J(J+1); J=1 gives 2.",
+    "expr": "1*(1+1)",
+    "exact": "2"
+  },
+  {
+    "id": "cm_curie_constant_j_three_half_factor",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec16_17/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lectures 16-17, ferromagnetism/antiferromagnetism",
+    "reason": "J(J+1) for J=3/2 is (3/2)(5/2)=15/4.",
+    "expr": "(3/2)*(5/2)",
+    "exact": "15/4"
+  },
+  {
+    "id": "cm_effective_moment_j_one",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec16_17/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lectures 16-17, ferromagnetism/antiferromagnetism",
+    "reason": "mu_eff=g sqrt(J(J+1)) muB; g=2,J=1 gives 2 sqrt(2) muB. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(2*sqrt(2), digits: 16)",
+    "approx": 2.82842712474619,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm_stoner_criterion_satisfied",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec16_17/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lectures 16-17, ferromagnetism/antiferromagnetism",
+    "reason": "Stoner instability when I g(EF)>1; I=2,g=3/4 product 3/2 exceeds 1.",
+    "expr": "2*(3/4) > 1",
+    "boolean": true
+  },
+  {
+    "id": "cm_exchange_splitting_stoner",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec16_17/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lectures 16-17, ferromagnetism/antiferromagnetism",
+    "reason": "Exchange splitting Delta=I m; I=4,m=1/2 gives 2.",
+    "expr": "4*(1/2)",
+    "exact": "2"
+  },
+  {
+    "id": "cm_ferromagnet_spin_wave_energy",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec16_17/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lectures 16-17, ferromagnetism/antiferromagnetism",
+    "reason": "Ferromagnetic magnon omega=Dk^2; D=3,k=2 gives 12.",
+    "expr": "3*2^2",
+    "exact": "12"
+  },
+  {
+    "id": "cm_ferromagnet_spin_wave_scaling",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec16_17/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lectures 16-17, ferromagnetism/antiferromagnetism",
+    "reason": "Quadratic magnon: doubling k multiplies omega by 4.",
+    "expr": "(2^2)/(1^2)",
+    "exact": "4"
+  },
+  {
+    "id": "cm_antiferromagnet_spin_wave_energy",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec16_17/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lectures 16-17, ferromagnetism/antiferromagnetism",
+    "reason": "Antiferromagnetic magnon omega=c k at small k; c=5,k=3/5 gives 3.",
+    "expr": "5*(3/5)",
+    "exact": "3"
+  },
+  {
+    "id": "cm_heisenberg_mf_tc_spin_one",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec16_17/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lectures 16-17, ferromagnetism/antiferromagnetism",
+    "reason": "Heisenberg MF kB Tc=zJ S(S+1)/3; z=6,J=1,S=1 gives 4.",
+    "expr": "6*1*1*2/3",
+    "exact": "4"
+  },
+  {
+    "id": "cm_heisenberg_mf_tc_spin_half",
+    "source": "https://ocw.mit.edu/courses/8-512-theory-of-solids-ii-spring-2009/resources/mit8_512s09_lec16_17/",
+    "reference": "MIT 8.512 Theory of Solids II (graduate), Lectures 16-17, ferromagnetism/antiferromagnetism",
+    "reason": "Heisenberg MF kB Tc=zJ S(S+1)/3; z=4,J=2,S=1/2 gives 2.",
+    "expr": "4*2*(1/2)*(3/2)/3",
+    "exact": "2"
+  },
+  {
+    "id": "cm_ising_entropy_zero_magnetization",
+    "source": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/63a2343dc24d8920e481ae5597183948_MIT8_334S14_pset4.pdf",
+    "reference": "MIT 8.334 Statistical Mechanics II (graduate), Problem Set 4 / mean-field Ising theory",
+    "reason": "Entropy per spin at m=0 is kB ln2; kB=1 gives ln2. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(log(2), digits: 16)",
+    "approx": 0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "cm_onsager_square_ising_tc",
+    "source": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/63a2343dc24d8920e481ae5597183948_MIT8_334S14_pset4.pdf",
+    "reference": "MIT 8.334 Statistical Mechanics II (graduate), Problem Set 4 / mean-field Ising theory",
+    "reason": "Onsager exact square-lattice kB Tc/J=2/ln(1+sqrt(2)). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(2/log(1+sqrt(2)), digits: 16)",
+    "approx": 2.269185314213022,
+    "atol": 1e-14
+  }
+]

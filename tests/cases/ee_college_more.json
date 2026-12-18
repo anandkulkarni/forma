@@ -1,0 +1,614 @@
+[
+  {
+    "id": "ee29_loaded_divider_voltage",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 3 (node/mesh methods, KCL/KVL)",
+    "reason": "24 V drives 6 kohm in series with 6 kohm parallel 3 kohm (=2 kohm); divider gives 24*2/(6+2)=6 V.",
+    "expr": "24*(1/(1/6+1/3))/(6+1/(1/6+1/3))",
+    "exact": "6"
+  },
+  {
+    "id": "ee29_thevenin_resistance_parallel",
+    "source": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/6_061_s11_textbook.pdf",
+    "reference": "MIT 6.061 Introduction to Electric Power Systems, Ch. 1 (network theory, Thevenin/Norton)",
+    "reason": "Deactivating sources, 4 ohm in series with 6 ohm parallel 3 ohm (=2 ohm) gives Rth=6 ohm.",
+    "expr": "4+1/(1/6+1/3)",
+    "exact": "6"
+  },
+  {
+    "id": "ee29_norton_short_circuit_current",
+    "source": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/6_061_s11_textbook.pdf",
+    "reference": "MIT 6.061 Introduction to Electric Power Systems, Ch. 1 (network theory, Thevenin/Norton)",
+    "reason": "An 18 V source behind 3+6 ohm delivers short-circuit (Norton) current 18/9=2 A.",
+    "expr": "18/(3+6)",
+    "exact": "2"
+  },
+  {
+    "id": "ee29_maximum_power_transfer",
+    "source": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/6_061_s11_textbook.pdf",
+    "reference": "MIT 6.061 Introduction to Electric Power Systems, Ch. 1 (network theory, Thevenin/Norton)",
+    "reason": "With Vth=12 V and Rth=6 ohm, matched-load power is Vth^2/(4 Rth)=144/24=6 W.",
+    "expr": "12^2/(4*6)",
+    "exact": "6"
+  },
+  {
+    "id": "ee29_mesh_current_first_loop",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 3 (node/mesh methods, KCL/KVL)",
+    "reason": "Mesh equations 5i1-2i2=10, -2i1+4i2=0 have determinant 16, so i1=40/16=5/2 A.",
+    "expr": "linearSolve([[5,-2],[-2,4]],[10,0]).solution[1]",
+    "exact": "5/2"
+  },
+  {
+    "id": "ee29_mesh_current_second_loop",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 3 (node/mesh methods, KCL/KVL)",
+    "reason": "Same mesh system: i2=(5*0+2*10)/16=20/16=5/4 A by Cramer's rule.",
+    "expr": "linearSolve([[5,-2],[-2,4]],[10,0]).solution[2]",
+    "exact": "5/4"
+  },
+  {
+    "id": "ee29_capacitor_charge_from_current",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 3 (node/mesh methods, KCL/KVL)",
+    "reason": "Charge is the integral of current 3e^-t from 0 to log(2): 3(1-1/2)=3/2 C (scaled units).",
+    "setup": "symbol t: Real",
+    "expr": "integrate(3*exp(-t), t, 0, log(2))",
+    "exact": "3/2"
+  },
+  {
+    "id": "ee29_inductor_voltage_at_zero",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 3 (node/mesh methods, KCL/KVL)",
+    "reason": "v=L di/dt with L=1/2 H and i=4 sin(3t): di/dt at 0 is 12, so v=6 V.",
+    "setup": "symbol t: Real",
+    "expr": "subst((1/2)*diff(4*sin(3*t), t), t=0)",
+    "exact": "6"
+  },
+  {
+    "id": "ee29_rc_discharge_half_voltage",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 3 (node/mesh methods, KCL/KVL)",
+    "reason": "RC discharge 16e^(-t/tau) at t=tau log(2) is half its start: 16/2=8 V.",
+    "expr": "simplify(16*exp(-log(2)))",
+    "exact": "8"
+  },
+  {
+    "id": "ee29_rl_decay_third_current",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 3 (node/mesh methods, KCL/KVL)",
+    "reason": "RL decay 9e^(-t/tau) at t=tau log(3) is 9/3=3 A.",
+    "expr": "simplify(9*exp(-log(3)))",
+    "exact": "3"
+  },
+  {
+    "id": "ee29_series_rlc_resonant_frequency",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 3 (node/mesh methods, KCL/KVL)",
+    "reason": "Resonance omega0=1/sqrt(LC) with L=1/25 H, C=1/100 F gives 1/sqrt(1/2500)=50 rad/s.",
+    "expr": "1/sqrt((1/25)*(1/100))",
+    "exact": "50"
+  },
+  {
+    "id": "ee29_series_rlc_quality_factor",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 3 (node/mesh methods, KCL/KVL)",
+    "reason": "Series Q=omega0 L/R=50*(1/25)/2=1.",
+    "expr": "50*(1/25)/2",
+    "exact": "1"
+  },
+  {
+    "id": "ee29_parallel_rlc_quality_factor",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 3 (node/mesh methods, KCL/KVL)",
+    "reason": "Parallel Q=R/(omega0 L)=20/(50/25)=20/2=10.",
+    "expr": "20/(50*(1/25))",
+    "exact": "10"
+  },
+  {
+    "id": "ee29_ac_impedance_magnitude_6_8",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 3 (node/mesh methods, KCL/KVL)",
+    "reason": "Impedance with R=6 ohm and net reactance 8 ohm has magnitude sqrt(36+64)=10 ohm.",
+    "expr": "sqrt(6^2+8^2)",
+    "exact": "10"
+  },
+  {
+    "id": "ee29_power_factor_resistive_fraction",
+    "source": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/6_061_s11_textbook.pdf",
+    "reference": "MIT 6.061 Introduction to Electric Power Systems, Ch. 1 (network theory, Thevenin/Norton)",
+    "reason": "Power factor is R/|Z|=6/10=3/5 for the 6-8-10 impedance triangle.",
+    "expr": "6/sqrt(6^2+8^2)",
+    "exact": "3/5"
+  },
+  {
+    "id": "ee29_inverting_amp_gain_47_10",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/611cea8b3c59b5f5eba5be0bd8ddb0ef_ke3SL_R92ys.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 20 (op-amp building blocks)",
+    "reason": "Inverting gain -Rf/R1 with Rf=47 kohm, R1=10 kohm is -47/10.",
+    "expr": "-47/10",
+    "exact": "-47/10"
+  },
+  {
+    "id": "ee29_noninverting_amp_gain_four",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/611cea8b3c59b5f5eba5be0bd8ddb0ef_ke3SL_R92ys.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 20 (op-amp building blocks)",
+    "reason": "Noninverting gain 1+Rf/R1=1+39/13=4.",
+    "expr": "1+39/13",
+    "exact": "4"
+  },
+  {
+    "id": "ee29_differential_amp_output",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/611cea8b3c59b5f5eba5be0bd8ddb0ef_ke3SL_R92ys.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 20 (op-amp building blocks)",
+    "reason": "Matched differential amp gain Rf/R=50/10=5 times input difference 3-1=2 V gives 10 V.",
+    "expr": "(50/10)*(3-1)",
+    "exact": "10"
+  },
+  {
+    "id": "ee29_summing_amp_output",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/611cea8b3c59b5f5eba5be0bd8ddb0ef_ke3SL_R92ys.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 20 (op-amp building blocks)",
+    "reason": "Summing amp output -(2*1+1*4)=-6 V for gains 2 and 1 with inputs 1 V and 4 V.",
+    "expr": "-(2*1+1*4)",
+    "exact": "-6"
+  },
+  {
+    "id": "ee29_integrator_output_slope",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/611cea8b3c59b5f5eba5be0bd8ddb0ef_ke3SL_R92ys.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 20 (op-amp building blocks)",
+    "reason": "Integrator slope -vin/(RC) with vin=2 V and RC=1/2 s is -4 V/s.",
+    "expr": "-2/(1/2)",
+    "exact": "-4"
+  },
+  {
+    "id": "ee29_differentiator_output_at_two",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/611cea8b3c59b5f5eba5be0bd8ddb0ef_ke3SL_R92ys.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 20 (op-amp building blocks)",
+    "reason": "Differentiator -RC dv/dt with RC=1/10 s and v=5t^2: dv/dt=20 at t=2, output -2 V.",
+    "setup": "symbol t: Real",
+    "expr": "subst(-(1/10)*diff(5*t^2, t), t=2)",
+    "exact": "-2"
+  },
+  {
+    "id": "ee29_schmitt_upper_threshold",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/611cea8b3c59b5f5eba5be0bd8ddb0ef_ke3SL_R92ys.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 20 (op-amp building blocks)",
+    "reason": "Schmitt threshold beta*Vsat with beta=10/(10+40)=1/5 and Vsat=15 V is 3 V.",
+    "expr": "(10/(10+40))*15",
+    "exact": "3"
+  },
+  {
+    "id": "ee29_instrumentation_amp_gain",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/611cea8b3c59b5f5eba5be0bd8ddb0ef_ke3SL_R92ys.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 20 (op-amp building blocks)",
+    "reason": "Instrumentation gain 1+2R/Rg=1+2*25/10=6.",
+    "expr": "1+2*25/10",
+    "exact": "6"
+  },
+  {
+    "id": "ee29_cmrr_db_ten_thousand",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/611cea8b3c59b5f5eba5be0bd8ddb0ef_ke3SL_R92ys.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 20 (op-amp building blocks)",
+    "reason": "CMRR of 10000 in decibels is 20 log10(10000)=80 dB; approx rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(20*log(10000)/log(10), digits: 16)",
+    "approx": 80.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "ee29_slew_limited_frequency_scaled",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/611cea8b3c59b5f5eba5be0bd8ddb0ef_ke3SL_R92ys.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 20 (op-amp building blocks)",
+    "reason": "Full-power bandwidth SR/(2 pi Vp) with scaled SR=5 and Vp=1 gives 5/(2 pi); approx rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(5/(2*pi), digits: 16)",
+    "approx": 0.795774715459477,
+    "atol": 1e-14
+  },
+  {
+    "id": "ee29_mosfet_saturation_current",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 11 (MOSFET amplifier, small-signal model)",
+    "reason": "Saturation Id=(K/2)(Vgs-Vt)^2 with K=2 mA/V^2, Vgs=3 V, Vt=1 V gives (1)(4)=4 mA.",
+    "expr": "(2/2)*(3-1)^2",
+    "exact": "4"
+  },
+  {
+    "id": "ee29_mosfet_transconductance",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 11 (MOSFET small-signal gm)",
+    "reason": "gm=K(Vgs-Vt)=2*(3-1)=4 mS.",
+    "expr": "2*(3-1)",
+    "exact": "4"
+  },
+  {
+    "id": "ee29_common_source_gain_parallel_load",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 11 (small-signal amplifier gain)",
+    "reason": "CS gain -gm(RD||RL): gm=4 mS and 5 kohm parallel 5 kohm is 5/2 kohm, so gain is -10.",
+    "expr": "-4*(1/(1/5+1/5))",
+    "exact": "-10"
+  },
+  {
+    "id": "ee29_diode_current_ratio_triple",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 3 (node/mesh methods, KCL/KVL)",
+    "reason": "Shockley ratio exp(deltaV/Vt) with deltaV=Vt log(3) (Vt=1/40 V) equals 3.",
+    "expr": "simplify(exp((log(3)/40)/(1/40)))",
+    "exact": "3"
+  },
+  {
+    "id": "ee29_bjt_current_gain_beta",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/c558f62c35d4e1e22fb4579fb45ea663_RsJ1eg7XNVs.pdf",
+    "reference": "MIT 6.002 Circuits and Electronics, Lecture 3 (node/mesh methods, KCL/KVL)",
+    "reason": "Beta=Ic/Ib with Ic=6 mA and Ib=3/100 mA is 6*100/3=200.",
+    "expr": "6/(3/100)",
+    "exact": "200"
+  },
+  {
+    "id": "ee29_convolution_exponentials_value",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Signals and Systems, lecture notes (convolution, Fourier/Laplace/Z, sampling)",
+    "reason": "Convolution of e^-t u(t) with itself at t=2 is 2e^-2; residual after subtracting that value is 0.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate(exp(-t)*exp(-(2-t)), t, 0, 2)-2*exp(-2))",
+    "exact": "0"
+  },
+  {
+    "id": "ee29_dt_step_response_geometric_sum",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Signals and Systems, lecture notes (convolution, Fourier/Laplace/Z, sampling)",
+    "reason": "Step response of h[n]=(1/2)^n summed over n=0..3 is 1+1/2+1/4+1/8=15/8.",
+    "expr": "sum(i in 0..3, (1/2)^i)",
+    "exact": "15/8"
+  },
+  {
+    "id": "ee29_z_transform_value_at_two",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Signals and Systems, lecture notes (convolution, Fourier/Laplace/Z, sampling)",
+    "reason": "Z transform 1/(1-a z^-1) with a=1/2 at z=2 is 1/(1-1/4)=4/3.",
+    "expr": "1/(1-(1/2)/2)",
+    "exact": "4/3"
+  },
+  {
+    "id": "ee29_laplace_repeated_pole_value",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Signals and Systems, lecture notes (convolution, Fourier/Laplace/Z, sampling)",
+    "reason": "Repeated-pole transform 1/(s+2)^2 at s=2 is 1/16.",
+    "expr": "1/(2+2)^2",
+    "exact": "1/16"
+  },
+  {
+    "id": "ee29_square_wave_fifth_harmonic",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Signals and Systems, lecture notes (convolution, Fourier/Laplace/Z, sampling)",
+    "reason": "Unit square wave odd harmonic amplitudes are 4/(k pi); k=5 gives 4/(5 pi), approx rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(4/(5*pi), digits: 16)",
+    "approx": 0.254647908947033,
+    "atol": 1e-14
+  },
+  {
+    "id": "ee29_parseval_square_wave_power",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Signals and Systems, lecture notes (convolution, Fourier/Laplace/Z, sampling)",
+    "reason": "Parseval: mean square of a +-3 square wave over one period is 9; residual is 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(9, x, -pi, pi)/(2*pi)-9)",
+    "exact": "0"
+  },
+  {
+    "id": "ee29_dtft_magnitude_at_pi",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Signals and Systems, lecture notes (convolution, Fourier/Laplace/Z, sampling)",
+    "reason": "DTFT 1/(1-a e^-j omega) with a=1/3 at omega=pi has magnitude 1/(1+1/3)=3/4.",
+    "expr": "1/(1+1/3)",
+    "exact": "3/4"
+  },
+  {
+    "id": "ee29_sampling_alias_folded_frequency",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Signals and Systems, lecture notes (convolution, Fourier/Laplace/Z, sampling)",
+    "reason": "Sampling at 50 Hz, a 130 Hz tone aliases to 130-100=30 Hz then folds about 25 Hz to 50-30=20 Hz.",
+    "expr": "50-(130-2*50)",
+    "exact": "20"
+  },
+  {
+    "id": "ee29_bode_first_order_magnitude",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Signals and Systems, lecture notes (convolution, Fourier/Laplace/Z, sampling)",
+    "reason": "First-order lowpass magnitude 1/sqrt(1+(omega/omega_c)^2) at ratio 3 is 1/sqrt(10), approx rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(1/sqrt(1+3^2), digits: 16)",
+    "approx": 0.316227766016838,
+    "atol": 1e-14
+  },
+  {
+    "id": "ee29_bode_first_order_phase",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/lecture-notes/",
+    "reference": "MIT 6.003 Signals and Systems, lecture notes (convolution, Fourier/Laplace/Z, sampling)",
+    "reason": "First-order lowpass phase at omega/omega_c=3 is -atan(3) rad, approx rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(-atan(3), digits: 16)",
+    "approx": -1.249045772398254,
+    "atol": 1e-14
+  },
+  {
+    "id": "ee29_feedback_closed_loop_dc_gain",
+    "source": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/abd45f66e959ed505e02a804c55b41d3_6_302rec13.pdf",
+    "reference": "MIT 6.302 Feedback Systems, Recitation 3 (Black's formula, margins, root locus)",
+    "reason": "Black's formula L/(1+L) with DC loop gain L=9 gives 9/10.",
+    "expr": "9/(1+9)",
+    "exact": "9/10"
+  },
+  {
+    "id": "ee29_feedback_sensitivity_dc",
+    "source": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/abd45f66e959ed505e02a804c55b41d3_6_302rec13.pdf",
+    "reference": "MIT 6.302 Feedback Systems, Recitation 3 (Black's formula, margins, root locus)",
+    "reason": "Sensitivity 1/(1+L) with L=9 is 1/10.",
+    "expr": "1/(1+9)",
+    "exact": "1/10"
+  },
+  {
+    "id": "ee29_type_one_ramp_steady_error",
+    "source": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/abd45f66e959ed505e02a804c55b41d3_6_302rec13.pdf",
+    "reference": "MIT 6.302 Feedback Systems, Recitation 3 (Black's formula, margins, root locus)",
+    "reason": "Type-1 loop ramp steady-state error is 1/Kv; Kv=25 gives 1/25.",
+    "expr": "1/25",
+    "exact": "1/25"
+  },
+  {
+    "id": "ee29_second_order_overshoot_zeta",
+    "source": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/abd45f66e959ed505e02a804c55b41d3_6_302rec13.pdf",
+    "reference": "MIT 6.302 Feedback Systems, Recitation 3 (Black's formula, margins, root locus)",
+    "reason": "Overshoot exp(-pi zeta/sqrt(1-zeta^2)) with zeta=3/5 simplifies exponent to -3 pi/4, approx rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(exp(-pi*(3/5)/sqrt(1-(3/5)^2)), digits: 16)",
+    "approx": 0.094780224842155,
+    "atol": 1e-14
+  },
+  {
+    "id": "ee29_second_order_settling_estimate",
+    "source": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/abd45f66e959ed505e02a804c55b41d3_6_302rec13.pdf",
+    "reference": "MIT 6.302 Feedback Systems, Recitation 3 (Black's formula, margins, root locus)",
+    "reason": "Two-percent settling estimate 4/(zeta omega_n) with zeta=1/2, omega_n=8 is 4/4=1 s.",
+    "expr": "4/((1/2)*8)",
+    "exact": "1"
+  },
+  {
+    "id": "ee29_twos_complement_min_8bit",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "8-bit two's-complement minimum is -2^7=-128.",
+    "expr": "-2^7",
+    "exact": "-128"
+  },
+  {
+    "id": "ee29_unsigned_max_10bit",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "10-bit unsigned maximum is 2^10-1=1023.",
+    "expr": "2^10-1",
+    "exact": "1023"
+  },
+  {
+    "id": "ee29_twos_complement_1011_value",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "4-bit pattern 1011 is -8+0+2+1=-5 in two's complement.",
+    "expr": "-8+2+1",
+    "exact": "-5"
+  },
+  {
+    "id": "ee29_mux_select_bits_32_to_1",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "A 32-to-1 mux needs log2(32)=5 select bits.",
+    "expr": "simplify(log(32)/log(2))",
+    "exact": "5"
+  },
+  {
+    "id": "ee29_decoder_outputs_6bit",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "A 6-bit decoder has 2^6=64 outputs.",
+    "expr": "2^6",
+    "exact": "64"
+  },
+  {
+    "id": "ee29_full_adder_carry_majority",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "Full-adder carry is the majority bit: floor((1+1+1)/2)=1 when all inputs are 1.",
+    "expr": "floor((1+1+1)/2)",
+    "exact": "1"
+  },
+  {
+    "id": "ee29_ripple_adder_delay_16bit",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "16-bit ripple adder at 2 gate delays per stage has worst-case delay 16*2=32 gate delays.",
+    "expr": "16*2",
+    "exact": "32"
+  },
+  {
+    "id": "ee29_carry_lookahead_group_generate",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "Group generate G=g1 OR (p1 AND g0); with g1=0,p1=1,g0=1 the OR encoding 1-(1-0)(1-1*1) equals 1.",
+    "expr": "1-(1-0)*(1-1*1)",
+    "exact": "1"
+  },
+  {
+    "id": "ee29_fsm_state_bits_20_states",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "20 FSM states need 5 bits since 2^4=16<20<=32=2^5; encoded as 4+1.",
+    "expr": "4+1",
+    "exact": "5"
+  },
+  {
+    "id": "ee29_clock_frequency_4ns_period",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "A 4 ns clock period is 1000/4=250 MHz.",
+    "expr": "1000/4",
+    "exact": "250"
+  },
+  {
+    "id": "ee29_setup_slack_positive",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "Setup slack T-(tCQ+tlogic+tsu)=10-(1+6+1)=2 ns.",
+    "expr": "10-(1+6+1)",
+    "exact": "2"
+  },
+  {
+    "id": "ee29_hold_slack_positive",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "Hold slack (tCQmin+tlogicmin)-thold=(2+3)-1=4 ns.",
+    "expr": "(2+3)-1",
+    "exact": "4"
+  },
+  {
+    "id": "ee29_dynamic_power_scaled",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "Dynamic power alpha C V^2 f with alpha=1/2, C=2, V=3, f=10 (scaled units) is 90.",
+    "expr": "(1/2)*2*3^2*10",
+    "exact": "90"
+  },
+  {
+    "id": "ee29_sram_total_bits",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "A 2^14-word by 8-bit SRAM stores 2^14*8=131072 bits.",
+    "expr": "2^14*8",
+    "exact": "131072"
+  },
+  {
+    "id": "ee29_hamming_single_error_correction",
+    "source": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/9de141eaa197ee38a3678587758df53e_5mJd--JCwBI.pdf",
+    "reference": "MIT 6.004 Computation Structures, sequential logic / FSM lectures",
+    "reason": "Hamming(7,4) minimum distance 3 corrects floor((3-1)/2)=1 error.",
+    "expr": "floor((3-1)/2)",
+    "exact": "1"
+  },
+  {
+    "id": "ee29_reflection_coefficient_150_50",
+    "source": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/f52f07ed81b664331bee2fec67df7db6_MIT6_013S09_chap08.pdf",
+    "reference": "MIT 6.013 Electromagnetics and Applications, Ch. 8 (TEM transmission lines, reflections)",
+    "reason": "Gamma=(ZL-Z0)/(ZL+Z0)=(150-50)/(150+50)=1/2.",
+    "expr": "(150-50)/(150+50)",
+    "exact": "1/2"
+  },
+  {
+    "id": "ee29_vswr_from_gamma_third",
+    "source": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/f52f07ed81b664331bee2fec67df7db6_MIT6_013S09_chap08.pdf",
+    "reference": "MIT 6.013 Electromagnetics and Applications, Ch. 8 (TEM transmission lines, reflections)",
+    "reason": "VSWR=(1+|Gamma|)/(1-|Gamma|) with |Gamma|=1/3 is (4/3)/(2/3)=2.",
+    "expr": "(1+1/3)/(1-1/3)",
+    "exact": "2"
+  },
+  {
+    "id": "ee29_reflected_power_fraction",
+    "source": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/f52f07ed81b664331bee2fec67df7db6_MIT6_013S09_chap08.pdf",
+    "reference": "MIT 6.013 Electromagnetics and Applications, Ch. 8 (TEM transmission lines, reflections)",
+    "reason": "Reflected power fraction is |Gamma|^2=(1/3)^2=1/9.",
+    "expr": "(1/3)^2",
+    "exact": "1/9"
+  },
+  {
+    "id": "ee29_quarter_wave_input_impedance",
+    "source": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/f52f07ed81b664331bee2fec67df7db6_MIT6_013S09_chap08.pdf",
+    "reference": "MIT 6.013 Electromagnetics and Applications, Ch. 8 (TEM transmission lines, reflections)",
+    "reason": "Quarter-wave line input impedance Z0^2/ZL=100^2/25=400 ohm.",
+    "expr": "100^2/25",
+    "exact": "400"
+  },
+  {
+    "id": "ee29_wavelength_100mhz_scaled",
+    "source": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/f52f07ed81b664331bee2fec67df7db6_MIT6_013S09_chap08.pdf",
+    "reference": "MIT 6.013 Electromagnetics and Applications, Ch. 8 (TEM transmission lines, reflections)",
+    "reason": "Wavelength lambda=c/f with scaled c=300 (Mm/s) and f=100 MHz is 3 m.",
+    "expr": "300/100",
+    "exact": "3"
+  },
+  {
+    "id": "ee29_skin_depth_frequency_scaling",
+    "source": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/f52f07ed81b664331bee2fec67df7db6_MIT6_013S09_chap08.pdf",
+    "reference": "MIT 6.013 Electromagnetics and Applications, Ch. 8 (TEM transmission lines, reflections)",
+    "reason": "Skin depth scales as 1/sqrt(f); quadrupling frequency halves it: sqrt(1/4)=1/2.",
+    "expr": "sqrt(1/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "ee29_intrinsic_impedance_ratio",
+    "source": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/f52f07ed81b664331bee2fec67df7db6_MIT6_013S09_chap08.pdf",
+    "reference": "MIT 6.013 Electromagnetics and Applications, Ch. 8 (TEM transmission lines, reflections)",
+    "reason": "Intrinsic impedance scales as sqrt(mu/eps); mu ratio 4 at fixed eps doubles it: sqrt(4)=2.",
+    "expr": "sqrt(4)",
+    "exact": "2"
+  },
+  {
+    "id": "ee29_poynting_magnitude_scaled",
+    "source": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/f52f07ed81b664331bee2fec67df7db6_MIT6_013S09_chap08.pdf",
+    "reference": "MIT 6.013 Electromagnetics and Applications, Ch. 8 (TEM transmission lines, reflections)",
+    "reason": "Poynting magnitude S=E^2/eta with scaled E=20, eta=100 gives 400/100=4.",
+    "expr": "20^2/100",
+    "exact": "4"
+  },
+  {
+    "id": "ee29_antenna_gain_dbi_hundred",
+    "source": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/f52f07ed81b664331bee2fec67df7db6_MIT6_013S09_chap08.pdf",
+    "reference": "MIT 6.013 Electromagnetics and Applications, Ch. 8 (TEM transmission lines, reflections)",
+    "reason": "Gain 100 in dBi is 10 log10(100)=20 dBi, approx rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(10*log(100)/log(10), digits: 16)",
+    "approx": 20.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "ee29_friis_factor_residual",
+    "source": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/f52f07ed81b664331bee2fec67df7db6_MIT6_013S09_chap08.pdf",
+    "reference": "MIT 6.013 Electromagnetics and Applications, Ch. 8 (TEM transmission lines, reflections)",
+    "reason": "Friis factor (lambda/(4 pi d))^2 with lambda=2, d=1 equals 1/(4 pi^2); residual is 0.",
+    "expr": "simplify((2/(4*pi*1))^2-1/(4*pi^2))",
+    "exact": "0"
+  },
+  {
+    "id": "ee29_capacitor_reactance_scaled",
+    "source": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/6_061_s11_textbook.pdf",
+    "reference": "MIT 6.061 Introduction to Electric Power Systems, Ch. 1 (network theory, Thevenin/Norton)",
+    "reason": "Capacitor reactance 1/(omega C) with omega=1000, C=1/1000 (scaled) is 1 ohm.",
+    "expr": "1/(1000*(1/1000))",
+    "exact": "1"
+  },
+  {
+    "id": "ee29_inductor_reactance_scaled",
+    "source": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/6_061_s11_textbook.pdf",
+    "reference": "MIT 6.061 Introduction to Electric Power Systems, Ch. 1 (network theory, Thevenin/Norton)",
+    "reason": "Inductor reactance omega L with omega=1000, L=3/1000 (scaled) is 3 ohm.",
+    "expr": "1000*(3/1000)",
+    "exact": "3"
+  },
+  {
+    "id": "ee29_three_phase_power_value",
+    "source": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/6_061_s11_textbook.pdf",
+    "reference": "MIT 6.061 Introduction to Electric Power Systems, Ch. 1 (network theory, Thevenin/Norton)",
+    "reason": "Three-phase power sqrt(3) VL IL pf with VL=100, IL=10, pf=sqrt(3)/2 equals 1500 W.",
+    "expr": "simplify(sqrt(3)*100*10*(sqrt(3)/2))",
+    "exact": "1500"
+  },
+  {
+    "id": "ee29_transformer_reflected_impedance",
+    "source": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/6_061_s11_textbook.pdf",
+    "reference": "MIT 6.061 Introduction to Electric Power Systems, Ch. 1 (network theory, Thevenin/Norton)",
+    "reason": "Load reflected through turns ratio N1/N2=1/2 scales by (1/2)^2: 100/4=25 ohm.",
+    "expr": "(1/2)^2*100",
+    "exact": "25"
+  },
+  {
+    "id": "ee29_induction_motor_slip",
+    "source": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/6_061_s11_textbook.pdf",
+    "reference": "MIT 6.061 Introduction to Electric Power Systems, Ch. 1 (network theory, Thevenin/Norton)",
+    "reason": "Slip (ns-nr)/ns=(1800-1710)/1800=90/1800=1/20.",
+    "expr": "(1800-1710)/1800",
+    "exact": "1/20"
+  }
+]

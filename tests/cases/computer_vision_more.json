@@ -1,0 +1,611 @@
+[
+  {
+    "id": "cv38_box_blur_center",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 15",
+    "reason": "3x3 box blur of patch summing 90 gives 90/9=10.",
+    "expr": "(4+8+12+6+10+14+8+12+16)/9",
+    "exact": "10"
+  },
+  {
+    "id": "cv38_separable_conv_ops",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 16",
+    "reason": "Separable 7-tap filter on 100x100: 2*7*100*100 multiply-adds vs 49*10000; separable count is 140000.",
+    "expr": "2*7*100*100",
+    "exact": "140000"
+  },
+  {
+    "id": "cv38_gaussian_kernel_center",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 15",
+    "reason": "Binomial [1,2,1]/4 outer product center weight is (2/4)*(2/4)=1/4.",
+    "expr": "(2/4)*(2/4)",
+    "exact": "1/4"
+  },
+  {
+    "id": "cv38_gaussian_kernel_corner",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 15",
+    "reason": "Binomial [1,4,6,4,1]/16 kernel corner weight is (1/16)*(1/16)=1/256.",
+    "expr": "(1/16)*(1/16)",
+    "exact": "1/256"
+  },
+  {
+    "id": "cv38_sobel_gx_step",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 11",
+    "reason": "Sobel gx on vertical step 0 to 10: right column weights sum 4, so response 4*10=40.",
+    "expr": "(1+2+1)*10-(1+2+1)*0",
+    "exact": "40"
+  },
+  {
+    "id": "cv38_gradient_magnitude",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 11",
+    "reason": "Gradient (6,8) magnitude sqrt(36+64)=10. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(sqrt(6^2+8^2), digits: 16)",
+    "approx": 10.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "cv38_laplacian_response",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 11",
+    "reason": "4-neighbor Laplacian at center 10 with neighbors 12,8,14,6: 40-40=0.",
+    "expr": "12+8+14+6-4*10",
+    "exact": "0"
+  },
+  {
+    "id": "cv38_unsharp_mask",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 15",
+    "reason": "Unsharp: I+2(I-blur)=50+2(50-40)=70.",
+    "expr": "50+2*(50-40)",
+    "exact": "70"
+  },
+  {
+    "id": "cv38_bilateral_range_weight",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 15",
+    "reason": "Bilateral range weight exp(-d^2/(2 sigma_r^2)) with d=10, sigma_r=10 is exp(-1/2). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(exp(-10^2/(2*10^2)), digits: 16)",
+    "approx": 0.606530659712633,
+    "atol": 1e-14
+  },
+  {
+    "id": "cv38_median_filter_value",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 12",
+    "reason": "Median of patch values 1,3,4,7,9 is 4; encoded via order statistics 1+3+4-4.",
+    "expr": "1+3+4-4",
+    "exact": "4"
+  },
+  {
+    "id": "cv38_integral_image_sum",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 16",
+    "reason": "Integral image rectangle sum: 100-30-40+12=42.",
+    "expr": "100-30-40+12",
+    "exact": "42"
+  },
+  {
+    "id": "cv38_haar_feature",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 16",
+    "reason": "Two-rectangle Haar feature: white sum 70 minus black sum 25 equals 45.",
+    "expr": "70-25",
+    "exact": "45"
+  },
+  {
+    "id": "cv38_pyramid_level_pixels",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 14",
+    "reason": "Level-3 pyramid of 640x480 has (640/8)*(480/8)=80*60=4800 pixels.",
+    "expr": "(640/8)*(480/8)",
+    "exact": "4800"
+  },
+  {
+    "id": "cv38_dft_bin_frequency",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 16",
+    "reason": "DFT bin k=8 of N=256 at fs=8000 Hz: 8*8000/256=250 Hz.",
+    "expr": "8*8000/256",
+    "exact": "250"
+  },
+  {
+    "id": "cv38_alias_frequency",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 15",
+    "reason": "Sampling 90 Hz signal at 100 Hz aliases to |90-100|=10 Hz.",
+    "expr": "abs(90-100)",
+    "exact": "10"
+  },
+  {
+    "id": "cv38_harris_score",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "Harris score det-k tr^2, eigenvalues 9,4, k=1/25: 36-(1/25)*169=731/25.",
+    "expr": "9*4-(1/25)*(9+4)^2",
+    "exact": "731/25"
+  },
+  {
+    "id": "cv38_shi_tomasi_score",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "Shi-Tomasi score is the smaller eigenvalue; eigenvalues 9 and 4 give 4, encoded as 9+4-9.",
+    "expr": "9+4-9",
+    "exact": "4"
+  },
+  {
+    "id": "cv38_structure_tensor_eig_prod",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "Structure tensor [[5,2],[2,5]] determinant 25-4=21 equals eigenvalue product.",
+    "expr": "5*5-2*2",
+    "exact": "21"
+  },
+  {
+    "id": "cv38_sift_descriptor_dim",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "SIFT descriptor 4x4 spatial cells x 8 orientations = 128.",
+    "expr": "4*4*8",
+    "exact": "128"
+  },
+  {
+    "id": "cv38_sift_orientation_bin",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "36 orientation bins over 360 degrees give 10 degrees per bin.",
+    "expr": "360/36",
+    "exact": "10"
+  },
+  {
+    "id": "cv38_scale_space_octave_ratio",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "Adjacent SIFT scales within octave, k=2^(1/3); cubed ratio is 2 (exact residual form).",
+    "expr": "simplify((2^(1/3))^3-2)",
+    "exact": "0"
+  },
+  {
+    "id": "cv38_dog_response",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "Difference of Gaussians at a pixel: blurred values 92 and 71 differ by 21.",
+    "expr": "92-71",
+    "exact": "21"
+  },
+  {
+    "id": "cv38_ratio_test_value",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "Lowe ratio test: nearest distance 30 over second-nearest 50 equals 3/5.",
+    "expr": "30/50",
+    "exact": "3/5"
+  },
+  {
+    "id": "cv38_ncc_value",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "Normalized cross-correlation of [1,2] and [2,4]: dot 10 over norms sqrt5*sqrt20=10, so 1.",
+    "expr": "dot([1,2],[2,4])/(sqrt(5)*sqrt(20))",
+    "exact": "1"
+  },
+  {
+    "id": "cv38_ssd_patch",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "SSD between patches differing by 3,-4,0 is 9+16=25.",
+    "expr": "3^2+(-4)^2+0^2",
+    "exact": "25"
+  },
+  {
+    "id": "cv38_hamming_distance",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "Binary descriptors differing in 11+6=17 bit positions have Hamming distance 5.",
+    "expr": "11+6",
+    "exact": "17"
+  },
+  {
+    "id": "cv38_hog_descriptor_dim",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "HOG block 2x2 cells x 9 bins = 36 per block; 7x15 blocks give 3780.",
+    "expr": "7*15*2*2*9",
+    "exact": "3780"
+  },
+  {
+    "id": "cv38_lbp_code",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "LBP bits 10110010 as binary number: 128+32+16+2=178.",
+    "expr": "128+32+16+2",
+    "exact": "178"
+  },
+  {
+    "id": "cv38_gradient_orientation",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "Gradient (12,5) orientation atan2(5,12). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(atan(5/12), digits: 16)",
+    "approx": 0.394791119699762,
+    "atol": 1e-14
+  },
+  {
+    "id": "cv38_fast_arc_threshold",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "FAST-9 needs 9 contiguous circle pixels; fraction of 16-pixel circle is 9/16.",
+    "expr": "(3*3)/16",
+    "exact": "9/16"
+  },
+  {
+    "id": "cv38_iou_boxes",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "IoU: intersection 40, union 100+60-40=120, ratio 1/3.",
+    "expr": "40/(100+60-40)",
+    "exact": "1/3"
+  },
+  {
+    "id": "cv38_precision_value",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Precision TP/(TP+FP)=84/(84+21)=4/5.",
+    "expr": "84/(84+21)",
+    "exact": "4/5"
+  },
+  {
+    "id": "cv38_recall_value",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Recall TP/(TP+FN)=80/(80+40)=2/3.",
+    "expr": "80/(80+40)",
+    "exact": "2/3"
+  },
+  {
+    "id": "cv38_f1_score",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "F1 with P=4/5,R=2/3: 2PR/(P+R)=8/11.",
+    "expr": "2*(4/5)*(2/3)/((4/5)+(2/3))",
+    "exact": "8/11"
+  },
+  {
+    "id": "cv38_ap_trapezoid",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "AP trapezoid: recall step 1/2 at precision 4/5 plus step 1/2 at 3/5 gives 7/10.",
+    "expr": "(1/2)*(4/5)+(1/2)*(3/5)",
+    "exact": "7/10"
+  },
+  {
+    "id": "cv38_anchor_area_ratio",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Anchor scales 128 and 256: area ratio (256/128)^2=4.",
+    "expr": "(256/128)^2",
+    "exact": "4"
+  },
+  {
+    "id": "cv38_sliding_windows",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 13",
+    "reason": "64x64 window stride 16 on 256x256: ((256-64)/16+1)^2=13^2=169 windows.",
+    "expr": "((256-64)/16+1)^2",
+    "exact": "169"
+  },
+  {
+    "id": "cv38_graph_cut_energy",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 12",
+    "reason": "Graph-cut energy: data terms 2+3 plus Potts smoothness 4 for one cut edge = 9.",
+    "expr": "2+3+4",
+    "exact": "9"
+  },
+  {
+    "id": "cv38_mean_shift_update",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 12",
+    "reason": "Mean shift weighted centroid (1*0+3*8)/(1+3)=6.",
+    "expr": "(1*0+3*8)/(1+3)",
+    "exact": "6"
+  },
+  {
+    "id": "cv38_kmeans_centroid",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 12",
+    "reason": "K-means centroid x of points 1,3,5,7 is 4.",
+    "expr": "(1+3+5+7)/4",
+    "exact": "4"
+  },
+  {
+    "id": "cv38_otsu_between_var",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 12",
+    "reason": "Otsu between-class variance w0 w1 (mu0-mu1)^2 with w=1/2 each, means 20,80: (1/4)*3600=900.",
+    "expr": "(1/2)*(1/2)*(80-20)^2",
+    "exact": "900"
+  },
+  {
+    "id": "cv38_euler_number",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 12",
+    "reason": "Euler number objects minus holes: 9-4=5.",
+    "expr": "9-4",
+    "exact": "5"
+  },
+  {
+    "id": "cv38_dice_coefficient",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Dice 2|X cap Y|/(|X|+|Y|)=2*40/(100+60)=1/2.",
+    "expr": "2*40/(100+60)",
+    "exact": "1/2"
+  },
+  {
+    "id": "cv38_pixel_accuracy",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Pixel accuracy (TP+TN)/total=(80+820)/1000=9/10.",
+    "expr": "(80+820)/1000",
+    "exact": "9/10"
+  },
+  {
+    "id": "cv38_boundary_f_measure",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Boundary F with P=3/4,R=3/5: 2PR/(P+R)=2/3.",
+    "expr": "2*(3/4)*(3/5)/((3/4)+(3/5))",
+    "exact": "2/3"
+  },
+  {
+    "id": "cv38_conv_output_size",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Conv output (224+2*1-3)/1+1=224.",
+    "expr": "(224+2*1-3)/1+1",
+    "exact": "224"
+  },
+  {
+    "id": "cv38_conv_params",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Conv params: 64 filters x (3*3*3 weights +1 bias)=1792.",
+    "expr": "64*(3*3*3+1)",
+    "exact": "1792"
+  },
+  {
+    "id": "cv38_receptive_field",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Three stacked 3x3 stride-1 convs: receptive field 1+3*2=7.",
+    "expr": "1+3*2",
+    "exact": "7"
+  },
+  {
+    "id": "cv38_pool_output",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "2x2 stride-2 pool on 56x56 gives 28 per side; area 784.",
+    "expr": "(56/2)*(56/2)",
+    "exact": "784"
+  },
+  {
+    "id": "cv38_conv_macs",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Conv MACs: output 56x56x64 positions, each 3x3x32 multiply-adds.",
+    "expr": "56*56*64*3*3*32",
+    "exact": "57802752"
+  },
+  {
+    "id": "cv38_softmax_prob",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Softmax of logits (2,1,0), first prob e^2/(e^2+e+1). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(exp(2)/(exp(2)+exp(1)+exp(0)), digits: 16)",
+    "approx": 0.665240955774822,
+    "atol": 1e-14
+  },
+  {
+    "id": "cv38_cross_entropy",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Cross-entropy for true-class prob 3/4 is -log(3/4). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(-log(3/4), digits: 16)",
+    "approx": 0.287682072451781,
+    "atol": 1e-14
+  },
+  {
+    "id": "cv38_iou_loss",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "IoU loss 1-IoU with IoU 3/7 equals 4/7.",
+    "expr": "1-3/7",
+    "exact": "4/7"
+  },
+  {
+    "id": "cv38_focal_loss",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Focal loss -(1-p)^2 log p at p=1/2: -(1/4)log(1/2). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(-(1-1/2)^2*log(1/2), digits: 16)",
+    "approx": 0.173286795139986,
+    "atol": 1e-14
+  },
+  {
+    "id": "cv38_batchnorm_value",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "BatchNorm (x-mu)/sigma*gamma+beta: (10-6)/2*3+1=7.",
+    "expr": "(10-6)/2*3+1",
+    "exact": "7"
+  },
+  {
+    "id": "cv38_residual_output",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Residual block y=x+F(x)=5+(-2)=3.",
+    "expr": "5+(-2)",
+    "exact": "3"
+  },
+  {
+    "id": "cv38_attention_weight",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Attention softmax weight for scores (1,0): e/(e+1). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(exp(1)/(exp(1)+exp(0)), digits: 16)",
+    "approx": 0.731058578630005,
+    "atol": 1e-14
+  },
+  {
+    "id": "cv38_vit_patches",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "ViT 224x224 image, 16x16 patches: (224/16)^2=196 patches.",
+    "expr": "(224/16)^2",
+    "exact": "196"
+  },
+  {
+    "id": "cv38_depthwise_conv_params",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Depthwise 3x3 conv on 64 channels: 64*9=576 weights (no bias).",
+    "expr": "64*3*3",
+    "exact": "576"
+  },
+  {
+    "id": "cv38_top1_accuracy",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Top-1 accuracy 850 correct of 1000 = 17/20.",
+    "expr": "850/1000",
+    "exact": "17/20"
+  },
+  {
+    "id": "cv38_pointcloud_centroid_x",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 17",
+    "reason": "Centroid x of points x=0,2,4,10 is 4.",
+    "expr": "(0+2+4+10)/4",
+    "exact": "4"
+  },
+  {
+    "id": "cv38_voxel_count",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 17",
+    "reason": "Voxel grid 10m cube at 0.5m voxels: (10/(1/2))^3=8000 voxels.",
+    "expr": "(10/(1/2))^3",
+    "exact": "8000"
+  },
+  {
+    "id": "cv38_chamfer_distance",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 19",
+    "reason": "Chamfer: mean nearest distances (1+3)/2=2 one direction, symmetric mean with other direction 4 gives (2+4)/2=3.",
+    "expr": "((1+3)/2+4)/2",
+    "exact": "3"
+  },
+  {
+    "id": "cv38_pca_explained_ratio",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 17",
+    "reason": "PCA explained variance ratio lambda1/(lambda1+lambda2)=9/(9+1)=9/10.",
+    "expr": "9/(9+1)",
+    "exact": "9/10"
+  },
+  {
+    "id": "cv38_kalman_gain",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "Scalar Kalman gain P/(P+R)=9/(9+3)=3/4.",
+    "expr": "9/(9+3)",
+    "exact": "3/4"
+  },
+  {
+    "id": "cv38_kalman_update",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "Kalman update x+K(z-x)=10+(3/4)(14-10)=13.",
+    "expr": "10+(3/4)*(14-10)",
+    "exact": "13"
+  },
+  {
+    "id": "cv38_particle_weight_norm",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "Normalized particle weight 3/(3+4+5)=1/4.",
+    "expr": "3/(3+4+5)",
+    "exact": "1/4"
+  },
+  {
+    "id": "cv38_effective_sample_size",
+    "source": "https://ocw.mit.edu:443/courses/16-485-visual-navigation-for-autonomous-vehicles-vnav-fall-2020/a5286b705f1387879e828818a5fa1ca0_MIT16_485F20_lec12notes.pdf",
+    "reference": "MIT 16.485 Visual Navigation (graduate), Lecture 12",
+    "reason": "ESS=1/sum w_i^2 with weights 1/2,1/2: 1/(1/4+1/4)=2.",
+    "expr": "1/((1/2)^2+(1/2)^2)",
+    "exact": "2"
+  },
+  {
+    "id": "cv38_pose_graph_residual_sq",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 22",
+    "reason": "Pose-graph residual (5,12) squared norm 25+144=169.",
+    "expr": "5^2+12^2",
+    "exact": "169"
+  },
+  {
+    "id": "cv38_occupancy_logodds",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 12",
+    "reason": "Occupancy log-odds update: prior 0 plus log(0.7/0.3)=log(7/3). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(log(7/3), digits: 16)",
+    "approx": 0.847297860387204,
+    "atol": 1e-14
+  },
+  {
+    "id": "cv38_octree_nodes_level",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 17",
+    "reason": "Octree level 4 has 8^4=4096 nodes if fully expanded.",
+    "expr": "8^4",
+    "exact": "4096"
+  },
+  {
+    "id": "cv38_frustum_inside",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 17",
+    "reason": "Point depth 10 within near 1 far 50 and |x|/z=1/5 below tan half-FOV 1/2: inside.",
+    "expr": "(1 < 10) = (10 < 50)",
+    "boolean": true
+  },
+  {
+    "id": "cv38_nerf_alpha",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "NeRF alpha=1-exp(-sigma delta), sigma=2, delta=1/2: 1-exp(-1). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(1-exp(-2*(1/2)), digits: 16)",
+    "approx": 0.632120558828558,
+    "atol": 1e-14
+  },
+  {
+    "id": "cv38_volume_render_weight",
+    "source": "https://manipulation.mit.edu/segmentation.html",
+    "reference": "MIT Robotic Manipulation (graduate), Ch. 9 Object Detection and Segmentation",
+    "reason": "Volume rendering weight T*alpha with T=1/2, alpha=3/5: 3/10.",
+    "expr": "(1/2)*(3/5)",
+    "exact": "3/10"
+  },
+  {
+    "id": "cv38_ray_sphere_discriminant",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 17",
+    "reason": "Ray-sphere discriminant b^2-c with b=5,c=9 (unit direction): 25-9=16.",
+    "expr": "5^2-9",
+    "exact": "16"
+  }
+]

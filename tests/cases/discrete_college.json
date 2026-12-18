@@ -1,0 +1,604 @@
+[
+  {
+    "id": "dc_logic_contrapositive_false_instance",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "For p true and q false, the contrapositive not-q implies not-p has true antecedent and false consequent, so it is false.",
+    "expr": "(not (not (4<3))) or (not (2<5))",
+    "boolean": false
+  },
+  {
+    "id": "dc_logic_biconditional_matching_truth",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "Both compared propositions are true, so their biconditional equality holds.",
+    "expr": "((2<3)=(4<5))",
+    "boolean": true
+  },
+  {
+    "id": "dc_logic_exclusive_or_one_true",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "Exactly one of the two propositions is true, which is the exclusive-or condition.",
+    "expr": "((1<2) and (not (3<2))) or ((not (1<2)) and (3<2))",
+    "boolean": true
+  },
+  {
+    "id": "dc_logic_distribution_over_conjunction",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "Disjunction distributes over conjunction; both sides reduce to true for these truth values.",
+    "expr": "((1<2) or ((3<2) and (4<5)))=(((1<2) or (3<2)) and ((1<2) or (4<5)))",
+    "boolean": true
+  },
+  {
+    "id": "dc_logic_absorption_law_instance",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "Absorption gives p and (p or q) equivalent to p, here true.",
+    "expr": "(2<3) and ((2<3) or (5<4))",
+    "boolean": true
+  },
+  {
+    "id": "dc_logic_square_bound_witness_count",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "Among 1 through 10, i^2<50 exactly for i=1,...,7, giving seven witnesses.",
+    "expr": "sum(i in 1..10, if i^2<50 then 1 else 0)",
+    "exact": "7"
+  },
+  {
+    "id": "dc_logic_existential_square_witness",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "The equation i^2=144 has the single witness i=12 in the range 1 through 20.",
+    "expr": "sum(i in 1..20, if i^2=144 then 1 else 0)",
+    "exact": "1"
+  },
+  {
+    "id": "dc_logic_even_predicate_count",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "The even integers from 1 through 15 are 2,4,6,8,10,12,14: seven in total.",
+    "expr": "sum(i in 1..15, if i-2*floor(i/2)=0 then 1 else 0)",
+    "exact": "7"
+  },
+  {
+    "id": "dc_logic_vacuous_implication",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "An implication with a false antecedent is vacuously true regardless of the consequent.",
+    "expr": "(not (5<4)) or (1<0)",
+    "boolean": true
+  },
+  {
+    "id": "dc_logic_no_square_fifty_witness",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "No integer from 1 through 12 squares to 50, since 7^2=49 and 8^2=64.",
+    "expr": "sum(i in 1..12, if i^2=50 then 1 else 0)",
+    "exact": "0"
+  },
+  {
+    "id": "dc_set_triple_inclusion_exclusion",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "Inclusion-exclusion: 48+37+29-14-11-9+4=84.",
+    "expr": "48+37+29-14-11-9+4",
+    "exact": "84"
+  },
+  {
+    "id": "dc_set_symmetric_difference_size",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "Symmetric difference removes the overlap from both sets: 26+19-2*7=31.",
+    "expr": "26+19-2*7",
+    "exact": "31"
+  },
+  {
+    "id": "dc_set_complement_size",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "In a 90-element universe, the complement of a 34-element set has 90-34=56 elements.",
+    "expr": "90-34",
+    "exact": "56"
+  },
+  {
+    "id": "dc_set_proper_nonempty_subsets",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "A 7-element set has 2^7 subsets; excluding the empty set and itself leaves 126.",
+    "expr": "2^7-2",
+    "exact": "126"
+  },
+  {
+    "id": "dc_set_large_subsets_of_eight",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "Subsets of sizes 6,7,8 from 8 elements number C(8,6)+C(8,7)+C(8,8)=28+8+1=37.",
+    "expr": "product(i in 7..8,i)/product(i in 1..2,i)+8+1",
+    "exact": "37"
+  },
+  {
+    "id": "dc_set_cartesian_with_power_set",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "The product rule gives |A x P(B)|=5*2^4=80 when |A|=5 and |B|=4.",
+    "expr": "5*2^4",
+    "exact": "80"
+  },
+  {
+    "id": "dc_set_partition_block_total",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "Disjoint partition blocks of sizes 6,9,4,11 cover 6+9+4+11=30 elements.",
+    "expr": "6+9+4+11",
+    "exact": "30"
+  },
+  {
+    "id": "dc_set_difference_subset_size",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "Removing a 13-element subset from a 41-element set leaves 28 elements.",
+    "expr": "41-13",
+    "exact": "28"
+  },
+  {
+    "id": "dc_set_intersection_from_union",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "Rearranging inclusion-exclusion, the intersection has 52+44-71=25 elements.",
+    "expr": "52+44-71",
+    "exact": "25"
+  },
+  {
+    "id": "dc_set_demorgan_complement_union",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 1, Predicates, Sets, and Proofs (Sections 1.0-1.7)",
+    "reason": "By De Morgan, the complement of a union of size 63 in a 100-element universe has 37 elements.",
+    "expr": "100-63",
+    "exact": "37"
+  },
+  {
+    "id": "dc_function_total_count_domain_four",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec15.pdf",
+    "reference": "MIT 6.1200J Lecture 15, Relations and Counting",
+    "reason": "Each of 4 domain elements chooses among 6 images, giving 6^4=1296 functions.",
+    "expr": "6^4",
+    "exact": "1296"
+  },
+  {
+    "id": "dc_function_injective_count_eight_four",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec15.pdf",
+    "reference": "MIT 6.1200J Lecture 15, Relations and Counting",
+    "reason": "Injective maps from 4 elements into 8 choose distinct images in 8*7*6*5=1680 ways.",
+    "expr": "product(i in 5..8,i)",
+    "exact": "1680"
+  },
+  {
+    "id": "dc_function_surjective_count_five_four",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec15.pdf",
+    "reference": "MIT 6.1200J Lecture 15, Relations and Counting",
+    "reason": "Inclusion-exclusion over missed codomain values: 4^5-4*3^5+6*2^5-4=240.",
+    "expr": "4^5-4*3^5+6*2^5-4",
+    "exact": "240"
+  },
+  {
+    "id": "dc_function_bijective_count_seven",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec15.pdf",
+    "reference": "MIT 6.1200J Lecture 15, Relations and Counting",
+    "reason": "Bijections of a 7-element set are its permutations: 7!=5040.",
+    "expr": "product(i in 1..7,i)",
+    "exact": "5040"
+  },
+  {
+    "id": "dc_function_composition_value",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec15.pdf",
+    "reference": "MIT 6.1200J Lecture 15, Relations and Counting",
+    "reason": "With g(3)=3^2-1=8 and f(8)=2*8+3, the composition f(g(3)) equals 19.",
+    "setup": "f(t) := 2*t+3; g(t) := t^2-1",
+    "expr": "f(g(3))",
+    "exact": "19"
+  },
+  {
+    "id": "dc_function_inverse_affine_value",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec15.pdf",
+    "reference": "MIT 6.1200J Lecture 15, Relations and Counting",
+    "reason": "Solving (5x-2)/3=6 gives 5x=20, so the inverse sends 6 to 4.",
+    "expr": "(3*6+2)/5",
+    "exact": "4"
+  },
+  {
+    "id": "dc_function_quadratic_image_size",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec15.pdf",
+    "reference": "MIT 6.1200J Lecture 15, Relations and Counting",
+    "reason": "Squaring -3,-2,-1,0,1,2,3 gives only the distinct values 0,1,4,9, so the image has size 4.",
+    "expr": "sum(y in 0..9, if (y=0) or (y=1) or (y=4) or (y=9) then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "dc_function_mod_three_fiber_size",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec15.pdf",
+    "reference": "MIT 6.1200J Lecture 15, Relations and Counting",
+    "reason": "Residue 1 modulo 3 occurs for 1,4,7,10 among 1 through 12, a fiber of size 4.",
+    "expr": "sum(i in 1..12, if i-3*floor(i/3)=1 then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "dc_function_fixed_point_count_quadratic",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec15.pdf",
+    "reference": "MIT 6.1200J Lecture 15, Relations and Counting",
+    "reason": "For f(i)=(i-2)^2+2, checking the range gives f(2)=2 and f(3)=3 and no other fixed points from 0 through 5, so there are 2.",
+    "expr": "sum(i in 0..5, if (i-2)^2+2=i then 1 else 0)",
+    "exact": "2"
+  },
+  {
+    "id": "dc_function_third_iterate_affine",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec15.pdf",
+    "reference": "MIT 6.1200J Lecture 15, Relations and Counting",
+    "reason": "Iterating f(x)=3x-2 from 2 gives 4, then 10, then 28.",
+    "setup": "f(t) := 3*t-2",
+    "expr": "f(f(f(2)))",
+    "exact": "28"
+  },
+  {
+    "id": "dc_relation_reflexive_count_six",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/173cd272b3b35d2c1998e996104e86f9_ln4.pdf",
+    "reference": "MIT 6.042J Week 4 Notes, Binary Relations, Sections 1-3",
+    "reason": "Reflexivity fixes 6 diagonal pairs; the other 36-6=30 pairs are free, giving 2^30 relations.",
+    "expr": "2^(36-6)",
+    "exact": "1073741824"
+  },
+  {
+    "id": "dc_relation_symmetric_count_six",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/173cd272b3b35d2c1998e996104e86f9_ln4.pdf",
+    "reference": "MIT 6.042J Week 4 Notes, Binary Relations, Sections 1-3",
+    "reason": "A symmetric relation on 6 elements is determined by 6 diagonal and 15 unordered off-diagonal choices: 2^21.",
+    "expr": "2^(6+15)",
+    "exact": "2097152"
+  },
+  {
+    "id": "dc_relation_antisymmetric_count_four",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/173cd272b3b35d2c1998e996104e86f9_ln4.pdf",
+    "reference": "MIT 6.042J Week 4 Notes, Binary Relations, Sections 1-3",
+    "reason": "For each of 6 unordered pairs there are 3 antisymmetric choices and 4 free diagonal choices: 2^4*3^6=11664.",
+    "expr": "2^4*3^6",
+    "exact": "11664"
+  },
+  {
+    "id": "dc_relation_mod_seven_class_count",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/173cd272b3b35d2c1998e996104e86f9_ln4.pdf",
+    "reference": "MIT 6.042J Week 4 Notes, Binary Relations, Sections 1-3",
+    "reason": "Congruence modulo 7 has one equivalence class for each residue 0 through 6: 7 classes.",
+    "expr": "sum(r in 0..6,1)",
+    "exact": "7"
+  },
+  {
+    "id": "dc_relation_mod_seven_class_size_range",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/173cd272b3b35d2c1998e996104e86f9_ln4.pdf",
+    "reference": "MIT 6.042J Week 4 Notes, Binary Relations, Sections 1-3",
+    "reason": "Integers from 0 through 69 congruent to 3 modulo 7 are 3,10,...,66, totaling 10.",
+    "expr": "sum(i in 0..69, if i-7*floor(i/7)=3 then 1 else 0)",
+    "exact": "10"
+  },
+  {
+    "id": "dc_relation_divisibility_comparable_pairs",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/173cd272b3b35d2c1998e996104e86f9_ln4.pdf",
+    "reference": "MIT 6.042J Week 4 Notes, Binary Relations, Sections 1-3",
+    "reason": "Counting divisor pairs i|j for 1<=i,j<=6 gives divisor-count sums 1+2+2+3+2+4=14 ordered comparable pairs.",
+    "expr": "sum(i in 1..6, sum(j in 1..6, if j-i*floor(j/i)=0 then 1 else 0))",
+    "exact": "14"
+  },
+  {
+    "id": "dc_relation_two_step_path_entry",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/173cd272b3b35d2c1998e996104e86f9_ln4.pdf",
+    "reference": "MIT 6.042J Week 4 Notes, Binary Relations, Sections 1-3",
+    "reason": "Squaring the adjacency matrix of the directed 3-cycle counts two-step paths; from vertex 1 to vertex 3 there is exactly 1.",
+    "expr": "([[0,1,0],[0,0,1],[1,0,0]]*[[0,1,0],[0,0,1],[1,0,0]])[1,3]",
+    "exact": "1"
+  },
+  {
+    "id": "dc_relation_strict_chain_pairs_eight",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/173cd272b3b35d2c1998e996104e86f9_ln4.pdf",
+    "reference": "MIT 6.042J Week 4 Notes, Binary Relations, Sections 1-3",
+    "reason": "In a total order of 8 elements, strict comparable unordered pairs number C(8,2)=28.",
+    "expr": "product(i in 7..8,i)/2",
+    "exact": "28"
+  },
+  {
+    "id": "dc_relation_boolean_lattice_cover_count",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/173cd272b3b35d2c1998e996104e86f9_ln4.pdf",
+    "reference": "MIT 6.042J Week 4 Notes, Binary Relations, Sections 1-3",
+    "reason": "Each cover relation in the Boolean lattice B3 adds one of 3 elements to a subset missing it; there are 3*2^2=12 covers.",
+    "expr": "3*2^2",
+    "exact": "12"
+  },
+  {
+    "id": "dc_relation_reflexive_symmetric_count_five",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/173cd272b3b35d2c1998e996104e86f9_ln4.pdf",
+    "reference": "MIT 6.042J Week 4 Notes, Binary Relations, Sections 1-3",
+    "reason": "Reflexive symmetric relations on 5 elements are determined by the 10 unordered off-diagonal pairs: 2^10=1024.",
+    "expr": "2^10",
+    "exact": "1024"
+  },
+  {
+    "id": "dc_induction_odd_sum_twelve_terms",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 2-3, Induction and Strong Induction (Sections 5.1-5.3)",
+    "reason": "The sum of the first n odd numbers is n^2 by induction; for n=12 it is 144.",
+    "expr": "sum(k in 1..12, 2*k-1)",
+    "exact": "144"
+  },
+  {
+    "id": "dc_induction_cube_sum_eight",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 2-3, Induction and Strong Induction (Sections 5.1-5.3)",
+    "reason": "The cube sum through n equals (n(n+1)/2)^2; at n=8 this is 36^2=1296.",
+    "expr": "sum(k in 1..8, k^3)",
+    "exact": "1296"
+  },
+  {
+    "id": "dc_induction_pronic_sum_ten",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 2-3, Induction and Strong Induction (Sections 5.1-5.3)",
+    "reason": "Sum k(k+1) through 10 equals sum k^2 plus sum k, namely 385+55=440.",
+    "expr": "sum(k in 1..10, k*(k+1))",
+    "exact": "440"
+  },
+  {
+    "id": "dc_induction_geometric_sum_ratio_three",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 2-3, Induction and Strong Induction (Sections 5.1-5.3)",
+    "reason": "The geometric sum 1+3+...+3^6 equals (3^7-1)/(3-1)=1093.",
+    "expr": "sum(k in 0..6, 3^k)",
+    "exact": "1093"
+  },
+  {
+    "id": "dc_induction_telescoping_reciprocal_product",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 2-3, Induction and Strong Induction (Sections 5.1-5.3)",
+    "reason": "Telescoping 1/(k(k+1))=1/k-1/(k+1) from k=1 to 9 leaves 1-1/10=9/10.",
+    "expr": "sum(k in 1..9, 1/(k*(k+1)))",
+    "exact": "9/10"
+  },
+  {
+    "id": "dc_induction_fibonacci_sum_ten",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 2-3, Induction and Strong Induction (Sections 5.1-5.3)",
+    "reason": "With F1=F2=1, the identity sum of the first n Fibonacci numbers equals F_{n+2}-1, giving F12-1=144-1=143 at n=10.",
+    "expr": "sum(k in 1..10, [1,1,2,3,5,8,13,21,34,55][k])",
+    "exact": "143"
+  },
+  {
+    "id": "dc_induction_frobenius_three_five",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 2-3, Induction and Strong Induction (Sections 5.1-5.3)",
+    "reason": "For coprime 3 and 5, the largest integer not representable as 3a+5b with nonnegative a,b is 3*5-3-5=7.",
+    "expr": "3*5-3-5",
+    "exact": "7"
+  },
+  {
+    "id": "dc_induction_hanoi_six_disks",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 2-3, Induction and Strong Induction (Sections 5.1-5.3)",
+    "reason": "The recurrence T(n)=2T(n-1)+1 with T(0)=0 solves to 2^n-1; at n=6 this is 63.",
+    "expr": "2^6-1",
+    "exact": "63"
+  },
+  {
+    "id": "dc_induction_alternating_square_sum_ten",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 2-3, Induction and Strong Induction (Sections 5.1-5.3)",
+    "reason": "Pairing consecutive terms in -1+4-9+...-81+100 gives 3+7+11+15+19=55.",
+    "expr": "sum(k in 1..10, if k-2*floor(k/2)=0 then k^2 else -k^2)",
+    "exact": "55"
+  },
+  {
+    "id": "dc_induction_product_one_minus_inverse_square",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 2-3, Induction and Strong Induction (Sections 5.1-5.3)",
+    "reason": "Each factor (k-1)(k+1)/k^2 telescopes; from k=2 to 10 the product is (1/2)*(11/10)=11/20.",
+    "expr": "product(k in 2..10, 1-1/k^2)",
+    "exact": "11/20"
+  },
+  {
+    "id": "dc_counting_committee_excluding_pair",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Committees of 5 from 12 minus those containing both specified people: C(12,5)-C(10,3)=792-120=672.",
+    "expr": "product(i in 8..12,i)/product(i in 1..5,i)-product(i in 8..10,i)/product(i in 1..3,i)",
+    "exact": "672"
+  },
+  {
+    "id": "dc_counting_adjacent_pair_permutations",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Treat the specified pair as one block among 7 objects and order it internally: 2*7!=10080.",
+    "expr": "2*product(i in 1..7,i)",
+    "exact": "10080"
+  },
+  {
+    "id": "dc_counting_stars_bars_lower_bounds",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Substituting yi=xi-2 leaves sum yi=12 in 4 variables, counted by C(12+4-1,3)=C(15,3)=455.",
+    "expr": "product(i in 13..15,i)/product(i in 1..3,i)",
+    "exact": "455"
+  },
+  {
+    "id": "dc_counting_bounded_compositions_inclusion",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Solutions to x1+...+x4=18 with each xi<=6: C(21,3)-4*C(14,3)+6*C(7,3)=1330-1456+210=84.",
+    "expr": "product(i in 19..21,i)/6-4*product(i in 12..14,i)/6+6*product(i in 5..7,i)/6",
+    "exact": "84"
+  },
+  {
+    "id": "dc_counting_multinomial_eleven_items",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Arrangements of 11 items with type counts 4,4,3 number 11!/(4!4!3!)=11550.",
+    "expr": "product(i in 1..11,i)/(product(i in 1..4,i)*product(i in 1..4,i)*product(i in 1..3,i))",
+    "exact": "11550"
+  },
+  {
+    "id": "dc_counting_binary_no_consecutive_ones",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Binary strings of length 12 with no consecutive ones are counted by sum over k ones of C(13-k,k), which totals 377.",
+    "expr": "sum(k in 0..6, product(i in 1..(13-k),i)/(product(i in 1..k,i)*product(i in 1..(13-2*k),i)))",
+    "exact": "377"
+  },
+  {
+    "id": "dc_counting_polygon_diagonals_fourteen",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "A convex 14-gon has C(14,2)-14=91-14=77 diagonals.",
+    "expr": "product(i in 13..14,i)/2-14",
+    "exact": "77"
+  },
+  {
+    "id": "dc_counting_circular_seating_nine",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Fixing one seat to remove rotation symmetry leaves 8! circular arrangements of 9 people.",
+    "expr": "product(i in 1..8,i)",
+    "exact": "40320"
+  },
+  {
+    "id": "dc_counting_team_with_captain",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Choose 6 team members from 15 and then a captain among them: C(15,6)*6=5005*6=30030.",
+    "expr": "6*product(i in 10..15,i)/product(i in 1..6,i)",
+    "exact": "30030"
+  },
+  {
+    "id": "dc_counting_divisible_six_ten_fifteen",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Inclusion-exclusion up to 200: floor counts 33+20+13=66 minus three pairwise counts of 6 plus triple count 6 gives 54.",
+    "expr": "33+20+13-6-6-6+6",
+    "exact": "54"
+  },
+  {
+    "id": "dc_graph_degree_sequence_edge_count",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec11.pdf",
+    "reference": "MIT 6.1200J Lecture 11, Graphs and Coloring",
+    "reason": "The handshaking lemma halves the degree sum: (5+4+4+3+3+3+2)/2=12 edges.",
+    "expr": "(5+4+4+3+3+3+2)/2",
+    "exact": "12"
+  },
+  {
+    "id": "dc_graph_complement_edge_count_ten",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec11.pdf",
+    "reference": "MIT 6.1200J Lecture 11, Graphs and Coloring",
+    "reason": "A 10-vertex graph with 37 edges has complement with C(10,2)-37=45-37=8 edges.",
+    "expr": "10*9/2-37",
+    "exact": "8"
+  },
+  {
+    "id": "dc_graph_bipartite_complete_edge_count",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec11.pdf",
+    "reference": "MIT 6.1200J Lecture 11, Graphs and Coloring",
+    "reason": "Every vertex in the part of 5 joins all 7 vertices in the other part: K_{5,7} has 35 edges.",
+    "expr": "5*7",
+    "exact": "35"
+  },
+  {
+    "id": "dc_graph_odd_cycle_chromatic_number",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec11.pdf",
+    "reference": "MIT 6.1200J Lecture 11, Graphs and Coloring",
+    "reason": "An odd cycle is not bipartite but is 3-colorable, so C13 has chromatic number 3.",
+    "expr": "2+1",
+    "exact": "3"
+  },
+  {
+    "id": "dc_graph_planar_triangulation_max_edges",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec11.pdf",
+    "reference": "MIT 6.1200J Lecture 11, Graphs and Coloring",
+    "reason": "A planar triangulation on 14 vertices attains the bound 3V-6=36 edges.",
+    "expr": "3*14-6",
+    "exact": "36"
+  },
+  {
+    "id": "dc_graph_three_step_walk_count",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec11.pdf",
+    "reference": "MIT 6.1200J Lecture 11, Graphs and Coloring",
+    "reason": "Cubing the adjacency matrix of the path 1-2-3-4, the (1,2) entry counts length-3 walks from 1 to 2: only 1-2-1-2 and 1-2-3-2, so 2.",
+    "expr": "([[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]*[[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]*[[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]])[1,2]",
+    "exact": "2"
+  },
+  {
+    "id": "dc_graph_cyclomatic_number_connected",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec11.pdf",
+    "reference": "MIT 6.1200J Lecture 11, Graphs and Coloring",
+    "reason": "A connected graph with 17 vertices and 23 edges has cycle rank E-V+1=7 independent cycles.",
+    "expr": "23-17+1",
+    "exact": "7"
+  },
+  {
+    "id": "dc_graph_hall_deficiency_example",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec11.pdf",
+    "reference": "MIT 6.1200J Lecture 11, Graphs and Coloring",
+    "reason": "If 6 left vertices have only 4 neighbors in total, Hall deficiency is 6-4=2, so at least 2 left vertices stay unmatched.",
+    "expr": "6-4",
+    "exact": "2"
+  },
+  {
+    "id": "dc_tree_leaf_count_branch_degrees",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Connectivity and Trees",
+    "reason": "Leaves equal 2 plus sum of (degree-2) over branch vertices: 2+(2+2+1+1+1)=9.",
+    "expr": "2+(4-2)+(4-2)+(3-2)+(3-2)+(3-2)",
+    "exact": "9"
+  },
+  {
+    "id": "dc_tree_full_binary_internal_nodes",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Connectivity and Trees",
+    "reason": "In a full binary tree, internal nodes are one fewer than leaves: 13-1=12.",
+    "expr": "13-1",
+    "exact": "12"
+  },
+  {
+    "id": "dc_tree_complete_binary_height_hundred",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Connectivity and Trees",
+    "reason": "A complete binary tree of height 5 holds at most 63 nodes and height 6 holds 127, so 100 nodes need height 6.",
+    "expr": "ceil(log(101)/log(2))-1",
+    "exact": "6"
+  },
+  {
+    "id": "dc_tree_ternary_max_nodes_height_five",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Connectivity and Trees",
+    "reason": "A rooted tree with branching factor 3 and height 5 has at most (3^6-1)/(3-1)=364 nodes.",
+    "expr": "(3^6-1)/2",
+    "exact": "364"
+  },
+  {
+    "id": "dc_tree_prufer_degree_from_appearances",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Connectivity and Trees",
+    "reason": "In a Prufer sequence, a vertex appearing 4 times has degree 4+1=5.",
+    "expr": "4+1",
+    "exact": "5"
+  },
+  {
+    "id": "dc_tree_spanning_trees_complete_six",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Connectivity and Trees",
+    "reason": "Cayley formula gives 6^(6-2)=1296 labeled spanning trees of K6.",
+    "expr": "6^(6-2)",
+    "exact": "1296"
+  },
+  {
+    "id": "dc_tree_forest_component_count",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Connectivity and Trees",
+    "reason": "A forest with 26 vertices and 21 edges has V-E=5 tree components.",
+    "expr": "26-21",
+    "exact": "5"
+  }
+]

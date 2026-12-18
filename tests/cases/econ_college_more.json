@@ -1,0 +1,602 @@
+[
+  {
+    "id": "econ27_pigouvian_optimal_quantity",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec24.pdf",
+    "reference": "MIT 14.01 Lecture 24, Externalities, secs. 11.2.1-11.2.2",
+    "reason": "Demand price is 100-Q, private marginal cost is 20+Q and marginal damage is Q, so social marginal cost is 20+2Q. Equating demand and social cost gives 80=3Q.",
+    "expr": "(100-20)/3",
+    "exact": "80/3"
+  },
+  {
+    "id": "econ27_negative_externality_market_quantity",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec24.pdf",
+    "reference": "MIT 14.01 Lecture 24, Externalities, secs. 11.2.1-11.2.2",
+    "reason": "Without policy, demand 100-Q equals private marginal cost 20+Q, so 80=2Q and the market quantity is 40.",
+    "expr": "(100-20)/2",
+    "exact": "40"
+  },
+  {
+    "id": "econ27_negative_externality_deadweight_loss",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec24.pdf",
+    "reference": "MIT 14.01 Lecture 24, Externalities, secs. 11.2.1-11.2.2",
+    "reason": "The market exceeds the social optimum by 40-80/3=40/3. At the market quantity social marginal cost exceeds demand price by 40, so the triangular loss is (1/2)(40/3)(40).",
+    "expr": "(1/2)*(40-80/3)*40",
+    "exact": "800/3"
+  },
+  {
+    "id": "econ27_pigouvian_tax_revenue",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec24.pdf",
+    "reference": "MIT 14.01 Lecture 24, Externalities, secs. 11.2.1-11.2.2",
+    "reason": "The corrective tax equals marginal damage at the optimum, 80/3, and is collected on 80/3 units, giving revenue (80/3)^2.",
+    "expr": "(80/3)^2",
+    "exact": "6400/9"
+  },
+  {
+    "id": "econ27_positive_externality_social_quantity",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec24.pdf",
+    "reference": "MIT 14.01 Lecture 24, Externalities, secs. 11.2.1-11.2.2",
+    "reason": "Private marginal benefit is 80-2Q and external marginal benefit is 10, while marginal cost is 20+Q. Thus 90-2Q=20+Q and Q=70/3.",
+    "expr": "(90-20)/3",
+    "exact": "70/3"
+  },
+  {
+    "id": "econ27_positive_externality_deadweight_loss",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec24.pdf",
+    "reference": "MIT 14.01 Lecture 24, Externalities, secs. 11.2.1-11.2.2",
+    "reason": "The private quantity solves 80-2Q=20+Q, hence Q=20. Underproduction is 70/3-20=10/3 and the external-benefit wedge is 10, so the loss triangle is (1/2)(10/3)(10).",
+    "expr": "(1/2)*(70/3-20)*10",
+    "exact": "50/3"
+  },
+  {
+    "id": "econ27_public_good_samuelson_quantity",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec24.pdf",
+    "reference": "MIT 14.01 Lecture 24, Externalities, secs. 11.2.1-11.2.2",
+    "reason": "For a public good, sum marginal benefits: (60-2G)+(40-G)=100-3G. Equating this with marginal cost 30 gives G=70/3.",
+    "expr": "(100-30)/3",
+    "exact": "70/3"
+  },
+  {
+    "id": "econ27_lindahl_price_first_consumer",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec24.pdf",
+    "reference": "MIT 14.01 Lecture 24, Externalities, secs. 11.2.1-11.2.2",
+    "reason": "At the Samuelson quantity G=70/3, the first consumer marginal benefit and Lindahl price are 60-2(70/3)=40/3.",
+    "expr": "60-2*(70/3)",
+    "exact": "40/3"
+  },
+  {
+    "id": "econ27_lindahl_price_second_consumer",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec24.pdf",
+    "reference": "MIT 14.01 Lecture 24, Externalities, secs. 11.2.1-11.2.2",
+    "reason": "At G=70/3, the second consumer marginal benefit and Lindahl price are 40-70/3=50/3; the two Lindahl prices sum to marginal cost 30.",
+    "expr": "40-70/3",
+    "exact": "50/3"
+  },
+  {
+    "id": "econ27_public_good_voluntary_provision",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec24.pdf",
+    "reference": "MIT 14.01 Lecture 24, Externalities, secs. 11.2.1-11.2.2",
+    "reason": "With voluntary provision, the first consumer alone sets 60-2G=30, giving G=15. The second consumer marginal benefit there is 25, below cost 30, so total provision remains 15.",
+    "expr": "(60-30)/2",
+    "exact": "15"
+  },
+  {
+    "id": "econ27_common_resource_deadweight_loss",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_handout23.pdf",
+    "reference": "MIT 14.01 Handout 23, tax incidence and deadweight loss figures",
+    "reason": "Inverse demand is 120-Q, private cost is 20 and social marginal cost is 20+Q. Open access gives Q=100 while the optimum is Q=50; the wedge at open access is 100, so deadweight loss is (1/2)(50)(100).",
+    "expr": "(1/2)*(100-50)*100",
+    "exact": "2500"
+  },
+  {
+    "id": "econ27_coase_bargaining_midpoint_payment",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec24.pdf",
+    "reference": "MIT 14.01 Lecture 24, Externalities, secs. 11.2.1-11.2.2",
+    "reason": "A filter costs 40 and avoids damage of 70. With residents holding the right, any payment from 40 to 70 can support filtering; the midpoint payment is 55.",
+    "expr": "(40+70)/2",
+    "exact": "55"
+  },
+  {
+    "id": "econ27_cap_trade_permit_price",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec24.pdf",
+    "reference": "MIT 14.01 Lecture 24, Externalities, secs. 11.2.1-11.2.2",
+    "reason": "Abatement marginal costs are 2a1 and a2, with a1+a2=60. Cost minimization equalizes marginal costs, so a2=2a1, a1=20, a2=40 and the permit price is 40.",
+    "expr": "60/(1+1/2)",
+    "exact": "40"
+  },
+  {
+    "id": "econ27_uniform_standard_excess_cost",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec24.pdf",
+    "reference": "MIT 14.01 Lecture 24, Externalities, secs. 11.2.1-11.2.2",
+    "reason": "For total abatement 60, uniform abatement of 30 each costs 900+450=1350. Efficient abatement of 20 and 40 costs 400+800=1200, so the uniform standard has excess cost 150.",
+    "expr": "(900+450)-(400+800)",
+    "exact": "150"
+  },
+  {
+    "id": "econ27_tax_deadweight_loss_elasticity_formula",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_handout23.pdf",
+    "reference": "MIT 14.01 Handout 23, tax incidence and deadweight loss figures",
+    "reason": "With supply elasticity 2, demand elasticity -1, tax rate 1/10 and Q/P=100, the elasticity deadweight-loss formula gives -(2)(-1)/(2(2-(-1))) times (1/10)^2 times 100.",
+    "expr": "-(2*(-1))/(2*(2-(-1)))*(1/10)^2*100",
+    "exact": "1/3"
+  },
+  {
+    "id": "econ27_adverse_selection_marginal_risk",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide19.pdf",
+    "reference": "MIT 14.03 Lecture 19, Private Information and Adverse Selection",
+    "reason": "A loss of 12000 with a 25 percent risk premium gives willingness to pay 15000r. At premium 6000 the marginal buyer satisfies 15000r=6000, so r=2/5.",
+    "expr": "6000/15000",
+    "exact": "2/5"
+  },
+  {
+    "id": "econ27_adverse_selection_average_buyer_risk",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide19.pdf",
+    "reference": "MIT 14.03 Lecture 19, Private Information and Adverse Selection",
+    "reason": "Risk is uniform and buyers have r at least 2/5, so average buyer risk is the midpoint (2/5+1)/2=7/10.",
+    "expr": "(2/5+1)/2",
+    "exact": "7/10"
+  },
+  {
+    "id": "econ27_adverse_selection_average_cost_at_premium",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide19.pdf",
+    "reference": "MIT 14.03 Lecture 19, Private Information and Adverse Selection",
+    "reason": "At premium 6000, average buyer risk is 7/10 and the loss is 12000, so expected insurer cost per policy is 8400.",
+    "expr": "12000*7/10",
+    "exact": "8400"
+  },
+  {
+    "id": "econ27_adverse_selection_equilibrium_premium",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide19.pdf",
+    "reference": "MIT 14.03 Lecture 19, Private Information and Adverse Selection",
+    "reason": "Break-even requires I=12000(1+I/15000)/2=6000+2I/5. Solving gives 3I/5=6000 and I=10000.",
+    "expr": "6000/(1-2/5)",
+    "exact": "10000"
+  },
+  {
+    "id": "econ27_adverse_selection_insured_share",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide19.pdf",
+    "reference": "MIT 14.03 Lecture 19, Private Information and Adverse Selection",
+    "reason": "At the equilibrium premium 10000, the marginal risk is 10000/15000=2/3. With uniform risk, the insured share is 1-2/3=1/3.",
+    "expr": "1-10000/15000",
+    "exact": "1/3"
+  },
+  {
+    "id": "econ27_insurance_mandate_premium",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide19.pdf",
+    "reference": "MIT 14.03 Lecture 19, Private Information and Adverse Selection",
+    "reason": "Under a mandate everyone is insured, average risk is 1/2, and the break-even premium for a 12000 loss is 6000.",
+    "expr": "12000/2",
+    "exact": "6000"
+  },
+  {
+    "id": "econ27_insurance_mandate_average_gain_vs_none",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide19.pdf",
+    "reference": "MIT 14.03 Lecture 19, Private Information and Adverse Selection",
+    "reason": "Average willingness to pay is 15000 times average risk 1/2, or 7500. Average expected cost is 6000, so the mandate creates average gain 1500 relative to no insurance.",
+    "expr": "15000/2-12000/2",
+    "exact": "1500"
+  },
+  {
+    "id": "econ27_lemons_pooled_buyer_value",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide19.pdf",
+    "reference": "MIT 14.03 Lecture 19, Private Information and Adverse Selection",
+    "reason": "Half of cars are good with buyer value 100 and half are lemons with buyer value 40. Before quality is revealed, pooled expected buyer value is (100+40)/2=70.",
+    "expr": "(100+40)/2",
+    "exact": "70"
+  },
+  {
+    "id": "econ27_signaling_minimum_education",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide19.pdf",
+    "reference": "MIT 14.03 Lecture 19, Private Information and Adverse Selection",
+    "reason": "High productivity is 100, low productivity is 60, and education costs are 10 and 30 per unit. Low types do not mimic when 60>=100-30e, so minimum separating education is 40/30=4/3.",
+    "expr": "(100-60)/30",
+    "exact": "4/3"
+  },
+  {
+    "id": "econ27_moral_hazard_bonus",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide19.pdf",
+    "reference": "MIT 14.03 Lecture 19, Private Information and Adverse Selection",
+    "reason": "Effort raises success probability from 2/5 to 4/5 and costs 10. Incentive compatibility requires (4/5-2/5)B>=10, so the smallest success bonus is 25.",
+    "expr": "10/(4/5-2/5)",
+    "exact": "25"
+  },
+  {
+    "id": "econ27_moral_hazard_expected_bonus_cost",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide19.pdf",
+    "reference": "MIT 14.03 Lecture 19, Private Information and Adverse Selection",
+    "reason": "With the incentive-compatible bonus 25 and success probability 4/5 under effort, expected bonus cost is 20.",
+    "expr": "25*4/5",
+    "exact": "20"
+  },
+  {
+    "id": "econ27_monopsony_employment",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslides2_3.pdf",
+    "reference": "MIT 14.03 Lectures 2-3, minimum wage and monopsony",
+    "reason": "Labor supply is w=5+L, so marginal factor cost is 5+2L. Marginal revenue product is 65-2L; equating them gives 60=4L and employment 15.",
+    "expr": "(65-5)/4",
+    "exact": "15"
+  },
+  {
+    "id": "econ27_monopsony_wage",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslides2_3.pdf",
+    "reference": "MIT 14.03 Lectures 2-3, minimum wage and monopsony",
+    "reason": "Monopsony employment is 15 and inverse labor supply is w=5+L, so the wage is 20.",
+    "expr": "5+15",
+    "exact": "20"
+  },
+  {
+    "id": "econ27_minimum_wage_monopsony_employment",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslides2_3.pdf",
+    "reference": "MIT 14.03 Lectures 2-3, minimum wage and monopsony",
+    "reason": "A minimum wage of 22 makes labor supply at that wage 17, while demand from 65-2L=22 is 43/2. Employment is the smaller quantity, 17.",
+    "expr": "22-5",
+    "exact": "17"
+  },
+  {
+    "id": "econ27_monopsony_supply_elasticity",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslides2_3.pdf",
+    "reference": "MIT 14.03 Lectures 2-3, minimum wage and monopsony",
+    "reason": "At wage 20 and employment 15, inverse supply w=5+L implies dL/dw=1. Supply elasticity is (w/L)(dL/dw)=20/15=4/3.",
+    "expr": "20/15",
+    "exact": "4/3"
+  },
+  {
+    "id": "econ27_ricardian_home_opportunity_cost_wine",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec18.pdf",
+    "reference": "MIT 14.01 Lecture 18, International Trade, sec. 8.1.3",
+    "reason": "Home needs 2 labor units for wine and 4 for cloth, so one wine uses labor that could make 2/4=1/2 unit of cloth.",
+    "expr": "2/4",
+    "exact": "1/2"
+  },
+  {
+    "id": "econ27_ricardian_foreign_opportunity_cost_cloth",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec18.pdf",
+    "reference": "MIT 14.01 Lecture 18, International Trade, sec. 8.1.3",
+    "reason": "Foreign needs 3 labor units for cloth and 6 for wine, so one cloth uses labor that could make 3/6=1/2 unit of wine.",
+    "expr": "3/6",
+    "exact": "1/2"
+  },
+  {
+    "id": "econ27_ricardian_home_gain_per_wine",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec18.pdf",
+    "reference": "MIT 14.01 Lecture 18, International Trade, sec. 8.1.3",
+    "reason": "At a world price of one cloth per wine, home receives 1 cloth for wine whose domestic opportunity cost is 1/2 cloth, a gain of 1/2 cloth per wine.",
+    "expr": "1-1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "econ27_trade_imports_free_trade",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec19.pdf",
+    "reference": "MIT 14.01 Lecture 19, International Trade: Welfare and Policy, sec. 8.2.2",
+    "reason": "Demand is Qd=100-P and supply is Qs=P-20. At world price 30, demand is 70 and domestic supply is 10, so imports are 60.",
+    "expr": "(100-30)-(30-20)",
+    "exact": "60"
+  },
+  {
+    "id": "econ27_tariff_imports",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec19.pdf",
+    "reference": "MIT 14.01 Lecture 19, International Trade: Welfare and Policy, sec. 8.2.2",
+    "reason": "A tariff of 10 raises the domestic price from 30 to 40. Demand falls to 60 and supply rises to 20, so imports are 40.",
+    "expr": "(100-40)-(40-20)",
+    "exact": "40"
+  },
+  {
+    "id": "econ27_tariff_revenue",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec19.pdf",
+    "reference": "MIT 14.01 Lecture 19, International Trade: Welfare and Policy, sec. 8.2.2",
+    "reason": "The tariff is 10 per unit and imports after the tariff are 40, so tariff revenue is 400.",
+    "expr": "10*40",
+    "exact": "400"
+  },
+  {
+    "id": "econ27_tariff_consumer_surplus_loss",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec19.pdf",
+    "reference": "MIT 14.01 Lecture 19, International Trade: Welfare and Policy, sec. 8.2.2",
+    "reason": "Price rises by 10 while consumption falls from 70 to 60. The consumer-surplus loss is the trapezoid 10(70+60)/2=650.",
+    "expr": "10*(70+60)/2",
+    "exact": "650"
+  },
+  {
+    "id": "econ27_tariff_producer_surplus_gain",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec19.pdf",
+    "reference": "MIT 14.01 Lecture 19, International Trade: Welfare and Policy, sec. 8.2.2",
+    "reason": "Price rises by 10 while domestic production rises from 10 to 20. Producer-surplus gain is the trapezoid 10(10+20)/2=150.",
+    "expr": "10*(10+20)/2",
+    "exact": "150"
+  },
+  {
+    "id": "econ27_tariff_deadweight_loss",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec19.pdf",
+    "reference": "MIT 14.01 Lecture 19, International Trade: Welfare and Policy, sec. 8.2.2",
+    "reason": "The production distortion triangle is (1/2)(10)(10)=50 and the consumption distortion triangle is also 50, for total deadweight loss 100.",
+    "expr": "(1/2)*10*10+(1/2)*10*10",
+    "exact": "100"
+  },
+  {
+    "id": "econ27_quota_rent_foreign_capture",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec19.pdf",
+    "reference": "MIT 14.01 Lecture 19, International Trade: Welfare and Policy, sec. 8.2.2",
+    "reason": "A quota restricting imports to 40 creates the same 10 price wedge as the tariff. If foreign exporters capture the quota rent, rent is 10 times 40, or 400.",
+    "expr": "10*40",
+    "exact": "400"
+  },
+  {
+    "id": "econ27_export_subsidy_exports",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec19.pdf",
+    "reference": "MIT 14.01 Lecture 19, International Trade: Welfare and Policy, sec. 8.2.2",
+    "reason": "Demand is 80-P, supply is 20+P and the world price is 60, so initial exports are 60. A subsidy of 10 raises domestic price to 70, demand is 10 and supply is 90, so exports are 80.",
+    "expr": "(20+70)-(80-70)",
+    "exact": "80"
+  },
+  {
+    "id": "econ27_export_subsidy_fiscal_cost",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec19.pdf",
+    "reference": "MIT 14.01 Lecture 19, International Trade: Welfare and Policy, sec. 8.2.2",
+    "reason": "The export subsidy is 10 per exported unit and exports rise to 80, so fiscal cost is 800.",
+    "expr": "10*80",
+    "exact": "800"
+  },
+  {
+    "id": "econ27_terms_of_trade_index",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec18.pdf",
+    "reference": "MIT 14.01 Lecture 18, International Trade, sec. 8.1.3",
+    "reason": "With export prices indexed at 120 and import prices at 100, the terms of trade are 120/100=6/5.",
+    "expr": "120/100",
+    "exact": "6/5"
+  },
+  {
+    "id": "econ27_gravity_trade_flow",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec18.pdf",
+    "reference": "MIT 14.01 Lecture 18, International Trade, sec. 8.1.3",
+    "reason": "In a scaled gravity equation, trade equals the product of economic masses divided by distance: 200 times 300 divided by 50 equals 1200.",
+    "expr": "200*300/50",
+    "exact": "1200"
+  },
+  {
+    "id": "econ27_revealed_comparative_advantage",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec18.pdf",
+    "reference": "MIT 14.01 Lecture 18, International Trade, sec. 8.1.3",
+    "reason": "A good is 3/10 of national exports but 1/10 of world exports, so its Balassa revealed comparative advantage index is (3/10)/(1/10)=3.",
+    "expr": "(3/10)/(1/10)",
+    "exact": "3"
+  },
+  {
+    "id": "econ27_nominal_gdp_two_goods",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset1_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 1 solutions, Questions 1-2, economic data and GDP",
+    "reason": "Nominal GDP sums current prices times quantities: 3(40)+5(20)=220.",
+    "expr": "3*40+5*20",
+    "exact": "220"
+  },
+  {
+    "id": "econ27_real_gdp_base_prices",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset1_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 1 solutions, Questions 1-2, economic data and GDP",
+    "reason": "Using base prices 2 and 4 with current quantities 40 and 20, real GDP is 2(40)+4(20)=160.",
+    "expr": "2*40+4*20",
+    "exact": "160"
+  },
+  {
+    "id": "econ27_gdp_deflator_ratio",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset1_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 1 solutions, Questions 1-2, economic data and GDP",
+    "reason": "The GDP deflator ratio is nominal GDP divided by real GDP, 220/160=11/8.",
+    "expr": "220/160",
+    "exact": "11/8"
+  },
+  {
+    "id": "econ27_cpi_inflation_rate",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset1_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 1 solutions, Questions 1-2, economic data and GDP",
+    "reason": "A fixed basket rises in cost from 100 to 125, so CPI inflation is 25/100=1/4.",
+    "expr": "(125-100)/100",
+    "exact": "1/4"
+  },
+  {
+    "id": "econ27_unemployment_rate",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset1_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 1 solutions, Questions 1-2, economic data and GDP",
+    "reason": "With 12 unemployed and 228 employed, the labor force is 240 and the unemployment rate is 12/240=1/20.",
+    "expr": "12/(12+228)",
+    "exact": "1/20"
+  },
+  {
+    "id": "econ27_labor_force_participation_rate",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset1_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 1 solutions, Questions 1-2, economic data and GDP",
+    "reason": "The labor force is 240 and population is 300, so participation is 240/300=4/5.",
+    "expr": "240/300",
+    "exact": "4/5"
+  },
+  {
+    "id": "econ27_employment_population_ratio",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset1_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 1 solutions, Questions 1-2, economic data and GDP",
+    "reason": "Employment is 228 and population is 300, so the employment-population ratio is 228/300=19/25.",
+    "expr": "228/300",
+    "exact": "19/25"
+  },
+  {
+    "id": "econ27_real_gdp_per_capita_growth_approx",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset1_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 1 solutions, Questions 1-2, economic data and GDP",
+    "reason": "Real GDP grows by 1/20 and population grows by 1/50. The log-difference approximation to per-capita growth is 1/20-1/50=3/100.",
+    "expr": "1/20-1/50",
+    "exact": "3/100"
+  },
+  {
+    "id": "econ27_ppp_consumption_value",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, Question 2, PPP comparisons",
+    "reason": "At common prices 2 and 3, quantities 400 and 100 have PPP consumption value 2(400)+3(100)=1100.",
+    "expr": "2*400+3*100",
+    "exact": "1100"
+  },
+  {
+    "id": "econ27_uip_nominal_exchange_rate",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset7_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 7 solutions, Question 1, flexible exchange rates",
+    "reason": "Using the stated convention E=Ee(1+i)/(1+i*), with Ee=1, i=1/20 and i*=1/50, E=(21/20)/(51/50)=35/34.",
+    "expr": "(1+1/20)/(1+1/50)",
+    "exact": "35/34"
+  },
+  {
+    "id": "econ27_real_exchange_rate_from_uip",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset7_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 7 solutions, Question 1, flexible exchange rates",
+    "reason": "The real exchange rate is epsilon=E P/P*. With E=35/34, P=2 and P*=5, epsilon=(35/34)(2/5)=7/17.",
+    "expr": "(35/34)*(2/5)",
+    "exact": "7/17"
+  },
+  {
+    "id": "econ27_open_economy_spending_multiplier",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset6_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 6 solutions, Questions 1-2, UIP and open-economy demand",
+    "reason": "With marginal propensity to consume 3/5 and import propensity 1/5, the open-economy multiplier is 1/(1-3/5+1/5)=5/3.",
+    "expr": "1/(1-3/5+1/5)",
+    "exact": "5/3"
+  },
+  {
+    "id": "econ27_open_economy_trade_balance_spending_effect",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset6_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 6 solutions, Questions 1-2, UIP and open-economy demand",
+    "reason": "Net exports fall by the import propensity times the output multiplier: -(1/5)(5/3)=-1/3 per unit of government spending.",
+    "expr": "-(1/5)*(5/3)",
+    "exact": "-1/3"
+  },
+  {
+    "id": "econ27_open_economy_foreign_output_multiplier",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset6_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 6 solutions, Questions 1-2, UIP and open-economy demand",
+    "reason": "Exports enter demand one-for-one in this scaled model, so a unit rise in foreign output raises domestic output by the multiplier 5/3.",
+    "expr": "1/(1-3/5+1/5)",
+    "exact": "5/3"
+  },
+  {
+    "id": "econ27_real_depreciation_net_export_effect",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset6_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 6 solutions, Questions 1-2, UIP and open-economy demand",
+    "reason": "Let alpha=2, import propensity 1/5 and multiplier denominator 3/5. Output responds to epsilon by -2/(3/5)=-10/3, so net exports respond by -2-(1/5)(-10/3)=-4/3.",
+    "expr": "-2-(1/5)*(-10/3)",
+    "exact": "-4/3"
+  },
+  {
+    "id": "econ27_sample_mean_standard_error",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/syllabus/",
+    "reference": "MIT 14.32 Econometrics syllabus, Lectures 5-16 topics",
+    "reason": "With population standard deviation 12 and sample size 36, the standard error of the mean is 12/sqrt(36)=2.",
+    "expr": "12/sqrt(36)",
+    "exact": "2"
+  },
+  {
+    "id": "econ27_confidence_interval_half_width",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/syllabus/",
+    "reference": "MIT 14.32 Econometrics syllabus, Lectures 5-16 topics",
+    "reason": "Using critical value 49/25 and standard error 2, the confidence-interval half-width is 98/25.",
+    "expr": "(49/25)*2",
+    "exact": "98/25"
+  },
+  {
+    "id": "econ27_dummy_interaction_treatment_effect",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/syllabus/",
+    "reference": "MIT 14.32 Econometrics syllabus, Lectures 5-16 topics",
+    "reason": "In y=10+2D+3x+4Dx, the treatment effect at x=5 is 2+4(5)=22.",
+    "expr": "2+4*5",
+    "exact": "22"
+  },
+  {
+    "id": "econ27_f_test_linear_restrictions",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/syllabus/",
+    "reference": "MIT 14.32 Econometrics syllabus, Lectures 5-16 topics",
+    "reason": "Restricted SSR is 120, unrestricted SSR is 100, there are 2 restrictions and 40 denominator degrees of freedom. Thus F=((120-100)/2)/(100/40)=4.",
+    "expr": "((120-100)/2)/(100/40)",
+    "exact": "4"
+  },
+  {
+    "id": "econ27_partial_r_squared_from_ssr",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/syllabus/",
+    "reference": "MIT 14.32 Econometrics syllabus, Lectures 5-16 topics",
+    "reason": "Adding regressors lowers SSR from 120 to 100, so partial R-squared relative to the restricted model is 20/120=1/6.",
+    "expr": "(120-100)/120",
+    "exact": "1/6"
+  },
+  {
+    "id": "econ27_gls_weight_variance_ratio",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/syllabus/",
+    "reference": "MIT 14.32 Econometrics syllabus, Lectures 5-16 topics",
+    "reason": "If one observation has error variance 9 and another has variance 1, inverse-variance GLS weights are in ratio (1/9)/1=1/9.",
+    "expr": "(1/9)/1",
+    "exact": "1/9"
+  },
+  {
+    "id": "econ27_quasi_differenced_regressor",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/syllabus/",
+    "reference": "MIT 14.32 Econometrics syllabus, Lectures 5-16 topics",
+    "reason": "With serial-correlation coefficient 1/2, quasi-differencing transforms x=10 after x=6 into 10-(1/2)6=7.",
+    "expr": "10-(1/2)*6",
+    "exact": "7"
+  },
+  {
+    "id": "econ27_simultaneous_equilibrium_price_coefficient",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/syllabus/",
+    "reference": "MIT 14.32 Econometrics syllabus, Lectures 5-16 topics",
+    "reason": "Demand Q=100-2P+u and supply Q=20+3P+v imply 5P=80+u-v. The reduced-form coefficient on u in price is 1/5.",
+    "expr": "1/(2+3)",
+    "exact": "1/5"
+  },
+  {
+    "id": "econ27_indirect_least_squares_demand_slope",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/syllabus/",
+    "reference": "MIT 14.32 Econometrics syllabus, Lectures 5-16 topics",
+    "reason": "If the reduced-form effect of an exogenous shifter on quantity is 6 and on price is -3, indirect least squares gives demand slope 6/(-3)=-2.",
+    "expr": "6/(-3)",
+    "exact": "-2"
+  },
+  {
+    "id": "econ27_measurement_error_reliability_ratio",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/syllabus/",
+    "reference": "MIT 14.32 Econometrics syllabus, Lectures 5-16 topics",
+    "reason": "True regressor variance is 80 and measurement-error variance is 20, so reliability is 80/(80+20)=4/5.",
+    "expr": "80/(80+20)",
+    "exact": "4/5"
+  },
+  {
+    "id": "econ27_regression_discontinuity_jump",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/syllabus/",
+    "reference": "MIT 14.32 Econometrics syllabus, Lectures 5-16 topics",
+    "reason": "The right-hand outcome limit at the cutoff is 12 and the left-hand limit is 9, so the sharp regression-discontinuity effect is 3.",
+    "expr": "12-9",
+    "exact": "3"
+  },
+  {
+    "id": "econ27_triple_difference_estimate",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/syllabus/",
+    "reference": "MIT 14.32 Econometrics syllabus, Lectures 5-16 topics",
+    "reason": "The treated-group difference-in-differences is 8 and the comparison-group difference-in-differences is 3, so the triple-difference estimate is 5.",
+    "expr": "8-3",
+    "exact": "5"
+  },
+  {
+    "id": "econ27_late_from_itt_and_compliance",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/915e24f549e0ab99bf904fa14f3d77d5_rec_5_4.pdf",
+    "reference": "MIT 14.32 recitation, IV and two-stage least squares",
+    "reason": "The intention-to-treat effect is 6 and assignment raises treatment take-up by 3/4, so the local average treatment effect is 6/(3/4)=8.",
+    "expr": "6/(3/4)",
+    "exact": "8"
+  },
+  {
+    "id": "econ27_cluster_design_effect",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/syllabus/",
+    "reference": "MIT 14.32 Econometrics syllabus, Lectures 5-16 topics",
+    "reason": "With cluster size 11 and intraclass correlation 1/10, the design effect is 1+(11-1)(1/10)=2.",
+    "expr": "1+(11-1)*(1/10)",
+    "exact": "2"
+  },
+  {
+    "id": "econ27_randomization_inference_p_value",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/syllabus/",
+    "reference": "MIT 14.32 Econometrics syllabus, Lectures 5-16 topics",
+    "reason": "Among 20 equally likely assignments under the sharp null, 1 gives a statistic at least as extreme as observed, so the randomization p-value is 1/20.",
+    "expr": "1/20",
+    "exact": "1/20"
+  }
+]

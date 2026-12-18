@@ -1,0 +1,604 @@
+[
+  {
+    "id": "cst23_dfa_transition_count",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 1 (finite automata, regular languages)",
+    "reason": "A DFA with 7 states over a binary alphabet has one transition per state-symbol pair: 7*2=14.",
+    "expr": "7*2",
+    "exact": "14"
+  },
+  {
+    "id": "cst23_dfa_accept_subsets",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 1 (finite automata, regular languages)",
+    "reason": "Each of 7 states may independently be accepting or not, giving 2^7=128 possible accept sets.",
+    "expr": "2^7",
+    "exact": "128"
+  },
+  {
+    "id": "cst23_strings_up_to_length_3",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 1 (finite automata, regular languages)",
+    "reason": "Binary strings of length at most 3 number 1+2+4+8=15.",
+    "expr": "sum(k in 0..3, 2^k)",
+    "exact": "15"
+  },
+  {
+    "id": "cst23_ternary_strings_length_10",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 1 (finite automata, regular languages)",
+    "reason": "Each of 10 positions has 3 choices, so there are 3^10=59049 ternary strings.",
+    "expr": "3^10",
+    "exact": "59049"
+  },
+  {
+    "id": "cst23_mod7_counter_residue",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 1 (finite automata, regular languages)",
+    "reason": "Reading value 13 in a mod-7 counter DFA ends in state 13-7*floor(13/7)=6.",
+    "expr": "13-7*floor(13/7)",
+    "exact": "6"
+  },
+  {
+    "id": "cst23_substring_pattern_states",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 1 (finite automata, regular languages)",
+    "reason": "A DFA tracking the longest matched prefix of a length-4 pattern needs 4+1=5 states including the full-match state.",
+    "expr": "4+1",
+    "exact": "5"
+  },
+  {
+    "id": "cst23_complement_accept_count",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 2 (nondeterminism, closure properties)",
+    "reason": "Complementing a 9-state DFA with 4 accept states flips acceptance, leaving 9-4=5 accept states.",
+    "expr": "9-4",
+    "exact": "5"
+  },
+  {
+    "id": "cst23_product_intersection_states",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 2 (nondeterminism, closure properties)",
+    "reason": "The product construction for intersection pairs states of a 4-state and a 6-state DFA: 4*6=24 states.",
+    "expr": "4*6",
+    "exact": "24"
+  },
+  {
+    "id": "cst23_product_union_states",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 2 (nondeterminism, closure properties)",
+    "reason": "Union by product construction pairs a 5-state and a 7-state DFA: 5*7=35 states before minimization.",
+    "expr": "5*7",
+    "exact": "35"
+  },
+  {
+    "id": "cst23_subset_construction_states",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 2 (nondeterminism, closure properties)",
+    "reason": "Subset construction on a 5-state NFA has at most one DFA state per subset: 2^5=32.",
+    "expr": "2^5",
+    "exact": "32"
+  },
+  {
+    "id": "cst23_subset_construction_8",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 2 (nondeterminism, closure properties)",
+    "reason": "An 8-state NFA converts to a DFA with at most 2^8=256 subset states.",
+    "expr": "2^8",
+    "exact": "256"
+  },
+  {
+    "id": "cst23_epsilon_closure_bound",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 2 (nondeterminism, closure properties)",
+    "reason": "Epsilon-closure of a state in a 12-state NFA contains at most all 12 states.",
+    "expr": "12",
+    "exact": "12"
+  },
+  {
+    "id": "cst23_thompson_symbol_states",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 2 (nondeterminism, closure properties)",
+    "reason": "Thompson construction uses 2 states per alphabet symbol; an expression with 6 symbols uses 12 symbol states before operator wiring.",
+    "expr": "6*2",
+    "exact": "12"
+  },
+  {
+    "id": "cst23_gnfa_interior_states",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 2 (nondeterminism, closure properties)",
+    "reason": "Converting a 9-state DFA to a GNFA adds start and accept states, leaving 9 interior states to rip out one by one.",
+    "expr": "9",
+    "exact": "9"
+  },
+  {
+    "id": "cst23_distinguishable_pairs",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 1 (finite automata, regular languages)",
+    "reason": "Table-filling minimization examines unordered state pairs; 8 states give 8*7/2=28 pairs.",
+    "expr": "8*7/2",
+    "exact": "28"
+  },
+  {
+    "id": "cst23_minimization_rounds_bound",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 1 (finite automata, regular languages)",
+    "reason": "Partition refinement on 11 states can split at most 11-1=10 times before stabilizing.",
+    "expr": "11-1",
+    "exact": "10"
+  },
+  {
+    "id": "cst23_pumping_positions",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 3 (pumping lemma, CFGs)",
+    "reason": "For pumping length 8, the first 9 positions of a long string force a repeated state by pigeonhole: 8+1=9.",
+    "expr": "8+1",
+    "exact": "9"
+  },
+  {
+    "id": "cst23_pumping_splits",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 3 (pumping lemma, CFGs)",
+    "reason": "A length-10 string split as xyz with |xy|<=4 and |y|>=1 has 4 choices for |xy| and then |xy| choices for the split, totaling 1+2+3+4=10 splits.",
+    "expr": "sum(k in 1..4, k)",
+    "exact": "10"
+  },
+  {
+    "id": "cst23_myhill_nerode_parity",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 1 (finite automata, regular languages)",
+    "reason": "Even-parity language has 2 Myhill-Nerode classes, distinguished by whether a suffix must contain even or odd ones.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "cst23_myhill_nerode_mod5",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 1 (finite automata, regular languages)",
+    "reason": "Residues mod 5 give 5 equivalence classes for the language of binary values divisible by 5.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "cst23_cnf_derivation_steps",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 3 (pumping lemma, CFGs)",
+    "reason": "In Chomsky normal form each binary rule adds one terminal, so deriving a length-7 string takes 2*7-1=13 steps.",
+    "expr": "2*7-1",
+    "exact": "13"
+  },
+  {
+    "id": "cst23_parse_tree_nodes",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 3 (pumping lemma, CFGs)",
+    "reason": "A full binary parse tree with 7 leaves has 6 internal nodes and 13 nodes total.",
+    "expr": "7+6",
+    "exact": "13"
+  },
+  {
+    "id": "cst23_cyk_substrings",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 7 (decision problems for automata and grammars)",
+    "reason": "CYK on a length-8 string fills one cell per substring: 8*9/2=36 cells.",
+    "expr": "8*9/2",
+    "exact": "36"
+  },
+  {
+    "id": "cst23_cyk_split_triples",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 7 (decision problems for automata and grammars)",
+    "reason": "CYK considers splits of substrings; total (i,k,j) triples for length 6 is C(7,3)=35.",
+    "expr": "7*6*5/6",
+    "exact": "35"
+  },
+  {
+    "id": "cst23_pda_stack_growth",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 4 (pushdown automata)",
+    "reason": "A PDA pushing one symbol per input symbol on a length-15 input reaches stack height 15+1=16 including the bottom marker.",
+    "expr": "15+1",
+    "exact": "16"
+  },
+  {
+    "id": "cst23_path_adjacency_entries",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 12 (time complexity)",
+    "reason": "PATH on a 12-vertex graph reads a 12 by 12 adjacency matrix: 144 entries.",
+    "expr": "12^2",
+    "exact": "144"
+  },
+  {
+    "id": "cst23_floyd_warshall_updates",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 12 (time complexity)",
+    "reason": "Floyd-Warshall performs n^3 relaxations; n=10 gives 1000.",
+    "expr": "10^3",
+    "exact": "1000"
+  },
+  {
+    "id": "cst23_sat_assignments_20",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 14 (P and NP, poly-time reducibility)",
+    "reason": "A 20-variable formula has 2^20=1048576 truth assignments for a brute-force verifier search.",
+    "expr": "2^20",
+    "exact": "1048576"
+  },
+  {
+    "id": "cst23_clique_certificate_bits",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 14 (P and NP, poly-time reducibility)",
+    "reason": "Certifying a 6-clique in a 30-vertex graph lists 6 vertex names of 5 bits each: 30 bits.",
+    "expr": "6*5",
+    "exact": "30"
+  },
+  {
+    "id": "cst23_subset_sum_dp_cells",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 15 (NP-completeness)",
+    "reason": "Subset-sum DP over 9 numbers with target 40 fills 10*41=410 table cells including the empty prefix row.",
+    "expr": "10*41",
+    "exact": "410"
+  },
+  {
+    "id": "cst23_reduction_degree_compose",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 14 (P and NP, poly-time reducibility)",
+    "reason": "Composing a quadratic reduction with a cubic-time algorithm gives degree 2*3=6 polynomial time.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "cst23_verifier_certificate_poly",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 14 (P and NP, poly-time reducibility)",
+    "reason": "A verifier running in time n^3 on input length 10 can read a certificate of length at most 10^3=1000 in the standard bound.",
+    "expr": "10^3",
+    "exact": "1000"
+  },
+  {
+    "id": "cst23_savitch_space_square",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 17 (space complexity, Savitch)",
+    "reason": "Savitch simulation of space log2(1024)=10 uses space 10^2=100.",
+    "expr": "simplify((log(1024)/log(2))^2)",
+    "exact": "100"
+  },
+  {
+    "id": "cst23_savitch_recursion_depth",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 17 (space complexity, Savitch)",
+    "reason": "Savitch reachability recursion on configurations of size 2^12 halves the path length, giving depth 12.",
+    "expr": "simplify(log(4096)/log(2))",
+    "exact": "12"
+  },
+  {
+    "id": "cst23_nl_configurations",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 20 (L and NL)",
+    "reason": "An NL machine with 8 states, input head over 101 positions, 7 binary work cells and work head over 8 positions has 8*101*2^7*8 configurations.",
+    "expr": "8*101*2^7*8",
+    "exact": "827392"
+  },
+  {
+    "id": "cst23_tqbf_assignments",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 18 (PSPACE-completeness)",
+    "reason": "A quantified formula with 9 Boolean variables ranges over 2^9=512 assignments in brute force.",
+    "expr": "2^9",
+    "exact": "512"
+  },
+  {
+    "id": "cst23_pspace_game_depth",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 18 (PSPACE-completeness)",
+    "reason": "A geography game on 14 vertices lasts at most 14 moves, so the alternating search depth is 14.",
+    "expr": "14",
+    "exact": "14"
+  },
+  {
+    "id": "cst23_rp_amplification",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 23 (probabilistic computation, BPP)",
+    "reason": "Repeating an RP algorithm with error 1/2 independently 10 times and accepting if any run accepts gives error (1/2)^10=1/1024.",
+    "expr": "(1/2)^10",
+    "exact": "1/1024"
+  },
+  {
+    "id": "cst23_bpp_majority_error_bound",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 23 (probabilistic computation, BPP)",
+    "reason": "Chernoff amplification: 25 repetitions of a BPP algorithm with error 1/3 have majority error at most exp(-25/18) by the standard bound stated here as the exponent denominator check 25/18.",
+    "expr": "25/18",
+    "exact": "25/18"
+  },
+  {
+    "id": "cst23_bpp_chernoff_value",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 23 (probabilistic computation, BPP)",
+    "reason": "The Chernoff bound exp(-25/18) for amplified BPP error evaluates to about 0.249. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(exp(-25/18), digits: 16)",
+    "approx": 0.249352208777296,
+    "atol": 1e-14
+  },
+  {
+    "id": "cst23_sumcheck_rounds",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 25 (interactive proofs)",
+    "reason": "Sumcheck on a 7-variable polynomial runs 7 rounds, one per variable.",
+    "expr": "7",
+    "exact": "7"
+  },
+  {
+    "id": "cst23_sumcheck_soundness",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 25 (interactive proofs)",
+    "reason": "Sumcheck with degree 3 over a field of size 101 has soundness error at most 7*3/101=21/101 for 7 variables.",
+    "expr": "21/101",
+    "exact": "21/101"
+  },
+  {
+    "id": "cst23_ip_rounds_tqbf",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 25 (interactive proofs)",
+    "reason": "The IP protocol for TQBF uses a number of rounds linear in formula size; a 40-symbol formula with 8 quantifiers uses 8 sumcheck-style rounds in this instance.",
+    "expr": "8",
+    "exact": "8"
+  },
+  {
+    "id": "cst23_time_hierarchy_gap",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 21 (hierarchy theorems)",
+    "reason": "Time hierarchy separates TIME(n^2) from TIME(n^4) since n^2 log(n^2) is little-o of n^4; exponent gap is 4-2=2.",
+    "expr": "4-2",
+    "exact": "2"
+  },
+  {
+    "id": "cst23_space_hierarchy_gap",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 21 (hierarchy theorems)",
+    "reason": "Space hierarchy separates SPACE(n) from SPACE(n^2); at n=30 the larger bound allows 900 cells.",
+    "expr": "30^2",
+    "exact": "900"
+  },
+  {
+    "id": "cst23_exp_simulation",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 12 (time complexity)",
+    "reason": "Simulating nondeterministic time 2^10 deterministically by enumerating paths with binary branching explores 2^10=1024 paths.",
+    "expr": "2^10",
+    "exact": "1024"
+  },
+  {
+    "id": "cst23_alternating_configurations",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 18 (PSPACE-completeness)",
+    "reason": "An alternating machine with 6 states and tape alphabet 4 over 5 cells has 6*5*4^5 configurations ignoring head side conventions stated here.",
+    "expr": "6*5*4^5",
+    "exact": "30720"
+  },
+  {
+    "id": "cst23_circuit_gates_parity_tree",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 12 (time complexity)",
+    "reason": "A binary tree of XOR gates computing parity of 16 inputs uses 15 gates.",
+    "expr": "16-1",
+    "exact": "15"
+  },
+  {
+    "id": "cst23_formula_leaves_depth",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 12 (time complexity)",
+    "reason": "A full binary formula of depth 5 has 2^5=32 leaves.",
+    "expr": "2^5",
+    "exact": "32"
+  },
+  {
+    "id": "cst23_oracle_queries",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 21 (hierarchy theorems)",
+    "reason": "A polynomial-time oracle machine making one query per step for n^2 steps at n=9 makes 81 queries.",
+    "expr": "9^2",
+    "exact": "81"
+  },
+  {
+    "id": "cst23_cantor_pairing_3_5",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 8 (undecidability)",
+    "reason": "Cantor pairing of (3,5) is (3+5)(3+5+1)/2+5=41.",
+    "expr": "8*9/2+5",
+    "exact": "41"
+  },
+  {
+    "id": "cst23_cantor_pairing_0_0",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 8 (undecidability)",
+    "reason": "Cantor pairing of (0,0) is 0, the first enumerated pair.",
+    "expr": "0*1/2+0",
+    "exact": "0"
+  },
+  {
+    "id": "cst23_binary_strings_encoding",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 8 (undecidability)",
+    "reason": "Binary strings of length exactly 8 number 2^8=256, so TM descriptions of that length are finite in count.",
+    "expr": "2^8",
+    "exact": "256"
+  },
+  {
+    "id": "cst23_dovetail_pairs_stage",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 8 (undecidability)",
+    "reason": "Dovetailing pairs (i,j) with i+j<=6 covers 7*8/2=28 pairs by that stage.",
+    "expr": "7*8/2",
+    "exact": "28"
+  },
+  {
+    "id": "cst23_multitape_simulation_quadratic",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 6 (TM variants)",
+    "reason": "Simulating a 100-step multitape computation on one tape takes O(t^2)=10000 steps in the standard simulation bound instance.",
+    "expr": "100^2",
+    "exact": "10000"
+  },
+  {
+    "id": "cst23_nondet_branch_tree_nodes",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 6 (TM variants)",
+    "reason": "A binary nondeterministic computation tree of depth 4 has 1+2+4+8+16=31 nodes.",
+    "expr": "sum(k in 0..4, 2^k)",
+    "exact": "31"
+  },
+  {
+    "id": "cst23_nondet_branch_tree_ternary",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 6 (TM variants)",
+    "reason": "A ternary branching tree of depth 3 has (3^4-1)/(3-1)=40 nodes.",
+    "expr": "(3^4-1)/2",
+    "exact": "40"
+  },
+  {
+    "id": "cst23_dfa_emptiness_marking",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 7 (decision problems for automata and grammars)",
+    "reason": "Marking reachable states of a 13-state DFA examines at most 13 states to test emptiness.",
+    "expr": "13",
+    "exact": "13"
+  },
+  {
+    "id": "cst23_eq_dfa_product_states",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 7 (decision problems for automata and grammars)",
+    "reason": "EQ_DFA via symmetric difference pairs states of 6-state and 8-state DFAs: 48 product states.",
+    "expr": "6*8",
+    "exact": "48"
+  },
+  {
+    "id": "cst23_a_cfg_cyk_cells",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 7 (decision problems for automata and grammars)",
+    "reason": "Deciding A_CFG by CYK on length 9 fills 9*10/2=45 substring cells.",
+    "expr": "9*10/2",
+    "exact": "45"
+  },
+  {
+    "id": "cst23_computation_history_cells",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 10 (computation history method)",
+    "reason": "A computation history tableau for 20 steps with configurations of length 20 has 400 cells.",
+    "expr": "20*20",
+    "exact": "400"
+  },
+  {
+    "id": "cst23_lba_configurations",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 10 (computation history method)",
+    "reason": "A linear bounded automaton with 5 states, head over 6 cells, tape alphabet 3 over 6 cells has 5*6*3^6 configurations.",
+    "expr": "5*6*3^6",
+    "exact": "21870"
+  },
+  {
+    "id": "cst23_diagonal_flip_bit",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 8 (undecidability)",
+    "reason": "Diagonalization flips the diagonal bit; flipping 0 gives 1-0=1.",
+    "expr": "1-0",
+    "exact": "1"
+  },
+  {
+    "id": "cst23_reduction_composition_steps",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 9 (reducibility)",
+    "reason": "Composing reductions that each at most double input length maps length 25 to at most 100 after two reductions.",
+    "expr": "25*2*2",
+    "exact": "100"
+  },
+  {
+    "id": "cst23_recognizer_union_dovetail",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 8 (undecidability)",
+    "reason": "Dovetailing two recognizers alternately runs each for half the steps; after 60 total steps each has run 30 steps.",
+    "expr": "60/2",
+    "exact": "30"
+  },
+  {
+    "id": "cst23_decidable_from_both_recognizers",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 8 (undecidability)",
+    "reason": "Running recognizers for a language and its complement in parallel decides membership when one accepts; with bounds 40 and 55 steps the parallel run needs max steps, here 55.",
+    "expr": "55",
+    "exact": "55"
+  },
+  {
+    "id": "cst23_kolmogorov_short_strings",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 8 (undecidability)",
+    "reason": "Binary strings of length less than 6 number 2^6-1=63, so most length-20 strings are incompressible by counting.",
+    "expr": "2^6-1",
+    "exact": "63"
+  },
+  {
+    "id": "cst23_incompressible_fraction",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 8 (undecidability)",
+    "reason": "At most 2^11 of 2^20 strings compress by 9 bits, a fraction 1/512=0.001953125. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(1/512, digits: 16)",
+    "approx": 0.001953125,
+    "atol": 1e-14
+  },
+  {
+    "id": "cst23_godel_number_exponents",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 8 (undecidability)",
+    "reason": "Encoding sequence (2,1,3) as 2^2*3^1*5^3 gives 4*3*125=1500.",
+    "expr": "2^2*3*5^3",
+    "exact": "1500"
+  },
+  {
+    "id": "cst23_pcp_match_length",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 9 (reducibility)",
+    "reason": "A PCP match using dominoes of top lengths 3,2,4 has total matched length 9.",
+    "expr": "3+2+4",
+    "exact": "9"
+  },
+  {
+    "id": "cst23_universal_tm_overhead",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 6 (TM variants)",
+    "reason": "A universal TM simulating 50 steps with constant factor 6 overhead in this instance uses 300 steps.",
+    "expr": "50*6",
+    "exact": "300"
+  },
+  {
+    "id": "cst23_enumerator_output_count",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 8 (undecidability)",
+    "reason": "An enumerator printing one string every 3 steps prints 30 strings in 90 steps.",
+    "expr": "90/3",
+    "exact": "30"
+  },
+  {
+    "id": "cst23_rice_property_subsets",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 9 (reducibility)",
+    "reason": "A nontrivial semantic property of TMs splits the countable set of machines; among 10 machines with 4 having the property, 6 do not.",
+    "expr": "10-4",
+    "exact": "6"
+  },
+  {
+    "id": "cst23_halting_reduction_instance",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 9 (reducibility)",
+    "reason": "Reducing A_TM to HALT_TM maps input length 12 to a pair encoding of length 12+5=17 in this stated encoding.",
+    "expr": "12+5",
+    "exact": "17"
+  },
+  {
+    "id": "cst23_countable_union_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/decision-problems-for-automata-and-grammars/",
+    "reference": "MIT 18.404J Theory of Computation (Fall 2020, undergraduate), Lecture 8 (undecidability)",
+    "reason": "Enumerating a countable union by dovetailing reaches pair (4,7) at Cantor index (11*12)/2+7=73.",
+    "expr": "11*12/2+7",
+    "exact": "73"
+  }
+]

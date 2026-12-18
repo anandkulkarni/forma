@@ -1,0 +1,610 @@
+[
+  {
+    "id": "cs26_maxcut_expected_cut_90",
+    "source": "https://courses.csail.mit.edu/6.854/17/Scribe/s19-randApproxNP.html",
+    "reference": "MIT 6.854 Advanced Algorithms (graduate), randomized approximation lecture (MAX-CUT, MAX-SAT, LP rounding, set cover)",
+    "reason": "Random partition cuts each of 90 edges with probability 1/2, so the expected cut is 90/2=45.",
+    "expr": "90/2",
+    "exact": "45"
+  },
+  {
+    "id": "cs26_max3sat_expected_satisfied_64",
+    "source": "https://courses.csail.mit.edu/6.854/17/Scribe/s19-randApproxNP.html",
+    "reference": "MIT 6.854 Advanced Algorithms (graduate), randomized approximation lecture (MAX-CUT, MAX-SAT, LP rounding, set cover)",
+    "reason": "A random assignment satisfies each 3-clause with probability 7/8; for 64 clauses the expectation is 64*7/8=56.",
+    "expr": "64*7/8",
+    "exact": "56"
+  },
+  {
+    "id": "cs26_max4sat_random_fraction",
+    "source": "https://courses.csail.mit.edu/6.854/17/Scribe/s19-randApproxNP.html",
+    "reference": "MIT 6.854 Advanced Algorithms (graduate), randomized approximation lecture (MAX-CUT, MAX-SAT, LP rounding, set cover)",
+    "reason": "For MAX-kSAT the random-assignment fraction is 1-2^-k; at k=4 this is 1-1/16=15/16.",
+    "expr": "1-1/2^4",
+    "exact": "15/16"
+  },
+  {
+    "id": "cs26_max5sat_approx_ratio",
+    "source": "https://courses.csail.mit.edu/6.854/17/Scribe/s19-randApproxNP.html",
+    "reference": "MIT 6.854 Advanced Algorithms (graduate), randomized approximation lecture (MAX-CUT, MAX-SAT, LP rounding, set cover)",
+    "reason": "The reciprocal of the k=5 random fraction 31/32 is the approximation ratio 32/31.",
+    "expr": "1/(1-1/2^5)",
+    "exact": "32/31"
+  },
+  {
+    "id": "cs26_lp_rounding_beta2",
+    "source": "https://courses.csail.mit.edu/6.854/17/Scribe/s19-randApproxNP.html",
+    "reference": "MIT 6.854 Advanced Algorithms (graduate), randomized approximation lecture (MAX-CUT, MAX-SAT, LP rounding, set cover)",
+    "reason": "beta_k=1-(1-1/k)^k; beta_2=1-(1/2)^2=3/4.",
+    "expr": "1-(1-1/2)^2",
+    "exact": "3/4"
+  },
+  {
+    "id": "cs26_lp_rounding_beta3",
+    "source": "https://courses.csail.mit.edu/6.854/17/Scribe/s19-randApproxNP.html",
+    "reference": "MIT 6.854 Advanced Algorithms (graduate), randomized approximation lecture (MAX-CUT, MAX-SAT, LP rounding, set cover)",
+    "reason": "beta_3=1-(2/3)^3=1-8/27=19/27.",
+    "expr": "1-(1-1/3)^3",
+    "exact": "19/27"
+  },
+  {
+    "id": "cs26_lp_rounding_beta4",
+    "source": "https://courses.csail.mit.edu/6.854/17/Scribe/s19-randApproxNP.html",
+    "reference": "MIT 6.854 Advanced Algorithms (graduate), randomized approximation lecture (MAX-CUT, MAX-SAT, LP rounding, set cover)",
+    "reason": "beta_4=1-(3/4)^4=1-81/256=175/256.",
+    "expr": "1-(1-1/4)^4",
+    "exact": "175/256"
+  },
+  {
+    "id": "cs26_lp_rounding_beta_limit",
+    "source": "https://courses.csail.mit.edu/6.854/17/Scribe/s19-randApproxNP.html",
+    "reference": "MIT 6.854 Advanced Algorithms (graduate), randomized approximation lecture (MAX-CUT, MAX-SAT, LP rounding, set cover)",
+    "reason": "beta_k decreases to 1-1/e, the LP-rounding guarantee for MAX-SAT. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(1-1/exp(1), digits: 16)",
+    "approx": 0.632120558828558,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs26_combined_maxsat_k3_guarantee",
+    "source": "https://courses.csail.mit.edu/6.854/17/Scribe/s19-randApproxNP.html",
+    "reference": "MIT 6.854 Advanced Algorithms (graduate), randomized approximation lecture (MAX-CUT, MAX-SAT, LP rounding, set cover)",
+    "reason": "Averaging random assignment (7/8) and LP rounding (beta_3=19/27) for 3-clauses gives (7/8+19/27)/2=341/432, above the 3/4 combined guarantee.",
+    "expr": "(7/8+19/27)/2",
+    "exact": "341/432"
+  },
+  {
+    "id": "cs26_set_cover_rounding_alpha_64",
+    "source": "https://courses.csail.mit.edu/6.854/17/Scribe/s19-randApproxNP.html",
+    "reference": "MIT 6.854 Advanced Algorithms (graduate), randomized approximation lecture (MAX-CUT, MAX-SAT, LP rounding, set cover)",
+    "reason": "Scaled randomized rounding uses alpha=3*log2(n); for n=64, alpha=3*6=18.",
+    "expr": "simplify(3*log(64)/log(2))",
+    "exact": "18"
+  },
+  {
+    "id": "cs26_set_cover_uncovered_bound_64",
+    "source": "https://courses.csail.mit.edu/6.854/17/Scribe/s19-randApproxNP.html",
+    "reference": "MIT 6.854 Advanced Algorithms (graduate), randomized approximation lecture (MAX-CUT, MAX-SAT, LP rounding, set cover)",
+    "reason": "With alpha=18 and n=64, the union bound on some element being uncovered is n*exp(-alpha/2)=64*exp(-9). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(64*exp(-9), digits: 16)",
+    "approx": 0.007898227461547,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs26_chernoff_lower_tail_instance",
+    "source": "https://courses.csail.mit.edu/6.854/17/Scribe/s19-randApproxNP.html",
+    "reference": "MIT 6.854 Advanced Algorithms (graduate), randomized approximation lecture (MAX-CUT, MAX-SAT, LP rounding, set cover)",
+    "reason": "Chernoff lower tail with epsilon=1/2 and mu=24 bounds the probability by exp(-epsilon^2*mu/2)=exp(-3). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(exp(-3), digits: 16)",
+    "approx": 0.049787068367864,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs26_chernoff_upper_tail_instance",
+    "source": "https://courses.csail.mit.edu/6.854/17/Scribe/s19-randApproxNP.html",
+    "reference": "MIT 6.854 Advanced Algorithms (graduate), randomized approximation lecture (MAX-CUT, MAX-SAT, LP rounding, set cover)",
+    "reason": "Chernoff upper tail with epsilon=1 and mu=16 bounds the probability by exp(-mu/4)=exp(-4). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(exp(-4), digits: 16)",
+    "approx": 0.018315638888734,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs26_vertex_cover_matching_bound",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/resources/notes_approx/",
+    "reference": "MIT 6.854J Advanced Algorithms (graduate, Fall 2008), approximation algorithms lecture notes",
+    "reason": "Taking both endpoints of a maximal matching of 17 edges gives a vertex cover of size at most 2*17=34, a 2-approximation.",
+    "expr": "2*17",
+    "exact": "34"
+  },
+  {
+    "id": "cs26_vertex_cover_lp_rounding_bound",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/resources/notes_approx/",
+    "reference": "MIT 6.854J Advanced Algorithms (graduate, Fall 2008), approximation algorithms lecture notes",
+    "reason": "Rounding an LP optimum of 23/2 at threshold 1/2 at most doubles it, giving an integral cover of size at most 23.",
+    "expr": "2*(23/2)",
+    "exact": "23"
+  },
+  {
+    "id": "cs26_set_cover_harmonic_h8",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/resources/notes_approx/",
+    "reference": "MIT 6.854J Advanced Algorithms (graduate, Fall 2008), approximation algorithms lecture notes",
+    "reason": "The greedy set-cover ratio on 8 elements is H_8=sum_{k=1}^8 1/k=761/280.",
+    "expr": "sum(k in 1..8, 1/k)",
+    "exact": "761/280"
+  },
+  {
+    "id": "cs26_set_cover_greedy_cost_bound",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/resources/notes_approx/",
+    "reference": "MIT 6.854J Advanced Algorithms (graduate, Fall 2008), approximation algorithms lecture notes",
+    "reason": "With OPT=10 and n=8, greedy costs at most H_8*OPT=(761/280)*10=761/28.",
+    "expr": "(761/280)*10",
+    "exact": "761/28"
+  },
+  {
+    "id": "cs26_graham_scheduling_ratio_5",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/resources/notes_approx/",
+    "reference": "MIT 6.854J Advanced Algorithms (graduate, Fall 2008), approximation algorithms lecture notes",
+    "reason": "List scheduling on m=5 machines has ratio 2-1/m=9/5.",
+    "expr": "2-1/5",
+    "exact": "9/5"
+  },
+  {
+    "id": "cs26_graham_scheduling_cost_bound",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/resources/notes_approx/",
+    "reference": "MIT 6.854J Advanced Algorithms (graduate, Fall 2008), approximation algorithms lecture notes",
+    "reason": "With m=4 and OPT=50, list scheduling makespan is at most (7/4)*50=175/2.",
+    "expr": "(2-1/4)*50",
+    "exact": "175/2"
+  },
+  {
+    "id": "cs26_ptas_cost_bound_epsilon",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/resources/notes_approx/",
+    "reference": "MIT 6.854J Advanced Algorithms (graduate, Fall 2008), approximation algorithms lecture notes",
+    "reason": "A PTAS with epsilon=1/20 on a minimization instance with OPT=200 returns cost at most (21/20)*200=210.",
+    "expr": "(1+1/20)*200",
+    "exact": "210"
+  },
+  {
+    "id": "cs26_knapsack_fptas_scaling_factor",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/resources/notes_approx/",
+    "reference": "MIT 6.854J Advanced Algorithms (graduate, Fall 2008), approximation algorithms lecture notes",
+    "reason": "Profit scaling uses K=epsilon*Pmax/n; with epsilon=1/10, Pmax=90, n=30, K=9/30=3/10.",
+    "expr": "(1/10)*90/30",
+    "exact": "3/10"
+  },
+  {
+    "id": "cs26_knapsack_fptas_value_guarantee",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/resources/notes_approx/",
+    "reference": "MIT 6.854J Advanced Algorithms (graduate, Fall 2008), approximation algorithms lecture notes",
+    "reason": "An FPTAS with epsilon=1/10 guarantees value at least (1-epsilon)*OPT=900 when OPT=1000.",
+    "expr": "(1-1/10)*1000",
+    "exact": "900"
+  },
+  {
+    "id": "cs26_christofides_tsp_bound",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/resources/notes_approx/",
+    "reference": "MIT 6.854J Advanced Algorithms (graduate, Fall 2008), approximation algorithms lecture notes",
+    "reason": "Christofides' 3/2-approximation on metric TSP with OPT=140 gives a tour of length at most 210.",
+    "expr": "(3/2)*140",
+    "exact": "210"
+  },
+  {
+    "id": "cs26_sdp_rounding_cut_probability",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/resources/notes_approx/",
+    "reference": "MIT 6.854J Advanced Algorithms (graduate, Fall 2008), approximation algorithms lecture notes",
+    "reason": "Goemans-Williamson random hyperplane rounding cuts an edge whose vectors have angle 2*pi/3 with probability theta/pi=2/3.",
+    "expr": "simplify((2*pi/3)/pi)",
+    "exact": "2/3"
+  },
+  {
+    "id": "cs26_goemans_williamson_constant",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/resources/notes_approx/",
+    "reference": "MIT 6.854J Advanced Algorithms (graduate, Fall 2008), approximation algorithms lecture notes",
+    "reason": "The GW ratio is min_theta (2/pi)*theta/(1-cos(theta)), attained near theta=2.331122, giving the SDP rounding constant. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric((2/pi)*2.3311223705/(1-cos(2.3311223705)), digits: 16)",
+    "approx": 0.878567205784852,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs26_pcp_randomness_outcomes_10",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "A verifier using r=10 random bits has 2^10=1024 possible randomness strings.",
+    "expr": "2^10",
+    "exact": "1024"
+  },
+  {
+    "id": "cs26_pcp_proof_locations_bound",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "With r=10 random bits and q=3 queries, at most 2^r*q=3072 proof locations are ever accessed.",
+    "expr": "2^10*3",
+    "exact": "3072"
+  },
+  {
+    "id": "cs26_pcp_proof_bits_alphabet16",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "3072 accessed locations over an alphabet of size 16 need at most 3072*log2(16)=12288 proof bits.",
+    "expr": "simplify(3072*log(16)/log(2))",
+    "exact": "12288"
+  },
+  {
+    "id": "cs26_pcp_soundness_amplification_4",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "Repeating a verifier with soundness 3/4 independently 4 times gives soundness (3/4)^4=81/256.",
+    "expr": "(3/4)^4",
+    "exact": "81/256"
+  },
+  {
+    "id": "cs26_pcp_repetitions_for_sixteenth",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "Halving soundness each repetition reaches 1/16 after log2(16)=4 repetitions.",
+    "expr": "simplify(log(16)/log(2))",
+    "exact": "4"
+  },
+  {
+    "id": "cs26_pcp_completeness_soundness_gap",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "Perfect completeness c=1 against soundness s=7/8 leaves a gap c-s=1/8.",
+    "expr": "1-7/8",
+    "exact": "1/8"
+  },
+  {
+    "id": "cs26_max3sat_gap_hardness_factor",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "Distinguishing Max-3Sat value 1 from 7/8 rules out approximation within factor 1/(7/8)=8/7.",
+    "expr": "1/(7/8)",
+    "exact": "8/7"
+  },
+  {
+    "id": "cs26_pcp_random_clause_bits_128",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "Picking a uniformly random clause among m=128 uses log2(128)=7 random bits.",
+    "expr": "simplify(log(128)/log(2))",
+    "exact": "7"
+  },
+  {
+    "id": "cs26_pcp_assignment_query_fraction",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "Checking one 3-clause reads 3 of the n=250 assignment bits, a fraction 3/250 of the proof.",
+    "expr": "3/250",
+    "exact": "3/250"
+  },
+  {
+    "id": "cs26_blr_test_acceptance_bound",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_Exponential.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 16: Exponential Sized PCP",
+    "reason": "The BLR linearity test rejects an epsilon-far function with probability at least 2/9, so acceptance is at most 7/9.",
+    "expr": "1-2/9",
+    "exact": "7/9"
+  },
+  {
+    "id": "cs26_linearity_test_query_count",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_Exponential.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 16: Exponential Sized PCP",
+    "reason": "The linearity test queries pi(p), pi(q), and pi(p+q): 3 queries.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "cs26_exponential_pcp_test_choice_prob",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_Exponential.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 16: Exponential Sized PCP",
+    "reason": "The exponential-sized PCP verifier picks uniformly among linearity, quadraticity, and equality tests, each with probability 1/3.",
+    "expr": "1/3",
+    "exact": "1/3"
+  },
+  {
+    "id": "cs26_pcp_soundness_two_repetitions",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_Exponential.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 16: Exponential Sized PCP",
+    "reason": "Soundness 99/100 amplified by two independent repetitions becomes (99/100)^2=9801/10000.",
+    "expr": "(99/100)^2",
+    "exact": "9801/10000"
+  },
+  {
+    "id": "cs26_pcp_soundness_alphabet_lower_bound",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "Soundness is at least 1/|Sigma|^q; with |Sigma|=8 and q=2 this floor is 1/64.",
+    "expr": "1/8^2",
+    "exact": "1/64"
+  },
+  {
+    "id": "cs26_pcp_two_query_alphabet_size",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "Bundling q=5 binary queries into a two-query verifier needs an alphabet of size 2^5=32 for the bundled answer.",
+    "expr": "2^5",
+    "exact": "32"
+  },
+  {
+    "id": "cs26_label_cover_complete_bipartite_edges",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "Label-Cover on a complete bipartite graph with |A|=20 and |B|=30 has 20*30=600 projection constraints.",
+    "expr": "20*30",
+    "exact": "600"
+  },
+  {
+    "id": "cs26_label_cover_assignment_count",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "Assignments to |A|=10 vertices over an alphabet of size 4 number 4^10=1048576.",
+    "expr": "4^10",
+    "exact": "1048576"
+  },
+  {
+    "id": "cs26_csp_satisfied_constraints_gap",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "At satisfied fraction s=8/9 of m=90 CSP constraints, exactly 80 constraints are satisfied.",
+    "expr": "90*8/9",
+    "exact": "80"
+  },
+  {
+    "id": "cs26_sumcheck_total_message_points",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_SumCheck.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 17: PCP with Polylogarithmic Queries and Sum Check",
+    "reason": "Sum-check over m=12 variables with degree d=3 sends d+1=4 evaluations per round, 48 points in total.",
+    "expr": "12*(3+1)",
+    "exact": "48"
+  },
+  {
+    "id": "cs26_sumcheck_soundness_instance",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_SumCheck.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 17: PCP with Polylogarithmic Queries and Sum Check",
+    "reason": "Sum-check soundness md/|F| with m=10, d=2, |F|=101 is 20/101.",
+    "expr": "10*2/101",
+    "exact": "20/101"
+  },
+  {
+    "id": "cs26_low_degree_table_entries",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_SumCheck.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 17: PCP with Polylogarithmic Queries and Sum Check",
+    "reason": "A function table over F^m with |F|=7 and m=3 has 7^3=343 entries.",
+    "expr": "7^3",
+    "exact": "343"
+  },
+  {
+    "id": "cs26_reed_muller_dimension_instance",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_SumCheck.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 17: PCP with Polylogarithmic Queries and Sum Check",
+    "reason": "Degree-at-most-4 multilinear monomials in 5 variables number C(5,0)+C(5,1)+C(5,2)+C(5,3)+C(5,4)=31.",
+    "expr": "1+5+10+10+5",
+    "exact": "31"
+  },
+  {
+    "id": "cs26_quadratic_monomial_count_20",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_SumCheck.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 17: PCP with Polylogarithmic Queries and Sum Check",
+    "reason": "Quadratic polynomials in n=20 variables have n(n+1)/2 quadratic, n linear, and 1 constant monomial: 210+20+1=231.",
+    "expr": "20*21/2+20+1",
+    "exact": "231"
+  },
+  {
+    "id": "cs26_pcp_locations_log_randomness",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "For n=4096, r=log2(n)=12 random bits and q=3 queries access at most 2^12*3=12288 locations, polynomial in n.",
+    "expr": "2^12*3",
+    "exact": "12288"
+  },
+  {
+    "id": "cs26_pcp_parallel_repetition_8",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-405j-advanced-complexity-theory-spring-2016/lecture-notes/MIT18_405JS16_IntroPCP.pdf",
+    "reference": "MIT 18.405J Advanced Complexity Theory (graduate, Spring 2016), Lecture 14: Intro to PCP",
+    "reason": "Eight parallel repetitions of a soundness-7/8 verifier give soundness (7/8)^8=5764801/16777216.",
+    "expr": "(7/8)^8",
+    "exact": "5764801/16777216"
+  },
+  {
+    "id": "cs26_qubit_hilbert_dimension_10",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "Ten qubits span a Hilbert space of dimension 2^10=1024.",
+    "expr": "2^10",
+    "exact": "1024"
+  },
+  {
+    "id": "cs26_bqp_majority_error_bound",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "Majority vote over t=18 runs of a BQP algorithm with error 1/3 has Hoeffding error bound exp(-2*t*(1/6)^2)=exp(-1). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(exp(-1), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs26_grover_iterations_floor_1024",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "Grover search on N=1024 items uses about (pi/4)*sqrt(N)=8*pi iterations, whose floor is 25.",
+    "expr": "floor((pi/4)*sqrt(1024))",
+    "exact": "25"
+  },
+  {
+    "id": "cs26_grover_single_iteration_n4",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "For N=4, one Grover iteration rotates by 3*asin(1/2)=pi/2, so success probability sin^2(pi/2)=1.",
+    "expr": "simplify(sin(3*asin(1/2))^2)",
+    "exact": "1"
+  },
+  {
+    "id": "cs26_grover_rotation_angle_100",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "With M=1 marked item among N=100, the Grover rotation half-angle is asin(sqrt(M/N))=asin(1/10). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(asin(1/10), digits: 16)",
+    "approx": 0.10016742116156,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs26_deutsch_jozsa_classical_queries_10",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "Classically distinguishing constant from balanced on 10 bits needs 2^9+1=513 queries in the worst case, versus 1 quantum query.",
+    "expr": "2^9+1",
+    "exact": "513"
+  },
+  {
+    "id": "cs26_simon_orthogonal_complement_dim",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "Simon's algorithm samples vectors orthogonal to the period s in F_2^8, a subspace of dimension 8-1=7.",
+    "expr": "8-1",
+    "exact": "7"
+  },
+  {
+    "id": "cs26_qft_gate_count_10",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "The QFT on 10 qubits uses 10 Hadamards, 10*9/2=45 controlled rotations, and 5 swaps: 60 gates.",
+    "expr": "10+10*9/2+5",
+    "exact": "60"
+  },
+  {
+    "id": "cs26_qft_entry_magnitude_6",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "Each QFT matrix entry on 6 qubits has magnitude 1/sqrt(2^6)=1/8.",
+    "expr": "simplify(1/sqrt(2^6))",
+    "exact": "1/8"
+  },
+  {
+    "id": "cs26_phase_estimation_precision_8",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "Phase estimation with t=8 ancilla qubits resolves phase to precision 1/2^8=1/256.",
+    "expr": "1/2^8",
+    "exact": "1/256"
+  },
+  {
+    "id": "cs26_phase_estimation_success_bound",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "Phase estimation returns the best t-bit approximation with probability at least 4/pi^2. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(4/pi^2, digits: 16)",
+    "approx": 0.405284734569351,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs26_shor_register_qubits_15bit",
+    "source": "https://math.mit.edu/~shor/435-LN/Lecture_21.pdf",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), Lecture 21: Quantum factoring algorithm",
+    "reason": "Shor's algorithm on an L=15-bit number uses a phase register of about 2L=30 qubits.",
+    "expr": "2*15",
+    "exact": "30"
+  },
+  {
+    "id": "cs26_shor_register_dimension_30",
+    "source": "https://math.mit.edu/~shor/435-LN/Lecture_21.pdf",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), Lecture 21: Quantum factoring algorithm",
+    "reason": "A 30-qubit phase register spans dimension 2^30=1073741824.",
+    "expr": "2^30",
+    "exact": "1073741824"
+  },
+  {
+    "id": "cs26_shor_order_of_2_mod_15",
+    "source": "https://math.mit.edu/~shor/435-LN/Lecture_21.pdf",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), Lecture 21: Quantum factoring algorithm",
+    "reason": "The order of 2 modulo 15 is 4 because 2^4=16 is congruent to 1 mod 15, i.e. 16-15*floor(16/15)=1.",
+    "expr": "16-15*floor(16/15)",
+    "exact": "1"
+  },
+  {
+    "id": "cs26_shor_factor_from_order_15",
+    "source": "https://math.mit.edu/~shor/435-LN/Lecture_21.pdf",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), Lecture 21: Quantum factoring algorithm",
+    "reason": "With order r=4, gcd(2^(r/2)-1,15)=gcd(3,15)=3 is a nontrivial factor of 15; the cofactor is 15/3=5.",
+    "expr": "15/(2^2-1)",
+    "exact": "5"
+  },
+  {
+    "id": "cs26_amplitude_amplification_rounds",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "Amplitude amplification needs about sqrt(N/M)=sqrt(10000/25)=20 rounds.",
+    "expr": "simplify(sqrt(10000/25))",
+    "exact": "20"
+  },
+  {
+    "id": "cs26_grover_query_lower_bound_scale",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "The Omega(sqrt(N)) quantum search lower bound at N=10000 is on the scale sqrt(10000)=100 queries.",
+    "expr": "sqrt(10000)",
+    "exact": "100"
+  },
+  {
+    "id": "cs26_bqp_acceptance_gap",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "BQP's completeness 2/3 versus soundness 1/3 leaves an acceptance gap of 1/3.",
+    "expr": "2/3-1/3",
+    "exact": "1/3"
+  },
+  {
+    "id": "cs26_qma_acceptance_gap",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "QMA verification with completeness 2/3 and soundness 1/3 has the same 1/3 acceptance gap, amplifiable by repetition.",
+    "expr": "2/3-1/3",
+    "exact": "1/3"
+  },
+  {
+    "id": "cs26_trotter_steps_scaling_instance",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "First-order Trotter simulation for time t=2 to error epsilon=1/100 needs on the order t^2/epsilon=400 steps.",
+    "expr": "2^2/(1/100)",
+    "exact": "400"
+  },
+  {
+    "id": "cs26_solovay_kitaev_gate_count",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "Solovay-Kitaev compiles to accuracy epsilon=2^-10 with about log2(1/epsilon)^4=10^4 gates at exponent c=4.",
+    "expr": "simplify((log(2^10)/log(2))^4)",
+    "exact": "10000"
+  },
+  {
+    "id": "cs26_teleportation_correction_count",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "Teleportation sends 2 classical bits, so Bob applies one of 2^2=4 Pauli corrections.",
+    "expr": "2^2",
+    "exact": "4"
+  },
+  {
+    "id": "cs26_superdense_coding_states",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "Superdense coding transmits 2 classical bits per qubit using 4 Bell states.",
+    "expr": "2^2",
+    "exact": "4"
+  },
+  {
+    "id": "cs26_bb84_intercept_resend_error",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "Intercept-resend eavesdropping on BB84 induces a quantum bit error rate of 1/4 in the sifted key.",
+    "expr": "1/4",
+    "exact": "1/4"
+  },
+  {
+    "id": "cs26_quantum_hamming_syndromes",
+    "source": "https://math.mit.edu/~shor/435-LN/",
+    "reference": "MIT 8.370/18.435 Quantum Computation (graduate, Fall 2022), lecture notes index",
+    "reason": "The [[7,1,3]] quantum Hamming code has 6 stabilizer generators, giving 2^6=64 possible syndromes.",
+    "expr": "2^6",
+    "exact": "64"
+  }
+]

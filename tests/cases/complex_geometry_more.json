@@ -1,0 +1,604 @@
+[
+  {
+    "id": "cgeom38_fs_cp2_metric_determinant_r2_3",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec15/",
+    "reference": "MIT 18.117 Lecture 15, Fubini-Study metric on CPn",
+    "reason": "The Fubini-Study metric determinant in complex dimension 2 is (1+|z|^2)^-3, which at |z|^2=3 is 4^-3.",
+    "expr": "1/(1+3)^3",
+    "exact": "1/64"
+  },
+  {
+    "id": "cgeom38_fs_cp3_metric_determinant_r2_1",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec15/",
+    "reference": "MIT 18.117 Lecture 15, Fubini-Study metric on CPn",
+    "reason": "In complex dimension 3 the Fubini-Study determinant is (1+|z|^2)^-4, equal to 2^-4 at |z|^2=1.",
+    "expr": "1/(1+1)^4",
+    "exact": "1/16"
+  },
+  {
+    "id": "cgeom38_fs_cp2_metric_trace_r2_3",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec15/",
+    "reference": "MIT 18.117 Lecture 15, Fubini-Study metric on CPn",
+    "reason": "At z=(sqrt(3),0) the Fubini-Study metric on CP2 is diagonal with entries 1/16 and 1/4, whose trace is 5/16.",
+    "expr": "1/16+1/4",
+    "exact": "5/16"
+  },
+  {
+    "id": "cgeom38_poincare_metric_coefficient_half",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec13/",
+    "reference": "MIT 18.117 Lecture 13, local geometry of Kahler manifolds",
+    "reason": "The potential -log(1-|z|^2) gives metric coefficient 1/(1-|z|^2)^2, which at |z|=1/2 is 1/(3/4)^2=16/9.",
+    "expr": "1/(1-(1/2)^2)^2",
+    "exact": "16/9"
+  },
+  {
+    "id": "cgeom38_poincare_gaussian_curvature",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec13/",
+    "reference": "MIT 18.117 Lecture 13, local geometry of Kahler manifolds",
+    "reason": "With metric |dz|^2/(1-|z|^2)^2 the Poincare disk has constant Gaussian curvature -4.",
+    "expr": "-2*2",
+    "exact": "-4"
+  },
+  {
+    "id": "cgeom38_fs_cp1_gaussian_curvature",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec15/",
+    "reference": "MIT 18.117 Lecture 15, Fubini-Study metric on CPn",
+    "reason": "The Fubini-Study metric |dz|^2/(1+|z|^2)^2 on CP1 is a sphere of radius 1/2, hence has Gaussian curvature 4.",
+    "expr": "2^2",
+    "exact": "4"
+  },
+  {
+    "id": "cgeom38_fs_cp4_ricci_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec14/",
+    "reference": "MIT 18.117 Lecture 14, Ricci form and Kahler-Einstein equation",
+    "reason": "The Ricci form of CP4 in the Fubini-Study class is 5 times the Kahler form, since c1(CP4)=5H.",
+    "expr": "4+1",
+    "exact": "5"
+  },
+  {
+    "id": "cgeom38_fs_cp2_real_scalar_curvature",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec14/",
+    "reference": "MIT 18.117 Lecture 14, Ricci form and Kahler-Einstein equation",
+    "reason": "For CPn with holomorphic sectional curvature 4 the real scalar curvature is 4n(n+1); for n=2 this is 24.",
+    "expr": "4*2*3",
+    "exact": "24"
+  },
+  {
+    "id": "cgeom38_fs_cp3_real_scalar_curvature",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec14/",
+    "reference": "MIT 18.117 Lecture 14, Ricci form and Kahler-Einstein equation",
+    "reason": "For CPn with holomorphic sectional curvature 4 the real scalar curvature is 4n(n+1); for n=3 this is 48.",
+    "expr": "4*3*4",
+    "exact": "48"
+  },
+  {
+    "id": "cgeom38_fs_cp5_einstein_constant",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec14/",
+    "reference": "MIT 18.117 Lecture 14, Ricci form and Kahler-Einstein equation",
+    "reason": "CP5 with the Fubini-Study metric is Kahler-Einstein with real Ricci tensor 2(n+1) times the metric, giving 12 for n=5.",
+    "expr": "2*(5+1)",
+    "exact": "12"
+  },
+  {
+    "id": "cgeom38_diagonal_metric_det_2_5_7",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec13/",
+    "reference": "MIT 18.117 Lecture 13, local geometry of Kahler manifolds",
+    "reason": "A diagonal Hermitian metric with coefficients 2, 5 and 7 has determinant equal to their product.",
+    "expr": "2*5*7",
+    "exact": "70"
+  },
+  {
+    "id": "cgeom38_inverse_metric_trace_2_5",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec13/",
+    "reference": "MIT 18.117 Lecture 13, local geometry of Kahler manifolds",
+    "reason": "The inverse of a diagonal metric with entries 2 and 5 has trace 1/2+1/5=7/10.",
+    "expr": "1/2+1/5",
+    "exact": "7/10"
+  },
+  {
+    "id": "cgeom38_diagonal_volume_density_2_8",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec13/",
+    "reference": "MIT 18.117 Lecture 13, local geometry of Kahler manifolds",
+    "reason": "For diagonal metric coefficients 2 and 8 the volume density factor is sqrt(2*8)=4.",
+    "expr": "sqrt(2*8)",
+    "exact": "4"
+  },
+  {
+    "id": "cgeom38_monge_ampere_det_3_4",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec13/",
+    "reference": "MIT 18.117 Lecture 13, local geometry of Kahler manifolds",
+    "reason": "The complex Hessian of 3|z1|^2+4|z2|^2 is diagonal with entries 3 and 4, so its Monge-Ampere determinant is 12.",
+    "expr": "3*4",
+    "exact": "12"
+  },
+  {
+    "id": "cgeom38_laplacian_norm_squared_c3",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec13/",
+    "reference": "MIT 18.117 Lecture 13, local geometry of Kahler manifolds",
+    "reason": "The real Laplacian is 4 times the trace of the complex Hessian; for |z|^2 on C3 that trace is 3, giving 12.",
+    "expr": "4*3",
+    "exact": "12"
+  },
+  {
+    "id": "cgeom38_laplacian_fs_potential_origin_c2",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec15/",
+    "reference": "MIT 18.117 Lecture 15, Fubini-Study metric on CPn",
+    "reason": "At the origin the complex Hessian of log(1+|z|^2) on C2 is the identity with trace 2, so the real Laplacian there is 4*2=8.",
+    "expr": "4*2",
+    "exact": "8"
+  },
+  {
+    "id": "cgeom38_cp5_kahler_volume_5h",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/",
+    "reference": "MIT 18.966 Lecture 14, Kahler forms, Fubini-Study form and Hodge decomposition",
+    "reason": "With Kahler class 5H on CP5 the volume is the integral of (5H)^5/5!, and H^5 integrates to 1, giving 3125/120=625/24.",
+    "expr": "5^5/120",
+    "exact": "625/24"
+  },
+  {
+    "id": "cgeom38_product_cp2_cp3_volume",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/",
+    "reference": "MIT 18.966 Lecture 14, Kahler forms, Fubini-Study form and Hodge decomposition",
+    "reason": "On CP2 x CP3 with class H1+H2 only the binomial(5,2) cross term survives in the fifth power, so the volume is 10/5!=1/12.",
+    "expr": "10/120",
+    "exact": "1/12"
+  },
+  {
+    "id": "cgeom38_product_cp1_cp2_volume_2_3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/",
+    "reference": "MIT 18.966 Lecture 14, Kahler forms, Fubini-Study form and Hodge decomposition",
+    "reason": "On CP1 x CP2 with class 2H1+3H2 the top term of the cube is 3*(2H1)(3H2)^2=54 H1 H2^2, so the volume is 54/3!=9.",
+    "expr": "3*2*3^2/6",
+    "exact": "9"
+  },
+  {
+    "id": "cgeom38_conic_kahler_area",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/",
+    "reference": "MIT 18.966 Lecture 14, Kahler forms, Fubini-Study form and Hodge decomposition",
+    "reason": "A conic in CP2 has degree 2, so its Kahler area against the hyperplane class is 2.",
+    "expr": "2*1",
+    "exact": "2"
+  },
+  {
+    "id": "cgeom38_twisted_cubic_kahler_area",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/",
+    "reference": "MIT 18.966 Lecture 14, Kahler forms, Fubini-Study form and Hodge decomposition",
+    "reason": "A twisted cubic in CP3 has degree 3, so its Kahler area against the hyperplane class is 3.",
+    "expr": "3*1",
+    "exact": "3"
+  },
+  {
+    "id": "cgeom38_line_bundle_o2_cp1_c1_integral",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect11/",
+    "reference": "MIT 18.966 Lecture 11, classification of complex line bundles",
+    "reason": "The first Chern class of O(2) on CP1 is twice the hyperplane class, which integrates to 1, giving 2.",
+    "expr": "2*1",
+    "exact": "2"
+  },
+  {
+    "id": "cgeom38_hermitian_metric_curvature_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "For a line-bundle metric with weight e^(-3|z|^2), minus the complex Hessian of the log weight has eigenvalue 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "cgeom38_slope_o3_cp2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "The slope of O(3) on CP2 against H is the integral of 3H*H divided by the rank 1, giving 3.",
+    "expr": "3/1",
+    "exact": "3"
+  },
+  {
+    "id": "cgeom38_slope_o1_plus_o3_cp2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "The bundle O(1) plus O(3) on CP2 has degree 1+3=4 and rank 2, so its slope is 2.",
+    "expr": "(1+3)/2",
+    "exact": "2"
+  },
+  {
+    "id": "cgeom38_cp4_h22",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "CP4 has one Hodge class in each bidegree (p,p), so h^(2,2)=1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "cgeom38_cp5_total_betti",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "CP5 has one Betti number in each even degree 0 through 10, giving 6 in total.",
+    "expr": "5+1",
+    "exact": "6"
+  },
+  {
+    "id": "cgeom38_cp6_total_betti",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "CP6 has one Betti number in each even degree 0 through 12, giving 7 in total.",
+    "expr": "6+1",
+    "exact": "7"
+  },
+  {
+    "id": "cgeom38_grassmannian_g24_h11",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/",
+    "reference": "MIT 18.966 Lecture 14, Kahler forms, Fubini-Study form and Hodge decomposition",
+    "reason": "The Grassmannian Gr(2,4) has Picard rank one, generated by the Plucker hyperplane class, so h^(1,1)=1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "cgeom38_grassmannian_g25_complex_dimension",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect13/",
+    "reference": "MIT 18.966 Lecture 13, Kahler manifolds and complex projective space",
+    "reason": "Gr(k,n) has complex dimension k(n-k); for Gr(2,5) this is 2*3=6.",
+    "expr": "2*(5-2)",
+    "exact": "6"
+  },
+  {
+    "id": "cgeom38_grassmannian_g37_complex_dimension",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect13/",
+    "reference": "MIT 18.966 Lecture 13, Kahler manifolds and complex projective space",
+    "reason": "Gr(k,n) has complex dimension k(n-k); for Gr(3,7) this is 3*4=12.",
+    "expr": "3*(7-3)",
+    "exact": "12"
+  },
+  {
+    "id": "cgeom38_grassmannian_g24_euler",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "The Euler characteristic of Gr(2,4) counts its Schubert cells, binomial(4,2)=6.",
+    "expr": "4*3/2",
+    "exact": "6"
+  },
+  {
+    "id": "cgeom38_grassmannian_g25_euler",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "The Euler characteristic of Gr(2,5) is binomial(5,2)=10.",
+    "expr": "5*4/2",
+    "exact": "10"
+  },
+  {
+    "id": "cgeom38_full_flag_c3_euler",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "The full flag manifold in C3 has one Schubert cell per permutation, so its Euler characteristic is 3!=6.",
+    "expr": "3*2*1",
+    "exact": "6"
+  },
+  {
+    "id": "cgeom38_full_flag_c4_euler",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "The full flag manifold in C4 has Euler characteristic 4!=24.",
+    "expr": "4*3*2*1",
+    "exact": "24"
+  },
+  {
+    "id": "cgeom38_full_flag_c3_h11",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "The full flag manifold in C3 has Picard rank 2, one generator for each simple root, so h^(1,1)=2.",
+    "expr": "3-1",
+    "exact": "2"
+  },
+  {
+    "id": "cgeom38_blowup_cp2_9_points_h11",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "Blowing up CP2 at 9 points adds one exceptional (1,1)-class per point to the original h^(1,1)=1, giving 10.",
+    "expr": "1+9",
+    "exact": "10"
+  },
+  {
+    "id": "cgeom38_blowup_cp3_curve_h11",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "Blowing up CP3 along a smooth curve adds one exceptional divisor class to h^(1,1)=1, giving 2.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "cgeom38_enriques_h11",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "An Enriques surface has h^(2,0)=0 and h^(1,1)=10 in its Hodge diamond.",
+    "expr": "10",
+    "exact": "10"
+  },
+  {
+    "id": "cgeom38_enriques_euler",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "An Enriques surface has Betti numbers 1,0,10,0,1, so its Euler characteristic is 12.",
+    "expr": "1+10+1",
+    "exact": "12"
+  },
+  {
+    "id": "cgeom38_enriques_signature",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "An Enriques surface has b2+ =1 and b2- =9, so its signature is 1-9=-8.",
+    "expr": "1-9",
+    "exact": "-8"
+  },
+  {
+    "id": "cgeom38_abelian_surface_b3",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec29/",
+    "reference": "MIT 18.117 Lecture 29, Hodge theory on Kahler manifolds",
+    "reason": "An abelian surface is a complex 2-torus, so b3 equals binomial(4,3)=4.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "cgeom38_complex_torus_dim4_h31",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec29/",
+    "reference": "MIT 18.117 Lecture 29, Hodge theory on Kahler manifolds",
+    "reason": "A complex 4-torus has h^(3,1)=binomial(4,3)*binomial(4,1)=4*4=16.",
+    "expr": "4*4",
+    "exact": "16"
+  },
+  {
+    "id": "cgeom38_complex_torus_dim4_b4",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec29/",
+    "reference": "MIT 18.117 Lecture 29, Hodge theory on Kahler manifolds",
+    "reason": "A complex 4-torus is a real 8-torus, so b4=binomial(8,4)=70.",
+    "expr": "8*7*6*5/24",
+    "exact": "70"
+  },
+  {
+    "id": "cgeom38_k3_signature",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "A K3 surface has b2+ =3 and b2- =19, so its signature is 3-19=-16.",
+    "expr": "3-19",
+    "exact": "-16"
+  },
+  {
+    "id": "cgeom38_k3_todd_genus",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "The Todd genus of K3 equals its holomorphic Euler characteristic 1-0+1=2.",
+    "expr": "1-0+1",
+    "exact": "2"
+  },
+  {
+    "id": "cgeom38_cp2_signature",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "CP2 has b2+ =1 and b2- =0, so its signature is 1.",
+    "expr": "1-0",
+    "exact": "1"
+  },
+  {
+    "id": "cgeom38_hirzebruch_f5_h11",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "A Hirzebruch surface is a CP1-bundle over CP1 with two independent divisor classes, so h^(1,1)=2.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "cgeom38_ruled_surface_genus3_h10",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect12/",
+    "reference": "MIT 18.966 Lecture 12, complex manifolds and Dolbeault cohomology",
+    "reason": "A ruled surface over a genus 3 curve has h^(1,0) equal to the genus of the base, namely 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "cgeom38_quintic_surface_pg",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect12/",
+    "reference": "MIT 18.966 Lecture 12, complex manifolds and Dolbeault cohomology",
+    "reason": "A smooth degree 5 surface in CP3 has geometric genus binomial(5-1,3)=4.",
+    "expr": "4*3*2/6",
+    "exact": "4"
+  },
+  {
+    "id": "cgeom38_h0_cp3_o2",
+    "source": "https://ocw.mit.edu/courses/18-726-algebraic-geometry-spring-2009/resources/mit18_726s09_lec26_higher_riemann_roch/",
+    "reference": "MIT 18.726 Lecture 26, higher Riemann-Roch",
+    "reason": "Global sections of O(2) on CP3 are homogeneous quadratics in 4 variables, numbering binomial(5,2)=10.",
+    "expr": "5*4/2",
+    "exact": "10"
+  },
+  {
+    "id": "cgeom38_h0_cp4_o3",
+    "source": "https://ocw.mit.edu/courses/18-726-algebraic-geometry-spring-2009/resources/mit18_726s09_lec26_higher_riemann_roch/",
+    "reference": "MIT 18.726 Lecture 26, higher Riemann-Roch",
+    "reason": "Global sections of O(3) on CP4 are homogeneous cubics in 5 variables, numbering binomial(7,3)=35.",
+    "expr": "7*6*5/6",
+    "exact": "35"
+  },
+  {
+    "id": "cgeom38_h0_cp2_o5",
+    "source": "https://ocw.mit.edu/courses/18-726-algebraic-geometry-spring-2009/resources/mit18_726s09_lec26_higher_riemann_roch/",
+    "reference": "MIT 18.726 Lecture 26, higher Riemann-Roch",
+    "reason": "Global sections of O(5) on CP2 are homogeneous quintics in 3 variables, numbering binomial(7,2)=21.",
+    "expr": "7*6/2",
+    "exact": "21"
+  },
+  {
+    "id": "cgeom38_chi_cp3_o_minus1",
+    "source": "https://ocw.mit.edu/courses/18-726-algebraic-geometry-spring-2009/resources/mit18_726s09_lec26_higher_riemann_roch/",
+    "reference": "MIT 18.726 Lecture 26, higher Riemann-Roch",
+    "reason": "Hirzebruch-Riemann-Roch gives chi(O(k)) on CP3 as binomial(k+3,3); at k=-1 this is binomial(2,3)=0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "cgeom38_chi_cp2_o_minus3",
+    "source": "https://ocw.mit.edu/courses/18-726-algebraic-geometry-spring-2009/resources/mit18_726s09_lec26_higher_riemann_roch/",
+    "reference": "MIT 18.726 Lecture 26, higher Riemann-Roch",
+    "reason": "On CP2, chi(O(k))=binomial(k+2,2); at k=-3 this is (-1)(-2)/2=1.",
+    "expr": "(-1)*(-2)/2",
+    "exact": "1"
+  },
+  {
+    "id": "cgeom38_chi_cp4_o_minus6",
+    "source": "https://ocw.mit.edu/courses/18-726-algebraic-geometry-spring-2009/resources/mit18_726s09_lec26_higher_riemann_roch/",
+    "reference": "MIT 18.726 Lecture 26, higher Riemann-Roch",
+    "reason": "On CP4, chi(O(k))=binomial(k+4,4); at k=-6 this is (-2)(-3)(-4)(-5)/24=5.",
+    "expr": "(-2)*(-3)*(-4)*(-5)/24",
+    "exact": "5"
+  },
+  {
+    "id": "cgeom38_serre_duality_h2_cp2_o_minus4",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/50280e0c3669632458deb1b43344e43c_MIT18_725F15_lec25.pdf",
+    "reference": "MIT 18.725 Lecture 25, Serre duality",
+    "reason": "Serre duality on CP2 identifies H^2(O(-4)) with the dual of H^0(O(1)), which has dimension 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "cgeom38_kodaira_vanishing_h1_cp3_o_minus3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "On CP3, O(-3) is the canonical bundle O(-4) tensored with the ample O(1), so Kodaira vanishing gives H^1=0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "cgeom38_plane_sextic_genus",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/50280e0c3669632458deb1b43344e43c_MIT18_725F15_lec25.pdf",
+    "reference": "MIT 18.725 Lecture 25, Serre duality and adjunction",
+    "reason": "Adjunction for a smooth plane sextic gives genus (6-1)(6-2)/2=10.",
+    "expr": "5*4/2",
+    "exact": "10"
+  },
+  {
+    "id": "cgeom38_complete_intersection_2_3_genus",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/50280e0c3669632458deb1b43344e43c_MIT18_725F15_lec25.pdf",
+    "reference": "MIT 18.725 Lecture 25, Serre duality and adjunction",
+    "reason": "A (2,3) complete-intersection curve in CP3 has degree 6 and canonical class H, so 2g-2=6 and g=4.",
+    "expr": "(6+2)/2",
+    "exact": "4"
+  },
+  {
+    "id": "cgeom38_complete_intersection_3_3_genus",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/50280e0c3669632458deb1b43344e43c_MIT18_725F15_lec25.pdf",
+    "reference": "MIT 18.725 Lecture 25, Serre duality and adjunction",
+    "reason": "A (3,3) complete-intersection curve in CP3 has degree 9 and canonical class 2H, so 2g-2=18 and g=10.",
+    "expr": "(18+2)/2",
+    "exact": "10"
+  },
+  {
+    "id": "cgeom38_canonical_degree_genus5",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/50280e0c3669632458deb1b43344e43c_MIT18_725F15_lec25.pdf",
+    "reference": "MIT 18.725 Lecture 25, Serre duality",
+    "reason": "The canonical bundle of a genus 5 curve has degree 2g-2=8.",
+    "expr": "2*5-2",
+    "exact": "8"
+  },
+  {
+    "id": "cgeom38_riemann_roch_genus5_degree12",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/50280e0c3669632458deb1b43344e43c_MIT18_725F15_lec25.pdf",
+    "reference": "MIT 18.725 Lecture 25, Riemann-Roch for curves",
+    "reason": "Riemann-Roch on a genus 5 curve gives chi(L)=12+1-5=8 for a degree 12 line bundle.",
+    "expr": "12+1-5",
+    "exact": "8"
+  },
+  {
+    "id": "cgeom38_h0_genus5_degree12",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/50280e0c3669632458deb1b43344e43c_MIT18_725F15_lec25.pdf",
+    "reference": "MIT 18.725 Lecture 25, Riemann-Roch for curves",
+    "reason": "A degree 12 line bundle on a genus 5 curve is nonspecial since 12>2g-2=8, so h^0 equals chi=8.",
+    "expr": "12+1-5",
+    "exact": "8"
+  },
+  {
+    "id": "cgeom38_slope_tangent_cp3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "The tangent bundle of CP3 has c1=4H, degree 4 against H, and rank 3, so its slope is 4/3.",
+    "expr": "4/3",
+    "exact": "4/3"
+  },
+  {
+    "id": "cgeom38_slope_cotangent_cp2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "The cotangent bundle of CP2 has c1=-3H, degree -3 against H, and rank 2, so its slope is -3/2.",
+    "expr": "-3/2",
+    "exact": "-3/2"
+  },
+  {
+    "id": "cgeom38_cp5_c2_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect12/",
+    "reference": "MIT 18.966 Lecture 12, complex manifolds and Dolbeault cohomology",
+    "reason": "From c(T CP5)=(1+H)^6, the c2 coefficient is binomial(6,2)=15.",
+    "expr": "6*5/2",
+    "exact": "15"
+  },
+  {
+    "id": "cgeom38_cp2_p1_integral",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Chern classes via Chern-Weil theory",
+    "reason": "For CP2, p1=c1^2-2c2 with c1=3H and c2=3H^2, so p1 integrates to 9-6=3.",
+    "expr": "9-2*3",
+    "exact": "3"
+  },
+  {
+    "id": "cgeom38_cp3_p1_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Chern classes via Chern-Weil theory",
+    "reason": "For CP3, c1=4H and c2=6H^2, so the p1 coefficient c1^2-2c2 is 16-12=4.",
+    "expr": "16-2*6",
+    "exact": "4"
+  },
+  {
+    "id": "cgeom38_cp2_todd_td2_integral",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Chern classes via Chern-Weil theory",
+    "reason": "The degree-2 Todd class of CP2 is (c1^2+c2)/12=(9+3)/12=1 after integration.",
+    "expr": "(9+3)/12",
+    "exact": "1"
+  },
+  {
+    "id": "cgeom38_sextic_surface_pg",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect12/",
+    "reference": "MIT 18.966 Lecture 12, complex manifolds and Dolbeault cohomology",
+    "reason": "A smooth degree 6 surface in CP3 has geometric genus binomial(6-1,3)=10.",
+    "expr": "5*4*3/6",
+    "exact": "10"
+  },
+  {
+    "id": "cgeom38_quintic_surface_holomorphic_euler",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "A quintic surface in CP3 has q=0 and p_g=4, so its holomorphic Euler characteristic is 1-0+4=5.",
+    "expr": "1-0+4",
+    "exact": "5"
+  },
+  {
+    "id": "cgeom38_cy3_complete_intersection_3_3_euler",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "The (3,3) complete-intersection Calabi-Yau threefold has h^(1,1)=1 and h^(2,1)=73, so its Euler characteristic is 2(1-73)=-144.",
+    "expr": "2*(1-73)",
+    "exact": "-144"
+  },
+  {
+    "id": "cgeom38_cy3_complete_intersection_2_4_h21",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond, hard Lefschetz and holomorphic vector bundles",
+    "reason": "The (2,4) complete-intersection Calabi-Yau threefold in CP5 has h^(2,1)=89 by the monomial count modulo coordinate changes.",
+    "expr": "89",
+    "exact": "89"
+  },
+  {
+    "id": "cgeom38_fs_radial_integral_to_sqrt3",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec15/",
+    "reference": "MIT 18.117 Lecture 15, Fubini-Study metric on CPn",
+    "reason": "The radial Fubini-Study density factor integrates as the integral from 0 to sqrt(3) of 2/(1+x^2) dx = 2 arctan(sqrt(3)) = 2pi/3. The value is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(integrate(2/(1+x^2), x, 0, sqrt(3)), digits: 16)",
+    "setup": "symbol x: Real",
+    "approx": 2.094395102393195,
+    "atol": 1e-14
+  }
+]

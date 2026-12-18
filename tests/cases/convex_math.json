@@ -1,0 +1,323 @@
+[
+  {
+    "id": "convex_subgradient_abs_positive",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, subgradients (sign example)",
+    "reason": "For f(x)=|x| and x>0 the subdifferential is {1}; at x=3, x/|x|=1.",
+    "expr": "3/abs(3)",
+    "exact": "1"
+  },
+  {
+    "id": "convex_subgradient_abs_negative",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, subgradients (sign example)",
+    "reason": "For f(x)=|x| and x<0 the subdifferential is {-1}; at x=-2, x/|x|=-1.",
+    "expr": "(-2)/abs(-2)",
+    "exact": "-1"
+  },
+  {
+    "id": "convex_subdifferential_abs_kink_width",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, subgradients (sign example)",
+    "reason": "At x=0, the subdifferential of |x| is the interval [-1,1], whose width is 2.",
+    "expr": "1-(-1)",
+    "exact": "2"
+  },
+  {
+    "id": "convex_subgradient_max_affine_first_active",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, subgradients (max of affine functions)",
+    "reason": "For max(2x+1,-x+4) at x=2 the first affine piece is strictly largest (5>2), so the subgradient is its slope 2.",
+    "expr": "if 2*2+1 > -2+4 then 2 else -1",
+    "exact": "2"
+  },
+  {
+    "id": "convex_subgradient_max_affine_second_active",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, subgradients (max of affine functions)",
+    "reason": "For max(2x+1,-x+4) at x=0 the second affine piece is strictly largest (4>1), so the subgradient is its slope -1.",
+    "expr": "if 2*0+1 > -0+4 then 2 else -1",
+    "exact": "-1"
+  },
+  {
+    "id": "convex_subdifferential_max_affine_kink_width",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, subgradients (max of affine functions)",
+    "reason": "The pieces 2x+1 and -x+4 tie at x=1, so the subdifferential is the convex hull of slopes {-1,2}, an interval of width 3.",
+    "expr": "2-(-1)",
+    "exact": "3"
+  },
+  {
+    "id": "convex_subgradient_hinge_active",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, subgradients (max of affine functions)",
+    "reason": "The hinge max(0,1-x) at x=0 is on the piece 1-x, whose slope is -1.",
+    "expr": "if 1-0 > 0 then -1 else 0",
+    "exact": "-1"
+  },
+  {
+    "id": "convex_subgradient_euclidean_norm_first",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, subgradients (norm example)",
+    "reason": "For f(x)=||x|| at a nonzero point the subgradient is x/||x||; at (3,4) the first component is 3/5.",
+    "expr": "3/sqrt(3^2+4^2)",
+    "exact": "3/5"
+  },
+  {
+    "id": "convex_prox_soft_threshold_positive",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (soft-thresholding)",
+    "reason": "prox of (1/2)|x| soft-thresholds by 1/2: 2 maps to 2-1/2=3/2.",
+    "expr": "if 2 > 1/2 then 2-1/2 else 0",
+    "exact": "3/2"
+  },
+  {
+    "id": "convex_prox_soft_threshold_negative",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (soft-thresholding)",
+    "reason": "Soft-thresholding by 1/2 moves -2 toward zero: -2+1/2=-3/2.",
+    "expr": "if -2 < -1/2 then -2+1/2 else 0",
+    "exact": "-3/2"
+  },
+  {
+    "id": "convex_prox_soft_threshold_dead_zone",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (soft-thresholding)",
+    "reason": "A point inside the threshold band [-1/2,1/2], here 1/4, is mapped exactly to 0.",
+    "expr": "if abs(1/4) <= 1/2 then 0 else 1/4-1/2",
+    "exact": "0"
+  },
+  {
+    "id": "convex_prox_quadratic_shrinkage",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (shrinkage)",
+    "reason": "For f(x)=(3/2)x^2 and step t=1/3, prox is v/(1+3t); at v=4 this is 4/2=2.",
+    "expr": "4/(1+3*(1/3))",
+    "exact": "2"
+  },
+  {
+    "id": "convex_prox_shifted_quadratic",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (shrinkage)",
+    "reason": "For f(x)=(1/2)(x-6)^2 and step t=1/2, prox is (v+6t)/(1+t); at v=0 this is 3/(3/2)=2.",
+    "expr": "(0+(1/2)*6)/(1+1/2)",
+    "exact": "2"
+  },
+  {
+    "id": "convex_prox_group_soft_threshold_first",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (separable/block soft-thresholding)",
+    "reason": "Block soft-thresholding of (3,4) with t=1 scales by (||v||-t)/||v||=(5-1)/5, so the first component is 12/5.",
+    "expr": "3*(5-1)/5",
+    "exact": "12/5"
+  },
+  {
+    "id": "convex_prox_moreau_decomposition_sum",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (proximal properties)",
+    "reason": "Moreau decomposition: prox of |x| at v=2 (t=1) is 1 and prox of its conjugate (projection onto [-1,1]) is 1; they sum to v=2.",
+    "expr": "(2-1)+1",
+    "exact": "2"
+  },
+  {
+    "id": "convex_prox_nonexpansive_gap",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (proximal properties)",
+    "reason": "Soft-thresholding by 1/2 sends 2 to 3/2 and -1 to -1/2; the output gap 2 does not exceed the input gap 3.",
+    "expr": "abs(3/2-(-1/2))",
+    "exact": "2"
+  },
+  {
+    "id": "convex_projection_nonnegative_orthant",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (indicator/projection)",
+    "reason": "Projection onto the nonnegative orthant clips negative coordinates to 0, so -3 maps to 0.",
+    "expr": "(-3+abs(-3))/2",
+    "exact": "0"
+  },
+  {
+    "id": "convex_projection_box_upper_clip",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (indicator/projection)",
+    "reason": "Projection onto the box [-1,2] clips 5 down to the upper endpoint 2.",
+    "expr": "if 5 > 2 then 2 else 5",
+    "exact": "2"
+  },
+  {
+    "id": "convex_projection_box_lower_clip",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (indicator/projection)",
+    "reason": "Projection onto the box [-1,2] clips -5 up to the lower endpoint -1.",
+    "expr": "if -5 < -1 then -1 else -5",
+    "exact": "-1"
+  },
+  {
+    "id": "convex_projection_unit_ball_outside_first",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (indicator/projection)",
+    "reason": "(3,4) has norm 5, so its unit-ball projection is (3/5,4/5); the first component is 3/5.",
+    "expr": "3/sqrt(3^2+4^2)",
+    "exact": "3/5"
+  },
+  {
+    "id": "convex_projection_unit_ball_inside_first",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (indicator/projection)",
+    "reason": "(3/10,4/10) has norm 1/2<1, so it is already in the unit ball and its first component stays 3/10.",
+    "expr": "if sqrt((3/10)^2+(4/10)^2) <= 1 then 3/10 else 3/10/sqrt((3/10)^2+(4/10)^2)",
+    "exact": "3/10"
+  },
+  {
+    "id": "convex_projection_hyperplane_first",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (indicator/projection)",
+    "reason": "Projecting (2,0) onto x+y=1 subtracts ((2+0-1)/2)(1,1), giving first component 3/2.",
+    "expr": "2-(2+0-1)/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "convex_projection_halfspace_first",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (indicator/projection)",
+    "reason": "Projecting (2,2) onto x+y<=1 subtracts ((4-1)/2)(1,1), giving first component 1/2.",
+    "expr": "2-(2+2-1)/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "convex_projection_simplex_first",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/operators.pdf",
+    "reference": "Stanford CME 307 Operators lecture, proximal operators (indicator/projection)",
+    "reason": "For v=(3/2,1/2,-1) the simplex threshold is theta=1/2, so the first projected component is max(3/2-1/2,0)=1.",
+    "expr": "((3/2-1/2)+abs(3/2-1/2))/2",
+    "exact": "1"
+  },
+  {
+    "id": "convex_strong_convexity_quadratic_curvature",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (strong convexity)",
+    "reason": "f(x)=2x^2 has second derivative 4 everywhere, so its strong-convexity constant is 4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(2*x^2,x,2),x=0)",
+    "exact": "4"
+  },
+  {
+    "id": "convex_strong_convexity_diagonal_min_eigenvalue",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (strong convexity)",
+    "reason": "For (1/2)(x^2+9y^2) the Hessian eigenvalues are 1 and 9; the strong-convexity constant is the smaller, 1.",
+    "expr": "(1+9-abs(1-9))/2",
+    "exact": "1"
+  },
+  {
+    "id": "convex_smoothness_diagonal_max_eigenvalue",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (smoothness)",
+    "reason": "For (1/2)(x^2+9y^2) the smoothness constant is the largest Hessian eigenvalue, 9.",
+    "expr": "(1+9+abs(1-9))/2",
+    "exact": "9"
+  },
+  {
+    "id": "convex_condition_number_diagonal",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (strong convexity)",
+    "reason": "The condition number kappa=beta/alpha for eigenvalues 1 and 9 is 9/1=9.",
+    "expr": "9/1",
+    "exact": "9"
+  },
+  {
+    "id": "convex_regularization_strong_convexity_sum",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (strong convexity)",
+    "reason": "Adding (3/2)||x||^2 to a 2-strongly convex function raises the constant by 3, to 5.",
+    "expr": "2+3",
+    "exact": "5"
+  },
+  {
+    "id": "convex_gradient_dominance_gap_bound",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (strong convexity)",
+    "reason": "Strong convexity with mu=2 gives f-f* <= ||grad||^2/(2mu); with squared gradient norm 8 the bound is 2.",
+    "expr": "8/(2*2)",
+    "exact": "2"
+  },
+  {
+    "id": "convex_distance_from_gap_bound",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (strong convexity)",
+    "reason": "From f-f* >= (mu/2)||x-x*||^2 with mu=4 and gap 8, the distance bound is sqrt(2*8/4)=2.",
+    "expr": "sqrt(2*8/4)",
+    "exact": "2"
+  },
+  {
+    "id": "convex_logistic_smoothness_constant",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (smoothness)",
+    "reason": "The logistic loss second derivative p(1-p) is maximized at p=1/2, giving smoothness constant 1/4.",
+    "expr": "(1/2)*(1-1/2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "convex_gradient_descent_inverse_smoothness_step",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (convergence analysis)",
+    "reason": "With smoothness beta=9 the standard step size 1/beta is 1/9.",
+    "expr": "1/9",
+    "exact": "1/9"
+  },
+  {
+    "id": "convex_gradient_descent_optimal_step",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (convergence analysis)",
+    "reason": "For alpha=1 and beta=9 the optimal constant step 2/(alpha+beta) is 1/5.",
+    "expr": "2/(1+9)",
+    "exact": "1/5"
+  },
+  {
+    "id": "convex_gradient_descent_optimal_factor",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (convergence analysis)",
+    "reason": "With kappa=9 the optimal-step contraction factor (kappa-1)/(kappa+1) is 8/10=4/5.",
+    "expr": "(9-1)/(9+1)",
+    "exact": "4/5"
+  },
+  {
+    "id": "convex_gradient_descent_lecture_bound_factor",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (convergence analysis)",
+    "reason": "The lecture bound contracts the gap by 1-1/(4kappa); with kappa=9 this is 35/36.",
+    "expr": "1-1/(4*9)",
+    "exact": "35/36"
+  },
+  {
+    "id": "convex_gradient_descent_descent_lemma_decrease",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (convergence analysis)",
+    "reason": "Step 1/beta guarantees decrease at least ||grad||^2/(2beta); with squared gradient norm 18 and beta=9 this is 1.",
+    "expr": "18/(2*9)",
+    "exact": "1"
+  },
+  {
+    "id": "convex_gradient_descent_quadratic_first_component",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (convergence analysis)",
+    "reason": "On (1/2)(x^2+9y^2) from x=9 with step 1/9, the x-gradient is 9, so x becomes 9-1=8.",
+    "expr": "9-(1/9)*9",
+    "exact": "8"
+  },
+  {
+    "id": "convex_gradient_descent_quadratic_second_component",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (convergence analysis)",
+    "reason": "On (1/2)(x^2+9y^2) from y=1 with step 1/9, the y-gradient is 9, so y becomes 1-1=0.",
+    "expr": "1-(1/9)*(9*1)",
+    "exact": "0"
+  },
+  {
+    "id": "convex_gradient_descent_quadratic_two_steps",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (convergence analysis)",
+    "reason": "The x-coordinate on (1/2)(x^2+9y^2) shrinks by 8/9 per step at step size 1/9; from 9, two steps give 9*(8/9)^2=64/9.",
+    "expr": "9*(8/9)^2",
+    "exact": "64/9"
+  }
+]

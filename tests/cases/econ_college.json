@@ -1,0 +1,614 @@
+[
+  {
+    "id": "econc_cobb_douglas_demand_x",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide5.pdf",
+    "reference": "MIT 14.03 Lecture 5, indirect utility and Marshallian demand",
+    "reason": "Cobb-Douglas demand x=alpha*I/px with alpha=1/3, I=90, px=2 gives 15.",
+    "expr": "(1/3)*90/2",
+    "exact": "15"
+  },
+  {
+    "id": "econc_cobb_douglas_demand_y",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide5.pdf",
+    "reference": "MIT 14.03 Lecture 5, indirect utility and Marshallian demand",
+    "reason": "Cobb-Douglas demand y=(1-alpha)*I/py with alpha=1/3, I=90, py=3 gives 20.",
+    "expr": "(2/3)*90/3",
+    "exact": "20"
+  },
+  {
+    "id": "econc_cobb_douglas_mrs",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, consumer preference and choice",
+    "reason": "MRS=(alpha/(1-alpha))*(y/x); at alpha=1/3 and bundle (15,20) this is (1/2)*(4/3)=2/3.",
+    "expr": "((1/3)/(2/3))*(20/15)",
+    "exact": "2/3"
+  },
+  {
+    "id": "econc_cobb_douglas_indirect_utility",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide5.pdf",
+    "reference": "MIT 14.03 Lecture 5, indirect utility and Marshallian demand",
+    "reason": "Indirect utility at demands (15,20) is 15^(1/3)*20^(2/3). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(15^(1/3)*20^(2/3), digits: 16)",
+    "approx": 18.171205928321392,
+    "atol": 1e-14
+  },
+  {
+    "id": "econc_ces_elasticity_substitution",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, consumer preference and choice",
+    "reason": "For CES utility with rho=1/2, elasticity of substitution sigma=1/(1-rho)=2.",
+    "expr": "1/(1-1/2)",
+    "exact": "2"
+  },
+  {
+    "id": "econc_hicksian_own_price_elasticity",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide5.pdf",
+    "reference": "MIT 14.03 Lecture 5, indirect utility and Marshallian demand",
+    "reason": "Slutsky in elasticity form: Hicksian elasticity=-(1-s)*sigma with budget share s=1/3 and sigma=2 gives -4/3.",
+    "expr": "-(1-1/3)*2",
+    "exact": "-4/3"
+  },
+  {
+    "id": "econc_monopoly_quantity",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/resources/lec-11-monopoly-i/",
+    "reference": "MIT 14.01 Lecture 11, Monopoly I",
+    "reason": "Inverse demand P=100-2Q gives MR=100-4Q; MR=MC=20 gives Q=20.",
+    "expr": "(100-20)/4",
+    "exact": "20"
+  },
+  {
+    "id": "econc_monopoly_price",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/resources/lec-11-monopoly-i/",
+    "reference": "MIT 14.01 Lecture 11, Monopoly I",
+    "reason": "At monopoly quantity Q=20 on P=100-2Q, price is 60.",
+    "expr": "100-2*20",
+    "exact": "60"
+  },
+  {
+    "id": "econc_monopoly_lerner_index",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/resources/lec-11-monopoly-i/",
+    "reference": "MIT 14.01 Lecture 11, Monopoly I",
+    "reason": "Lerner index (P-MC)/P=(60-20)/60=2/3, the inverse demand elasticity magnitude.",
+    "expr": "(60-20)/60",
+    "exact": "2/3"
+  },
+  {
+    "id": "econc_monopoly_deadweight_loss",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/resources/lec-11-monopoly-i/",
+    "reference": "MIT 14.01 Lecture 11, Monopoly I",
+    "reason": "Competitive Q=40 versus monopoly Q=20; DWL is triangle (1/2)*(60-20)*(40-20)=400.",
+    "expr": "(1/2)*(60-20)*(40-20)",
+    "exact": "400"
+  },
+  {
+    "id": "econc_cournot_quantity_each",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Ch. 7, imperfect competition, eqs. (7.1)-(7.5)",
+    "reason": "Symmetric Cournot with P=100-Q and MC=10: each firm produces (100-10)/3=30.",
+    "expr": "(100-10)/3",
+    "exact": "30"
+  },
+  {
+    "id": "econc_cournot_price",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Ch. 7, imperfect competition, eqs. (7.1)-(7.5)",
+    "reason": "Cournot total quantity 60 on P=100-Q gives price 40.",
+    "expr": "100-2*30",
+    "exact": "40"
+  },
+  {
+    "id": "econc_cournot_profit_each",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Ch. 7, imperfect competition, eqs. (7.1)-(7.5)",
+    "reason": "Each Cournot firm earns (P-MC)*q=(40-10)*30=900.",
+    "expr": "(40-10)*30",
+    "exact": "900"
+  },
+  {
+    "id": "econc_stackelberg_leader_quantity",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Ch. 7, imperfect competition, eqs. (7.1)-(7.5)",
+    "reason": "Stackelberg leader with P=100-Q, MC=10 produces (100-10)/2=45.",
+    "expr": "(100-10)/2",
+    "exact": "45"
+  },
+  {
+    "id": "econc_stackelberg_follower_quantity",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Ch. 7, imperfect competition, eqs. (7.1)-(7.5)",
+    "reason": "Follower best response to leader 45 is (100-10-45)/2=45/2.",
+    "expr": "(100-10-45)/2",
+    "exact": "45/2"
+  },
+  {
+    "id": "econc_battle_sexes_mixed_probability",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter6_f12.pdf",
+    "reference": "MIT 14.12 Ch. 6, Nash equilibrium, Definition 6.1",
+    "reason": "Indifference for the column player: p=4(1-p) gives mixing probability p=4/5.",
+    "expr": "4/(4+1)",
+    "exact": "4/5"
+  },
+  {
+    "id": "econc_first_price_auction_bid",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter15_f12.pdf",
+    "reference": "MIT 14.12 Ch. 15, auctions and incomplete information",
+    "reason": "Symmetric first-price auction with 4 bidders and uniform values: bid=(n-1)/n*v=(3/4)*80=60.",
+    "expr": "(3/4)*80",
+    "exact": "60"
+  },
+  {
+    "id": "econc_tax_incidence_consumer_share",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, consumer preference and choice",
+    "reason": "Consumer share of a specific tax is Es/(Es-Ed)=1/(1-(-2))=1/3.",
+    "expr": "1/(1-(-2))",
+    "exact": "1/3"
+  },
+  {
+    "id": "econc_log_utility_certainty_equivalent",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, consumer preference and choice",
+    "reason": "Equal chances of 100 and 25 with log utility: CE=exp((log100+log25)/2)=50, evaluated exactly as sqrt(100*25).",
+    "expr": "sqrt(100*25)",
+    "exact": "50"
+  },
+  {
+    "id": "econc_arrow_pratt_risk_aversion",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, consumer preference and choice",
+    "reason": "For u=sqrt(x), -u''/u'=1/(2x); at x=16 this is 1/32, checked by symbolic differentiation.",
+    "expr": "simplify(subst(-diff(diff(sqrt(x), x), x)/diff(sqrt(x), x), x = 16))",
+    "exact": "1/32",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "econc_keynesian_spending_multiplier",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/1bSxsZeltjhghKGexIxnYoQygUdsGdCb8_transcript.pdf",
+    "reference": "MIT 14.02 Lecture 5, IS-LM model",
+    "reason": "Spending multiplier 1/(1-MPC)=1/(1-4/5)=5.",
+    "expr": "1/(1-4/5)",
+    "exact": "5"
+  },
+  {
+    "id": "econc_keynesian_tax_multiplier",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/1bSxsZeltjhghKGexIxnYoQygUdsGdCb8_transcript.pdf",
+    "reference": "MIT 14.02 Lecture 5, IS-LM model",
+    "reason": "Tax multiplier -MPC/(1-MPC)=-(4/5)/(1/5)=-4.",
+    "expr": "-(4/5)/(1-4/5)",
+    "exact": "-4"
+  },
+  {
+    "id": "econc_goods_market_equilibrium_output",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow",
+    "reason": "Y=(c0-c1*T+b0+G)/(1-c1) with numerator 100 and c1=4/5 gives 500.",
+    "expr": "100/(1-4/5)",
+    "exact": "500"
+  },
+  {
+    "id": "econc_islm_equilibrium_output",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/1bSxsZeltjhghKGexIxnYoQygUdsGdCb8_transcript.pdf",
+    "reference": "MIT 14.02 Lecture 5, IS-LM model",
+    "reason": "IS: Y=1000-5000r and LM: Y=500+5000r intersect at Y=750, found by linearSolve.",
+    "expr": "linearSolve([[1,5000],[1,-5000]],[1000,500]).solution[1]",
+    "exact": "750"
+  },
+  {
+    "id": "econc_islm_equilibrium_rate",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/1bSxsZeltjhghKGexIxnYoQygUdsGdCb8_transcript.pdf",
+    "reference": "MIT 14.02 Lecture 5, IS-LM model",
+    "reason": "IS: Y=1000-5000r and LM: Y=500+5000r intersect at r=1/20=0.05. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(linearSolve([[1,5000],[1,-5000]],[1000,500]).solution[2], digits: 16)",
+    "approx": 0.05,
+    "atol": 1e-14
+  },
+  {
+    "id": "econc_solow_steady_state_capital",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-spring-2013/347e3a65d7e93b534d4a8c27021b9bc4_MIT14_05S13_midterm_revi.pdf",
+    "reference": "MIT 14.05 midterm review, Solow steady state and Ramsey Euler equation",
+    "reason": "Solow with y=sqrt(k), s=1/5, delta=1/10: steady k=(s/delta)^2=4.",
+    "expr": "((1/5)/(1/10))^2",
+    "exact": "4"
+  },
+  {
+    "id": "econc_solow_steady_state_consumption",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-spring-2013/347e3a65d7e93b534d4a8c27021b9bc4_MIT14_05S13_midterm_revi.pdf",
+    "reference": "MIT 14.05 midterm review, Solow steady state and Ramsey Euler equation",
+    "reason": "Steady output sqrt(4)=2 and consumption (1-s)y=(4/5)*2=8/5.",
+    "expr": "(4/5)*sqrt(4)",
+    "exact": "8/5"
+  },
+  {
+    "id": "econc_solow_golden_rule_capital",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-spring-2013/347e3a65d7e93b534d4a8c27021b9bc4_MIT14_05S13_midterm_revi.pdf",
+    "reference": "MIT 14.05 midterm review, Solow steady state and Ramsey Euler equation",
+    "reason": "Golden rule f'(k)=delta: 1/(2sqrt(k))=1/10 gives sqrt(k)=5, k=25.",
+    "expr": "(1/(2*(1/10)))^2",
+    "exact": "25"
+  },
+  {
+    "id": "econc_phillips_curve_inflation",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-9-v2_transcript_pdf/",
+    "reference": "MIT 14.02 Lecture 9, Phillips curve and inflation",
+    "reason": "Phillips curve pi=pi_e-(1/2)(u-u_n) with pi_e=3/100, u=7/100, u_n=5/100 gives 2/100.",
+    "expr": "3/100-(1/2)*(7/100-5/100)",
+    "exact": "1/50"
+  },
+  {
+    "id": "econc_taylor_rule_rate",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-9-v2_transcript_pdf/",
+    "reference": "MIT 14.02 Lecture 9, Phillips curve and inflation",
+    "reason": "Taylor rule r=pi+(1/2)(pi-pi*)+(1/2)gap with pi=4/100, pi*=2/100, gap=-2/100 gives 4/100.",
+    "expr": "4/100+(1/2)*(4/100-2/100)+(1/2)*(-2/100)",
+    "exact": "1/25"
+  },
+  {
+    "id": "econc_money_multiplier",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/1bSxsZeltjhghKGexIxnYoQygUdsGdCb8_transcript.pdf",
+    "reference": "MIT 14.02 Lecture 5, IS-LM model",
+    "reason": "Simple money multiplier with reserve ratio 1/10 is 10.",
+    "expr": "1/(1/10)",
+    "exact": "10"
+  },
+  {
+    "id": "econc_quantity_theory_inflation",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-9-v2_transcript_pdf/",
+    "reference": "MIT 14.02 Lecture 9, Phillips curve and inflation",
+    "reason": "Quantity theory pi=mu-g with money growth 7/100 and real growth 2/100 gives inflation 5/100.",
+    "expr": "7/100-2/100",
+    "exact": "1/20"
+  },
+  {
+    "id": "econc_debt_ratio_change",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow",
+    "reason": "Debt dynamics db=(r-g)b-s with r-g=1/100, b=1, primary surplus s=1/200 gives db=1/200.",
+    "expr": "(1/100)*1-1/200",
+    "exact": "1/200"
+  },
+  {
+    "id": "econc_ramsey_consumption_growth",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-spring-2013/347e3a65d7e93b534d4a8c27021b9bc4_MIT14_05S13_midterm_revi.pdf",
+    "reference": "MIT 14.05 midterm review, Solow steady state and Ramsey Euler equation",
+    "reason": "Ramsey Euler growth (r-rho)/theta with r=5/100, rho=2/100, theta=2 gives 3/200.",
+    "expr": "(5/100-2/100)/2",
+    "exact": "3/200"
+  },
+  {
+    "id": "econc_growth_accounting_tfp",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow",
+    "reason": "TFP growth gA=gY-alpha*gK-(1-alpha)*gL=4/100-(1/3)(3/100)-(2/3)(3/200)=2/100.",
+    "expr": "4/100-(1/3)*(3/100)-(2/3)*(3/200)",
+    "exact": "1/50"
+  },
+  {
+    "id": "econc_ols_slope",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/c68f54a5cac9d51f45f5916c123a223f_rec_4_20.pdf",
+    "reference": "MIT 14.32 recitation, FGLS and heteroskedasticity tests",
+    "reason": "OLS slope Sxy/Sxx with Sxy=24 and Sxx=8 equals 3.",
+    "expr": "24/8",
+    "exact": "3"
+  },
+  {
+    "id": "econc_ols_intercept",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/c68f54a5cac9d51f45f5916c123a223f_rec_4_20.pdf",
+    "reference": "MIT 14.32 recitation, FGLS and heteroskedasticity tests",
+    "reason": "Intercept ybar-b*xbar=10-3*2=4.",
+    "expr": "10-3*2",
+    "exact": "4"
+  },
+  {
+    "id": "econc_ols_r_squared",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/c68f54a5cac9d51f45f5916c123a223f_rec_4_20.pdf",
+    "reference": "MIT 14.32 recitation, FGLS and heteroskedasticity tests",
+    "reason": "R^2=1-SSR/TSS=1-20/100=4/5.",
+    "expr": "1-20/100",
+    "exact": "4/5"
+  },
+  {
+    "id": "econc_ols_adjusted_r_squared",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/c68f54a5cac9d51f45f5916c123a223f_rec_4_20.pdf",
+    "reference": "MIT 14.32 recitation, FGLS and heteroskedasticity tests",
+    "reason": "Adjusted R^2=1-(1-R^2)(n-1)/(n-k-1) with R^2=4/5,n=21,k=4 gives 3/4.",
+    "expr": "1-(1-4/5)*(20/16)",
+    "exact": "3/4"
+  },
+  {
+    "id": "econc_ols_residual_variance",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/c68f54a5cac9d51f45f5916c123a223f_rec_4_20.pdf",
+    "reference": "MIT 14.32 recitation, FGLS and heteroskedasticity tests",
+    "reason": "Unbiased residual variance SSR/(n-k-1)=32/16=2.",
+    "expr": "32/16",
+    "exact": "2"
+  },
+  {
+    "id": "econc_ols_slope_standard_error",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/c68f54a5cac9d51f45f5916c123a223f_rec_4_20.pdf",
+    "reference": "MIT 14.32 recitation, FGLS and heteroskedasticity tests",
+    "reason": "SE(slope)=sqrt(s^2/Sxx)=sqrt(2/8)=1/2. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(sqrt(2/8), digits: 16)",
+    "approx": 0.5,
+    "atol": 1e-14
+  },
+  {
+    "id": "econc_ols_t_statistic",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/c68f54a5cac9d51f45f5916c123a223f_rec_4_20.pdf",
+    "reference": "MIT 14.32 recitation, FGLS and heteroskedasticity tests",
+    "reason": "t=(estimate-null)/SE=(3-1)/(1/2)=4.",
+    "expr": "(3-1)/(1/2)",
+    "exact": "4"
+  },
+  {
+    "id": "econc_ols_f_statistic",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/c68f54a5cac9d51f45f5916c123a223f_rec_4_20.pdf",
+    "reference": "MIT 14.32 recitation, FGLS and heteroskedasticity tests",
+    "reason": "F=(R^2/k)/((1-R^2)/(n-k-1)) with R^2=3/5,k=3,n=24 gives (1/5)/(1/50)=10.",
+    "expr": "((3/5)/3)/((2/5)/20)",
+    "exact": "10"
+  },
+  {
+    "id": "econc_omitted_variable_bias",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/915e24f549e0ab99bf904fa14f3d77d5_rec_5_4.pdf",
+    "reference": "MIT 14.32 recitation, IV and two-stage least squares",
+    "reason": "OVB equals gamma*delta where gamma=2 is the omitted effect and delta=1/4 its regression coefficient on x, giving 1/2.",
+    "expr": "2*(1/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "econc_iv_wald_estimator",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/915e24f549e0ab99bf904fa14f3d77d5_rec_5_4.pdf",
+    "reference": "MIT 14.32 recitation, IV and two-stage least squares",
+    "reason": "Wald IV estimator is reduced-form effect over first-stage effect: (3/10)/(1/5)=3/2.",
+    "expr": "(3/10)/(1/5)",
+    "exact": "3/2"
+  },
+  {
+    "id": "econc_difference_in_differences",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/915e24f549e0ab99bf904fa14f3d77d5_rec_5_4.pdf",
+    "reference": "MIT 14.32 recitation, IV and two-stage least squares",
+    "reason": "DiD=(12-8)-(9-7)=2.",
+    "expr": "(12-8)-(9-7)",
+    "exact": "2"
+  },
+  {
+    "id": "econc_breusch_pagan_lm",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/c68f54a5cac9d51f45f5916c123a223f_rec_4_20.pdf",
+    "reference": "MIT 14.32 recitation, FGLS and heteroskedasticity tests",
+    "reason": "Breusch-Pagan LM=n*R^2_aux=50*(1/10)=5.",
+    "expr": "50*(1/10)",
+    "exact": "5"
+  },
+  {
+    "id": "econc_durbin_watson_statistic",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/c68f54a5cac9d51f45f5916c123a223f_rec_4_20.pdf",
+    "reference": "MIT 14.32 recitation, FGLS and heteroskedasticity tests",
+    "reason": "DW=sum(diff residuals^2)/sum(residuals^2)=18/12=3/2.",
+    "expr": "18/12",
+    "exact": "3/2"
+  },
+  {
+    "id": "econc_measurement_error_attenuation",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/915e24f549e0ab99bf904fa14f3d77d5_rec_5_4.pdf",
+    "reference": "MIT 14.32 recitation, IV and two-stage least squares",
+    "reason": "Reliability ratio Var(x*)/(Var(x*)+Var(u))=3/(3+1)=3/4 scales the plim of OLS.",
+    "expr": "3/(3+1)",
+    "exact": "3/4"
+  },
+  {
+    "id": "econc_logit_marginal_effect",
+    "source": "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/c68f54a5cac9d51f45f5916c123a223f_rec_4_20.pdf",
+    "reference": "MIT 14.32 recitation, FGLS and heteroskedasticity tests",
+    "reason": "Logit marginal effect p(1-p)*beta at p=1/2, beta=4/5 equals 1/5.",
+    "expr": "(1/2)*(1/2)*(4/5)",
+    "exact": "1/5"
+  },
+  {
+    "id": "econc_capm_expected_return",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "reference": "MIT 15.401 sample final, formula sheet eqs. (1)-(9)",
+    "reason": "CAPM eq. (9): E[R]=Rf+beta(E[Rm]-Rf)=2/100+(3/2)(6/100)=11/100.",
+    "expr": "2/100+(3/2)*(6/100)",
+    "exact": "11/100"
+  },
+  {
+    "id": "econc_capm_beta",
+    "source": "https://ocw.mit.edu/courses/15-433-investments-spring-2003/0a57bf96038c4500fad61ab5afa41b00_154337capm2.pdf",
+    "reference": "MIT 15.433 Class 7, CAPM and APT, eqs. (1) and (9)",
+    "reason": "Beta eq. (1) is Cov(Ri,Rm)/Var(Rm)=(9/200)/(3/100)=3/2.",
+    "expr": "(9/200)/(3/100)",
+    "exact": "3/2"
+  },
+  {
+    "id": "econc_jensen_alpha",
+    "source": "https://ocw.mit.edu/courses/15-433-investments-spring-2003/0a57bf96038c4500fad61ab5afa41b00_154337capm2.pdf",
+    "reference": "MIT 15.433 Class 7, CAPM and APT, eqs. (1) and (9)",
+    "reason": "Alpha is actual excess return minus beta times market excess: 12/100-(3/2)(6/100)=3/100.",
+    "expr": "12/100-(3/2)*(6/100)",
+    "exact": "3/100"
+  },
+  {
+    "id": "econc_sharpe_ratio",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "reference": "MIT 15.401 sample final, formula sheet eqs. (1)-(9)",
+    "reason": "Sharpe ratio excess return over volatility=(11/100-2/100)/(18/100)=1/2.",
+    "expr": "(11/100-2/100)/(18/100)",
+    "exact": "1/2"
+  },
+  {
+    "id": "econc_portfolio_variance",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "reference": "MIT 15.401 sample final, formula sheet eqs. (1)-(9)",
+    "reason": "Portfolio variance eq. (7): weights 1/2, vols 1/5 and 2/5, correlation 1/2 gives 1/100+4/100+2/100=7/100.",
+    "expr": "(1/2)^2*(1/5)^2+(1/2)^2*(2/5)^2+2*(1/2)*(1/2)*(1/5)*(2/5)*(1/2)",
+    "exact": "7/100"
+  },
+  {
+    "id": "econc_minimum_variance_weight",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "reference": "MIT 15.401 sample final, formula sheet eqs. (1)-(9)",
+    "reason": "Min-variance weight on asset 1 with vols 1/5,2/5 and zero correlation is (4/25)/(1/25+4/25)=4/5.",
+    "expr": "(4/25)/((1/25)+(4/25))",
+    "exact": "4/5"
+  },
+  {
+    "id": "econc_capital_market_line_return",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "reference": "MIT 15.401 sample final, formula sheet eqs. (1)-(9)",
+    "reason": "CML return Rf+Sharpe_m*sigma_p=2/100+(1/2)(12/100)=8/100.",
+    "expr": "2/100+(1/2)*(12/100)",
+    "exact": "2/25"
+  },
+  {
+    "id": "econc_apt_two_factor_return",
+    "source": "https://ocw.mit.edu/courses/15-433-investments-spring-2003/0a57bf96038c4500fad61ab5afa41b00_154337capm2.pdf",
+    "reference": "MIT 15.433 Class 7, CAPM and APT, eqs. (1) and (9)",
+    "reason": "APT excess return sums factor betas times premia: (1/2)(4/100)+(3/2)(2/100)=5/100.",
+    "expr": "(1/2)*(4/100)+(3/2)*(2/100)",
+    "exact": "1/20"
+  },
+  {
+    "id": "econc_bond_price_two_year",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "reference": "MIT 15.401 sample final, formula sheet eqs. (1)-(9)",
+    "reason": "Two-year bond, coupon 5, face 100, yield 10 percent: 5/(11/10)+105/(11/10)^2=11050/121.",
+    "expr": "5/(11/10)+105/(11/10)^2",
+    "exact": "11050/121"
+  },
+  {
+    "id": "econc_macaulay_duration",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "reference": "MIT 15.401 sample final, formula sheet eqs. (1)-(9)",
+    "reason": "Duration of cash flows 10 at t=1 and 110 at t=2 discounted at 10 percent, divided by price 100, equals 21/11 years.",
+    "expr": "(1*(10/(11/10))+2*(110/(11/10)^2))/(10/(11/10)+110/(11/10)^2)",
+    "exact": "21/11"
+  },
+  {
+    "id": "econc_gordon_growth_price",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "reference": "MIT 15.401 sample final, formula sheet eqs. (1)-(9)",
+    "reason": "Dividend discount eq. (4): D1/(r-g)=6/((10/100)-(4/100))=100.",
+    "expr": "6/((10/100)-(4/100))",
+    "exact": "100"
+  },
+  {
+    "id": "econc_wacc",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "reference": "MIT 15.401 sample final, formula sheet eqs. (1)-(9)",
+    "reason": "WACC=(3/5)(10/100)+(2/5)(5/100)(1-1/4)=3/40.",
+    "expr": "(3/5)*(10/100)+(2/5)*(5/100)*(1-1/4)",
+    "exact": "3/40"
+  },
+  {
+    "id": "econc_mm_levered_equity_cost",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "reference": "MIT 15.401 sample final, formula sheet eqs. (1)-(9)",
+    "reason": "MM II: rE=rA+(D/E)(rA-rD)=10/100+(1/2)(10/100-4/100)=13/100.",
+    "expr": "10/100+(1/2)*(10/100-4/100)",
+    "exact": "13/100"
+  },
+  {
+    "id": "econc_hamada_levered_beta",
+    "source": "https://ocw.mit.edu/courses/15-433-investments-spring-2003/0a57bf96038c4500fad61ab5afa41b00_154337capm2.pdf",
+    "reference": "MIT 15.433 Class 7, CAPM and APT, eqs. (1) and (9)",
+    "reason": "Hamada beta_L=beta_U(1+(1-tau)D/E)=(4/5)(1+(3/4)(2/3))=6/5.",
+    "expr": "(4/5)*(1+(3/4)*(2/3))",
+    "exact": "6/5"
+  },
+  {
+    "id": "econc_project_irr_root",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "reference": "MIT 15.401 sample final, formula sheet eqs. (1)-(9)",
+    "reason": "IRR solves -100+60/(1+r)+60/(1+r)^2=0; the positive root is found numerically. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(root(-100+60/(1+r)+60/(1+r)^2 = 0, r in interval(0, 1)), digits: 16)",
+    "approx": 0.130662386291807,
+    "atol": 1e-14,
+    "setup": "symbol r: Real"
+  },
+  {
+    "id": "econc_forward_price_continuous",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.S096 Lectures 18-19, Ito calculus and Black-Scholes/risk-neutral valuation",
+    "reason": "Forward price F=S*exp(rT)=100*exp(1/20) with r=5 percent, T=1. Rounded to 15 decimals; atol 1e-12 covers rounding at this magnitude.",
+    "expr": "numeric(100*exp(1/20), digits: 16)",
+    "approx": 105.12710963760242,
+    "atol": 1e-12
+  },
+  {
+    "id": "econc_forward_price_dividend_yield",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.S096 Lectures 18-19, Ito calculus and Black-Scholes/risk-neutral valuation",
+    "reason": "With dividend yield q=2 percent, F=S*exp((r-q)T)=100*exp(3/100). Rounded to 15 decimals; atol 1e-12 covers rounding at this magnitude.",
+    "expr": "numeric(100*exp(3/100), digits: 16)",
+    "approx": 103.0454533953517,
+    "atol": 1e-12
+  },
+  {
+    "id": "econc_put_call_parity_call",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.S096 Lectures 18-19, Ito calculus and Black-Scholes/risk-neutral valuation",
+    "reason": "Put-call parity C=P+S-K*exp(-rT)=4+100-95*exp(-1/20). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(4+100-95*exp(-1/20), digits: 16)",
+    "approx": 13.633204672432171,
+    "atol": 1e-14
+  },
+  {
+    "id": "econc_binomial_risk_neutral_probability",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.S096 Lectures 18-19, Ito calculus and Black-Scholes/risk-neutral valuation",
+    "reason": "Risk-neutral p=(growth-d)/(u-d) with growth 21/20, u=6/5, d=4/5 gives 5/8.",
+    "expr": "((21/20)-(4/5))/((6/5)-(4/5))",
+    "exact": "5/8"
+  },
+  {
+    "id": "econc_binomial_call_price",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.S096 Lectures 18-19, Ito calculus and Black-Scholes/risk-neutral valuation",
+    "reason": "One-step binomial call: discounted p*payoff_up/growth=(5/8)*20/(21/20)=250/21.",
+    "expr": "((5/8)*20)/(21/20)",
+    "exact": "250/21"
+  },
+  {
+    "id": "econc_binomial_delta_hedge",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.S096 Lectures 18-19, Ito calculus and Black-Scholes/risk-neutral valuation",
+    "reason": "Delta=(C_u-C_d)/(S_u-S_d)=20/(120-80)=1/2 share per call.",
+    "expr": "20/(120-80)",
+    "exact": "1/2"
+  },
+  {
+    "id": "econc_black_scholes_d1",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.S096 Lectures 18-19, Ito calculus and Black-Scholes/risk-neutral valuation",
+    "reason": "d1=(log(S/K)+(r+sigma^2/2)T)/(sigma*sqrt(T)) for S=K=100,r=5 percent,sigma=20 percent,T=1 equals 0.35. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric((log(100/100)+(5/100+(20/100)^2/2)*1)/((20/100)*sqrt(1)), digits: 16)",
+    "approx": 0.35,
+    "atol": 1e-14
+  },
+  {
+    "id": "econc_black_scholes_d2",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.S096 Lectures 18-19, Ito calculus and Black-Scholes/risk-neutral valuation",
+    "reason": "d2=d1-sigma*sqrt(T)=0.35-0.20=0.15 for the same inputs. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(35/100-(20/100)*sqrt(1), digits: 16)",
+    "approx": 0.15,
+    "atol": 1e-14
+  },
+  {
+    "id": "econc_black_scholes_call_given_normals",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.S096 Lectures 18-19, Ito calculus and Black-Scholes/risk-neutral valuation",
+    "reason": "Black-Scholes C=S*N(d1)-K*exp(-rT)*N(d2) with N(d1)=0.6368, N(d2)=0.5596 (rounded inputs) and S=K=100, r=5 percent. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(100*(6368/10000)-100*exp(-1/20)*(5596/10000), digits: 16)",
+    "approx": 10.449201404940048,
+    "atol": 1e-14
+  },
+  {
+    "id": "econc_interest_rate_swap_fixed_rate",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.S096 Lectures 18-19, Ito calculus and Black-Scholes/risk-neutral valuation",
+    "reason": "Par swap rate=(1-discount_T)/annuity=(1-9/10)/(19/10)=1/19.",
+    "expr": "(1-9/10)/(19/10)",
+    "exact": "1/19"
+  }
+]
