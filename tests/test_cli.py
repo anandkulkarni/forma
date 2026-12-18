@@ -48,3 +48,13 @@ class CliTests(unittest.TestCase):
         proc = self.invoke("repl", stdin="x:=2\nx:=4; 1/0\ndo {\nx^3\n}\n:quit\n")
         self.assertIn("E_DOMAIN", proc.stderr)
         self.assertEqual(proc.stdout.strip(), "8")
+
+    def test_verify_emit_lean(self):
+        with TemporaryDirectory() as folder:
+            out_lean = Path(folder, "box.lean")
+            proc = self.invoke("verify", "examples/box-bound.forma", "--emit-lean", str(out_lean))
+            self.assertIn("status: verified", proc.stdout)
+            text = out_lean.read_text(encoding="utf8")
+            self.assertIn("theorem boxBound", text)
+            self.assertIn("import Mathlib.Tactic", text)
+            self.assertNotIn("sorry", text)

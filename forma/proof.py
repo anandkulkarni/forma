@@ -16,6 +16,9 @@ from .syntax import FormaError
 from .types import bind_args
 
 VERSION = "forma-polynomial-1"
+ORDERED_TYPES = ("Real", "Int", "Rat")
+_REPORT_CACHE = {}
+_CACHE_MAX = 512
 
 
 class Unsupported(Exception):
@@ -55,8 +58,10 @@ class Polynomial:
         return Polynomial(tuple(sorted((k, v) for k, v in result.items() if v)), op, (self, other))
 
     def power(self, n):
-        if n.denominator != 1 or not 1 <= n <= 64:
+        if n.denominator != 1 or not 0 <= n <= 64:
             raise Unsupported("only positive integer powers up to 64")
+        if n == 0:
+            return Polynomial.atom(1)
         value = Polynomial.atom(1)
         for _ in range(int(n)):
             value = value.combine(self, "*")
@@ -116,6 +121,18 @@ def nonnegative(p, facts):
     return False
 
 
+def is_sum_of_squares(p):
+    if all(not k for k, _ in p.terms):
+        return p.constant() >= 0
+    if p.op == "even":
+        return True
+    if p.op in ("+", "*"):
+        return all(is_sum_of_squares(v) for v in p.children)
+    if p.op == "-" and not p.children[1].terms:
+        return is_sum_of_squares(p.children[0])
+    return False
+
+
 def discharge(claim, hint, facts):
     p = claim.diff
     if hint == "ring":
@@ -127,7 +144,7 @@ def discharge(claim, hint, facts):
             claim.relation == ">="
             and p.op == "-"
             and not p.children[1].terms
-            and p.children[0].op == "even"
+            and is_sum_of_squares(p.children[0])
         )
     if hint == "nonnegative":
         return claim.relation == ">=" and nonnegative(p, facts)
@@ -169,9 +186,16 @@ class Kernel:
                 return left.combine(Polynomial.atom(1 / right.constant()), "*")
             if any(k for k, _ in right.terms):
                 raise Unsupported("nonconstant exponent")
-            if right.constant() <= 0:
-                raise Obligation(args[0].text.strip() + " != 0")
-            return left.power(right.constant())
+            exp_val = right.constant()
+            if exp_val <= 0:
+                if any(k for k, _ in left.terms) or not left.constant():
+                    raise Obligation(args[0].text.strip() + " != 0")
+                if exp_val == 0:
+                    return Polynomial.atom(1)
+                if exp_val.denominator != 1 or exp_val < -64:
+                    raise Unsupported("only integer powers up to 64")
+                return Polynomial.atom(1 / left.constant()).power(-exp_val)
+            return left.power(exp_val)
         if n.tag == "call" and args[0].tag == "name":
             name = args[0].value
             if name in variables or name not in context:
@@ -182,8 +206,11 @@ class Kernel:
             if id(fn) in active:
                 raise Obligation(f"termination of {name}")
             params, returned, body = fn.node.args
-            if any(t and t.value != "Real" for t in [returned, *(p.args[0] for p in params)]):
-                raise Unsupported("only real polynomial definitions")
+            if any(
+                t and t.value not in ORDERED_TYPES
+                for t in [returned, *(p.args[0] for p in params)]
+            ):
+                raise Unsupported("only real, int or rat polynomial definitions")
             pos = [rec(v) for v in args[1:] if v.tag != "option"]
             kw = {v.value: rec(v.args[0]) for v in args[1:] if v.tag == "option"}
             bound = bind_args([p.value for p in params], pos, kw, n.at)
@@ -194,6 +221,24 @@ class Kernel:
     def claims(self, n, variables):
         if n.tag == "binary" and n.value == "and":
             return self.claims(n.args[0], variables) + self.claims(n.args[1], variables)
+        if n.tag == "unary" and n.value == "not":
+            inner = n.args[0]
+            if inner.tag == "binary" and inner.value == "or":
+                neg_l = type(n)(n.at, "unary", "not", (inner.args[0],), n.text)
+                neg_r = type(n)(n.at, "unary", "not", (inner.args[1],), n.text)
+                return self.claims(neg_l, variables) + self.claims(neg_r, variables)
+            if inner.tag == "compare" and len(inner.args) == 2:
+                flip = {"<": ">=", "<=": ">", ">": "<=", ">=": "<", "=": "!=", "!=": "="}
+                op = flip.get(inner.value.strip())
+                if op is None:
+                    raise Unsupported("unsupported relation")
+                x = self.expression(inner.args[0], variables, self.context)
+                y = self.expression(inner.args[1], variables, self.context)
+                if op in ("<", "<="):
+                    x, y = y, x
+                    op = ">" if op == "<" else ">="
+                return [Claim(x.combine(y, "-"), op)]
+            raise Unsupported("unsupported negation")
         if n.tag != "compare":
             raise Unsupported("expected a polynomial comparison")
         values = [self.expression(v, variables, self.context) for v in n.args]
@@ -232,6 +277,7 @@ class Kernel:
 
     def report(self):
         _, given, goal, _ = self.node.args
+        source_loc = str(self.node.at)
         try:
             status, goals = self.check()
         except Obligation as exc:
@@ -246,17 +292,27 @@ class Kernel:
             status,
             tuple(goals),
         )
-        return {
+        digest = sha256(repr(payload).encode()).hexdigest()
+        cache_key = (digest, source_loc)
+        cached = _REPORT_CACHE.get(cache_key)
+        if cached is not None:
+            return dict(cached)
+        result = {
             "status": status,
             "statement": goal.text.strip(),
             "given": given.text.strip() if given else (),
             "goals": tuple(goals),
+            "source": source_loc,
             "checker": VERSION,
             "sympy": sp.__version__,
             "hints": tuple(self.hints),
             "trusted": ("ordered field laws", "exact rational arithmetic", "linear projection"),
-            "digest": sha256(repr(payload).encode()).hexdigest(),
+            "digest": digest,
         }
+        if len(_REPORT_CACHE) >= _CACHE_MAX:
+            _REPORT_CACHE.clear()
+        _REPORT_CACHE[cache_key] = result
+        return dict(result)
 
 
 def verify(value, at):

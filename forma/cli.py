@@ -32,6 +32,12 @@ def parser():
             inputs.add_argument("file", nargs="?", help="UTF-8 script or - for standard input")
             inputs.add_argument("-e", "--eval", metavar="SOURCE", help="inline source")
         sub.add_argument("-I", "--module-path", action="append", default=[], metavar="DIR")
+        if name == "verify":
+            sub.add_argument(
+                "--emit-lean",
+                metavar="FILE",
+                help="write faithful Lean 4 translation to FILE (or - for stdout)",
+            )
         if name in ("run", "repl"):
             sub.add_argument(
                 "--budget", type=int, default=256, help="exact work units per request (default 256)"
@@ -112,6 +118,15 @@ def main(argv=None):
                 print(label, show(report))
             if not result:
                 print("No theorems.")
+            if getattr(args, "emit_lean", None):
+                from .lean import translate_program
+
+                program = session.compiler.compile(source, file, session.scope)
+                lean_text, _ = translate_program(program, file)
+                if args.emit_lean == "-":
+                    print(lean_text, end="")
+                else:
+                    Path(args.emit_lean).write_text(lean_text, encoding="utf-8")
             if any(report["status"] != "verified" for report in result.values()):
                 return 1
         elif result is not None:
