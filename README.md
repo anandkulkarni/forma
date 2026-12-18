@@ -2,7 +2,7 @@
 
 Forma is a command-line language for applied mathematics. Define a function once, differentiate it, solve an equation, draw a curve and optimize a model with the same expression.
 
-Read the [Forma 0.1 draft specification](docs/Forma-Specification.md) or explore the [interactive HTML companion](docs/Forma-Companion.html). To use its diagrams and syntax checker, download the HTML file and open it in a browser. The [CLI guide](docs/language.md) describes which features are implemented.
+Explore the diagrams and syntax checker in the [interactive Forma companion](https://faridani.github.io/forma/) or download the [standalone HTML file](docs/Forma-Companion.html) for offline use. The [Forma 0.1 draft specification](docs/Forma-Specification.md) describes the language, and the [CLI guide](docs/language.md) covers the implemented features.
 
 ```forma
 volume(x) := x*(12 - 2*x)^2
