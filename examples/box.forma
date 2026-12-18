@@ -1,0 +1,19 @@
+# A square sheet has side 12. Find a corner cut that maximizes volume.
+volume(x) := x * (12 - 2*x)^2
+symbol x: Real
+slope := factor(diff(volume(x), x))
+critical := solve(slope = 0, x in interval(0, 6))
+curve := plot(volume(x), x in interval(0, 6))
+
+model Box() {
+    decision cut: Real
+    constraint fits: 0 <= cut <= 6
+    maximize capacity: volume(cut)
+}
+best := solve(Box())
+print(slope, critical.values)
+display(curve + labels(title: "Box volume", x: "Corner cut", y: "Volume"))
+if best.hasPoint then do {
+    print(best.point.cut, best.objectives.capacity, best.status)
+    print("Gap identity", best.trace.witness)
+} else print(best.termination)
