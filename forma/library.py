@@ -1,0 +1,66 @@
+"""Library signatures. Names remain shadowable in user scopes."""
+
+SIGNATURES = {}
+EFFECTS = {"print", "display", "save"}
+REDUCTIONS = {"sum", "mean", "product"}
+SPECIAL = REDUCTIONS | {
+    "subst",
+    "exact",
+    "numeric",
+    "typeOf",
+    "check",
+    "solve",
+    "root",
+    "ode",
+    "pde",
+    "plot",
+    "parametric",
+    "surface",
+    "heatmap",
+    "contour",
+}
+
+
+def register(names, lo=1, hi=1, options=""):
+    for name in names.split():
+        SIGNATURES[name] = (lo, hi, set(options.split()))
+
+
+register(
+    "sin cos tan asin acos atan sinh cosh tanh exp log abs sqrt real imag complex conjugate floor ceil asInt"
+)
+register(
+    "typeOf check info exact conditions simplify expand factor transpose adjoint verify display"
+)
+register("numeric", 1, 1, "digits")
+register("map compose sum mean product dot linearSolve interval grad jacobian hessian root", 2, 2)
+register("near", 2, 2, "atol rtol")
+register("range", 2, 2, "step")
+register("reshape", 2, None)
+register("contract ode pde", 4, 4)
+register("diff", 2, 3)
+register("integrate", 2, 4)
+register("limit", 3, 3, "side")
+register("subst", 2, None)
+register(
+    "solve",
+    1,
+    2,
+    "policy method backend start atol rtol gap steps seconds rate batch seed guarantee step",
+)
+register("print seq set", 0, None)
+register("lex", 1, None)
+register("pareto", 0, 0, "limit")
+register("point weighted table", 0, 0, "*")
+register("plot", 1, 2, "x y color")
+register("parametric", 2, 2)
+register("heatmap surface contour", 3, 3)
+register("line", 0, 0, "width")
+register("points", 0, 0, "size")
+register("bars", 0, 0)
+register("band", 0, 0, "low high")
+register("histogram", 0, 0, "bins")
+register("scale", 0, 0, "x y")
+register("labels", 0, 0, "title x y")
+register("col theme facet")
+register("save", 2, 2, "width height")
