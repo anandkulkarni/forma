@@ -4,6 +4,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from fractions import Fraction
 from hashlib import sha256
+from math import isfinite
 from time import monotonic
 
 import sympy as sp
@@ -64,7 +65,8 @@ def instantiate(engine, n, env):
                         raise FormaError(m.at, "E_TYPE", "An objective must be real.")
                     problem.objectives[name] = (1 if k == "minimize" else -1, value.term)
                     if id(value) in engine.samples:
-                        problem.losses[name] = [v.term for v in engine.samples[id(value)][1]]
+                        sample_kind, _, sample_values = engine.samples[id(value)]
+                        problem.losses[name] = (sample_kind, [v.term for v in sample_values])
         if k == "decision":
             local[name] = Family(entries) if indices else entries[()]
             problem.groups[name] = (bool(indices), entries)
@@ -180,11 +182,23 @@ class Search:
         self.model, self.engine, self.options, self.at = model, engine, options, at
         self.method = options.get("method", "auto")
         self.limit = integer(
-            options.get("steps", 2000 if self.method in ("adam", "gradient_descent") else 10000), at
+            options.get(
+                "steps",
+                2000
+                if self.method in ("adam", "gradient_descent")
+                else 1000
+                if self.method == "bfgs"
+                else 10000,
+            ),
+            at,
         )
         self.seconds = float(term(options["seconds"], at)) if "seconds" in options else None
-        if self.limit <= 0 or self.seconds is not None and self.seconds <= 0:
-            raise FormaError(at, "E_ARG", "Solver limits must be positive.")
+        if (
+            self.limit <= 0
+            or self.seconds is not None
+            and (self.seconds <= 0 or not isfinite(self.seconds))
+        ):
+            raise FormaError(at, "E_ARG", "Solver limits must be positive and finite.")
         self.started = monotonic()
         self.steps = 0
         problem = (
@@ -201,7 +215,9 @@ class Search:
             "seconds": self.seconds,
             "mode": engine.mode,
             "options": options,
-            "kind": "approximate" if self.method in ("adam", "gradient_descent") else "exact",
+            "kind": "approximate"
+            if self.method in ("adam", "gradient_descent", "bfgs")
+            else "exact",
             "discrete": tuple(
                 name
                 for name, (_, entries) in model.groups.items()
@@ -210,12 +226,11 @@ class Search:
         }
         self.discrete = [i for i, d in enumerate(model.domains) if d != "Real"]
 
+    def timed_out(self):
+        return self.seconds is not None and monotonic() - self.started >= self.seconds
+
     def exhausted(self):
-        return (
-            self.steps >= self.limit
-            or self.seconds is not None
-            and monotonic() - self.started >= self.seconds
-        )
+        return self.steps >= self.limit or self.timed_out()
 
     def stop(self):
         if self.exhausted():
@@ -276,20 +291,26 @@ class Search:
             for expr in (*m.constraints, *(f for _, f in m.objectives.values()))
         ):
             return self.unsupported("unresolved model parameters")
-        if self.method in ("adam", "gradient_descent"):
+        if self.method in ("adam", "gradient_descent", "bfgs"):
             if backend == "scipy":
                 return self.unsupported("SciPy backend requires a compatible linear method")
             if self.engine.mode == "exact":
                 raise FormaError(
                     self.at, "E_MODE", "An iterative numerical method conflicts with exact."
                 )
-            if self.discrete or m.constraints or len(m.objectives) != 1 or "policy" in opts:
+            if (
+                not m.vars
+                or self.discrete
+                or m.constraints
+                or len(m.objectives) != 1
+                or "policy" in opts
+            ):
                 return self.unsupported(
                     "gradient methods require one unconstrained continuous objective"
                 )
-            from .training import train
+            from .training import bfgs, train
 
-            return train(self, goals[0])
+            return bfgs(self, goals[0]) if self.method == "bfgs" else train(self, goals[0])
         if goals is None:
             return self.pareto()
         if backend == "scipy" or self.method == "highs":
@@ -298,21 +319,49 @@ class Search:
             return solve(self, goals)
         if self.method not in ("auto", "exact", "linear", "polynomial"):
             return self.unsupported("unknown method")
-        if opts.keys() - {"method", "backend", "steps", "seconds", "policy", "guarantee"}:
+        can_smooth_auto = (
+            self.method == "auto"
+            and self.engine.mode != "exact"
+            and not self.discrete
+            and not m.constraints
+            and bool(m.vars)
+            and len(m.objectives) == 1
+            and "policy" not in opts
+            and not (
+                opts.keys()
+                - {"method", "backend", "steps", "seconds", "start", "atol", "rtol", "guarantee"}
+            )
+        )
+        exact_controls_ok = not (
+            opts.keys() - {"method", "backend", "steps", "seconds", "policy", "guarantee"}
+        )
+        if not exact_controls_ok and not can_smooth_auto:
             return self.unsupported("incompatible controls for exact optimization")
-        if any(c.has(sp.Float) for c in [*goals, *m.constraints]):
+        has_float = any(c.has(sp.Float) for c in [*goals, *m.constraints])
+        if has_float and not can_smooth_auto:
             return self.unsupported("exact optimization needs exact data")
         if any(c is sp.false for c in m.constraints):
             return self.report("infeasible")
         if not m.vars:
             return self.report("optimal" if m.objectives else "feasible", ())
+        if (not exact_controls_ok or has_float) and can_smooth_auto:
+            from .training import bfgs
+
+            return bfgs(self, goals[0], fallback_reason="numerical controls or approximate data")
         nonlinear = any(
             not g.is_polynomial(*m.vars) or sp.Poly(g, *m.vars).total_degree() > 1 for g in goals
         )
         if nonlinear or self.method == "polynomial":
             if self.method == "linear" or len(goals) != 1 or self.discrete:
                 return self.unsupported("unsupported objective class")
-            return self.polynomial(goals[0])
+            result = self.polynomial(goals[0])
+            if result["termination"] == "unsupported" and can_smooth_auto:
+                from .training import bfgs
+
+                smooth_result = bfgs(self, goals[0], fallback_reason="smooth nonlinear objective")
+                if smooth_result["termination"] != "unsupported":
+                    return smooth_result
+            return result
         try:
             return self.linear(goals)
         except linear.Infeasible:
@@ -351,9 +400,13 @@ class Search:
                 sign = m.objectives[name][0]
                 value = scalar(sign * (result.bound + offset))
                 priority.update(
-                    objective=name, status="optimal", value=value, bound=value,
+                    objective=name,
+                    status="optimal",
+                    value=value,
+                    bound=value,
                     boundDirection="lower" if sign == 1 else "upper",
-                    degradationAllowance=scalar(0), conditional=False,
+                    degradationAllowance=scalar(0),
+                    conditional=False,
                 )
             self.trace["priorities"].append(priority)
         report = self.report("optimal" if m.objectives else "feasible", incumbent)
@@ -366,13 +419,13 @@ class Search:
         m = self.model
         if not goal.is_polynomial(*m.vars):
             return self.unsupported("objective is not polynomial")
-        if self.stop():
-            return self.report(termination="limit")
         if (
             not m.constraints
             and sp.Poly(goal, *m.vars).total_degree() == 2
             and sp.hessian(goal, m.vars).is_positive_definite
         ):
+            if self.stop():
+                return self.report(termination="limit")
             sol = sp.linsolve([goal.diff(x) for x in m.vars], m.vars)
             self.trace.update(method="positive definite quadratic")
             return self.report("optimal", tuple(next(iter(sol))))
@@ -392,6 +445,8 @@ class Search:
                 or not (domain.start.is_finite and domain.end.is_finite)
             ):
                 return self.unsupported("requires a compact feasible interval")
+            if self.stop():
+                return self.report(termination="limit")
             roots = sp.solveset(goal.diff(x), x, domain=domain)
             if roots is not sp.EmptySet and not isinstance(roots, sp.FiniteSet):
                 return self.unsupported("stationary set is unresolved")
@@ -418,7 +473,9 @@ class Search:
             return {
                 "points": (result,),
                 "coverage": "partial",
-                "nondominance": "solver_report" if result["status"] == "optimal" else "among_returned",
+                "nondominance": "solver_report"
+                if result["status"] == "optimal"
+                else "among_returned",
                 "termination": result["termination"],
                 "trace": {
                     "method": "feasibility",
@@ -432,9 +489,7 @@ class Search:
         rtol = float(term(self.options.get("rtol", scalar(sp.Rational("1e-9"))), self.at))
 
         def signed_vec(report):
-            return tuple(
-                m.objectives[k][0] * report["objectives"][k].term for k in keys
-            )
+            return tuple(m.objectives[k][0] * report["objectives"][k].term for k in keys)
 
         def is_approx(report):
             return any(v.approximate for v in report["objectives"].values())
@@ -449,9 +504,7 @@ class Search:
 
         def dominates(va, vb, approx):
             if not approx:
-                return all(x <= y for x, y in zip(va, vb)) and any(
-                    x < y for x, y in zip(va, vb)
-                )
+                return all(x <= y for x, y in zip(va, vb)) and any(x < y for x, y in zip(va, vb))
             return all(float(x) <= float(y) + tol_for(x, y) for x, y in zip(va, vb)) and any(
                 float(x) < float(y) - tol_for(x, y) for x, y in zip(va, vb)
             )
@@ -490,11 +543,7 @@ class Search:
                 use_approx = approx or e_approx
                 if same_vec(ev, v, use_approx) or dominates(ev, v, use_approx):
                     return False
-            pool[:] = [
-                entry
-                for entry in pool
-                if not dominates(v, entry[1], approx or entry[2])
-            ]
+            pool[:] = [entry for entry in pool if not dominates(v, entry[1], approx or entry[2])]
             pool.append((result, v, approx, proven_global and result["trace"]["kind"] == "exact"))
             return True
 
@@ -558,7 +607,10 @@ class Search:
                 method_label = "dichotomic and epsilon-constraint search"
                 pool.sort(key=lambda e: e[1][0])
                 gaps = deque(
-                    [(pool[i][1], pool[i + 1][1][1], pool[i + 1][1], 0) for i in range(len(pool) - 1)]
+                    [
+                        (pool[i][1], pool[i + 1][1][1], pool[i + 1][1], 0)
+                        for i in range(len(pool) - 1)
+                    ]
                 )
                 probes = 0
                 max_probes = max(6, 4 * limit)

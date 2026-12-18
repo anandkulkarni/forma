@@ -212,7 +212,7 @@ class Engine:
         self.assumptions = ()
         self.active = set()
         self.pure = False
-        self.samples = {}
+        self.samples = None
 
     def tick(self, at):
         self.remaining -= 1
@@ -430,7 +430,11 @@ class Engine:
         if n.tag == "model":
             from .models import instantiate
 
-            return instantiate(self, n, local)
+            outer_samples, self.samples = self.samples, {}
+            try:
+                return instantiate(self, n, local)
+            finally:
+                self.samples = outer_samples
         if id(fn) in self.active and any(
             isinstance(x, Scalar) and x.term.free_symbols for x in fields.values()
         ):
@@ -498,7 +502,8 @@ class Engine:
                 if not values:
                     raise FormaError(at, "E_DOMAIN", "The mean of an empty range is undefined.")
                 result = binary("/", result, scalar(len(values)), at)
-                self.samples[id(result)] = (result, values)
+            if self.samples is not None and name in ("sum", "mean") and values:
+                self.samples[id(result)] = (name, result, values)
             return result
         if name == "subst":
             value = self.eval(first, env)

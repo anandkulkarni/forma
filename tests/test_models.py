@@ -116,7 +116,9 @@ class ModelTests(unittest.TestCase):
         }
         """
         m_res = Session().submit(milp + "solve(Pick(), policy: pareto(limit: 10))")
-        m_pts = {(p["objectives"]["cost"].term, p["objectives"]["risk"].term) for p in m_res["points"]}
+        m_pts = {
+            (p["objectives"]["cost"].term, p["objectives"]["risk"].term) for p in m_res["points"]
+        }
         self.assertEqual(m_pts, {(0, 10), (6, 6), (10, 0)})
         self.assertEqual(m_res["nondominance"], "solver_report")
 
@@ -177,6 +179,144 @@ class ModelTests(unittest.TestCase):
             (limited["termination"], limited["status"], limited["gap"]), ("limit", "feasible", None)
         )
         self.assertTrue(limited["hasPoint"])
+
+    def test_indexed_and_sum_loss_training(self):
+        # Indexed decision vector with separable finite sum loss and structured start point.
+        src = """
+        model SumFit(xs: Vec[4, Real], ys: Vec[4, Real]) {
+            decision p[k in 1..2]: Real
+            minimize loss: sum(i in 1..4, (p[1]*xs[i] + p[2] - ys[i])^2)
+        }
+        data := SumFit([0, 1, 2, 3], [1, 3, 5, 7])
+        """
+        s = Session()
+        s.submit(src)
+        r = s.submit(
+            'solve(data, method: "adam", start: point(p: [0, 0]), '
+            "rate: 0.05, batch: 2, steps: 2000, seed: 17)"
+        )
+        self.assertIn(r["status"], ("stationary", "feasible"))
+        self.assertEqual(r["trace"]["lossKind"], "sum")
+        self.assertTrue(len(r["trace"]["permutations"]) > 0)
+        self.assertAlmostEqual(float(r["point"]["p"][0].term), 2.0, places=4)
+        self.assertAlmostEqual(float(r["point"]["p"][1].term), 1.0, places=4)
+        self.assertLess(float(r["objectives"]["loss"].term), 1e-8)
+        # Wrong starting shape for indexed decision raises E_ARG.
+        with self.assertRaisesRegex(FormaError, "E_ARG"):
+            s.submit('solve(data, method: "adam", start: point(p: [0, 0, 0]), steps: 5)')
+        with self.assertRaisesRegex(FormaError, "E_ARG"):
+            s.submit('solve(data, method: "adam", start: point(p: 0), steps: 5)')
+
+    def test_smooth_nonlinear_bfgs_and_auto(self):
+        # Section 10 nonquadratic exponential fit: w*exp(b*xs[i]) - ys[i].
+        exp_fit = """
+        model ExpFit(xs: Vec[4, Real], ys: Vec[4, Real]) {
+            decision w: Real
+            decision b: Real
+            minimize loss: mean(i in 1..4, (w*exp(b*xs[i]) - ys[i])^2)
+        }
+        data := ExpFit([0, 1, 2, 3], [2, 2*e, 2*e^2, 2*e^3])
+        """
+        s = Session()
+        s.submit(exp_fit)
+        # Automatic smooth nonlinear dispatch finds stationary point without claiming optimality.
+        auto_r = s.submit("solve(data)")
+        self.assertEqual(auto_r["termination"], "completed")
+        self.assertEqual(auto_r["status"], "stationary")
+        self.assertEqual(auto_r["evidence"], "candidate")
+        self.assertIsNone(auto_r["bound"])
+        self.assertIsNone(auto_r["gap"])
+        self.assertEqual(auto_r["trace"]["method"], "bfgs")
+        self.assertAlmostEqual(float(auto_r["point"]["w"].term), 2.0, places=6)
+        self.assertAlmostEqual(float(auto_r["point"]["b"].term), 1.0, places=6)
+        self.assertLess(float(auto_r["objectives"]["loss"].term), 1e-12)
+
+        # Explicit BFGS with starting point and guarantee check.
+        explicit = s.submit(
+            'solve(data, method: "bfgs", start: point(w: 1, b: 1/2), guarantee: "global")'
+        )
+        self.assertEqual(explicit["status"], "stationary")
+        self.assertIn("unmet guarantee global", explicit["diagnostics"])
+
+        # Exact mode forbids numerical fallback and conflicts with explicit BFGS.
+        self.assertEqual(s.submit("exact(solve(data)).termination"), "unsupported")
+        with self.assertRaisesRegex(FormaError, "E_MODE"):
+            s.submit('exact(solve(data, method: "bfgs"))')
+
+        # Rosenbrock banana function via BFGS converges to (1, 1).
+        rosen = Session().submit(
+            "model R() { decision x: Real; decision y: Real; "
+            "minimize f: (1 - x)^2 + 100*(y - x^2)^2 }; "
+            'solve(R(), method: "bfgs", start: point(x: -1, y: 1))'
+        )
+        self.assertEqual(rosen["status"], "stationary")
+        self.assertAlmostEqual(float(rosen["point"]["x"].term), 1.0, places=6)
+        self.assertAlmostEqual(float(rosen["point"]["y"].term), 1.0, places=6)
+
+        # Nonsmooth, constrained, and discrete models remain unsupported for BFGS.
+        for model_src in (
+            'model M() { decision x; minimize f: abs(x) }; solve(M(), method: "bfgs")',
+            'model M() { decision x; constraint c: x >= 0; minimize f: x^2 }; solve(M(), method: "bfgs")',
+            'model M() { decision x: Binary; minimize f: x^2 }; solve(M(), method: "bfgs")',
+        ):
+            with self.subTest(model_src=model_src):
+                self.assertEqual(Session().submit(model_src)["termination"], "unsupported")
+
+    def test_batch_scaling_and_short_final_batch(self):
+        # Sections 10 and 11. Each term has ascent gradient 2*(1-x).
+        # A mean step covers 20% of the remaining distance and a sum step covers 60%.
+        for reduction, target, scale in (("mean", 0.36, 1), ("sum", 0.84, 3)):
+            with self.subTest(reduction=reduction):
+                r = Session().submit(
+                    "model T() { decision x; maximize gain: "
+                    + reduction
+                    + "(i in 1..3, 5-(x-1)^2) }; "
+                    'solve(T(), method:"gradient_descent", rate:1/10, steps:2, batch:2)'
+                )
+                self.assertEqual((r["termination"], r["status"]), ("limit", "feasible"))
+                self.assertAlmostEqual(float(r["point"]["x"].term), target)
+                self.assertAlmostEqual(
+                    float(r["objectives"]["gain"].term), scale * (5 - (1 - target) ** 2)
+                )
+                self.assertAlmostEqual(r["trace"]["gradientNorm"], scale * 2 * (1 - target))
+                self.assertEqual(len(r["trace"]["permutations"]), 1)
+                self.assertEqual(sorted(r["trace"]["permutations"][0]), [1, 2, 3])
+
+    def test_training_keeps_last_valid_point_on_overflow(self):
+        r = Session().submit(
+            "model T() { decision x; minimize f: exp(x^2) }; "
+            'solve(T(), method:"gradient_descent", start:point(x:20), rate:1, steps:5)'
+        )
+        self.assertEqual((r["termination"], r["status"]), ("failed", "feasible"))
+        self.assertIn("nonfinite", r["diagnostics"])
+        self.assertEqual(float(r["point"]["x"].term), 20)
+        self.assertEqual(r["evidence"], "candidate")
+        self.assertIsNone(r["bound"])
+
+    def test_numerical_method_controls(self):
+        s = Session()
+        s.submit("model T() { decision x; minimize f: (x-1)^4 }")
+        for method in ("bfgs", "gradient_descent", "adam"):
+            with self.subTest(method=method):
+                r = s.submit(f'solve(T(), method:"{method}", backend:"scipy")')
+                self.assertEqual(r["termination"], "unsupported")
+                with self.assertRaisesRegex(FormaError, "E_ARG"):
+                    s.submit(f'solve(T(), method:"{method}", atol:10^500)')
+        self.assertEqual(s.submit('solve(T(),method:"bfgs",batch:1).termination'), "unsupported")
+        # The first accepted BFGS step goes from 0 to 1 after two halvings.
+        r = s.submit("solve(T(), steps:1)")
+        self.assertEqual(r["trace"]["steps"], 1)
+        self.assertEqual(r["status"], "stationary")
+        self.assertAlmostEqual(float(r["point"]["x"].term), 1.0)
+
+    def test_indexed_matrix_start(self):
+        s = Session()
+        s.submit("model M() { decision a[i in 1..2, j in 1..2]; minimize f:(a[2,1]-2)^2 }")
+        r = s.submit('solve(M(), method:"bfgs", start:point(a:[[1,2],[3,4]]))')
+        self.assertEqual(r["status"], "stationary")
+        self.assertEqual([float(v.term) for v in r["point"]["a"].entries.values()], [1, 2, 2, 4])
+        with self.assertRaisesRegex(FormaError, "E_ARG"):
+            s.submit('solve(M(), method:"bfgs", start:point(a:[1,2,3,4]))')
 
     def test_no_strengthening(self):
         self.assertEqual(
