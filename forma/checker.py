@@ -1,8 +1,9 @@
 """Name resolution and type, shape, effect and definedness analysis."""
 
 from dataclasses import dataclass, replace
+from math import prod
 
-from .library import SIGNATURES, EFFECTS, SPECIAL, REDUCTIONS
+from .library import EFFECTS, REDUCTIONS, SIGNATURES, SPECIAL
 from .syntax import FormaError
 from .types import (
     ANY,
@@ -20,10 +21,25 @@ from .types import (
     array,
     bind_args,
     common,
+    compatible_shape,
     expect,
     number_type,
     unlift,
 )
+
+
+def _static_int(node):
+    if node.tag == "number":
+        try:
+            value = int(node.value)
+        except ValueError:
+            return None
+        return value
+    if node.tag == "unary" and node.value in ("+", "-"):
+        inner = _static_int(node.args[0])
+        if inner is not None:
+            return inner if node.value == "+" else -inner
+    return None
 
 
 @dataclass
@@ -271,9 +287,12 @@ class Checker:
         if k in ("for", "collect"):
             binder, body = a if k == "for" else a[::-1]
             inner = Scope(s)
-            self.binder(binder, inner)
+            domain_type = self.binder(binder, inner)
             result = self.visit(body, inner)
-            return UNIT if k == "for" else array(("?", *result.dims), result.element)
+            if k == "for":
+                return UNIT
+            outer = self.static_length(binder.args[0], domain_type)
+            return array((outer, *result.dims), result.element)
         if k in ("if", "while", "assuming"):
             expect(self.visit(a[0], s), PROP, at)
             t = self.visit(a[1], s)
@@ -354,9 +373,63 @@ class Checker:
         t = self.visit(b.args[0], scope)
         if t.name == "Interval":
             raise FormaError(b.at, "E_TYPE", "Use a finite range for iteration.")
-        scope.add(
-            b.at, b.value, Judgment(INT if t.name == "Range" else t.element if t.dims else ANY)
+        item_type = (
+            INT
+            if t.name == "Range"
+            else array(t.dims[1:], t.element)
+            if t.dims
+            else t.args[0]
+            if t.name in ("Seq", "Set") and t.args
+            else ANY
         )
+        scope.add(b.at, b.value, Judgment(item_type))
+        return t
+
+    def static_length(self, node, typ):
+        if node.tag == "binary" and node.value == "..":
+            lo, hi = _static_int(node.args[0]), _static_int(node.args[1])
+            if lo is not None and hi is not None:
+                return max(0, hi - lo + 1)
+        if node.tag == "call" and node.args[0].tag == "name" and node.args[0].value == "range":
+            pos = [v for v in node.args[1:] if v.tag != "option"]
+            kw = {v.value: v.args[0] for v in node.args[1:] if v.tag == "option"}
+            if len(pos) == 2:
+                lo, hi = _static_int(pos[0]), _static_int(pos[1])
+                step = _static_int(kw["step"]) if "step" in kw else 1
+                if lo is not None and hi is not None and step is not None and step != 0:
+                    return len(range(lo, hi + (1 if step > 0 else -1), step))
+        if typ.dims:
+            return typ.dims[0]
+        return "?"
+
+    def builtin_unary_return(self, name, elem, at):
+        if name in (
+            "sqrt",
+            "log",
+            "exp",
+            "sin",
+            "cos",
+            "tan",
+            "sinh",
+            "cosh",
+            "tanh",
+            "asin",
+            "acos",
+            "atan",
+        ):
+            if elem != ANY and unlift(elem).name not in NUMBERS:
+                raise FormaError(at, "E_TYPE", f"{name} expects a scalar.")
+            result = Type("Complex") if unlift(elem).name in ("Complex", "Imaginary") else REAL
+            return Type("Approx", (result,)) if elem.name == "Approx" else result
+        if name in ("asInt", "floor", "ceil"):
+            return INT
+        if name in ("abs", "real", "imag"):
+            return REAL
+        if name == "complex":
+            return Type("Complex")
+        if name in ("simplify", "factor", "expand", "conjugate"):
+            return elem
+        return ANY
 
     def model(self, body, s):
         seen = set()
@@ -477,7 +550,10 @@ class Checker:
                 raise FormaError(b.at, "E_ARG", "Expected an index such as i in 1..n.")
             inner = Scope(s)
             self.binder(replace(b, args=b.args[1:], value=b.args[0].value), inner)
-            return self.visit(body, inner)
+            body_type = self.visit(body, inner)
+            if name == "mean" and body_type.element.name in ("Int", "Binary"):
+                return array(body_type.dims, Type("Rat"))
+            return body_type
         if name == "subst":
             for pair in pos[1:]:
                 if pair.tag != "compare" or pair.value != "=":
@@ -589,6 +665,88 @@ class Checker:
             return BOOL
         if name == "compose":
             return Type("Function")
-        if name in ("transpose", "adjoint") and x.dims:
-            return array(x.dims[::-1], x.element)
+        if name == "map":
+            fn_t, seq_t = vals[0], vals[1]
+            if seq_t.name == "Interval":
+                raise FormaError(at, "E_TYPE", "Use a finite range for map.")
+            dim = self.static_length(pos[1], seq_t)
+            elem_in = (
+                INT
+                if seq_t.name == "Range"
+                else array(seq_t.dims[1:], seq_t.element)
+                if seq_t.dims
+                else seq_t.args[0]
+                if seq_t.name == "Seq" and seq_t.args
+                else ANY
+            )
+            if fn_t.template and fn_t.signature and len(fn_t.signature) == 1 and elem_in != ANY:
+                elem_out = self.specialize(fn_t, {fn_t.signature[0][0]: elem_in})
+            elif fn_t.name == "Function" and fn_t.args:
+                elem_out = fn_t.args[-1]
+            elif fn_t.builtin:
+                elem_out = self.builtin_unary_return(fn_t.builtin, elem_in, at)
+            else:
+                elem_out = ANY
+            if dim != "?" or seq_t.dims or seq_t.name == "Range":
+                return array((dim, *elem_out.dims), elem_out.element)
+            return ANY
+        if name == "dot":
+            u, v = vals[0], vals[1]
+            if u != ANY and len(u.dims) != 1 or v != ANY and len(v.dims) != 1:
+                raise FormaError(at, "E_SHAPE", "dot needs equal-length vectors.")
+            if u.dims and v.dims and not compatible_shape(u.dims, v.dims):
+                raise FormaError(at, "E_SHAPE", "dot needs equal-length vectors.")
+            return arithmetic("*", u.element, v.element, at)
+        if name in ("transpose", "adjoint"):
+            if x != ANY and len(x.dims) != 2:
+                raise FormaError(at, "E_SHAPE", f"{name} requires a rank-2 matrix, got {x}.")
+            if x.dims:
+                return array(x.dims[::-1], x.element)
+            return ANY
+        if name == "linearSolve":
+            mat, rhs = vals[0], vals[1]
+            if mat != ANY and len(mat.dims) != 2:
+                raise FormaError(at, "E_SHAPE", "Expected a matrix.")
+            if rhs != ANY and len(rhs.dims) != 1:
+                raise FormaError(at, "E_SHAPE", "One right-hand side entry per equation is required.")
+            if mat.dims and rhs.dims and not compatible_shape(mat.dims[:1], rhs.dims):
+                raise FormaError(at, "E_SHAPE", "One right-hand side entry per equation is required.")
+            return ANY
+        if name == "reshape":
+            dim_nodes = pos[1].args if len(pos) == 2 and pos[1].tag == "array" else pos[1:]
+            dims = [_static_int(d) for d in dim_nodes]
+            if dims and all(d is not None for d in dims):
+                if min(dims) < 0:
+                    raise FormaError(at, "E_SHAPE", "reshape must preserve the element count.")
+                if x.dims and all(isinstance(d, int) for d in x.dims) and prod(dims) != prod(x.dims):
+                    raise FormaError(at, "E_SHAPE", "reshape must preserve the element count.")
+                return array(dims, x.element)
+            return ANY
+        if name == "contract":
+            a_t, b_t = vals[0], vals[1]
+            if pos[2].tag == "array" and pos[3].tag == "array":
+                ax_raw = [_static_int(d) for d in pos[2].args]
+                ay_raw = [_static_int(d) for d in pos[3].args]
+                if all(d is not None for d in ax_raw) and all(d is not None for d in ay_raw):
+                    ax = [d - 1 for d in ax_raw]
+                    ay = [d - 1 for d in ay_raw]
+                    if len(ax) != len(ay):
+                        raise FormaError(at, "E_SHAPE", "Contraction extents differ.")
+                    if len(set(ax)) != len(ax) or len(set(ay)) != len(ay):
+                        raise FormaError(at, "E_SHAPE", "Invalid contraction axes.")
+                    if a_t.dims and any(i < 0 or i >= len(a_t.dims) for i in ax):
+                        raise FormaError(at, "E_SHAPE", "Invalid contraction axes.")
+                    if b_t.dims and any(i < 0 or i >= len(b_t.dims) for i in ay):
+                        raise FormaError(at, "E_SHAPE", "Invalid contraction axes.")
+                    if a_t.dims and b_t.dims:
+                        for ia, ib in zip(ax, ay):
+                            da, db = a_t.dims[ia], b_t.dims[ib]
+                            if isinstance(da, int) and isinstance(db, int) and da != db:
+                                raise FormaError(at, "E_SHAPE", "Contraction extents differ.")
+                        rem = [d for i, d in enumerate(a_t.dims) if i not in ax] + [
+                            d for i, d in enumerate(b_t.dims) if i not in ay
+                        ]
+                        elem = arithmetic("*", a_t.element, b_t.element, at)
+                        return array(rem, elem)
+            return ANY
         return ANY

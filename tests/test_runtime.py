@@ -90,3 +90,19 @@ class RuntimeTests(unittest.TestCase):
             s = Session(output=lines.append, roots=[folder])
             self.assertEqual(show(s.submit("import M; import M as m; M.f(2) + m.f(3)")), "13")
             self.assertEqual(lines, ["init"])
+
+    def test_multivariate_assuming_contradictions(self):
+        s = Session()
+        s.submit("symbol x: Real, y: Real, z: Real")
+        for bad in (
+            "assuming x > y and y > x { x }",
+            "assuming x >= 0 and y >= 0 and x + y < 0 { x + y }",
+            "assuming x = y + 1 and y = x + 1 { x }",
+            "assuming x >= y and y >= x and x != y { x }",
+            "assuming x < y and y < z and z < x { x }",
+            "assuming x > 0 { assuming y > 0 { assuming x + y <= 0 { x } } }",
+        ):
+            with self.subTest(bad=bad), self.assertRaisesRegex(FormaError, "E_CONFLICT"):
+                s.submit(bad)
+        self.assertIn("where", show(s.submit("assuming x >= 0 and y >= 0 and x + y <= 1 { x }")))
+        self.assertIn("where", show(s.submit("assuming x >= 0 and y >= 0 and x != y { x }")))
