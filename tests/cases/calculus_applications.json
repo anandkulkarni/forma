@@ -1,0 +1,231 @@
+[
+  {
+    "id": "critical_derivative_cubic",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima",
+    "reference": "OpenStax Calculus Volume 1, Section 4.3, critical points",
+    "reason": "For f(x)=x^3-3x, f'(x)=3x^2-3, so x=1 is a critical point and the derivative there is 0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^3-3*x, x), x = 1)",
+    "exact": "0"
+  },
+  {
+    "id": "cubic_local_maximum_value",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima",
+    "reference": "OpenStax Calculus Volume 1, Section 4.3, local extrema",
+    "reason": "f(x)=x^3-3x has critical points at x=-1 and x=1; the sign change of f' at x=-1 gives a local maximum with value (-1)^3-3(-1)=2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(x^3-3*x, x = -1)",
+    "exact": "2"
+  },
+  {
+    "id": "cubic_local_minimum_value",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima",
+    "reference": "OpenStax Calculus Volume 1, Section 4.3, local extrema",
+    "reason": "f(x)=x^3-3x has a local minimum at the critical point x=1, with value 1-3=-2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(x^3-3*x, x = 1)",
+    "exact": "-2"
+  },
+  {
+    "id": "quadratic_vertex_minimum_value",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima",
+    "reference": "OpenStax Calculus Volume 1, Section 4.3, absolute extrema",
+    "reason": "x^2-4x+7=(x-2)^2+3, so its minimum occurs at x=2 and equals 3.",
+    "setup": "symbol x: Real",
+    "expr": "subst(x^2-4*x+7, x = 2)",
+    "exact": "3"
+  },
+  {
+    "id": "endpoint_maximum_cubic_value",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima",
+    "reference": "OpenStax Calculus Volume 1, Section 4.3, Theorem 4.1 Extreme Value Theorem",
+    "reason": "On [0,2], f(x)=x^3-3x takes candidate values f(0)=0, f(1)=-2 at the interior critical point, and f(2)=2, so the absolute maximum is the endpoint value 2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(x^3-3*x, x = 2)",
+    "exact": "2"
+  },
+  {
+    "id": "revenue_maximum_value",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima",
+    "reference": "OpenStax Calculus Volume 1, Section 4.3, maxima and minima",
+    "reason": "Revenue R(x)=x(10-x) has R'(x)=10-2x, zero at x=5, where R(5)=5*5=25 is the maximum.",
+    "setup": "symbol x: Real",
+    "expr": "subst(x*(10-x), x = 5)",
+    "exact": "25"
+  },
+  {
+    "id": "area_between_line_and_parabola",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves",
+    "reference": "OpenStax Calculus Volume 1, Section 6.1, Theorem 6.1",
+    "reason": "On [0,2] the line 2x lies above x^2, and the area is the integral of 2x-x^2, which is [x^2-x^3/3] from 0 to 2 = 4-8/3=4/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(2*x-x^2, x, 0, 2)",
+    "exact": "4/3"
+  },
+  {
+    "id": "area_between_parabolas",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves",
+    "reference": "OpenStax Calculus Volume 1, Section 6.1, Theorem 6.1",
+    "reason": "Between x=-1 and x=1, 2-x^2 lies above x^2; integrating the difference 2-2x^2 gives 4-4/3=8/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate((2-x^2)-x^2, x, -1, 1)",
+    "exact": "8/3"
+  },
+  {
+    "id": "area_crossing_line_absolute",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves",
+    "reference": "OpenStax Calculus Volume 1, Section 6.1, Theorem 6.2",
+    "reason": "The area between y=x-1 and y=0 on [0,2] is the integral of |x-1|, two triangles of area 1/2 each, totaling 1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(abs(x-1), x, 0, 2)",
+    "exact": "1"
+  },
+  {
+    "id": "disk_volume_cone",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing",
+    "reference": "OpenStax Calculus Volume 1, Section 6.2, disk method",
+    "reason": "Revolving y=x on [0,3] about the x-axis gives disks of radius x, so V=pi times the integral of x^2 from 0 to 3 = 9pi, rounded to 15 decimals.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(pi*integrate(x^2, x, 0, 3), digits: 16)",
+    "approx": 28.274333882308138,
+    "atol": 1e-14
+  },
+  {
+    "id": "disk_volume_paraboloid",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing",
+    "reference": "OpenStax Calculus Volume 1, Section 6.2, disk method",
+    "reason": "Revolving y=sqrt(x) on [0,4] about the x-axis gives radius squared x, so V=pi times the integral of x from 0 to 4 = 8pi, rounded to 15 decimals.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(pi*integrate(x, x, 0, 4), digits: 16)",
+    "approx": 25.132741228718345,
+    "atol": 1e-14
+  },
+  {
+    "id": "washer_volume_constant_outer",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing",
+    "reference": "OpenStax Calculus Volume 1, Section 6.2, washer method",
+    "reason": "Washers with outer radius 2 and inner radius x on [0,1] give V=pi times the integral of 4-x^2 = pi(4-1/3)=11pi/3, rounded to 15 decimals.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(pi*integrate(4-x^2, x, 0, 1), digits: 16)",
+    "approx": 11.519173063162574,
+    "atol": 1e-14
+  },
+  {
+    "id": "slicing_volume_square_sections",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing",
+    "reference": "OpenStax Calculus Volume 1, Section 6.2, slicing method",
+    "reason": "Square cross-sections of side x have area x^2; integrating from 0 to 2 gives 8/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^2, x, 0, 2)",
+    "exact": "8/3"
+  },
+  {
+    "id": "arc_length_straight_line",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/6-4-arc-length-of-a-curve-and-surface-area",
+    "reference": "OpenStax Calculus Volume 1, Section 6.4, Theorem 6.4",
+    "reason": "For y=3x/4 the derivative is 3/4, so the arc-length integrand is sqrt(1+9/16)=5/4 and the length on [0,4] is 5.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sqrt(1+diff(3*x/4, x)^2), x, 0, 4)",
+    "exact": "5"
+  },
+  {
+    "id": "arc_length_power_curve",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/6-4-arc-length-of-a-curve-and-surface-area",
+    "reference": "OpenStax Calculus Volume 1, Section 6.4, Theorem 6.4",
+    "reason": "For y=(2/3)x^(3/2), y'=sqrt(x), so the length on [0,3] is the integral of sqrt(1+x), equal to (2/3)(8-1)=14/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sqrt(1+x), x, 0, 3)",
+    "exact": "14/3"
+  },
+  {
+    "id": "average_value_quadratic",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+    "reference": "OpenStax Calculus Volume 1, Section 5.3, average value formula (5.15)",
+    "reason": "The average of x^2 on [0,3] is (1/3) times the integral of x^2, which is (1/3)*9=3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^2, x, 0, 3)/3",
+    "exact": "3"
+  },
+  {
+    "id": "average_value_sine_half_period",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+    "reference": "OpenStax Calculus Volume 1, Section 5.3, average value formula (5.15)",
+    "reason": "The average of sin(x) on [0,pi] is (1/pi) times its integral 2, giving 2/pi, rounded to 15 decimals.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(sin(x), x, 0, pi)/pi, digits: 16)",
+    "approx": 0.636619772367581,
+    "atol": 1e-14
+  },
+  {
+    "id": "spring_work_from_equilibrium",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/6-5-physical-applications",
+    "reference": "OpenStax Calculus Volume 1, Section 6.5, Hooke's law and Example 6.25",
+    "reason": "A spring with k=50 needs force 50x; stretching from 0 to 1/5 takes the integral of 50x, which is 25*(1/25)=1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(50*x, x, 0, 1/5)",
+    "exact": "1"
+  },
+  {
+    "id": "spring_work_between_stretches",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/6-5-physical-applications",
+    "reference": "OpenStax Calculus Volume 1, Section 6.5, work by a variable force",
+    "reason": "With k=12, stretching from x=1 to x=2 takes the integral of 12x, which is 6(4-1)=18.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(12*x, x, 1, 2)",
+    "exact": "18"
+  },
+  {
+    "id": "variable_force_work",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/6-5-physical-applications",
+    "reference": "OpenStax Calculus Volume 1, Section 6.5, work by a variable force",
+    "reason": "Work is the integral of force over distance; for F(x)=x^2+1 on [0,3] this is 9+3=12.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^2+1, x, 0, 3)",
+    "exact": "12"
+  },
+  {
+    "id": "centroid_x_triangular_region",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/6-6-moments-and-centers-of-mass",
+    "reference": "OpenStax Calculus Volume 1, Section 6.6, moments of a lamina",
+    "reason": "For the region under y=x on [0,2], M_y is the integral of x*x = 8/3 and the area is 2, so x-bar=(8/3)/2=4/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x*x, x, 0, 2)/integrate(x, x, 0, 2)",
+    "exact": "4/3"
+  },
+  {
+    "id": "centroid_y_triangular_region",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/6-6-moments-and-centers-of-mass",
+    "reference": "OpenStax Calculus Volume 1, Section 6.6, moments of a lamina",
+    "reason": "For the region under y=x on [0,2], M_x is half the integral of x^2 = 4/3 and the area is 2, so y-bar=(4/3)/2=2/3.",
+    "setup": "symbol x: Real",
+    "expr": "(integrate(x^2, x, 0, 2)/2)/integrate(x, x, 0, 2)",
+    "exact": "2/3"
+  },
+  {
+    "id": "newton_step_square_root_two",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-9-newtons-method",
+    "reference": "OpenStax Calculus Volume 1, Section 4.9, Newton's method iteration formula",
+    "reason": "For f(x)=x^2-2 starting at x0=3/2, one Newton step is 3/2 - (1/4)/3 = 17/12.",
+    "setup": "symbol x: Real",
+    "expr": "3/2 - subst(x^2-2, x = 3/2)/subst(diff(x^2-2, x), x = 3/2)",
+    "exact": "17/12"
+  },
+  {
+    "id": "tangent_line_sqrt_value",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-2-linear-approximations-and-differentials",
+    "reference": "OpenStax Calculus Volume 1, Section 4.2, linearization formula (4.1)",
+    "reason": "The tangent to sqrt(x) at x=4 is L(x)=2+(x-4)/4, so L(5)=9/4.",
+    "setup": "symbol x: Real",
+    "expr": "2 + subst(diff(sqrt(x), x), x = 4)*(5-4)",
+    "exact": "9/4"
+  },
+  {
+    "id": "second_derivative_cubic_concavity",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph",
+    "reference": "OpenStax Calculus Volume 1, Section 4.5, Theorem 4.10 Test for Concavity",
+    "reason": "For f(x)=x^3, f''(x)=6x; at x=2 this is 12, positive, so the graph is concave up there.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^3, x, 2), x = 2)",
+    "exact": "12"
+  }
+]

@@ -1,0 +1,211 @@
+[
+  {
+    "id": "vector_norm_three_components",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product",
+    "reference": "OpenStax Calculus Volume 3, Section 2.3",
+    "reason": "Magnitude squared is self dot product 4+9+36=49, norm 7.",
+    "expr": "sqrt(dot([2,3,6],[2,3,6]))",
+    "exact": "7"
+  },
+  {
+    "id": "vector_norm_fraction_components",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product",
+    "reference": "OpenStax Calculus Volume 3, Section 2.3",
+    "reason": "Squared norm 1/4+4/9=25/36, positive root 5/6.",
+    "expr": "sqrt(dot([1/2,2/3],[1/2,2/3]))",
+    "exact": "5/6"
+  },
+  {
+    "id": "distance_between_plane_points",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/11-1-distance-and-midpoint-formulas-circles",
+    "reference": "OpenStax Intermediate Algebra 2e, Section 11.1",
+    "reason": "Differences 3 and 4, distance sqrt(9+16)=5.",
+    "expr": "sqrt((4-1)^2+(5-1)^2)",
+    "exact": "5"
+  },
+  {
+    "id": "distance_between_space_points",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/11-1-distance-and-midpoint-formulas-circles",
+    "reference": "OpenStax Intermediate Algebra 2e, Section 11.1",
+    "reason": "Differences 2,-2,-4; squared sum 24, distance sqrt(24) rounded to 15 decimals.",
+    "expr": "numeric(sqrt((3-1)^2+(0-2)^2+(-1-3)^2), digits: 16)",
+    "approx": 4.898979485566356,
+    "atol": 1e-14
+  },
+  {
+    "id": "midpoint_first_component",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/11-1-distance-and-midpoint-formulas-circles",
+    "reference": "OpenStax Intermediate Algebra 2e, Section 11.1",
+    "reason": "Average of x-coordinates -4 and 6 is 1.",
+    "expr": "(-4+6)/2",
+    "exact": "1"
+  },
+  {
+    "id": "midpoint_second_component",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/11-1-distance-and-midpoint-formulas-circles",
+    "reference": "OpenStax Intermediate Algebra 2e, Section 11.1",
+    "reason": "Average of y-coordinates -3 and 7 is 2.",
+    "expr": "(-3+7)/2",
+    "exact": "2"
+  },
+  {
+    "id": "cosine_of_angle_between_vectors",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product",
+    "reference": "OpenStax Calculus Volume 3, Section 2.3",
+    "reason": "Dot product 24, both norms 5, cosine 24/25.",
+    "expr": "dot([3,4],[4,3])/(sqrt(dot([3,4],[3,4]))*sqrt(dot([4,3],[4,3])))",
+    "exact": "24/25"
+  },
+  {
+    "id": "scalar_projection_onto_vector",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product",
+    "reference": "OpenStax Calculus Volume 3, Section 2.3",
+    "reason": "Dot product 14, target norm 3, scalar projection 14/3.",
+    "expr": "dot([5,1,2],[2,2,1])/sqrt(dot([2,2,1],[2,2,1]))",
+    "exact": "14/3"
+  },
+  {
+    "id": "vector_projection_first_component",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product",
+    "reference": "OpenStax Calculus Volume 3, Section 2.3",
+    "reason": "Scale factor 14/9 times first target component 2 gives 28/9.",
+    "expr": "((dot([5,1,2],[2,2,1])/dot([2,2,1],[2,2,1]))*[2,2,1])[1]",
+    "exact": "28/9"
+  },
+  {
+    "id": "unit_vector_first_component",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product",
+    "reference": "OpenStax Calculus Volume 3, Section 2.3",
+    "reason": "Vector (3,4) norm 5, unit first component 3/5.",
+    "expr": "([3,4]/sqrt(dot([3,4],[3,4])))[1]",
+    "exact": "3/5"
+  },
+  {
+    "id": "inclination_angle_arctangent",
+    "source": "https://openstax.org/books/intermediate-algebra/pages/3-2-slope-of-a-line",
+    "reference": "OpenStax Intermediate Algebra, Section 3.2",
+    "reason": "Rise over run 3/4, angle atan(3/4) rounded to 15 decimals.",
+    "expr": "numeric(atan(3/4), digits: 16)",
+    "approx": 0.643501108793284,
+    "atol": 1e-14
+  },
+  {
+    "id": "triangle_area_determinant_formula",
+    "source": "https://calculora.net/tools/coordinate-geometry-calculator",
+    "reference": "Coordinate geometry, triangle area determinant",
+    "reason": "Half absolute determinant |4*3-0*1| is 6.",
+    "expr": "abs(4*3-0*1)/2",
+    "exact": "6"
+  },
+  {
+    "id": "circle_area_radius_three",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4",
+    "reason": "Area pi r^2, r=3 gives 9 pi rounded to 15 decimals.",
+    "expr": "numeric(pi*3^2, digits: 16)",
+    "approx": 28.274333882308138,
+    "atol": 1e-14
+  },
+  {
+    "id": "ellipse_area_semiaxes_three_five",
+    "source": "https://openstax.org/books/algebra-and-trigonometry/pages/12-1-the-ellipse",
+    "reference": "OpenStax Algebra and Trigonometry, Section 12.1",
+    "reason": "Area pi a b = 15 pi rounded to 15 decimals.",
+    "expr": "numeric(pi*3*5, digits: 16)",
+    "approx": 47.12388980384689,
+    "atol": 1e-14
+  },
+  {
+    "id": "sphere_volume_radius_two",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-2-determining-volumes-by-slicing",
+    "reference": "OpenStax Calculus Volume 2, Section 2.2",
+    "reason": "Volume 4/3 pi r^3, r=2 gives 32 pi/3 rounded to 15 decimals.",
+    "expr": "numeric((4/3)*pi*2^3, digits: 16)",
+    "approx": 33.510321638291124,
+    "atol": 1e-14
+  },
+  {
+    "id": "cylinder_volume_radius_three_height_five",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-2-determining-volumes-by-slicing",
+    "reference": "OpenStax Calculus Volume 2, Section 2.2",
+    "reason": "Volume pi r^2 h = 45 pi rounded to 15 decimals.",
+    "expr": "numeric(pi*3^2*5, digits: 16)",
+    "approx": 141.3716694115407,
+    "atol": 1e-14
+  },
+  {
+    "id": "cone_volume_radius_three_height_seven",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-2-determining-volumes-by-slicing",
+    "reference": "OpenStax Calculus Volume 2, Section 2.2",
+    "reason": "Volume one third pi r^2 h = 21 pi rounded to 15 decimals.",
+    "expr": "numeric((1/3)*pi*3^2*7, digits: 16)",
+    "approx": 65.97344572538566,
+    "atol": 1e-14
+  },
+  {
+    "id": "circular_arc_length_radius_six",
+    "source": "https://openstax.org/books/precalculus-2e/pages/5-1-angles",
+    "reference": "OpenStax Precalculus 2e, Section 5.1",
+    "reason": "Arc length r theta = 6 pi/3 = 2 pi rounded to 15 decimals.",
+    "expr": "numeric(6*(pi/3), digits: 16)",
+    "approx": 6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "circular_sector_area_radius_four",
+    "source": "https://openstax.org/books/precalculus-2e/pages/5-1-angles",
+    "reference": "OpenStax Precalculus 2e, Section 5.1",
+    "reason": "Sector area half theta r^2 = 4 pi rounded to 15 decimals.",
+    "expr": "numeric((1/2)*(pi/2)*4^2, digits: 16)",
+    "approx": 12.566370614359172,
+    "atol": 1e-14
+  },
+  {
+    "id": "pythagorean_hypotenuse_nine_twelve",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/11-1-distance-and-midpoint-formulas-circles",
+    "reference": "OpenStax Intermediate Algebra 2e, Section 11.1",
+    "reason": "Legs 9,12 hypotenuse sqrt(225)=15.",
+    "expr": "sqrt(9^2+12^2)",
+    "exact": "15"
+  },
+  {
+    "id": "pythagorean_leg_seven_twentyfive",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/11-1-distance-and-midpoint-formulas-circles",
+    "reference": "OpenStax Intermediate Algebra 2e, Section 11.1",
+    "reason": "Leg sqrt(625-49)=sqrt(576)=24.",
+    "expr": "sqrt(25^2-7^2)",
+    "exact": "24"
+  },
+  {
+    "id": "slope_between_two_points",
+    "source": "https://openstax.org/books/intermediate-algebra/pages/3-2-slope-of-a-line",
+    "reference": "OpenStax Intermediate Algebra, Section 3.2",
+    "reason": "Rise -6 over run 4 gives -3/2.",
+    "expr": "(1-7)/(5-1)",
+    "exact": "-3/2"
+  },
+  {
+    "id": "line_value_point_slope_form",
+    "source": "https://openstax.org/books/intermediate-algebra/pages/3-2-slope-of-a-line",
+    "reference": "OpenStax Intermediate Algebra, Section 3.2",
+    "reason": "Through (2,1) slope 3 at x=5: 1+3*3=10.",
+    "expr": "1+3*(5-2)",
+    "exact": "10"
+  },
+  {
+    "id": "centroid_first_component",
+    "source": "https://mathbyfirstprinciples.org/geometry/analytic-geometry/summary/",
+    "reference": "Coordinate geometry, centroid coordinates",
+    "reason": "Average vertex x-coordinates 0,6,3 is 3.",
+    "expr": "(0+6+3)/3",
+    "exact": "3"
+  },
+  {
+    "id": "centroid_second_component",
+    "source": "https://mathbyfirstprinciples.org/geometry/analytic-geometry/summary/",
+    "reference": "Coordinate geometry, centroid coordinates",
+    "reason": "Average vertex y-coordinates 0,0,9 is 3.",
+    "expr": "(0+0+9)/3",
+    "exact": "3"
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "remainder_hundred_by_seven",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 Divisibility, Sections 9.1-9.2",
+    "reason": "Division algorithm: 100=7*14+2 with 0<=2<7, so the remainder a-b*floor(a/b) is 2.",
+    "expr": "100-7*floor(100/7)",
+    "exact": "2"
+  },
+  {
+    "id": "remainder_negative_hundred_by_seven",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 Divisibility, Sections 9.1-9.2",
+    "reason": "For negative dividends the remainder stays nonnegative: -100=7*(-15)+5, so the remainder is 5.",
+    "expr": "-100-7*floor(-100/7)",
+    "exact": "5"
+  },
+  {
+    "id": "remainder_exact_division",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 Divisibility, Sections 9.1-9.2",
+    "reason": "144=12*12 exactly, so 12 divides 144 and the remainder is 0.",
+    "expr": "144-12*floor(144/12)",
+    "exact": "0"
+  },
+  {
+    "id": "quotient_floor_hundred_by_seven",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 Divisibility, Sections 9.1-9.2",
+    "reason": "The quotient in 100=7*14+2 is floor(100/7)=14.",
+    "expr": "floor(100/7)",
+    "exact": "14"
+  },
+  {
+    "id": "parity_even_remainder",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 Divisibility, Sections 9.1-9.2",
+    "reason": "An even number is divisible by 2: 246=2*123, remainder 0.",
+    "expr": "246-2*floor(246/2)",
+    "exact": "0"
+  },
+  {
+    "id": "parity_odd_remainder",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 Divisibility, Sections 9.1-9.2",
+    "reason": "An odd number leaves remainder 1 on division by 2: 247=2*123+1.",
+    "expr": "247-2*floor(247/2)",
+    "exact": "1"
+  },
+  {
+    "id": "divisibility_by_three_remainder",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 Divisibility, Sections 9.1-9.2",
+    "reason": "Digit sum of 12345 is 15, a multiple of 3, and indeed 12345=3*4115, remainder 0.",
+    "expr": "12345-3*floor(12345/3)",
+    "exact": "0"
+  },
+  {
+    "id": "remainder_power_of_two_by_seven",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 09 Modular Arithmetic, Sections 9.6-9.7, 9.9",
+    "reason": "2^10=1024=7*146+2, so the residue modulo 7 is 2.",
+    "expr": "2^10-7*floor(2^10/7)",
+    "exact": "2"
+  },
+  {
+    "id": "modular_square_residue",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 09 Modular Arithmetic, Sections 9.6-9.7, 9.9",
+    "reason": "17 is congruent to 2 modulo 5, so 17^2 is congruent to 4; directly 289=5*57+4.",
+    "expr": "17^2-5*floor(17^2/5)",
+    "exact": "4"
+  },
+  {
+    "id": "fermat_little_residue",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 09 Modular Arithmetic, Sections 9.6-9.7, 9.9",
+    "reason": "Fermat little theorem: 2^10 is congruent to 1 modulo the prime 11; 1024=11*93+1.",
+    "expr": "2^10-11*floor(2^10/11)",
+    "exact": "1"
+  },
+  {
+    "id": "modular_product_residue",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 09 Modular Arithmetic, Sections 9.6-9.7, 9.9",
+    "reason": "123*456=56088, whose last three digits give the residue 88 modulo 1000.",
+    "expr": "123*456-1000*floor(123*456/1000)",
+    "exact": "88"
+  },
+  {
+    "id": "wilson_theorem_residue",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 09 Modular Arithmetic, Sections 9.6-9.7, 9.9",
+    "reason": "Wilson theorem: 6! is congruent to -1 modulo 7, i.e. residue 6; 720=7*102+6.",
+    "expr": "product(i in 1..6, i)-7*floor(product(i in 1..6, i)/7)",
+    "exact": "6"
+  },
+  {
+    "id": "sum_divisors_twelve",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 Divisibility, Sections 9.1-9.2",
+    "reason": "Positive divisors of 12 are 1,2,3,4,6,12, summing to 28. The binder adds d exactly when the remainder of 12 by d is zero.",
+    "expr": "sum(d in 1..12, if 12-d*floor(12/d)=0 then d else 0)",
+    "exact": "28"
+  },
+  {
+    "id": "sum_divisors_twenty_eight",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 Divisibility, Sections 9.1-9.2",
+    "reason": "Divisors of 28 are 1,2,4,7,14,28, summing to 56, twice 28, so 28 is perfect.",
+    "expr": "sum(d in 1..28, if 28-d*floor(28/d)=0 then d else 0)",
+    "exact": "56"
+  },
+  {
+    "id": "count_divisors_thirty_six",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 Divisibility, Sections 9.1-9.2",
+    "reason": "36=2^2*3^2 has (2+1)(2+1)=9 positive divisors.",
+    "expr": "sum(d in 1..36, if 36-d*floor(36/d)=0 then 1 else 0)",
+    "exact": "9"
+  },
+  {
+    "id": "sum_proper_divisors_six",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 Divisibility, Sections 9.1-9.2",
+    "reason": "Proper divisors of 6 are 1,2,3, summing to 6, so 6 is perfect.",
+    "expr": "sum(d in 1..5, if 6-d*floor(6/d)=0 then d else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "triangular_number_twelve",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 05 Sums, Sections 14.1-14.6",
+    "reason": "Twelfth triangular number: 12*13/2=78.",
+    "expr": "sum(i in 1..12, i)",
+    "exact": "78"
+  },
+  {
+    "id": "triangular_formula_difference",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 05 Sums, Sections 14.1-14.6",
+    "reason": "Sum 1..20 equals 20*21/2=210 by the triangular formula, so the difference is 0.",
+    "expr": "sum(i in 1..20, i)-20*21/2",
+    "exact": "0"
+  },
+  {
+    "id": "sum_first_ten_odd_numbers",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 05 Sums, Sections 14.1-14.6",
+    "reason": "Sum of the first ten odd numbers is 10^2=100.",
+    "expr": "sum(i in 0..9, 2*i+1)",
+    "exact": "100"
+  },
+  {
+    "id": "fibonacci_partial_sum_eight_terms",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 07 Recurrences, Sections 22.1-22.5",
+    "reason": "Fibonacci terms 1,1,2,3,5,8,13,21 sum to 54, which is the ninth term 55 minus 1.",
+    "expr": "1+1+2+3+5+8+13+21",
+    "exact": "54"
+  },
+  {
+    "id": "cassini_identity_difference",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 07 Recurrences, Sections 22.1-22.5",
+    "reason": "Cassini identity at n=5: F6*F4-F5^2=8*3-25=-1.",
+    "expr": "8*3-5^2",
+    "exact": "-1"
+  },
+  {
+    "id": "rational_reduction_difference",
+    "source": "https://openstax.org/books/contemporary-mathematics/pages/3-4-rational-numbers",
+    "reference": "OpenStax Contemporary Mathematics 3.4, lowest terms",
+    "reason": "gcd(252,840)=84 and 252/840 reduces to 3/10, so the difference is 0.",
+    "expr": "252/840-3/10",
+    "exact": "0"
+  },
+  {
+    "id": "rational_negative_reduction_difference",
+    "source": "https://openstax.org/books/contemporary-mathematics/pages/3-4-rational-numbers",
+    "reference": "OpenStax Contemporary Mathematics 3.4, lowest terms",
+    "reason": "-48/60 reduces by gcd 12 to -4/5, so the difference is 0.",
+    "expr": "-48/60-(-4/5)",
+    "exact": "0"
+  },
+  {
+    "id": "floor_sqrt_two_hundred",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 Divisibility, Sections 9.1-9.2",
+    "reason": "14^2=196<200<225=15^2, so floor(sqrt(200))=14.",
+    "expr": "floor(sqrt(200))",
+    "exact": "14"
+  },
+  {
+    "id": "ceil_sqrt_two_hundred",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 08 Divisibility, Sections 9.1-9.2",
+    "reason": "14^2=196<200<225=15^2, so ceil(sqrt(200))=15.",
+    "expr": "ceil(sqrt(200))",
+    "exact": "15"
+  }
+]
