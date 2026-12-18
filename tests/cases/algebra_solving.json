@@ -1,0 +1,177 @@
+[
+  {
+    "id": "expand_binomial_cube_difference",
+    "source": "https://openstax.org/books/college-algebra/pages/2-5-quadratic-equations",
+    "reference": "OpenStax College Algebra, Section 2.5, expansion by multiplying factors",
+    "reason": "Multiplying out (x-2)^3 term by term gives x^3-6*x^2+12*x-8, so the difference simplifies to zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(expand((x-2)^3) - (x^3-6*x^2+12*x-8))",
+    "exact": "0"
+  },
+  {
+    "id": "factor_quadratic_identity",
+    "source": "https://openstax.org/books/college-algebra/pages/2-5-quadratic-equations",
+    "reference": "OpenStax College Algebra, Section 2.5, factoring with leading coefficient 1",
+    "reason": "The numbers -2 and -3 have product 6 and sum -5, so x^2-5*x+6 factors as (x-2)*(x-3) and the difference is zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(factor(x^2-5*x+6) - (x-2)*(x-3))",
+    "exact": "0"
+  },
+  {
+    "id": "factor_sum_of_cubes_identity",
+    "source": "https://openstax.org/books/college-algebra/pages/2-6-other-types-of-equations",
+    "reference": "OpenStax College Algebra, Section 2.6, solving polynomial equations by factoring",
+    "reason": "The sum-of-cubes pattern gives x^3+8=(x+2)*(x^2-2*x+4); expanding the right side returns x^3+8, so the difference is zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(factor(x^3+8) - (x+2)*(x^2-2*x+4))",
+    "exact": "0"
+  },
+  {
+    "id": "polynomial_evaluation_at_half",
+    "source": "https://openstax.org/books/college-algebra/pages/2-6-other-types-of-equations",
+    "reference": "OpenStax College Algebra, Section 2.6, polynomial equations",
+    "reason": "Substituting x=1/2 into 2*x^3-3*x+1 gives 2/8-3/2+1=-1/4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(2*x^3-3*x+1, x = 1/2)",
+    "exact": "-1/4"
+  },
+  {
+    "id": "quadratic_root_left_branch",
+    "source": "https://openstax.org/books/college-algebra/pages/2-5-quadratic-equations",
+    "reference": "OpenStax College Algebra, Section 2.5, quadratic formula",
+    "reason": "The quadratic formula gives roots (5-1)/2=2 and (5+1)/2=3. Only 2 lies in the interval, and 1e-14 covers the numerical root rounding at 16 digits.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(root(x^2-5*x+6=0, x in interval(0,5/2)), digits: 16)",
+    "approx": 2.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "cubic_root_at_two",
+    "source": "https://openstax.org/books/college-algebra/pages/2-6-other-types-of-equations",
+    "reference": "OpenStax College Algebra, Section 2.6, polynomial equations by factoring",
+    "reason": "Factoring gives x^3-x-6=(x-2)*(x^2+2*x+3), and the quadratic factor has negative discriminant, so the only real root in the interval is 2; 1e-14 covers numerical rounding.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(root(x^3-x-6=0, x in interval(0,3)), digits: 16)",
+    "approx": 2.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "quadratic_without_real_root",
+    "source": "https://openstax.org/books/college-algebra/pages/2-5-quadratic-equations",
+    "reference": "OpenStax College Algebra, Section 2.5, the discriminant",
+    "reason": "Completing the square gives x^2-2*x+5=(x-1)^2+4, which is at least 4 for real x, so there is no real root in any interval.",
+    "setup": "symbol x: Real",
+    "expr": "root(x^2-2*x+5=0, x in interval(-2,4))",
+    "error": "E_NO_ROOT"
+  },
+  {
+    "id": "absolute_value_root_left_branch",
+    "source": "https://openstax.org/books/college-algebra/pages/2-6-other-types-of-equations",
+    "reference": "OpenStax College Algebra, Section 2.6, absolute value equations",
+    "reason": "The equation abs(x-3)=2 splits into x-3=2 and x-3=-2, giving 5 and 1. Only 1 lies in the interval; 1e-14 covers numerical rounding.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(root(abs(x-3)=2, x in interval(0,3)), digits: 16)",
+    "approx": 1.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "rational_equation_root",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/7-1-multiply-and-divide-rational-expressions",
+    "reference": "OpenStax Intermediate Algebra 2e, Section 7.1, rational expressions and excluded values",
+    "reason": "For x not equal to 2, (x+1)/(x-2)=2 gives x+1=2*x-4, hence x=5, which lies in the interval; 1e-14 covers numerical rounding.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(root((x+1)/(x-2)=2, x in interval(3,6)), digits: 16)",
+    "approx": 5.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "complex_product_real_part",
+    "source": "https://openstax.org/books/college-algebra/pages/2-4-complex-numbers",
+    "reference": "OpenStax College Algebra, Section 2.4, multiplying complex numbers",
+    "reason": "Using (a+bi)*(c+di)=(ac-bd)+(ad+bc)i with a=2,b=3,c=1,d=-1 gives real part 2-(-3)=5.",
+    "expr": "real((2+3*im)*(1-im))",
+    "exact": "5"
+  },
+  {
+    "id": "complex_quotient_imaginary_part",
+    "source": "https://openstax.org/books/college-algebra/pages/2-4-complex-numbers",
+    "reference": "OpenStax College Algebra, Section 2.4, dividing complex numbers",
+    "reason": "Multiplying numerator and denominator by the conjugate 1+im gives (4+2*im)*(1+im)/2=(2+6*im)/2=1+3*im, whose imaginary part is 3.",
+    "expr": "imag((4+2*im)/(1-im))",
+    "exact": "3"
+  },
+  {
+    "id": "conjugate_product_squared_modulus",
+    "source": "https://openstax.org/books/college-algebra/pages/2-4-complex-numbers",
+    "reference": "OpenStax College Algebra, Section 2.4, the complex conjugate",
+    "reason": "A number times its conjugate equals a^2+b^2. Here 3^2+4^2=25.",
+    "expr": "simplify((3+4*im)*conjugate(3+4*im))",
+    "exact": "25"
+  },
+  {
+    "id": "complex_modulus_three_four",
+    "source": "https://dlmf.nist.gov/1.9",
+    "reference": "NIST DLMF 1.9.4 and 1.9.7",
+    "reason": "The modulus is sqrt(x^2+y^2). For 3+4*im this is sqrt(9+16)=5.",
+    "expr": "abs(3+4*im)",
+    "exact": "5"
+  },
+  {
+    "id": "imaginary_unit_seventh_power_part",
+    "source": "https://openstax.org/books/college-algebra/pages/2-4-complex-numbers",
+    "reference": "OpenStax College Algebra, Section 2.4, simplifying powers of i",
+    "reason": "Powers of the imaginary unit cycle with period four, and the seventh power equals the third, -im, whose imaginary part is -1.",
+    "expr": "imag(im^7)",
+    "exact": "-1"
+  },
+  {
+    "id": "complex_square_root_imaginary_part",
+    "source": "https://openstax.org/books/college-algebra/pages/2-4-complex-numbers",
+    "reference": "OpenStax College Algebra, Section 2.4, Example 1",
+    "reason": "The principal square root of -9 is 3*im because the principal root of 9 is positive, so its imaginary part is 3.",
+    "expr": "imag(sqrt(complex(-9)))",
+    "exact": "3"
+  },
+  {
+    "id": "rational_cancellation_at_five",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/7-1-multiply-and-divide-rational-expressions",
+    "reference": "OpenStax Intermediate Algebra 2e, Section 7.1, simplifying rational expressions",
+    "reason": "Factoring gives (x-2)*(x+2)/(x-2)=x+2 for x not equal to 2. At x=5 the value is 7.",
+    "setup": "symbol x: Real",
+    "expr": "subst(simplify((x^2-4)/(x-2)), x = 5)",
+    "exact": "7"
+  },
+  {
+    "id": "rational_expression_pole_error",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/7-1-multiply-and-divide-rational-expressions",
+    "reference": "OpenStax Intermediate Algebra 2e, Section 7.1, undefined rational expressions",
+    "reason": "The denominator x-2 vanishes at x=2, so the original rational expression is undefined there even though it cancels elsewhere.",
+    "setup": "symbol x: Real",
+    "expr": "subst((x^2-4)/(x-2), x = 2)",
+    "error": "E_DOMAIN"
+  },
+  {
+    "id": "absolute_value_negative_fraction",
+    "source": "https://openstax.org/books/college-algebra/pages/2-6-other-types-of-equations",
+    "reference": "OpenStax College Algebra, Section 2.6, absolute value properties",
+    "reason": "For a negative input the absolute value is its opposite, so abs(-7/3)=7/3.",
+    "expr": "abs(-7/3)",
+    "exact": "7/3"
+  },
+  {
+    "id": "rational_exponent_twenty_seven",
+    "source": "https://openstax.org/books/intermediate-algebra/pages/8-3-simplify-rational-exponents",
+    "reference": "OpenStax Intermediate Algebra, Section 8.3, rational exponent a^(m/n)",
+    "reason": "Taking the cube root first gives 27^(2/3)=(27^(1/3))^2=3^2=9.",
+    "expr": "27^(2/3)",
+    "exact": "9"
+  },
+  {
+    "id": "negative_exponent_fraction_base",
+    "source": "https://openstax.org/books/intermediate-algebra/pages/8-3-simplify-rational-exponents",
+    "reference": "OpenStax Intermediate Algebra, Section 8.3, negative exponents",
+    "reason": "A negative exponent reciprocates the base, so (2/3)^(-2)=(3/2)^2=9/4.",
+    "expr": "(2/3)^(-2)",
+    "exact": "9/4"
+  }
+]
