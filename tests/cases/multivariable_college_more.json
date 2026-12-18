@@ -1,0 +1,678 @@
+[
+  {
+    "id": "mv25_fx_polynomial",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "f=2x^3y-5xy^2+7y gives fx=6x^2y-5y^2; at (2,1) this is 24-5=19.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(2*x^3*y-5*x*y^2+7*y,x),x=2,y=1)",
+    "exact": "19"
+  },
+  {
+    "id": "mv25_fy_polynomial",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "fy=2x^3-10xy+7; at (2,1) this is 16-20+7=3.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(2*x^3*y-5*x*y^2+7*y,y),x=2,y=1)",
+    "exact": "3"
+  },
+  {
+    "id": "mv25_fx_exp_cos",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "fx=exp(x)cos(y); at (0,pi) it equals -1.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(exp(x)*cos(y),x),x=0,y=pi)",
+    "exact": "-1"
+  },
+  {
+    "id": "mv25_fy_exp_sin",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "fy=exp(x)cos(y); at (0,0) it equals 1.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(exp(x)*sin(y),y),x=0,y=0)",
+    "exact": "1"
+  },
+  {
+    "id": "mv25_fx_log_radius_sq",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "fx=2x/(x^2+y^2); at (3,4) this is 6/25.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(log(x^2+y^2),x),x=3,y=4)",
+    "exact": "6/25"
+  },
+  {
+    "id": "mv25_fy_log_radius_sq",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "fy=2y/(x^2+y^2); at (3,4) this is 8/25.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(log(x^2+y^2),y),x=3,y=4)",
+    "exact": "8/25"
+  },
+  {
+    "id": "mv25_fx_radius",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "For sqrt(x^2+y^2), fx=x/sqrt(x^2+y^2)=3/5 at (3,4).",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(sqrt(x^2+y^2),x),x=3,y=4)",
+    "exact": "3/5"
+  },
+  {
+    "id": "mv25_fx_quotient",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "For x/(x+y), fx=y/(x+y)^2=3/16 at (1,3).",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(x/(x+y),x),x=1,y=3)",
+    "exact": "3/16"
+  },
+  {
+    "id": "mv25_fy_quotient",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "For x/(x+y), fy=-x/(x+y)^2=-1/16 at (1,3).",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(x/(x+y),y),x=1,y=3)",
+    "exact": "-1/16"
+  },
+  {
+    "id": "mv25_mixed_partial_power",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "f=x^4y^3 gives fxy=12x^3y^2; at (1,2) this is 48.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(diff(x^4*y^3,x),y),x=1,y=2)",
+    "exact": "48"
+  },
+  {
+    "id": "mv25_fxx_polynomial",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "f=x^3y-2xy^2 gives fxx=6xy=36 at (2,3).",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(x^3*y-2*x*y^2,x,2),x=2,y=3)",
+    "exact": "36"
+  },
+  {
+    "id": "mv25_fyy_polynomial",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "f=x^3y-2xy^2 gives fyy=-4x=-8 at x=2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(x^3*y-2*x*y^2,y,2),x=2,y=3)",
+    "exact": "-8"
+  },
+  {
+    "id": "mv25_clairaut_sine_product",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "Clairaut: mixed partials of sin(xy) agree, so their difference at (1,2) is 0.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(diff(sin(x*y),x),y)-diff(diff(sin(x*y),y),x),x=1,y=2)",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_chain_rule_power_path",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule",
+    "reference": "OpenStax Calculus Volume 3, Section 4.5, chain rule",
+    "reason": "x=t^2,y=t^3 in x^2y gives t^7, derivative 7t^6=448 at t=2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff((t^2)^2*t^3,t),t=2)",
+    "exact": "448"
+  },
+  {
+    "id": "mv25_chain_rule_circle_path",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule",
+    "reference": "OpenStax Calculus Volume 3, Section 4.5, chain rule",
+    "reason": "x=cos t,y=sin t in xy gives (1/2)sin(2t), derivative cos(2t)=0 at t=pi/4.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(cos(t)*sin(t),t),t=pi/4)",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_directional_derivative_345",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
+    "reference": "OpenStax Calculus Volume 3, Section 4.6, directional derivatives and gradient",
+    "reason": "grad(x^2+3y^2)=(2,12) at (1,2); dot with unit (3/5,4/5) is 54/5.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(dot(grad(x^2+3*y^2,[x,y]),[3/5,4/5]),x=1,y=2)",
+    "exact": "54/5"
+  },
+  {
+    "id": "mv25_directional_derivative_diagonal",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
+    "reference": "OpenStax Calculus Volume 3, Section 4.6, directional derivatives and gradient",
+    "reason": "grad(xy)=(3,2) at (2,3); dot with (1/sqrt2,1/sqrt2) is 5/sqrt2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "numeric(subst(dot(grad(x*y,[x,y]),[1/sqrt(2),1/sqrt(2)]),x=2,y=3), digits: 16)",
+    "approx": 3.535533905932737,
+    "atol": 1e-14
+  },
+  {
+    "id": "mv25_max_rate_gradient_norm",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
+    "reference": "OpenStax Calculus Volume 3, Section 4.6, directional derivatives and gradient",
+    "reason": "Maximum rate is |grad(x^2+y^2)|=|(6,8)|=10 at (3,4).",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(sqrt(dot(grad(x^2+y^2,[x,y]),grad(x^2+y^2,[x,y]))),x=3,y=4)",
+    "exact": "10"
+  },
+  {
+    "id": "mv25_linear_approximation_paraboloid",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations",
+    "reference": "OpenStax Calculus Volume 3, Section 4.4, tangent planes and linear approximations",
+    "reason": "At (1,2), f=5, fx=2, fy=4; linearization at (1.1,1.9) is 5+0.2-0.4=24/5.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(x^2+y^2,x=1,y=2)+subst(diff(x^2+y^2,x),x=1,y=2)*(1/10)+subst(diff(x^2+y^2,y),x=1,y=2)*(-1/10)",
+    "exact": "24/5"
+  },
+  {
+    "id": "mv25_critical_value_shifted_paraboloid",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+    "reference": "OpenStax Calculus Volume 3, Section 4.7, maxima/minima and second derivative test",
+    "reason": "Completing squares: (x-2)^2+(y+3)^2-13, minimum value -13.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(x^2+y^2-4*x+6*y,x=2,y=-3)",
+    "exact": "-13"
+  },
+  {
+    "id": "mv25_critical_point_fx_zero",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+    "reference": "OpenStax Calculus Volume 3, Section 4.7, maxima/minima and second derivative test",
+    "reason": "fx=2x-4 vanishes at the critical point x=2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(x^2+y^2-4*x+6*y,x),x=2,y=-3)",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_second_derivative_test_min",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+    "reference": "OpenStax Calculus Volume 3, Section 4.7, maxima/minima and second derivative test",
+    "reason": "For x^2+2y^2, D=fxx fyy-fxy^2=2*4-0=8>0 with fxx>0: local minimum.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "hessian(x^2+2*y^2,[x,y])[1,1]*hessian(x^2+2*y^2,[x,y])[2,2]-hessian(x^2+2*y^2,[x,y])[1,2]^2",
+    "exact": "8"
+  },
+  {
+    "id": "mv25_second_derivative_test_saddle",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+    "reference": "OpenStax Calculus Volume 3, Section 4.7, maxima/minima and second derivative test",
+    "reason": "For x^2-y^2, D=2*(-2)-0=-4<0: saddle point.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "hessian(x^2-y^2,[x,y])[1,1]*hessian(x^2-y^2,[x,y])[2,2]-hessian(x^2-y^2,[x,y])[1,2]^2",
+    "exact": "-4"
+  },
+  {
+    "id": "mv25_second_derivative_test_xy",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+    "reference": "OpenStax Calculus Volume 3, Section 4.7, maxima/minima and second derivative test",
+    "reason": "For xy, D=0*0-1^2=-1<0: saddle point.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "hessian(x*y,[x,y])[1,1]*hessian(x*y,[x,y])[2,2]-hessian(x*y,[x,y])[1,2]^2",
+    "exact": "-1"
+  },
+  {
+    "id": "mv25_global_min_shifted_squares",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+    "reference": "OpenStax Calculus Volume 3, Section 4.7, maxima/minima and second derivative test",
+    "reason": "(x-1)^2+(y+2)^2+5 is minimized at (1,-2) with value 5.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst((x-1)^2+(y+2)^2+5,x=1,y=-2)",
+    "exact": "5"
+  },
+  {
+    "id": "mv25_saddle_value_offset",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+    "reference": "OpenStax Calculus Volume 3, Section 4.7, maxima/minima and second derivative test",
+    "reason": "x^2-y^2+3 has saddle value 3 at the origin.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(x^2-y^2+3,x=0,y=0)",
+    "exact": "3"
+  },
+  {
+    "id": "mv25_lagrange_product_fixed_sum",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers",
+    "reference": "OpenStax Calculus Volume 3, Section 4.8, Lagrange multipliers",
+    "reason": "xy with x+y=10 is maximized at x=y=5, value 25.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(x*y,x=5,y=5)",
+    "exact": "25"
+  },
+  {
+    "id": "mv25_lagrange_radius_fixed_sum",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers",
+    "reference": "OpenStax Calculus Volume 3, Section 4.8, Lagrange multipliers",
+    "reason": "x^2+y^2 with x+y=6 is minimized at (3,3), value 18.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(x^2+y^2,x=3,y=3)",
+    "exact": "18"
+  },
+  {
+    "id": "mv25_lagrange_linear_on_circle",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers",
+    "reference": "OpenStax Calculus Volume 3, Section 4.8, Lagrange multipliers",
+    "reason": "x+2y on x^2+y^2=5 is maximized at (1,2), value 5 (Cauchy-Schwarz).",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(x+2*y,x=1,y=2)",
+    "exact": "5"
+  },
+  {
+    "id": "mv25_lagrange_distance_to_line_sq",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers",
+    "reference": "OpenStax Calculus Volume 3, Section 4.8, Lagrange multipliers",
+    "reason": "Closest point on 3x+4y=12 to origin is (36/25,48/25); squared distance 144/25.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(x^2+y^2,x=36/25,y=48/25)",
+    "exact": "144/25"
+  },
+  {
+    "id": "mv25_lagrange_multiplier_product",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers",
+    "reference": "OpenStax Calculus Volume 3, Section 4.8, Lagrange multipliers",
+    "reason": "grad(xy)=(y,x)=lambda(1,1) at (5,5) gives lambda=5.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(x*y,x),x=5,y=5)",
+    "exact": "5"
+  },
+  {
+    "id": "mv25_lagrange_product_three_vars",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers",
+    "reference": "OpenStax Calculus Volume 3, Section 4.8, Lagrange multipliers",
+    "reason": "xyz with x+y+z=12 is maximized at (4,4,4), value 64.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(x*y*z,x=4,y=4,z=4)",
+    "exact": "64"
+  },
+  {
+    "id": "mv25_lagrange_radius_three_vars",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers",
+    "reference": "OpenStax Calculus Volume 3, Section 4.8, Lagrange multipliers",
+    "reason": "x^2+y^2+z^2 with sum 9 is minimized at (3,3,3), value 27.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(x^2+y^2+z^2,x=3,y=3,z=3)",
+    "exact": "27"
+  },
+  {
+    "id": "mv25_absolute_max_disk_boundary",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+    "reference": "OpenStax Calculus Volume 3, Section 4.7, maxima/minima and second derivative test",
+    "reason": "x^2+y^2 on the disk of radius 2 attains maximum 4 on the boundary.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(x^2+y^2,x=2,y=0)",
+    "exact": "4"
+  },
+  {
+    "id": "mv25_absolute_min_completed_square",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+    "reference": "OpenStax Calculus Volume 3, Section 4.7, maxima/minima and second derivative test",
+    "reason": "x^2-2x+y^2=(x-1)^2+y^2-1 has minimum -1 at (1,0).",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(x^2-2*x+y^2,x=1,y=0)",
+    "exact": "-1"
+  },
+  {
+    "id": "mv25_fxx_at_double_well_min",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+    "reference": "OpenStax Calculus Volume 3, Section 4.7, maxima/minima and second derivative test",
+    "reason": "f=x^4-2x^2+y^2 has fxx=12x^2-4=8 at the minimum (1,0).",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(x^4-2*x^2+y^2,x,2),x=1,y=0)",
+    "exact": "8"
+  },
+  {
+    "id": "mv25_discriminant_double_well_min",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+    "reference": "OpenStax Calculus Volume 3, Section 4.7, maxima/minima and second derivative test",
+    "reason": "At (1,0), D=fxx fyy-fxy^2=8*2-0=16>0: local minimum.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(hessian(x^4-2*x^2+y^2,[x,y])[1,1]*hessian(x^4-2*x^2+y^2,[x,y])[2,2]-hessian(x^4-2*x^2+y^2,[x,y])[1,2]^2,x=1,y=0)",
+    "exact": "16"
+  },
+  {
+    "id": "mv25_lagrange_weighted_quadratic",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers",
+    "reference": "OpenStax Calculus Volume 3, Section 4.8, Lagrange multipliers",
+    "reason": "Minimize x^2+4y^2 subject to x+2y=4: Lagrange gives x=2,y=1, value 8.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(x^2+4*y^2,x=2,y=1)",
+    "exact": "8"
+  },
+  {
+    "id": "mv25_double_integral_xy_rectangle",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.1, double integrals over rectangular regions",
+    "reason": "Separable: (int_0^2 x dx)(int_0^3 y dy)=2*(9/2)=9.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(x*y,y,0,3),x,0,2)",
+    "exact": "9"
+  },
+  {
+    "id": "mv25_double_integral_sum_rectangle",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.1, double integrals over rectangular regions",
+    "reason": "Inner integral over y in [0,2] of x+y is 2x+2; integrating x over [0,1] gives 3.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(x+y,y,0,2),x,0,1)",
+    "exact": "3"
+  },
+  {
+    "id": "mv25_double_integral_sine_rectangle",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.1, double integrals over rectangular regions",
+    "reason": "(int_0^pi sin x dx)(int_0^1 dy)=2*1=2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(sin(x),y,0,1),x,0,pi)",
+    "exact": "2"
+  },
+  {
+    "id": "mv25_area_triangle_general_region",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, double integrals over general regions",
+    "reason": "Triangle 0<=y<=x, 0<=x<=2 has area int_0^2 x dx=2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(1,y,0,x),x,0,2)",
+    "exact": "2"
+  },
+  {
+    "id": "mv25_double_integral_x_triangle",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, double integrals over general regions",
+    "reason": "int_0^2 int_0^x x dy dx=int_0^2 x^2 dx=8/3.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(x,y,0,x),x,0,2)",
+    "exact": "8/3"
+  },
+  {
+    "id": "mv25_area_under_parabola_region",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, double integrals over general regions",
+    "reason": "Region x^2<=y<=1, 0<=x<=1 has area int_0^1(1-x^2)dx=2/3.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(1,y,x^2,1),x,0,1)",
+    "exact": "2/3"
+  },
+  {
+    "id": "mv25_double_integral_y_parabola_region",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, double integrals over general regions",
+    "reason": "int_0^1 (1-x^4)/2 dx=2/5.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(y,y,x^2,1),x,0,1)",
+    "exact": "2/5"
+  },
+  {
+    "id": "mv25_double_integral_swapped_order",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, double integrals over general regions",
+    "reason": "int_0^1 int_y^1 x dx dy=int_0^1(1-y^2)/2 dy=1/3.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(x,x,y,1),y,0,1)",
+    "exact": "1/3"
+  },
+  {
+    "id": "mv25_average_value_unit_square",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.1, double integrals over rectangular regions",
+    "reason": "Average of x+y over unit square equals its integral 1/2+1/2=1.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(x+y,y,0,1),x,0,1)",
+    "exact": "1"
+  },
+  {
+    "id": "mv25_volume_plane_unit_square",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.1, double integrals over rectangular regions",
+    "reason": "Volume under z=4-x-y over unit square is 4-1/2-1/2=3.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(4-x-y,y,0,1),x,0,1)",
+    "exact": "3"
+  },
+  {
+    "id": "mv25_polar_area_unit_disk",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 3, Section 5.3, double integrals in polar coordinates",
+    "reason": "Polar area: int_0^{2pi}int_0^1 r dr dtheta=pi.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "simplify(integrate(integrate(r,r,0,1),t,0,2*pi)-(pi))",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_polar_moment_unit_disk",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 3, Section 5.3, double integrals in polar coordinates",
+    "reason": "int int (x^2+y^2) over unit disk =2pi int_0^1 r^3 dr=pi/2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "simplify(integrate(integrate(r^3,r,0,1),t,0,2*pi)-(pi/2))",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_polar_area_annulus",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 3, Section 5.3, double integrals in polar coordinates",
+    "reason": "Annulus 1<=r<=2 has area pi(4-1)=3pi.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "simplify(integrate(integrate(r,r,1,2),t,0,2*pi)-(3*pi))",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_polar_area_quarter_disk_r2",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 3, Section 5.3, double integrals in polar coordinates",
+    "reason": "Quarter disk radius 2: (pi/2)int_0^2 r dr=pi.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "simplify(integrate(integrate(r,r,0,2),t,0,pi/2)-(pi))",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_polar_integral_x_half_disk",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 3, Section 5.3, double integrals in polar coordinates",
+    "reason": "x=r cos theta over upper half disk: angular integral of cos over [0,pi] is 0.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(r^2*cos(t),r,0,1),t,0,pi)",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_polar_integral_y_half_disk",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 3, Section 5.3, double integrals in polar coordinates",
+    "reason": "y=r sin theta: (int_0^1 r^2 dr)(int_0^pi sin theta dtheta)=(1/3)(2)=2/3.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(r^2*sin(t),r,0,1),t,0,pi)",
+    "exact": "2/3"
+  },
+  {
+    "id": "mv25_polar_gaussian_unit_disk",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 3, Section 5.3, double integrals in polar coordinates",
+    "reason": "exp(-r^2) over unit disk: 2pi*(1-exp(-1))/2=pi(1-1/e).",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "simplify(integrate(integrate(exp(-r^2)*r,r,0,1),t,0,2*pi)-(pi*(1-exp(-1))))",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_centroid_x_unit_square",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-6-calculating-centers-of-mass-and-moments-of-inertia",
+    "reference": "OpenStax Calculus Volume 3, Section 5.6, centers of mass and moments of inertia",
+    "reason": "xbar=(int int x dA)/area over unit square =1/2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(x,y,0,1),x,0,1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "mv25_polar_moment_disk_r2",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 3, Section 5.3, double integrals in polar coordinates",
+    "reason": "int int r^2 over disk radius 2 =2pi int_0^2 r^3 dr=8pi.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "simplify(integrate(integrate(r^3,r,0,2),t,0,2*pi)-(8*pi))",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_triple_volume_box",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 5.4, triple integrals",
+    "reason": "Box 2 by 3 by 4 has volume 24.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(integrate(1,z,0,4),y,0,3),x,0,2)",
+    "exact": "24"
+  },
+  {
+    "id": "mv25_triple_integral_xyz_cube",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 5.4, triple integrals",
+    "reason": "Separable over unit cube: (1/2)^3=1/8.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(integrate(x*y*z,z,0,1),y,0,1),x,0,1)",
+    "exact": "1/8"
+  },
+  {
+    "id": "mv25_triple_integral_x_sq_cube",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 5.4, triple integrals",
+    "reason": "int_0^1 x^2 dx=1/3 times unit lengths in y,z.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(integrate(x^2,z,0,1),y,0,1),x,0,1)",
+    "exact": "1/3"
+  },
+  {
+    "id": "mv25_triple_volume_tetrahedron",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 5.4, triple integrals",
+    "reason": "Standard tetrahedron x,y,z>=0, x+y+z<=1 has volume 1/6.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(integrate(1,z,0,1-x-y),y,0,1-x),x,0,1)",
+    "exact": "1/6"
+  },
+  {
+    "id": "mv25_cylindrical_volume_cylinder",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates",
+    "reference": "OpenStax Calculus Volume 3, Section 5.5, cylindrical and spherical coordinates",
+    "reason": "Cylinder radius 2 height 3: pi r^2 h=12pi via r dr dtheta dz.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "simplify(integrate(integrate(integrate(r,z,0,3),r,0,2),t,0,2*pi)-(12*pi))",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_cylindrical_integral_r_sq",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates",
+    "reference": "OpenStax Calculus Volume 3, Section 5.5, cylindrical and spherical coordinates",
+    "reason": "int r^2 dV, r<=1,0<=z<=2: 2pi*2*int_0^1 r^3 dr=pi.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "simplify(integrate(integrate(integrate(r^3,z,0,2),r,0,1),t,0,2*pi)-(pi))",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_spherical_volume_unit_ball",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates",
+    "reference": "OpenStax Calculus Volume 3, Section 5.5, cylindrical and spherical coordinates",
+    "reason": "Unit ball volume 4pi/3 via rho^2 sin(phi) d rho d theta d phi.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "simplify(integrate(integrate(integrate(r^2*sin(p),r,0,1),t,0,2*pi),p,0,pi)-(4*pi/3))",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_spherical_integral_rho_sq_ball",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates",
+    "reference": "OpenStax Calculus Volume 3, Section 5.5, cylindrical and spherical coordinates",
+    "reason": "int rho^2 dV over unit ball =4pi int_0^1 rho^4 d rho=4pi/5.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "simplify(integrate(integrate(integrate(r^4*sin(p),r,0,1),t,0,2*pi),p,0,pi)-(4*pi/5))",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_spherical_sector_volume",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates",
+    "reference": "OpenStax Calculus Volume 3, Section 5.5, cylindrical and spherical coordinates",
+    "reason": "Sector phi<=pi/3 of unit ball: 2pi(1-cos(pi/3))/3=pi/3.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "simplify(integrate(integrate(integrate(r^2*sin(p),r,0,1),t,0,2*pi),p,0,pi/3)-(pi/3))",
+    "exact": "0"
+  },
+  {
+    "id": "mv25_jacobian_polar_at_r3",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 5.7, change of variables and Jacobian",
+    "reason": "Polar Jacobian determinant equals r, hence 3 at r=3.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(r*cos(t),r)*diff(r*sin(t),t)-diff(r*cos(t),t)*diff(r*sin(t),r),r=3,t=0)",
+    "exact": "3"
+  },
+  {
+    "id": "mv25_jacobian_cylindrical_at_r2",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 5.7, change of variables and Jacobian",
+    "reason": "Cylindrical Jacobian determinant equals r, hence 2 at r=2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(r*cos(t),r)*(diff(r*sin(t),t)*diff(z,z)-diff(r*sin(t),z)*diff(z,t))-diff(r*cos(t),t)*(diff(r*sin(t),r)*diff(z,z)-diff(r*sin(t),z)*diff(z,r))+diff(r*cos(t),z)*(diff(r*sin(t),r)*diff(z,t)-diff(r*sin(t),t)*diff(z,r)),r=2,t=0,z=1)",
+    "exact": "2"
+  },
+  {
+    "id": "mv25_jacobian_spherical_equator",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 5.7, change of variables and Jacobian",
+    "reason": "Spherical Jacobian rho^2 sin(phi); at rho=2,phi=pi/2 it is 4.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "subst(diff(r*sin(p)*cos(t),r)*(diff(r*sin(p)*sin(t),p)*diff(r*cos(p),t)-diff(r*sin(p)*sin(t),t)*diff(r*cos(p),p))-diff(r*sin(p)*cos(t),p)*(diff(r*sin(p)*sin(t),r)*diff(r*cos(p),t)-diff(r*sin(p)*sin(t),t)*diff(r*cos(p),r))+diff(r*sin(p)*cos(t),t)*(diff(r*sin(p)*sin(t),r)*diff(r*cos(p),p)-diff(r*sin(p)*sin(t),p)*diff(r*cos(p),r)),r=2,p=pi/2,t=0)",
+    "exact": "4"
+  },
+  {
+    "id": "mv25_jacobian_linear_change_abs",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 5.7, change of variables and Jacobian",
+    "reason": "x=(u+v)/2,y=(u-v)/2 has Jacobian determinant -1/2; absolute value 1/2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "abs(diff((u+v)/2,u)*diff((u-v)/2,v)-diff((u+v)/2,v)*diff((u-v)/2,u))",
+    "exact": "1/2"
+  },
+  {
+    "id": "mv25_change_variables_area_parallelogram",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 5.7, change of variables and Jacobian",
+    "reason": "With |J|=1/2 over 0<=u,v<=2, area=(1/2)*4=2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(1/2,v,0,2),u,0,2)",
+    "exact": "2"
+  },
+  {
+    "id": "mv25_centroid_z_box_height2",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-6-calculating-centers-of-mass-and-moments-of-inertia",
+    "reference": "OpenStax Calculus Volume 3, Section 5.6, centers of mass and moments of inertia",
+    "reason": "Uniform box 0<=z<=2 (unit x,y) has zbar=1: moment 2 over volume 2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(integrate(z,z,0,2),y,0,1),x,0,1)/integrate(integrate(integrate(1,z,0,2),y,0,1),x,0,1)",
+    "exact": "1"
+  },
+  {
+    "id": "mv25_mass_density_x_unit_cube",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-6-calculating-centers-of-mass-and-moments-of-inertia",
+    "reference": "OpenStax Calculus Volume 3, Section 5.6, centers of mass and moments of inertia",
+    "reason": "Density rho=x over unit cube: mass=int_0^1 x dx=1/2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(integrate(x,z,0,1),y,0,1),x,0,1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "mv25_moment_y_sq_plus_z_sq_cube",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-6-calculating-centers-of-mass-and-moments-of-inertia",
+    "reference": "OpenStax Calculus Volume 3, Section 5.6, centers of mass and moments of inertia",
+    "reason": "int int int (y^2+z^2) over unit cube =1/3+1/3=2/3.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "integrate(integrate(integrate(y^2+z^2,z,0,1),y,0,1),x,0,1)",
+    "exact": "2/3"
+  },
+  {
+    "id": "mv25_spherical_point_radius",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates",
+    "reference": "OpenStax Calculus Volume 3, Section 5.5, cylindrical and spherical coordinates",
+    "reason": "Point with rho=2,phi=pi/3,theta=pi/4 has distance 2 from origin.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real, r: Real, u: Real, v: Real, p: Real",
+    "expr": "simplify(sqrt((2*sin(pi/3)*cos(pi/4))^2+(2*sin(pi/3)*sin(pi/4))^2+(2*cos(pi/3))^2))",
+    "exact": "2"
+  }
+]

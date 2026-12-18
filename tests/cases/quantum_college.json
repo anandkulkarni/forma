@@ -1,0 +1,616 @@
+[
+  {
+    "id": "q21_wien_peak_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.1",
+    "reason": "With the Wien constant scaled to 2.9 mm K, a 5800 K blackbody peaks at 2.9/5800 mm.",
+    "expr": "(29/10)/5800",
+    "exact": "1/2000"
+  },
+  {
+    "id": "q21_wien_temperature_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.1",
+    "reason": "Wien temperature is inverse to peak wavelength, so halving the peak from 1000 to 500 scaled units doubles temperature.",
+    "expr": "(2898/500)/(2898/1000)",
+    "exact": "2"
+  },
+  {
+    "id": "q21_stefan_temperature_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.4",
+    "reason": "At fixed area Stefan power scales as T^4; doubling 300 K to 600 K multiplies power by 16.",
+    "expr": "(600/300)^4",
+    "exact": "16"
+  },
+  {
+    "id": "q21_stefan_area_temperature",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.4",
+    "reason": "Tripling area and doubling temperature multiplies Stefan power by 3 times 2^4.",
+    "expr": "3*2^4",
+    "exact": "48"
+  },
+  {
+    "id": "q21_planck_oscillator_seventh",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.9",
+    "reason": "For n=7 and one quantum hf=3/10 eV, the Planck oscillator energy is 7 times 3/10 eV.",
+    "expr": "7*(3/10)",
+    "exact": "21/10"
+  },
+  {
+    "id": "q21_planck_level_spacing_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation",
+    "reference": "OpenStax University Physics Vol. 3, Eqs. 6.9-6.10",
+    "reason": "Adjacent Planck levels differ by hf; scaled h=4 and f=5/8 give 5/2 energy units.",
+    "expr": "4*(5/8)",
+    "exact": "5/2"
+  },
+  {
+    "id": "q21_planck_occupation_log_two",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.11",
+    "reason": "The Planck denominator factor is 1/(exp(x)-1); at x=log(2) it equals 1.",
+    "expr": "1/(exp(log(2))-1)",
+    "exact": "1"
+  },
+  {
+    "id": "q21_planck_spectrum_halving_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.11",
+    "reason": "Halving wavelength gives a lambda^-5 factor 32. If the exponent changes from log(3) to log(9), the denominator factor changes from 2 to 8, so the spectral-density ratio is 8.",
+    "expr": "32*(exp(log(3))-1)/(exp(log(9))-1)",
+    "exact": "8"
+  },
+  {
+    "id": "q21_photon_energy_310nm",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect",
+    "reference": "OpenStax University Physics Vol. 3, Eqs. 6.13 and 6.16",
+    "reason": "Using hc=1240 eV nm, a 310 nm photon has energy 1240/310 eV.",
+    "expr": "1240/310",
+    "exact": "4"
+  },
+  {
+    "id": "q21_photoelectric_max_kinetic",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.14",
+    "reason": "A 11/2 eV photon incident on a surface with work function 23/10 eV leaves maximum kinetic energy 11/2-23/10 eV.",
+    "expr": "11/2-23/10",
+    "exact": "16/5"
+  },
+  {
+    "id": "q21_photoelectric_work_function",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.14",
+    "reason": "A 248 nm photon has 5 eV; if Kmax=3/2 eV, the work function is 5-3/2 eV.",
+    "expr": "1240/248-3/2",
+    "exact": "7/2"
+  },
+  {
+    "id": "q21_photoelectric_cutoff_wavelength",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.16",
+    "reason": "For work function 31/10 eV, the cutoff wavelength is 1240 divided by 31/10 nm.",
+    "expr": "1240/(31/10)",
+    "exact": "400"
+  },
+  {
+    "id": "q21_photoelectric_threshold_frequency",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.15",
+    "reason": "Threshold frequency is phi/h; scaled phi=9/2 and h=3/4 give 6 frequency units.",
+    "expr": "(9/2)/(3/4)",
+    "exact": "6"
+  },
+  {
+    "id": "q21_compton_shift_sixty",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.30",
+    "reason": "At 60 degrees, 1-cos(theta)=1/2, so the shift is half the 2.43 pm electron Compton wavelength.",
+    "expr": "simplify((243/100)*(1-cos(pi/3)))",
+    "exact": "243/200"
+  },
+  {
+    "id": "q21_compton_scattered_wavelength_120",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.30",
+    "reason": "At 120 degrees the shift is 3/2 times 2.43 pm; adding it to an incident 50 pm wavelength gives the scattered wavelength.",
+    "expr": "simplify(50+(243/100)*(1-cos(2*pi/3)))",
+    "exact": "10729/200"
+  },
+  {
+    "id": "q21_de_broglie_momentum_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-5-de-broglies-matter-waves",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.54",
+    "reason": "The de Broglie wavelength is h/p; scaled h=6 and p=4 give 3/2 length units.",
+    "expr": "6/4",
+    "exact": "3/2"
+  },
+  {
+    "id": "q21_de_broglie_kinetic_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-5-de-broglies-matter-waves",
+    "reference": "OpenStax University Physics Vol. 3, Eqs. 6.54 and 6.61",
+    "reason": "For m=2 and K=9, p=sqrt(2mK)=6; scaled h=12 then gives wavelength 2.",
+    "expr": "12/sqrt(2*2*9)",
+    "exact": "2"
+  },
+  {
+    "id": "q21_de_broglie_relativistic_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-5-de-broglies-matter-waves",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.58",
+    "reason": "With scaled hc=120, K=2, and rest energy 8, the relativistic denominator sqrt(K(K+2E0)) is 6, giving wavelength 20.",
+    "expr": "120/sqrt(2*(2+16))",
+    "exact": "20"
+  },
+  {
+    "id": "q21_matter_wave_number",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-5-de-broglies-matter-waves",
+    "reference": "OpenStax University Physics Vol. 3, Eqs. 6.55-6.56",
+    "reason": "For wavelength 4, k=2pi/lambda=pi/2; the residual from pi/2 is zero.",
+    "expr": "simplify(2*pi/4-pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "q21_matter_angular_frequency",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-5-de-broglies-matter-waves",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.55",
+    "reason": "Energy E=hbar omega; scaled E=7 and hbar=2 give omega=7/2.",
+    "expr": "7/2",
+    "exact": "7/2"
+  },
+  {
+    "id": "q21_complex_amplitude_density",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-1-wave-functions",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.5",
+    "reason": "The Born density is amplitude times its conjugate; |(3+4i)/5|^2=(9+16)/25=1.",
+    "expr": "simplify(abs((3+4*im)/5)^2)",
+    "exact": "1"
+  },
+  {
+    "id": "q21_electron_diffraction_wavelength",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-5-de-broglies-matter-waves",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 6.5, Davisson-Germer condition",
+    "reason": "First-order surface diffraction obeys lambda=a sin(phi); scaled a=5 and sin(phi)=3/5 give lambda=3.",
+    "expr": "5*(3/5)",
+    "exact": "3"
+  },
+  {
+    "id": "q21_uncertainty_min_momentum",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-2-the-heisenberg-uncertainty-principle",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.15",
+    "reason": "The minimum momentum uncertainty is hbar/(2 Delta x); scaled hbar=2 and Delta x=4 give 1/4.",
+    "expr": "2/(2*4)",
+    "exact": "1/4"
+  },
+  {
+    "id": "q21_uncertainty_product_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-2-the-heisenberg-uncertainty-principle",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.15",
+    "reason": "With Delta x=2, Delta p=3, and scaled hbar=4, the product 6 is three times the minimum hbar/2=2.",
+    "expr": "(2*3)/(4/2)",
+    "exact": "3"
+  },
+  {
+    "id": "q21_energy_time_min_energy",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-2-the-heisenberg-uncertainty-principle",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.16",
+    "reason": "The minimum energy width is hbar/(2 Delta t); scaled hbar=6 and Delta t=3 give 1.",
+    "expr": "6/(2*3)",
+    "exact": "1"
+  },
+  {
+    "id": "q21_spectral_frequency_width",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-2-the-heisenberg-uncertainty-principle",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.16 and Example 7.7",
+    "reason": "The frequency width estimate is 1/(4 pi Delta t); for scaled Delta t=2 this is 1/(8pi). The target is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(1/(4*pi*2), digits: 16)",
+    "approx": 0.039788735772974,
+    "atol": 1e-14
+  },
+  {
+    "id": "q21_linear_wavefunction_norm_square",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-1-wave-functions",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.4",
+    "reason": "For psi=A x on [0,2], normalization requires A^2 times integral x^2 dx=1, so A^2 is the reciprocal of that integral.",
+    "setup": "symbol x: Real",
+    "expr": "1/integrate(x^2, x, 0, 2)",
+    "exact": "3/8"
+  },
+  {
+    "id": "q21_linear_wavefunction_probability",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-1-wave-functions",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.3",
+    "reason": "The normalized density for psi=sqrt(3/8)x integrated from x=1 to x=2 is 7/8.",
+    "setup": "symbol x: Real",
+    "expr": "integrate((sqrt(3/8)*x)^2, x, 1, 2)",
+    "exact": "7/8"
+  },
+  {
+    "id": "q21_linear_wavefunction_mean",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-1-wave-functions",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.7",
+    "reason": "For psi=sqrt(3/8)x on [0,2], the position expectation integral gives 3/2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x*(sqrt(3/8)*x)^2, x, 0, 2)",
+    "exact": "3/2"
+  },
+  {
+    "id": "q21_linear_wavefunction_variance",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-1-wave-functions",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.7",
+    "reason": "For psi=sqrt(3/8)x on [0,2], <x^2>=12/5 and <x>=3/2, so the variance is 12/5-9/4.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^2*(sqrt(3/8)*x)^2, x, 0, 2)-(3/2)^2",
+    "exact": "3/20"
+  },
+  {
+    "id": "q21_box_third_energy_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.45",
+    "reason": "Box energies are n^2 E1; for n=3 and scaled E1=2, E3=18.",
+    "expr": "3^2*2",
+    "exact": "18"
+  },
+  {
+    "id": "q21_box_fourth_spacing_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.46",
+    "reason": "The n=3 to n=4 spacing is (2n+1)E1=7E1; scaled E1=3 gives 21.",
+    "expr": "(4^2-3^2)*3",
+    "exact": "21"
+  },
+  {
+    "id": "q21_box_width_halving_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.41",
+    "reason": "Box energy scales as 1/L^2, so halving L multiplies the energy by 4.",
+    "expr": "(1/(1/2)^2)/(1/1^2)",
+    "exact": "4"
+  },
+  {
+    "id": "q21_box_density_maximum_l8",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.50",
+    "reason": "The maximum box probability density is 2/L; for L=8 it is 1/4 per length unit.",
+    "expr": "2/8",
+    "exact": "1/4"
+  },
+  {
+    "id": "q21_box_second_middle_probability",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box",
+    "reference": "OpenStax University Physics Vol. 3, Eqs. 7.43 and 7.50",
+    "reason": "For L=1 and n=2, integrating density 2 sin^2(2 pi x) over the middle half gives 1/2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(2*sin(2*pi*x)^2, x, 1/4, 3/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "q21_box_ground_first_quarter_probability",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box",
+    "reference": "OpenStax University Physics Vol. 3, Eqs. 7.43 and 7.50",
+    "reason": "For L=1 and n=1, integrating 2 sin^2(pi x) from 0 to 1/4 gives 1/4-1/(2pi). The target is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(1/4-1/(2*pi), digits: 16)",
+    "approx": 0.090845056908105,
+    "atol": 1e-14
+  },
+  {
+    "id": "q21_box_mean_position_l6",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.47",
+    "reason": "For L=6 the normalized density is (1/3)sin^2(pi x/6); its first moment over the box is L/2=3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x*(1/3)*sin(pi*x/6)^2, x, 0, 6)",
+    "exact": "3"
+  },
+  {
+    "id": "q21_barrier_exact_transmission_half_height",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.80",
+    "reason": "At E/U0=1/2 the gamma term vanishes. With beta L=log(2), cosh(beta L)=5/4, so exact transmission is 16/25.",
+    "expr": "1/(((exp(log(2))+exp(-log(2)))/2)^2)",
+    "exact": "16/25"
+  },
+  {
+    "id": "q21_box_first_second_orthogonality",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.43",
+    "reason": "The L=1 first and second box states have overlap integral 2 integral sin(pi x)sin(2pi x) dx, which vanishes.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(2*sin(pi*x)*sin(2*pi*x), x, 0, 1)",
+    "exact": "0"
+  },
+  {
+    "id": "q21_oscillator_sixth_level_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-5-the-quantum-harmonic-oscillator",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.56",
+    "reason": "For n=5 and scaled hbar omega=3/2, E=(5+1/2)(3/2)=33/4.",
+    "expr": "(5+1/2)*(3/2)",
+    "exact": "33/4"
+  },
+  {
+    "id": "q21_oscillator_four_step_transition",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-5-the-quantum-harmonic-oscillator",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.58",
+    "reason": "Adjacent oscillator levels differ by hbar omega, so n=6 to n=2 releases four quanta; scaled hbar omega=5/4 gives 5.",
+    "expr": "(6-2)*(5/4)",
+    "exact": "5"
+  },
+  {
+    "id": "q21_oscillator_turning_radius_square",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-5-the-quantum-harmonic-oscillator",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.56 and Example 7.10",
+    "reason": "The squared turning amplitude is (2n+1)hbar/(m omega); n=4, hbar=2, m=3, and omega=2 give 3.",
+    "expr": "(2*4+1)*2/(3*2)",
+    "exact": "3"
+  },
+  {
+    "id": "q21_oscillator_hermite_third_half",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-5-the-quantum-harmonic-oscillator",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.57",
+    "reason": "The third Hermite polynomial is 8y^3-12y; at y=1/2 it equals 1-6=-5.",
+    "expr": "8*(1/2)^3-12*(1/2)",
+    "exact": "-5"
+  },
+  {
+    "id": "q21_tunneling_decay_constant_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.73",
+    "reason": "Beta=sqrt(2m(U0-E))/hbar; scaled m=2, U0-E=9, and hbar=2 give beta=3.",
+    "expr": "sqrt(2*2*9)/2",
+    "exact": "3"
+  },
+  {
+    "id": "q21_tunneling_approx_quarter_height",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 7.81",
+    "reason": "For E/U0=1/4 and beta L=1, the wide-barrier estimate is 16(1/4)(3/4)e^-2=3e^-2. The target is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(16*(1/4)*(3/4)*exp(-2), digits: 16)",
+    "approx": 0.406005849709838,
+    "atol": 1e-14
+  },
+  {
+    "id": "q21_bohr_radius_helium_n3",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.51",
+    "reason": "For hydrogen-like Z=2 and n=3, r=a0 n^2/Z; with a0 scaled to 1 this is 9/2.",
+    "expr": "3^2/2",
+    "exact": "9/2"
+  },
+  {
+    "id": "q21_bohr_speed_ratio_third",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.37",
+    "reason": "Bohr speed scales as 1/n, so v3/v1=1/3.",
+    "expr": "(1/3)/(1/1)",
+    "exact": "1/3"
+  },
+  {
+    "id": "q21_bohr_kinetic_n2",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.41",
+    "reason": "Kinetic energy is +E0/n^2; with E0=68/5 eV and n=2 it is 17/5 eV.",
+    "expr": "(68/5)/2^2",
+    "exact": "17/5"
+  },
+  {
+    "id": "q21_bohr_potential_n2",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.42",
+    "reason": "Potential energy is -2E0/n^2; with E0=68/5 eV and n=2 it is -34/5 eV.",
+    "expr": "-2*(68/5)/2^2",
+    "exact": "-34/5"
+  },
+  {
+    "id": "q21_hydrogenlike_energy_z2_n2",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.52",
+    "reason": "For Z=2 and n=2, E=-Z^2 E0/n^2=-E0=-68/5 eV.",
+    "expr": "-(2^2)*(68/5)/2^2",
+    "exact": "-68/5"
+  },
+  {
+    "id": "q21_hydrogen_transition_five_three",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.48",
+    "reason": "Emission from n=5 to m=3 carries E0(1/9-1/25); with E0=68/5 eV this is 1088/1125 eV.",
+    "expr": "(68/5)*(1/3^2-1/5^2)",
+    "exact": "1088/1125"
+  },
+  {
+    "id": "q21_rydberg_wavenumber_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.32",
+    "reason": "The Rydberg wavenumber is R(1/nf^2-1/ni^2); scaled R=36, nf=2, and ni=4 give 27/4.",
+    "expr": "36*(1/2^2-1/4^2)",
+    "exact": "27/4"
+  },
+  {
+    "id": "q21_balmer_wavelength_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.31",
+    "reason": "Balmer wavelength is inverse to 1/4-1/n^2, so lambda_4/lambda_3=(1/4-1/9)/(1/4-1/16)=20/27.",
+    "expr": "(1/2^2-1/3^2)/(1/2^2-1/4^2)",
+    "exact": "20/27"
+  },
+  {
+    "id": "q21_paschen_series_limit_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 6.32",
+    "reason": "At the Paschen limit ni is infinite and nf=3; scaled R=18 gives wavelength 1/(18/9)=1/2.",
+    "expr": "1/(18*(1/3^2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "q21_hydrogen_spatial_degeneracy_n4",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 8.1 and Example 8.1",
+    "reason": "For n=4, l=0,1,2,3 contribute 2l+1 spatial states each; the sum is 16.",
+    "expr": "sum(l in 0..3, 2*l+1)",
+    "exact": "16"
+  },
+  {
+    "id": "q21_orbital_angular_momentum_square_l3",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 8.4",
+    "reason": "L^2=l(l+1)hbar^2; for l=3 and scaled hbar=1, L^2=12.",
+    "expr": "3*(3+1)*1^2",
+    "exact": "12"
+  },
+  {
+    "id": "q21_orbital_lz_max_l3",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 8.5",
+    "reason": "The largest Lz is l hbar; for l=3 and scaled hbar=2 it is 6.",
+    "expr": "3*2",
+    "exact": "6"
+  },
+  {
+    "id": "q21_orbital_angle_cosine_l2_m1",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 8.8",
+    "reason": "For l=2 and m=1, cos(theta)=m/sqrt(l(l+1))=1/sqrt(6). The target is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(1/sqrt(2*(2+1)), digits: 16)",
+    "approx": 0.408248290463863,
+    "atol": 1e-14
+  },
+  {
+    "id": "q21_hydrogen_radial_probability_peak",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Table 8.1",
+    "reason": "Ground-state radial probability is proportional to r^2 exp(-2r/a0). With a0=3, its derivative at r=3 is zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(subst(diff(x^2*exp(-2*x/3), x), x=3))",
+    "exact": "0"
+  },
+  {
+    "id": "q21_hydrogen_ground_inside_bohr_radius",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom",
+    "reference": "OpenStax University Physics Vol. 3, Table 8.1",
+    "reason": "Integrating the ground-state radial probability to r=a0 gives 1-5e^-2. The target is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(1-5*exp(-2), digits: 16)",
+    "approx": 0.323323583816936,
+    "atol": 1e-14
+  },
+  {
+    "id": "q21_spin_magnitude_square_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-3-electron-spin",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 8.26",
+    "reason": "S^2=s(s+1)hbar^2; for s=1/2 and scaled hbar=2, S^2=3.",
+    "expr": "(1/2)*(3/2)*2^2",
+    "exact": "3"
+  },
+  {
+    "id": "q21_spin_z_up_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-3-electron-spin",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 8.27",
+    "reason": "Spin-up Sz=ms hbar with ms=1/2; scaled hbar=3 gives 3/2.",
+    "expr": "(1/2)*3",
+    "exact": "3/2"
+  },
+  {
+    "id": "q21_orbital_magnetic_moment_l2",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-2-orbital-magnetic-dipole-moment-of-the-electron",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 8.20",
+    "reason": "Orbital moment magnitude is mu_B sqrt(l(l+1)); for l=2 and scaled mu_B=2 it is 2sqrt(6). The target is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(2*sqrt(2*(2+1)), digits: 16)",
+    "approx": 4.898979485566356,
+    "atol": 1e-14
+  },
+  {
+    "id": "q21_orbital_magnetic_z_m_minus2",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-2-orbital-magnetic-dipole-moment-of-the-electron",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 8.21",
+    "reason": "Orbital mu_z=-mu_B m; scaled mu_B=3 and m=-2 give +6.",
+    "expr": "-3*(-2)",
+    "exact": "6"
+  },
+  {
+    "id": "q21_zeeman_energy_m2",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-2-orbital-magnetic-dipole-moment-of-the-electron",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 8.24",
+    "reason": "Zeeman energy is m mu_B B; m=2, scaled mu_B=1/2, and B=4 give 4.",
+    "expr": "2*(1/2)*4",
+    "exact": "4"
+  },
+  {
+    "id": "q21_zeeman_adjacent_splitting",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-2-orbital-magnetic-dipole-moment-of-the-electron",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 8.24",
+    "reason": "Adjacent m levels differ by mu_B B; scaled mu_B=3/10 and B=5 give 3/2.",
+    "expr": "(3/10)*5",
+    "exact": "3/2"
+  },
+  {
+    "id": "q21_spin_magnetic_z_down",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-3-electron-spin",
+    "reference": "OpenStax University Physics Vol. 3, Eqs. 8.32-8.33",
+    "reason": "Spin mu_z=-2 mu_B ms; scaled mu_B=4 and ms=-1/2 give +4.",
+    "expr": "-2*4*(-1/2)",
+    "exact": "4"
+  },
+  {
+    "id": "q21_spin_flip_energy",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-3-electron-spin",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 8.3, Electron Spin and Radiation example",
+    "reason": "The spin-state splitting is 2 mu_B B; scaled mu_B=3/5 and B=5/2 give 3.",
+    "expr": "2*(3/5)*(5/2)",
+    "exact": "3"
+  },
+  {
+    "id": "q21_f_subshell_capacity",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-4-the-exclusion-principle-and-the-periodic-table",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 8.35",
+    "reason": "An f subshell has l=3, so its capacity is 2(2l+1)=14 electrons.",
+    "expr": "2*(2*3+1)",
+    "exact": "14"
+  },
+  {
+    "id": "q21_stern_gerlach_bands_spin_three_halves",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-3-electron-spin",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 8.28 and Stern-Gerlach discussion",
+    "reason": "A spin-s particle has 2s+1 projections; s=3/2 would give four Stern-Gerlach bands.",
+    "expr": "2*(3/2)+1",
+    "exact": "4"
+  },
+  {
+    "id": "q21_hydrogen_spin_degeneracy_n3",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-4-the-exclusion-principle-and-the-periodic-table",
+    "reference": "OpenStax University Physics Vol. 3, Table 8.5",
+    "reason": "For n=3, summing two spin states over l=0,1,2 gives 2(1+3+5)=18 electron states.",
+    "expr": "sum(l in 0..2, 2*(2*l+1))",
+    "exact": "18"
+  },
+  {
+    "id": "q21_selection_rule_d_to_p",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-5-atomic-spectra-and-x-rays",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 8.37",
+    "reason": "A d-to-p transition changes l from 2 to 1, so |Delta l|=1 and the electric-dipole selection rule is satisfied.",
+    "expr": "abs(1-2)",
+    "exact": "1"
+  },
+  {
+    "id": "q21_moseley_kalpha_copper_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-5-atomic-spectra-and-x-rays",
+    "reference": "OpenStax University Physics Vol. 3, Eq. 8.39",
+    "reason": "Moseley estimate for copper Z=29 is (Z-1)^2(10.2 eV)=28^2(51/5) eV.",
+    "expr": "(29-1)^2*(51/5)",
+    "exact": "39984/5"
+  },
+  {
+    "id": "q21_kbeta_kalpha_energy_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-5-atomic-spectra-and-x-rays",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 8.5, X-rays",
+    "reason": "Hydrogenic K-beta and K-alpha energies scale as 1-1/9 and 1-1/4, whose ratio is 32/27.",
+    "expr": "(1-1/3^2)/(1-1/2^2)",
+    "exact": "32/27"
+  },
+  {
+    "id": "q21_xray_cutoff_wavelength",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/8-5-atomic-spectra-and-x-rays",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 8.5, X-rays",
+    "reason": "At cutoff an electron converts all kinetic energy to one photon, lambda=hc/K; hc=1240 eV nm and K=12400 eV give 1/10 nm.",
+    "expr": "1240/12400",
+    "exact": "1/10"
+  }
+]

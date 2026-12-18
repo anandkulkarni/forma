@@ -1,0 +1,643 @@
+[
+  {
+    "id": "meas_interval_length",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 6, Lebesgue measure on R",
+    "reason": "Lebesgue measure of [2,5] is its length 5-2=3, computed as integral of 1.",
+    "expr": "integrate(1, x, 2, 5)",
+    "setup": "symbol x: Real",
+    "exact": "3"
+  },
+  {
+    "id": "meas_disjoint_union_measure",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 1, positive measures",
+    "reason": "Disjoint [0,1/4] and [3/4,1] have measures adding: 1/4+1/4=1/2.",
+    "expr": "(1/4-0)+(1-3/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "meas_complement_measure",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 1, positive measures",
+    "reason": "Complement of [1/4,3/4] in [0,1] has measure 1-(3/4-1/4)=1/2.",
+    "expr": "1-(3/4-1/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "meas_cantor_removed_three_stages",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 6, Lebesgue measure",
+    "reason": "Cantor construction removes 1/3+2/9+4/27=19/27 in first three stages.",
+    "expr": "sum(k in 1..3, 2^(k-1)/3^k)",
+    "exact": "19/27"
+  },
+  {
+    "id": "meas_cantor_remaining_three_stages",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 6, Lebesgue measure",
+    "reason": "After three stages (2/3)^3=8/27 of [0,1] remains.",
+    "expr": "(2/3)^3",
+    "exact": "8/27"
+  },
+  {
+    "id": "meas_cantor_removed_total_limit",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 6, Lebesgue measure",
+    "reason": "Total removed is geometric series (1/3)/(1-2/3)=1, so Cantor set has measure zero.",
+    "expr": "limit((1/3)*(1-(2/3)^(1/x))/(1-2/3), x, 0, side: \"right\")",
+    "setup": "symbol x: Real",
+    "exact": "1"
+  },
+  {
+    "id": "meas_rational_cover_outer_measure",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 5, sets of measure zero",
+    "reason": "Covering rationals by intervals of length 2^-(k+2), k=1..4, totals 15/64<1/4; tail bound gives outer measure zero.",
+    "expr": "sum(k in 1..4, (1/2)^(k+2))",
+    "exact": "15/64"
+  },
+  {
+    "id": "meas_counting_measure_four_points",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 1, positive measures",
+    "reason": "Counting measure of a four-point set is 4.",
+    "expr": "1+1+1+1",
+    "exact": "4"
+  },
+  {
+    "id": "meas_dirac_mass_at_point",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 1, positive measures",
+    "reason": "Dirac mass at 0 assigns 1 to a set containing 0 and 0 to its complement; difference is 1.",
+    "expr": "1-0",
+    "exact": "1"
+  },
+  {
+    "id": "meas_probability_uniform_interval",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 1, positive measures",
+    "reason": "Uniform probability on [0,4] of [1,3] is length ratio 2/4=1/2.",
+    "expr": "(3-1)/(4-0)",
+    "exact": "1/2"
+  },
+  {
+    "id": "meas_rectangle_area_measure",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 6, measure of rectangles",
+    "reason": "Rectangle [0,2]x[0,3] has product measure 2*3=6.",
+    "expr": "integrate(integrate(1, y, 0, 3), x, 0, 2)",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "exact": "6"
+  },
+  {
+    "id": "meas_triangle_area_measure",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 6, Lebesgue measure on R^n",
+    "reason": "Right triangle legs 2,2 has area integral_0^2 (2-x) dx=2.",
+    "expr": "integrate(2-x, x, 0, 2)",
+    "setup": "symbol x: Real",
+    "exact": "2"
+  },
+  {
+    "id": "meas_annulus_area_over_pi",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 6, Lebesgue measure on R^n",
+    "reason": "Annulus radii 1,2 area is pi(4-1)=3pi; divided by pi is 3.",
+    "expr": "simplify((pi*2^2-pi*1^2)/pi)",
+    "exact": "3"
+  },
+  {
+    "id": "meas_inclusion_exclusion_measure",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 1, positive measures",
+    "reason": "m(A union B)=m(A)+m(B)-m(A cap B)=3/4+1/2-1/4=1.",
+    "expr": "3/4+1/2-1/4",
+    "exact": "1"
+  },
+  {
+    "id": "meas_subadditivity_two_intervals",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 6, outer measure",
+    "reason": "Outer measure is subadditive: lengths 1/3 and 1/6 cover with total 1/2.",
+    "expr": "1/3+1/6",
+    "exact": "1/2"
+  },
+  {
+    "id": "meas_simple_function_two_values",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 2, simple functions",
+    "reason": "Simple f=2 on measure 1/4 set, 5 on measure 3/4 set: integral 2/4+15/4=17/4.",
+    "expr": "2*(1/4)+5*(3/4)",
+    "exact": "17/4"
+  },
+  {
+    "id": "meas_simple_function_three_values",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 2, simple functions",
+    "reason": "Values 1,2,3 on sets of measure 1/2,1/3,1/6: 1/2+2/3+1/2=5/3.",
+    "expr": "1*(1/2)+2*(1/3)+3*(1/6)",
+    "exact": "5/3"
+  },
+  {
+    "id": "meas_indicator_integral",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 2, Lebesgue integral",
+    "reason": "Integral of indicator of [1/4,3/4] equals its measure 1/2.",
+    "expr": "integrate(1, x, 1/4, 3/4)",
+    "setup": "symbol x: Real",
+    "exact": "1/2"
+  },
+  {
+    "id": "meas_step_function_integral",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 2, simple functions",
+    "reason": "Step 3 on [0,1/2], -1 on [1/2,1]: integral 3/2-1/2=1.",
+    "expr": "integrate(3, x, 0, 1/2)+integrate(-1, x, 1/2, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1"
+  },
+  {
+    "id": "meas_lebesgue_x_squared",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 3, Lebesgue vs Riemann",
+    "reason": "Continuous x^2 on [0,1]: Lebesgue integral equals Riemann 1/3.",
+    "expr": "integrate(x^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/3"
+  },
+  {
+    "id": "meas_lebesgue_abs_value",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 3, elementary properties",
+    "reason": "Integral of |x| on [-1,1] is two triangles of area 1/2: total 1.",
+    "expr": "integrate(-x, x, -1, 0)+integrate(x, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1"
+  },
+  {
+    "id": "meas_lebesgue_sqrt_endpoint",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 3, elementary properties",
+    "reason": "1/sqrt(x) is Lebesgue integrable on [0,1] with integral 2 despite singularity.",
+    "expr": "integrate(1/sqrt(x), x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "2"
+  },
+  {
+    "id": "meas_lebesgue_exp_decay",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 3, elementary properties",
+    "reason": "Integral_0^1 e^-x dx = 1-e^-1; identity form simplifies to zero.",
+    "expr": "simplify(integrate(exp(-x), x, 0, 1)-(1-exp(-1)))",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "meas_lebesgue_log_integrable",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 3, elementary properties",
+    "reason": "-log x integrable on [0,1]: integral [x-x log x] gives 1.",
+    "expr": "integrate(-log(x), x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1"
+  },
+  {
+    "id": "meas_positive_negative_parts",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 2, Lebesgue integral",
+    "reason": "f=x on [-1,2]: positive part integral 2, negative part 1/2, difference 3/2.",
+    "expr": "integrate(x, x, 0, 2)+integrate(x, x, -1, 0)",
+    "setup": "symbol x: Real",
+    "exact": "3/2"
+  },
+  {
+    "id": "meas_integral_over_null_set",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 5, sets of measure zero",
+    "reason": "Changing integrand on null set does not change integral: integral of x over [0,1] is 1/2 regardless of value at a point.",
+    "expr": "integrate(x, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/2"
+  },
+  {
+    "id": "meas_dirichlet_function_integral",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 3, Riemann criterion",
+    "reason": "Dirichlet function is 0 a.e. (rationals null), so Lebesgue integral over [0,1] is 0; encoded as integral of a.e. representative 0.",
+    "expr": "integrate(0, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "meas_integral_linearity",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 3, elementary properties",
+    "reason": "Linearity: integral (2x+3) on [0,1] =2*(1/2)+3=4.",
+    "expr": "integrate(2*x+3, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "4"
+  },
+  {
+    "id": "meas_integral_monotonicity_gap",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 3, elementary properties",
+    "reason": "x<=x^2+1/4 gap integral on [0,1] is integral (x-1/2)^2=1/12.",
+    "expr": "integrate((x-1/2)^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/12"
+  },
+  {
+    "id": "meas_integral_counting_measure",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 2, Lebesgue integral",
+    "reason": "Integral wrt counting measure is sum: 1+4+9=14 for squares at three points.",
+    "expr": "sum(k in 1..3, k^2)",
+    "exact": "14"
+  },
+  {
+    "id": "meas_mct_geometric_partial",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 4, monotone convergence",
+    "reason": "Partial sums of 2^-k, k=1..4, increase to 15/16 toward limit 1.",
+    "expr": "sum(k in 1..4, (1/2)^k)",
+    "exact": "15/16"
+  },
+  {
+    "id": "meas_mct_geometric_limit",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 4, monotone convergence",
+    "reason": "MCT: integral of increasing partial sums tends to sum 2^-k=1.",
+    "expr": "limit(1-(1/2)^(1/x), x, 0, side: \"right\")",
+    "setup": "symbol x: Real",
+    "exact": "1"
+  },
+  {
+    "id": "meas_mct_indicator_expanding",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 4, monotone convergence",
+    "reason": "Indicators of [0,1-1/n] integrals 1-1/n; at n=8 value 7/8, limit measure 1.",
+    "expr": "1-1/8",
+    "exact": "7/8"
+  },
+  {
+    "id": "meas_fatou_escaping_bump",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 4, Fatou lemma",
+    "reason": "Bump indicator of [n,n+1] integral 1 each n but pointwise limit 0: Fatou gap 1-0=1, strict.",
+    "expr": "1-0",
+    "exact": "1"
+  },
+  {
+    "id": "meas_fatou_typewriter_partial",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 4, Fatou lemma",
+    "reason": "Typewriter sequence integrals 1/2^k at stage k=3 give 1/8 while liminf integral bound is 0.",
+    "expr": "(1/2)^3",
+    "exact": "1/8"
+  },
+  {
+    "id": "meas_dct_rational_integrand",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 5, dominated convergence",
+    "reason": "Integral_0^1 x/(x+1/n) dominated by 1; at n=1 integral=1-log2, limit 1. Identity check.",
+    "expr": "simplify(integrate(x/(x+1), x, 0, 1)-(1-log(2)))",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "meas_dct_exp_scaled_limit",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 5, dominated convergence",
+    "reason": "n log(1+x/n) -> x; at x=2 limit expression 2*log(2) form: limit t^-1 log(1+2t)=2 as t->0.",
+    "expr": "limit(log(1+2*x)/x, x, 0, side: \"right\")",
+    "setup": "symbol x: Real",
+    "exact": "2"
+  },
+  {
+    "id": "meas_dct_sin_over_n",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 5, dominated convergence",
+    "reason": "Integral_0^pi sin(x)/n ->0; at n=2 integral is 2/2=1.",
+    "expr": "integrate(sin(x)/2, x, 0, pi)",
+    "setup": "symbol x: Real",
+    "exact": "1"
+  },
+  {
+    "id": "meas_bounded_convergence_step",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 12, integral convergence",
+    "reason": "Bounded f_n=1 on [0,1/2+1/(2n)]; n=2 integral 3/4, limit 1/2.",
+    "expr": "1/2+1/4",
+    "exact": "3/4"
+  },
+  {
+    "id": "meas_convergence_in_measure_bound",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 13, convergence in measure",
+    "reason": "Chebyshev: m(|f|>1/2)<= integral|f|/(1/2); integral 1/8 gives bound 1/4.",
+    "expr": "(1/8)/(1/2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "meas_egorov_exceptional_set",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 13, Egoroff theorem",
+    "reason": "Removing exceptional set of measure 1/16 from [0,1] leaves 15/16 where convergence is uniform.",
+    "expr": "1-1/16",
+    "exact": "15/16"
+  },
+  {
+    "id": "meas_l1_convergence_triangle",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 12, convergence a.e.",
+    "reason": "L1 distance between x and x+1/8 on [0,1] is 1/8.",
+    "expr": "integrate(1/8, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/8"
+  },
+  {
+    "id": "meas_series_integral_interchange",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 4, summation and integration",
+    "reason": "Tonelli interchange: sum over k=0..3 of integral_0^1 x^k dx =1+1/2+1/3+1/4=25/12.",
+    "expr": "sum(k in 0..3, 1/(k+1))",
+    "exact": "25/12"
+  },
+  {
+    "id": "meas_dominated_tail_bound",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 5, dominated convergence",
+    "reason": "Tail integral of e^-x beyond log 4 is e^-log4=1/4, dominating tail control.",
+    "expr": "simplify(exp(-log(4)))",
+    "exact": "1/4"
+  },
+  {
+    "id": "meas_mct_power_partial",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 4, monotone convergence",
+    "reason": "Integrals of x^n on [0,1] are 1/(n+1); n=3 gives 1/4 decreasing to integral of a.e. limit 0 (reverse monotone/dominated).",
+    "expr": "integrate(x^3, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/4"
+  },
+  {
+    "id": "meas_lp_l1_norm_x",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 15, Lp spaces",
+    "reason": "||x||_1 on [0,1]=1/2.",
+    "expr": "integrate(x, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/2"
+  },
+  {
+    "id": "meas_lp_l2_norm_squared_x",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 15, Lp spaces",
+    "reason": "||x||_2^2=integral x^2=1/3, so norm 1/sqrt3.",
+    "expr": "integrate(x^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/3"
+  },
+  {
+    "id": "meas_lp_l3_norm_cubed_x",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 15, Lp spaces",
+    "reason": "||x||_3^3=integral x^3=1/4.",
+    "expr": "integrate(x^3, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/4"
+  },
+  {
+    "id": "meas_lp_l4_norm_fourth_x",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 15, Lp spaces",
+    "reason": "||x||_4^4=integral x^4=1/5.",
+    "expr": "integrate(x^4, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/5"
+  },
+  {
+    "id": "meas_lp_linf_norm_x",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 15, Lp spaces",
+    "reason": "Essential supremum of x on [0,1] is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "meas_lp_norm_constant",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 15, Lp spaces",
+    "reason": "||3||_2 on [0,4]: sqrt(9*4)=6; squared norm 36.",
+    "expr": "integrate(9, x, 0, 4)",
+    "setup": "symbol x: Real",
+    "exact": "36"
+  },
+  {
+    "id": "meas_lp_holder_equality_case",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 14, Holder inequality",
+    "reason": "Holder p=q=2, f=g=x: integral x^2=1/3 equals ||x||_2^2, equality case; gap 0.",
+    "expr": "integrate(x^2, x, 0, 1)-1/3",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "meas_lp_holder_gap",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 14, Holder inequality",
+    "reason": "f=1,g=x on [0,1]: integral=1/2, Holder bound 1/sqrt3; squared bound minus squared integral=1/3-1/4=1/12.",
+    "expr": "1/3-(1/2)^2",
+    "exact": "1/12"
+  },
+  {
+    "id": "meas_lp_minkowski_equality",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 14, Minkowski inequality",
+    "reason": "f=g=x: ||f+g||_1=1 equals ||f||_1+||g||_1=1; gap 0.",
+    "expr": "integrate(2*x, x, 0, 1)-1",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "meas_lp_minkowski_gap_l2",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 14, Minkowski inequality",
+    "reason": "f=1,g=x: ||f+g||_2^2=integral(1+x)^2=7/3.",
+    "expr": "integrate((1+x)^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "7/3"
+  },
+  {
+    "id": "meas_lp_conjugate_exponent",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 14, Holder inequality",
+    "reason": "p=4 conjugate q satisfies 1/4+1/q=1 so q=4/3; check sum of reciprocals.",
+    "expr": "1/4+3/4",
+    "exact": "1"
+  },
+  {
+    "id": "meas_lp_inclusion_finite_measure",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 17, Lp inclusions",
+    "reason": "On finite measure [0,1], ||x||_1=1/2 <= ||x||_2=1/sqrt3; squared comparison 1/3-1/4=1/12>0.",
+    "expr": "1/3-1/4",
+    "exact": "1/12"
+  },
+  {
+    "id": "meas_lp_weak_type_chebyshev",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 24, distribution functions",
+    "reason": "Chebyshev: m(|x|>1/2) on [0,1] is 1/2, bound ||x||_2^2/(1/2)^2=(1/3)/(1/4)=4/3; bound minus measure 5/6.",
+    "expr": "4/3-1/2",
+    "exact": "5/6"
+  },
+  {
+    "id": "meas_lp_distribution_function",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 24, distribution functions",
+    "reason": "Distribution function of f(x)=x at t=1/4: m(x>1/4)=3/4.",
+    "expr": "1-1/4",
+    "exact": "3/4"
+  },
+  {
+    "id": "meas_lp_layer_cake",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 24, distribution functions",
+    "reason": "Layer cake: integral_0^1 m(x>t) dt = integral_0^1 (1-t) dt=1/2=||x||_1.",
+    "expr": "integrate(1-x, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/2"
+  },
+  {
+    "id": "meas_fubini_product_xy",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 19, Fubini theorem",
+    "reason": "Double integral xy over unit square=(1/2)(1/2)=1/4 by Fubini.",
+    "expr": "integrate(integrate(x*y, y, 0, 1), x, 0, 1)",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "exact": "1/4"
+  },
+  {
+    "id": "meas_fubini_sum_separable",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 19, Fubini theorem",
+    "reason": "Integral (x+y) over unit square=1/2+1/2=1.",
+    "expr": "integrate(integrate(x+y, y, 0, 1), x, 0, 1)",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "exact": "1"
+  },
+  {
+    "id": "meas_fubini_exp_product",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 19, Fubini theorem",
+    "reason": "Integral e^{x+y} over unit square=(e-1)^2; identity simplifies to 0.",
+    "expr": "simplify(integrate(integrate(exp(x+y), y, 0, 1), x, 0, 1)-(exp(1)-1)^2)",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "exact": "0"
+  },
+  {
+    "id": "meas_tonelli_nonnegative_series",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 18, Fubini nonnegative",
+    "reason": "Tonelli for counting x Lebesgue: sum_k integral_0^1 x^k dx partial k=0..2 =1+1/2+1/3=11/6.",
+    "expr": "sum(k in 0..2, 1/(k+1))",
+    "exact": "11/6"
+  },
+  {
+    "id": "meas_fubini_triangle_order_swap",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 19, Fubini theorem",
+    "reason": "Integral over triangle y<x of 1 = integral_0^1 x dx=1/2, same swapped.",
+    "expr": "integrate(x, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/2"
+  },
+  {
+    "id": "meas_convolution_at_point",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 20, convolutions",
+    "reason": "(1_[0,1]*1_[0,1])(1)=length overlap=1.",
+    "expr": "integrate(1, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1"
+  },
+  {
+    "id": "meas_convolution_triangle_value",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 20, convolutions",
+    "reason": "Tent convolution value at 1/2 is overlap length 1/2 for unit indicators shifted.",
+    "expr": "1-1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "meas_rn_density_linear",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/syllabus/",
+    "reference": "MIT 18.125 (graduate) Syllabus, Radon-Nikodym theorem",
+    "reason": "nu(A)=integral_A 2x dx on [0,1] has RN derivative 2x; nu([0,1/2])=1/4.",
+    "expr": "integrate(2*x, x, 0, 1/2)",
+    "setup": "symbol x: Real",
+    "exact": "1/4"
+  },
+  {
+    "id": "meas_rn_total_mass_density",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/syllabus/",
+    "reference": "MIT 18.125 (graduate) Syllabus, Radon-Nikodym theorem",
+    "reason": "Density 2x integrates to 1 on [0,1], a probability measure absolutely continuous wrt Lebesgue.",
+    "expr": "integrate(2*x, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1"
+  },
+  {
+    "id": "meas_rn_density_ratio_finite",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/syllabus/",
+    "reference": "MIT 18.125 (graduate) Syllabus, Radon-Nikodym theorem",
+    "reason": "Finite space: nu masses 1/4,3/4 vs mu 1/2,1/2 give densities 1/2 and 3/2; ratio second/first=3.",
+    "expr": "(3/4)/(1/4)",
+    "exact": "3"
+  },
+  {
+    "id": "meas_rn_chain_rule",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/syllabus/",
+    "reference": "MIT 18.125 (graduate) Syllabus, Radon-Nikodym theorem",
+    "reason": "Chain rule dnu/dmu=(dnu/dlambda)(dlambda/dmu): 2*3=6 at a point with those densities.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "meas_lebesgue_differentiation_average",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 23, Lebesgue differentiation",
+    "reason": "Average of x over [1,1+h] tends to 1; h=1 average integral_1^2 x dx /1=3/2.",
+    "expr": "integrate(x, x, 1, 2)",
+    "setup": "symbol x: Real",
+    "exact": "3/2"
+  },
+  {
+    "id": "meas_maximal_function_interval",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 22, maximal function",
+    "reason": "Hardy-Littlewood average of indicator [0,1] over [0,2] is 1/2, a maximal-function lower bound value.",
+    "expr": "integrate(1, x, 0, 1)/2",
+    "setup": "symbol x: Real",
+    "exact": "1/2"
+  },
+  {
+    "id": "meas_ftc_lebesgue_abs_continuous",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 22, FTC Lebesgue integral",
+    "reason": "F(x)=integral_0^x 2t dt=x^2; F(3)-F(1)=8 equals integral_1^3 2x dx.",
+    "expr": "integrate(2*x, x, 1, 3)",
+    "setup": "symbol x: Real",
+    "exact": "8"
+  },
+  {
+    "id": "meas_absolute_continuity_epsilon",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 22, FTC Lebesgue integral",
+    "reason": "For f=2x density bounded by 2, set measure <1/8 gives integral <1/4; bound product 2*(1/8)=1/4.",
+    "expr": "2*(1/8)",
+    "exact": "1/4"
+  }
+]

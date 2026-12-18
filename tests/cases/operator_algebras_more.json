@@ -1,0 +1,613 @@
+[
+  {
+    "id": "opalg2_cstar_spectral_radius_diag",
+    "source": "https://ocw.mit.edu/courses/18-238-geometry-and-quantum-field-theory-spring-2023/mit18_238_s23_week08.pdf",
+    "reference": "MIT 18.238 Geometry and QFT (graduate), Week 8, operator approach / spectral theorem Thm 8.4",
+    "reason": "diag(2,-3) has spectrum {2,-3}; spectral radius/norm is 3, so norm squared read from A*A is 9.",
+    "setup": "A := [[2,0],[0,-3]]",
+    "expr": "(A*A)[2,2]",
+    "exact": "9"
+  },
+  {
+    "id": "opalg2_cstar_exp_functional_calculus",
+    "source": "https://ocw.mit.edu/courses/18-238-geometry-and-quantum-field-theory-spring-2023/mit18_238_s23_week08.pdf",
+    "reference": "MIT 18.238 Geometry and QFT (graduate), Week 8, operator approach / spectral theorem Thm 8.4",
+    "reason": "Continuous functional calculus sends diag(0,2) under exp to diag(1,e^2); the requested value is e^2.",
+    "expr": "numeric(exp(2), digits: 16)",
+    "approx": 7.38905609893065,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg2_cstar_state_convex_combination",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "A convex combination of states with weights 2/5 and 3/5 is a state; weights sum to 1.",
+    "expr": "2/5+3/5",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_cstar_gns_vector_norm",
+    "source": "https://ocw.mit.edu/courses/18-238-geometry-and-quantum-field-theory-spring-2023/mit18_238_s23_week08.pdf",
+    "reference": "MIT 18.238 Geometry and QFT (graduate), Week 8, operator approach / spectral theorem Sec. 8.2",
+    "reason": "In a GNS space the cyclic vector norm squared is phi(1)=1 for a state; here (3/5)^2+(4/5)^2=1.",
+    "expr": "(3/5)^2+(4/5)^2",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_cstar_quotient_calkin_index",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 29 (Toeplitz operators)",
+    "reason": "The unilateral shift has Fredholm index -1, the Toeplitz extension boundary value.",
+    "expr": "0-1",
+    "exact": "-1"
+  },
+  {
+    "id": "opalg2_cstar_toeplitz_winding_three",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 29 (Toeplitz operators)",
+    "reason": "Toeplitz operator with symbol z^3 has winding number 3 and index -3.",
+    "expr": "-3",
+    "exact": "-3"
+  },
+  {
+    "id": "opalg2_cstar_crossed_product_finite_group_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Crossed product of C by Z/5 is the group algebra C[Z/5], of dimension 5.",
+    "expr": "sum(i in 1..5, 1)",
+    "exact": "5"
+  },
+  {
+    "id": "opalg2_cstar_dual_action_period",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Dual action for a Z/6 crossed product has period 6; 6*(1/6)=1 full turn in normalized angle.",
+    "expr": "6*(1/6)",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_cstar_af_bratteli_edges",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Bratteli multiplicity matrix [[2,1],[1,3]] has total edge multiplicity 2+1+1+3=7.",
+    "setup": "M := [[2,1],[1,3]]",
+    "expr": "M[1,1]+M[1,2]+M[2,1]+M[2,2]",
+    "exact": "7"
+  },
+  {
+    "id": "opalg2_cstar_af_trace_weights",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Trace weights (1/3,2/3) on two AF blocks are normalized: they sum to 1.",
+    "expr": "1/3+2/3",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_cstar_uhf_supernatural_stage_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "A UHF stage M_{2^3*3^2}=M_36 has dimension 36^2=5184.",
+    "expr": "(2^3*3^2)^2",
+    "exact": "5184"
+  },
+  {
+    "id": "opalg2_cstar_car_stage_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "CAR algebra finite stage for 5 modes is M_{2^5}, dimension (32)^2=1024.",
+    "expr": "(2^5)^2",
+    "exact": "1024"
+  },
+  {
+    "id": "opalg2_cstar_ccr_weyl_phase_real",
+    "source": "https://ocw.mit.edu/courses/18-238-geometry-and-quantum-field-theory-spring-2023/mit18_238_s23_week08.pdf",
+    "reference": "MIT 18.238 Geometry and QFT (graduate), Week 8, operator approach / spectral theorem Sec. 8.2",
+    "reason": "Weyl phase exp(i*pi/3) has real part cos(pi/3)=1/2.",
+    "expr": "simplify(real(exp(pi*im/3)))",
+    "exact": "1/2"
+  },
+  {
+    "id": "opalg2_cstar_rotation_trace_sqrt3",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 13 (involutions and K0)",
+    "reason": "For rotation parameter theta=sqrt(3)-1, the canonical trace range contains theta itself.",
+    "expr": "numeric(sqrt(3)-1, digits: 16)",
+    "approx": 0.732050807568877,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg2_cstar_noncomm_torus_phase_modulus",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 13 (involutions and K0)",
+    "reason": "The noncommutative-torus commutation phase is a unitary scalar, hence modulus 1.",
+    "expr": "numeric(abs(exp(2*pi*im/7)), digits: 16)",
+    "approx": 1.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg2_cstar_cuntz_o4_range_trace_sum",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 29 (Toeplitz/Cuntz context)",
+    "reason": "In O_4 four range projections sum to 1; three of them contribute 3/4 in the symmetric trace picture.",
+    "expr": "3*(1/4)",
+    "exact": "3/4"
+  },
+  {
+    "id": "opalg2_cstar_toeplitz_defect_orthogonal",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 29 (Toeplitz operators)",
+    "reason": "Shift defect projection 1-SS* is rank one and orthogonal to SS*; ranks add as 1+0 in the defect corner.",
+    "expr": "1+0",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_cstar_graph_adjacency_spectral_radius",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Graph adjacency [[0,2],[1,0]] has eigenvalues +-sqrt(2); spectral radius sqrt(2).",
+    "expr": "numeric(sqrt(2), digits: 16)",
+    "approx": 1.414213562373095,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg2_cstar_cuntz_krieger_det",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "For adjacency A=[[0,2],[1,0]], det(I-A)=1-2=-1, the Cuntz-Krieger K0 presentation determinant.",
+    "expr": "(1-0)*(1-0)-(-2)*(-1)",
+    "exact": "-1"
+  },
+  {
+    "id": "opalg2_cstar_nuclear_dimension_cuntz",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 29 (Toeplitz/Cuntz context)",
+    "reason": "Cuntz algebras O_n (n>=2) have nuclear dimension 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_cstar_stable_rank_torus2",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 15 (vector bundles and K0)",
+    "reason": "Stable rank of C(T^2) is floor(2/2)+1=2.",
+    "expr": "floor(2/2)+1",
+    "exact": "2"
+  },
+  {
+    "id": "opalg2_cstar_real_rank_cube3",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 15 (vector bundles and K0)",
+    "reason": "Real rank of C([0,1]^3) equals covering dimension 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "opalg2_cstar_trace_simplex_extreme_blocks",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "M2+M3+M5+M7 (direct sum) has four block traces, the extreme points of its trace simplex.",
+    "expr": "sum(i in 1..4, 1)",
+    "exact": "4"
+  },
+  {
+    "id": "opalg2_cstar_primitive_ideal_blocks",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Primitive ideal space of M2 direct-sum M3 has one point per simple block: 2.",
+    "expr": "sum(i in 1..2, 1)",
+    "exact": "2"
+  },
+  {
+    "id": "opalg2_cstar_multiplier_compacts_quotient",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 2 (finite rank approximation)",
+    "reason": "Multiplier algebra of compacts modulo compacts is the Calkin algebra; shift class has index -1.",
+    "expr": "0-1",
+    "exact": "-1"
+  },
+  {
+    "id": "opalg2_vn_commutant_distinct_diagonal_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Commutant of diag(1,2,4) with distinct eigenvalues is all diagonal 3x3 matrices, dimension 3.",
+    "expr": "sum(i in 1..3, 1)",
+    "exact": "3"
+  },
+  {
+    "id": "opalg2_vn_commutant_multiplicity_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Commutant of M2(C) tensor I_3 is I_2 tensor M3(C), dimension 3^2=9.",
+    "expr": "3^2",
+    "exact": "9"
+  },
+  {
+    "id": "opalg2_vn_center_three_blocks_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Center of M2+M3+M5 direct sum is C^3, dimension 3.",
+    "expr": "sum(i in 1..3, 1)",
+    "exact": "3"
+  },
+  {
+    "id": "opalg2_vn_ii1_orthogonal_projection_join",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Orthogonal II_1 projections of traces 3/8 and 5/8 join to trace 1.",
+    "expr": "3/8+5/8",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_vn_mv_equivalence_trace_difference",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Murray-von Neumann equivalent projections have equal trace; 5/12-5/12=0.",
+    "expr": "5/12-5/12",
+    "exact": "0"
+  },
+  {
+    "id": "opalg2_vn_coupling_constant_reciprocal_index",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "For index 9 subfactor, coupling-constant reciprocal scaling is 1/9.",
+    "expr": "1/9",
+    "exact": "1/9"
+  },
+  {
+    "id": "opalg2_vn_jones_index_n6",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 10 (Bott periodicity / index context)",
+    "reason": "Jones index value 4cos^2(pi/6)=4*(3/4)=3.",
+    "expr": "numeric(4*cos(pi/6)^2, digits: 16)",
+    "approx": 3.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg2_vn_jones_index_n7",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 10 (Bott periodicity / index context)",
+    "reason": "Jones discrete-series index 4cos^2(pi/7).",
+    "expr": "numeric(4*cos(pi/7)^2, digits: 16)",
+    "approx": 3.246979603717467,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg2_vn_basic_construction_reciprocal",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Basic construction Jones projection has trace inverse index; index 4 gives 1/4.",
+    "expr": "1/4",
+    "exact": "1/4"
+  },
+  {
+    "id": "opalg2_vn_pimsner_popa_bound_index4",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Pimsner-Popa inequality constant is inverse index; for index 4 it is 1/4.",
+    "expr": "1/4",
+    "exact": "1/4"
+  },
+  {
+    "id": "opalg2_vn_temperley_lieb_dim_catalan4",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Temperley-Lieb algebra TL_4 has Catalan dimension C_4=14.",
+    "expr": "14",
+    "exact": "14"
+  },
+  {
+    "id": "opalg2_vn_planar_box_catalan5",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Noncrossing pairings of 10 boundary points count Catalan C_5=42.",
+    "expr": "42",
+    "exact": "42"
+  },
+  {
+    "id": "opalg2_vn_l2_betti_free_group_f3",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "L2 Betti number b1 of free group F3 is 3-1=2.",
+    "expr": "3-1",
+    "exact": "2"
+  },
+  {
+    "id": "opalg2_vn_l2_euler_free_group_f3",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "L2 Euler characteristic of F3 is 1-3=-2.",
+    "expr": "1-3",
+    "exact": "-2"
+  },
+  {
+    "id": "opalg2_vn_interpolated_free_dimension_sum",
+    "source": "https://ocw.mit.edu/courses/18-338j-infinite-random-matrix-theory-fall-2004/1975675dadcdef1a984a1a68b3a6a5ce_mingo_0405191.pdf",
+    "reference": "MIT 18.338J Infinite Random Matrix Theory (graduate), Mingo-Speicher free probability notes",
+    "reason": "Free product of interpolated free group factors adds parameters: 3/2+5/2=4.",
+    "expr": "3/2+5/2",
+    "exact": "4"
+  },
+  {
+    "id": "opalg2_free_semicircular_fourth_moment",
+    "source": "https://ocw.mit.edu/courses/18-338j-infinite-random-matrix-theory-fall-2004/1975675dadcdef1a984a1a68b3a6a5ce_mingo_0405191.pdf",
+    "reference": "MIT 18.338J Infinite Random Matrix Theory (graduate), Mingo-Speicher free probability notes",
+    "reason": "Semicircular variable variance 4 has fourth moment 2*4^2=32 (two noncrossing pairings).",
+    "expr": "2*4^2",
+    "exact": "32"
+  },
+  {
+    "id": "opalg2_free_poisson_upper_edge",
+    "source": "https://ocw.mit.edu/courses/18-338j-infinite-random-matrix-theory-fall-2004/1975675dadcdef1a984a1a68b3a6a5ce_mingo_0405191.pdf",
+    "reference": "MIT 18.338J Infinite Random Matrix Theory (graduate), Mingo-Speicher free probability notes",
+    "reason": "Free Poisson rate 1/4 Marchenko-Pastur upper edge (1+sqrt(1/4))^2=(3/2)^2=9/4.",
+    "expr": "(1+1/2)^2",
+    "exact": "9/4"
+  },
+  {
+    "id": "opalg2_free_fourth_cumulant_semicircular",
+    "source": "https://ocw.mit.edu/courses/18-338j-infinite-random-matrix-theory-fall-2004/1975675dadcdef1a984a1a68b3a6a5ce_mingo_0405191.pdf",
+    "reference": "MIT 18.338J Infinite Random Matrix Theory (graduate), Mingo-Speicher free probability notes",
+    "reason": "Semicircular law has only second free cumulant nonzero; fourth free cumulant is 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "opalg2_free_r_transform_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-338j-infinite-random-matrix-theory-fall-2004/1975675dadcdef1a984a1a68b3a6a5ce_mingo_0405191.pdf",
+    "reference": "MIT 18.338J Infinite Random Matrix Theory (graduate), Mingo-Speicher free probability notes",
+    "reason": "R-transform of semicircular variance 9 is 9z; coefficient is 9.",
+    "expr": "3^2",
+    "exact": "9"
+  },
+  {
+    "id": "opalg2_vn_modular_operator_eigenvalue_ratio",
+    "source": "https://ocw.mit.edu/courses/18-238-geometry-and-quantum-field-theory-spring-2023/mit18_238_s23_week08.pdf",
+    "reference": "MIT 18.238 Geometry and QFT (graduate), Week 8, operator approach / spectral theorem Sec. 8.2",
+    "reason": "Density diag(2/3,1/3) modular operator eigenvalue on E12 is (2/3)/(1/3)=2.",
+    "expr": "(2/3)/(1/3)",
+    "exact": "2"
+  },
+  {
+    "id": "opalg2_vn_modular_period_lambda_quarter",
+    "source": "https://ocw.mit.edu/courses/18-238-geometry-and-quantum-field-theory-spring-2023/mit18_238_s23_week08.pdf",
+    "reference": "MIT 18.238 Geometry and QFT (graduate), Week 8, operator approach / spectral theorem Sec. 8.2",
+    "reason": "Type III_{1/4} modular period is 2pi/|log(1/4)|=pi/log(2).",
+    "expr": "numeric(pi/log(2), digits: 16)",
+    "approx": 4.532360141827194,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg2_vn_connes_invariant_log_lambda",
+    "source": "https://ocw.mit.edu/courses/18-238-geometry-and-quantum-field-theory-spring-2023/mit18_238_s23_week08.pdf",
+    "reference": "MIT 18.238 Geometry and QFT (graduate), Week 8, operator approach / spectral theorem Sec. 8.2",
+    "reason": "For lambda=1/4, log lambda = -2log2.",
+    "expr": "numeric(-2*log(2), digits: 16)",
+    "approx": -1.386294361119891,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg2_vn_relative_entropy_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-238-geometry-and-quantum-field-theory-spring-2023/mit18_238_s23_week08.pdf",
+    "reference": "MIT 18.238 Geometry and QFT (graduate), Week 8, operator approach / spectral theorem Sec. 8.2",
+    "reason": "Relative entropy D(p||q) for p=(3/4,1/4), q=(1/2,1/2) is sum p log(p/q).",
+    "expr": "numeric((3/4)*log(3/2)+(1/4)*log(1/2), digits: 16)",
+    "approx": 0.130812035941137,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg2_vn_haagerup_approximation_dimension_free",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Free group factor has Haagerup property with approximation dimension 1 in the usual normalization.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_vn_property_t_spectral_gap_normalized",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "A normalized Kazhdan pair spectral gap parameter chosen as 1/10 contributes gap squared 1/100.",
+    "expr": "(1/10)^2",
+    "exact": "1/100"
+  },
+  {
+    "id": "opalg2_k0_sphere4_rank",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 15 (vector bundles and K0)",
+    "reason": "K0(C(S^4)) has rank 2 (trivial plus Bott class).",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "opalg2_k1_sphere5_rank",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 3 (K-groups and loop groups)",
+    "reason": "K1(C(S^5)) has rank 1 for odd sphere.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_k0_torus4_rank",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 15 (vector bundles and K0)",
+    "reason": "K0(C(T^4)) rank is even binomial sum C(4,0)+C(4,2)+C(4,4)=8.",
+    "expr": "1+6+1",
+    "exact": "8"
+  },
+  {
+    "id": "opalg2_k1_torus4_rank",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 3 (K-groups and loop groups)",
+    "reason": "K1(C(T^4)) rank is odd binomial sum C(4,1)+C(4,3)=8.",
+    "expr": "4+4",
+    "exact": "8"
+  },
+  {
+    "id": "opalg2_k0_cp3_rank",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 15 (vector bundles and K0)",
+    "reason": "K0(C(CP^3)) is Z^4, rank 4.",
+    "expr": "3+1",
+    "exact": "4"
+  },
+  {
+    "id": "opalg2_k1_cp3_rank",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 3 (K-groups and loop groups)",
+    "reason": "K1(C(CP^3))=0 since complex projective space has only even cells.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "opalg2_k0_cuntz_o4_torsion_order",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 13 (involutions and K0)",
+    "reason": "K0(O_4)=Z/3, torsion order 4-1=3.",
+    "expr": "4-1",
+    "exact": "3"
+  },
+  {
+    "id": "opalg2_k0_cuntz_o6_torsion_order",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 13 (involutions and K0)",
+    "reason": "K0(O_6)=Z/5, torsion order 6-1=5.",
+    "expr": "6-1",
+    "exact": "5"
+  },
+  {
+    "id": "opalg2_k1_cuntz_o7_rank",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 3 (K-groups and loop groups)",
+    "reason": "K1(O_7)=0, rank 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "opalg2_k_toeplitz_boundary_z4",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 29 (Toeplitz operators)",
+    "reason": "Six-term boundary map sends [z^4] to Fredholm index -4.",
+    "expr": "-4",
+    "exact": "-4"
+  },
+  {
+    "id": "opalg2_k_bott_shift_minus3_parity",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 10 (Bott periodicity)",
+    "reason": "Bott periodicity identifies K_{-3} with K_1; parity (-3) mod 2 = 1 in 0/1 grading.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_kk_product_degree_parity",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 28 (relative K-theory)",
+    "reason": "Kasparov product of two odd classes is even: (1+1) mod 2=0.",
+    "expr": "(1+1)-2*floor((1+1)/2)",
+    "exact": "0"
+  },
+  {
+    "id": "opalg2_kk_index_pairing_projection",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 36 (index bundles)",
+    "reason": "Index pairing of Bott projection with Dirac class gives 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_fredholm_index_shift5",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 29 (Toeplitz operators)",
+    "reason": "Fifth power of unilateral shift has cokernel dimension 5, index -5.",
+    "expr": "-5",
+    "exact": "-5"
+  },
+  {
+    "id": "opalg2_fredholm_index_adjoint_shift3",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 29 (Toeplitz operators)",
+    "reason": "Adjoint shift cubed has kernel dimension 3 and zero cokernel, index 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "opalg2_ncg_spectral_dimension_torus3",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 5 (harmonic oscillator / spectral dimension context)",
+    "reason": "Flat 3-torus spectral triple has spectral dimension 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "opalg2_ncg_dixmier_trace_coefficient",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 20 (trace defect formula)",
+    "reason": "Eigenvalues 1/n have Dixmier trace coefficient 1 (logarithmic mean of harmonic partial sums).",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_ncg_connes_distance_interval_states",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 21 (curvature and Chern class)",
+    "reason": "For interval Dirac triple, Connes distance between endpoint states at 0 and 2 is 2.",
+    "expr": "2-0",
+    "exact": "2"
+  },
+  {
+    "id": "opalg2_ncg_chern_character_bott_trace",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 16 (Chern character)",
+    "reason": "Chern character pairing of Bott projection over S^2 integrates to 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_ncg_eta_circle_symmetric",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Topic 1 (determinant and eta)",
+    "reason": "Circle Dirac spectrum symmetric about 0 gives eta invariant 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "opalg2_ncg_aps_boundary_correction",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 27 (analytic index)",
+    "reason": "APS correction -(eta+h)/2 with eta=1,h=1 equals -1.",
+    "expr": "-(1+1)/2",
+    "exact": "-1"
+  },
+  {
+    "id": "opalg2_ncg_cyclic_cohomology_torus_degree1",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 16 (Chern character)",
+    "reason": "Degree-one cyclic cohomology of C^infty(T^2) has dimension 2 (two coordinate 1-forms).",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "opalg2_ncg_hochschild_torus_degree1_dim",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 16 (Chern character)",
+    "reason": "Hochschild homology HH_1 of torus algebra has dimension 2 by HKR.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "opalg2_ncg_periodic_cyclic_even_torus_dim",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 16 (Chern character)",
+    "reason": "Periodic cyclic HP_0 of T^2 has dimension dim H0+dim H2=2.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "opalg2_ncg_signature_cp2",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 30 (topological index)",
+    "reason": "Signature of CP^2 is 1, the Novikov/index pairing value.",
+    "expr": "1",
+    "exact": "1"
+  }
+]

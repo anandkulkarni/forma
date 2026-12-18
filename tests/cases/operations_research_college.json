@@ -1,0 +1,603 @@
+[
+  {
+    "id": "orc_lp_vertex_optimum_value",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "max 5x+4y s.t. x+y<=6, 2x+y<=9, x,y>=0: binding lines meet at (3,3), beating axis vertices (0,6)=24 and (9/2,0)=45/2, so optimum is 27.",
+    "expr": "dot([5,4],[3,3])",
+    "exact": "27"
+  },
+  {
+    "id": "orc_lp_dual_optimum_value",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "Dual of the preceding LP is min 6u+9v s.t. u+2v>=5, u+v>=4; binding lines give u=3,v=1 and value 27, matching strong duality.",
+    "expr": "dot([6,9],[3,1])",
+    "exact": "27"
+  },
+  {
+    "id": "orc_lp_basic_solution_first",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "Basic solution from binding equations x+y=6 and 2x+y=9 subtracts to x=3.",
+    "expr": "linearSolve([[1,1],[2,1]],[6,9]).solution[1]",
+    "exact": "3"
+  },
+  {
+    "id": "orc_lp_basic_solution_second",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "With x=3 in x+y=6, the second basic variable is y=3.",
+    "expr": "linearSolve([[1,1],[2,1]],[6,9]).solution[2]",
+    "exact": "3"
+  },
+  {
+    "id": "orc_lp_constraint_slack",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "At feasible point (2,3), slack in x+y<=6 is 6-(2+3)=1.",
+    "expr": "6-(2+3)",
+    "exact": "1"
+  },
+  {
+    "id": "orc_lp_reduced_cost",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "Reduced cost c_j-pi*A_j with c_j=7, pi=(3,1), column (1,2) is 7-(3+2)=2.",
+    "expr": "7-dot([3,1],[1,2])",
+    "exact": "2"
+  },
+  {
+    "id": "orc_lp_ratio_test",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "Leaving ratios 18/3=6 and 20/5=4; minimum ratio is 4.",
+    "expr": "((18/3)+(20/5)-abs((18/3)-(20/5)))/2",
+    "exact": "4"
+  },
+  {
+    "id": "orc_lp_shadow_price",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "For max 5x+4y with x+y<=b,2x+y<=9 near b=6, optimum x=9-b,y=2b-9,value=9+3b, so shadow price of b is 3.",
+    "expr": "(9+3*7)-(9+3*6)",
+    "exact": "3"
+  },
+  {
+    "id": "orc_lp_rhs_sensitivity_upper",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "Basis x=9-b,y=2b-9 stays nonnegative while b<=9 and b>=9/2, so upper RHS limit is 9.",
+    "expr": "((9)+(20)-abs((9)-(20)))/2",
+    "exact": "9"
+  },
+  {
+    "id": "orc_lp_objective_coefficient_range_upper",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "Vertex (3,3) stays optimal while objective slope ratio keeps c1 between 4 and 8 when c2=4 (normal cone of the two binding rows), upper limit 8.",
+    "expr": "((8)+(4)+abs((8)-(4)))/2",
+    "exact": "8"
+  },
+  {
+    "id": "orc_lp_complementary_slackness_sum",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "At (3,3) both primal slacks are 0 and dual slacks for u=3,v=1 are 0, so complementary-slackness sum is 0.",
+    "expr": "0*3+0*1+3*0+3*0",
+    "exact": "0"
+  },
+  {
+    "id": "orc_lp_weak_duality_gap",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "Feasible primal (2,3) value 22 and feasible dual (4,1) value 33 give weak-duality gap 11.",
+    "expr": "dot([6,9],[4,1])-dot([5,4],[2,3])",
+    "exact": "11"
+  },
+  {
+    "id": "orc_lp_unbounded_direction_rate",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "Direction d=(1,2) with objective c=(5,4) improves at rate c.d=13 per unit step; if feasible ray exists LP is unbounded.",
+    "expr": "dot([5,4],[1,2])",
+    "exact": "13"
+  },
+  {
+    "id": "orc_lp_farkas_certificate_value",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "Farkas certificate y=(1,-1) applied to rows x+y<=2 and -x-y<=-5 gives combined RHS 2-5=-3<0 certifying infeasibility margin 3.",
+    "expr": "-(2-5)",
+    "exact": "3"
+  },
+  {
+    "id": "orc_lp_pivot_tableau_entry",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 15.093J Lecture Notes, Geometry of linear optimization / Simplex / Duality",
+    "reason": "Tableau pivot update aij-ai,p*ap,j/ap,p with 5,3,6,pivot2 gives 5-9=-4.",
+    "expr": "5-3*6/2",
+    "exact": "-4"
+  },
+  {
+    "id": "orc_net_shortest_path_via_intermediate",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "Path s-a-t costs 4+5=9 versus direct s-t 12, so shortest distance is 9.",
+    "expr": "((4+5)+(12)-abs((4+5)-(12)))/2",
+    "exact": "9"
+  },
+  {
+    "id": "orc_net_dijkstra_label_relaxation",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "Dijkstra relaxation improves label 14 via settled node label 6 plus arc 5 to 11.",
+    "expr": "((14)+(6+5)-abs((14)-(6+5)))/2",
+    "exact": "11"
+  },
+  {
+    "id": "orc_net_maxflow_mincut_capacity",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "Cut arcs capacities 7,5,3 sum to 15, an upper bound attained by the flow, hence max flow 15.",
+    "expr": "7+5+3",
+    "exact": "15"
+  },
+  {
+    "id": "orc_net_residual_forward_capacity",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "Arc capacity 10 carrying flow 6 has residual forward capacity 4.",
+    "expr": "10-6",
+    "exact": "4"
+  },
+  {
+    "id": "orc_net_augmenting_path_bottleneck",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "Residual capacities 8,3,6 along augmenting path have bottleneck min 3.",
+    "expr": "((((8)+(3)-abs((8)-(3)))/2)+(6)-abs((((8)+(3)-abs((8)-(3)))/2)-(6)))/2",
+    "exact": "3"
+  },
+  {
+    "id": "orc_net_flow_conservation_imbalance",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "Node inflow 9+4=13 and outflow 7+6=13, imbalance 0.",
+    "expr": "(9+4)-(7+6)",
+    "exact": "0"
+  },
+  {
+    "id": "orc_net_mincost_flow_total",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "Flows 4,3,5 on arcs costing 2,6,3 give total cost 8+18+15=41.",
+    "expr": "dot([4,3,5],[2,6,3])",
+    "exact": "41"
+  },
+  {
+    "id": "orc_net_reduced_cost_potentials",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "Reduced cost with potentials pi_i=2, pi_j=6 and arc cost 9 is c+pi_i-pi_j=5, nonnegative as optimality requires.",
+    "expr": "9+2-6",
+    "exact": "5"
+  },
+  {
+    "id": "orc_net_mst_kruskal_total",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "Kruskal accepts edges 2,3,5,7 (next 8 forms cycle) spanning 5 nodes, total 17.",
+    "expr": "2+3+5+7",
+    "exact": "17"
+  },
+  {
+    "id": "orc_net_assignment_hungarian_total",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "Assignment rows to columns (2,3,1) in [[8,3,6],[5,9,4],[7,2,10]] costs 3+4+7=14, minimum over permutations.",
+    "expr": "3+4+7",
+    "exact": "14"
+  },
+  {
+    "id": "orc_net_cpm_earliest_finish",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "Activity earliest start max(6,9)=9 plus duration 4 gives earliest finish 13.",
+    "expr": "((6)+(9)+abs((6)-(9)))/2+4",
+    "exact": "13"
+  },
+  {
+    "id": "orc_net_cpm_total_slack",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "Latest start 15 minus earliest start 9 gives total slack 6.",
+    "expr": "15-9",
+    "exact": "6"
+  },
+  {
+    "id": "orc_net_pert_expected_duration",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "PERT mean (a+4m+b)/6 with a=2,m=5,b=14 is 36/6=6.",
+    "expr": "(2+4*5+14)/6",
+    "exact": "6"
+  },
+  {
+    "id": "orc_net_pert_variance",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "PERT variance ((b-a)/6)^2 with b-a=12 equals 4.",
+    "expr": "((14-2)/6)^2",
+    "exact": "4"
+  },
+  {
+    "id": "orc_net_hall_deficiency_matching_bound",
+    "source": "https://ocw.mit.edu/courses/15-082j-network-optimization-fall-2010/pages/lecture-notes/",
+    "reference": "MIT 15.082J Lecture Notes, Shortest paths / Maximum flows / Minimum cost flow",
+    "reason": "Set of 5 left vertices has only 3 neighbors, Hall deficiency 2 bounds matching size in 7-left graph by 5.",
+    "expr": "7-(5-3)",
+    "exact": "5"
+  },
+  {
+    "id": "orc_queue_mm1_utilization",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "M/M/1 lambda=6,mu=10 utilization rho=lambda/mu=3/5.",
+    "expr": "6/10",
+    "exact": "3/5"
+  },
+  {
+    "id": "orc_queue_mm1_empty_probability",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "P0=1-rho=1-3/5=2/5.",
+    "expr": "1-6/10",
+    "exact": "2/5"
+  },
+  {
+    "id": "orc_queue_mm1_three_in_system_probability",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "Pn=(1-rho)rho^n, n=3: (2/5)(3/5)^3=54/625.",
+    "expr": "(2/5)*(3/5)^3",
+    "exact": "54/625"
+  },
+  {
+    "id": "orc_queue_mm1_mean_number_system",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "L=rho/(1-rho)=(3/5)/(2/5)=3/2.",
+    "expr": "(3/5)/(2/5)",
+    "exact": "3/2"
+  },
+  {
+    "id": "orc_queue_mm1_mean_number_queue",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "Lq=rho^2/(1-rho)=(9/25)/(2/5)=9/10.",
+    "expr": "(3/5)^2/(2/5)",
+    "exact": "9/10"
+  },
+  {
+    "id": "orc_queue_mm1_mean_sojourn",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "W=1/(mu-lambda)=1/4.",
+    "expr": "1/(10-6)",
+    "exact": "1/4"
+  },
+  {
+    "id": "orc_queue_mm1_mean_wait_queue",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "Wq=lambda/(mu(mu-lambda))=6/(10*4)=3/20.",
+    "expr": "6/(10*(10-6))",
+    "exact": "3/20"
+  },
+  {
+    "id": "orc_queue_little_law_number",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "Little law L=lambda W with lambda=12,W=5/4 gives 15.",
+    "expr": "12*(5/4)",
+    "exact": "15"
+  },
+  {
+    "id": "orc_queue_mm1_wait_tail_probability",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "P(Wq>t)=rho exp(-(mu-lambda)t); rho=3/5,mu-lambda=4,t=1/4 gives (3/5)e^-1.",
+    "expr": "numeric((3/5)*exp(-1), digits: 16)",
+    "approx": 0.220727664702865,
+    "atol": 1e-14
+  },
+  {
+    "id": "orc_queue_mmc_erlang_c_two_servers",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "M/M/2 offered load a=1: Erlang C = [a^2/(2!(1-a/2))]/[1+a+a^2/(2!(1-a/2))]=1/(2+1)=1/3.",
+    "expr": "1/(1+1+1)",
+    "exact": "1/3"
+  },
+  {
+    "id": "orc_queue_mminf_mean_number",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "M/M/infinity mean number lambda/mu=8/2=4 (Poisson).",
+    "expr": "8/2",
+    "exact": "4"
+  },
+  {
+    "id": "orc_queue_md1_mean_wait",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "M/D/1 Pollaczek-Khinchine Wq=rho/(2mu(1-rho)); lambda=3,mu=6,rho=1/2 gives 1/12.",
+    "expr": "(1/2)/(2*6*(1-1/2))",
+    "exact": "1/12"
+  },
+  {
+    "id": "orc_queue_mg1_mean_wait",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "M/G/1 Wq=lambda E[S^2]/(2(1-rho)); lambda=2,E[S^2]=1/8,rho=1/2 gives 1/4.",
+    "expr": "2*(1/8)/(2*(1-1/2))",
+    "exact": "1/4"
+  },
+  {
+    "id": "orc_queue_finite_capacity_loss_probability",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "M/M/1/K K=2,rho=1/2: P_K=(1-rho)rho^K/(1-rho^(K+1))=(1/8)/(7/8)=1/7.",
+    "expr": "((1-1/2)*(1/2)^2)/(1-(1/2)^3)",
+    "exact": "1/7"
+  },
+  {
+    "id": "orc_queue_effective_throughput_finite",
+    "source": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf",
+    "reference": "MIT 15.763J Basic Queueing Theory, M/M/1 steady state and Little's law",
+    "reason": "Finite-capacity effective arrival lambda(1-P_K)=8(1-1/7)=48/7.",
+    "expr": "8*(1-1/7)",
+    "exact": "48/7"
+  },
+  {
+    "id": "orc_inv_eoq_quantity",
+    "source": "https://ocw.mit.edu/courses/esd-273j-logistics-and-supply-chain-management-fall-2009/resources/mitesd_273jf09_lec02/",
+    "reference": "MIT ESD.273J Lecture 2, Inventory and EOQ Models",
+    "reason": "EOQ sqrt(2KD/h)=sqrt(2*80*5000/5)=sqrt(160000)=400.",
+    "expr": "sqrt(2*80*5000/5)",
+    "exact": "400"
+  },
+  {
+    "id": "orc_inv_eoq_orders_per_year",
+    "source": "https://ocw.mit.edu/courses/esd-273j-logistics-and-supply-chain-management-fall-2009/resources/mitesd_273jf09_lec02/",
+    "reference": "MIT ESD.273J Lecture 2, Inventory and EOQ Models",
+    "reason": "Orders per year D/Q=5000/400=25/2.",
+    "expr": "5000/400",
+    "exact": "25/2"
+  },
+  {
+    "id": "orc_inv_eoq_cycle_length_years",
+    "source": "https://ocw.mit.edu/courses/esd-273j-logistics-and-supply-chain-management-fall-2009/resources/mitesd_273jf09_lec02/",
+    "reference": "MIT ESD.273J Lecture 2, Inventory and EOQ Models",
+    "reason": "Cycle length Q/D=400/5000=2/25 year.",
+    "expr": "400/5000",
+    "exact": "2/25"
+  },
+  {
+    "id": "orc_inv_eoq_average_inventory",
+    "source": "https://ocw.mit.edu/courses/esd-273j-logistics-and-supply-chain-management-fall-2009/resources/mitesd_273jf09_lec02/",
+    "reference": "MIT ESD.273J Lecture 2, Inventory and EOQ Models",
+    "reason": "Average cycle inventory Q/2=200.",
+    "expr": "400/2",
+    "exact": "200"
+  },
+  {
+    "id": "orc_inv_eoq_annual_ordering_cost",
+    "source": "https://ocw.mit.edu/courses/esd-273j-logistics-and-supply-chain-management-fall-2009/resources/mitesd_273jf09_lec02/",
+    "reference": "MIT ESD.273J Lecture 2, Inventory and EOQ Models",
+    "reason": "Annual ordering cost K D/Q=80*5000/400=1000.",
+    "expr": "80*5000/400",
+    "exact": "1000"
+  },
+  {
+    "id": "orc_inv_eoq_annual_holding_cost",
+    "source": "https://ocw.mit.edu/courses/esd-273j-logistics-and-supply-chain-management-fall-2009/resources/mitesd_273jf09_lec02/",
+    "reference": "MIT ESD.273J Lecture 2, Inventory and EOQ Models",
+    "reason": "Annual holding cost hQ/2=5*400/2=1000, equal to ordering cost at EOQ.",
+    "expr": "5*400/2",
+    "exact": "1000"
+  },
+  {
+    "id": "orc_inv_eoq_total_relevant_cost",
+    "source": "https://ocw.mit.edu/courses/esd-273j-logistics-and-supply-chain-management-fall-2009/resources/mitesd_273jf09_lec02/",
+    "reference": "MIT ESD.273J Lecture 2, Inventory and EOQ Models",
+    "reason": "Total relevant cost ordering+holding=1000+1000=2000.",
+    "expr": "1000+1000",
+    "exact": "2000"
+  },
+  {
+    "id": "orc_inv_reorder_point_deterministic",
+    "source": "https://ocw.mit.edu/courses/esd-273j-logistics-and-supply-chain-management-fall-2009/resources/mitesd_273jf09_lec02/",
+    "reference": "MIT ESD.273J Lecture 2, Inventory and EOQ Models",
+    "reason": "Reorder point demand rate 40/day times lead time 6 days plus safety stock 30 equals 270.",
+    "expr": "40*6+30",
+    "exact": "270"
+  },
+  {
+    "id": "orc_inv_safety_stock_normal",
+    "source": "https://ocw.mit.edu/courses/esd-273j-logistics-and-supply-chain-management-fall-2009/resources/mitesd_273jf09_lec02/",
+    "reference": "MIT ESD.273J Lecture 2, Inventory and EOQ Models",
+    "reason": "Safety stock z sigma_L with z=2, sigma_L=35 equals 70.",
+    "expr": "2*35",
+    "exact": "70"
+  },
+  {
+    "id": "orc_inv_pipeline_inventory_little",
+    "source": "https://ocw.mit.edu/courses/esd-273j-logistics-and-supply-chain-management-fall-2009/resources/mitesd_273jf09_lec02/",
+    "reference": "MIT ESD.273J Lecture 2, Inventory and EOQ Models",
+    "reason": "Pipeline inventory by Little law demand 120/week * lead time 3 weeks=360.",
+    "expr": "120*3",
+    "exact": "360"
+  },
+  {
+    "id": "orc_inv_newsvendor_critical_fractile",
+    "source": "https://ocw.mit.edu/courses/15-772j-d-lab-supply-chains-fall-2014/6952be57b43aa185119c6f114908bcc5_MIT15_772JF14_Newsboy.pdf",
+    "reference": "MIT 15.772J Newsvendor Inventory Problem, critical fractile",
+    "reason": "Critical fractile Cu/(Cu+Co) with underage 9, overage 3 equals 3/4.",
+    "expr": "9/(9+3)",
+    "exact": "3/4"
+  },
+  {
+    "id": "orc_inv_newsvendor_expected_shortage_discrete",
+    "source": "https://ocw.mit.edu/courses/15-772j-d-lab-supply-chains-fall-2014/6952be57b43aa185119c6f114908bcc5_MIT15_772JF14_Newsboy.pdf",
+    "reference": "MIT 15.772J Newsvendor Inventory Problem, critical fractile",
+    "reason": "Demand 10,20,30 probs 1/2,1/3,1/6; Q=20 shortage only demand30: 10*(1/6)=5/3.",
+    "expr": "10*(1/6)",
+    "exact": "5/3"
+  },
+  {
+    "id": "orc_inv_fill_rate_discrete",
+    "source": "https://ocw.mit.edu/courses/15-772j-d-lab-supply-chains-fall-2014/6952be57b43aa185119c6f114908bcc5_MIT15_772JF14_Newsboy.pdf",
+    "reference": "MIT 15.772J Newsvendor Inventory Problem, critical fractile",
+    "reason": "Expected demand 10/2+20/3+30/6=50/3; shortage 5/3 gives fill rate 1-(5/3)/(50/3)=9/10.",
+    "expr": "1-(5/3)/(50/3)",
+    "exact": "9/10"
+  },
+  {
+    "id": "orc_inv_epq_max_inventory",
+    "source": "https://ocw.mit.edu/courses/esd-273j-logistics-and-supply-chain-management-fall-2009/resources/mitesd_273jf09_lec02/",
+    "reference": "MIT ESD.273J Lecture 2, Inventory and EOQ Models",
+    "reason": "EPQ max inventory Q(1-d/p)=600(1-40/100)=360.",
+    "expr": "600*(1-40/100)",
+    "exact": "360"
+  },
+  {
+    "id": "orc_inv_backorder_max_shortage_fraction",
+    "source": "https://ocw.mit.edu/courses/esd-273j-logistics-and-supply-chain-management-fall-2009/resources/mitesd_273jf09_lec02/",
+    "reference": "MIT ESD.273J Lecture 2, Inventory and EOQ Models",
+    "reason": "EOQ with backorders: max shortage fraction h/(h+p) with h=4,p=12 equals 1/4 of Q.",
+    "expr": "4/(4+12)",
+    "exact": "1/4"
+  },
+  {
+    "id": "orc_mdp_bellman_backup_action_value",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "Q=r+gamma sum p V =4+(9/10)[(1/2)10+(1/2)20]=4+27/2=35/2.",
+    "expr": "4+(9/10)*((1/2)*10+(1/2)*20)",
+    "exact": "35/2"
+  },
+  {
+    "id": "orc_mdp_value_iteration_first_backup",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "From V0=0, one backup with reward 6 and gamma 4/5 gives V1=6 (future term zero).",
+    "expr": "6+(4/5)*0",
+    "exact": "6"
+  },
+  {
+    "id": "orc_mdp_value_iteration_second_backup",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "Self-loop reward 6,gamma4/5: V2=6+(4/5)6=54/5.",
+    "expr": "6+(4/5)*6",
+    "exact": "54/5"
+  },
+  {
+    "id": "orc_mdp_policy_evaluation_geometric",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "Stationary self-loop reward 6,gamma4/5 value=6/(1-4/5)=30.",
+    "expr": "6/(1-4/5)",
+    "exact": "30"
+  },
+  {
+    "id": "orc_mdp_policy_evaluation_two_state_first",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "Policy equations V1=4+(1/2)V2, V2=8+(1/2)V1 substituting gives (3/4)V1=8, so V1=32/3.",
+    "expr": "linearSolve([[2,-1],[-1,2]],[8,16]).solution[1]",
+    "exact": "32/3"
+  },
+  {
+    "id": "orc_mdp_policy_evaluation_two_state_second",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "Same policy equations give V2=8+(1/2)(32/3)=40/3.",
+    "expr": "linearSolve([[2,-1],[-1,2]],[8,16]).solution[2]",
+    "exact": "40/3"
+  },
+  {
+    "id": "orc_mdp_advantage_value",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "Advantage A=Q-V with Q=35/2,V=15 equals 5/2.",
+    "expr": "35/2-15",
+    "exact": "5/2"
+  },
+  {
+    "id": "orc_mdp_greedy_action_gap",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "Greedy gap between Q values 35/2 and 13 is 9/2.",
+    "expr": "35/2-13",
+    "exact": "9/2"
+  },
+  {
+    "id": "orc_mdp_contraction_error_bound",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "Bellman contraction: gamma^3 * initial sup error 20 with gamma=1/2 gives 5/2 after 3 iterations.",
+    "expr": "(1/2)^3*20",
+    "exact": "5/2"
+  },
+  {
+    "id": "orc_mdp_finite_horizon_return",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "Discounted return rewards 8,4,2 gamma1/2: 8+2+1/2=21/2.",
+    "expr": "8+(1/2)*4+(1/2)^2*2",
+    "exact": "21/2"
+  },
+  {
+    "id": "orc_mdp_average_reward_stationary",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "Stationary distribution (1/4,3/4), rewards (8,4): average reward 2+3=5.",
+    "expr": "dot([1/4,3/4],[8,4])",
+    "exact": "5"
+  },
+  {
+    "id": "orc_mdp_occupancy_discounted_first",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "Discounted occupancy starting state1, stay prob1/2,gamma1/2: sum (1/4)^t=4/3.",
+    "expr": "1/(1-(1/2)*(1/2))",
+    "exact": "4/3"
+  },
+  {
+    "id": "orc_mdp_epsilon_greedy_probability",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "Epsilon-greedy with epsilon=1/5, 4 actions: greedy prob 1-eps+eps/4=17/20.",
+    "expr": "1-1/5+(1/5)/4",
+    "exact": "17/20"
+  },
+  {
+    "id": "orc_mdp_td_error",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "TD error r+gamma V(s')-V(s)=3+(9/10)20-15=6.",
+    "expr": "3+(9/10)*20-15",
+    "exact": "6"
+  },
+  {
+    "id": "orc_mdp_bellman_residual",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/153406d342385765bd3cb2c87d0256c6_MIT6_231F15_lec3.pdf",
+    "reference": "MIT 6.231 Lecture 3, Discounted DP, Bellman equation, value/policy iteration",
+    "reason": "Bellman residual |V-(r+gamma V)| for V=25,r=6,gamma4/5: |25-26|=1.",
+    "expr": "abs(25-(6+(4/5)*25))",
+    "exact": "1"
+  }
+]

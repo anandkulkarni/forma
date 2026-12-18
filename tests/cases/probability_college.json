@@ -1,0 +1,627 @@
+[
+  {
+    "id": "cp_bayes_posterior_prior_fiftieth",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 7, Bayes' formula",
+    "reason": "Prior 1/50, sensitivity 9/10, false-positive rate 1/20: posterior=(9/500)/(9/500+49/1000)=18/67.",
+    "expr": "((1/50)*(9/10))/((1/50)*(9/10)+(49/50)*(1/20))",
+    "exact": "18/67"
+  },
+  {
+    "id": "cp_total_probability_two_lines",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 6, conditional probabilities",
+    "reason": "Total probability: (2/5)(1/10)+(3/5)(1/20)=1/25+3/100=7/100.",
+    "expr": "(2/5)*(1/10)+(3/5)*(1/20)",
+    "exact": "7/100"
+  },
+  {
+    "id": "cp_conditional_dice_sum_nine_even_first",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 6, conditional probabilities",
+    "reason": "Two of the 18 outcomes with even first die sum to nine, giving 2/18=1/9.",
+    "expr": "(2/36)/(18/36)",
+    "exact": "1/9"
+  },
+  {
+    "id": "cp_conditional_from_joint_probability",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 6, conditional probabilities",
+    "reason": "P(A|B)=P(A and B)/P(B)=(3/20)/(2/5)=3/8.",
+    "expr": "(3/20)/(2/5)",
+    "exact": "3/8"
+  },
+  {
+    "id": "cp_independent_union_probability",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 7, independent events",
+    "reason": "For independent events with probabilities 1/3 and 1/4, the union probability is 1-(2/3)(3/4)=1/2.",
+    "expr": "1-(2/3)*(3/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "cp_geometric_memoryless_three_more",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 8, discrete random variables",
+    "reason": "Memorylessness with success probability 1/3 leaves three failures with probability (2/3)^3=8/27.",
+    "expr": "(2/3)^3",
+    "exact": "8/27"
+  },
+  {
+    "id": "cp_exponential_memoryless_survival",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20, more continuous random variables",
+    "reason": "Memorylessness at rate 1/2 gives P(X>5|X>2)=exp(-(1/2)*3)=exp(-3/2), rounded to 15 decimals.",
+    "expr": "numeric(exp(-3/2), digits: 16)",
+    "approx": 0.22313016014843,
+    "atol": 1e-14
+  },
+  {
+    "id": "cp_conditional_expectation_even_outcome",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 25, conditional expectation",
+    "reason": "For probabilities 1/8,3/8,3/8,1/8 at 0,1,2,3, conditioning on even gives (0*(1/8)+2*(3/8))/(1/8+3/8)=3/2.",
+    "expr": "(0*(1/8)+2*(3/8))/((1/8)+(3/8))",
+    "exact": "3/2"
+  },
+  {
+    "id": "cp_conditional_bernoulli_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 25, conditional expectation",
+    "reason": "A conditional Bernoulli probability of 1/4 has variance (1/4)(3/4)=3/16.",
+    "expr": "(1/4)*(3/4)",
+    "exact": "3/16"
+  },
+  {
+    "id": "cp_bayes_biased_coin_one_head",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 7, Bayes' formula",
+    "reason": "Equal priors for fair and 3/4-biased coins and one head give posterior (3/4)/((3/4)+(1/2))=3/5 for the biased coin.",
+    "expr": "(3/4)/((3/4)+(1/2))",
+    "exact": "3/5"
+  },
+  {
+    "id": "cp_bayes_biased_coin_two_heads",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 7, Bayes' formula",
+    "reason": "Equal priors and two heads give posterior (9/16)/((9/16)+(1/4))=9/13 for the 3/4-biased coin.",
+    "expr": "(9/16)/((9/16)+(1/4))",
+    "exact": "9/13"
+  },
+  {
+    "id": "cp_conditional_binomial_at_least_two",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 11, binomial random variables",
+    "reason": "For Bin(4,1/2), P(X=2)=6/16 and P(X>=2)=11/16, so the conditional probability is 6/11.",
+    "expr": "(6/16)/(11/16)",
+    "exact": "6/11"
+  },
+  {
+    "id": "cp_conditional_poisson_thinning_all_type_a",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 12, Poisson random variables",
+    "reason": "Given five events, each independently type A with probability 2/5, all five are type A with probability (2/5)^5=32/3125.",
+    "expr": "(2/5)^5",
+    "exact": "32/3125"
+  },
+  {
+    "id": "cp_conditional_uniform_subinterval",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 17, continuous random variables",
+    "reason": "For X uniform on (0,4), P(X<1|X<3) is the ratio of the two density integrals, 1/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1/4, x, 0, 1)/integrate(1/4, x, 0, 3)",
+    "exact": "1/3"
+  },
+  {
+    "id": "cp_conditional_uniform_truncated_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 25, conditional expectation",
+    "reason": "Conditioning a uniform variable on 1<X<3 gives a uniform distribution there, whose mean is the midpoint 2; the integral ratio confirms it.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x/2, x, 1, 3)/integrate(1/2, x, 1, 3)",
+    "exact": "2"
+  },
+  {
+    "id": "cp_binomial_pmf_five_third_two",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 11, binomial random variables",
+    "reason": "C(5,2)(1/3)^2(2/3)^3=10*(1/9)*(8/27)=80/243.",
+    "expr": "10*(1/3)^2*(2/3)^3",
+    "exact": "80/243"
+  },
+  {
+    "id": "cp_binomial_variance_twelve_quarter",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 11, binomial random variables",
+    "reason": "Var Bin(12,1/4)=12*(1/4)*(3/4)=9/4.",
+    "expr": "12*(1/4)*(3/4)",
+    "exact": "9/4"
+  },
+  {
+    "id": "cp_poisson_pmf_rate_two_three",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 12, Poisson random variables",
+    "reason": "P(X=3)=exp(-2)*2^3/3!=(4/3)exp(-2), rounded to 15 decimals.",
+    "expr": "numeric((4/3)*exp(-2), digits: 16)",
+    "approx": 0.180447044315484,
+    "atol": 1e-14
+  },
+  {
+    "id": "cp_geometric_variance_two_sevenths",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 8, discrete random variables",
+    "reason": "For success probability 2/7, geometric variance is (1-2/7)/(2/7)^2=35/4.",
+    "expr": "(5/7)/((2/7)^2)",
+    "exact": "35/4"
+  },
+  {
+    "id": "cp_negative_binomial_failure_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 8, discrete random variables",
+    "reason": "Failures before the fourth success with p=2/5 have mean 4*(3/5)/(2/5)=6.",
+    "expr": "4*(3/5)/(2/5)",
+    "exact": "6"
+  },
+  {
+    "id": "cp_hypergeometric_mean_draw",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 8, discrete random variables",
+    "reason": "Drawing 5 from 20 with 6 special items gives mean 5*6/20=3/2.",
+    "expr": "5*6/20",
+    "exact": "3/2"
+  },
+  {
+    "id": "cp_uniform_variance_minus_two_four",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 17, continuous random variables",
+    "reason": "Uniform on (-2,4) has variance (4-(-2))^2/12=36/12=3.",
+    "expr": "(4-(-2))^2/12",
+    "exact": "3"
+  },
+  {
+    "id": "cp_exponential_median_rate_two",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20, more continuous random variables",
+    "reason": "The median at rate 2 solves exp(-2m)=1/2, so m=log(2)/2, rounded to 15 decimals.",
+    "expr": "numeric(log(2)/2, digits: 16)",
+    "approx": 0.346573590279973,
+    "atol": 1e-14
+  },
+  {
+    "id": "cp_normal_standardized_value_sixteen",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 18, normal random variables",
+    "reason": "For mean 10 and standard deviation 3, the value 16 standardizes to (16-10)/3=2.",
+    "expr": "(16-10)/3",
+    "exact": "2"
+  },
+  {
+    "id": "cp_gamma_variance_shape_three_rate_two",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20, more continuous random variables",
+    "reason": "Gamma shape 3 and rate 2 has variance 3/2^2=3/4.",
+    "expr": "3/2^2",
+    "exact": "3/4"
+  },
+  {
+    "id": "cp_beta_mean_two_five",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20, more continuous random variables",
+    "reason": "Beta(2,5) has mean 2/(2+5)=2/7.",
+    "expr": "2/(2+5)",
+    "exact": "2/7"
+  },
+  {
+    "id": "cp_discrete_table_expectation_symmetric",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 9, expectations of discrete random variables",
+    "reason": "Values -1,0,2 with probabilities 1/4,1/2,1/4 have expectation -1/4+1/2=1/4.",
+    "expr": "(-1)*(1/4)+0*(1/2)+2*(1/4)",
+    "exact": "1/4"
+  },
+  {
+    "id": "cp_discrete_table_second_moment",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 9, expectations of discrete random variables",
+    "reason": "The same table gives E[X^2]=1/4+0+4/4=5/4.",
+    "expr": "1*(1/4)+0*(1/2)+4*(1/4)",
+    "exact": "5/4"
+  },
+  {
+    "id": "cp_discrete_table_variance_from_moments",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 10, variance",
+    "reason": "Variance is E[X^2]-(E X)^2=5/4-(1/4)^2=19/16.",
+    "expr": "5/4-(1/4)^2",
+    "exact": "19/16"
+  },
+  {
+    "id": "cp_continuous_cdf_triangular_density_half",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 17, continuous random variables",
+    "reason": "Density 2x on (0,1) gives F(1/2)=integral_0^(1/2) 2x dx=1/4.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(2*x, x, 0, 1/2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "cp_joint_table_marginal_x_one",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 21, joint distribution functions",
+    "reason": "Marginal P(X=1)=3/8+1/4=5/8 from the joint table entries.",
+    "expr": "3/8+1/4",
+    "exact": "5/8"
+  },
+  {
+    "id": "cp_joint_table_conditional_y_given_x",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 21, joint distribution functions",
+    "reason": "P(Y=1|X=1)=(1/4)/(5/8)=2/5.",
+    "expr": "(1/4)/(5/8)",
+    "exact": "2/5"
+  },
+  {
+    "id": "cp_joint_table_expected_product",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 23, expectation of sums",
+    "reason": "Only the (1,1) cell contributes to E[XY], so E[XY]=1/4.",
+    "expr": "1*1*(1/4)+1*0*(3/8)+0*1*(1/4)+0*0*(1/8)",
+    "exact": "1/4"
+  },
+  {
+    "id": "cp_joint_table_covariance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 24, covariance and correlation",
+    "reason": "Cov(X,Y)=E[XY]-E[X]E[Y]=1/4-(5/8)(1/2)=-1/16.",
+    "expr": "1/4-(5/8)*(1/2)",
+    "exact": "-1/16"
+  },
+  {
+    "id": "cp_joint_table_correlation",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 24, covariance and correlation",
+    "reason": "Correlation is (-1/16)/sqrt((15/64)(1/4))=-1/sqrt(15), rounded to 15 decimals.",
+    "expr": "numeric(-1/sqrt(15), digits: 16)",
+    "approx": -0.258198889747161,
+    "atol": 1e-14
+  },
+  {
+    "id": "cp_joint_uniform_triangle_probability_x_half",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 21, joint distribution functions",
+    "reason": "Density 2 on the unit triangle gives P(X<1/2)=integral_0^(1/2)2(1-x)dx=3/4.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(2*(1-x), x, 0, 1/2)",
+    "exact": "3/4"
+  },
+  {
+    "id": "cp_joint_uniform_triangle_marginal_density",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 21, joint distribution functions",
+    "reason": "The marginal density 2(1-x) at x=1/2 equals 1.",
+    "expr": "2*(1-1/2)",
+    "exact": "1"
+  },
+  {
+    "id": "cp_joint_uniform_triangle_mean_x",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 23, expectation of sums",
+    "reason": "E[X]=integral_0^1 x*2(1-x)dx=1/3 for the unit-triangle uniform distribution.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x*2*(1-x), x, 0, 1)",
+    "exact": "1/3"
+  },
+  {
+    "id": "cp_variance_linear_combination_independent",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 24, covariance and correlation",
+    "reason": "Independent X,Y with variances 4 and 9 give Var(2X-Y)=4*4+9=25.",
+    "expr": "4*4+9",
+    "exact": "25"
+  },
+  {
+    "id": "cp_variance_sum_correlated",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 24, covariance and correlation",
+    "reason": "Var(X+Y)=4+9+2*3=19 when the variances are 4,9 and covariance is 3.",
+    "expr": "4+9+2*3",
+    "exact": "19"
+  },
+  {
+    "id": "cp_covariance_scaled_variables",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 24, covariance and correlation",
+    "reason": "Cov(2X,3Y)=6Cov(X,Y)=6*(5/6)=5.",
+    "expr": "6*(5/6)",
+    "exact": "5"
+  },
+  {
+    "id": "cp_joint_normal_conditional_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 25, conditional expectation",
+    "reason": "With means 1,2, standard deviations 3,2, correlation 4/5, E[X|Y=4]=1+(4/5)(3/2)(4-2)=17/5.",
+    "expr": "1+(4/5)*(3/2)*(4-2)",
+    "exact": "17/5"
+  },
+  {
+    "id": "cp_joint_normal_conditional_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 25, conditional expectation",
+    "reason": "Conditional variance is 9(1-(4/5)^2)=9*(9/25)=81/25.",
+    "expr": "9*(1-(4/5)^2)",
+    "exact": "81/25"
+  },
+  {
+    "id": "cp_sum_independent_poisson_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 22, sums of independent random variables",
+    "reason": "Independent Poisson rates 3/2 and 5/2 add, so the sum has mean 4.",
+    "expr": "3/2+5/2",
+    "exact": "4"
+  },
+  {
+    "id": "cp_convolution_bernoulli_sum_two",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 22, sums of independent random variables",
+    "reason": "Independent Bernoulli(1/3) and Bernoulli(1/4) both equal one with probability (1/3)(1/4)=1/12, the P(sum=2) convolution term.",
+    "expr": "(1/3)*(1/4)",
+    "exact": "1/12"
+  },
+  {
+    "id": "cp_mgf_bernoulli_at_log_two",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26, moment generating functions",
+    "reason": "Bernoulli(1/4) MGF at log 2 is 3/4+(1/4)*2=5/4.",
+    "expr": "simplify(3/4+(1/4)*exp(log(2)))",
+    "exact": "5/4"
+  },
+  {
+    "id": "cp_mgf_poisson_at_log_two",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26, moment generating functions",
+    "reason": "Poisson(3) MGF at log 2 is exp(3(2-1))=exp(3), rounded to 15 decimals.",
+    "expr": "numeric(exp(3), digits: 16)",
+    "approx": 20.085536923187668,
+    "atol": 1e-14
+  },
+  {
+    "id": "cp_mgf_normal_at_half",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26, moment generating functions",
+    "reason": "Normal mean 1, variance 4 at t=1/2 gives exp(1/2+4*(1/4)/2)=exp(1), rounded to 15 decimals.",
+    "expr": "numeric(exp(1), digits: 16)",
+    "approx": 2.718281828459045,
+    "atol": 1e-14
+  },
+  {
+    "id": "cp_mgf_exponential_rate_two_at_one",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26, moment generating functions",
+    "reason": "Exponential rate 2 MGF at t=1 is 2/(2-1)=2.",
+    "expr": "2/(2-1)",
+    "exact": "2"
+  },
+  {
+    "id": "cp_mgf_uniform_zero_two_at_one",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26, moment generating functions",
+    "reason": "Uniform(0,2) MGF at t=1 is (exp(2)-1)/2, rounded to 15 decimals.",
+    "expr": "numeric((exp(2)-1)/2, digits: 16)",
+    "approx": 3.194528049465325,
+    "atol": 1e-14
+  },
+  {
+    "id": "cp_mgf_derivative_standard_normal_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26, moment generating functions",
+    "reason": "Differentiating exp(t^2/2) and evaluating at 0 gives the standard normal mean 0.",
+    "setup": "symbol t: Real",
+    "expr": "subst(diff(exp(t^2/2), t), t=0)",
+    "exact": "0"
+  },
+  {
+    "id": "cp_mgf_second_derivative_standard_normal",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26, moment generating functions",
+    "reason": "The second derivative of exp(t^2/2) at 0 is E[Z^2]=1 for standard normal Z.",
+    "setup": "symbol t: Real",
+    "expr": "subst(diff(exp(t^2/2), t, 2), t=0)",
+    "exact": "1"
+  },
+  {
+    "id": "cp_pgf_binomial_at_half",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26, moment generating functions",
+    "reason": "Bin(4,1/3) probability generating function at s=1/2 is (2/3+(1/3)(1/2))^4=(5/6)^4=625/1296.",
+    "expr": "(2/3+(1/3)*(1/2))^4",
+    "exact": "625/1296"
+  },
+  {
+    "id": "cp_pgf_geometric_at_half",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26, moment generating functions",
+    "reason": "Geometric trials with p=1/2 has PGF ps/(1-(1-p)s); at s=1/2 this is (1/4)/(3/4)=1/3.",
+    "expr": "((1/2)*(1/2))/(1-(1/2)*(1/2))",
+    "exact": "1/3"
+  },
+  {
+    "id": "cp_characteristic_rademacher_quarter_turn",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26, moment generating functions",
+    "reason": "A Rademacher characteristic function cos(t) at t=pi/4 equals sqrt(2)/2, rounded to 15 decimals.",
+    "expr": "numeric(cos(pi/4), digits: 16)",
+    "approx": 0.707106781186548,
+    "atol": 1e-14
+  },
+  {
+    "id": "cp_characteristic_normal_real_part_two",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26, moment generating functions",
+    "reason": "Standard normal characteristic function at t=2 is exp(-2), entirely real, rounded to 15 decimals.",
+    "expr": "numeric(exp(-2), digits: 16)",
+    "approx": 0.135335283236613,
+    "atol": 1e-14
+  },
+  {
+    "id": "cp_affine_transform_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 10, variance",
+    "reason": "Var(2X+3)=4Var(X)=4*5=20.",
+    "expr": "4*5",
+    "exact": "20"
+  },
+  {
+    "id": "cp_square_transform_uniform_cdf",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20, more continuous random variables",
+    "reason": "For X uniform on (-1,1), P(X^2<=1/4)=P(|X|<=1/2)=1/2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1/2, x, -1/2, 1/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "cp_negative_log_uniform_cdf_one",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20, more continuous random variables",
+    "reason": "If U is uniform(0,1), -log U is exponential(1), so P(-log U<=1)=1-exp(-1), rounded to 15 decimals.",
+    "expr": "numeric(1-exp(-1), digits: 16)",
+    "approx": 0.632120558828558,
+    "atol": 1e-14
+  },
+  {
+    "id": "cp_linear_transform_density_value",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20, more continuous random variables",
+    "reason": "Y=2X with X uniform(0,1) has density f_Y(1)=(1/2)f_X(1/2)=1/2 by the Jacobian factor.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "cp_chebyshev_bound_variance_thirtysix",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 27, weak law of large numbers",
+    "reason": "Chebyshev gives P(|X-mu|>=12)<=36/12^2=1/4.",
+    "expr": "36/12^2",
+    "exact": "1/4"
+  },
+  {
+    "id": "cp_markov_bound_mean_six",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 27, weak law of large numbers",
+    "reason": "Markov gives P(X>=18)<=E[X]/18=6/18=1/3 for nonnegative X.",
+    "expr": "6/18",
+    "exact": "1/3"
+  },
+  {
+    "id": "cp_sample_mean_variance_hundred",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 27, weak law of large numbers",
+    "reason": "Sample mean of 100 iid variables with variance 25 has variance 25/100=1/4.",
+    "expr": "25/100",
+    "exact": "1/4"
+  },
+  {
+    "id": "cp_chebyshev_sample_mean_bound",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 27, weak law of large numbers",
+    "reason": "With variance 8 and n=100, Var(mean)=2/25; Chebyshev at epsilon 2/5 gives (2/25)/(4/25)=1/2.",
+    "expr": "(8/100)/((2/5)^2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "cp_clt_binomial_continuity_z",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 30, central limit theorem",
+    "reason": "Bin(100,1/2) has mean 50 and sd 5; continuity-corrected threshold 59.5 gives z=(119/2-50)/5=19/10.",
+    "expr": "(119/2-50)/5",
+    "exact": "19/10"
+  },
+  {
+    "id": "cp_clt_standard_normal_probability_below_one",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 30, central limit theorem",
+    "reason": "The CLT limit P(Z<=1)=1/2+integral_0^1 exp(-x^2/2)/sqrt(2pi)dx, evaluated by quadrature. Tolerance 1e-06 covers the approximation.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(1/2+integrate(exp(-x^2/2)/sqrt(2*pi), x, 0, 1), digits: 16)",
+    "approx": 0.841344746068543,
+    "atol": 1e-06
+  },
+  {
+    "id": "cp_clt_sample_mean_standard_deviation",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 30, central limit theorem",
+    "reason": "With sigma=6 and n=144, the sample-mean standard deviation is 6/sqrt(144)=1/2.",
+    "expr": "6/sqrt(144)",
+    "exact": "1/2"
+  },
+  {
+    "id": "cp_poisson_limit_binomial_zero",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 12, Poisson random variables",
+    "reason": "Bin(100,1/50) has mean 2; the Poisson limit gives P(X=0) approximately exp(-2), rounded to 15 decimals.",
+    "expr": "numeric(exp(-2), digits: 16)",
+    "approx": 0.135335283236613,
+    "atol": 1e-14
+  },
+  {
+    "id": "cp_poisson_limit_probability_one",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 12, Poisson random variables",
+    "reason": "The Poisson(3) limit gives P(X=1)=3exp(-3), rounded to 15 decimals.",
+    "expr": "numeric(3*exp(-3), digits: 16)",
+    "approx": 0.149361205103592,
+    "atol": 1e-14
+  },
+  {
+    "id": "cp_lln_proportion_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 27, weak law of large numbers",
+    "reason": "A proportion with p=1/4 and n=300 has variance (1/4)(3/4)/300=1/1600.",
+    "expr": "((1/4)*(3/4))/300",
+    "exact": "1/1600"
+  },
+  {
+    "id": "cp_clt_skewness_scaling",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 30, central limit theorem",
+    "reason": "Standardized-sum skewness scales as gamma/sqrt(n); gamma=2 and n=16 give 2/4=1/2.",
+    "expr": "2/sqrt(16)",
+    "exact": "1/2"
+  },
+  {
+    "id": "cp_weak_law_chebyshev_rate_bound",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 27, weak law of large numbers",
+    "reason": "Variance 4, n=900, epsilon 1/10: Chebyshev bound is (4/900)/(1/100)=4/9.",
+    "expr": "(4/900)/((1/10)^2)",
+    "exact": "4/9"
+  },
+  {
+    "id": "cp_delta_method_log_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 30, central limit theorem",
+    "reason": "Delta method for log at mu=2: (1/2)^2 * 8/32=1/16.",
+    "expr": "(1/2)^2*8/32",
+    "exact": "1/16"
+  },
+  {
+    "id": "cp_clt_two_sigma_interval_probability",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 30, central limit theorem",
+    "reason": "The CLT limit P(|Z|<=2)=integral_-2^2 exp(-x^2/2)/sqrt(2pi)dx, evaluated by quadrature. Tolerance 1e-06 covers the approximation.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(exp(-x^2/2)/sqrt(2*pi), x, -2, 2), digits: 16)",
+    "approx": 0.954499736103642,
+    "atol": 1e-06
+  },
+  {
+    "id": "cp_hoeffding_bound_fifty_tenth",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 27, weak law of large numbers",
+    "reason": "Hoeffding for bounded [0,1] variables gives exp(-2*50*(1/10)^2)=exp(-1), rounded to 15 decimals.",
+    "expr": "numeric(exp(-1), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  }
+]

@@ -1,0 +1,622 @@
+[
+  {
+    "id": "prob27_urn_three_red_two_blue",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 5",
+    "reason": "Choose 3 of 5 red and 2 of 4 blue from 9: (10*6)/126=10/21.",
+    "expr": "(10*6)/126",
+    "exact": "10/21"
+  },
+  {
+    "id": "prob27_birthday_four_distinct",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 5",
+    "reason": "Sequential choices give 365*364*363*362/365^4. Rounded to 15 decimals.",
+    "expr": "numeric(365*364*363*362/365^4, digits: 16)",
+    "approx": 0.98364408753345,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob27_derangement_four",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 2",
+    "reason": "Inclusion-exclusion gives 9 derangements of 4, hence 9/24=3/8.",
+    "expr": "9/24",
+    "exact": "3/8"
+  },
+  {
+    "id": "prob27_inclusion_exclusion_three",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 4",
+    "reason": "Union probability is 1/2+1/3+1/4-1/6-1/8-1/12+1/24 =18/24=3/4.",
+    "expr": "1/2+1/3+1/4-1/6-1/8-1/12+1/24",
+    "exact": "3/4"
+  },
+  {
+    "id": "prob27_bayes_prior_two_fifths",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 7",
+    "reason": "Bayes: (2/5)(4/5)/[(2/5)(4/5)+(3/5)(1/10)]=16/19.",
+    "expr": "((2/5)*(4/5))/((2/5)*(4/5)+(3/5)*(1/10))",
+    "exact": "16/19"
+  },
+  {
+    "id": "prob27_total_probability_sevenths",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 6",
+    "reason": "Total probability (3/7)(2/9)+(4/7)(5/12)=2/21+5/21=1/3.",
+    "expr": "(3/7)*(2/9)+(4/7)*(5/12)",
+    "exact": "1/3"
+  },
+  {
+    "id": "prob27_dice_sum_ten_first_large",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 6",
+    "reason": "Three of 18 outcomes with first die at least 4 sum to 10, so 3/18=1/6.",
+    "expr": "3/18",
+    "exact": "1/6"
+  },
+  {
+    "id": "prob27_independent_at_least_one_three",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 7",
+    "reason": "Complement is (4/5)(5/7)(2/3)=8/21, leaving 13/21.",
+    "expr": "1-(4/5)*(5/7)*(2/3)",
+    "exact": "13/21"
+  },
+  {
+    "id": "prob27_odds_five_to_three",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 6",
+    "reason": "Odds 5:3 convert to probability 5/(5+3)=5/8.",
+    "expr": "5/(5+3)",
+    "exact": "5/8"
+  },
+  {
+    "id": "prob27_exactly_two_aces",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 5",
+    "reason": "Hypergeometric count is C(4,2)C(48,3)/C(52,5)=(6*17296)/2598960=2162/54145.",
+    "expr": "(6*17296)/2598960",
+    "exact": "2162/54145"
+  },
+  {
+    "id": "prob27_multinomial_two_one_one",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 2",
+    "reason": "Multinomial coefficient 12 times (1/2)^2(3/10)(1/5)=9/50.",
+    "expr": "12*(1/2)^2*(3/10)*(1/5)",
+    "exact": "9/50"
+  },
+  {
+    "id": "prob27_coupon_collector_six",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 9",
+    "reason": "Expected time is 6(1+1/2+1/3+1/4+1/5+1/6)=147/10.",
+    "expr": "6*(1+1/2+1/3+1/4+1/5+1/6)",
+    "exact": "147/10"
+  },
+  {
+    "id": "prob27_expected_hat_matches_five",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 9",
+    "reason": "Five indicators each have mean 1/5, so linearity gives 1.",
+    "expr": "5*(1/5)",
+    "exact": "1"
+  },
+  {
+    "id": "prob27_polya_two_red",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 6",
+    "reason": "Polya urn: first red 3/8, then red 4/9, product 1/6.",
+    "expr": "(3/8)*(4/9)",
+    "exact": "1/6"
+  },
+  {
+    "id": "prob27_monty_hall_switch",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 6",
+    "reason": "Switching wins exactly when the initial door was wrong, probability 2/3.",
+    "expr": "1-1/3",
+    "exact": "2/3"
+  },
+  {
+    "id": "prob27_binomial_twelve_three",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 11",
+    "reason": "C(12,3)=220, so P=220(1/4)^3(3/4)^9=4330260/16777216 simplified.",
+    "expr": "220*(1/4)^3*(3/4)^9",
+    "exact": "1082565/4194304"
+  },
+  {
+    "id": "prob27_binomial_twelve_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 11",
+    "reason": "Variance np(1-p)=12(1/4)(3/4)=9/4.",
+    "expr": "12*(1/4)*(3/4)",
+    "exact": "9/4"
+  },
+  {
+    "id": "prob27_poisson_three_two",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 12",
+    "reason": "Poisson mean 3: P(X=2)=e^-3 3^2/2. Rounded to 15 decimals.",
+    "expr": "numeric(exp(-3)*9/2, digits: 16)",
+    "approx": 0.224041807655388,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob27_poisson_thinning_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 13",
+    "reason": "Thinning a rate-8 process with retention 3/8 gives mean rate 3.",
+    "expr": "8*(3/8)",
+    "exact": "3"
+  },
+  {
+    "id": "prob27_geometric_mean_two_fifths",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 14",
+    "reason": "Geometric mean including success trial is 1/(2/5)=5/2.",
+    "expr": "1/(2/5)",
+    "exact": "5/2"
+  },
+  {
+    "id": "prob27_geometric_variance_two_fifths",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 10",
+    "reason": "Variance (1-p)/p^2=(3/5)/(4/25)=15/4.",
+    "expr": "(3/5)/(2/5)^2",
+    "exact": "15/4"
+  },
+  {
+    "id": "prob27_negative_binomial_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 14",
+    "reason": "Trials to fourth success at p=1/3 have mean 4/(1/3)=12.",
+    "expr": "4/(1/3)",
+    "exact": "12"
+  },
+  {
+    "id": "prob27_negative_binomial_tenth_trial",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 14",
+    "reason": "Fourth success on trial 10: C(9,3)(1/3)^4(2/3)^6.",
+    "expr": "84*(1/3)^4*(2/3)^6",
+    "exact": "1792/19683"
+  },
+  {
+    "id": "prob27_hypergeometric_mean_draw",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 14",
+    "reason": "Drawing 6 from 20 with 7 successes gives mean 6*7/20=21/10.",
+    "expr": "6*7/20",
+    "exact": "21/10"
+  },
+  {
+    "id": "prob27_discrete_uniform_variance_twenty",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 10",
+    "reason": "Uniform on 1..20 variance is (20^2-1)/12=133/4.",
+    "expr": "(20^2-1)/12",
+    "exact": "133/4"
+  },
+  {
+    "id": "prob27_expected_max_two_dice",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 9",
+    "reason": "Summing k(2k-1)/36 for k=1..6 gives 161/36.",
+    "expr": "(1*1+2*3+3*5+4*7+5*9+6*11)/36",
+    "exact": "161/36"
+  },
+  {
+    "id": "prob27_expected_min_two_dice",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 9",
+    "reason": "Minimum is 7-maximum in distribution, so mean 7-161/36=91/36.",
+    "expr": "7-161/36",
+    "exact": "91/36"
+  },
+  {
+    "id": "prob27_poisson_process_no_events",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 13",
+    "reason": "Rate 2 for time 3 gives Poisson mean 6 and no-event probability e^-6. Rounded to 15 decimals.",
+    "expr": "numeric(exp(-6), digits: 16)",
+    "approx": 0.002478752176666,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob27_poisson_process_four_events",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 13",
+    "reason": "Mean 6 gives P(N=4)=e^-6 6^4/24=54e^-6. Rounded to 15 decimals.",
+    "expr": "numeric(54*exp(-6), digits: 16)",
+    "approx": 0.133852617539983,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob27_sampling_indicator_covariance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 24",
+    "reason": "Without replacement from 10 with 4 successes, indicator covariance is -(2/5)(3/5)/9=-2/75.",
+    "expr": "-((2/5)*(3/5))/9",
+    "exact": "-2/75"
+  },
+  {
+    "id": "prob27_uniform_mean_interval",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 17",
+    "reason": "Uniform(-2,5) mean is midpoint 3/2.",
+    "expr": "(-2+5)/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "prob27_uniform_variance_interval",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 17",
+    "reason": "Uniform width 7 variance is 49/12.",
+    "expr": "7^2/12",
+    "exact": "49/12"
+  },
+  {
+    "id": "prob27_uniform_tail_three",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 17",
+    "reason": "P(X>3) for Uniform(-2,5) is length ratio 2/7.",
+    "expr": "2/7",
+    "exact": "2/7"
+  },
+  {
+    "id": "prob27_exponential_median_rate_three",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 19",
+    "reason": "Median solves exp(-3m)=1/2, so m=log(2)/3. Rounded to 15 decimals.",
+    "expr": "numeric(log(2)/3, digits: 16)",
+    "approx": 0.231049060186648,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob27_exponential_tail_rate_three",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 19",
+    "reason": "P(X>1)=exp(-3). Rounded to 15 decimals.",
+    "expr": "numeric(exp(-3), digits: 16)",
+    "approx": 0.049787068367864,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob27_normal_density_at_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 18",
+    "reason": "Normal density at its mean with sigma=2 is 1/(2 sqrt(2pi)). Rounded to 15 decimals.",
+    "expr": "numeric(1/(2*sqrt(2*pi)), digits: 16)",
+    "approx": 0.199471140200716,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob27_gamma_mean_shape_rate",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20",
+    "reason": "Gamma shape 4 rate 2 mean is 4/2=2.",
+    "expr": "4/2",
+    "exact": "2"
+  },
+  {
+    "id": "prob27_gamma_variance_shape_rate",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20",
+    "reason": "Gamma variance shape/rate^2=4/4=1.",
+    "expr": "4/2^2",
+    "exact": "1"
+  },
+  {
+    "id": "prob27_beta_mean_three_five",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20",
+    "reason": "Beta(3,5) mean is 3/(3+5)=3/8.",
+    "expr": "3/(3+5)",
+    "exact": "3/8"
+  },
+  {
+    "id": "prob27_beta_variance_three_five",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20",
+    "reason": "Beta variance is 3*5/[(8)^2*9]=5/192.",
+    "expr": "(3*5)/(8^2*9)",
+    "exact": "5/192"
+  },
+  {
+    "id": "prob27_triangular_density_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 17",
+    "reason": "Density 3x^2 on [0,1] has mean integral 3x^3 dx=3/4.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(3*x^3, x, 0, 1)",
+    "exact": "3/4"
+  },
+  {
+    "id": "prob27_pareto_mean_alpha_three",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20",
+    "reason": "Pareto alpha=3, xm=2 mean is alpha xm/(alpha-1)=3.",
+    "expr": "3*2/(3-1)",
+    "exact": "3"
+  },
+  {
+    "id": "prob27_pareto_tail_four",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20",
+    "reason": "P(X>4)=(2/4)^3=1/8.",
+    "expr": "(2/4)^3",
+    "exact": "1/8"
+  },
+  {
+    "id": "prob27_weibull_survival",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20",
+    "reason": "Weibull shape2 scale3 survival at 3 is exp(-(3/3)^2)=e^-1. Rounded to 15 decimals.",
+    "expr": "numeric(exp(-1), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob27_lognormal_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20",
+    "reason": "Lognormal mu=1 sigma=1/2 mean exp(1+1/8)=exp(9/8). Rounded to 15 decimals.",
+    "expr": "numeric(exp(9/8), digits: 16)",
+    "approx": 3.080216848918031,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob27_joint_table_covariance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 24",
+    "reason": "Joint table gives E[XY]=1/2, E[X]=E[Y]=1/2, covariance 1/2-1/4=1/4.",
+    "expr": "1/2-(1/2)*(1/2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "prob27_tower_conditional_expectation",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 25",
+    "reason": "Conditional means 2 and 5 with probabilities 1/4,3/4 average to 17/4.",
+    "expr": "(1/4)*2+(3/4)*5",
+    "exact": "17/4"
+  },
+  {
+    "id": "prob27_total_variance_law",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 25",
+    "reason": "E conditional variance 3 plus variance of conditional means 4 gives 7.",
+    "expr": "3+4",
+    "exact": "7"
+  },
+  {
+    "id": "prob27_correlation_from_covariance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 24",
+    "reason": "Correlation is covariance 6 divided by sds 3 and4, giving 1/2.",
+    "expr": "6/(3*4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "prob27_sum_normal_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 22",
+    "reason": "Independent normal variances 4 and9 add to13.",
+    "expr": "4+9",
+    "exact": "13"
+  },
+  {
+    "id": "prob27_difference_normal_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 22",
+    "reason": "Difference of independent normals means 7-3=4.",
+    "expr": "7-3",
+    "exact": "4"
+  },
+  {
+    "id": "prob27_uniform_sum_cdf_one",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 22",
+    "reason": "Sum of two Uniform(0,1) CDF at1 is triangular area1/2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x, x, 0, 1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "prob27_uniform_minimum_mean_three",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 21",
+    "reason": "Minimum of 3 Uniform(0,1) is Beta(1,3), mean1/4.",
+    "expr": "1/(1+3)",
+    "exact": "1/4"
+  },
+  {
+    "id": "prob27_uniform_maximum_mean_three",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 21",
+    "reason": "Maximum of 3 Uniform(0,1) is Beta(3,1), mean3/4.",
+    "expr": "3/(3+1)",
+    "exact": "3/4"
+  },
+  {
+    "id": "prob27_uniform_median_variance_three",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 21",
+    "reason": "Median of 3 uniforms is Beta(2,2), variance4/(16*5)=1/20.",
+    "expr": "4/(16*5)",
+    "exact": "1/20"
+  },
+  {
+    "id": "prob27_sample_mean_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 23",
+    "reason": "Sample mean of 16 iid variance8 variables has variance8/16=1/2.",
+    "expr": "8/16",
+    "exact": "1/2"
+  },
+  {
+    "id": "prob27_conditional_normal_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 21",
+    "reason": "Bivariate normal conditional mean 1+(3/5)(2/3)(4-1)=11/5.",
+    "expr": "1+(3/5)*(2/3)*(4-1)",
+    "exact": "11/5"
+  },
+  {
+    "id": "prob27_conditional_normal_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 21",
+    "reason": "Conditional variance 9(1-(3/5)^2)=144/25.",
+    "expr": "9*(1-(3/5)^2)",
+    "exact": "144/25"
+  },
+  {
+    "id": "prob27_wald_random_sum_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 23",
+    "reason": "Random sum mean E[N]E[X]=6*(5/2)=15.",
+    "expr": "6*(5/2)",
+    "exact": "15"
+  },
+  {
+    "id": "prob27_wald_random_sum_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 23",
+    "reason": "Variance E[N]Var(X)+Var(N)(E X)^2=6*2+3*(5/2)^2=123/4.",
+    "expr": "6*2+3*(5/2)^2",
+    "exact": "123/4"
+  },
+  {
+    "id": "prob27_bernoulli_mgf_at_one",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26",
+    "reason": "Bernoulli p=1/3 MGF at1 is 2/3+e/3. Rounded to 15 decimals.",
+    "expr": "numeric(2/3+exp(1)/3, digits: 16)",
+    "approx": 1.572760609486348,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob27_poisson_mgf_at_one",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26",
+    "reason": "Poisson mean2 MGF at1 exp(2(e-1)). Rounded to 15 decimals.",
+    "expr": "numeric(exp(2*(exp(1)-1)), digits: 16)",
+    "approx": 31.079973004503163,
+    "atol": 1e-12
+  },
+  {
+    "id": "prob27_normal_mgf_at_one",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26",
+    "reason": "Normal mean1 variance4 MGF at1 exp(1+2)=e^3. Rounded to 15 decimals.",
+    "expr": "numeric(exp(3), digits: 16)",
+    "approx": 20.085536923187664,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob27_exponential_mgf_value",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26",
+    "reason": "Exponential rate3 MGF at1 is3/(3-1)=3/2.",
+    "expr": "3/(3-1)",
+    "exact": "3/2"
+  },
+  {
+    "id": "prob27_uniform_mgf_at_one",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26",
+    "reason": "Uniform(0,2) MGF at1 is (e^2-1)/2. Rounded to 15 decimals.",
+    "expr": "numeric((exp(2)-1)/2, digits: 16)",
+    "approx": 3.194528049465325,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob27_geometric_pgf_half",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26",
+    "reason": "Geometric p=1/2 PGF at1/2 is (1/4)/(1-1/4)=1/3.",
+    "expr": "(1/4)/(1-1/4)",
+    "exact": "1/3"
+  },
+  {
+    "id": "prob27_chebyshev_bound_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 27",
+    "reason": "Chebyshev with variance9 and deviation6 bounds tail by9/36=1/4.",
+    "expr": "9/6^2",
+    "exact": "1/4"
+  },
+  {
+    "id": "prob27_cantelli_bound",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 27",
+    "reason": "Cantelli bound variance/(variance+deviation^2)=4/(4+16)=1/5.",
+    "expr": "4/(4+4^2)",
+    "exact": "1/5"
+  },
+  {
+    "id": "prob27_hoeffding_bound_twenty",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 27",
+    "reason": "Hoeffding for 20 Bernoulli, deviation1/4: exp(-2*20/16)=exp(-5/2). Rounded to 15 decimals.",
+    "expr": "numeric(exp(-5/2), digits: 16)",
+    "approx": 0.082084998623899,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob27_clt_standardized_probability",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 30",
+    "reason": "CLT approximation Phi(1); quadrature tolerance stated. Rounded to 15 decimals.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(1/2+integrate(exp(-x^2/2)/sqrt(2*pi), x, 0, 1), digits: 16)",
+    "approx": 0.841344746068543,
+    "atol": 1e-06
+  },
+  {
+    "id": "prob27_markov_stationary_first",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 32",
+    "reason": "Two-state chain transition rows (4/5,1/5),(3/10,7/10) stationary first coordinate (3/10)/(1/5+3/10)=3/5.",
+    "expr": "(3/10)/((1/5)+(3/10))",
+    "exact": "3/5"
+  },
+  {
+    "id": "prob27_markov_mean_return_time",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 32",
+    "reason": "Mean recurrence time is reciprocal stationary probability1/(3/5)=5/3.",
+    "expr": "1/(3/5)",
+    "exact": "5/3"
+  },
+  {
+    "id": "prob27_entropy_fair_coin_bits",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 33",
+    "reason": "Entropy -2*(1/2)log2(1/2)=1 bit.",
+    "expr": "simplify(-(1/2)*log(1/2)/log(2)-(1/2)*log(1/2)/log(2))",
+    "exact": "1"
+  },
+  {
+    "id": "prob27_bsc_capacity_quarter",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 33",
+    "reason": "BSC capacity1-h2(1/4), h2 computed with natural logs divided by log2. Rounded to 15 decimals.",
+    "expr": "numeric(1+(1/4)*log(1/4)/log(2)+(3/4)*log(3/4)/log(2), digits: 16)",
+    "approx": 0.188721875540867,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob27_jensen_exponential_gap",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 31",
+    "reason": "For X uniform on {0,2}, E exp(X)-exp(E X)=(1+e^2)/2-e. Rounded to 15 decimals.",
+    "expr": "numeric((1+exp(2))/2-exp(1), digits: 16)",
+    "approx": 1.476246221006279,
+    "atol": 1e-14
+  }
+]

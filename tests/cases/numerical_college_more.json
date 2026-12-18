@@ -1,0 +1,610 @@
+[
+  {
+    "id": "num33_false_position_cubic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "For x^3-2 on [1,2], false position weights the endpoints by f(1)=-1 and f(2)=6.",
+    "expr": "1-(-1)*(2-1)/(6-(-1))",
+    "exact": "8/7"
+  },
+  {
+    "id": "num33_illinois_weighted_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "False position gives 8/7 with f=-174/343 and retains b=2; Illinois halves f(b)=6 to 3 before the next step.",
+    "expr": "8/7-(-174/343)*(2-8/7)/(3-(-174/343))",
+    "exact": "508/401"
+  },
+  {
+    "id": "num33_halley_sqrt5",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "Halley iteration for x^2-5 at x=2 uses f=-1, fprime=4, and fsecond=2.",
+    "expr": "2-(2*(-1)*4)/(2*4^2-(-1)*2)",
+    "exact": "38/17"
+  },
+  {
+    "id": "num33_modified_newton_double_root",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "For (x-2)^2(x+1) at x=3, f=4 and fprime=9; multiplicity two doubles the Newton correction.",
+    "expr": "3-2*4/9",
+    "exact": "19/9"
+  },
+  {
+    "id": "num33_newton_reciprocal_seven_first",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "Newton iteration for 1/x-7 is x(2-7x), started at 1/8.",
+    "expr": "(1/8)*(2-7*(1/8))",
+    "exact": "9/64"
+  },
+  {
+    "id": "num33_newton_reciprocal_seven_second",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "Applying x(2-7x) again to 9/64 gives the second reciprocal iterate.",
+    "expr": "(9/64)*(2-7*(9/64))",
+    "exact": "585/4096"
+  },
+  {
+    "id": "num33_fixed_point_shifted_quadratic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "The fixed-point map g(x)=1+2/x for x^2=x+2 sends 3 to 5/3.",
+    "expr": "1+2/3",
+    "exact": "5/3"
+  },
+  {
+    "id": "num33_aitken_geometric_sequence",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "Aitken extrapolation of 1, 3/2, 7/4 removes the geometric error with ratio 1/2.",
+    "expr": "1-((3/2-1)^2)/((7/4)-(3/2)*2+1)",
+    "exact": "2"
+  },
+  {
+    "id": "num33_steffensen_shifted_quadratic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "Steffensen acceleration uses g(3)=5/3 and g(5/3)=11/5 for g(x)=1+2/x.",
+    "expr": "3-((5/3-3)^2)/((11/5)-2*(5/3)+3)",
+    "exact": "43/21"
+  },
+  {
+    "id": "num33_inverse_quadratic_interpolation",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "Inverse quadratic interpolation through (0,-2), (1,-1), (2,6) evaluates the inverse Lagrange form at zero.",
+    "expr": "0*(2*(-6))/((-1)*(-8))+1*(2*(-6))/((1)*(-7))+2*(2*1)/((8)*(7))",
+    "exact": "25/14"
+  },
+  {
+    "id": "num33_newton_system_first_component",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "At (1,2), the Newton correction for x+y=3 and x^2+y=5 solves J delta=(0,2), so delta_x=2.",
+    "expr": "1+linearSolve([[1,1],[2,1]],[0,2]).solution[1]",
+    "exact": "3"
+  },
+  {
+    "id": "num33_broyden_update_entry",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "Broyden rank-one update with B=I, s=(1,0), y=(2,1) changes the (1,1) entry by (2-1)*1.",
+    "expr": "1+(2-1)*1/1",
+    "exact": "2"
+  },
+  {
+    "id": "num33_triple_root_error_ratio",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "Ordinary Newton iteration at a triple root multiplies the leading error by (m-1)/m=2/3.",
+    "expr": "(3-1)/3",
+    "exact": "2/3"
+  },
+  {
+    "id": "num33_secant_order",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "The secant method has local convergence order equal to the golden ratio. The value is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric((1+sqrt(5))/2, digits: 16)",
+    "approx": 1.618033988749895,
+    "atol": 1e-14
+  },
+  {
+    "id": "num33_bisection_midpoint_error_bound",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 1-8, root finding",
+    "reason": "Twelve bisection steps on an interval of width 3 leave midpoint error at most 3/2^13.",
+    "expr": "3/2^13",
+    "exact": "3/8192"
+  },
+  {
+    "id": "num33_divided_difference_first_left",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "For values 1 and 3 at x=0 and x=1, the first divided difference is 2.",
+    "expr": "(3-1)/(1-0)",
+    "exact": "2"
+  },
+  {
+    "id": "num33_divided_difference_first_right",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "For values 3 and 19 at x=1 and x=3, the first divided difference is 8.",
+    "expr": "(19-3)/(3-1)",
+    "exact": "8"
+  },
+  {
+    "id": "num33_divided_difference_second",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The second divided difference is the difference of first divided differences divided by 3.",
+    "expr": "(8-2)/(3-0)",
+    "exact": "2"
+  },
+  {
+    "id": "num33_newton_form_value",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The Newton form 1+2x+2x(x-1) at x=2 equals 9.",
+    "expr": "1+2*2+2*2*(2-1)",
+    "exact": "9"
+  },
+  {
+    "id": "num33_barycentric_weight_left",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The barycentric weight at node -1 for nodes -1,0,2 is 1/((-1)(-3)).",
+    "expr": "1/((-1-0)*(-1-2))",
+    "exact": "1/3"
+  },
+  {
+    "id": "num33_barycentric_weight_middle",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The barycentric weight at node 0 for nodes -1,0,2 is 1/((1)(-2)).",
+    "expr": "1/((0-(-1))*(0-2))",
+    "exact": "-1/2"
+  },
+  {
+    "id": "num33_natural_spline_second_derivative",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "For natural spline data (0,0),(1,1),(2,0), the interior equation is 4M_1=-12.",
+    "expr": "-12/4",
+    "exact": "-3"
+  },
+  {
+    "id": "num33_natural_spline_midpoint",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The first natural-spline piece is -x^3/2+3x/2, whose midpoint value is 11/16.",
+    "expr": "-(1/2)*(1/2)^3+(3/2)*(1/2)",
+    "exact": "11/16"
+  },
+  {
+    "id": "num33_hermite_value_quarter",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The unit-interval Hermite value basis 3x^2-2x^3 at x=1/4 is 5/32.",
+    "expr": "3*(1/4)^2-2*(1/4)^3",
+    "exact": "5/32"
+  },
+  {
+    "id": "num33_hermite_right_slope_quarter",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The right-slope Hermite basis x^3-x^2 at x=1/4 is -3/64.",
+    "expr": "(1/4)^3-(1/4)^2",
+    "exact": "-3/64"
+  },
+  {
+    "id": "num33_chebyshev_t5_half",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "T_5(x)=16x^5-20x^3+5x, evaluated at x=1/2.",
+    "expr": "16*(1/2)^5-20*(1/2)^3+5*(1/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "num33_chebyshev_quartic_t2_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "Since x^4=(T_4+4T_2+3)/8, the T_2 coefficient is 1/2.",
+    "expr": "4/8",
+    "exact": "1/2"
+  },
+  {
+    "id": "num33_chebyshev_node_four",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "A four-point Chebyshev node is cos(3pi/8). The value is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(cos(3*pi/8), digits: 16)",
+    "approx": 0.3826834323650898,
+    "atol": 1e-14
+  },
+  {
+    "id": "num33_least_squares_slope",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "For points (0,1),(1,2),(2,4), centered sums give slope (4/3+5/3)/2=3/2.",
+    "expr": "((0-1)*(1-7/3)+(2-1)*(4-7/3))/((0-1)^2+(2-1)^2)",
+    "exact": "3/2"
+  },
+  {
+    "id": "num33_pade_exp_two_two",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The [2/2] Pade approximant to e^x at x=1 is (19/12)/(7/12).",
+    "expr": "(1+1/2+1/12)/(1-1/2+1/12)",
+    "exact": "19/7"
+  },
+  {
+    "id": "num33_simpson_three_eighths_cubic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "Simpson 3/8 rule on [0,1] integrates x^3 exactly and gives 1/4.",
+    "expr": "(1/8)*(0+3*(1/27)+3*(8/27)+1)",
+    "exact": "1/4"
+  },
+  {
+    "id": "num33_weddle_sextic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "Weddle weights on six subintervals of [0,1] applied to x^6 give the displayed rational sum.",
+    "expr": "(1/20)*(0+5/46656+64/46656+6*729/46656+4096/46656+5*15625/46656+1)",
+    "exact": "1111/7776"
+  },
+  {
+    "id": "num33_gauss_lobatto_quartic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "Three-point Gauss-Lobatto weights 1/3,4/3,1/3 applied to x^4 on [-1,1] give 2/3.",
+    "expr": "(1/3)*1+(4/3)*0+(1/3)*1",
+    "exact": "2/3"
+  },
+  {
+    "id": "num33_gauss_radau_left_cubic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "Left Gauss-Radau nodes -1 and 1/3 with weights 1/2 and 3/2 applied to x^3 give -4/9.",
+    "expr": "(1/2)*(-1)+(3/2)*(1/27)",
+    "exact": "-4/9"
+  },
+  {
+    "id": "num33_gauss_two_transformed_cubic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "Two-point Gauss quadrature transformed to [0,2] has unit weights at 1-/+1/sqrt(3) and integrates x^3 exactly.",
+    "expr": "simplify((1-1/sqrt(3))^3+(1+1/sqrt(3))^3)",
+    "exact": "4"
+  },
+  {
+    "id": "num33_periodic_trapezoid_sine",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "Four-panel trapezoid samples of sine over a full period cancel; the endpoint is halved in the displayed sum. The value is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric((pi/2)*(0+1+0-1+0)/2, digits: 16)",
+    "approx": 0.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "num33_romberg_second_extrapolation",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "Romberg extrapolation combines the two first-level trapezoid extrapolants with weights 16/15 and -1/15.",
+    "expr": "(16*((4*(77/384)-3/8)/3)-((4*(3/8)-1/2)/3))/15",
+    "exact": "7/54"
+  },
+  {
+    "id": "num33_adaptive_simpson_error_estimate",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The adaptive Simpson estimate divides |S_left+S_right-S| by 15; here the two halves reproduce S.",
+    "expr": "abs(5/24+7/24-1/2)/15",
+    "exact": "0"
+  },
+  {
+    "id": "num33_five_point_derivative_quartic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The five-point derivative stencil with h=1/2 for x^4 at x=1 is exact; simplifying the displayed stencil gives 4.",
+    "expr": "(0-8*(1/16)+8*(81/16)-16)/6",
+    "exact": "4"
+  },
+  {
+    "id": "num33_five_point_second_derivative_quartic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The five-point second-derivative stencil with h=1/2 for x^4 at x=1 is exact and gives 12.",
+    "expr": "(0+16*(1/16)-30+16*(81/16)-16)/3",
+    "exact": "12"
+  },
+  {
+    "id": "num33_one_sided_derivative_cubic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The three-point one-sided derivative of x^3 at 0 with h=1/2 gives -1/2.",
+    "expr": "(-3*0+4*(1/8)-1)/1",
+    "exact": "-1/2"
+  },
+  {
+    "id": "num33_richardson_derivative_quintic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "Richardson extrapolation of central differences for x^5 at x=1 combines 61/4 and 121/16 to give derivative 5.",
+    "expr": "(4*(121/16)-61/4)/3",
+    "exact": "5"
+  },
+  {
+    "id": "num33_central_difference_truncation_quintic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The h=1 central difference of x^5 at x=1 is 61/4, exceeding the derivative 5 by 41/4.",
+    "expr": "61/4-5",
+    "exact": "41/4"
+  },
+  {
+    "id": "num33_complex_step_derivative_sine",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The complex-step derivative of sine at x=1 tends to cos(1) without subtractive cancellation. The value is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(cos(1), digits: 16)",
+    "approx": 0.5403023058681397,
+    "atol": 1e-14
+  },
+  {
+    "id": "num33_fornberg_first_derivative_weight",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-16, interpolation and quadrature",
+    "reason": "The first one-sided three-point derivative weight at the left node is -3/(2h), here h=1/2.",
+    "expr": "-3/(2*(1/2))",
+    "exact": "-3"
+  },
+  {
+    "id": "num33_adams_bashforth_three_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "AB3 with h=1/2 and y history 1,3/2,9/4 for yprime=y uses coefficients 23,-16,5 over 12.",
+    "expr": "9/4+(1/24)*(23*(9/4)-16*(3/2)+5*1)",
+    "exact": "347/96"
+  },
+  {
+    "id": "num33_adams_moulton_three_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "AM3 with h=1/2 solves the implicit coefficient 9h/24=3/32 for yprime=y.",
+    "expr": "(9/4+(1/48)*(19*(9/4)-5*(3/2)+1))/(1-9/96)",
+    "exact": "577/174"
+  },
+  {
+    "id": "num33_bdf_two_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "BDF2 for yprime=y, h=1/2, previous values 1 and 3/2 gives (6-1)/(3-1).",
+    "expr": "(4*(3/2)-1)/(3-2*(1/2))",
+    "exact": "5/2"
+  },
+  {
+    "id": "num33_leapfrog_midpoint_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "Explicit midpoint/leapfrog advances y0=1 using 2h f(y1)=3/2.",
+    "expr": "1+2*(1/2)*(3/2)",
+    "exact": "5/2"
+  },
+  {
+    "id": "num33_kutta_rk3_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "Third-order Runge-Kutta for yprime=y with h=1/2 reproduces the exponential Taylor polynomial through h^3.",
+    "expr": "1+1/2+(1/2)^2/2+(1/2)^3/6",
+    "exact": "79/48"
+  },
+  {
+    "id": "num33_ssprk3_stability_minus_one",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "The SSPRK3 stability polynomial 1+z+z^2/2+z^3/6 at z=-1 equals 1/3.",
+    "expr": "1-1+1/2-1/6",
+    "exact": "1/3"
+  },
+  {
+    "id": "num33_implicit_midpoint_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "Implicit midpoint for yprime=y and h=1/2 has amplification (1+h/2)/(1-h/2).",
+    "expr": "(1+1/4)/(1-1/4)",
+    "exact": "5/3"
+  },
+  {
+    "id": "num33_radau_iia_stability_minus_two",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "The two-stage Radau IIA stability function at z=-2 is (1/3)/3.",
+    "expr": "(1-2/3)/(1+4/3+4/6)",
+    "exact": "1/9"
+  },
+  {
+    "id": "num33_exponential_phi_one",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "For z=-1, phi_1(z)=(e^z-1)/z equals 1-e^-1. The value is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(1-exp(-1), digits: 16)",
+    "approx": 0.6321205588285577,
+    "atol": 1e-14
+  },
+  {
+    "id": "num33_step_doubling_rk4_error",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "Step doubling divides the difference between one h=1 and two h=1/2 RK4 results by 2^4-1=15.",
+    "expr": "(65/24-211/128)/15",
+    "exact": "407/5760"
+  },
+  {
+    "id": "num33_upwind_amplification_pi",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "Upwind advection amplification at theta=pi is 1-2r with Courant number r=1/4.",
+    "expr": "1-2*(1/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "num33_heat_ftcs_amplification_pi",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "FTCS heat amplification at theta=pi is 1-4r, which vanishes at r=1/4.",
+    "expr": "1-4*(1/4)",
+    "exact": "0"
+  },
+  {
+    "id": "num33_euler_stiff_decay_error",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "One Euler step with h=1/2 for yprime=-4y gives zero, so its error against e^-2 is e^-2. The value is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(exp(-2)-0, digits: 16)",
+    "approx": 0.1353352832366127,
+    "atol": 1e-14
+  },
+  {
+    "id": "num33_trapezoidal_stiff_limit",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "Trapezoidal amplification at z=-100 is (1+z/2)/(1-z/2)=-49/51, showing A-stability without L-stability.",
+    "expr": "(1-50)/(1+50)",
+    "exact": "-49/51"
+  },
+  {
+    "id": "num33_embedded_error_norm",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 17-23, ODE initial-value problems",
+    "reason": "An embedded error vector (3/25,4/25) has Euclidean norm 1/5.",
+    "expr": "sqrt((3/25)^2+(4/25)^2)",
+    "exact": "1/5"
+  },
+  {
+    "id": "num33_partial_pivot_multiplier",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 24-31, direct and iterative linear algebra",
+    "reason": "After pivoting [[6,4],[2,1]], the elimination multiplier is 2/6.",
+    "expr": "2/6",
+    "exact": "1/3"
+  },
+  {
+    "id": "num33_partial_pivot_u22",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 24-31, direct and iterative linear algebra",
+    "reason": "Eliminating with multiplier 1/3 gives U_22=1-4/3.",
+    "expr": "1-(1/3)*4",
+    "exact": "-1/3"
+  },
+  {
+    "id": "num33_cholesky_l21",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 24-31, direct and iterative linear algebra",
+    "reason": "For [[9,3],[3,5]], Cholesky L_11=3 and L_21=3/3.",
+    "expr": "3/3",
+    "exact": "1"
+  },
+  {
+    "id": "num33_cholesky_l22",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 24-31, direct and iterative linear algebra",
+    "reason": "The second Cholesky diagonal is sqrt(5-L_21^2)=sqrt(4).",
+    "expr": "sqrt(5-1^2)",
+    "exact": "2"
+  },
+  {
+    "id": "num33_forward_substitution_second",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 24-31, direct and iterative linear algebra",
+    "reason": "Forward substitution with L=[[1,0],[1,2]], b=(2,7) gives y_2=(7-2)/2.",
+    "expr": "(7-1*2)/2",
+    "exact": "5/2"
+  },
+  {
+    "id": "num33_back_substitution_first",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 24-31, direct and iterative linear algebra",
+    "reason": "Back substitution with U=[[2,1],[0,2]] and right side (5,5) gives x_1=(5-5/2)/2.",
+    "expr": "(5-1*(5/2))/2",
+    "exact": "5/4"
+  },
+  {
+    "id": "num33_jacobi_spectral_radius",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 24-31, direct and iterative linear algebra",
+    "reason": "For [[4,1],[1,3]], Jacobi iteration eigenvalues have magnitude sqrt(1/12). The value is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(1/(2*sqrt(3)), digits: 16)",
+    "approx": 0.2886751345948129,
+    "atol": 1e-14
+  },
+  {
+    "id": "num33_gauss_seidel_spectral_radius",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 24-31, direct and iterative linear algebra",
+    "reason": "For the same 2x2 system, the nonzero Gauss-Seidel eigenvalue is 1/(4*3).",
+    "expr": "1/(4*3)",
+    "exact": "1/12"
+  },
+  {
+    "id": "num33_optimal_sor_omega",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 24-31, direct and iterative linear algebra",
+    "reason": "With Jacobi spectral radius 1/2, optimal SOR omega is 2/(1+sqrt(1-rho^2)). The value is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(2/(1+sqrt(3)/2), digits: 16)",
+    "approx": 1.071796769724491,
+    "atol": 1e-14
+  },
+  {
+    "id": "num33_conjugate_gradient_alpha",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 24-31, direct and iterative linear algebra",
+    "reason": "For A=[[4,1],[1,3]], b=(1,2), r0=b and r0^T A r0=20, so alpha=5/20.",
+    "expr": "(1^2+2^2)/20",
+    "exact": "1/4"
+  },
+  {
+    "id": "num33_power_rayleigh_quotient",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 32-39, iterative eigenvalue methods",
+    "reason": "For A=[[2,1],[1,2]] and v=(2,1), Av=(5,4), so the Rayleigh quotient is 14/5.",
+    "expr": "(2*5+1*4)/(2^2+1^2)",
+    "exact": "14/5"
+  },
+  {
+    "id": "num33_householder_beta",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 32-39, iterative eigenvalue methods",
+    "reason": "For x=(3,4), the Householder vector v=(8,4) gives beta=2/(v^T v)=1/40.",
+    "expr": "2/(8^2+4^2)",
+    "exact": "1/40"
+  },
+  {
+    "id": "num33_givens_cosine",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 32-39, iterative eigenvalue methods",
+    "reason": "A Givens rotation annihilating 4 against 3 has cosine 3/5.",
+    "expr": "3/sqrt(3^2+4^2)",
+    "exact": "3/5"
+  },
+  {
+    "id": "num33_infinity_condition_number",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 24-31, direct and iterative linear algebra",
+    "reason": "For [[2,1],[1,2]], infinity norms of A and A inverse are 3 and 1.",
+    "expr": "3*1",
+    "exact": "3"
+  },
+  {
+    "id": "num33_rank_one_svd_error",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 32-39, iterative eigenvalue methods",
+    "reason": "With singular values 5 and 2, the best rank-one approximation has spectral error equal to the discarded singular value 2.",
+    "expr": "2",
+    "exact": "2"
+  }
+]

@@ -1,0 +1,622 @@
+[
+  {
+    "id": "mlt2_finite_class_epsilon_m4096",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "Hoeffding plus a union bound gives sqrt(log(2*4096/(1/20))/(2*2000)). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(sqrt(log(2*4096/(1/20))/(2*2000)), digits: 16)",
+    "approx": 0.054787420136454,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_finite_class_sample_size",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "Solving Hoeffding's bound for n gives ceil(log(2*1000/(1/100))/(2*(1/20)^2)).",
+    "expr": "ceil(log(2*1000/(1/100))/(2*(1/20)^2))",
+    "exact": "2442"
+  },
+  {
+    "id": "mlt2_sauer_bound_d4_n12",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "Sauer's sum for d=4,n=12 is 1+12+66+220+495.",
+    "expr": "1+12+66+220+495",
+    "exact": "794"
+  },
+  {
+    "id": "mlt2_sauer_bound_d6_n15",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "Sauer's sum for d=6,n=15 is 1+15+105+455+1365+3003+5005.",
+    "expr": "1+15+105+455+1365+3003+5005",
+    "exact": "9949"
+  },
+  {
+    "id": "mlt2_interval_patterns_n20",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "Intervals on 20 ordered points induce 20*21/2+1 labelings including the empty interval.",
+    "expr": "20*21/2+1",
+    "exact": "211"
+  },
+  {
+    "id": "mlt2_rectangle_vc_dimension",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "Axis-aligned rectangles in the plane have VC dimension 2*2.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "mlt2_halfspace_vc_dimension_r12",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "Affine halfspaces in R^12 have VC dimension 12+1.",
+    "expr": "12+1",
+    "exact": "13"
+  },
+  {
+    "id": "mlt2_two_sided_threshold_vc",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "Thresholds allowed in either orientation shatter two points but not three, so the VC dimension is 2.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "mlt2_covering_log_euclidean_ball",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "The standard volumetric bound gives log covering number at most 8*log(1+2*3/(1/2)). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(8*log(1+2*3/(1/2)), digits: 16)",
+    "approx": 20.519594859692294,
+    "atol": 1e-13
+  },
+  {
+    "id": "mlt2_dudley_integral_segment",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "For entropy exponent 1/2, integrating sqrt(4/u) from 1/16 to 1 gives 4-1.",
+    "expr": "4-1",
+    "exact": "3"
+  },
+  {
+    "id": "mlt2_massart_bound_r4_n400",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "Massart's lemma with radius 4 and n=400 gives 4*sqrt(2*log(256)/400). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(4*sqrt(2*log(256)/400), digits: 16)",
+    "approx": 0.666043688926158,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_rademacher_linear_radius",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "For norm radius 3, data radius 2 and n=900, the linear-class bound is 3*2/sqrt(900).",
+    "expr": "3*2/sqrt(900)",
+    "exact": "1/5"
+  },
+  {
+    "id": "mlt2_contraction_lipschitz_three",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "A 3-Lipschitz contraction multiplies a Rademacher bound 1/25 by 3.",
+    "expr": "3*(1/25)",
+    "exact": "3/25"
+  },
+  {
+    "id": "mlt2_symmetrization_gap_term",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "Symmetrization contributes twice an empirical Rademacher average of 3/200.",
+    "expr": "2*(3/200)",
+    "exact": "3/100"
+  },
+  {
+    "id": "mlt2_stability_beta_tikhonov",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "Uniform stability 2/(lambda n) with lambda=1/10 and n=500 equals 2/50.",
+    "expr": "2/((1/10)*500)",
+    "exact": "1/25"
+  },
+  {
+    "id": "mlt2_stability_generalization_term",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "The stability confidence term sqrt(log(20)/(2*500)) is evaluated directly. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(sqrt(log(20)/(2*500)), digits: 16)",
+    "approx": 0.05473328305112,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_margin_bound_scale",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "The margin complexity scale R^2/(gamma^2 n) for R=2, gamma=1/2, n=1600 is 4/((1/4)*1600).",
+    "expr": "2^2/((1/2)^2*1600)",
+    "exact": "1/100"
+  },
+  {
+    "id": "mlt2_compression_bound_term",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "A compression bound term log(C(100,5)/delta)/(100-5) is evaluated with delta=1/20 and C(100,5)=75287520. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(log(75287520/(1/20))/(100-5), digits: 16)",
+    "approx": 0.222447970689857,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_bernstein_bound_term",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "Bernstein's variance term sqrt(2*(1/25)*log(20)/400) is evaluated directly. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(sqrt(2*(1/25)*log(20)/400), digits: 16)",
+    "approx": 0.024477468306808,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_bennett_bound_term",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "Bennett's scale (log(20)/300) for unit bound and n=300 is evaluated directly. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(log(20)/300, digits: 16)",
+    "approx": 0.00998577424518,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_mcdiarmid_epsilon_c",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "McDiarmid with 100 differences 1/50 gives epsilon=(1/50)*sqrt(100*log(20)/2). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric((1/50)*sqrt(100*log(20)/2), digits: 16)",
+    "approx": 0.244774683068082,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_pac_bayes_kl_term",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "The PAC-Bayes complexity term (KL+log(2 sqrt(n)/delta))/(2n) is evaluated for KL=12,n=400,delta=1/20. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric((12+log(2*sqrt(400)/(1/20)))/(2*400), digits: 16)",
+    "approx": 0.023355764659585,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_local_rademacher_fixed_point",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "Solving r=2/sqrt(400 r) gives r=(2/20)^(2/3). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric((2/20)^(2/3), digits: 16)",
+    "approx": 0.215443469003188,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_realizable_sample_scale",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "The realizable scale (d log(1/epsilon)+log(1/delta))/epsilon for d=5,epsilon=1/20,delta=1/20 is evaluated. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric((5*log(20)+log(20))/(1/20), digits: 16)",
+    "approx": 359.4878728264789,
+    "atol": 1e-12
+  },
+  {
+    "id": "mlt2_agnostic_sample_scale",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Sessions 14-17, generalization bounds, uniform convergence and VC dimension",
+    "reason": "The agnostic scale (d+log(1/delta))/epsilon^2 for d=5,epsilon=1/20,delta=1/20 is evaluated. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric((5+log(20))/(1/20)^2, digits: 16)",
+    "approx": 3198.292909421596,
+    "atol": 1e-11
+  },
+  {
+    "id": "mlt2_poly_feature_dimension_d10_p3",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "Monomials of degree at most 3 in 10 variables number C(13,3)=286.",
+    "expr": "13*12*11/(3*2*1)",
+    "exact": "286"
+  },
+  {
+    "id": "mlt2_homogeneous_poly_dimension",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "Homogeneous degree-4 monomials in 8 variables number C(11,4)=330.",
+    "expr": "11*10*9*8/(4*3*2*1)",
+    "exact": "330"
+  },
+  {
+    "id": "mlt2_poly_kernel_shifted_cubic",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "For inner product 3, (3+2)^3=125.",
+    "expr": "(3+2)^3",
+    "exact": "125"
+  },
+  {
+    "id": "mlt2_laplacian_kernel_value",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "The Laplacian kernel exp(-|2-5|/3) equals exp(-1). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(exp(-abs(2-5)/3), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_rational_quadratic_kernel",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "With squared distance 8, alpha=2, lengthscale 2: (1+8/(2*2*4))^-2=(3/2)^-2.",
+    "expr": "(1+8/(2*2*2^2))^(-2)",
+    "exact": "4/9"
+  },
+  {
+    "id": "mlt2_periodic_kernel_quarter",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "A periodic kernel with period 4 at separation 1 and lengthscale 1 is exp(-2 sin^2(pi/4))=exp(-1). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(exp(-2*sin(pi/4)^2), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_matern_half_kernel",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "Matern-1/2 at distance 2 and lengthscale 2 is exp(-1). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(exp(-2/2), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_matern_three_half_kernel",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "Matern-3/2 with sqrt(3)r/l=1 gives (1+1)exp(-1). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric((1+1)*exp(-1), digits: 16)",
+    "approx": 0.735758882342885,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_matern_five_half_kernel",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "Matern-5/2 with sqrt(5)r/l=1 gives (1+1+1/3)exp(-1). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric((1+1+1/3)*exp(-1), digits: 16)",
+    "approx": 0.858385362733366,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_brownian_kernel_min",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "The Brownian covariance kernel min(3,7) equals 3.",
+    "expr": "(3+7-abs(3-7))/2",
+    "exact": "3"
+  },
+  {
+    "id": "mlt2_normalized_kernel_cosine",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "Normalizing kernel values Kxy=6,Kxx=9,Kyy=16 gives 6/sqrt(144).",
+    "expr": "6/sqrt(9*16)",
+    "exact": "1/2"
+  },
+  {
+    "id": "mlt2_kernel_distance_squared",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "RKHS squared distance is Kxx+Kyy-2Kxy=9+16-12.",
+    "expr": "9+16-2*6",
+    "exact": "13"
+  },
+  {
+    "id": "mlt2_gram_determinant_two_point",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "The Gram determinant for [[5,3],[3,4]] is 20-9.",
+    "expr": "5*4-3*3",
+    "exact": "11"
+  },
+  {
+    "id": "mlt2_gram_largest_eigenvalue",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "For [[3,1],[1,3]], eigenvalues are 4 and 2; the largest is 3+1.",
+    "expr": "3+1",
+    "exact": "4"
+  },
+  {
+    "id": "mlt2_centered_gram_entry",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "Centering [[4,1],[1,4]] gives diagonal entry (4-1)/2.",
+    "expr": "(4-1)/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "mlt2_kernel_pca_variance_explained",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "Centered Gram eigenvalues 6 and 2 give first-component fraction 6/(6+2).",
+    "expr": "6/(6+2)",
+    "exact": "3/4"
+  },
+  {
+    "id": "mlt2_svm_geometric_margin",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "For ||w||=5, the canonical geometric margin 1/||w|| is 1/5.",
+    "expr": "1/5",
+    "exact": "1/5"
+  },
+  {
+    "id": "mlt2_svm_dual_objective_simple",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "Dual objective sum alpha - (1/2)alpha^T Q alpha with sum alpha=2 and quadratic form 2 gives 2-1.",
+    "expr": "2-(1/2)*2",
+    "exact": "1"
+  },
+  {
+    "id": "mlt2_hinge_loss_margin",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "Hinge loss at margin 3/4 is max(0,1-3/4)=1/4.",
+    "expr": "1-3/4",
+    "exact": "1/4"
+  },
+  {
+    "id": "mlt2_representer_prediction",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "Representer prediction 2*(1/2)-1*(1/4)+3*(1/8) equals 9/8.",
+    "expr": "2*(1/2)-1*(1/4)+3*(1/8)",
+    "exact": "9/8"
+  },
+  {
+    "id": "mlt2_nystrom_approx_entry",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "A rank-one Nystrom entry k^2/Kmm with k=2,Kmm=8 equals 1/2.",
+    "expr": "2^2/8",
+    "exact": "1/2"
+  },
+  {
+    "id": "mlt2_rff_variance_scale",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "Random Fourier features with D=400 have Monte Carlo variance scale 1/D.",
+    "expr": "1/400",
+    "exact": "1/400"
+  },
+  {
+    "id": "mlt2_kernel_alignment",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "Alignment numerator 12 with Frobenius norms 3 and 5 gives 12/15.",
+    "expr": "12/(3*5)",
+    "exact": "4/5"
+  },
+  {
+    "id": "mlt2_mmd_squared_simple",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "MMD squared = mean Kxx+mean Kyy-2 mean Kxy = 1+1-2*(1/4).",
+    "expr": "1+1-2*(1/4)",
+    "exact": "3/2"
+  },
+  {
+    "id": "mlt2_arc_cosine_kernel_angle",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Kernel Methods, Sections 1.1-1.4 and SVM margin",
+    "reason": "The order-0 arc-cosine kernel at angle pi/3 is 1-(pi/3)/pi=2/3, evaluated numerically. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(1-(pi/3)/pi, digits: 16)",
+    "approx": 0.666666666666667,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_gd_step_quadratic_eigen",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "One GD step on curvature 8 from x=3 with step 1/16 gives 3-(1/16)*24.",
+    "expr": "3-(1/16)*8*3",
+    "exact": "3/2"
+  },
+  {
+    "id": "mlt2_gd_contraction_kappa25",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Optimal GD contraction (kappa-1)/(kappa+1) for kappa=25 is 24/26.",
+    "expr": "(25-1)/(25+1)",
+    "exact": "12/13"
+  },
+  {
+    "id": "mlt2_gd_descent_progress_beta",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Descent progress ||grad||^2/(2 beta) with gradient norm 6 and beta=9 is 36/18.",
+    "expr": "6^2/(2*9)",
+    "exact": "2"
+  },
+  {
+    "id": "mlt2_nesterov_momentum_kappa49",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Nesterov momentum (sqrt(kappa)-1)/(sqrt(kappa)+1) for kappa=49 is 6/8.",
+    "expr": "(sqrt(49)-1)/(sqrt(49)+1)",
+    "exact": "3/4"
+  },
+  {
+    "id": "mlt2_heavy_ball_momentum_kappa16",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Heavy-ball momentum ((sqrt(kappa)-1)/(sqrt(kappa)+1))^2 for kappa=16 is (3/5)^2.",
+    "expr": "((sqrt(16)-1)/(sqrt(16)+1))^2",
+    "exact": "9/25"
+  },
+  {
+    "id": "mlt2_minibatch_variance_reduction",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Minibatch size 25 reduces gradient variance 5 to 5/25.",
+    "expr": "5/25",
+    "exact": "1/5"
+  },
+  {
+    "id": "mlt2_sgd_noise_ball_radius",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "The SGD noise scale eta*sigma^2/(2 mu) for eta=1/10,sigma^2=4,mu=2 is (4/10)/4.",
+    "expr": "((1/10)*4)/(2*2)",
+    "exact": "1/10"
+  },
+  {
+    "id": "mlt2_svrg_variance_factor",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "SVRG variance factor 4L/mu with L=10,mu=2 equals 20.",
+    "expr": "4*10/2",
+    "exact": "20"
+  },
+  {
+    "id": "mlt2_adam_bias_correction_first",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Adam first-moment bias correction denominator 1-beta1 with beta1=9/10 is 1/10.",
+    "expr": "1-9/10",
+    "exact": "1/10"
+  },
+  {
+    "id": "mlt2_adam_second_moment_correction",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Adam second-moment correction 1-beta2^2 with beta2=999/1000 is evaluated directly. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(1-(999/1000)^2, digits: 16)",
+    "approx": 0.001999,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_rmsprop_cache_update",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "RMSProp cache (9/10)*2+(1/10)*16 equals 17/5.",
+    "expr": "(9/10)*2+(1/10)*16",
+    "exact": "17/5"
+  },
+  {
+    "id": "mlt2_adagrad_step_scale",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "AdaGrad scale 1/sqrt(G) with accumulated squared gradient 100 is 1/10.",
+    "expr": "1/sqrt(100)",
+    "exact": "1/10"
+  },
+  {
+    "id": "mlt2_proximal_soft_threshold",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Soft-thresholding 7/2 by lambda eta=1/2 gives 3.",
+    "expr": "7/2-1/2",
+    "exact": "3"
+  },
+  {
+    "id": "mlt2_proximal_zero_region",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Soft-thresholding 1/4 by 1/2 gives 0, encoded as max via absolute value.",
+    "expr": "(abs(1/4-1/2)+(1/4-1/2))/2",
+    "exact": "0"
+  },
+  {
+    "id": "mlt2_coordinate_descent_step",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Exact coordinate step -g/L with g=6,L=4 equals -3/2.",
+    "expr": "-6/4",
+    "exact": "-3/2"
+  },
+  {
+    "id": "mlt2_frank_wolfe_gap",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Frank-Wolfe gap <grad,x-s> for grad=(2,1),x-s=(3,-1) equals 5.",
+    "expr": "2*3+1*(-1)",
+    "exact": "5"
+  },
+  {
+    "id": "mlt2_frank_wolfe_rate_term",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "The FW rate term 2 C/(t+2) with C=9,t=16 equals 1.",
+    "expr": "2*9/(16+2)",
+    "exact": "1"
+  },
+  {
+    "id": "mlt2_exponentiated_gradient_weight",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Exponentiated gradient unnormalized weight exp(-eta g) for eta=1/2,g=2 is exp(-1). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(exp(-(1/2)*2), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt2_subgradient_rate_term",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Subgradient rate R G/sqrt(t) with R=3,G=2,t=36 equals 1.",
+    "expr": "3*2/sqrt(36)",
+    "exact": "1"
+  },
+  {
+    "id": "mlt2_newton_decrement",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Newton decrement sqrt(g^2/H) with g=6,H=9 equals 2.",
+    "expr": "sqrt(6^2/9)",
+    "exact": "2"
+  },
+  {
+    "id": "mlt2_conjugate_gradient_beta",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Fletcher-Reeves beta ||r_new||^2/||r_old||^2 = 9/36.",
+    "expr": "9/36",
+    "exact": "1/4"
+  },
+  {
+    "id": "mlt2_armijo_threshold",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Armijo sufficient decrease c eta ||grad||^2 with c=1/4,eta=1/2,grad norm 4 equals 2.",
+    "expr": "(1/4)*(1/2)*4^2",
+    "exact": "2"
+  },
+  {
+    "id": "mlt2_polyak_step_size",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Polyak step (f-f*)/||grad||^2 with gap 8 and gradient norm 4 equals 1/2.",
+    "expr": "8/4^2",
+    "exact": "1/2"
+  },
+  {
+    "id": "mlt2_logistic_smoothness",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Logistic smoothness ||x||^2/4 with ||x||^2=20 equals 5.",
+    "expr": "20/4",
+    "exact": "5"
+  },
+  {
+    "id": "mlt2_ridge_strong_convexity",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent and Newton's Method",
+    "reason": "Adding ridge lambda=3/10 to mu=1/5 strong convexity gives 1/2.",
+    "expr": "1/5+3/10",
+    "exact": "1/2"
+  }
+]

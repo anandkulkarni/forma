@@ -1,0 +1,614 @@
+[
+  {
+    "id": "micro2_product_order_fractional",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 3 The ring of pseudodifferential operators",
+    "reason": "Orders add under composition: 7/2 plus -5/3 equals 11/6.",
+    "expr": "7/2+(-5/3)",
+    "exact": "11/6"
+  },
+  {
+    "id": "micro2_commutator_order_fractional",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 3 The ring of pseudodifferential operators",
+    "reason": "Scalar principal symbols commute, so the commutator drops one order from 7/2-5/3, giving 5/6.",
+    "expr": "7/2-5/3-1",
+    "exact": "5/6"
+  },
+  {
+    "id": "micro2_symbol_derivative_exponent",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 3 The ring of pseudodifferential operators",
+    "reason": "For S^m_{rho,delta}, two xi derivatives and three x derivatives give exponent 4-(3/4)*2+(1/4)*3=13/4.",
+    "expr": "4-(3/4)*2+(1/4)*3",
+    "exact": "13/4"
+  },
+  {
+    "id": "micro2_exotic_class_no_gain",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 3 The ring of pseudodifferential operators",
+    "reason": "In the exotic class rho=delta=1/2 the gain rho-delta per composition term is zero.",
+    "expr": "1/2-1/2=0",
+    "boolean": true
+  },
+  {
+    "id": "micro2_composition_term_order",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 3 The ring of pseudodifferential operators",
+    "reason": "The fourth asymptotic term for orders 3 and 2 with rho-delta=1/2 has order 5-4*(1/2)=3.",
+    "expr": "3+2-4*(1/2)",
+    "exact": "3"
+  },
+  {
+    "id": "micro2_sobolev_mapping_target",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 3 The ring of pseudodifferential operators",
+    "reason": "An operator of order -5/6 maps H^(7/3) to H^(7/3+5/6)=H^(19/6).",
+    "expr": "7/3-(-5/6)",
+    "exact": "19/6"
+  },
+  {
+    "id": "micro2_trace_class_threshold",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 3 The ring of pseudodifferential operators",
+    "reason": "On a 4-manifold, order below -4 is trace class; -5 satisfies the strict threshold.",
+    "expr": "-5 < -4",
+    "boolean": true
+  },
+  {
+    "id": "micro2_hilbert_schmidt_threshold",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 3 The ring of pseudodifferential operators",
+    "reason": "On a 4-manifold, order below -4/2 is Hilbert-Schmidt; -5/2 satisfies it.",
+    "expr": "-5/2 < -4/2",
+    "boolean": true
+  },
+  {
+    "id": "micro2_euler_homogeneity_cubic",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 3 The ring of pseudodifferential operators",
+    "reason": "Euler's identity for the degree-3 homogeneous symbol xi^3 gives xi*3*xi^2=24 at xi=2.",
+    "setup": "symbol xi: Real",
+    "expr": "subst(xi*diff(xi^3,xi),xi=2)",
+    "exact": "24"
+  },
+  {
+    "id": "micro2_poisson_bracket_x2_xi3",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "With {a,b}=a_xi b_x-a_x b_xi, {x^2,xi^3}=-6x xi^2, which is -108 at x=2, xi=3.",
+    "setup": "symbol x: Real, xi: Real",
+    "expr": "subst(diff(x^2,xi)*diff(xi^3,x)-diff(x^2,x)*diff(xi^3,xi),x=2,xi=3)",
+    "exact": "-108"
+  },
+  {
+    "id": "micro2_composition_correction_imaginary",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 3 The ring of pseudodifferential operators",
+    "reason": "The first composition correction (1/i)(partial_xi xi^2)(partial_x x^3) equals -72i at x=2, xi=3, so its imaginary part is -72.",
+    "setup": "symbol x: Real, xi: Real",
+    "expr": "simplify(imag((1/im)*subst(diff(xi^2,xi)*diff(x^3,x),x=2,xi=3)))",
+    "exact": "-72"
+  },
+  {
+    "id": "micro2_weyl_conversion_imaginary",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "Passing from left to Weyl symbol adds (i/2)partial_x partial_xi a; for a=x xi^2 at xi=3 this correction is 3i.",
+    "setup": "symbol x: Real, xi: Real",
+    "expr": "simplify(imag((im/2)*subst(diff(diff(x*xi^2,xi),x),xi=3)))",
+    "exact": "3"
+  },
+  {
+    "id": "micro2_parametrix_neumann_residual",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "Six parametrix terms, each gaining one order in the residual, leave a residual of order -6.",
+    "expr": "-6",
+    "exact": "-6"
+  },
+  {
+    "id": "micro2_microlocal_partition_unity",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "A two-piece microlocal partition can have squared amplitudes (5/13)^2 and (12/13)^2 summing to one.",
+    "expr": "(5/13)^2+(12/13)^2",
+    "exact": "1"
+  },
+  {
+    "id": "micro2_complex_power_order",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 3 The ring of pseudodifferential operators",
+    "reason": "The complex power (-Delta)^(3/4+2i) has order twice the real part, namely 3/2.",
+    "expr": "2*(3/4)",
+    "exact": "3/2"
+  },
+  {
+    "id": "micro2_heat_symbol_value",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 3 The ring of pseudodifferential operators",
+    "reason": "The heat symbol exp(-t|xi|^2) at t=1/8 and xi=(2,2) is exp(-1).",
+    "expr": "numeric(exp(-(1/8)*(2^2+2^2)),digits:16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "micro2_wave_propagator_symbol",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "The wave propagator symbol cos(t|xi|) at t=pi/6 and |xi|=2 is cos(pi/3)=1/2.",
+    "expr": "simplify(cos((pi/6)*2)-1/2)",
+    "exact": "0"
+  },
+  {
+    "id": "micro2_resolvent_symbol_value",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "The resolvent symbol 1/(|xi|^2+36) at xi=(6,8) is 1/(100+36)=1/136.",
+    "expr": "1/(6^2+8^2+36)",
+    "exact": "1/136"
+  },
+  {
+    "id": "micro2_toeplitz_index_winding",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 6 Smoothing operators and K-theory",
+    "reason": "A Toeplitz operator has index minus the winding number of its symbol; winding -4 gives index 4.",
+    "expr": "-(-4)",
+    "exact": "4"
+  },
+  {
+    "id": "micro2_clifford_module_dimension",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 7 Operators on manifolds",
+    "reason": "An irreducible complex Clifford module in dimension 6 has dimension 2^(6/2)=8.",
+    "expr": "2^(6/2)",
+    "exact": "8"
+  },
+  {
+    "id": "micro2_dirac_symbol_square",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 7 Operators on manifolds",
+    "reason": "The squared Dirac principal symbol is |xi|^2 times the identity; at xi=(6,8) the scalar factor is 100.",
+    "expr": "6^2+8^2",
+    "exact": "100"
+  },
+  {
+    "id": "micro2_fredholm_index_composition",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 6 Smoothing operators and K-theory",
+    "reason": "Fredholm indices add under composition: 3 plus -5 equals -2.",
+    "expr": "3+(-5)",
+    "exact": "-2"
+  },
+  {
+    "id": "micro2_fredholm_index_adjoint",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 6 Smoothing operators and K-theory",
+    "reason": "Taking adjoints negates the Fredholm index, so index 3 becomes -3.",
+    "expr": "-3",
+    "exact": "-3"
+  },
+  {
+    "id": "micro2_smoothing_sobolev_gain",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 6 Smoothing operators and K-theory",
+    "reason": "A smoothing operator of order -9 maps H^(-4) into H^5, a gain of nine derivatives.",
+    "expr": "5-(-4)",
+    "exact": "9"
+  },
+  {
+    "id": "micro2_fefferman_phong_error_order",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 3 The ring of pseudodifferential operators",
+    "reason": "Fefferman-Phong improves the Garding error for a nonnegative order-2 symbol to order 0.",
+    "expr": "2-2",
+    "exact": "0"
+  },
+  {
+    "id": "micro2_conormal_fiber_dimension",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "Wavefront directions conormal to a codimension-3 submanifold form a 3-dimensional fiber.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "micro2_conormal_base_dimension",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "A codimension-3 submanifold of a 7-manifold has dimension 7-3=4.",
+    "expr": "7-3",
+    "exact": "4"
+  },
+  {
+    "id": "micro2_lagrangian_dimension",
+    "source": "https://math.mit.edu/~dyatlov/files/2012/hlagrangians.pdf",
+    "reference": "MIT Dyatlov, Semiclassical Lagrangian distributions",
+    "reason": "A Lagrangian in T*M for dim M=5 has dimension 5, half of 10.",
+    "expr": "10/2",
+    "exact": "5"
+  },
+  {
+    "id": "micro2_canonical_relation_dimension",
+    "source": "https://math.mit.edu/~dyatlov/files/2012/hlagrangians.pdf",
+    "reference": "MIT Dyatlov, Semiclassical Lagrangian distributions",
+    "reason": "A canonical relation between 3- and 5-dimensional manifolds is Lagrangian in a 16-dimensional product, hence 8-dimensional.",
+    "expr": "3+5",
+    "exact": "8"
+  },
+  {
+    "id": "micro2_pullback_covector_scaling",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "Under x=3y the phase xi*x becomes (3xi)*y, so xi=4 pulls back to covector 12.",
+    "expr": "3*4",
+    "exact": "12"
+  },
+  {
+    "id": "micro2_trace_sobolev_loss",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 9 Manifolds with boundary",
+    "reason": "Restriction to a hypersurface loses half a Sobolev derivative: 7/4-1/2=5/4.",
+    "expr": "7/4-1/2",
+    "exact": "5/4"
+  },
+  {
+    "id": "micro2_homogeneous_fourier_degree",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "In R^3 the Fourier transform sends homogeneity degree -1 to degree -3-(-1)=-2.",
+    "expr": "-3-(-1)",
+    "exact": "-2"
+  },
+  {
+    "id": "micro2_stationary_phase_amplitude",
+    "source": "https://math.mit.edu/~dyatlov/files/2012/hlagrangians.pdf",
+    "reference": "MIT Dyatlov, Semiclassical Lagrangian distributions",
+    "reason": "In two dimensions with Hessian determinant 16, the stationary-phase amplitude factor is (2pi)/sqrt(16)=pi/2.",
+    "expr": "simplify((2*pi)/sqrt(16)-pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "micro2_stationary_phase_signature",
+    "source": "https://math.mit.edu/~dyatlov/files/2012/hlagrangians.pdf",
+    "reference": "MIT Dyatlov, Semiclassical Lagrangian distributions",
+    "reason": "A Hessian with one positive and one negative eigenvalue has signature 1-1=0.",
+    "expr": "1-1",
+    "exact": "0"
+  },
+  {
+    "id": "micro2_fold_decay_exponent",
+    "source": "https://math.mit.edu/~dyatlov/files/2012/hlagrangians.pdf",
+    "reference": "MIT Dyatlov, Semiclassical Lagrangian distributions",
+    "reason": "A fold oscillatory integral decays like lambda^(-1/3), so the exponent is -1/3.",
+    "expr": "-1/3",
+    "exact": "-1/3"
+  },
+  {
+    "id": "micro2_cusp_decay_exponent",
+    "source": "https://math.mit.edu/~dyatlov/files/2012/hlagrangians.pdf",
+    "reference": "MIT Dyatlov, Semiclassical Lagrangian distributions",
+    "reason": "A cusp oscillatory integral decays like lambda^(-1/4), so the exponent is -1/4.",
+    "expr": "-1/4",
+    "exact": "-1/4"
+  },
+  {
+    "id": "micro2_maslov_phase_imaginary",
+    "source": "https://math.mit.edu/~dyatlov/files/2012/hlagrangians.pdf",
+    "reference": "MIT Dyatlov, Semiclassical Lagrangian distributions",
+    "reason": "Maslov index 3 contributes exp(-3pi i/2)=i, whose imaginary part is 1.",
+    "expr": "simplify(imag(exp(-im*pi*3/2)))",
+    "exact": "1"
+  },
+  {
+    "id": "micro2_radon_smoothing_order",
+    "source": "https://ocw.mit.edu/courses/18-325-topics-in-applied-mathematics-waves-and-imaging-fall-2015/d7a4d8449f9122e52aacc2858eb0bd51_MIT18_325F15_Chapter8.pdf",
+    "reference": "MIT 18.325, Ch. 8 Microlocal analysis of imaging",
+    "reason": "The Radon transform in dimension 5 is smoothing of order -(5-1)/2=-2.",
+    "expr": "-(5-1)/2",
+    "exact": "-2"
+  },
+  {
+    "id": "micro2_radon_normal_operator_order",
+    "source": "https://ocw.mit.edu/courses/18-325-topics-in-applied-mathematics-waves-and-imaging-fall-2015/d7a4d8449f9122e52aacc2858eb0bd51_MIT18_325F15_Chapter8.pdf",
+    "reference": "MIT 18.325, Ch. 8 Microlocal analysis of imaging",
+    "reason": "The Radon normal operator in dimension 5 has order -(5-1)=-4.",
+    "expr": "-(5-1)",
+    "exact": "-4"
+  },
+  {
+    "id": "micro2_radon_inversion_order",
+    "source": "https://ocw.mit.edu/courses/18-325-topics-in-applied-mathematics-waves-and-imaging-fall-2015/d7a4d8449f9122e52aacc2858eb0bd51_MIT18_325F15_Chapter8.pdf",
+    "reference": "MIT 18.325, Ch. 8 Microlocal analysis of imaging",
+    "reason": "Inverting the Radon normal operator in dimension 5 requires an operator of order 5-1=4.",
+    "expr": "5-1",
+    "exact": "4"
+  },
+  {
+    "id": "micro2_sobolev_algebra_threshold",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "H^s(R^3) is an algebra for s>3/2; s=2 satisfies the threshold.",
+    "expr": "2 > 3/2",
+    "boolean": true
+  },
+  {
+    "id": "micro2_tensor_product_base_dimension",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "Tensoring distributions on 2- and 3-dimensional manifolds gives a distribution on a 5-dimensional product.",
+    "expr": "2+3",
+    "exact": "5"
+  },
+  {
+    "id": "micro2_delta_singular_support_dimension",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "The singular support of a delta distribution is a point, of dimension zero.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "micro2_analytic_wf_decay_exponent",
+    "source": "https://math.mit.edu/~dyatlov/files/2012/hlagrangians.pdf",
+    "reference": "MIT Dyatlov, Semiclassical Lagrangian distributions",
+    "reason": "Analytic wavefront decay exp(-|xi|/5) at |xi|=10 has exponent -2.",
+    "expr": "-(1/5)*10",
+    "exact": "-2"
+  },
+  {
+    "id": "micro2_gevrey_decay_exponent",
+    "source": "https://math.mit.edu/~dyatlov/files/2012/hlagrangians.pdf",
+    "reference": "MIT Dyatlov, Semiclassical Lagrangian distributions",
+    "reason": "Gevrey-3/2 wavefront decay uses |xi|^(2/3), since 1/(3/2)=2/3.",
+    "expr": "1/(3/2)",
+    "exact": "2/3"
+  },
+  {
+    "id": "micro2_oscillatory_phase_gradient_norm",
+    "source": "https://math.mit.edu/~dyatlov/files/2012/hlagrangians.pdf",
+    "reference": "MIT Dyatlov, Semiclassical Lagrangian distributions",
+    "reason": "The phase x^2/2+y^2/3 has gradient (4,4) at (4,6), of norm sqrt(32).",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "numeric(sqrt(subst(diff(x^2/2,x),x=4)^2+subst(diff(y^2/3,y),y=6)^2),digits:16)",
+    "approx": 5.656854249492381,
+    "atol": 1e-14
+  },
+  {
+    "id": "micro2_fold_rank_drop",
+    "source": "https://math.mit.edu/~dyatlov/files/2012/hlagrangians.pdf",
+    "reference": "MIT Dyatlov, Semiclassical Lagrangian distributions",
+    "reason": "At a fold caustic the Lagrangian projection drops rank by exactly one.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "micro2_clean_intersection_excess",
+    "source": "https://math.mit.edu/~dyatlov/files/2012/hlagrangians.pdf",
+    "reference": "MIT Dyatlov, Semiclassical Lagrangian distributions",
+    "reason": "Clean composition with fiber-product dimension 11 and expected dimension 8 has excess 3.",
+    "expr": "11-8",
+    "exact": "3"
+  },
+  {
+    "id": "micro2_canonical_graph_dimension",
+    "source": "https://math.mit.edu/~dyatlov/files/2012/hlagrangians.pdf",
+    "reference": "MIT Dyatlov, Semiclassical Lagrangian distributions",
+    "reason": "The graph of a symplectomorphism of T*R^4 is an 8-dimensional Lagrangian.",
+    "expr": "2*4",
+    "exact": "8"
+  },
+  {
+    "id": "micro2_half_density_jacobian_factor",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 7 Operators on manifolds",
+    "reason": "Half-densities pull back with the square root of the Jacobian determinant; determinant 9 gives factor 3.",
+    "expr": "sqrt(9)",
+    "exact": "3"
+  },
+  {
+    "id": "micro2_anisotropic_wave_speed",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "For p=tau^2-4xi^2, dx/dt=-4xi/tau; on the characteristic tau=6, xi=3 this is -2.",
+    "expr": "-(4*3)/6",
+    "exact": "-2"
+  },
+  {
+    "id": "micro2_schrodinger_group_velocity",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "For dispersion p=xi^2/2 the group velocity is xi, here 7/2.",
+    "expr": "7/2",
+    "exact": "7/2"
+  },
+  {
+    "id": "micro2_airy_group_velocity",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "For dispersion p=xi^3 the group velocity 3xi^2 at xi=2 is 12.",
+    "expr": "3*2^2",
+    "exact": "12"
+  },
+  {
+    "id": "micro2_transport_amplitude_jacobian",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "Transport amplitudes scale by the inverse square root of the flow Jacobian; determinant 16 gives ratio 1/4.",
+    "expr": "1/sqrt(16)",
+    "exact": "1/4"
+  },
+  {
+    "id": "micro2_ehrenfest_time",
+    "source": "https://math.mit.edu/~dyatlov/files/2021/CRM-1.pdf",
+    "reference": "MIT Dyatlov, Fractal uncertainty principle minicourse, Lecture 1",
+    "reason": "With the convention t_E=log(1/h)/(2lambda), h=1/1000 and lambda=2 give log(1000)/4.",
+    "expr": "numeric(log(1000)/4,digits:16)",
+    "approx": 1.726938819745534,
+    "atol": 1e-14
+  },
+  {
+    "id": "micro2_coherent_state_width",
+    "source": "https://math.mit.edu/~dyatlov/files/2021/CRM-1.pdf",
+    "reference": "MIT Dyatlov, Fractal uncertainty principle minicourse, Lecture 1",
+    "reason": "A semiclassical coherent state with h=1/100 has spatial width sqrt(h)=1/10.",
+    "expr": "sqrt(1/100)",
+    "exact": "1/10"
+  },
+  {
+    "id": "micro2_uncertainty_bound_value",
+    "source": "https://math.mit.edu/~dyatlov/files/2021/CRM-1.pdf",
+    "reference": "MIT Dyatlov, Fractal uncertainty principle minicourse, Lecture 1",
+    "reason": "The semiclassical uncertainty bound h/2 at h=2/7 equals 1/7.",
+    "expr": "(2/7)/2",
+    "exact": "1/7"
+  },
+  {
+    "id": "micro2_weyl_semiclassical_exponent",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "In dimension 4 the semiclassical Weyl count grows like h^(-4), so the exponent is -4.",
+    "expr": "-4",
+    "exact": "-4"
+  },
+  {
+    "id": "micro2_weyl_coefficient_interval",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "On an interval of length 3 the Weyl counting coefficient is 3/pi.",
+    "expr": "numeric(3/pi,digits:16)",
+    "approx": 0.954929658551372,
+    "atol": 1e-14
+  },
+  {
+    "id": "micro2_bohr_sommerfeld_level",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "Bohr-Sommerfeld quantization (n+1/2)h at n=4 and h=1/10 gives 9/20.",
+    "expr": "(4+1/2)*(1/10)",
+    "exact": "9/20"
+  },
+  {
+    "id": "micro2_harmonic_oscillator_eigenvalue",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "The operator -h^2 Delta+x^2 has eigenvalues h(2n+1); n=3 and h=1/7 give 1.",
+    "expr": "(1/7)*(2*3+1)",
+    "exact": "1"
+  },
+  {
+    "id": "micro2_agmon_distance_quarter_disk",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "The Agmon distance integral of sqrt(1-x^2) from 0 to 1 is the quarter-disk area pi/4.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(sqrt(1-x^2),x,0,1)-pi/4)",
+    "exact": "0"
+  },
+  {
+    "id": "micro2_resonance_width_exponent",
+    "source": "https://math.mit.edu/~dyatlov/files/2021/CRM-1.pdf",
+    "reference": "MIT Dyatlov, Fractal uncertainty principle minicourse, Lecture 1",
+    "reason": "A resonance width exp(-2S/h) with S=3/10 and h=1/10 has exponent -6.",
+    "expr": "-2*(3/10)/(1/10)",
+    "exact": "-6"
+  },
+  {
+    "id": "micro2_defect_measure_mass_partition",
+    "source": "https://math.mit.edu/~dyatlov/files/2021/CRM-1.pdf",
+    "reference": "MIT Dyatlov, Fractal uncertainty principle minicourse, Lecture 1",
+    "reason": "Semiclassical defect-measure masses 1/3 and 2/3 on two invariant components sum to one.",
+    "expr": "1/3+2/3",
+    "exact": "1"
+  },
+  {
+    "id": "micro2_defect_measure_characteristic",
+    "source": "https://math.mit.edu/~dyatlov/files/2021/CRM-1.pdf",
+    "reference": "MIT Dyatlov, Fractal uncertainty principle minicourse, Lecture 1",
+    "reason": "A defect measure for energy 25 is supported where |xi|^2=25; xi=(3,4) lies on that characteristic set.",
+    "expr": "3^2+4^2=25",
+    "boolean": true
+  },
+  {
+    "id": "micro2_egorov_rotation_angle",
+    "source": "https://math.mit.edu/~dyatlov/files/2021/CRM-1.pdf",
+    "reference": "MIT Dyatlov, Fractal uncertainty principle minicourse, Lecture 1",
+    "reason": "Egorov conjugation by a flow of angular speed 3 for time pi/6 rotates symbols by pi/2.",
+    "expr": "simplify(3*(pi/6)-pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "micro2_fbi_gaussian_variance",
+    "source": "https://math.mit.edu/~dyatlov/files/2012/hlagrangians.pdf",
+    "reference": "MIT Dyatlov, Semiclassical Lagrangian distributions",
+    "reason": "An FBI Gaussian window with h=1/25 has variance h/2=1/50 in each phase-space direction.",
+    "expr": "(1/25)/2",
+    "exact": "1/50"
+  },
+  {
+    "id": "micro2_b_vector_field_eigenvalue",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 9 Manifolds with boundary",
+    "reason": "The b-vector field x partial_x acts on x^3 with eigenvalue 3, as the ratio at x=2 confirms.",
+    "setup": "symbol x: Real",
+    "expr": "subst(x*diff(x^3,x),x=2)/8",
+    "exact": "3"
+  },
+  {
+    "id": "micro2_indicial_root_value",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 9 Manifolds with boundary",
+    "reason": "The indicial family of x partial_x-3 vanishes at the indicial root 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "micro2_scattering_decay_order",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 9 Manifolds with boundary",
+    "reason": "A scattering symbol decaying like x^4 at the boundary has decay order 4.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "micro2_riemann_roch_index",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 7 Operators on manifolds",
+    "reason": "Riemann-Roch on a genus-2 curve for a degree-5 line bundle gives index 5-2+1=4.",
+    "expr": "5-2+1",
+    "exact": "4"
+  },
+  {
+    "id": "micro2_todd_genus_cp2",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "The Todd genus of complex projective plane CP^2 is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "micro2_a_hat_genus_k3",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "A K3 surface has signature -16, so its A-hat genus is 16/8=2.",
+    "expr": "16/8",
+    "exact": "2"
+  },
+  {
+    "id": "micro2_heat_trace_diagonal_value",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "In dimension 2 the heat-kernel diagonal factor (4pi t)^(-1) at t=1/4 equals 1/pi.",
+    "expr": "numeric(1/(4*pi*(1/4)),digits:16)",
+    "approx": 0.318309886183791,
+    "atol": 1e-14
+  },
+  {
+    "id": "micro2_wave_trace_period_singularity",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "The wave trace is singular at periods of closed bicharacteristics; a length-7 geodesic gives a singularity at time 7.",
+    "expr": "7",
+    "exact": "7"
+  }
+]

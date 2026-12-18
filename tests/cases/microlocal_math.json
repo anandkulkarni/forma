@@ -1,0 +1,612 @@
+[
+  {
+    "id": "micro_symbol_laplacian_value",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 1 Pseudodifferential operators",
+    "reason": "Principal symbol of -Delta is |xi|^2; at xi=(3,4) this is 9+16=25.",
+    "expr": "3^2+4^2",
+    "exact": "25"
+  },
+  {
+    "id": "micro_symbol_wave_value",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "Wave principal symbol tau^2-|xi|^2 at tau=5, |xi|=3 is 25-9=16, off the characteristic set.",
+    "expr": "5^2-3^2",
+    "exact": "16"
+  },
+  {
+    "id": "micro_symbol_heat_magnitude_squared",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 1 Pseudodifferential operators",
+    "reason": "Heat symbol i*tau+|xi|^2 at tau=3, |xi|=2 has squared modulus 9+16=25.",
+    "expr": "3^2+(2^2)^2",
+    "exact": "25"
+  },
+  {
+    "id": "micro_symbol_schrodinger_value",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 1 Pseudodifferential operators",
+    "reason": "Schrodinger symbol tau-|xi|^2 at tau=10, |xi|=3 is 10-9=1.",
+    "expr": "10-3^2",
+    "exact": "1"
+  },
+  {
+    "id": "micro_symbol_homogeneity_degree_two",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 2 Symbols and conormal distributions",
+    "reason": "A degree-2 homogeneous symbol scales by 2^2=4 under xi -> 2xi; (36+64)/(9+16)=4.",
+    "expr": "((2*3)^2+(2*4)^2)/(3^2+4^2)",
+    "exact": "4"
+  },
+  {
+    "id": "micro_symbol_homogeneity_degree_minus_one",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 2 Symbols and conormal distributions",
+    "reason": "|xi|^{-1} is homogeneous of degree -1, so doubling xi=(3,4) halves it: (1/10)/(1/5)=1/2.",
+    "expr": "(1/sqrt((2*3)^2+(2*4)^2))/(1/5)",
+    "exact": "1/2"
+  },
+  {
+    "id": "micro_symbol_xi_derivative_order_gain",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 2 Symbols and conormal distributions",
+    "reason": "Differentiating an order-2 symbol in xi lowers the order by one, to 1.",
+    "expr": "2-1",
+    "exact": "1"
+  },
+  {
+    "id": "micro_symbol_class_exponent_standard",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 2 Symbols and conormal distributions",
+    "reason": "In S^m_{1,0} the estimate exponent is m-|beta| for xi-derivatives; m=1, |beta|=3 gives -2.",
+    "expr": "1-3",
+    "exact": "-2"
+  },
+  {
+    "id": "micro_symbol_class_exponent_exotic",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 2 Symbols and conormal distributions",
+    "reason": "In S^m_{rho,delta} the exponent is m-rho|beta|+delta|alpha|; m=0, rho=2/3, delta=1/3, |alpha|=|beta|=3 gives -2+1=-1.",
+    "expr": "0-(2/3)*3+(1/3)*3",
+    "exact": "-1"
+  },
+  {
+    "id": "micro_japanese_bracket_value",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 2 Symbols and conormal distributions",
+    "reason": "The Japanese bracket <xi>=(1+|xi|^2)^{1/2} at xi=(2,2) is sqrt(1+8)=3.",
+    "expr": "sqrt(1+2^2+2^2)",
+    "exact": "3"
+  },
+  {
+    "id": "micro_symbol_bessel_potential_value",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 1 Pseudodifferential operators",
+    "reason": "Bessel potential symbol (1+|xi|^2)^{-1} at |xi|=2 is 1/5, an order -2 symbol.",
+    "expr": "1/(1+2^2)",
+    "exact": "1/5"
+  },
+  {
+    "id": "micro_symbol_riesz_component_value",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 1 Pseudodifferential operators",
+    "reason": "Riesz transform symbol xi_1/|xi| at xi=(3,4) is 3/5, homogeneous of degree 0.",
+    "expr": "3/sqrt(3^2+4^2)",
+    "exact": "3/5"
+  },
+  {
+    "id": "micro_symbol_hilbert_square",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 1 Pseudodifferential operators",
+    "reason": "Hilbert transform symbol is -i*sgn(xi); for xi>0 its square is (-i)^2=-1.",
+    "expr": "simplify((-im)^2)",
+    "exact": "-1"
+  },
+  {
+    "id": "micro_symbol_fractional_laplacian_value",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 1 Pseudodifferential operators",
+    "reason": "(-Delta)^s has symbol |xi|^{2s}; s=1/4 and |xi|=16 give 16^{1/2}=4.",
+    "expr": "sqrt(16)",
+    "exact": "4"
+  },
+  {
+    "id": "micro_symbol_variable_coefficient_value",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 1 Pseudodifferential operators",
+    "reason": "Symbol (2+x^2)xi^2 at x=1, xi=3 is 3*9=27.",
+    "expr": "(2+1^2)*3^2",
+    "exact": "27"
+  },
+  {
+    "id": "micro_composition_principal_product",
+    "source": "https://math.mit.edu/~rbm/18.157-F05.pdf",
+    "reference": "MIT 18.157 (Fall 2005), Ch. 5-7 Pseudodifferential operators, ellipticity, composition",
+    "reason": "Principal symbol of a composition is the product; xi^2*xi^3 at xi=2 is 4*8=32.",
+    "expr": "2^2*2^3",
+    "exact": "32"
+  },
+  {
+    "id": "micro_composition_order_sum",
+    "source": "https://math.mit.edu/~rbm/18.157-F05.pdf",
+    "reference": "MIT 18.157 (Fall 2005), Ch. 5-7 Pseudodifferential operators, ellipticity, composition",
+    "reason": "Orders add under composition: 2+(-3)=-1.",
+    "expr": "2+(-3)",
+    "exact": "-1"
+  },
+  {
+    "id": "micro_commutator_order_drop",
+    "source": "https://math.mit.edu/~rbm/18.157-F05.pdf",
+    "reference": "MIT 18.157 (Fall 2005), Ch. 5-7 Pseudodifferential operators, ellipticity, composition",
+    "reason": "A commutator drops one order below the sum: 2+1-1=2.",
+    "expr": "2+1-1",
+    "exact": "2"
+  },
+  {
+    "id": "micro_poisson_bracket_x_xi",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "Canonical pairing computed as d_x(x)d_xi(xi)-d_xi(x)d_x(xi)=1-0=1.",
+    "setup": "symbol x: Real, xi: Real",
+    "expr": "simplify(diff(x,x)*diff(xi,xi)-diff(x,xi)*diff(xi,x))",
+    "exact": "1"
+  },
+  {
+    "id": "micro_poisson_bracket_quadratic",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "{xi^2/2,x^2/2}=xi*x by the chain rule for brackets; at x=2, xi=3 this is 6.",
+    "setup": "symbol x: Real, xi: Real",
+    "expr": "subst(subst(diff(xi^2/2,xi)*diff(x^2/2,x),x=2),xi=3)",
+    "exact": "6"
+  },
+  {
+    "id": "micro_composition_subprincipal_imaginary",
+    "source": "https://math.mit.edu/~rbm/18.157-F05.pdf",
+    "reference": "MIT 18.157 (Fall 2005), Ch. 5-7 Pseudodifferential operators, ellipticity, composition",
+    "reason": "For Op(xi)Op(x) the first composition correction is 1/i=-i, whose imaginary part is -1.",
+    "expr": "simplify(imag(1/im))",
+    "exact": "-1"
+  },
+  {
+    "id": "micro_adjoint_principal_modulus_squared",
+    "source": "https://math.mit.edu/~rbm/18.157-F05.pdf",
+    "reference": "MIT 18.157 (Fall 2005), Ch. 5-7 Pseudodifferential operators, ellipticity, composition",
+    "reason": "Adjoint principal symbol is the conjugate; |(1+2i)xi|^2 at xi=1 is 1+4=5.",
+    "expr": "simplify((1+2*im)*conjugate(1+2*im))",
+    "exact": "5"
+  },
+  {
+    "id": "micro_parametrix_symbol_laplacian",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "Parametrix symbol for -Delta is |xi|^{-2}; at xi=(1,2) it is 1/5.",
+    "expr": "1/(1^2+2^2)",
+    "exact": "1/5"
+  },
+  {
+    "id": "micro_elliptic_lower_bound_laplacian",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "Ellipticity of |xi|^2 with constant c=1 at xi=(3,4): |xi|^2=25 meets c|xi|^2=25.",
+    "expr": "3^2+4^2 >= 1*(3^2+4^2)",
+    "boolean": true
+  },
+  {
+    "id": "micro_elliptic_wave_off_characteristic",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "tau=5, xi=3 gives tau^2-xi^2=16, nonzero, so the wave operator is elliptic at this covector.",
+    "expr": "5^2-3^2 != 0",
+    "boolean": true
+  },
+  {
+    "id": "micro_characteristic_wave_point",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "tau=3, xi=-3 lies on the characteristic set tau^2=xi^2.",
+    "expr": "3^2 = (-3)^2",
+    "boolean": true
+  },
+  {
+    "id": "micro_elliptic_heat_symbol_nonzero",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "|i*tau+xi^2|^2 at tau=0, xi=2 is 16, nonzero away from the zero section in the parabolic sense.",
+    "expr": "0^2+(2^2)^2",
+    "exact": "16"
+  },
+  {
+    "id": "micro_parametrix_exact_inverse_ratio",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "(1+xi^2)^{-1} exactly inverts 1+xi^2; at xi=3 the product ratio is 10/10=1.",
+    "expr": "(1+3^2)/(1+3^2)",
+    "exact": "1"
+  },
+  {
+    "id": "micro_l2_bounded_order_zero_symbol",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 1 Pseudodifferential operators",
+    "reason": "Order-zero symbol xi/sqrt(1+xi^2) at xi=3 is 3/sqrt(10), bounded by 1 as L2 boundedness requires; rounded to 15 decimals.",
+    "expr": "numeric(3/sqrt(10), digits: 16)",
+    "approx": 0.948683298050514,
+    "atol": 1e-14
+  },
+  {
+    "id": "micro_smoothing_symbol_value",
+    "source": "https://math.mit.edu/~rbm/18.157-F05.pdf",
+    "reference": "MIT 18.157 (Fall 2005), Ch. 5-7 Pseudodifferential operators, ellipticity, composition",
+    "reason": "A smoothing-type symbol (1+xi^2)^{-10} at xi=1 is 2^{-10}=1/1024, decaying faster than any fixed polynomial order allows comparison.",
+    "expr": "1/(1+1^2)^10",
+    "exact": "1/1024"
+  },
+  {
+    "id": "micro_wf_delta_fourier_constant",
+    "source": "https://ocw.mit.edu/courses/18-325-topics-in-applied-mathematics-waves-and-imaging-fall-2015/d7a4d8449f9122e52aacc2858eb0bd51_MIT18_325F15_Chapter8.pdf",
+    "reference": "MIT OCW 18.325, Ch. 8 Microlocal analysis of imaging, Sec. 8.1",
+    "reason": "Localizing delta by a cutoff with value 2 at the origin gives constant Fourier transform 2, no decay in any direction, so every covector is in WF(delta).",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "micro_wf_heaviside_decay_ratio",
+    "source": "https://ocw.mit.edu/courses/18-325-topics-in-applied-mathematics-waves-and-imaging-fall-2015/d7a4d8449f9122e52aacc2858eb0bd51_MIT18_325F15_Chapter8.pdf",
+    "reference": "MIT OCW 18.325, Ch. 8 Microlocal analysis of imaging, Sec. 8.1",
+    "reason": "Heaviside Fourier transform decays like 1/|xi|; values at |xi|=10 and 20 have ratio 2, only polynomial decay, hence singular directions persist.",
+    "expr": "(1/10)/(1/20)",
+    "exact": "2"
+  },
+  {
+    "id": "micro_wf_heaviside_sobolev_threshold",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 2 Symbols and conormal distributions",
+    "reason": "Heaviside function lies in H^s for s<1/2 in one dimension; 1/3<1/2.",
+    "expr": "1/3 < 1/2",
+    "boolean": true
+  },
+  {
+    "id": "micro_wf_delta_sobolev_threshold",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 2 Symbols and conormal distributions",
+    "reason": "Delta in one dimension lies in H^s for s<-1/2; -2/3<-1/2.",
+    "expr": "-2/3 < -1/2",
+    "boolean": true
+  },
+  {
+    "id": "micro_wf_delta_prime_sobolev_threshold",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 2 Symbols and conormal distributions",
+    "reason": "Delta prime loses one more derivative, lying in H^s for s<-3/2; -5/3<-3/2.",
+    "expr": "-5/3 < -3/2",
+    "boolean": true
+  },
+  {
+    "id": "micro_wf_delta_fiber_dimension",
+    "source": "https://ocw.mit.edu/courses/18-325-topics-in-applied-mathematics-waves-and-imaging-fall-2015/d7a4d8449f9122e52aacc2858eb0bd51_MIT18_325F15_Chapter8.pdf",
+    "reference": "MIT OCW 18.325, Ch. 8 Microlocal analysis of imaging, Sec. 8.1",
+    "reason": "WF(delta) in R^3 is the full cotangent fiber over the origin, of dimension 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "micro_wf_conic_scaling_ratio",
+    "source": "https://ocw.mit.edu/courses/18-325-topics-in-applied-mathematics-waves-and-imaging-fall-2015/d7a4d8449f9122e52aacc2858eb0bd51_MIT18_325F15_Chapter8.pdf",
+    "reference": "MIT OCW 18.325, Ch. 8 Microlocal analysis of imaging, Sec. 8.1",
+    "reason": "Wavefront sets are conic: scaling xi=(3,4) by 2 doubles its norm, ratio 2, staying in the same fiber direction.",
+    "expr": "sqrt((2*3)^2+(2*4)^2)/sqrt(3^2+4^2)",
+    "exact": "2"
+  },
+  {
+    "id": "micro_wf_gaussian_fourier_decay",
+    "source": "https://ocw.mit.edu/courses/18-325-topics-in-applied-mathematics-waves-and-imaging-fall-2015/d7a4d8449f9122e52aacc2858eb0bd51_MIT18_325F15_Chapter8.pdf",
+    "reference": "MIT OCW 18.325, Ch. 8 Microlocal analysis of imaging, Sec. 8.1",
+    "reason": "A Gaussian is smooth, WF empty; its Fourier transform at |xi|=4 is proportional to exp(-8), rapidly decaying; rounded to 15 decimals.",
+    "expr": "numeric(exp(-8), digits: 16)",
+    "approx": 0.000335462627902512,
+    "atol": 1e-14
+  },
+  {
+    "id": "micro_wf_pullback_covector_scaling",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "Pullback by f(x)=2x sends covector xi to f'(x)xi=2xi; xi=3 gives 6.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "micro_wf_product_criterion_ok",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "Hormander product criterion: covectors 3 and -2 sum to 1, avoiding the zero section, so the product is microlocally admissible.",
+    "expr": "3+(-2) != 0",
+    "boolean": true
+  },
+  {
+    "id": "micro_wf_product_criterion_obstruction",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "Covectors 3 and -3 sum to zero, violating the product criterion, as for delta squared.",
+    "expr": "3+(-3) = 0",
+    "boolean": true
+  },
+  {
+    "id": "micro_wf_conormal_hypersurface_tangential",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 2 Symbols and conormal distributions",
+    "reason": "Conormal bundle of {x1=0} in R^3 consists of covectors (xi1,0,0); tangential components of (5,0,0) have squared sum 0.",
+    "expr": "0^2+0^2",
+    "exact": "0"
+  },
+  {
+    "id": "micro_wf_indicator_sphere_conormal_dot",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 2 Symbols and conormal distributions",
+    "reason": "WF of a ball indicator is conormal to the sphere; at (1,0) normal covector (3,0) dots tangent (0,1) to 0.",
+    "expr": "3*0+0*1",
+    "exact": "0"
+  },
+  {
+    "id": "micro_wf_oscillatory_phase_gradient",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "Oscillatory factor exp(i x^2/2) has phase gradient xi=x; at x=4 the associated covector is 4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^2/2,x),x=4)",
+    "exact": "4"
+  },
+  {
+    "id": "micro_elliptic_regularity_sobolev_gain",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "Elliptic order-2 regularity: Pu in H^3 implies u in H^{3+2}=H^5 microlocally.",
+    "expr": "3+2",
+    "exact": "5"
+  },
+  {
+    "id": "micro_hamilton_wave_speed_right",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "For p=tau^2-xi^2, dx/dt=-xi/tau along bicharacteristics; xi=tau=3 gives speed -1.",
+    "expr": "-3/3",
+    "exact": "-1"
+  },
+  {
+    "id": "micro_hamilton_wave_speed_left",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "On the other characteristic branch xi=3, tau=-3, dx/dt=-xi/tau=1.",
+    "expr": "-3/(-3)",
+    "exact": "1"
+  },
+  {
+    "id": "micro_propagation_wave_position_right",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "Singularity starting at x0=1 with speed c=2 reaches x=1+2*3=7 at t=3.",
+    "expr": "1+2*3",
+    "exact": "7"
+  },
+  {
+    "id": "micro_propagation_wave_position_left",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "The left-moving singularity from x0=1 with speed 2 is at 1-2*3=-5 at t=3.",
+    "expr": "1-2*3",
+    "exact": "-5"
+  },
+  {
+    "id": "micro_propagation_transport_amplitude_1d",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "In 1D transport along a ray preserves amplitude, ratio 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "micro_propagation_geometric_spreading_3d",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "In 3D geometric spreading amplitude decays like 1/r; from r=2 to r=4 the ratio is 1/2.",
+    "expr": "(1/4)/(1/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "micro_propagation_schrodinger_group_velocity",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "Dispersion tau=xi^2 has group velocity 2xi; at xi=3 this is 6.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "micro_propagation_heat_parabolic_scaling",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 1 Pseudodifferential operators",
+    "reason": "Heat characteristic scaling is parabolic tau=xi^2; xi=4 gives tau=16, no finite propagation cone.",
+    "expr": "4^2 = 16",
+    "boolean": true
+  },
+  {
+    "id": "micro_bicharacteristic_oscillator_period",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "Harmonic oscillator Hamiltonian flow has period 2pi; rounded to 15 decimals.",
+    "expr": "numeric(2*pi, digits: 16)",
+    "approx": 6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "micro_hamilton_flow_rotation_position",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "Oscillator flow x(t)=x0 cos t+xi0 sin t with x0=1, xi0=2 at t=pi/2 gives 2.",
+    "expr": "simplify(1*cos(pi/2)+2*sin(pi/2))",
+    "exact": "2"
+  },
+  {
+    "id": "micro_hamilton_flow_rotation_momentum",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "Oscillator flow xi(t)=-x0 sin t+xi0 cos t with x0=1, xi0=2 at t=pi/2 gives -1.",
+    "expr": "simplify(-1*sin(pi/2)+2*cos(pi/2))",
+    "exact": "-1"
+  },
+  {
+    "id": "micro_propagation_reflection_angle",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "Reflection preserves the angle to the normal; incident pi/6 reflects to pi/6, rounded to 15 decimals.",
+    "expr": "numeric(pi/6, digits: 16)",
+    "approx": 0.523598775598299,
+    "atol": 1e-14
+  },
+  {
+    "id": "micro_propagation_snell_refraction_sine",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "Snell law n1 sin(theta1)=n2 sin(theta2) with n1=1, theta1=pi/6, n2=2 gives sin(theta2)=1/4.",
+    "expr": "simplify(sin(pi/6)/2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "micro_propagation_caustic_fold_location",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "Fold phase x^3/3-tx has critical points x=+-sqrt(t); at t=4 the positive fold point is 2.",
+    "expr": "sqrt(4)",
+    "exact": "2"
+  },
+  {
+    "id": "micro_propagation_airy_decay_exponent",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "Airy decay exponent (2/3)z^{3/2} at z=4 is (2/3)*8=16/3 past the caustic.",
+    "expr": "(2/3)*8",
+    "exact": "16/3"
+  },
+  {
+    "id": "micro_semiclassical_symbol_value",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "Semiclassical symbol xi^2+x^2 at x=2, xi=3 is 9+4=13.",
+    "expr": "3^2+2^2",
+    "exact": "13"
+  },
+  {
+    "id": "micro_semiclassical_commutator_factor",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "Semiclassical commutator carries factor h/i of modulus h; h=1/10 gives 1/10.",
+    "expr": "1/10",
+    "exact": "1/10"
+  },
+  {
+    "id": "micro_semiclassical_uncertainty_bound",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "Uncertainty bound h/2 with h=1/5 is 1/10.",
+    "expr": "(1/5)/2",
+    "exact": "1/10"
+  },
+  {
+    "id": "micro_semiclassical_weyl_law_exponent",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "Weyl counting in dimension n=2 scales like h^{-2}; the exponent is -2.",
+    "expr": "-2",
+    "exact": "-2"
+  },
+  {
+    "id": "micro_semiclassical_resolvent_symbol",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "Resolvent symbol 1/(xi^2+1-E) at xi=3, E=1 is 1/9, elliptic away from the energy shell.",
+    "expr": "1/(3^2+1-1)",
+    "exact": "1/9"
+  },
+  {
+    "id": "micro_fio_fourier_relation_position",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "Fourier transform canonical relation sends (x,xi) to (xi,-x); x=2, xi=3 gives new position 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "micro_fio_fourier_relation_covector",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "Under (x,xi)->(xi,-x) with x=2, the new covector is -2.",
+    "expr": "-2",
+    "exact": "-2"
+  },
+  {
+    "id": "micro_symplectic_rotation_determinant",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "Quarter-turn symplectic matrix [[0,1],[-1,0]] has determinant 0*0-1*(-1)=1.",
+    "expr": "0*0-1*(-1)",
+    "exact": "1"
+  },
+  {
+    "id": "micro_symplectic_form_canonical_pair",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "Symplectic form omega((1,0),(0,1))=1 for the canonical pair.",
+    "expr": "1*1-0*0",
+    "exact": "1"
+  },
+  {
+    "id": "micro_poisson_bracket_xi_x",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "{xi,x}=1 under {a,b}=a_xi b_x-a_x b_xi, the canonical bracket.",
+    "setup": "symbol x: Real, xi: Real",
+    "expr": "simplify(diff(xi,xi)*diff(x,x)-diff(xi,x)*diff(x,xi))",
+    "exact": "1"
+  },
+  {
+    "id": "micro_elliptic_regularity_fractional_gain",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "Elliptic order 3/2 with Pu in H^1 gives u in H^{1+3/2}=H^{5/2}.",
+    "expr": "1+3/2",
+    "exact": "5/2"
+  },
+  {
+    "id": "micro_subelliptic_sum_squares_gain",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 4 Ellipticity and wavefront set",
+    "reason": "Step-2 sum-of-squares subelliptic gain is 2/2=1 derivative; H^3 data gives H^4.",
+    "expr": "3+2/2",
+    "exact": "4"
+  },
+  {
+    "id": "micro_positive_commutator_hamilton_derivative",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "For p=xi, Hamilton field H_p=d_x, applied to escape function a=x gives 1, the positive commutator sign.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x,x),x=0)",
+    "exact": "1"
+  },
+  {
+    "id": "micro_escape_function_hamilton_derivative",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 5 Propagation of singularities",
+    "reason": "For p=xi^2/2 and a=x*xi, H_p a=xi^2; at xi=3 this is 9.",
+    "setup": "symbol x: Real, xi: Real",
+    "expr": "subst(xi*diff(x*xi,x),xi=3)",
+    "exact": "9"
+  },
+  {
+    "id": "micro_defect_measure_total_mass",
+    "source": "https://math.mit.edu/~rbm/18.157Sp22/18.157Sp22+.pdf",
+    "reference": "MIT 18.157 (Spring 2022), Ch. 8 Semiclassical quantization",
+    "reason": "Microlocal defect measure total mass equals limiting squared L2 norm; norm 3/2 gives mass 9/4.",
+    "expr": "(3/2)^2",
+    "exact": "9/4"
+  }
+]

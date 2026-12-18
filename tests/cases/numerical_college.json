@@ -1,0 +1,607 @@
+[
+  {
+    "id": "numc_lagrange_basis_left",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "Basis for node 0 among 0,1,2 is (x-1)(x-2)/2; at x=1/2 this is (3/4)/2=3/8.",
+    "expr": "((1/2-1)*(1/2-2))/2",
+    "exact": "3/8"
+  },
+  {
+    "id": "numc_lagrange_basis_middle",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "Basis for node 1 is x(x-2)/(-1); at x=1/2 the numerator is -3/4, giving 3/4.",
+    "expr": "((1/2)*(1/2-2))/(-1)",
+    "exact": "3/4"
+  },
+  {
+    "id": "numc_lagrange_basis_right",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "Basis for node 2 is x(x-1)/2; at x=1/2 this is (-1/4)/2=-1/8.",
+    "expr": "((1/2)*(1/2-1))/2",
+    "exact": "-1/8"
+  },
+  {
+    "id": "numc_lagrange_partition_unity",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "Lagrange bases sum to 1 everywhere; at x=1/2, 3/8+3/4-1/8=1.",
+    "expr": "3/8+3/4-1/8",
+    "exact": "1"
+  },
+  {
+    "id": "numc_linear_interp_square",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "Linear interpolant of x^2 through (1,1),(3,9) has midpoint value (1+9)/2=5.",
+    "expr": "(1+9)/2",
+    "exact": "5"
+  },
+  {
+    "id": "numc_quadratic_interp_cube",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "Quadratic through (0,0),(1,1),(2,8) at 3/2: basis weights 3/4 and 3/8 give 3/4+3=15/4.",
+    "expr": "(3/4)*1+(3/8)*8",
+    "exact": "15/4"
+  },
+  {
+    "id": "numc_divided_difference_second",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "For x^3 at 0,1,2 first differences are 1 and 7; second divided difference is (7-1)/2=3.",
+    "expr": "(7-1)/2",
+    "exact": "3"
+  },
+  {
+    "id": "numc_divided_difference_first",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "For x^2 at 1 and 3, (9-1)/(3-1)=4.",
+    "expr": "(9-1)/(3-1)",
+    "exact": "4"
+  },
+  {
+    "id": "numc_quadratic_reproduction",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "A quadratic interpolant reproduces x^2 exactly, so extrapolation to x=3 gives 9; Newton form: 0+3+3*2=9.",
+    "expr": "0+3+3*2",
+    "exact": "9"
+  },
+  {
+    "id": "numc_chebyshev_node_cosine",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "Chebyshev nodes are cosines; cos(pi/3)=1/2 is the middle node type value.",
+    "expr": "cos(pi/3)",
+    "exact": "1/2"
+  },
+  {
+    "id": "numc_chebyshev_t3_half",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "T3(x)=4x^3-3x; at x=1/2, 1/2-3/2=-1.",
+    "expr": "4*(1/2)^3-3*(1/2)",
+    "exact": "-1"
+  },
+  {
+    "id": "numc_chebyshev_t4_half",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "T4(x)=8x^4-8x^2+1; at x=1/2, 1/2-2+1=-1/2.",
+    "expr": "8*(1/2)^4-8*(1/2)^2+1",
+    "exact": "-1/2"
+  },
+  {
+    "id": "numc_hermite_value_basis",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "Cubic Hermite value basis 2t^3-3t^2+1 at t=1/2 equals 1/4-3/4+1=1/2.",
+    "expr": "2*(1/2)^3-3*(1/2)^2+1",
+    "exact": "1/2"
+  },
+  {
+    "id": "numc_hermite_slope_basis",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "Cubic Hermite slope basis t^3-2t^2+t at t=1/2 equals 1/8-1/2+1/2=1/8.",
+    "expr": "(1/2)^3-2*(1/2)^2+1/2",
+    "exact": "1/8"
+  },
+  {
+    "id": "numc_piecewise_linear_slope",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "Piecewise linear interpolant through (0,1),(2,5) has slope (5-1)/2=2.",
+    "expr": "(5-1)/2",
+    "exact": "2"
+  },
+  {
+    "id": "numc_neville_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "Neville recursion combining values 2 and 6 at nodes 0 and 2 for x=1 gives ((1-0)*6-(1-2)*2)/2=4.",
+    "expr": "((1-0)*6-(1-2)*2)/2",
+    "exact": "4"
+  },
+  {
+    "id": "numc_vandermonde_determinant",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "Vandermonde determinant for nodes 0,1,2 is (1-0)(2-0)(2-1)=2.",
+    "expr": "(1-0)*(2-0)*(2-1)",
+    "exact": "2"
+  },
+  {
+    "id": "numc_interp_error_product",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "Error formula divides f^(4) by 4! times node product; with f^(4)=24 and product 1/16 at x=1/2 for nodes 0,1,2,3 scaled: 24/24*(1/16)=1/16 magnitude factor.",
+    "expr": "(24/24)*(1/16)",
+    "exact": "1/16"
+  },
+  {
+    "id": "numc_runge_function_value",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 5-8, Interpolation",
+    "reason": "Runge function 1/(1+25x^2) at x=1/5 equals 1/(1+1)=1/2.",
+    "expr": "1/(1+25*(1/5)^2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "numc_trapezoid_square",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "One trapezoid panel for x^2 on [0,1]: (0+1)/2=1/2.",
+    "expr": "(0+1)/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "numc_composite_trapezoid_square",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Composite trapezoid, h=1/2: (1/4)(0+2*(1/4)+1)=3/8.",
+    "expr": "(1/4)*(0+2*(1/4)+1)",
+    "exact": "3/8"
+  },
+  {
+    "id": "numc_simpson_square_exact",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Simpson on [0,1] for x^2: (0+4*(1/4)+1)/6=1/3, exact.",
+    "expr": "(0+4*(1/4)+1)/6",
+    "exact": "1/3"
+  },
+  {
+    "id": "numc_simpson_quartic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Simpson for x^4 on [0,1]: (0+4/16+1)/6=5/24, above the true 1/5.",
+    "expr": "(0+4/16+1)/6",
+    "exact": "5/24"
+  },
+  {
+    "id": "numc_midpoint_square",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Midpoint rule for x^2 on [0,1] samples (1/2)^2=1/4.",
+    "expr": "(1/2)^2",
+    "exact": "1/4"
+  },
+  {
+    "id": "numc_composite_midpoint_square",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Two midpoint panels, h=1/2: (1/2)(1/16+9/16)=5/16.",
+    "expr": "(1/2)*(1/16+9/16)",
+    "exact": "5/16"
+  },
+  {
+    "id": "numc_gauss2_quartic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Two-point Gauss nodes +-1/sqrt(3), weights 1: sum of fourth powers is 2*(1/9)=2/9.",
+    "expr": "simplify(2*(1/sqrt(3))^4)",
+    "exact": "2/9"
+  },
+  {
+    "id": "numc_gauss2_cubic_exact",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Two-point Gauss is exact through degree 3; odd x^3 contributions cancel to 0.",
+    "expr": "simplify((1/sqrt(3))^3+(-1/sqrt(3))^3)",
+    "exact": "0"
+  },
+  {
+    "id": "numc_gauss3_quartic_exact",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Three-point Gauss for x^4 on [-1,1]: 2*(5/9)*(9/25)=2/5, exact.",
+    "expr": "2*(5/9)*(9/25)",
+    "exact": "2/5"
+  },
+  {
+    "id": "numc_boole_quartic_exact",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Boole weights 7,32,12,32,7 over 90 applied to x^4 samples sum to 18/90=1/5.",
+    "expr": "(7*0+32*(1/256)+12*(1/16)+32*(81/256)+7)/90",
+    "exact": "1/5"
+  },
+  {
+    "id": "numc_trapezoid_exp",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Trapezoid for exp on [0,1] is (1+e)/2. Approx value rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric((1+exp(1))/2, digits: 16)",
+    "approx": 1.859140914229523,
+    "atol": 1e-14
+  },
+  {
+    "id": "numc_simpson_sine",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Simpson for sin on [0,pi] is (pi/6)(0+4+0)=2pi/3. Approx value rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(2*pi/3, digits: 16)",
+    "approx": 2.094395102393196,
+    "atol": 1e-14
+  },
+  {
+    "id": "numc_composite_simpson_quartic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Composite Simpson h=1/4 for x^4: (1/12)(1+4*(82/256)+2/16)=77/384.",
+    "expr": "(1/12)*(1+4*(82/256)+2/16)",
+    "exact": "77/384"
+  },
+  {
+    "id": "numc_richardson_trapezoid",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Richardson extrapolation (4*T(h/2)-T(h))/3 with T=3/8,1/2 gives (3/2-1/2)/3=1/3.",
+    "expr": "(4*(3/8)-1/2)/3",
+    "exact": "1/3"
+  },
+  {
+    "id": "numc_romberg_quartic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Romberg extrapolation from trapezoid values 9/32 and 1/2: (9/8-1/2)/3=5/24.",
+    "expr": "(4*(9/32)-1/2)/3",
+    "exact": "5/24"
+  },
+  {
+    "id": "numc_gauss_weights_sum",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Quadrature weights on [-1,1] sum to interval length 2; Gauss-3 weights 5/9+8/9+5/9=2.",
+    "expr": "5/9+8/9+5/9",
+    "exact": "2"
+  },
+  {
+    "id": "numc_clenshaw_curtis_square",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Clenshaw-Curtis weights 1/3,4/3,1/3 at -1,0,1 applied to x^2 give 2/3, exact.",
+    "expr": "(1/3)*1+(4/3)*0+(1/3)*1",
+    "exact": "2/3"
+  },
+  {
+    "id": "numc_trapezoid_error_square",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Trapezoid error -(h^2/12)f'' with h=1,f''=2 is -1/6, matching 1/3-1/2.",
+    "expr": "-(1/12)*2",
+    "exact": "-1/6"
+  },
+  {
+    "id": "numc_simpson_error_quartic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Integrals as Sums",
+    "reason": "Simpson error for x^4: true 1/5 minus rule 5/24 equals -1/120.",
+    "expr": "1/5-5/24",
+    "exact": "-1/120"
+  },
+  {
+    "id": "numc_euler_one_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "Euler for y'=y, y0=1, h=1/2: 1+1/2=3/2.",
+    "expr": "1+1/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "numc_euler_two_steps",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "Two Euler steps h=1/2 multiply by 3/2 twice: 9/4.",
+    "expr": "(3/2)^2",
+    "exact": "9/4"
+  },
+  {
+    "id": "numc_midpoint_rk2_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "Midpoint RK2, h=1: k1=1, k2=3/2, so y1=1+3/2=5/2.",
+    "expr": "1+3/2",
+    "exact": "5/2"
+  },
+  {
+    "id": "numc_heun_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "Heun, h=1: average of slopes 1 and 2 gives y1=1+3/2=5/2.",
+    "expr": "1+(1+2)/2",
+    "exact": "5/2"
+  },
+  {
+    "id": "numc_rk4_unit_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "RK4 for y'=y, h=1 sums 1+1+1/2+1/6+1/24=65/24.",
+    "expr": "1+1+1/2+1/6+1/24",
+    "exact": "65/24"
+  },
+  {
+    "id": "numc_rk4_half_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "RK4 h=1/2 sums (1/2)^k/k! for k=0..4, equal to 211/128.",
+    "expr": "1+1/2+1/8+1/48+1/384",
+    "exact": "211/128"
+  },
+  {
+    "id": "numc_implicit_euler_growth",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "Implicit Euler h=1/2 for y'=y: y=1+y/2, so y=2.",
+    "expr": "1/(1-1/2)",
+    "exact": "2"
+  },
+  {
+    "id": "numc_crank_nicolson_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "Trapezoidal rule h=1 for y'=y: y=1+(1+y)/2 gives y=3.",
+    "expr": "(1+1/2)/(1-1/2)",
+    "exact": "3"
+  },
+  {
+    "id": "numc_backward_euler_decay",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "Backward Euler h=1 for y'=-y: y=1-y, so y=1/2.",
+    "expr": "1/(1+1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "numc_euler_decay_two_steps",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "Euler h=1/2 for y'=-y multiplies by 1/2 each step; two steps give 1/4.",
+    "expr": "(1-1/2)^2",
+    "exact": "1/4"
+  },
+  {
+    "id": "numc_euler_stability_boundary",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "Euler amplification 1+h*lambda with lambda=-10,h=1/5 equals -1, on the stability boundary.",
+    "expr": "abs(1+(1/5)*(-10)) = 1",
+    "boolean": true
+  },
+  {
+    "id": "numc_rk4_stability_minus_one",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "RK4 stability polynomial at z=-1: 1-1+1/2-1/6+1/24=3/8.",
+    "expr": "1-1+1/2-1/6+1/24",
+    "exact": "3/8"
+  },
+  {
+    "id": "numc_rk4_stability_minus_two",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "RK4 stability polynomial at z=-2: 1-2+2-4/3+2/3=1/3.",
+    "expr": "1-2+2-4/3+2/3",
+    "exact": "1/3"
+  },
+  {
+    "id": "numc_taylor2_ode_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "Second-order Taylor for y'=y, h=1: 1+1+1/2=5/2.",
+    "expr": "1+1+1/2",
+    "exact": "5/2"
+  },
+  {
+    "id": "numc_taylor3_ode_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "Third-order Taylor adds 1/6: 5/2+1/6=8/3.",
+    "expr": "5/2+1/6",
+    "exact": "8/3"
+  },
+  {
+    "id": "numc_adams_bashforth2_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "AB2 with h=1/2, y1=3/2: y2=3/2+(1/2)((3/2)(3/2)-(1/2)(1))=19/8.",
+    "expr": "3/2+(1/2)*((3/2)*(3/2)-(1/2)*1)",
+    "exact": "19/8"
+  },
+  {
+    "id": "numc_euler_local_error",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "One Euler step h=1/2 error against exp(1/2) is exp(1/2)-3/2. Approx value rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(exp(1/2)-3/2, digits: 16)",
+    "approx": 0.148721270700128,
+    "atol": 1e-14
+  },
+  {
+    "id": "numc_bvp_finite_difference",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "One interior node h=1/2 for -u''=1, zero boundaries: 8*u1=1, so u1=1/8.",
+    "expr": "1/8",
+    "exact": "1/8"
+  },
+  {
+    "id": "numc_heat_ftcs_update",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 11-15, Methods for ODEs",
+    "reason": "FTCS heat update r=1/4, center 1, neighbors 0: 1+(1/4)(0-2+0)=1/2.",
+    "expr": "1+(1/4)*(0-2*1+0)",
+    "exact": "1/2"
+  },
+  {
+    "id": "numc_forward_difference_square",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Derivatives as Differences",
+    "reason": "Forward difference of x^2 at 1, h=1/2: ((3/2)^2-1)/(1/2)=5/2.",
+    "expr": "((3/2)^2-1)/(1/2)",
+    "exact": "5/2"
+  },
+  {
+    "id": "numc_backward_difference_square",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Derivatives as Differences",
+    "reason": "Backward difference of x^2 at 1, h=1/2: (1-(1/2)^2)/(1/2)=3/2.",
+    "expr": "(1-(1/2)^2)/(1/2)",
+    "exact": "3/2"
+  },
+  {
+    "id": "numc_central_difference_square",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Derivatives as Differences",
+    "reason": "Central difference of x^2 at 1, h=1/2: ((3/2)^2-(1/2)^2)/1=2, exact.",
+    "expr": "((3/2)^2-(1/2)^2)/1",
+    "exact": "2"
+  },
+  {
+    "id": "numc_central_difference_cube",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Derivatives as Differences",
+    "reason": "Central difference of x^3 at 1, h=1/2: (27/8-1/8)/1=13/4.",
+    "expr": "((3/2)^3-(1/2)^3)/1",
+    "exact": "13/4"
+  },
+  {
+    "id": "numc_second_difference_quartic",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Derivatives as Differences",
+    "reason": "Second difference of x^4 at 0, h=1: 1-0+1=2.",
+    "expr": "1-2*0+1",
+    "exact": "2"
+  },
+  {
+    "id": "numc_newton_sqrt2_first",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-10, Nonlinear Equations",
+    "reason": "Newton for x^2-2 from 1: (1+2/1)/2=3/2.",
+    "expr": "(1+2/1)/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "numc_newton_sqrt2_second",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-10, Nonlinear Equations",
+    "reason": "Newton from 3/2: (3/2+4/3)/2=17/12.",
+    "expr": "(3/2+4/3)/2",
+    "exact": "17/12"
+  },
+  {
+    "id": "numc_newton_sqrt2_third",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-10, Nonlinear Equations",
+    "reason": "Newton from 17/12: (17/12+24/17)/2=577/408.",
+    "expr": "(17/12+24/17)/2",
+    "exact": "577/408"
+  },
+  {
+    "id": "numc_bisection_width",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-10, Nonlinear Equations",
+    "reason": "Bisection halves [0,1]; after 10 steps width is 1/2^10=1/1024.",
+    "expr": "1/2^10",
+    "exact": "1/1024"
+  },
+  {
+    "id": "numc_secant_step",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-10, Nonlinear Equations",
+    "reason": "Secant for x^2-2 from 1,2: 2-2*(1)/(2-(-1))=4/3.",
+    "expr": "2-2/(2-(-1))",
+    "exact": "4/3"
+  },
+  {
+    "id": "numc_contraction_error_bound",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-10, Nonlinear Equations",
+    "reason": "Contraction bound q/(1-q)|step| with q=1/2, step 1/4 gives 1/4.",
+    "expr": "((1/2)/(1-1/2))*(1/4)",
+    "exact": "1/4"
+  },
+  {
+    "id": "numc_sqrt_condition_number",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Derivatives as Differences",
+    "reason": "Relative condition number of sqrt is 1/2 everywhere positive.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "numc_machine_epsilon_power",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Derivatives as Differences",
+    "reason": "Double precision machine epsilon is 2^-52; expressed as 1/2^52.",
+    "expr": "1/2^52",
+    "exact": "1/4503599627370496"
+  },
+  {
+    "id": "numc_cancellation_sqrt",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Derivatives as Differences",
+    "reason": "sqrt(1000001)-1000 suffers cancellation; true value near 1/2000. Approx value rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(sqrt(1000001)-1000, digits: 16)",
+    "approx": 0.000499999875,
+    "atol": 1e-14
+  },
+  {
+    "id": "numc_central_difference_error_cube",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Derivatives as Differences",
+    "reason": "Central difference error h^2 f'''/6 for x^3, h=1/2: (1/4)(6)/6=1/4.",
+    "expr": "((1/2)^2*6)/6",
+    "exact": "1/4"
+  },
+  {
+    "id": "numc_richardson_derivative",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 3-4, Derivatives as Differences",
+    "reason": "Richardson extrapolation (4*D(h/2)-D(h))/3 with D values 13/4 at h=1/2 and 49/16 at h=1/4 for x^3 at 1 gives 3.",
+    "expr": "(4*(49/16)-13/4)/3",
+    "exact": "3"
+  },
+  {
+    "id": "numc_newton_error_constant",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-10, Nonlinear Equations",
+    "reason": "Newton error constant f''/(2f') for x^2-2 at sqrt(2) is 1/(2 sqrt(2)). Approx value rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(1/(2*sqrt(2)), digits: 16)",
+    "approx": 0.353553390593274,
+    "atol": 1e-14
+  },
+  {
+    "id": "numc_bisection_iterations_bound",
+    "source": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.330 Lectures 9-10, Nonlinear Equations",
+    "reason": "2^9=512<1000<1024=2^10, so 10 bisections reduce [0,1] below 1/1000.",
+    "expr": "(2^9 < 1000) = (1000 < 2^10)",
+    "boolean": true
+  }
+]

@@ -1,0 +1,621 @@
+[
+  {
+    "id": "mlt3_sauer_bound_d7_n18",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 17, VC-dimension",
+    "reason": "Sauer bound sums binomial(18,k) for k=0..7: 1 + 18 + 153 + 816 + 3060 + 8568 + 18564 + 31824 = 63004.",
+    "expr": "1+18+153+816+3060+8568+18564+31824",
+    "exact": "63004"
+  },
+  {
+    "id": "mlt3_sauer_bound_d1_n50",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 17, VC-dimension",
+    "reason": "For VC dimension 1 and 50 points, Sauer gives 1+50=51 labelings.",
+    "expr": "1+50",
+    "exact": "51"
+  },
+  {
+    "id": "mlt3_growth_exponential_d8_n80",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 17, VC-dimension",
+    "reason": "The exponential Sauer form is (e*n/d)^d with n=80 and d=8, namely (10e)^8. The value is rounded to 15 decimals; atol 0.001 covers 16-digit numeric rounding at this magnitude.",
+    "expr": "numeric((e*80/8)^8, digits: 16)",
+    "approx": 298095798704.1726,
+    "atol": 0.001
+  },
+  {
+    "id": "mlt3_finite_class_epsilon_m8192",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 16, Uniform Convergence Over Function Classes",
+    "reason": "Hoeffding plus a union bound over 8192 hypotheses gives sqrt(log(2*8192/0.01)/(2*5000)). The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(sqrt(log(2*8192/(1/100))/(2*5000)), digits: 16)",
+    "approx": 0.037827543819058,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_finite_class_sample_size_m5000",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 16, Uniform Convergence Over Function Classes",
+    "reason": "Solving the finite-class Hoeffding bound for epsilon=1/40, delta=1/100, and 5000 hypotheses, then rounding up, gives the sample size.",
+    "expr": "ceil(log(2*5000/(1/100))/(2*(1/40)^2))",
+    "exact": "11053"
+  },
+  {
+    "id": "mlt3_interval_patterns_n35",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 17, VC-dimension",
+    "reason": "Intervals on 35 ordered points give 35*36/2 nonempty intervals plus the empty labeling, for 631 patterns.",
+    "expr": "35*36/2+1",
+    "exact": "631"
+  },
+  {
+    "id": "mlt3_axis_rectangle_vc_r3",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 17, VC-dimension",
+    "reason": "An axis-aligned rectangle in R^3 has two thresholds per coordinate, so its VC dimension is 2*3=6.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "mlt3_homogeneous_halfspace_vc_r9",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 17, VC-dimension",
+    "reason": "Homogeneous halfspaces in R^9 have no affine offset, so the VC dimension is 9.",
+    "expr": "9",
+    "exact": "9"
+  },
+  {
+    "id": "mlt3_two_orientation_threshold_patterns_n40",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 17, VC-dimension",
+    "reason": "Positive and negative thresholds on 40 points each give 41 labelings and share the two constant labelings, leaving 80 distinct patterns.",
+    "expr": "2*40",
+    "exact": "80"
+  },
+  {
+    "id": "mlt3_covering_log_ball_d12",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 16, Uniform Convergence Over Function Classes",
+    "reason": "The volumetric covering bound in dimension 12, radius 2, resolution 1/4 is 12*log(1+2*2/(1/4))=12*log(17). The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(12*log(1+2*2/(1/4)), digits: 16)",
+    "approx": 33.9985601286746,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_dudley_integral_log_cover",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 16, Uniform Convergence Over Function Classes",
+    "reason": "For log covering number log(1/epsilon), the Dudley integral from 0 to 1 of sqrt(log(1/epsilon)) equals sqrt(pi)/2. The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(sqrt(pi)/2, digits: 16)",
+    "approx": 0.886226925452758,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_massart_bound_r5_n800",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 19, Symmetrization and Rademacher Averages",
+    "reason": "Massart finite-class bound with radius 5, 512 functions, and 800 samples is 5*sqrt(2*log(512)/800). The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(5*sqrt(2*log(512)/800), digits: 16)",
+    "approx": 0.624415958368273,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_rademacher_linear_radius_b4",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 19, Symmetrization and Rademacher Averages",
+    "reason": "For parameter radius 4 and data radius 3, the linear-class Rademacher bound at n=1600 is 4*3/40=3/10.",
+    "expr": "4*3/sqrt(1600)",
+    "exact": "3/10"
+  },
+  {
+    "id": "mlt3_contraction_lipschitz_five",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 19, Symmetrization and Rademacher Averages",
+    "reason": "A 5-Lipschitz contraction multiplies a Rademacher average of 3/200 by 5, giving 3/40.",
+    "expr": "5*(3/200)",
+    "exact": "3/40"
+  },
+  {
+    "id": "mlt3_symmetrization_gap_term_n500",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 19, Symmetrization and Rademacher Averages",
+    "reason": "Symmetrization contributes twice an empirical Rademacher average of 7/500, namely 7/250.",
+    "expr": "2*(7/500)",
+    "exact": "7/250"
+  },
+  {
+    "id": "mlt3_tikhonov_stability_lambda04",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 15, Stability of Tikhonov Regularization",
+    "reason": "Uniform stability 2/(lambda*n) with lambda=1/25 and n=800 equals 2/32=1/16.",
+    "expr": "2/((1/25)*800)",
+    "exact": "1/16"
+  },
+  {
+    "id": "mlt3_stability_generalization_n800",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 14, Generalization Bounds and Stability",
+    "reason": "The bounded-difference term at n=800 and delta=1/20 is sqrt(log(40)/(2*800)). The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(sqrt(log(40)/(2*800)), digits: 16)",
+    "approx": 0.048016139565996,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_margin_bound_r3_gamma_quarter",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 17, Uniform Convergence for Classification",
+    "reason": "The margin scale R^2/(gamma^2*n) with R=3, gamma=1/4, and n=2500 is 9/(2500/16)=36/625.",
+    "expr": "3^2/((1/4)^2*2500)",
+    "exact": "36/625"
+  },
+  {
+    "id": "mlt3_compression_bound_k8_n200",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 16, Uniform Convergence Over Function Classes",
+    "reason": "A compression bound with k=8, n=200, delta=1/20 has log(binomial(200,8)/(1/20))/(200-8), where binomial(200,8)=55098996177225. The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(log(55098996177225/(1/20))/(200-8), digits: 16)",
+    "approx": 0.180395233787897,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_bernstein_bound_variance09",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 16, Uniform Convergence Over Function Classes",
+    "reason": "The Bernstein variance term with variance 9/100, n=900, delta=1/50 is sqrt(2*(9/100)*log(50)/900). The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(sqrt(2*(9/100)*log(50)/900), digits: 16)",
+    "approx": 0.027971496225365,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_bennett_linear_term_b2",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 16, Uniform Convergence Over Function Classes",
+    "reason": "The Bennett bounded term b*log(1/delta)/(3n) with b=2, n=900, delta=1/50 is log(50)/1350. The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(log(50)/1350, digits: 16)",
+    "approx": 0.002897794818836,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_mcdiarmid_epsilon_c01",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 16, Uniform Convergence Over Function Classes",
+    "reason": "McDiarmid with coordinate effect 1/100, n=400, delta=1/100 gives (1/100)*sqrt(400*log(100)/2). The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric((1/100)*sqrt(400*log(100)/2), digits: 16)",
+    "approx": 0.303485425877029,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_pac_bayes_kl18_n600",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 14, Generalization Bounds",
+    "reason": "The PAC-Bayes complexity term with KL=18, n=600, delta=1/100 is (18+log(2*sqrt(600)/(1/100)))/(2*600). The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric((18+log(2*sqrt(600)/(1/100)))/(2*600), digits: 16)",
+    "approx": 0.022080651828463,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_local_rademacher_fixed_point_n100",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 16, Uniform Convergence Over Function Classes",
+    "reason": "Solving r=2*sqrt(r/100) gives sqrt(r)=1/5 and hence r=1/25.",
+    "expr": "(2/10)^2",
+    "exact": "1/25"
+  },
+  {
+    "id": "mlt3_agnostic_sample_scale_d8",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Session 17, VC-dimension",
+    "reason": "The agnostic VC sample scale (d+log(1/delta))/epsilon^2 with d=8, epsilon=1/25, delta=1/100 is (8+log(100))*625. The value is rounded to 15 decimals; atol 1e-11 covers rounding at this magnitude.",
+    "expr": "numeric((8+log(100))/(1/25)^2, digits: 16)",
+    "approx": 7878.231366242558,
+    "atol": 1e-11
+  },
+  {
+    "id": "mlt3_poly_feature_dimension_d12_p4",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.3, Kernel Methods",
+    "reason": "Monomials of degree at most 4 in 12 variables number binomial(16,4)=1820.",
+    "expr": "16*15*14*13/(4*3*2*1)",
+    "exact": "1820"
+  },
+  {
+    "id": "mlt3_homogeneous_poly_dimension_d12_p5",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.3, Kernel Methods",
+    "reason": "Homogeneous degree-5 monomials in 12 variables number binomial(16,5)=4368.",
+    "expr": "16*15*14*13*12/(5*4*3*2*1)",
+    "exact": "4368"
+  },
+  {
+    "id": "mlt3_poly_kernel_inner2_shift3_degree4",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.4, Properties of Kernels",
+    "reason": "The polynomial kernel (inner product + shift)^degree with inner product 2, shift 3, degree 4 is 5^4=625.",
+    "expr": "(2+3)^4",
+    "exact": "625"
+  },
+  {
+    "id": "mlt3_rbf_kernel_distance3_length2",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.4, Properties of Kernels",
+    "reason": "A Gaussian kernel at distance 3 with lengthscale 2 is exp(-9/(2*4))=exp(-9/8). The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(exp(-(3^2)/(2*2^2)), digits: 16)",
+    "approx": 0.32465246735835,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_laplacian_kernel_distance6_scale4",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.4, Properties of Kernels",
+    "reason": "A Laplacian kernel at distance 6 with scale 4 is exp(-6/4)=exp(-3/2). The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(exp(-6/4), digits: 16)",
+    "approx": 0.22313016014843,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_rational_quadratic_kernel_alpha3",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.4, Properties of Kernels",
+    "reason": "Rational-quadratic kernel with squared distance 16, alpha=3, lengthscale 2 is (1+16/24)^(-3)=(5/3)^(-3)=27/125.",
+    "expr": "(1+16/(2*3*2^2))^(-3)",
+    "exact": "27/125"
+  },
+  {
+    "id": "mlt3_periodic_kernel_length_half",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.4, Properties of Kernels",
+    "reason": "For phase separation pi/6 and lengthscale 1/2, the periodic kernel exponent is -2*sin(pi/6)^2/(1/4)=-2. The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(exp(-2*sin(pi/6)^2/(1/2)^2), digits: 16)",
+    "approx": 0.135335283236613,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_matern_three_half_scaled2",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.4, Properties of Kernels",
+    "reason": "Matern-3/2 at scaled distance 2 is (1+2)*exp(-2). The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric((1+2)*exp(-2), digits: 16)",
+    "approx": 0.406005849709838,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_matern_five_half_scaled2",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.4, Properties of Kernels",
+    "reason": "Matern-5/2 at scaled distance 2 is (1+2+4/3)*exp(-2)=(13/3)*exp(-2). The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric((1+2+4/3)*exp(-2), digits: 16)",
+    "approx": 0.586452894025322,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_brownian_kernel_min5_9",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.4, Properties of Kernels",
+    "reason": "The Brownian kernel min(s,t), written (s+t-|s-t|)/2 at s=5,t=9, equals 5.",
+    "expr": "(5+9-abs(5-9))/2",
+    "exact": "5"
+  },
+  {
+    "id": "mlt3_normalized_kernel_cosine_8_16_25",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.4, Properties of Kernels",
+    "reason": "Normalizing cross-kernel 8 by sqrt(16*25)=20 gives cosine similarity 2/5.",
+    "expr": "8/sqrt(16*25)",
+    "exact": "2/5"
+  },
+  {
+    "id": "mlt3_kernel_distance_squared_16_25_8",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.4, Properties of Kernels",
+    "reason": "Kernel distance squared is K(x,x)+K(z,z)-2K(x,z)=16+25-16=25.",
+    "expr": "16+25-2*8",
+    "exact": "25"
+  },
+  {
+    "id": "mlt3_gram_determinant_6_2_5",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.3, Kernel Methods",
+    "reason": "The Gram matrix [[6,2],[2,5]] has determinant 30-4=26.",
+    "expr": "6*5-2*2",
+    "exact": "26"
+  },
+  {
+    "id": "mlt3_gram_largest_eigenvalue_5_2",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.3, Kernel Methods",
+    "reason": "The Gram matrix [[5,2],[2,5]] has eigenvalues 7 and 3, so the largest is 7.",
+    "expr": "5+2",
+    "exact": "7"
+  },
+  {
+    "id": "mlt3_centered_gram_entry_9_3_4",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.3, Kernel Methods",
+    "reason": "Centering [[9,3],[3,4]] gives first diagonal 9-6-6+19/4=7/4.",
+    "expr": "9-6-6+19/4",
+    "exact": "7/4"
+  },
+  {
+    "id": "mlt3_kernel_pca_variance_9_3_2",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.3, Kernel Methods",
+    "reason": "With kernel eigenvalues 9,3,2, the first component explains 9/(9+3+2)=9/14 of variance.",
+    "expr": "9/(9+3+2)",
+    "exact": "9/14"
+  },
+  {
+    "id": "mlt3_svm_geometric_margin_norm13",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part VI, Support Vector Machines",
+    "reason": "Canonical SVM geometric margin is 1/||w||; for ||w||=13 it is 1/13.",
+    "expr": "1/13",
+    "exact": "1/13"
+  },
+  {
+    "id": "mlt3_svm_dual_objective_variant",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part VI, Support Vector Machines",
+    "reason": "A dual objective with alpha sum 3 and quadratic term 5/2 equals 3-(1/2)(5/2)=7/4.",
+    "expr": "3-(1/2)*(5/2)",
+    "exact": "7/4"
+  },
+  {
+    "id": "mlt3_hinge_loss_margin_five_quarters",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part VI, Support Vector Machines",
+    "reason": "Hinge loss max(0,1-yf) at yf=5/4 is zero; the absolute-value encoding evaluates to 0.",
+    "expr": "(abs(1-5/4)+(1-5/4))/2",
+    "exact": "0"
+  },
+  {
+    "id": "mlt3_representer_prediction_variant",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.3, Kernel Methods",
+    "reason": "Representer prediction 3*(1/3)-2*(1/4)+1*(1/2) simplifies to 1.",
+    "expr": "3*(1/3)-2*(1/4)+1*(1/2)",
+    "exact": "1"
+  },
+  {
+    "id": "mlt3_nystrom_approx_entry_variant",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.3, Kernel Methods",
+    "reason": "A one-landmark Nystrom entry k^2/K_landmark with k=6 and landmark value 18 is 36/18=2.",
+    "expr": "6^2/18",
+    "exact": "2"
+  },
+  {
+    "id": "mlt3_rff_variance_scale_d900",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.4, Properties of Kernels",
+    "reason": "Random Fourier feature Monte Carlo variance scales as 1/D; at D=900 the scale is 1/900.",
+    "expr": "1/900",
+    "exact": "1/900"
+  },
+  {
+    "id": "mlt3_kernel_alignment_variant",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.4, Properties of Kernels",
+    "reason": "Kernel alignment with Frobenius inner product 18 and norms 6 and 5 is 18/30=3/5.",
+    "expr": "18/(6*5)",
+    "exact": "3/5"
+  },
+  {
+    "id": "mlt3_mmd_squared_variant",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.4, Properties of Kernels",
+    "reason": "MMD squared with within means 2 and 3 and cross mean 3/2 is 2+3-3=2.",
+    "expr": "2+3-2*(3/2)",
+    "exact": "2"
+  },
+  {
+    "id": "mlt3_arc_cosine_kernel_angle_quarter_pi",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Part V, Section 1.4, Properties of Kernels",
+    "reason": "The first-order arc-cosine kernel factor at angle pi/4 is 1-(pi/4)/pi=3/4. The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(1-(pi/4)/pi, digits: 16)",
+    "approx": 0.75,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_gd_step_eigen12",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Equation (1)",
+    "reason": "Gradient descent on a quadratic eigendirection with curvature 12, step 1/24, coordinate 5 gives 5-(12*5)/24=5/2.",
+    "expr": "5-(1/24)*12*5",
+    "exact": "5/2"
+  },
+  {
+    "id": "mlt3_gd_contraction_kappa36",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent Analysis",
+    "reason": "Optimal fixed-step contraction for condition number 36 is (36-1)/(36+1)=35/37.",
+    "expr": "(36-1)/(36+1)",
+    "exact": "35/37"
+  },
+  {
+    "id": "mlt3_gd_descent_progress_l12",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Theorem L12.3",
+    "reason": "The descent lemma progress ||grad||^2/(2L) with gradient norm 8 and L=12 is 64/24=8/3.",
+    "expr": "8^2/(2*12)",
+    "exact": "8/3"
+  },
+  {
+    "id": "mlt3_nesterov_momentum_kappa81",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec13.pdf",
+    "reference": "MIT 6.7220 Lecture 13, Acceleration and Momentum",
+    "reason": "Accelerated momentum (sqrt(kappa)-1)/(sqrt(kappa)+1) at kappa=81 is (9-1)/(9+1)=4/5.",
+    "expr": "(sqrt(81)-1)/(sqrt(81)+1)",
+    "exact": "4/5"
+  },
+  {
+    "id": "mlt3_heavy_ball_momentum_kappa36",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec13.pdf",
+    "reference": "MIT 6.7220 Lecture 13, Acceleration and Momentum",
+    "reason": "Heavy-ball momentum ((sqrt(kappa)-1)/(sqrt(kappa)+1))^2 at kappa=36 is (5/7)^2=25/49.",
+    "expr": "((sqrt(36)-1)/(sqrt(36)+1))^2",
+    "exact": "25/49"
+  },
+  {
+    "id": "mlt3_minibatch_variance_batch48",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec15.pdf",
+    "reference": "MIT 6.7220 Lecture 15, Stochastic Gradient Descent",
+    "reason": "Averaging 48 independent gradient estimates divides variance 12 by 48, giving 1/4.",
+    "expr": "12/48",
+    "exact": "1/4"
+  },
+  {
+    "id": "mlt3_sgd_noise_ball_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec15.pdf",
+    "reference": "MIT 6.7220 Lecture 15, Stochastic Gradient Descent",
+    "reason": "The SGD noise-ball scale eta*sigma^2/(2mu) with eta=1/20, sigma^2=36, mu=3 is 3/10.",
+    "expr": "(1/20)*36/(2*3)",
+    "exact": "3/10"
+  },
+  {
+    "id": "mlt3_svrg_variance_factor_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec15.pdf",
+    "reference": "MIT 6.7220 Lecture 15, Stochastic Gradient Descent",
+    "reason": "A variance-reduced bound coefficient 4L/mu with L=18 and mu=3 equals 24.",
+    "expr": "4*18/3",
+    "exact": "24"
+  },
+  {
+    "id": "mlt3_adam_bias_correction_beta95_t2",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec15.pdf",
+    "reference": "MIT 6.7220 Lecture 15, Stochastic Gradient Descent",
+    "reason": "Adam first-moment bias correction denominator at beta1=19/20 and t=2 is 1-(19/20)^2=39/400.",
+    "expr": "1-(19/20)^2",
+    "exact": "39/400"
+  },
+  {
+    "id": "mlt3_adam_second_correction_beta99_t3",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec15.pdf",
+    "reference": "MIT 6.7220 Lecture 15, Stochastic Gradient Descent",
+    "reason": "Adam second-moment bias correction denominator at beta2=99/100 and t=3 is 1-(99/100)^3=29701/1000000.",
+    "expr": "1-(99/100)^3",
+    "exact": "29701/1000000"
+  },
+  {
+    "id": "mlt3_rmsprop_cache_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec15.pdf",
+    "reference": "MIT 6.7220 Lecture 15, Stochastic Gradient Descent",
+    "reason": "RMSProp cache with decay 4/5, old cache 5, gradient 4 is (4/5)*5+(1/5)*16=36/5.",
+    "expr": "(4/5)*5+(1/5)*16",
+    "exact": "36/5"
+  },
+  {
+    "id": "mlt3_adagrad_step_scale_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec15.pdf",
+    "reference": "MIT 6.7220 Lecture 15, Stochastic Gradient Descent",
+    "reason": "AdaGrad step scale eta/sqrt(G) with eta=2 and accumulated squared gradient 625 is 2/25.",
+    "expr": "2/sqrt(625)",
+    "exact": "2/25"
+  },
+  {
+    "id": "mlt3_proximal_soft_threshold_negative",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Soft-thresholding -9/2 by 3/4 moves it toward zero to -(9/2-3/4)=-15/4.",
+    "expr": "-(9/2-3/4)",
+    "exact": "-15/4"
+  },
+  {
+    "id": "mlt3_proximal_zero_region_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Soft-thresholding 2/5 by 3/5 lies in the zero region; the absolute-value encoding gives 0.",
+    "expr": "(abs(2/5-3/5)+(2/5-3/5))/2",
+    "exact": "0"
+  },
+  {
+    "id": "mlt3_coordinate_descent_step_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Exact coordinate minimization step -g/L with gradient -12 and curvature 6 is 2.",
+    "expr": "-(-12)/6",
+    "exact": "2"
+  },
+  {
+    "id": "mlt3_frank_wolfe_gap_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Frank-Wolfe gap grad dot (x-s) for grad=(2,-1) and x-s=(3,4) is 6-4=2.",
+    "expr": "2*3+(-1)*4",
+    "exact": "2"
+  },
+  {
+    "id": "mlt3_frank_wolfe_rate_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Frank-Wolfe rate term 2C/(t+2) with curvature 18 and t=16 is 36/18=2.",
+    "expr": "2*18/(16+2)",
+    "exact": "2"
+  },
+  {
+    "id": "mlt3_exponentiated_gradient_weight_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Exponentiated-gradient weight exp(-eta*loss) with eta=1/4 and loss 3 is exp(-3/4). The value is rounded to 15 decimals; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(exp(-(1/4)*3), digits: 16)",
+    "approx": 0.472366552741015,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt3_subgradient_rate_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Subgradient rate scale R*G/sqrt(T) with R=4, G=3, T=144 is 12/12=1.",
+    "expr": "4*3/sqrt(144)",
+    "exact": "1"
+  },
+  {
+    "id": "mlt3_newton_decrement_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Newton decrement sqrt(g^2/H) with gradient 10 and Hessian 25 is sqrt(4)=2.",
+    "expr": "sqrt(10^2/25)",
+    "exact": "2"
+  },
+  {
+    "id": "mlt3_conjugate_gradient_beta_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Fletcher-Reeves beta as squared residual ratio 27/81 simplifies to 1/3.",
+    "expr": "27/81",
+    "exact": "1/3"
+  },
+  {
+    "id": "mlt3_armijo_threshold_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Theorem L12.3",
+    "reason": "Armijo sufficient decrease c*eta*||grad||^2 with c=1/2, eta=1/8, gradient norm 6 is 36/16=9/4.",
+    "expr": "(1/2)*(1/8)*6^2",
+    "exact": "9/4"
+  },
+  {
+    "id": "mlt3_polyak_step_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Polyak step gap/||grad||^2 with gap 12 and gradient norm 4 is 12/16=3/4.",
+    "expr": "12/4^2",
+    "exact": "3/4"
+  },
+  {
+    "id": "mlt3_logistic_smoothness_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Definition L12.1",
+    "reason": "Logistic loss smoothness ||x||^2/4 with squared feature norm 36 is 9.",
+    "expr": "36/4",
+    "exact": "9"
+  },
+  {
+    "id": "mlt3_ridge_strong_convexity_variant",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Ridge strong convexity adds data curvature 2/5 and regularization 3/10, giving 7/10.",
+    "expr": "2/5+3/10",
+    "exact": "7/10"
+  }
+]

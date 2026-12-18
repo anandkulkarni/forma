@@ -1,0 +1,602 @@
+[
+  {
+    "id": "ntc_division_remainder_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (divisibility and gcd)",
+    "reason": "Division algorithm: 123456=97*1272+72 with remainder in [0,97).",
+    "expr": "(123456)-97*floor((123456)/97)",
+    "exact": "72"
+  },
+  {
+    "id": "ntc_division_remainder_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (divisibility and gcd)",
+    "reason": "Division algorithm: 98765=123*802+119 with remainder in [0,123).",
+    "expr": "(98765)-123*floor((98765)/123)",
+    "exact": "119"
+  },
+  {
+    "id": "ntc_division_remainder_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (divisibility and gcd)",
+    "reason": "Division algorithm: -54321=89*-611+58 with remainder in [0,89).",
+    "expr": "(-54321)-89*floor((-54321)/89)",
+    "exact": "58"
+  },
+  {
+    "id": "ntc_division_remainder_4",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (divisibility and gcd)",
+    "reason": "Division algorithm: 1000000=999*1001+1 with remainder in [0,999).",
+    "expr": "(1000000)-999*floor((1000000)/999)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_division_remainder_5",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (divisibility and gcd)",
+    "reason": "Division algorithm: -1000000=999*-1002+998 with remainder in [0,999).",
+    "expr": "(-1000000)-999*floor((-1000000)/999)",
+    "exact": "998"
+  },
+  {
+    "id": "ntc_euclid_step_remainder_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 2 (Euclidean algorithm)",
+    "reason": "Euclid step: 252 mod 105 = 42, and gcd(252,105)=gcd(105,42)=21.",
+    "expr": "(252)-105*floor((252)/105)",
+    "exact": "42"
+  },
+  {
+    "id": "ntc_euclid_step_remainder_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 2 (Euclidean algorithm)",
+    "reason": "Euclid step: 1071 mod 462 = 147, and gcd(1071,462)=gcd(462,147)=21.",
+    "expr": "(1071)-462*floor((1071)/462)",
+    "exact": "147"
+  },
+  {
+    "id": "ntc_euclid_step_remainder_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 2 (Euclidean algorithm)",
+    "reason": "Euclid step: 391 mod 299 = 92, and gcd(391,299)=gcd(299,92)=23.",
+    "expr": "(391)-299*floor((391)/299)",
+    "exact": "92"
+  },
+  {
+    "id": "ntc_bezout_combination_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (divisibility and gcd)",
+    "reason": "Bezout: 3*252+(-7)*105=21=gcd(252,105).",
+    "expr": "3*252+(-7)*105",
+    "exact": "21"
+  },
+  {
+    "id": "ntc_bezout_combination_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (divisibility and gcd)",
+    "reason": "Bezout: -3*1071+(7)*462=21=gcd(1071,462).",
+    "expr": "-3*1071+(7)*462",
+    "exact": "21"
+  },
+  {
+    "id": "ntc_bezout_combination_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (divisibility and gcd)",
+    "reason": "Bezout: -11*99+(14)*78=3=gcd(99,78).",
+    "expr": "-11*99+(14)*78",
+    "exact": "3"
+  },
+  {
+    "id": "ntc_lcm_from_gcd_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (divisibility and gcd)",
+    "reason": "gcd(84,90)=6, so lcm=84*90/6=1260.",
+    "expr": "84*90/6",
+    "exact": "1260"
+  },
+  {
+    "id": "ntc_lcm_from_gcd_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (divisibility and gcd)",
+    "reason": "gcd(126,84)=42, so lcm=126*84/42=252.",
+    "expr": "126*84/42",
+    "exact": "252"
+  },
+  {
+    "id": "ntc_divisor_count_720",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 2 (primes and factorization)",
+    "reason": "720=2^4*3^2*5, so divisor count is (4+1)(2+1)(1+1)=30.",
+    "expr": "(4+1)*(2+1)*(1+1)",
+    "exact": "30"
+  },
+  {
+    "id": "ntc_divisor_sum_360",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 2 (primes and factorization)",
+    "reason": "360=2^3*3^2*5; sigma=(1+2+4+8)(1+3+9)(1+5)=15*13*6=1170.",
+    "expr": "(1+2+4+8)*(1+3+9)*(1+5)",
+    "exact": "1170"
+  },
+  {
+    "id": "ntc_congruence_sum_residue_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 3 (congruences)",
+    "reason": "Reduce summands mod 97: 123%97=26, 456%97=68; sum residue 94.",
+    "expr": "(123+456)-97*floor((123+456)/97)",
+    "exact": "94"
+  },
+  {
+    "id": "ntc_congruence_sum_residue_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 3 (congruences)",
+    "reason": "Reduce summands mod 100: 999%100=99, 888%100=88; sum residue 87.",
+    "expr": "(999+888)-100*floor((999+888)/100)",
+    "exact": "87"
+  },
+  {
+    "id": "ntc_congruence_sum_residue_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 3 (congruences)",
+    "reason": "Reduce summands mod 13: -77%13=1, 55%13=3; sum residue 4.",
+    "expr": "(-77+55)-13*floor((-77+55)/13)",
+    "exact": "4"
+  },
+  {
+    "id": "ntc_congruence_sum_residue_4",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 3 (congruences)",
+    "reason": "Reduce summands mod 7: 2024%7=1, 365%7=1; sum residue 2.",
+    "expr": "(2024+365)-7*floor((2024+365)/7)",
+    "exact": "2"
+  },
+  {
+    "id": "ntc_congruence_product_residue_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 3 (congruences)",
+    "reason": "Product congruence mod 100: (37)(41) reduces to 17.",
+    "expr": "((37)*(41))-100*floor(((37)*(41))/100)",
+    "exact": "17"
+  },
+  {
+    "id": "ntc_congruence_product_residue_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 3 (congruences)",
+    "reason": "Product congruence mod 97: (123)(45) reduces to 6.",
+    "expr": "((123)*(45))-97*floor(((123)*(45))/97)",
+    "exact": "6"
+  },
+  {
+    "id": "ntc_congruence_product_residue_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 3 (congruences)",
+    "reason": "Product congruence mod 17: (-19)(23) reduces to 5.",
+    "expr": "((-19)*(23))-17*floor(((-19)*(23))/17)",
+    "exact": "5"
+  },
+  {
+    "id": "ntc_congruence_product_residue_4",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 3 (congruences)",
+    "reason": "Product congruence mod 1000: (999)(999) reduces to 1.",
+    "expr": "((999)*(999))-1000*floor(((999)*(999))/1000)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_modular_inverse_check_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (linear congruences)",
+    "reason": "17*38=646=1 mod 43, so 38 is inverse of 17 modulo 43; residue check gives 1.",
+    "expr": "(17*38)-43*floor((17*38)/43)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_modular_inverse_check_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (linear congruences)",
+    "reason": "15*23=345=1 mod 43, so 23 is inverse of 15 modulo 43; residue check gives 1.",
+    "expr": "(15*23)-43*floor((15*23)/43)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_modular_inverse_check_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (linear congruences)",
+    "reason": "37*73=2701=1 mod 100, so 73 is inverse of 37 modulo 100; residue check gives 1.",
+    "expr": "(37*73)-100*floor((37*73)/100)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_modular_inverse_check_4",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (linear congruences)",
+    "reason": "11*11=121=1 mod 60, so 11 is inverse of 11 modulo 60; residue check gives 1.",
+    "expr": "(11*11)-60*floor((11*11)/60)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_linear_congruence_solution_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (linear congruences)",
+    "reason": "gcd(6,10)=2 divides 4; x=4 satisfies 6x=4 mod 10, and there are 2 solution classes mod 10. Residue of 6*4-4 mod 10 is 0.",
+    "expr": "(6*4-4)-10*floor((6*4-4)/10)",
+    "exact": "0"
+  },
+  {
+    "id": "ntc_linear_congruence_solution_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (linear congruences)",
+    "reason": "gcd(9,15)=3 divides 6; x=9 satisfies 9x=6 mod 15, and there are 3 solution classes mod 15. Residue of 9*9-6 mod 15 is 0.",
+    "expr": "(9*9-6)-15*floor((9*9-6)/15)",
+    "exact": "0"
+  },
+  {
+    "id": "ntc_linear_congruence_solution_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (linear congruences)",
+    "reason": "gcd(14,100)=2 divides 30; x=45 satisfies 14x=30 mod 100, and there are 2 solution classes mod 100. Residue of 14*45-30 mod 100 is 0.",
+    "expr": "(14*45-30)-100*floor((14*45-30)/100)",
+    "exact": "0"
+  },
+  {
+    "id": "ntc_fermat_little_residue_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Fermat: 2^100=1 mod prime 101 since gcd(2,101)=1.",
+    "expr": "(2^100)-101*floor((2^100)/101)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_fermat_little_residue_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Fermat: 3^96=1 mod prime 97 since gcd(3,97)=1.",
+    "expr": "(3^96)-97*floor((3^96)/97)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_fermat_little_residue_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Fermat: 5^88=1 mod prime 89 since gcd(5,89)=1.",
+    "expr": "(5^88)-89*floor((5^88)/89)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_fermat_little_residue_4",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Fermat: 7^82=1 mod prime 83 since gcd(7,83)=1.",
+    "expr": "(7^82)-83*floor((7^82)/83)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_fermat_little_residue_5",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Fermat: 10^72=1 mod prime 73 since gcd(10,73)=1.",
+    "expr": "(10^72)-73*floor((10^72)/73)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_fermat_power_residue_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Fermat in form a^p=a mod p: 12^101=12 mod 101.",
+    "expr": "(12^101)-101*floor((12^101)/101)",
+    "exact": "12"
+  },
+  {
+    "id": "ntc_fermat_power_residue_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Fermat in form a^p=a mod p: 25^97=25 mod 97.",
+    "expr": "(25^97)-97*floor((25^97)/97)",
+    "exact": "25"
+  },
+  {
+    "id": "ntc_fermat_power_residue_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Fermat in form a^p=a mod p: 30^89=30 mod 89.",
+    "expr": "(30^89)-89*floor((30^89)/89)",
+    "exact": "30"
+  },
+  {
+    "id": "ntc_fermat_inverse_residue_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Inverse via Fermat is 3^99 mod 101 = 34; check 3*34=1 mod 101.",
+    "expr": "(3^99)-101*floor((3^99)/101)",
+    "exact": "34"
+  },
+  {
+    "id": "ntc_fermat_inverse_residue_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Inverse via Fermat is 5^95 mod 97 = 39; check 5*39=1 mod 97.",
+    "expr": "(5^95)-97*floor((5^95)/97)",
+    "exact": "39"
+  },
+  {
+    "id": "ntc_fermat_inverse_residue_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Inverse via Fermat is 7^87 mod 89 = 51; check 7*51=1 mod 89.",
+    "expr": "(7^87)-89*floor((7^87)/89)",
+    "exact": "51"
+  },
+  {
+    "id": "ntc_wilson_factorial_residue_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Wilson: (10)! = -1 mod 11, i.e. residue 10.",
+    "expr": "(product(i in 1..10, i))-11*floor((product(i in 1..10, i))/11)",
+    "exact": "10"
+  },
+  {
+    "id": "ntc_wilson_factorial_residue_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Wilson: (12)! = -1 mod 13, i.e. residue 12.",
+    "expr": "(product(i in 1..12, i))-13*floor((product(i in 1..12, i))/13)",
+    "exact": "12"
+  },
+  {
+    "id": "ntc_wilson_factorial_residue_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Wilson: (16)! = -1 mod 17, i.e. residue 16.",
+    "expr": "(product(i in 1..16, i))-17*floor((product(i in 1..16, i))/17)",
+    "exact": "16"
+  },
+  {
+    "id": "ntc_fermat_pseudoprime_341",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "341=11*31 is composite but 2^340=1 mod 341, a base-2 Fermat pseudoprime.",
+    "expr": "(2^340)-341*floor((2^340)/341)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_euler_totient_value_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "360=2^3*3^2*5; phi=360(1-1/2)(1-1/3)(1-1/5)=96.",
+    "expr": "360*(1-1/2)*(1-1/3)*(1-1/5)",
+    "exact": "96"
+  },
+  {
+    "id": "ntc_euler_totient_value_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "1000=2^3*5^3; phi=1000(1-1/2)(1-1/5)=400.",
+    "expr": "1000*(1-1/2)*(1-1/5)",
+    "exact": "400"
+  },
+  {
+    "id": "ntc_euler_totient_value_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "97 is prime, phi(97)=96.",
+    "expr": "97-1",
+    "exact": "96"
+  },
+  {
+    "id": "ntc_euler_totient_value_4",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "phi(2^10)=2^10-2^9=512.",
+    "expr": "1024-512",
+    "exact": "512"
+  },
+  {
+    "id": "ntc_euler_totient_value_5",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Distinct primes 3,5,7,11; phi=1155*(2/3)(4/5)(6/7)(10/11)=480.",
+    "expr": "3*5*7*11*(1-1/3)*(1-1/5)*(1-1/7)*(1-1/11)",
+    "exact": "480"
+  },
+  {
+    "id": "ntc_euler_theorem_residue_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Euler: gcd(3,100)=1 and phi(100)=40, so 3^40=1 mod 100.",
+    "expr": "(3^40)-100*floor((3^40)/100)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_euler_theorem_residue_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Euler: gcd(7,1000)=1 and phi(1000)=400, so 7^400=1 mod 1000.",
+    "expr": "(7^400)-1000*floor((7^400)/1000)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_euler_theorem_residue_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Euler: gcd(5,36)=1 and phi(36)=12, so 5^12=1 mod 36.",
+    "expr": "(5^12)-36*floor((5^12)/36)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_euler_theorem_residue_4",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Euler: gcd(11,100)=1 and phi(100)=40, so 11^40=1 mod 100.",
+    "expr": "(11^40)-100*floor((11^40)/100)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_euler_theorem_residue_5",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Euler: gcd(2,99)=1 and phi(99)=60, so 2^60=1 mod 99.",
+    "expr": "(2^60)-99*floor((2^60)/99)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_euler_exponent_reduction_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Reduce exponent 100 mod phi(100)=40 to 20 (coprime base); 3^100 mod 100=1.",
+    "expr": "(3^100)-100*floor((3^100)/100)",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_euler_exponent_reduction_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Reduce exponent 123 mod phi(1000)=400 to 123 (coprime base); 7^123 mod 1000=343.",
+    "expr": "(7^123)-1000*floor((7^123)/1000)",
+    "exact": "343"
+  },
+  {
+    "id": "ntc_euler_exponent_reduction_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "Reduce exponent 50 mod phi(36)=12 to 2 (coprime base); 5^50 mod 36=25.",
+    "expr": "(5^50)-36*floor((5^50)/36)",
+    "exact": "25"
+  },
+  {
+    "id": "ntc_totient_divisor_sum_30",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 14 (Mobius inversion)",
+    "reason": "Sum_{d|30} phi(d)=30: phi values for 1,2,3,5,6,10,15,30 are 1,1,2,4,2,4,8,8.",
+    "expr": "1+1+2+4+2+4+8+8",
+    "exact": "30"
+  },
+  {
+    "id": "ntc_totient_multiplicative_coprime",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 4 (Fermat, Euler, Wilson)",
+    "reason": "phi multiplicative for coprime 8 and 9: phi(72)=phi(8)phi(9)=4*6=24.",
+    "expr": "4*6",
+    "exact": "24"
+  },
+  {
+    "id": "ntc_crt_solution_check_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 5 (Chinese remainder theorem)",
+    "reason": "CRT: x=8 gives 8=2 mod 3 and 8=3 mod 5; unique mod 15. Check combined residue expression.",
+    "expr": "(8)-3*floor((8)/3)+(8)-5*floor((8)/5)",
+    "exact": "5"
+  },
+  {
+    "id": "ntc_crt_solution_check_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 5 (Chinese remainder theorem)",
+    "reason": "CRT: x=13 gives 13=1 mod 4 and 13=3 mod 5; unique mod 20. Check combined residue expression.",
+    "expr": "(13)-4*floor((13)/4)+(13)-5*floor((13)/5)",
+    "exact": "4"
+  },
+  {
+    "id": "ntc_crt_solution_check_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 5 (Chinese remainder theorem)",
+    "reason": "CRT: x=17 gives 17=2 mod 5 and 17=3 mod 7; unique mod 35. Check combined residue expression.",
+    "expr": "(17)-5*floor((17)/5)+(17)-7*floor((17)/7)",
+    "exact": "5"
+  },
+  {
+    "id": "ntc_crt_solution_check_4",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 5 (Chinese remainder theorem)",
+    "reason": "CRT: x=38 gives 38=3 mod 7 and 38=5 mod 11; unique mod 77. Check combined residue expression.",
+    "expr": "(38)-7*floor((38)/7)+(38)-11*floor((38)/11)",
+    "exact": "8"
+  },
+  {
+    "id": "ntc_linear_diophantine_solution_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (Diophantine equations)",
+    "reason": "gcd(12,18)=6 divides 30; particular solution x=4,y=-1 gives 12x+18y=30.",
+    "expr": "12*(4)+18*(-1)",
+    "exact": "30"
+  },
+  {
+    "id": "ntc_linear_diophantine_solution_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (Diophantine equations)",
+    "reason": "gcd(25,35)=5 divides 15; particular solution x=2,y=-1 gives 25x+35y=15.",
+    "expr": "25*(2)+35*(-1)",
+    "exact": "15"
+  },
+  {
+    "id": "ntc_linear_diophantine_solution_3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (Diophantine equations)",
+    "reason": "gcd(14,21)=7 divides 35; particular solution x=4,y=-1 gives 14x+21y=35.",
+    "expr": "14*(4)+21*(-1)",
+    "exact": "35"
+  },
+  {
+    "id": "ntc_diophantine_nonnegative_count_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (Diophantine equations)",
+    "reason": "Count x>=0 with 60-3x divisible by 5 (then y>=0 automatically in range): 5 nonnegative solutions to 3x+5y=60.",
+    "expr": "sum(x in 0..20, if (60-3*x)-5*floor((60-3*x)/5)=0 then 1 else 0)",
+    "exact": "5"
+  },
+  {
+    "id": "ntc_diophantine_nonnegative_count_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (Diophantine equations)",
+    "reason": "Count x>=0 with 100-4x divisible by 7 (then y>=0 automatically in range): 4 nonnegative solutions to 4x+7y=100.",
+    "expr": "sum(x in 0..25, if (100-4*x)-7*floor((100-4*x)/7)=0 then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "ntc_frobenius_coin_7_11",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 1 (Diophantine equations)",
+    "reason": "For coprime 7,11 largest unattainable nonnegative combination is 7*11-7-11=59.",
+    "expr": "7*11-7-11",
+    "exact": "59"
+  },
+  {
+    "id": "ntc_pythagorean_triple_check_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 23 (Pythagorean triples)",
+    "reason": "20^2+21^2=841=29^2, a primitive Pythagorean triple.",
+    "expr": "20^2+21^2-29^2",
+    "exact": "0"
+  },
+  {
+    "id": "ntc_pythagorean_triple_check_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 23 (Pythagorean triples)",
+    "reason": "9^2+40^2=1681=41^2, a primitive Pythagorean triple.",
+    "expr": "9^2+40^2-41^2",
+    "exact": "0"
+  },
+  {
+    "id": "ntc_pell_equation_solution_1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 21 (Brahmagupta-Pell equation)",
+    "reason": "Pell x^2-2y^2=1: 17^2-2*12^2=289-288=1.",
+    "expr": "17^2-2*12^2",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_pell_equation_solution_2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 21 (Brahmagupta-Pell equation)",
+    "reason": "Pell x^2-3y^2=1: 7^2-3*4^2=49-48=1.",
+    "expr": "7^2-3*4^2",
+    "exact": "1"
+  },
+  {
+    "id": "ntc_two_squares_prime_65",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 17 (two squares theorem)",
+    "reason": "65=1^2+8^2=4^2+7^2; first representation check gives 65.",
+    "expr": "1^2+8^2",
+    "exact": "65"
+  }
+]
