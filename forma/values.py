@@ -213,7 +213,7 @@ def show(x):
         if x.guards:
             text += " where " + " and ".join(map(fmt, x.guards))
         return text
-    if isinstance(x, tuple):
+    if isinstance(x, (tuple, list)):
         return "[" + ", ".join(map(show, x)) + "]"
     if isinstance(x, Interval):
         return f"interval({fmt(x.lo)}, {fmt(x.hi)})"

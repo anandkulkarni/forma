@@ -1,0 +1,128 @@
+"""Small exact LPs via Fourier-Motzkin elimination and integer branching.
+
+Each row stores coefficients followed by an upper bound. Project one variable at
+a time, keep the stages, then lift an optimal objective value to a primal point.
+All coefficients must be rational. Size limits give an open result.
+"""
+
+from dataclasses import dataclass
+from math import floor
+
+import sympy as sp
+
+
+class Capacity(Exception):
+    pass
+
+
+class Infeasible(Exception):
+    pass
+
+
+@dataclass
+class Result:
+    status: str
+    point: tuple | None = None
+    bound: object = None
+
+
+def canonical(rows):
+    tight = {}
+    for row in rows:
+        scale = next((abs(q) for q in row[:-1] if q), None)
+        if scale is None:
+            if row[-1] < 0:
+                raise Infeasible()
+            continue
+        key = tuple(q / scale for q in row[:-1])
+        rhs = row[-1] / scale
+        if key not in tight or rhs < tight[key]:
+            tight[key] = rhs
+    return [(*key, rhs) for key, rhs in tight.items()]
+
+
+def negate(row):
+    return tuple(-q for q in row)
+
+
+def project(rows, i):
+    plus, minus, out = [], [], []
+    for row in rows:
+        coeff = row[i]
+        rest = row[:i] + row[i + 1 :]
+        if not coeff:
+            out.append(rest)
+        elif coeff > 0:
+            plus.append(tuple(v / coeff for v in rest))
+        else:
+            minus.append(tuple(-v / coeff for v in rest))
+    if len(plus) * len(minus) > 25000:
+        raise Capacity()
+    out.extend(tuple(x + y for x, y in zip(p, m)) for p in plus for m in minus)
+    return canonical(out)
+
+
+def limits(rows, i, values):
+    lower, upper = None, None
+    for row in rows:
+        if not row[i]:
+            continue
+        rest = row[:i] + row[i + 1 : -1]
+        value = (row[-1] - sum(a * x for a, x in zip(rest, values))) / row[i]
+        if row[i] > 0:
+            upper = value if upper is None else min(upper, value)
+        else:
+            lower = value if lower is None else max(lower, value)
+    if lower is not None and upper is not None and lower > upper:
+        raise Infeasible()
+    return lower, upper
+
+
+def relaxation(rows, c):
+    """Minimize c.x subject to rows, with no implicit lower bounds."""
+    zero, one = sp.S.Zero, sp.S.One
+    equality = (*c, -one, zero)
+    work = canonical([(*r[:-1], zero, r[-1]) for r in rows] + [equality, negate(equality)])
+    history = []
+    for n in range(len(c), 0, -1):
+
+        def cost(i):
+            return sum(1 for r in work if r[i] > 0) * sum(1 for r in work if r[i] < 0)
+
+        i = min(range(n), key=cost)
+        history.append((i, work))
+        work = project(work, i)
+    lower, upper = limits(work, 0, [])
+    if lower is None:
+        return Result("unbounded")
+    values = [lower]
+    for i, stage in reversed(history):
+        lo, hi = limits(stage, i, values)
+        values.insert(i, lo if lo is not None else hi if hi is not None else zero)
+    return Result("optimal", tuple(values[:-1]), lower)
+
+
+def minimize(rows, c, discrete, stop):
+    todo = [rows]
+    best = None
+    while todo:
+        if stop():
+            return Result("limit", best.point if best else None)
+        current = todo.pop()
+        try:
+            r = relaxation(current, c)
+        except Infeasible:
+            continue
+        if r.status == "unbounded":
+            return Result("unsupported" if discrete else "unbounded")
+        if best and r.bound >= best.bound:
+            continue
+        branch = next((j for j in discrete if r.point[j].is_integer is not True), None)
+        if branch is None:
+            best = r
+            continue
+        row = tuple(sp.S.One if i == branch else sp.S.Zero for i in range(len(c)))
+        cut = sp.Integer(floor(r.point[branch]))
+        todo.append([*current, (*negate(row), -cut - 1)])
+        todo.append([*current, (*row, cut)])
+    return best or Result("infeasible")
