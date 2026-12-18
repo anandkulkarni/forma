@@ -20,6 +20,8 @@ from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import sympy as sp
+
 from forma.runtime import Session
 from forma.syntax import FormaError
 from forma.values import show
@@ -375,10 +377,12 @@ class OdeSweepTests(unittest.TestCase):
         self.assertEqual(report["termination"], "completed")
         self.assertEqual(show(report["expression"]), "3*exp(2*t)")
         self.assertEqual(show(report["residual"]), "0")
-        self.assertEqual(
-            report["trace"],
-            {"method": "dsolve", "kind": "exact", "conditionsChecked": 1},
-        )
+        trace = report["trace"]
+        self.assertEqual(trace["method"], "dsolve")
+        self.assertEqual(trace["kind"], "exact")
+        self.assertEqual(trace["conditionsChecked"], 1)
+        self.assertEqual(trace["backend"], "sympy")
+        self.assertEqual(trace["sympy"], sp.__version__)
 
     def test_ode_solution_endpoint_values(self):
         s = Session()
