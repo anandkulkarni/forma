@@ -24,6 +24,28 @@ rod := assuming k>0 {
 
 
 class DifferentialTests(unittest.TestCase):
+    def test_differential_backend_is_binding(self):
+        s = Session()
+        s.submit(DECAY)
+        self.assertEqual(s.submit('solve(decay,backend:"sympy").trace.backend'), "sympy")
+        self.assertEqual(
+            s.submit('solve(decay,method:"rk4",backend:"forma").trace.backend'), "forma"
+        )
+        s.submit(
+            "symbol x:Real; unknown u(x:Real,t:Real):Real; "
+            "p:=pde(diff(u(x,t),t)=diff(u(x,t),x,2),u,"
+            "[x in interval(0,1),t in interval(0,1)],"
+            "[u(0,t)=0,u(1,t)=0,u(x,0)=x*(1-x)])"
+        )
+        for problem, method in (("decay", "rk4"), ("p", "crank_nicolson")):
+            with self.subTest(method=method):
+                report = s.submit(f'solve({problem},method:"{method}",backend:"sympy")')
+                self.assertEqual(report["termination"], "unsupported")
+                self.assertNotIn("solution", report)
+        # No finite eigenmode decomposition is available for this profile.
+        self.assertEqual(s.submit('solve(p,backend:"sympy").termination'), "unsupported")
+        self.assertEqual(s.submit("solve(p).trace.backend"), "forma")
+
     def test_unsupported_nonlocal_equation_and_nonlinear_diffusivity(self):
         # §§08–09. Neither the shifted function nor a solution-dependent
         # coefficient is available to the numerical steppers.

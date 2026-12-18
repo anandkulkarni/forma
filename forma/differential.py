@@ -184,10 +184,8 @@ class Problem:
 
     def solve(self, engine, options, at):
         method = options.get("method", "auto")
-        if options.keys() - {"method", "step", "backend"} or options.get("backend", "auto") not in (
-            "auto",
-            "sympy",
-        ):
+        backend = options.get("backend", "auto")
+        if options.keys() - {"method", "step", "backend"}:
             return unsupported("incompatible differential equation options")
         if (
             method not in ("auto", "rk4", "crank_nicolson")
@@ -196,6 +194,8 @@ class Problem:
             or (self.kind == "pde" and method == "rk4")
         ):
             return unsupported("unsupported differential equation method")
+        if backend not in ("auto", "sympy" if method == "auto" else "forma"):
+            return unsupported("incompatible differential equation method and backend")
         if (
             isinstance(self.equation, tuple)
             or self.equation.guards
@@ -331,11 +331,7 @@ class Problem:
                         result = sp.simplify(steady + transient)
                         route = "separation of variables"
             if result is None:
-                if (
-                    engine.mode != "exact"
-                    and not params
-                    and options.get("backend", "auto") == "auto"
-                ):
+                if engine.mode != "exact" and not params and backend == "auto":
                     return self.crank_nicolson(
                         engine,
                         diffusivity,
@@ -373,6 +369,8 @@ class Problem:
 
         trace = {
             "method": route,
+            "backend": "sympy",
+            "sympy": sp.__version__,
             "kind": "symbolic" if params else "exact",
             "conditionsChecked": len(conditions),
         }
@@ -461,6 +459,8 @@ class Problem:
         trace = {
             "kind": "approximate",
             "method": "rk4",
+            "backend": "forma",
+            "mpmath": mp.__version__,
             "precision": digits,
             "step": scalar(step),
             "nodes": len(nodes),
@@ -575,6 +575,7 @@ class Problem:
         trace = {
             "kind": "approximate",
             "method": "crank_nicolson",
+            "backend": "forma",
             "reason": reason,
             "precision": digits,
             "requestedPrecision": engine.digits,

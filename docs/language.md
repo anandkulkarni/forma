@@ -111,7 +111,7 @@ print(a.solution(1), b.solution(1))
 
 The ODE adapter supports scalar initial-value and boundary-value problems (including higher-order equations via `dsolve` and explicit higher-order IVPs via `method: "rk4"`). RK4 shortens the last step at the endpoint and uses linear interpolation. The PDE adapter supports 1D heat equations with finite spatial eigenmode superpositions and compatible constant Dirichlet boundaries symbolically, and concrete-parameter 1D heat problems numerically via `method: "crank_nicolson"` (with bilinear interpolation and reported mesh parameters). General PDE classes, coupled ODE systems, automatic differentiation and certified numerical error bounds remain future work.
 
-Use `subst(diff(y(t),t),t=0)=1` to prescribe an initial slope of 1. Forward RK4 requires the complete initial state at the left endpoint. Symbolic solutions can use conditions elsewhere in the interval. The heat stepper uses 64 spatial subdivisions and binary64 arithmetic, including when more digits are requested. Its trace records the domain, requested precision and mesh. An explicit `exact(...)` request disables numerical fallback.
+Use `subst(diff(y(t),t),t=0)=1` to prescribe an initial slope of 1. Forward RK4 requires the complete initial state at the left endpoint. Symbolic solutions can use conditions elsewhere in the interval. The heat stepper uses 64 spatial subdivisions and binary64 arithmetic, including when more digits are requested. Its trace records the domain, requested precision and mesh. Either `exact(...)` or `backend: "sympy"` disables numerical fallback. For an explicit numerical stepper, omit the backend or choose `backend: "forma"`.
 
 ## Optimization
 
