@@ -1,0 +1,26 @@
+[
+  {
+    "exact": "31/16",
+    "expr": "sum(i in 0..4, (1/2)^i)",
+    "id": "geometric_partial_sum_half_ratio",
+    "reason": "With first term 1, ratio 1/2 and five terms, the finite geometric sum is (1-(1/2)^5)/(1-1/2)=31/16.",
+    "reference": "OpenStax Intermediate Algebra 2e, Section 12.3, sum of the first n terms",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/12-3-geometric-sequences-and-series"
+  },
+  {
+    "exact": "-4",
+    "expr": "floor(-7/2)",
+    "id": "floor_negative_seven_halves",
+    "reason": "The floor is the largest integer less than or equal to -7/2=-3.5, which is -4 rather than the truncation -3.",
+    "reference": "OpenStax Introduction to Python Programming, Section 2.6, Table 2.4",
+    "source": "https://openstax.org/books/introduction-python-programming/pages/2-6-the-math-module"
+  },
+  {
+    "exact": "-3",
+    "expr": "ceil(-7/2)",
+    "id": "ceil_negative_seven_halves",
+    "reason": "The ceiling is the smallest integer greater than or equal to -7/2=-3.5, which is -3.",
+    "reference": "OpenStax Introduction to Python Programming, Section 2.6, Table 2.4",
+    "source": "https://openstax.org/books/introduction-python-programming/pages/2-6-the-math-module"
+  }
+]

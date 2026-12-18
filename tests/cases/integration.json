@@ -1,0 +1,49 @@
+[
+  {
+    "exact": "4",
+    "expr": "integrate(x^3, x, 0, 2)",
+    "id": "cubic_moment_to_two",
+    "reason": "An antiderivative of x^3 is x^4/4. Evaluating from 0 to 2 gives 16/4-0=4.",
+    "reference": "OpenStax Calculus Volume 1, Section 5.4, Example 5.23 and Theorem 5.6",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem"
+  },
+  {
+    "exact": "1",
+    "expr": "integrate(x*exp(x), x, 0, 1)",
+    "id": "exponential_moment_by_parts",
+    "reason": "Integration by parts gives the antiderivative (x-1)*exp(x). Its endpoint difference from 0 to 1 is 0-(-1)=1.",
+    "reference": "OpenStax Calculus Volume 2, Section 3.1, Theorem 3.2",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts"
+  },
+  {
+    "approx": 0.785398163397448,
+    "atol": 1e-14,
+    "expr": "numeric(integrate(1/(1+x^2), x, 0, 1), digits: 16)",
+    "id": "arctangent_area_unit_interval",
+    "reason": "Formula 5.24 with a=1 gives arctan(x). The endpoint difference is arctan(1)-arctan(0)=pi/4, rounded to 15 decimals, so 1e-14 covers rounding.",
+    "reference": "OpenStax Calculus Volume 1, Section 5.7, formula 5.24",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-7-integrals-resulting-in-inverse-trigonometric-functions"
+  },
+  {
+    "approx": 1.570796326794897,
+    "atol": 1e-14,
+    "expr": "numeric(integrate(sin(x)^2, x, 0, pi), digits: 16)",
+    "id": "sine_squared_half_period",
+    "reason": "The power-reducing identity rewrites sin(x)^2 as (1-cos(2*x))/2. Over 0 to pi the cosine term integrates to zero, leaving pi/2, rounded to 15 decimals, so 1e-14 covers rounding.",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2, Example 3.10",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals"
+  },
+  {
+    "exact": "2",
+    "expr": "integrate(1/sqrt(x), x, 0, 1)",
+    "id": "reciprocal_square_root_improper",
+    "reason": "For a positive lower endpoint t, the integral is 2-2*sqrt(t). Letting t approach zero from above gives the improper value 2.",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7, equation 3.20 and Example 3.52",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "exact": "1/2",
+    "expr": "limit((exp(x)-1-x)/x^2, x, 0)",
+    "id": "exponential_second_order_limit",
+    "reason": "The exponential series gives exp(x)-1-x = x^2/2 plus higher-order terms, so dividing by x^2 and taking x to zero gives 1/2.",
+    "reference": "NIST DLMF 4.2.19",
+    "setup": "symbol x: Real",
+    "source": "https://dlmf.nist.gov/4.2.E19"
+  },
+  {
+    "exact": "1/2",
+    "expr": "subst(diff(log(x), x), x = 2)",
+    "id": "logarithm_derivative_at_two",
+    "reason": "The derivative of the natural logarithm is 1/x. At x=2 this is 1/2.",
+    "reference": "NIST DLMF 4.7.1",
+    "setup": "symbol x: Real",
+    "source": "https://dlmf.nist.gov/4.7.E1"
+  },
+  {
+    "exact": "3",
+    "expr": "subst(diff(exp(3*x), x), x = 0)",
+    "id": "scaled_exponential_derivative_at_zero",
+    "reason": "With a=3, the derivative is 3*exp(3*x). At x=0 the exponential factor is 1, leaving 3.",
+    "reference": "NIST DLMF 4.7.8",
+    "setup": "symbol x: Real",
+    "source": "https://dlmf.nist.gov/4.7.E8"
+  },
+  {
+    "exact": "1",
+    "expr": "integrate(1/x, x, 1, e)",
+    "id": "reciprocal_integral_to_e",
+    "reason": "The reciprocal integral from 1 to e is the defining integral for ln(e), which equals 1.",
+    "reference": "NIST DLMF 4.2.13",
+    "setup": "symbol x: Real",
+    "source": "https://dlmf.nist.gov/4.2.E13"
+  },
+  {
+    "exact": "1",
+    "expr": "simplify(cosh(x)^2 - sinh(x)^2)",
+    "id": "hyperbolic_pythagorean_identity",
+    "reason": "The hyperbolic square identity states cosh(x)^2-sinh(x)^2=1 for every real x.",
+    "reference": "NIST DLMF 4.35.11",
+    "setup": "symbol x: Real",
+    "source": "https://dlmf.nist.gov/4.35.E11"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(sinh(2*x) - 2*sinh(x)*cosh(x))",
+    "id": "hyperbolic_double_angle_difference",
+    "reason": "The double-angle formula gives sinh(2*x)=2*sinh(x)*cosh(x), so their difference simplifies to zero.",
+    "reference": "NIST DLMF 4.35.26",
+    "setup": "symbol x: Real",
+    "source": "https://dlmf.nist.gov/4.35.E26"
+  }
+]
