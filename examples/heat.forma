@@ -1,0 +1,15 @@
+# Check an analytic temperature field and find the first crossing.
+symbol x: Real, t: Real, k: Real
+amplitude(t, k) := exp(-k*(t + sin(t)))
+temp(x, t, k) := sin(pi*x)*amplitude(t, k)
+u := temp(x, t, k)
+D := k*(1 + cos(t))/pi^2
+residual := simplify(diff(u, t) - D*diff(u, x, 2))
+heat := integrate(u, x, 0, 1)
+crossing := numeric(root(t + sin(t) = 1, t in interval(0, 1)), digits: 15)
+center := numeric(temp(1/2, 1, 1), digits: 15)
+average := numeric(integrate(amplitude(t, 1), t, 0, 1), digits: 15)
+print("Residual", residual)
+print("Total heat", heat)
+print("Crossing", crossing, "via", info(crossing).method)
+print("Center", center, "Average", average)
