@@ -409,17 +409,21 @@ class W13DifferentialTests(unittest.TestCase):
         self.assertEqual(r.term, 0)
 
     def test_w13_ode_initial_value_at_nonzero_time(self):
-        # y'=y with y(1)=e mathematically gives y(0)=1, but the ODE
-        # adapter requires the value at the start of the interval and
-        # reports that limitation honestly instead of solving.
-        r = run(
+        # Forma specification §08. The general solution C exp(t) and
+        # y(1)=e give C=1 on the entire interval, including times before 1.
+        s = Session()
+        s.submit(
             self.PREFIX
-            + "solve(ode(diff(y(t),t)=y(t),y,t in interval(0,2),"
-              "[y(1)=exp(1)]))"
+            + "p:=ode(diff(y(t),t)=y(t),y,t in interval(0,2),[y(1)=exp(1)]);"
+              "a:=solve(p)"
         )
-        self.assertEqual(r["status"], "unknown")
-        self.assertEqual(r["termination"], "unsupported")
-        self.assertIn("start of the interval", r["diagnostics"])
+        self.assertEqual(s.submit("a.status"), "solved")
+        self.assertEqual(s.submit("a.residual").term, 0)
+        self.assertEqual(show(s.submit("a.solution(0)")), "1")
+        self.assertEqual(show(s.submit("a.solution(1)")), "e")
+        self.assertEqual(show(s.submit("a.solution(2)")), "exp(2)")
+        # Forward RK4 still needs the initial state at the left endpoint.
+        self.assertEqual(s.submit('solve(p,method:"rk4").termination'), "unsupported")
 
 
 class W13AlgebraTests(unittest.TestCase):
