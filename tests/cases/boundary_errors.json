@@ -1,0 +1,163 @@
+[
+    {
+        "error": "E_DOMAIN",
+        "expr": "sqrt(-1)",
+        "id": "sqrt_negative_real",
+        "reason": "Table 2.4 shows a real square root of a negative number is a domain error. Without an explicit complex selection, sqrt(-1) has no real value.",
+        "reference": "OpenStax Introduction to Python Programming, Section 2.6, Table 2.4",
+        "source": "https://openstax.org/books/introduction-python-programming/pages/2-6-the-math-module"
+    },
+    {
+        "exact": "1",
+        "expr": "imag(sqrt(complex(-1)))",
+        "id": "sqrt_complex_negative_imaginary_part",
+        "reason": "With complex arithmetic selected explicitly, the principal square root of -1 is the imaginary unit, whose imaginary part is 1.",
+        "reference": "NIST DLMF 4.2(iv), principal powers",
+        "source": "https://dlmf.nist.gov/4.2"
+    },
+    {
+        "error": "E_DOMAIN",
+        "expr": "log(0)",
+        "id": "log_zero",
+        "reason": "Table 2.4 shows log(0) is a domain error; the real natural logarithm requires a positive argument.",
+        "reference": "OpenStax Introduction to Python Programming, Section 2.6, Table 2.4",
+        "source": "https://openstax.org/books/introduction-python-programming/pages/2-6-the-math-module"
+    },
+    {
+        "error": "E_DOMAIN",
+        "expr": "log(-2)",
+        "id": "log_negative_real",
+        "reason": "The principal logarithm is real-valued only for positive real arguments and excludes the nonpositive real axis, so a real log(-2) is a domain error rather than a silent complex value.",
+        "reference": "NIST DLMF 4.2.2",
+        "source": "https://dlmf.nist.gov/4.2"
+    },
+    {
+        "error": "E_DOMAIN",
+        "expr": "asin(2)",
+        "id": "asin_above_one_real",
+        "reason": "The real inverse sine has domain [-1,1]. The input 2 lies outside it, so the real result is a domain error.",
+        "reference": "OpenStax Precalculus, Section 6.3, inverse sine domain",
+        "source": "https://openstax.org/books/precalculus/pages/6-3-inverse-trigonometric-functions"
+    },
+    {
+        "error": "E_DOMAIN",
+        "expr": "acos(-2)",
+        "id": "acos_below_negative_one_real",
+        "reason": "The real inverse cosine has domain [-1,1]. The input -2 lies outside it, so the real result is a domain error.",
+        "reference": "OpenStax Precalculus, Section 6.3, inverse cosine domain",
+        "source": "https://openstax.org/books/precalculus/pages/6-3-inverse-trigonometric-functions"
+    },
+    {
+        "error": "E_DOMAIN",
+        "expr": "1/0",
+        "id": "division_by_zero",
+        "reason": "No real number multiplied by 0 gives 1, so 1/0 is undefined and must raise a domain diagnostic.",
+        "reference": "OpenStax Prealgebra, Section 7.4, Division by Zero",
+        "source": "https://openstax.org/books/prealgebra/pages/7-4-properties-of-identity-inverses-and-zero"
+    },
+    {
+        "error": "E_DOMAIN",
+        "expr": "0^0",
+        "id": "zero_to_zero_power",
+        "reason": "The scalar power 0^0 is undefined in Forma: the zero-base and zero-exponent rules conflict, so it must not silently return 0 or 1.",
+        "reference": "OpenStax Prealgebra, Section 7.4, properties of zero",
+        "source": "https://openstax.org/books/prealgebra/pages/7-4-properties-of-identity-inverses-and-zero"
+    },
+    {
+        "error": "E_DOMAIN",
+        "expr": "0^(-1)",
+        "id": "zero_to_negative_power",
+        "reason": "A negative integer power is a reciprocal, so 0^(-1) would be 1/0, which is undefined.",
+        "reference": "OpenStax Prealgebra, Section 7.4, Division by Zero",
+        "source": "https://openstax.org/books/prealgebra/pages/7-4-properties-of-identity-inverses-and-zero"
+    },
+    {
+        "exact": "3",
+        "expr": "floor(7/2)",
+        "id": "floor_positive_seven_halves",
+        "reason": "Floor is the largest integer less than or equal to its input. For 7/2=3.5 that integer is 3.",
+        "reference": "OpenStax Introduction to Python Programming, Section 2.6, Table 2.4",
+        "source": "https://openstax.org/books/introduction-python-programming/pages/2-6-the-math-module"
+    },
+    {
+        "exact": "4",
+        "expr": "ceil(7/2)",
+        "id": "ceil_positive_seven_halves",
+        "reason": "Ceiling is the smallest integer greater than or equal to its input. For 7/2=3.5 that integer is 4.",
+        "reference": "OpenStax Introduction to Python Programming, Section 2.6, Table 2.4",
+        "source": "https://openstax.org/books/introduction-python-programming/pages/2-6-the-math-module"
+    },
+    {
+        "exact": "-3",
+        "expr": "floor(-3)",
+        "id": "floor_at_negative_integer",
+        "reason": "At an exact integer boundary the floor is the integer itself, including for negative values: floor(-3)=-3, not -4.",
+        "reference": "OpenStax Introduction to Python Programming, Section 2.6, Table 2.4",
+        "source": "https://openstax.org/books/introduction-python-programming/pages/2-6-the-math-module"
+    },
+    {
+        "exact": "0",
+        "expr": "abs(0)",
+        "id": "abs_at_zero",
+        "reason": "The piecewise definition uses the input itself for nonnegative inputs, so the boundary value abs(0) is 0.",
+        "reference": "OpenStax Precalculus, Section 1.6, piecewise definition",
+        "source": "https://openstax.org/books/precalculus/pages/1-6-absolute-value-functions"
+    },
+    {
+        "exact": "7/3",
+        "expr": "abs(-7/3)",
+        "id": "abs_negative_fraction",
+        "reason": "For a negative input the piecewise definition returns its opposite, so abs(-7/3)=7/3 exactly.",
+        "reference": "OpenStax Precalculus, Section 1.6, piecewise definition",
+        "source": "https://openstax.org/books/precalculus/pages/1-6-absolute-value-functions"
+    },
+    {
+        "exact": "3/10",
+        "expr": "0.1 + 0.2",
+        "id": "exact_decimal_tenths_sum",
+        "reason": "Decimals are fractions with power-of-ten denominators: 0.1+0.2=1/10+2/10=3/10. Exact decimal literals must not introduce binary rounding.",
+        "reference": "OpenStax Intermediate Algebra 2e, Section 1.4, decimals as fractions",
+        "source": "https://openstax.org/books/intermediate-algebra-2e/pages/1-4-decimals"
+    },
+    {
+        "error": "E_MODE",
+        "expr": "exact(numeric(pi))",
+        "id": "exact_numeric_mode_conflict",
+        "reason": "Pi is an exact constant, but explicitly nesting a numeric request inside an exact request is a conflicting mode change and must raise E_MODE instead of rounding silently.",
+        "reference": "OpenStax Introduction to Python Programming, Section 2.6, Table 2.3",
+        "source": "https://openstax.org/books/introduction-python-programming/pages/2-6-the-math-module"
+    },
+    {
+        "exact": "2",
+        "expr": "asInt(6/3)",
+        "id": "asint_exact_quotient",
+        "reason": "The quotient 6/3 reduces to the integer 2, so the checked narrowing conversion asInt succeeds with value 2.",
+        "reference": "OpenStax Intermediate Algebra 2e, Section 1.4, fractions and decimals",
+        "source": "https://openstax.org/books/intermediate-algebra-2e/pages/1-4-decimals"
+    },
+    {
+        "error": "E_TYPE",
+        "expr": "asInt(3/2)",
+        "id": "asint_noninteger_fraction",
+        "reason": "The fraction 3/2 lies strictly between integers 1 and 2, so a checked integer conversion must fail rather than truncate or round.",
+        "reference": "OpenStax Intermediate Algebra 2e, Section 1.4, fractions and decimals",
+        "source": "https://openstax.org/books/intermediate-algebra-2e/pages/1-4-decimals"
+    },
+    {
+        "error": "E_INDEX",
+        "expr": "v[3]",
+        "id": "index_past_vector_end",
+        "reason": "A two-component vector has only positions 1 and 2 in Forma's one-based indexing, so reading position 3 is an index error.",
+        "reference": "OpenStax Calculus Volume 3, Section 2.3, vector components",
+        "setup": "v := [3, 4]",
+        "source": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product"
+    },
+    {
+        "error": "E_SHAPE",
+        "expr": "dot([1, 2], [1, 2, 3])",
+        "id": "dot_shape_mismatch",
+        "reason": "A dot product pairs corresponding components of two vectors of the same dimension. Lengths 2 and 3 cannot be paired, so this is a shape error.",
+        "reference": "OpenStax Principles of Data Science, Section 7.1, dot product of same-dimension vectors",
+        "source": "https://openstax.org/books/principles-data-science/pages/7-1-introduction-to-neural-networks"
+    }
+]
