@@ -1,0 +1,203 @@
+[
+  {
+    "id": "geometric_third_six_terms",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
+    "reference": "OpenStax Calculus Volume 2, Section 5.2, geometric series equation 5.7 and partial-sum formula",
+    "reason": "Finite geometric formula (1-(1/3)^6)/(1-1/3) = (728/729)*(3/2) = 364/243.",
+    "expr": "sum(i in 0..5, (1/3)^i)",
+    "exact": "364/243"
+  },
+  {
+    "id": "geometric_negative_half_six_terms",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
+    "reference": "OpenStax Calculus Volume 2, Section 5.2, geometric series equation 5.7 and partial-sum formula",
+    "reason": "Ratio -1/2, six terms: (1-(-1/2)^6)/(1+1/2) = (63/64)*(2/3) = 21/32.",
+    "expr": "sum(i in 0..5, (-1/2)^i)",
+    "exact": "21/32"
+  },
+  {
+    "id": "geometric_scaled_two_thirds",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
+    "reference": "OpenStax Calculus Volume 2, Section 5.2, geometric series equation 5.7 and partial-sum formula",
+    "reason": "3*(1+2/3+4/9+8/27) = 3*(65/27) = 65/9 by the finite geometric formula.",
+    "expr": "sum(i in 0..3, 3*(2/3)^i)",
+    "exact": "65/9"
+  },
+  {
+    "id": "geometric_shifted_quarter_powers",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
+    "reference": "OpenStax Calculus Volume 2, Section 5.2, geometric series equation 5.7 and partial-sum formula",
+    "reason": "Terms (1/4)^2 through (1/4)^5 sum to 1/16+1/64+1/256+1/1024 = 85/1024.",
+    "expr": "sum(i in 2..5, (1/4)^i)",
+    "exact": "85/1024"
+  },
+  {
+    "id": "infinite_geometric_two_thirds_limit",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
+    "reference": "OpenStax Calculus Volume 2, Section 5.2, geometric series equation 5.7 and partial-sum formula",
+    "reason": "Infinite sum with a=1, r=2/3 is 1/(1-2/3)=3; written as limit of partial-sum formula (1-(2/3)^(1/x))/(1-2/3) as x approaches 0 from the right, where the power term vanishes.",
+    "setup": "symbol x: Real",
+    "expr": "limit((1-(2/3)^(1/x))/(1-2/3), x, 0, side: \"right\")",
+    "exact": "3"
+  },
+  {
+    "id": "telescoping_gap_two_denominators",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
+    "reference": "OpenStax Calculus Volume 2, Section 5.2, telescoping series",
+    "reason": "1/(i(i+2)) = (1/2)(1/i - 1/(i+2)); cancelling i=1..6 leaves (1/2)(1+1/2-1/7-1/8) = 69/112.",
+    "expr": "sum(i in 1..6, 1/(i*(i+2)))",
+    "exact": "69/112"
+  },
+  {
+    "id": "telescoping_odd_denominators",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
+    "reference": "OpenStax Calculus Volume 2, Section 5.2, telescoping series",
+    "reason": "1/(4i^2-1) = (1/2)(1/(2i-1)-1/(2i+1)); i=1..5 telescopes to (1/2)(1-1/11) = 5/11.",
+    "expr": "sum(i in 1..5, 1/(4*i^2-1))",
+    "exact": "5/11"
+  },
+  {
+    "id": "telescoping_sqrt_differences",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
+    "reference": "OpenStax Calculus Volume 2, Section 5.2, telescoping series",
+    "reason": "Consecutive square-root differences cancel, leaving sqrt(9)-sqrt(1) = 3-1 = 2.",
+    "expr": "simplify(sum(i in 1..8, sqrt(i+1)-sqrt(i)))",
+    "exact": "2"
+  },
+  {
+    "id": "fourth_powers_to_four",
+    "source": "https://isabelle.in.tum.de/website-Isabelle2019/dist/library/HOL/HOL-ex/NatSum.html",
+    "reference": "Isabelle/HOL NatSum, sum_of_fourth_powers",
+    "reason": "Formula n(n+1)(2n+1)(3n^2+3n-1)/30 at n=4 gives 4*5*9*59/30 = 354, matching 1+16+81+256.",
+    "expr": "sum(i in 1..4, i^4)",
+    "exact": "354"
+  },
+  {
+    "id": "fourth_powers_to_six",
+    "source": "https://isabelle.in.tum.de/website-Isabelle2019/dist/library/HOL/HOL-ex/NatSum.html",
+    "reference": "Isabelle/HOL NatSum, sum_of_fourth_powers",
+    "reason": "Formula at n=6: 6*7*13*(108+18-1)/30 = 6*7*13*125/30 = 2275.",
+    "expr": "sum(i in 1..6, i^4)",
+    "exact": "2275"
+  },
+  {
+    "id": "harmonic_partial_sum_six",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
+    "reference": "OpenStax Calculus Volume 2, Section 5.2, harmonic series equation 5.5",
+    "reason": "1+1/2+1/3+1/4+1/5+1/6 over denominator 60 is (60+30+20+15+12+10)/60 = 147/60 = 49/20.",
+    "expr": "sum(i in 1..6, 1/i)",
+    "exact": "49/20"
+  },
+  {
+    "id": "harmonic_partial_sum_eight",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
+    "reference": "OpenStax Calculus Volume 2, Section 5.2, harmonic series equation 5.5",
+    "reason": "H6=49/20; adding 1/7+1/8=15/56 gives 49/20+15/56 = 761/280.",
+    "expr": "sum(i in 1..8, 1/i)",
+    "exact": "761/280"
+  },
+  {
+    "id": "alternating_harmonic_six_terms",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
+    "reference": "OpenStax Calculus Volume 2, Section 5.2, partial sums; alternating harmonic terms",
+    "reason": "1-1/2+1/3-1/4+1/5-1/6 = (60-30+20-15+12-10)/60 = 37/60.",
+    "expr": "sum(i in 1..6, (-1)^(i+1)/i)",
+    "exact": "37/60"
+  },
+  {
+    "id": "alternating_geometric_third_terms",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
+    "reference": "OpenStax Calculus Volume 2, Section 5.2, geometric series equation 5.7 and partial-sum formula",
+    "reason": "Ratio -1/3, five terms: (1-(-1/3)^5)/(1+1/3) = (244/243)*(3/4) = 61/81.",
+    "expr": "sum(i in 0..4, (-1/3)^i)",
+    "exact": "61/81"
+  },
+  {
+    "id": "exp_taylor_degree_five_at_one",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10.2, exponential Taylor series",
+    "reason": "Maclaurin polynomial through x^5 at x=1: 1+1+1/2+1/6+1/24+1/120 = 163/60.",
+    "expr": "1+1+1/2+1/6+1/24+1/120",
+    "exact": "163/60"
+  },
+  {
+    "id": "exp_taylor_degree_four_at_half",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10.2, exponential Taylor series",
+    "reason": "Through x^4 at x=1/2: 1+1/2+1/8+1/48+1/384 = 211/128.",
+    "expr": "1+1/2+(1/2)^2/2+(1/2)^3/6+(1/2)^4/24",
+    "exact": "211/128"
+  },
+  {
+    "id": "sin_taylor_degree_seven_at_one",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-4-working-with-taylor-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.4, Table 6.1 sine Maclaurin series",
+    "reason": "x-x^3/3!+x^5/5!-x^7/7! at x=1 is 1-1/6+1/120-1/5040 = 4241/5040.",
+    "expr": "1-1/6+1/120-1/5040",
+    "exact": "4241/5040"
+  },
+  {
+    "id": "cos_taylor_degree_six_at_one",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-4-working-with-taylor-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.4, Table 6.1 cosine Maclaurin series",
+    "reason": "1-x^2/2!+x^4/4!-x^6/6! at x=1 is 1-1/2+1/24-1/720 = 389/720.",
+    "expr": "1-1/2+1/24-1/720",
+    "exact": "389/720"
+  },
+  {
+    "id": "sin_taylor_at_half",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-4-working-with-taylor-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.4, Table 6.1 sine Maclaurin series",
+    "reason": "Through x^5 at x=1/2: 1/2-1/48+1/3840 = 1841/3840.",
+    "expr": "1/2-(1/2)^3/6+(1/2)^5/120",
+    "exact": "1841/3840"
+  },
+  {
+    "id": "cos_taylor_at_half",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-4-working-with-taylor-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.4, Table 6.1 cosine Maclaurin series",
+    "reason": "Through x^4 at x=1/2: 1-1/8+1/384 = 337/384.",
+    "expr": "1-(1/2)^2/2+(1/2)^4/24",
+    "exact": "337/384"
+  },
+  {
+    "id": "log_taylor_at_half_five_terms",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10.3, logarithm Taylor series",
+    "reason": "ln(1+x) series through x^5 at x=1/2: 1/2-1/8+1/24-1/64+1/160 = 391/960.",
+    "expr": "1/2-(1/2)^2/2+(1/2)^3/3-(1/2)^4/4+(1/2)^5/5",
+    "exact": "391/960"
+  },
+  {
+    "id": "binomial_coefficient_sum_seven",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-4-working-with-taylor-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.4, binomial expansion equations 6.6-6.7",
+    "reason": "Coefficients of (1+x)^7 sum to (1+1)^7 = 128; coefficients are 1,7,21,35,35,21,7,1.",
+    "expr": "sum(i in 0..7, [1,7,21,35,35,21,7,1][i+1])",
+    "exact": "128"
+  },
+  {
+    "id": "binomial_alternating_sum_six",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-4-working-with-taylor-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.4, binomial expansion equations 6.6-6.7",
+    "reason": "Alternating coefficient sum for (1+x)^6 is (1-1)^6 = 0.",
+    "expr": "sum(i in 0..6, (-1)^i*[1,6,15,20,15,6,1][i+1])",
+    "exact": "0"
+  },
+  {
+    "id": "binomial_weighted_sum_five",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-4-working-with-taylor-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.4, binomial expansion equations 6.6-6.7",
+    "reason": "Sum i*C(5,i) = 5*2^4 = 80 by differentiating (1+x)^5 at x=1; terms are 0,5,20,30,20,5.",
+    "expr": "sum(i in 0..5, i*[1,5,10,10,5,1][i+1])",
+    "exact": "80"
+  },
+  {
+    "id": "fibonacci_sum_first_seven",
+    "source": "https://en.wikipedia.org/wiki/Fibonacci_sequence",
+    "reference": "Fibonacci sequence, sum identity sum_{i=1}^n F_i = F_{n+2}-1",
+    "reason": "First seven Fibonacci numbers 1,1,2,3,5,8,13 sum to F9-1 = 34-1 = 33.",
+    "expr": "sum(i in 1..7, [1,1,2,3,5,8,13][i])",
+    "exact": "33"
+  }
+]

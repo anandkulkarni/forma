@@ -33,6 +33,18 @@ from .values import (
 )
 
 
+def reduce_hyperbolic_logs(expr):
+    """Evaluate closed hyperbolic terms when their exponential form is rational."""
+    replacements = {}
+    for node in expr.atoms(sp.sinh, sp.cosh, sp.tanh):
+        argument = node.args[0]
+        if argument.is_number and argument.has(sp.log) and not argument.has(sp.Float):
+            value = node.rewrite(sp.exp)
+            if value.is_Rational:
+                replacements[node] = value
+    return expr.xreplace(replacements)
+
+
 @dataclass
 class Closure:
     node: object
@@ -438,7 +450,8 @@ class Engine:
                 conditions = [sub(p) for p in v.guards]
                 if sp.false in conditions:
                     raise FormaError(at, "E_DOMAIN", "Substitution violates a domain condition.")
-                return scalar(sub(v.term), *sources, guards=conditions, trace=v.trace, at=at)
+                result = reduce_hyperbolic_logs(sub(v.term))
+                return scalar(result, *sources, guards=conditions, trace=v.trace, at=at)
 
             return map_values(substitute, value)
         if name in ("plot", "parametric", "surface", "contour", "heatmap"):
@@ -523,7 +536,10 @@ class Engine:
             fn = {"simplify": sp.simplify, "factor": sp.factor, "expand": sp.expand}[name]
 
             def rewrite(v):
-                expr = fn(term(v, at))
+                expr = term(v, at)
+                if name == "simplify":
+                    expr = reduce_hyperbolic_logs(expr)
+                expr = fn(expr)
                 if self.assumptions:
                     expr = sp.refine(expr, sp.And(*self.assumptions))
                 return scalar(expr, v, domain=v.domain, trace=v.trace, at=at)

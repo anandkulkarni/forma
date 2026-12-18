@@ -1,0 +1,222 @@
+[
+  {
+    "id": "sine_angle_sum_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.2",
+    "reason": "The addition formula expands sin(x+y) into sin(x)cos(y)+cos(x)sin(y), so the difference is zero.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(sin(x+y) - (sin(x)*cos(y) + cos(x)*sin(y)))",
+    "exact": "0"
+  },
+  {
+    "id": "cosine_angle_difference_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.3",
+    "reason": "The difference formula gives cos(x-y)=cos(x)cos(y)+sin(x)sin(y), so the difference is zero.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(cos(x-y) - (cos(x)*cos(y) + sin(x)*sin(y)))",
+    "exact": "0"
+  },
+  {
+    "id": "tangent_angle_sum_at_points",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.4",
+    "reason": "At pi/4 and pi/6 both tangents and the denominator are defined, and the addition formula makes the two sides equal.",
+    "expr": "simplify(tan(pi/4+pi/6) - (tan(pi/4)+tan(pi/6))/(1-tan(pi/4)*tan(pi/6)))",
+    "exact": "0"
+  },
+  {
+    "id": "sine_sum_to_product_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.6",
+    "reason": "Sum-to-product rewrites sin(x)+sin(y) as 2 sin((x+y)/2) cos((x-y)/2).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(sin(x)+sin(y) - 2*sin((x+y)/2)*cos((x-y)/2))",
+    "exact": "0"
+  },
+  {
+    "id": "cosine_difference_to_product_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.9",
+    "reason": "The cosine difference factors as -2 sin((x+y)/2) sin((x-y)/2).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(cos(x)-cos(y) + 2*sin((x+y)/2)*sin((x-y)/2))",
+    "exact": "0"
+  },
+  {
+    "id": "product_of_sines_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.15",
+    "reason": "Product-to-sum gives 2 sin(x)sin(y)=cos(x-y)-cos(x+y).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(2*sin(x)*sin(y) - (cos(x-y)-cos(x+y)))",
+    "exact": "0"
+  },
+  {
+    "id": "product_of_cosines_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.16",
+    "reason": "Product-to-sum gives 2 cos(x)cos(y)=cos(x-y)+cos(x+y).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(2*cos(x)*cos(y) - (cos(x-y)+cos(x+y)))",
+    "exact": "0"
+  },
+  {
+    "id": "product_sine_cosine_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.17",
+    "reason": "Product-to-sum gives 2 sin(x)cos(y)=sin(x-y)+sin(x+y).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(2*sin(x)*cos(y) - (sin(x-y)+sin(x+y)))",
+    "exact": "0"
+  },
+  {
+    "id": "pythagorean_sine_cosine_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.12",
+    "reason": "Sine and cosine of the same real angle satisfy sin^2+cos^2=1.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(sin(x)^2 + cos(x)^2 - 1)",
+    "exact": "0"
+  },
+  {
+    "id": "secant_pythagorean_at_pi_sixth",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.13",
+    "reason": "At pi/6, sec^2 equals 1+tan^2; writing sec as 1/cos gives an exact difference of zero.",
+    "expr": "simplify(1/cos(pi/6)^2 - (1+tan(pi/6)^2))",
+    "exact": "0"
+  },
+  {
+    "id": "sine_double_angle_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.27",
+    "reason": "Doubling the angle gives sin(2x)=2 sin(x)cos(x).",
+    "setup": "symbol x: Real",
+    "expr": "simplify(sin(2*x) - 2*sin(x)*cos(x))",
+    "exact": "0"
+  },
+  {
+    "id": "cosine_double_angle_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.28",
+    "reason": "One form of the double-angle formula is cos(2x)=2cos^2(x)-1.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(cos(2*x) - (2*cos(x)^2-1))",
+    "exact": "0"
+  },
+  {
+    "id": "sine_triple_angle_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.30",
+    "reason": "The triple-angle formula is sin(3x)=3sin(x)-4sin^3(x).",
+    "setup": "symbol x: Real",
+    "expr": "simplify(sin(3*x) - (3*sin(x)-4*sin(x)^3))",
+    "exact": "0"
+  },
+  {
+    "id": "cosine_triple_angle_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.31",
+    "reason": "The triple-angle formula is cos(3x)=4cos^3(x)-3cos(x).",
+    "setup": "symbol x: Real",
+    "expr": "simplify(cos(3*x) - (4*cos(x)^3-3*cos(x)))",
+    "exact": "0"
+  },
+  {
+    "id": "sine_half_angle_squared_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.21",
+    "reason": "Squaring the half-angle formula removes the sign choice: sin^2(x/2)=(1-cos(x))/2.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(sin(x/2)^2 - (1-cos(x))/2)",
+    "exact": "0"
+  },
+  {
+    "id": "cosine_half_angle_squared_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.22",
+    "reason": "Squaring the half-angle formula gives cos^2(x/2)=(1+cos(x))/2 for every real x.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(cos(x/2)^2 - (1+cos(x))/2)",
+    "exact": "0"
+  },
+  {
+    "id": "tangent_half_angle_at_pi_third",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.23",
+    "reason": "With z=pi/3, tan(z/2)=sin(z)/(1+cos(z)), and both sides are defined.",
+    "expr": "simplify(tan(pi/6) - sin(pi/3)/(1+cos(pi/3)))",
+    "exact": "0"
+  },
+  {
+    "id": "sine_odd_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.24",
+    "reason": "Sine is odd, so sin(-x) cancels sin(x).",
+    "setup": "symbol x: Real",
+    "expr": "simplify(sin(-x) + sin(x))",
+    "exact": "0"
+  },
+  {
+    "id": "cosine_even_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.25",
+    "reason": "Cosine is even, so cos(-x)-cos(x) is zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(cos(-x) - cos(x))",
+    "exact": "0"
+  },
+  {
+    "id": "sine_pi_over_six_value",
+    "source": "https://dlmf.nist.gov/4.17.T1",
+    "reference": "NIST DLMF Table 4.17.1, row pi/6",
+    "reason": "The special-value table gives sin(pi/6)=1/2 exactly.",
+    "expr": "sin(pi/6)",
+    "exact": "1/2"
+  },
+  {
+    "id": "cosine_pi_over_three_value",
+    "source": "https://dlmf.nist.gov/4.17.T1",
+    "reference": "NIST DLMF Table 4.17.1, row pi/3",
+    "reason": "The special-value table gives cos(pi/3)=1/2 exactly.",
+    "expr": "cos(pi/3)",
+    "exact": "1/2"
+  },
+  {
+    "id": "tangent_pi_over_six_value",
+    "source": "https://dlmf.nist.gov/4.17.T1",
+    "reference": "NIST DLMF Table 4.17.1, row pi/6",
+    "reason": "tan(pi/6)=1/sqrt(3), rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(tan(pi/6), digits: 16)",
+    "approx": 0.577350269189626,
+    "atol": 1e-14
+  },
+  {
+    "id": "sine_pi_over_three_value",
+    "source": "https://dlmf.nist.gov/4.17.T1",
+    "reference": "NIST DLMF Table 4.17.1, row pi/3",
+    "reason": "sin(pi/3)=sqrt(3)/2, rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(sin(pi/3), digits: 16)",
+    "approx": 0.866025403784439,
+    "atol": 1e-14
+  },
+  {
+    "id": "scaled_sine_limit_at_zero",
+    "source": "https://dlmf.nist.gov/4.17.E1",
+    "reference": "NIST DLMF 4.17.1",
+    "reason": "Writing sin(3x)/x as 3*sin(3x)/(3x) and using sin(z)/z to 1 gives limit 3.",
+    "setup": "symbol x: Real",
+    "expr": "limit(sin(3*x)/x, x, 0)",
+    "exact": "3"
+  },
+  {
+    "id": "cosine_integral_quarter_period",
+    "source": "https://dlmf.nist.gov/4.26.E2",
+    "reference": "NIST DLMF 4.26.2",
+    "reason": "An antiderivative of cos is sin; sin(pi/2)-sin(0)=1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(cos(x), x, 0, pi/2)",
+    "exact": "1"
+  }
+]
