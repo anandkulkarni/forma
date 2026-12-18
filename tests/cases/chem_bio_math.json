@@ -1,0 +1,336 @@
+[
+  {
+    "id": "ph_hydronium_millimolar",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh",
+    "reference": "OpenStax Chemistry 2e 14.2, pH=-log[H3O+]",
+    "reason": "pH is the negative base-10 log; -log10(1/1000)=3, written with natural logs as -log(c)/log(10).",
+    "expr": "numeric(-log(1/1000)/log(10), digits: 16)",
+    "approx": 3,
+    "atol": 1e-14
+  },
+  {
+    "id": "ph_hydronium_two_micromolar",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh",
+    "reference": "OpenStax Chemistry 2e 14.2, pH definition",
+    "reason": "-log10(2e-6)=6-log10(2), about 5.69897.",
+    "expr": "numeric(-log(2/1000000)/log(10), digits: 16)",
+    "approx": 5.698970004336019,
+    "atol": 1e-14
+  },
+  {
+    "id": "poh_from_ph_five",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh",
+    "reference": "OpenStax Chemistry 2e 14.2, pH+pOH=14 at 25C",
+    "reason": "At 25 C pH+pOH=14, so pH 5 gives pOH 14-5=9.",
+    "expr": "14-5",
+    "exact": "9"
+  },
+  {
+    "id": "hydronium_from_ph_four",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh",
+    "reference": "OpenStax Chemistry 2e 14.2, [H3O+]=10^-pH",
+    "reason": "Inverting the pH definition at pH 4 gives 10^-4 molar.",
+    "expr": "numeric(10^(-4), digits: 16)",
+    "approx": 0.0001,
+    "atol": 1e-14
+  },
+  {
+    "id": "ph_two_unit_concentration_ratio",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh",
+    "reference": "OpenStax Chemistry 2e 14.2, logarithmic pH scale",
+    "reason": "Each pH unit is a factor of ten, so pH 3 versus pH 5 is 10^-3/10^-5=100 times as concentrated.",
+    "expr": "(1/1000)/(1/100000)",
+    "exact": "100"
+  },
+  {
+    "id": "radioactive_remaining_three_half_lives",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/10-3-radioactive-decay",
+    "reference": "OpenStax University Physics 10.3 eq. 10.12",
+    "reason": "After three half-lives 80/2^3=10 units remain.",
+    "expr": "80*(1/2)^3",
+    "exact": "10"
+  },
+  {
+    "id": "radioactive_fraction_four_half_lives",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/10-3-radioactive-decay",
+    "reference": "OpenStax University Physics 10.3 eq. 10.12",
+    "reason": "Four halvings leave (1/2)^4=1/16 of the sample.",
+    "expr": "(1/2)^4",
+    "exact": "1/16"
+  },
+  {
+    "id": "decay_constant_half_life_five",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/10-3-radioactive-decay",
+    "reference": "OpenStax University Physics 10.3 eq. 10.15",
+    "reason": "lambda=ln(2)/T with T=5 gives ln(2)/5.",
+    "expr": "numeric(log(2)/5, digits: 16)",
+    "approx": 0.138629436111989,
+    "atol": 1e-14
+  },
+  {
+    "id": "first_order_remaining_ten_units_time",
+    "source": "https://openstax.org/books/chemistry/pages/12-4-integrated-rate-laws",
+    "reference": "OpenStax Chemistry 12.4 eq. 12.56",
+    "reason": "First order: [A]=2 exp(-kt) with k=1/10 and t=10 gives 2/e.",
+    "expr": "numeric(2*exp(-(1/10)*10), digits: 16)",
+    "approx": 0.735758882342885,
+    "atol": 1e-14
+  },
+  {
+    "id": "time_to_quarter_first_order",
+    "source": "https://openstax.org/books/chemistry/pages/12-4-integrated-rate-laws",
+    "reference": "OpenStax Chemistry 12.4, half-life",
+    "reason": "Quarter remaining is two half-lives; with half-life 3 the time is log(4)/(log(2)/3)=6.",
+    "expr": "numeric(log(4)/(log(2)/3), digits: 16)",
+    "approx": 6,
+    "atol": 1e-14
+  },
+  {
+    "id": "daughter_ingrowth_three_half_lives",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/10-3-radioactive-decay",
+    "reference": "OpenStax University Physics 10.3, decay law",
+    "reason": "Parent 80 decaying to a stable daughter: after three half-lives 10 parent remain, so 80-10=70 daughter formed.",
+    "expr": "80-80*(1/2)^3",
+    "exact": "70"
+  },
+  {
+    "id": "beer_lambert_absorbance_value",
+    "source": "https://stempylab.com/courses/chemistry/grade11-12/colorimetry-and-titration-technique-concentration-and-its-un/colorimetry-the-beer-lambert-law-at-the-bench",
+    "reference": "Beer-Lambert law A=eps*c*l",
+    "reason": "A=1500*(1/1000)*1=3/2.",
+    "expr": "1500*(1/1000)*1",
+    "exact": "3/2"
+  },
+  {
+    "id": "beer_lambert_concentration_from_absorbance",
+    "source": "https://stempylab.com/courses/chemistry/grade11-12/colorimetry-and-titration-technique-concentration-and-its-un/colorimetry-the-beer-lambert-law-at-the-bench",
+    "reference": "Beer-Lambert law solved for c",
+    "reason": "c=A/(eps*l)=(3/5)/2000=3/10000 molar.",
+    "expr": "(3/5)/(2000*1)",
+    "exact": "3/10000"
+  },
+  {
+    "id": "transmittance_absorbance_two",
+    "source": "https://stempylab.com/courses/chemistry/grade11-12/colorimetry-and-titration-technique-concentration-and-its-un/colorimetry-the-beer-lambert-law-at-the-bench",
+    "reference": "Absorbance A=-log10(T)",
+    "reason": "A=2 means T=10^-2=1/100 of the light is transmitted.",
+    "expr": "numeric(10^(-2), digits: 16)",
+    "approx": 0.01,
+    "atol": 1e-14
+  },
+  {
+    "id": "beer_lambert_path_doubling_ratio",
+    "source": "https://stempylab.com/courses/chemistry/grade11-12/colorimetry-and-titration-technique-concentration-and-its-un/colorimetry-the-beer-lambert-law-at-the-bench",
+    "reference": "Beer-Lambert law proportionality",
+    "reason": "Doubling path length at fixed concentration doubles absorbance: ratio 2.",
+    "expr": "(1500*(1/1000)*2)/(1500*(1/1000)*1)",
+    "exact": "2"
+  },
+  {
+    "id": "ideal_gas_pressure_two_moles",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 9.2 eq. 9.18 PV=nRT",
+    "reason": "P=nRT/V with n=2, R=0.08206, T=300, V=10 gives 4.9236 atm.",
+    "expr": "numeric((2*(8206/100000)*300)/10, digits: 16)",
+    "approx": 4.9236,
+    "atol": 1e-14
+  },
+  {
+    "id": "ideal_gas_molar_volume_273k",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 9.2 eq. 9.18",
+    "reason": "One mole at 273 K and 1 atm: V=RT/P=0.08206*273=22.40238 L.",
+    "expr": "numeric((8206/100000)*273, digits: 16)",
+    "approx": 22.40238,
+    "atol": 1e-14
+  },
+  {
+    "id": "boyle_pressure_after_expansion",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 9.2, Boyle's law",
+    "reason": "P2=P1*V1/V2=3*4/6=2 atm.",
+    "expr": "3*4/6",
+    "exact": "2"
+  },
+  {
+    "id": "charles_volume_after_heating",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 9.2, Charles's law",
+    "reason": "V2=V1*T2/T1=6*400/300=8 L at constant pressure.",
+    "expr": "6*400/300",
+    "exact": "8"
+  },
+  {
+    "id": "equilibrium_quotient_squared_product",
+    "source": "https://openstax.org/books/chemistry-atoms-first/pages/13-2-equilibrium-constants",
+    "reference": "OpenStax Chemistry Atoms First 13.2, reaction quotient",
+    "reason": "Q=[C]^2/([A][B])=9/(2*3)=3/2.",
+    "expr": "3^2/(2*3)",
+    "exact": "3/2"
+  },
+  {
+    "id": "equilibrium_constant_dimerization",
+    "source": "https://openstax.org/books/chemistry-atoms-first/pages/13-2-equilibrium-constants",
+    "reference": "OpenStax Chemistry Atoms First 13.2, Kc example form",
+    "reason": "K=[N2O4]/[NO2]^2=(1/2)/(1/4)^2=8.",
+    "expr": "(1/2)/(1/4)^2",
+    "exact": "8"
+  },
+  {
+    "id": "reaction_quotient_below_equilibrium",
+    "source": "https://openstax.org/books/chemistry-atoms-first/pages/13-2-equilibrium-constants",
+    "reference": "OpenStax Chemistry Atoms First 13.2, Q versus K",
+    "reason": "Q=1/2 is below K=2, so the reaction proceeds forward; the comparison is true.",
+    "expr": "1/2<2",
+    "boolean": true
+  },
+  {
+    "id": "weak_acid_ka_from_ionization",
+    "source": "https://openstax.org/books/chemistry-atoms-first/pages/13-2-equilibrium-constants",
+    "reference": "OpenStax Chemistry Atoms First 13.2, equilibrium constant",
+    "reason": "Ka=x^2/(c-x) with x=1/1000 and c=1/10 gives (1/1000000)/(99/1000)=1/99000.",
+    "expr": "(1/1000)^2/(1/10-1/1000)",
+    "exact": "1/99000"
+  },
+  {
+    "id": "solubility_product_from_solubility",
+    "source": "https://openstax.org/books/chemistry-atoms-first/pages/13-2-equilibrium-constants",
+    "reference": "OpenStax Chemistry Atoms First 13.2, equilibrium constant",
+    "reason": "For AB2 with solubility s=1/100, Ksp=(2s)^2*s=4/1000000=1/250000.",
+    "expr": "(2/100)^2*(1/100)",
+    "exact": "1/250000"
+  },
+  {
+    "id": "dilution_final_concentration",
+    "source": "https://stempylab.com/courses/chemistry/grade11-12/colorimetry-and-titration-technique-concentration-and-its-un/colorimetry-the-beer-lambert-law-at-the-bench",
+    "reference": "Dilution C1V1=C2V2",
+    "reason": "C2=C1*V1/V2=2*50/500=1/5 molar.",
+    "expr": "2*50/500",
+    "exact": "1/5"
+  },
+  {
+    "id": "dilution_final_volume_needed",
+    "source": "https://stempylab.com/courses/chemistry/grade11-12/colorimetry-and-titration-technique-concentration-and-its-un/colorimetry-the-beer-lambert-law-at-the-bench",
+    "reference": "Dilution C1V1=C2V2",
+    "reason": "V2=C1*V1/C2=5*10/(1/5)=250 mL.",
+    "expr": "5*10/(1/5)",
+    "exact": "250"
+  },
+  {
+    "id": "serial_dilution_three_tenfold",
+    "source": "https://stempylab.com/courses/chemistry/grade11-12/colorimetry-and-titration-technique-concentration-and-its-un/colorimetry-the-beer-lambert-law-at-the-bench",
+    "reference": "Serial dilution factors multiply",
+    "reason": "Three tenfold dilutions of 1 M give (1/10)^3=1/1000 M.",
+    "expr": "(1/10)^3",
+    "exact": "1/1000"
+  },
+  {
+    "id": "hardy_weinberg_heterozygote_frequency",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1, Hardy-Weinberg principle",
+    "reason": "2pq with p=3/5 and q=2/5 is 12/25.",
+    "expr": "2*(3/5)*(2/5)",
+    "exact": "12/25"
+  },
+  {
+    "id": "hardy_weinberg_recessive_frequency",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1, Hardy-Weinberg principle",
+    "reason": "q^2 with q=3/10 is 9/100.",
+    "expr": "(3/10)^2",
+    "exact": "9/100"
+  },
+  {
+    "id": "hardy_weinberg_allele_from_recessive",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1, Hardy-Weinberg principle",
+    "reason": "q=sqrt(q^2)=sqrt(4/25)=2/5.",
+    "expr": "numeric(sqrt(4/25), digits: 16)",
+    "approx": 0.4,
+    "atol": 1e-14
+  },
+  {
+    "id": "hardy_weinberg_carrier_frequency",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1, Hardy-Weinberg principle",
+    "reason": "Carriers are 2pq=2*(9/10)*(1/10)=9/50.",
+    "expr": "2*(9/10)*(1/10)",
+    "exact": "9/50"
+  },
+  {
+    "id": "hardy_weinberg_genotype_sum",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1, p^2+2pq+q^2=1",
+    "reason": "With p=3/5, q=2/5 the genotype frequencies sum to (p+q)^2=1.",
+    "expr": "(3/5)^2+2*(3/5)*(2/5)+(2/5)^2",
+    "exact": "1"
+  },
+  {
+    "id": "logistic_growth_rate_half_capacity",
+    "source": "https://openstax.org/books/biology-ap-courses/pages/36-3-environmental-limits-to-population-growth",
+    "reference": "OpenStax Biology AP 36.3, logistic growth",
+    "reason": "dN/dt=rN(1-N/K)=(1/2)*50*(1-50/100)=25/2 per unit time.",
+    "expr": "(1/2)*50*(1-50/100)",
+    "exact": "25/2"
+  },
+  {
+    "id": "logistic_population_at_log_nine",
+    "source": "https://openstax.org/books/biology-ap-courses/pages/36-3-environmental-limits-to-population-growth",
+    "reference": "OpenStax Biology AP 36.3, logistic model solution",
+    "reason": "N=K/(1+9exp(-rt)); when rt=log(9) the denominator is 2, so N=100/2=50.",
+    "expr": "numeric(100/(1+9*exp(-log(9))), digits: 16)",
+    "approx": 50,
+    "atol": 1e-14
+  },
+  {
+    "id": "bacterial_three_doublings",
+    "source": "https://openstax.org/books/biology-ap-courses/pages/36-3-environmental-limits-to-population-growth",
+    "reference": "OpenStax Biology AP 36.3, exponential growth",
+    "reason": "Three doublings multiply 100 by 2^3, giving 800.",
+    "expr": "100*2^3",
+    "exact": "800"
+  },
+  {
+    "id": "population_doubling_time_rate_fifth",
+    "source": "https://openstax.org/books/biology-ap-courses/pages/36-3-environmental-limits-to-population-growth",
+    "reference": "OpenStax Biology AP 36.3, exponential growth",
+    "reason": "Doubling time is log(2)/r with r=1/5, i.e. 5 log(2).",
+    "expr": "numeric(log(2)/(1/5), digits: 16)",
+    "approx": 3.465735902799727,
+    "atol": 1e-14
+  },
+  {
+    "id": "michaelis_menten_rate_at_km",
+    "source": "https://chem.libretexts.org/Courses/University_of_Toronto/UTSC_First-Year_Chemistry_Version_2/12%3A_Kinetics/12.09%3A_Enzyme_Kinetics_-_A_Canadian_Connection",
+    "reference": "Michaelis-Menten equation, rate at [S]=Km",
+    "reason": "At [S]=Km=2 the rate is Vmax/2=60*2/(2+2)=30.",
+    "expr": "60*2/(2+2)",
+    "exact": "30"
+  },
+  {
+    "id": "michaelis_menten_rate_three_km",
+    "source": "https://chem.libretexts.org/Courses/University_of_Toronto/UTSC_First-Year_Chemistry_Version_2/12%3A_Kinetics/12.09%3A_Enzyme_Kinetics_-_A_Canadian_Connection",
+    "reference": "Michaelis-Menten equation",
+    "reason": "With Km=1 and [S]=3, rate=60*3/(1+3)=45, three quarters of Vmax.",
+    "expr": "60*3/(1+3)",
+    "exact": "45"
+  },
+  {
+    "id": "michaelis_menten_substrate_three_quarter_vmax",
+    "source": "https://chem.libretexts.org/Courses/University_of_Toronto/UTSC_First-Year_Chemistry_Version_2/12%3A_Kinetics/12.09%3A_Enzyme_Kinetics_-_A_Canadian_Connection",
+    "reference": "Michaelis-Menten equation solved for [S]",
+    "reason": "60S/(2+S)=45 gives 15S=90, so S=6=3Km; found as a root in (0,20).",
+    "expr": "numeric(root(60*x/(2+x)=45, x in interval(0,20)), digits: 16)",
+    "approx": 6,
+    "atol": 1e-14,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "lineweaver_burk_reciprocal_rate",
+    "source": "https://chem.libretexts.org/Courses/University_of_Toronto/UTSC_First-Year_Chemistry_Version_2/12%3A_Kinetics/12.09%3A_Enzyme_Kinetics_-_A_Canadian_Connection",
+    "reference": "Lineweaver-Burk reciprocal form",
+    "reason": "1/v=(Km/Vmax)(1/[S])+1/Vmax; with Km=2,Vmax=60,[S]=2 this is 1/60+1/60=1/30.",
+    "expr": "(2/60)*(1/2)+1/60",
+    "exact": "1/30"
+  }
+]

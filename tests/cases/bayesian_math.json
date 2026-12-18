@@ -1,0 +1,332 @@
+[
+  {
+    "id": "bayesian_beta_uniform_posterior_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "A uniform Beta(1,1) prior with 7 successes and 3 failures gives Beta(8,4), whose mean is 8/12=2/3.",
+    "expr": "(1+7)/((1+7)+(1+3))",
+    "exact": "2/3"
+  },
+  {
+    "id": "bayesian_beta_informative_posterior_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "Beta(2,5) updated by 9 successes and 1 failure is Beta(11,6), with mean 11/17.",
+    "expr": "(2+9)/((2+9)+(5+1))",
+    "exact": "11/17"
+  },
+  {
+    "id": "bayesian_beta_posterior_mode",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "Beta(3,3) with 6 successes and 2 failures gives Beta(9,5); its mode is (9-1)/(9+5-2)=2/3.",
+    "expr": "(3+6-1)/((3+6)+(3+2)-2)",
+    "exact": "2/3"
+  },
+  {
+    "id": "bayesian_beta_posterior_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "For Beta(8,4), variance is ab/((a+b)^2(a+b+1))=32/(144*13)=2/117.",
+    "expr": "8*4/((8+4)^2*(8+4+1))",
+    "exact": "2/117"
+  },
+  {
+    "id": "bayesian_beta_posterior_sd",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "The Beta(8,4) posterior variance is 2/117, so its standard deviation is sqrt(2/117).",
+    "expr": "numeric(sqrt(2/117), digits: 16)",
+    "approx": 0.130744090092123,
+    "atol": 1e-14
+  },
+  {
+    "id": "bayesian_beta_shrinkage_weight",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "With prior concentration a+b=10 and n=30 observations, the posterior mean weights the sample proportion by n/(a+b+n)=3/4.",
+    "expr": "30/(10+30)",
+    "exact": "3/4"
+  },
+  {
+    "id": "bayesian_beta_sequential_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "Beta(2,2) updated first by 3 successes/2 failures and then 4 successes/1 failure is Beta(9,5), mean 9/14; order does not matter.",
+    "expr": "(2+3+4)/((2+3+4)+(2+2+1))",
+    "exact": "9/14"
+  },
+  {
+    "id": "bayesian_beta_probability_below_half",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "A Beta(2,1) posterior has density 2x, so P(theta<=1/2) is the integral to 1/2, namely 1/4.",
+    "expr": "integrate(2*x, x, 0, 1/2)",
+    "exact": "1/4",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "bayesian_beta_upper_tail_probability",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "A Beta(1,3) posterior has density 3(1-x)^2; integrating from 1/2 to 1 gives (1/2)^3=1/8.",
+    "expr": "integrate(3*(1-x)^2, x, 1/2, 1)",
+    "exact": "1/8",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "bayesian_beta_density_midpoint",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "The Beta(2,2) density is 6x(1-x), which at x=1/2 equals 3/2.",
+    "expr": "6*(1/2)*(1-1/2)",
+    "exact": "3/2"
+  },
+  {
+    "id": "bayesian_beta_kernel_integral",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "The Beta(3,5) kernel integral B(3,5)=2!4!/7!=1/105, the reciprocal of its normalizing constant.",
+    "expr": "integrate(x^2*(1-x)^4, x, 0, 1)",
+    "exact": "1/105",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "bayesian_beta_laplace_all_failures_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "A uniform prior with 0 successes in 9 trials gives Beta(1,10), whose mean 1/11 is Laplace's rule-of-succession estimate.",
+    "expr": "(1+0)/((1+0)+(1+9))",
+    "exact": "1/11"
+  },
+  {
+    "id": "bayesian_normal_posterior_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "Prior N(0,4), known variance 1, n=3, sample mean 2: precisions are 1/4 and 3, so posterior mean is 6/(13/4)=24/13.",
+    "expr": "((1/4)*0+3*2)/((1/4)+3)",
+    "exact": "24/13"
+  },
+  {
+    "id": "bayesian_normal_posterior_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "Posterior precision adds prior precision 1/4 and data precision 3, giving variance 1/(13/4)=4/13.",
+    "expr": "1/((1/4)+3)",
+    "exact": "4/13"
+  },
+  {
+    "id": "bayesian_normal_posterior_sd",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "The posterior variance in the preceding normal update is 4/13, so the posterior standard deviation is sqrt(4/13).",
+    "expr": "numeric(sqrt(4/13), digits: 16)",
+    "approx": 0.554700196225229,
+    "atol": 1e-14
+  },
+  {
+    "id": "bayesian_normal_strong_data_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "Prior N(10,1), known variance 4, n=8, sample mean 6: precisions 1 and 2 give posterior mean (10+12)/3=22/3.",
+    "expr": "(1*10+2*6)/(1+2)",
+    "exact": "22/3"
+  },
+  {
+    "id": "bayesian_normal_data_weight",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "In that update the data precision 2 of total precision 3 means the sample mean receives weight 2/3.",
+    "expr": "2/(1+2)",
+    "exact": "2/3"
+  },
+  {
+    "id": "bayesian_normal_one_observation_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "Prior N(4,4) and one observation 2 with known variance 9 have precisions 1/4 and 1/9; the precision-weighted mean is 44/13.",
+    "expr": "((1/4)*4+(1/9)*2)/((1/4)+(1/9))",
+    "exact": "44/13"
+  },
+  {
+    "id": "bayesian_normal_one_observation_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "Adding precisions 1/4 and 1/9 gives 13/36, whose reciprocal is posterior variance 36/13.",
+    "expr": "1/((1/4)+(1/9))",
+    "exact": "36/13"
+  },
+  {
+    "id": "bayesian_normal_posterior_precision",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "Prior variance 25 contributes precision 1/25 and 4 observations of variance 2 contribute precision 2, totaling 51/25.",
+    "expr": "1/25+4/2",
+    "exact": "51/25"
+  },
+  {
+    "id": "bayesian_normal_shrinkage_gap",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "The posterior mean 24/13 is pulled from sample mean 2 toward prior mean 0 by 2/13.",
+    "expr": "24/13-2",
+    "exact": "-2/13"
+  },
+  {
+    "id": "bayesian_normal_sequential_precision",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "Sequential normal updates add precisions: prior 1/4, then batches contributing 2 and 5, for total precision 29/4.",
+    "expr": "1/4+2/1+5/1",
+    "exact": "29/4"
+  },
+  {
+    "id": "bayesian_bayes_factor_likelihood_ratio",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec12.pdf",
+    "reference": "MIT 18.05 Class 12, Bayesian Updating: Probabilistic Prediction; Odds",
+    "reason": "A Bayes factor is the likelihood ratio; sensitivity 9/10 over false-positive rate 1/20 gives 18.",
+    "expr": "(9/10)/(1/20)",
+    "exact": "18"
+  },
+  {
+    "id": "bayesian_posterior_odds_update",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec12.pdf",
+    "reference": "MIT 18.05 Class 12, Bayesian Updating: Probabilistic Prediction; Odds",
+    "reason": "Posterior odds equal Bayes factor times prior odds: 18 times 1/99 is 2/11.",
+    "expr": "18*(1/99)",
+    "exact": "2/11"
+  },
+  {
+    "id": "bayesian_probability_from_posterior_odds",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec12.pdf",
+    "reference": "MIT 18.05 Class 12, Bayesian Updating: Probabilistic Prediction; Odds",
+    "reason": "Odds of 2/11 convert to probability odds/(1+odds)=2/13.",
+    "expr": "(2/11)/(1+2/11)",
+    "exact": "2/13"
+  },
+  {
+    "id": "bayesian_marginal_likelihood_mixture",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/7b474952dc9467109cdbcc132499bb4f_MIT18_443S15_LEC8.pdf",
+    "reference": "MIT 18.443 Lecture 8, Bayesian Approach to Parameter Estimation",
+    "reason": "Marginal likelihood averages model likelihoods over prior model probabilities: 1/4+1/6=5/12.",
+    "expr": "(1/3)*(3/4)+(2/3)*(1/4)",
+    "exact": "5/12"
+  },
+  {
+    "id": "bayesian_model_posterior_probability",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/7b474952dc9467109cdbcc132499bb4f_MIT18_443S15_LEC8.pdf",
+    "reference": "MIT 18.443 Lecture 8, Bayesian Approach to Parameter Estimation",
+    "reason": "The first model's Bayes numerator 1/4 divided by marginal likelihood 5/12 gives posterior probability 3/5.",
+    "expr": "((1/3)*(3/4))/((1/3)*(3/4)+(2/3)*(1/4))",
+    "exact": "3/5"
+  },
+  {
+    "id": "bayesian_uniform_prior_marginal_sequence",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/7b474952dc9467109cdbcc132499bb4f_MIT18_443S15_LEC8.pdf",
+    "reference": "MIT 18.443 Lecture 8, Bayesian Approach to Parameter Estimation",
+    "reason": "For a specific 3-success/1-failure sequence under a uniform prior, marginal likelihood is B(4,2)=1/20.",
+    "expr": "integrate(x^3*(1-x), x, 0, 1)",
+    "exact": "1/20",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "bayesian_factor_uniform_vs_fair",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec12.pdf",
+    "reference": "MIT 18.05 Class 12, Bayesian Updating: Probabilistic Prediction; Odds",
+    "reason": "The uniform-prior marginal 1/20 divided by the fair-coin likelihood (1/2)^4=1/16 gives Bayes factor 4/5 for the uniform model.",
+    "expr": "(integrate(x^3*(1-x), x, 0, 1))/(1/16)",
+    "exact": "4/5",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "bayesian_log_bayes_factor",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec12.pdf",
+    "reference": "MIT 18.05 Class 12, Bayesian Updating: Probabilistic Prediction; Odds",
+    "reason": "The natural log Bayes factor for a factor of 18 is log(18); log-evidence differences add across independent data.",
+    "expr": "numeric(log(18), digits: 16)",
+    "approx": 2.890371757896165,
+    "atol": 1e-14
+  },
+  {
+    "id": "bayesian_prior_odds_from_probability",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec12.pdf",
+    "reference": "MIT 18.05 Class 12, Bayesian Updating: Probabilistic Prediction; Odds",
+    "reason": "Prior probability 1/20 corresponds to prior odds p/(1-p)=1/19.",
+    "expr": "(1/20)/(1-1/20)",
+    "exact": "1/19"
+  },
+  {
+    "id": "bayesian_predictive_next_success",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec12.pdf",
+    "reference": "MIT 18.05 Class 12, Bayesian Updating: Probabilistic Prediction; Odds",
+    "reason": "The posterior predictive success probability equals the Beta(11,6) posterior mean, 11/17.",
+    "expr": "11/(11+6)",
+    "exact": "11/17"
+  },
+  {
+    "id": "bayesian_predictive_next_failure",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec12.pdf",
+    "reference": "MIT 18.05 Class 12, Bayesian Updating: Probabilistic Prediction; Odds",
+    "reason": "The predictive failure probability is the complement, equal to the Beta(11,6) parameter share 6/17.",
+    "expr": "6/(11+6)",
+    "exact": "6/17"
+  },
+  {
+    "id": "bayesian_predictive_two_successes",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec12.pdf",
+    "reference": "MIT 18.05 Class 12, Bayesian Updating: Probabilistic Prediction; Odds",
+    "reason": "From Beta(8,4), sequential predictive probabilities for two successes are 8/12 then 9/13, whose product is 6/13.",
+    "expr": "(8/12)*(9/13)",
+    "exact": "6/13"
+  },
+  {
+    "id": "bayesian_predictive_success_then_failure",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec12.pdf",
+    "reference": "MIT 18.05 Class 12, Bayesian Updating: Probabilistic Prediction; Odds",
+    "reason": "From Beta(8,4), success then failure has predictive probability (8/12)(4/13)=8/39.",
+    "expr": "(8/12)*(4/13)",
+    "exact": "8/39"
+  },
+  {
+    "id": "bayesian_prior_predictive_count_uniform",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec12.pdf",
+    "reference": "MIT 18.05 Class 12, Bayesian Updating: Probabilistic Prediction; Odds",
+    "reason": "Under a uniform prior, exactly 2 successes in 4 trials has probability C(4,2)B(3,3)=6/30=1/5, as for every count 0 through 4.",
+    "expr": "6*integrate(x^2*(1-x)^2, x, 0, 1)",
+    "exact": "1/5",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "bayesian_beta_binomial_predictive_count",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec12.pdf",
+    "reference": "MIT 18.05 Class 12, Bayesian Updating: Probabilistic Prediction; Odds",
+    "reason": "With Beta(2,2) prior, exactly 2 successes in 3 trials is C(3,2)B(4,3)/B(2,2)=3*(1/60)/(1/6)=3/10.",
+    "expr": "3*(integrate(x^3*(1-x)^2, x, 0, 1))/(integrate(x*(1-x), x, 0, 1))",
+    "exact": "3/10",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "bayesian_normal_predictive_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "A new normal observation has predictive mean equal to the posterior mean of the unknown mean, 24/13.",
+    "expr": "((1/4)*0+3*2)/((1/4)+3)",
+    "exact": "24/13"
+  },
+  {
+    "id": "bayesian_normal_predictive_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate Priors: Beta and Normal",
+    "reason": "Predictive variance adds observation variance 1 and posterior variance 4/13, giving 17/13.",
+    "expr": "1+4/13",
+    "exact": "17/13"
+  },
+  {
+    "id": "bayesian_gamma_poisson_predictive_zero",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/7b474952dc9467109cdbcc132499bb4f_MIT18_443S15_LEC8.pdf",
+    "reference": "MIT 18.443 Lecture 8, Bayesian Approach to Parameter Estimation",
+    "reason": "For a Gamma(shape 5, rate 2) posterior on a Poisson rate, P(next count 0)=(rate/(rate+1))^shape=(2/3)^5=32/243.",
+    "expr": "(2/(2+1))^5",
+    "exact": "32/243"
+  }
+]

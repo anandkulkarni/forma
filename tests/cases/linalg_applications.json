@@ -1,0 +1,323 @@
+[
+  {
+    "id": "least_squares_normal_matrix_entry",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/198bde3a6536b62989b6cc09495575c1_MIT18_06SCF11_Ses2.3sum.pdf",
+    "reference": "MIT 18.06SC Lecture 16, normal equations",
+    "reason": "For design rows (1,t), t=1,2,3, the (1,2) entry of A^T A is 1+2+3=6.",
+    "expr": "(transpose([[1,1],[1,2],[1,3]])*[[1,1],[1,2],[1,3]])[1,2]",
+    "exact": "6"
+  },
+  {
+    "id": "least_squares_normal_rhs_entry",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/198bde3a6536b62989b6cc09495575c1_MIT18_06SCF11_Ses2.3sum.pdf",
+    "reference": "MIT 18.06SC Lecture 16, normal equations",
+    "reason": "With b=(1,2,2), the second entry of A^T b is 1*1+2*2+3*2=11.",
+    "expr": "(transpose([[1,1],[1,2],[1,3]])*[1,2,2])[2]",
+    "exact": "11"
+  },
+  {
+    "id": "least_squares_intercept_value",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/198bde3a6536b62989b6cc09495575c1_MIT18_06SCF11_Ses2.3sum.pdf",
+    "reference": "MIT 18.06SC Lecture 16, least squares line",
+    "reason": "Solving 3C+6D=5 and 6C+14D=11 gives D=1/2 and intercept C=2/3.",
+    "expr": "linearSolve([[3,6],[6,14]],[5,11]).solution[1]",
+    "exact": "2/3"
+  },
+  {
+    "id": "least_squares_slope_value",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/198bde3a6536b62989b6cc09495575c1_MIT18_06SCF11_Ses2.3sum.pdf",
+    "reference": "MIT 18.06SC Lecture 16, least squares line",
+    "reason": "Doubling 3C+6D=5 and subtracting from 6C+14D=11 gives 2D=1, so the slope is 1/2.",
+    "expr": "linearSolve([[3,6],[6,14]],[5,11]).solution[2]",
+    "exact": "1/2"
+  },
+  {
+    "id": "least_squares_fitted_second_value",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/198bde3a6536b62989b6cc09495575c1_MIT18_06SCF11_Ses2.3sum.pdf",
+    "reference": "MIT 18.06SC Lecture 16, projection p=Ax",
+    "reason": "The fitted line 2/3+t/2 at t=2 gives 2/3+1=5/3.",
+    "expr": "([[1,1],[1,2],[1,3]]*[2/3,1/2])[2]",
+    "exact": "5/3"
+  },
+  {
+    "id": "least_squares_through_origin_slope",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/198bde3a6536b62989b6cc09495575c1_MIT18_06SCF11_Ses2.3sum.pdf",
+    "reference": "MIT 18.06SC Lecture 15-16, projection onto a line",
+    "reason": "For a=(1,2,3), b=(2,3,5), the slope is (a.b)/(a.a)=(2+6+15)/(1+4+9)=23/14.",
+    "expr": "dot([1,2,3],[2,3,5])/dot([1,2,3],[1,2,3])",
+    "exact": "23/14"
+  },
+  {
+    "id": "least_squares_residual_orthogonality",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/00e9c8f0eafedeab21a3d079a17ed3d8_MIT18_06SCF11_Ses2.2sum.pdf",
+    "reference": "MIT 18.06SC Lecture 15, residual perpendicular to column space",
+    "reason": "Residuals for slope 23/14 are (5/14,-2/7,1/14); dotting with (1,2,3) gives 5/14-8/14+3/14=0.",
+    "expr": "dot([1,2,3],[5/14,-2/7,1/14])",
+    "exact": "0"
+  },
+  {
+    "id": "markov_one_step_first_state",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-436j-fundamentals-of-probability-fall-2018/lecture-notes/MIT6_436JF18_lec21.pdf",
+    "reference": "MIT 6.436J Lecture 21, transition matrix",
+    "reason": "Column-stochastic P applied to (1,0) gives first component 4/5.",
+    "expr": "([[4/5,3/10],[1/5,7/10]]*[1,0])[1]",
+    "exact": "4/5"
+  },
+  {
+    "id": "markov_two_step_first_state",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-436j-fundamentals-of-probability-fall-2018/lecture-notes/MIT6_436JF18_lec21.pdf",
+    "reference": "MIT 6.436J Lecture 21, powers of P",
+    "reason": "After one step the distribution is (4/5,1/5); the next first component is (4/5)(4/5)+(3/10)(1/5)=7/10.",
+    "expr": "([[4/5,3/10],[1/5,7/10]]*([[4/5,3/10],[1/5,7/10]]*[1,0]))[1]",
+    "exact": "7/10"
+  },
+  {
+    "id": "markov_stationary_first_state",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-436j-fundamentals-of-probability-fall-2018/lecture-notes/MIT6_436JF18_lec21.pdf",
+    "reference": "MIT 6.436J Lecture 21, stationary distribution",
+    "reason": "Stationarity gives pi1/5=3*pi2/10 with pi1+pi2=1, hence pi1=3/5.",
+    "expr": "linearSolve([[1/5,-3/10],[1,1]],[0,1]).solution[1]",
+    "exact": "3/5"
+  },
+  {
+    "id": "markov_stationary_second_state",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-436j-fundamentals-of-probability-fall-2018/lecture-notes/MIT6_436JF18_lec21.pdf",
+    "reference": "MIT 6.436J Lecture 21, stationary distribution",
+    "reason": "The stationary first component is 3/5, so normalization gives pi2=2/5.",
+    "expr": "linearSolve([[1/5,-3/10],[1,1]],[0,1]).solution[2]",
+    "exact": "2/5"
+  },
+  {
+    "id": "markov_stationary_fixed_point_check",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-436j-fundamentals-of-probability-fall-2018/lecture-notes/MIT6_436JF18_lec21.pdf",
+    "reference": "MIT 6.436J Lecture 21, stationary distribution",
+    "reason": "Applying P to (3/5,2/5): first component (4/5)(3/5)+(3/10)(2/5)=12/25+3/25=3/5, unchanged.",
+    "expr": "([[4/5,3/10],[1/5,7/10]]*[3/5,2/5])[1]",
+    "exact": "3/5"
+  },
+  {
+    "id": "leslie_newborns_next_generation",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.1, matrix multiplication (Leslie first row fertility)",
+    "reason": "Newborns next period: 2*60+3*30=210.",
+    "expr": "([[0,2,3],[1/2,0,0],[0,1/3,0]]*[120,60,30])[1]",
+    "exact": "210"
+  },
+  {
+    "id": "leslie_adults_next_generation",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.1, matrix multiplication (Leslie survival subdiagonal)",
+    "reason": "One third of 60 juveniles survive to adults: 20.",
+    "expr": "([[0,2,3],[1/2,0,0],[0,1/3,0]]*[120,60,30])[3]",
+    "exact": "20"
+  },
+  {
+    "id": "leslie_total_population_next",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.1, matrix multiplication",
+    "reason": "Next population (210,60,20) totals 290.",
+    "expr": "([[0,2,3],[1/2,0,0],[0,1/3,0]]*[120,60,30])[1]+([[0,2,3],[1/2,0,0],[0,1/3,0]]*[120,60,30])[2]+([[0,2,3],[1/2,0,0],[0,1/3,0]]*[120,60,30])[3]",
+    "exact": "290"
+  },
+  {
+    "id": "leslie_newborns_second_generation",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.1, matrix powers",
+    "reason": "Applying L twice, newborns are 2*60+3*20=180.",
+    "expr": "([[0,2,3],[1/2,0,0],[0,1/3,0]]*([[0,2,3],[1/2,0,0],[0,1/3,0]]*[120,60,30]))[1]",
+    "exact": "180"
+  },
+  {
+    "id": "leslie_growth_ratio_second_step",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.1, matrix powers",
+    "reason": "Second-step population is (180,105,20): newborns 2*60+3*20, juveniles half of 210, adults a third of 60. Total 305 over previous total 290 gives 61/58.",
+    "expr": "(([[0,2,3],[1/2,0,0],[0,1/3,0]]*([[0,2,3],[1/2,0,0],[0,1/3,0]]*[120,60,30]))[1]+([[0,2,3],[1/2,0,0],[0,1/3,0]]*([[0,2,3],[1/2,0,0],[0,1/3,0]]*[120,60,30]))[2]+([[0,2,3],[1/2,0,0],[0,1/3,0]]*([[0,2,3],[1/2,0,0],[0,1/3,0]]*[120,60,30]))[3])/290",
+    "exact": "61/58"
+  },
+  {
+    "id": "leontief_gross_output_first_sector",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.2, solving Ax=b (Leontief (I-A)x=d)",
+    "reason": "(I-A)x=(100,50) with determinant 3/5 gives x1=(90+15)/(3/5)=175.",
+    "expr": "linearSolve([[4/5,-3/10],[-2/5,9/10]],[100,50]).solution[1]",
+    "exact": "175"
+  },
+  {
+    "id": "leontief_gross_output_second_sector",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.2, solving Ax=b (Leontief (I-A)x=d)",
+    "reason": "Cramer: x2=(40+40)/(3/5)=400/3.",
+    "expr": "linearSolve([[4/5,-3/10],[-2/5,9/10]],[100,50]).solution[2]",
+    "exact": "400/3"
+  },
+  {
+    "id": "leontief_inverse_first_entry",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.2, inverse via solving (Leontief inverse)",
+    "reason": "First column of (I-A)^-1 solves (I-A)x=(1,0): x1=(9/10)/(3/5)=3/2.",
+    "expr": "linearSolve([[4/5,-3/10],[-2/5,9/10]],[1,0]).solution[1]",
+    "exact": "3/2"
+  },
+  {
+    "id": "leontief_multiplier_first_sector",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.2, inverse via solving (output multiplier)",
+    "reason": "Inverse first column is (3/2,2/3), so the sector-1 output multiplier is 3/2+2/3=13/6.",
+    "expr": "linearSolve([[4/5,-3/10],[-2/5,9/10]],[1,0]).solution[1]+linearSolve([[4/5,-3/10],[-2/5,9/10]],[1,0]).solution[2]",
+    "exact": "13/6"
+  },
+  {
+    "id": "leontief_multiplier_second_sector",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.2, inverse via solving (output multiplier)",
+    "reason": "Inverse second column is (1/2,4/3), summing to the multiplier 11/6.",
+    "expr": "linearSolve([[4/5,-3/10],[-2/5,9/10]],[0,1]).solution[1]+linearSolve([[4/5,-3/10],[-2/5,9/10]],[0,1]).solution[2]",
+    "exact": "11/6"
+  },
+  {
+    "id": "leontief_intermediate_demand_first",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.1, matrix multiplication (intermediate demand Ax)",
+    "reason": "With x=(175,400/3), intermediate demand for good 1 is 175/5+(3/10)(400/3)=35+40=75.",
+    "expr": "([[1/5,3/10],[2/5,1/10]]*[175,400/3])[1]",
+    "exact": "75"
+  },
+  {
+    "id": "network_node_balance_first",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.1, matrix multiplication (incidence times flow)",
+    "reason": "Node 1 net outflow with flows (7,3,4) and incidence row (1,1,0) is 7+3=10.",
+    "expr": "dot([1,1,0],[7,3,4])",
+    "exact": "10"
+  },
+  {
+    "id": "network_node_balance_second",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.1, matrix multiplication (incidence times flow)",
+    "reason": "Node 2 row (-1,0,1) dotted with flows (7,3,4) gives -7+4=-3, a net inflow of 3.",
+    "expr": "dot([-1,0,1],[7,3,4])",
+    "exact": "-3"
+  },
+  {
+    "id": "network_unknown_flow_solve",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.2, solving Ax=b (flow equations)",
+    "reason": "Flows satisfying f1+f2=10 and f1-f3=3 with f2=3 give f1=7 from the first equation.",
+    "expr": "linearSolve([[1,1,0],[1,0,-1],[0,1,0]],[10,3,3]).solution[1]",
+    "exact": "7"
+  },
+  {
+    "id": "pca_covariance_offdiagonal_entry",
+    "source": "https://jeremy9959.net/published_notes/notes/PCA.html",
+    "reference": "PCA notes, covariance matrix definition",
+    "reason": "Centered data columns dot to 2-2+3=3; sample covariance divides by n-1=2, giving 3/2.",
+    "expr": "(transpose([[2,1],[-1,2],[-1,-3]])*[[2,1],[-1,2],[-1,-3]])[1,2]/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "pca_covariance_second_variance",
+    "source": "https://jeremy9959.net/published_notes/notes/PCA.html",
+    "reference": "PCA notes, covariance matrix definition",
+    "reason": "Second column squared norm is 1+4+9=14; divided by 2 gives variance 7.",
+    "expr": "(transpose([[2,1],[-1,2],[-1,-3]])*[[2,1],[-1,2],[-1,-3]])[2,2]/2",
+    "exact": "7"
+  },
+  {
+    "id": "pca_first_component_variance",
+    "source": "https://jeremy9959.net/published_notes/notes/PCA.html",
+    "reference": "PCA notes, eigenvalues of covariance matrix",
+    "reason": "Covariance [[3,3/2],[3/2,7]] has trace 10 and determinant 75/4, so eigenvalues are (10+5)/2=15/2 and 5/2; PC1 variance is 15/2.",
+    "expr": "15/2",
+    "exact": "15/2"
+  },
+  {
+    "id": "pca_variance_explained_ratio",
+    "source": "https://jeremy9959.net/published_notes/notes/PCA.html",
+    "reference": "PCA notes, variance along principal components",
+    "reason": "PC1 variance 15/2 out of total variance 10 explains (15/2)/10=3/4.",
+    "expr": "(15/2)/10",
+    "exact": "3/4"
+  },
+  {
+    "id": "pca_first_score_value",
+    "source": "https://jeremy9959.net/published_notes/notes/PCA.html",
+    "reference": "PCA notes, scores as projections onto unit direction",
+    "reason": "PC1 unit direction is (1,3)/sqrt(10); score of point (2,1) is (2+3)/sqrt(10)=5/sqrt(10).",
+    "expr": "numeric(5/sqrt(10), digits: 16)",
+    "approx": 1.58113883008419,
+    "atol": 1e-14
+  },
+  {
+    "id": "gram_schmidt_second_first_component",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/00e9c8f0eafedeab21a3d079a17ed3d8_MIT18_06SCF11_Ses2.2sum.pdf",
+    "reference": "MIT 18.06SC Lecture 15, Gram-Schmidt via projections",
+    "reason": "v2=(1,0,1) minus projection (1/2)(1,1,0) gives u2=(1/2,-1/2,1); first component 1/2.",
+    "expr": "1-(1/2)*1",
+    "exact": "1/2"
+  },
+  {
+    "id": "gram_schmidt_second_norm_squared",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/00e9c8f0eafedeab21a3d079a17ed3d8_MIT18_06SCF11_Ses2.2sum.pdf",
+    "reference": "MIT 18.06SC Lecture 15, orthogonal vectors",
+    "reason": "u2=(1/2,-1/2,1) has squared norm 1/4+1/4+1=3/2.",
+    "expr": "dot([1/2,-1/2,1],[1/2,-1/2,1])",
+    "exact": "3/2"
+  },
+  {
+    "id": "gram_schmidt_third_component_value",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/00e9c8f0eafedeab21a3d079a17ed3d8_MIT18_06SCF11_Ses2.2sum.pdf",
+    "reference": "MIT 18.06SC Lecture 15, Gram-Schmidt via projections",
+    "reason": "Removing projections of (0,1,1) on (1,1,0) and u2 leaves (-2/3,2/3,2/3); third component 2/3.",
+    "expr": "1-1/3",
+    "exact": "2/3"
+  },
+  {
+    "id": "gram_schmidt_third_norm_squared",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/00e9c8f0eafedeab21a3d079a17ed3d8_MIT18_06SCF11_Ses2.2sum.pdf",
+    "reference": "MIT 18.06SC Lecture 15, orthogonal vectors",
+    "reason": "u3=(-2/3,2/3,2/3) has squared norm 3*(4/9)=4/3.",
+    "expr": "dot([-2/3,2/3,2/3],[-2/3,2/3,2/3])",
+    "exact": "4/3"
+  },
+  {
+    "id": "projection_onto_three_four_first",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/00e9c8f0eafedeab21a3d079a17ed3d8_MIT18_06SCF11_Ses2.2sum.pdf",
+    "reference": "MIT 18.06SC Lecture 15, projection onto a line",
+    "reason": "Projection of (1,2) onto (3,4): coefficient 11/25, first component 33/25.",
+    "expr": "(dot([3,4],[1,2])/dot([3,4],[3,4]))*3",
+    "exact": "33/25"
+  },
+  {
+    "id": "projection_matrix_offdiagonal_entry",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/00e9c8f0eafedeab21a3d079a17ed3d8_MIT18_06SCF11_Ses2.2sum.pdf",
+    "reference": "MIT 18.06SC Lecture 15, projection matrix aa^T/a^Ta",
+    "reason": "For a=(3,4), P=aa^T/25 has (1,2) entry 12/25.",
+    "expr": "3*4/25",
+    "exact": "12/25"
+  },
+  {
+    "id": "reflection_householder_first_component",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/00e9c8f0eafedeab21a3d079a17ed3d8_MIT18_06SCF11_Ses2.2sum.pdf",
+    "reference": "MIT 18.06SC Lecture 15, projections (reflection I-2uu^T)",
+    "reason": "Reflecting (1,0) across the line spanned by unit u=(3/5,4/5): first component 1-2*(3/5)*(3/5)=7/25.",
+    "expr": "1-2*(3/5)*(3/5)",
+    "exact": "7/25"
+  },
+  {
+    "id": "reflection_householder_second_component",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/00e9c8f0eafedeab21a3d079a17ed3d8_MIT18_06SCF11_Ses2.2sum.pdf",
+    "reference": "MIT 18.06SC Lecture 15, projections (reflection I-2uu^T)",
+    "reason": "Second component of the reflection of (1,0) is 0-2*(4/5)*(3/5)=-24/25.",
+    "expr": "0-2*(4/5)*(3/5)",
+    "exact": "-24/25"
+  },
+  {
+    "id": "reflection_across_diagonal_swap",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/6bb3f3f77fca6f30b92bd804276ffb26_matrices_algebra.pdf",
+    "reference": "MIT 18.02 Notes M.1, matrix multiplication (reflection matrix)",
+    "reason": "Reflection across y=x swaps coordinates, sending (3,7) to first component 7.",
+    "expr": "([[0,1],[1,0]]*[3,7])[1]",
+    "exact": "7"
+  }
+]

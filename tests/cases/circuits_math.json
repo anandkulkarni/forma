@@ -1,0 +1,329 @@
+[
+  {
+    "id": "circuit_nodal_two_node_first_voltage",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 2, Basic circuit analysis method",
+    "reason": "Scaled KCL equations are 3v1-v2=10 and -v1+2v2=0. Solving gives v1=4 V.",
+    "expr": "linearSolve([[3,-1],[-1,2]],[10,0]).solution[1]",
+    "exact": "4"
+  },
+  {
+    "id": "circuit_nodal_two_node_second_voltage",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 2, Basic circuit analysis method",
+    "reason": "From -v1+2v2=0 and v1=4 V, the second node voltage is v2=2 V.",
+    "expr": "linearSolve([[3,-1],[-1,2]],[10,0]).solution[2]",
+    "exact": "2"
+  },
+  {
+    "id": "circuit_supernode_first_voltage",
+    "source": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/6368191df1e351ef3d3677ee0312fefc_06_dep_source1.pdf",
+    "reference": "MIT 6.071 dependent sources, nodal equations (1.5)-(1.6)",
+    "reason": "A supernode gives 2v1+v2=12 together with the source constraint v1-v2=3, so v1=5 V.",
+    "expr": "linearSolve([[2,1],[1,-1]],[12,3]).solution[1]",
+    "exact": "5"
+  },
+  {
+    "id": "circuit_supernode_second_voltage",
+    "source": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/6368191df1e351ef3d3677ee0312fefc_06_dep_source1.pdf",
+    "reference": "MIT 6.071 dependent sources, nodal equations (1.5)-(1.6)",
+    "reason": "The constraint v1-v2=3 with v1=5 V gives v2=2 V.",
+    "expr": "linearSolve([[2,1],[1,-1]],[12,3]).solution[2]",
+    "exact": "2"
+  },
+  {
+    "id": "circuit_mesh_two_loop_first_current",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 2, Basic circuit analysis method",
+    "reason": "Mesh KVL equations 5i1-2i2=12 and -2i1+4i2=6 have determinant 16; Cramer numerator 60 gives i1=15/4 A.",
+    "expr": "linearSolve([[5,-2],[-2,4]],[12,6]).solution[1]",
+    "exact": "15/4"
+  },
+  {
+    "id": "circuit_mesh_two_loop_second_current",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 2, Basic circuit analysis method",
+    "reason": "For the same mesh system, Cramer numerator 54 over determinant 16 gives i2=27/8 A.",
+    "expr": "linearSolve([[5,-2],[-2,4]],[12,6]).solution[2]",
+    "exact": "27/8"
+  },
+  {
+    "id": "circuit_mesh_three_loop_middle_current",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 2, Basic circuit analysis method",
+    "reason": "Three coupled meshes satisfy the tridiagonal KVL system shown; symmetry and elimination give middle mesh current 6/7 A.",
+    "expr": "linearSolve([[4,-1,0],[-1,4,-1],[0,-1,4]],[12,0,0]).solution[2]",
+    "exact": "6/7"
+  },
+  {
+    "id": "circuit_mesh_shared_resistor_current",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 2, Basic circuit analysis method",
+    "reason": "The shared branch carries i1-i2. The mesh currents are 45/14 A and 6/7 A, whose difference is 33/14 A.",
+    "expr": "linearSolve([[4,-1,0],[-1,4,-1],[0,-1,4]],[12,0,0]).solution[1]-linearSolve([[4,-1,0],[-1,4,-1],[0,-1,4]],[12,0,0]).solution[2]",
+    "exact": "33/14"
+  },
+  {
+    "id": "circuit_thevenin_voltage_divider",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 3, Superposition, Thevenin and Norton",
+    "reason": "Open-circuit voltage is the divider value 24*6/(2+6)=18 V.",
+    "expr": "24*6/(2+6)",
+    "exact": "18"
+  },
+  {
+    "id": "circuit_thevenin_resistance_parallel",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 3, Superposition, Thevenin and Norton",
+    "reason": "Deactivating the source puts 2 ohm and 6 ohm in parallel: 2*6/(2+6)=3/2 ohm.",
+    "expr": "2*6/(2+6)",
+    "exact": "3/2"
+  },
+  {
+    "id": "circuit_norton_current_from_thevenin",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 3, Superposition, Thevenin and Norton",
+    "reason": "Norton current is Vth/Rth=18/(3/2)=12 A.",
+    "expr": "18/(3/2)",
+    "exact": "12"
+  },
+  {
+    "id": "circuit_thevenin_loaded_voltage",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 3, Superposition, Thevenin and Norton",
+    "reason": "With RL=9/2 ohm, load voltage is 18*(9/2)/(3/2+9/2)=27/2 V.",
+    "expr": "18*(9/2)/((3/2)+(9/2))",
+    "exact": "27/2"
+  },
+  {
+    "id": "circuit_maximum_power_transfer",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 3, Superposition, Thevenin and Norton",
+    "reason": "Maximum load power is Vth^2/(4Rth)=18^2/(4*(3/2))=54 W.",
+    "expr": "18^2/(4*(3/2))",
+    "exact": "54"
+  },
+  {
+    "id": "circuit_matched_load_efficiency",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 3, Superposition, Thevenin and Norton",
+    "reason": "At RL=Rth the load and Thevenin resistance dissipate equal power, so efficiency is 1/2.",
+    "expr": "(3/2)/((3/2)+(3/2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "circuit_source_transformation_current",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 3, Superposition, Thevenin and Norton",
+    "reason": "A 15 V source in series with 5 ohm transforms to a parallel current source of 15/5=3 A.",
+    "expr": "15/5",
+    "exact": "3"
+  },
+  {
+    "id": "circuit_dependent_source_thevenin_resistance",
+    "source": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/6368191df1e351ef3d3677ee0312fefc_06_dep_source1.pdf",
+    "reference": "MIT 6.071 dependent sources, Thevenin resistance as Voc/Isc",
+    "reason": "With a dependent source, Rth=Voc/Isc. Here 20 V divided by 4 A gives 5 ohm.",
+    "expr": "20/4",
+    "exact": "5"
+  },
+  {
+    "id": "circuit_resonant_angular_frequency_deep",
+    "source": "https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits",
+    "reference": "OpenStax College Physics 2e 23.12, Equation 23.72",
+    "reason": "omega0=1/sqrt(LC)=1/sqrt((9/100)(1/90000))=1000 rad/s.",
+    "expr": "1/sqrt((9/100)*(1/90000))",
+    "exact": "1000"
+  },
+  {
+    "id": "circuit_characteristic_impedance_lc",
+    "source": "https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits",
+    "reference": "OpenStax College Physics 2e 23.12, resonance XL=XC (23.70)",
+    "reason": "At resonance sqrt(L/C)=sqrt((9/100)/(1/90000))=90 ohm.",
+    "expr": "sqrt((9/100)/(1/90000))",
+    "exact": "90"
+  },
+  {
+    "id": "circuit_series_resonance_quality_deep",
+    "source": "https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits",
+    "reference": "OpenStax College Physics 2e 23.12, resonance and impedance (23.66)",
+    "reason": "Series Q is characteristic impedance over resistance, 90/15=6.",
+    "expr": "90/15",
+    "exact": "6"
+  },
+  {
+    "id": "circuit_resonance_bandwidth_hertz_deep",
+    "source": "https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits",
+    "reference": "OpenStax College Physics 2e 23.12, resonance discussion",
+    "reason": "Angular bandwidth omega0/Q=500/3 rad/s; dividing by 2pi gives hertz, rounded to 15 decimals with 1e-12 tolerance for magnitude.",
+    "expr": "numeric((500/3)/(2*pi), digits: 16)",
+    "approx": 26.52582384864922,
+    "atol": 1e-12
+  },
+  {
+    "id": "circuit_resonance_capacitor_voltage_magnification",
+    "source": "https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits",
+    "reference": "OpenStax College Physics 2e 23.12, Equations 23.63-23.66",
+    "reason": "At series resonance capacitor voltage magnitude is Q times source voltage: 6*3=18 V.",
+    "expr": "6*3",
+    "exact": "18"
+  },
+  {
+    "id": "circuit_parallel_resonance_quality",
+    "source": "https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits",
+    "reference": "OpenStax College Physics 2e 23.12, resonance XL=XC (23.70)",
+    "reason": "For a parallel tank Q=R/sqrt(L/C)=720/90=8.",
+    "expr": "720/90",
+    "exact": "8"
+  },
+  {
+    "id": "circuit_resonance_upper_half_power_frequency",
+    "source": "https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits",
+    "reference": "OpenStax College Physics 2e 23.12, Equations 23.66 and 23.69",
+    "reason": "Upper half-power angular frequency is omega0(1/(2Q)+sqrt(1+1/(4Q^2))) with omega0=1000 and Q=6; rounded value uses 1e-12 tolerance.",
+    "expr": "numeric(1000*(1/12+sqrt(145)/12), digits: 16)",
+    "approx": 1086.7995482326912,
+    "atol": 1e-12
+  },
+  {
+    "id": "circuit_resonance_damping_ratio",
+    "source": "https://openstax.org/books/college-physics-2e/pages/23-12-rlc-series-ac-circuits",
+    "reference": "OpenStax College Physics 2e 23.12, resonance discussion",
+    "reason": "Damping ratio zeta=1/(2Q)=1/12 for Q=6.",
+    "expr": "1/(2*6)",
+    "exact": "1/12"
+  },
+  {
+    "id": "circuit_rc_lowpass_cutoff_angular",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 18, Filters",
+    "reason": "RC cutoff angular frequency is 1/(RC)=1/(1000/500000)=500 rad/s.",
+    "expr": "1/(1000*(1/500000))",
+    "exact": "500"
+  },
+  {
+    "id": "circuit_rc_lowpass_cutoff_hertz",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 18, Filters",
+    "reason": "Cutoff in hertz is 500/(2pi)=250/pi Hz, rounded to 15 decimals with 1e-12 tolerance for magnitude.",
+    "expr": "numeric(250/pi, digits: 16)",
+    "approx": 79.57747154594767,
+    "atol": 1e-12
+  },
+  {
+    "id": "circuit_rc_lowpass_magnitude_at_cutoff",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 18, Filters",
+    "reason": "First-order low-pass magnitude 1/sqrt(1+(f/fc)^2) at f=fc is 1/sqrt(2), rounded to 15 decimals.",
+    "expr": "numeric(1/sqrt(2), digits: 16)",
+    "approx": 0.707106781186548,
+    "atol": 1e-14
+  },
+  {
+    "id": "circuit_rc_lowpass_magnitude_decade_above",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 18, Filters",
+    "reason": "At ten times cutoff, magnitude is 1/sqrt(1+10^2)=1/sqrt(101), rounded to 15 decimals.",
+    "expr": "numeric(1/sqrt(101), digits: 16)",
+    "approx": 0.099503719020999,
+    "atol": 1e-14
+  },
+  {
+    "id": "circuit_rc_highpass_magnitude_decade_below",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 18, Filters",
+    "reason": "High-pass magnitude (f/fc)/sqrt(1+(f/fc)^2) at f/fc=1/10 simplifies to 1/sqrt(101), rounded to 15 decimals.",
+    "expr": "numeric((1/10)/sqrt(1+(1/10)^2), digits: 16)",
+    "approx": 0.099503719020999,
+    "atol": 1e-14
+  },
+  {
+    "id": "circuit_rc_lowpass_phase_at_cutoff",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 18, Filters",
+    "reason": "Low-pass phase -atan(f/fc) at cutoff is -pi/4 rad, rounded to 15 decimals.",
+    "expr": "numeric(-atan(1), digits: 16)",
+    "approx": -0.785398163397448,
+    "atol": 1e-14
+  },
+  {
+    "id": "circuit_rl_highpass_cutoff_angular",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 18, Filters",
+    "reason": "RL cutoff angular frequency is R/L=500/(1/2)=1000 rad/s.",
+    "expr": "500/(1/2)",
+    "exact": "1000"
+  },
+  {
+    "id": "circuit_sallen_key_quality_from_gain",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 18, Filters",
+    "reason": "Equal-component Sallen-Key Q=1/(3-K); gain K=3/2 gives Q=2/3.",
+    "expr": "1/(3-3/2)",
+    "exact": "2/3"
+  },
+  {
+    "id": "circuit_opamp_inverting_gain",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 20, Operational amplifier circuits",
+    "reason": "Inverting gain is -Rf/Rin=-47/10 for 47 kohm feedback and 10 kohm input.",
+    "expr": "-47/10",
+    "exact": "-47/10"
+  },
+  {
+    "id": "circuit_opamp_inverting_output",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 20, Operational amplifier circuits",
+    "reason": "Gain -47/10 times a 1/2 V input gives -47/20 V, within ordinary rails.",
+    "expr": "(-47/10)*(1/2)",
+    "exact": "-47/20"
+  },
+  {
+    "id": "circuit_opamp_noninverting_gain",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 20, Operational amplifier circuits",
+    "reason": "Non-inverting gain is 1+Rf/R1=1+90/10=10.",
+    "expr": "1+90/10",
+    "exact": "10"
+  },
+  {
+    "id": "circuit_opamp_summing_output",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 20, Operational amplifier circuits",
+    "reason": "Summing output is -Rf(v1/R1+v2/R2)=-30(1/10+2/20)=-6 V with resistances in kohm.",
+    "expr": "-30*(1/10+2/20)",
+    "exact": "-6"
+  },
+  {
+    "id": "circuit_opamp_differential_output",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 20, Operational amplifier circuits",
+    "reason": "Matched differential gain Rf/R1=50/10=5; times input difference 3/10 V gives 3/2 V.",
+    "expr": "(50/10)*(3/10)",
+    "exact": "3/2"
+  },
+  {
+    "id": "circuit_opamp_integrator_output",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 20, Operational amplifier circuits",
+    "reason": "Integrator output -Vin*t/(RC): RC=10000/1000000=1/100 s, so -2*(1/100)/(1/100)=-2 V.",
+    "expr": "-2*(1/100)/(10000*(1/1000000))",
+    "exact": "-2"
+  },
+  {
+    "id": "circuit_opamp_differentiator_output",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 20, Operational amplifier circuits",
+    "reason": "Differentiator output -RC*dVin/dt with RC=1/1000 s and slope 3000 V/s gives -3 V.",
+    "expr": "-(1/1000)*3000",
+    "exact": "-3"
+  },
+  {
+    "id": "circuit_instrumentation_amplifier_gain",
+    "source": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 6.002 Lecture 20, Operational amplifier circuits",
+    "reason": "Three-op-amp instrumentation gain 1+2Rf/Rg with Rf=49 kohm and Rg=2 kohm is 1+49=50.",
+    "expr": "1+2*49/2",
+    "exact": "50"
+  }
+]

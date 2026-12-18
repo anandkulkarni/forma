@@ -1,0 +1,333 @@
+[
+  {
+    "exact": "1/2",
+    "expr": "simplify(sin(0/2)^2+cos(0)*cos(0)*sin((pi/2)/2)^2)",
+    "id": "geo_haversine_a_equator_quarter",
+    "reason": "From (0,0) to (0,pi/2), a=sin^2(0)+cos(0)cos(0)sin^2(pi/4)=1/2.",
+    "reference": "Movable Type, Distance: haversine formula",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "approx": 10007.543398010286,
+    "atol": 1e-09,
+    "expr": "numeric(2*6371*asin(sqrt(sin(0/2)^2+cos(0)*cos(0)*sin((pi/2)/2)^2)), digits: 16)",
+    "id": "geo_haversine_distance_equator_quarter_km",
+    "reason": "Here a=1/2, so d=2*6371*asin(sqrt(1/2))=6371*pi/2 km, rounded to 15 decimals; 1e-9 covers decimal rounding at this magnitude.",
+    "reference": "Movable Type, Distance: d=R*c with mean radius 6371 km",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "1",
+    "expr": "simplify(sin(0/2)^2+cos(0)*cos(0)*sin(pi/2)^2)",
+    "id": "geo_haversine_a_antipodal",
+    "reason": "For antipodal equatorial points separated by pi in longitude, a=sin^2(pi/2)=1.",
+    "reference": "Movable Type, Distance: haversine formula",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "approx": 20015.086796020572,
+    "atol": 1e-09,
+    "expr": "numeric(2*6371*asin(sqrt(sin(0/2)^2+cos(0)*cos(0)*sin(pi/2)^2)), digits: 16)",
+    "id": "geo_haversine_distance_antipodal_km",
+    "reason": "With a=1, d=2*6371*asin(1)=6371*pi km, rounded to 15 decimals; 1e-9 covers decimal rounding at this magnitude.",
+    "reference": "Movable Type, Distance: d=R*c with mean radius 6371 km",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(sin(0/2)^2+cos(pi/6)*cos(pi/6)*sin(0/2)^2)",
+    "id": "geo_haversine_a_same_point",
+    "reason": "Identical points at latitude pi/6 have zero latitude and longitude differences, so a=0.",
+    "reference": "Movable Type, Distance: haversine formula",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "1/4",
+    "expr": "simplify(sin((pi/3)/2)^2+cos(0)*cos(pi/3)*sin(0/2)^2)",
+    "id": "geo_haversine_a_meridian_sixty",
+    "reason": "Moving pi/3 along a meridian gives a=sin^2(pi/6)=1/4 and no longitude term.",
+    "reference": "Movable Type, Distance: haversine formula",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "approx": 6671.695598673524,
+    "atol": 1e-09,
+    "expr": "numeric(2*6371*asin(sqrt(sin((pi/3)/2)^2+cos(0)*cos(pi/3)*sin(0/2)^2)), digits: 16)",
+    "id": "geo_haversine_distance_meridian_sixty_km",
+    "reason": "With a=1/4, d=2*6371*asin(1/2)=6371*pi/3 km, rounded to 15 decimals; 1e-9 covers decimal rounding at this magnitude.",
+    "reference": "Movable Type, Distance: d=R*c with mean radius 6371 km",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "1/16",
+    "expr": "simplify(sin(0/2)^2+cos(pi/3)*cos(pi/3)*sin((pi/3)/2)^2)",
+    "id": "geo_haversine_a_lat60_lon60",
+    "reason": "At latitude pi/3 with longitude difference pi/3, a=cos^2(pi/3)sin^2(pi/6)=(1/4)(1/4)=1/16.",
+    "reference": "Movable Type, Distance: haversine formula",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "approx": 3219.651811020366,
+    "atol": 1e-09,
+    "expr": "numeric(2*6371*asin(sqrt(sin(0/2)^2+cos(pi/3)*cos(pi/3)*sin((pi/3)/2)^2)), digits: 16)",
+    "id": "geo_haversine_distance_lat60_lon60_km",
+    "reason": "With a=1/16, d=2*6371*asin(1/4) km, rounded to 15 decimals; 1e-9 covers decimal rounding at this magnitude.",
+    "reference": "Movable Type, Distance: d=R*c with mean radius 6371 km",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(acos(sin(0)*sin(pi/3)+cos(0)*cos(pi/3)*cos(pi/2))-pi/2)",
+    "id": "geo_spherical_law_cosines_right_angle",
+    "reason": "From (0,0) to (pi/3,pi/2), cos(c)=cos(pi/3)cos(pi/2)=0, so the central angle c is pi/2.",
+    "reference": "Movable Type, Spherical Law of Cosines",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(pi/2-atan((cos(0)*sin(0)-sin(0)*cos(0)*cos(pi/2))/(sin(pi/2)*cos(0)))-pi/2)",
+    "id": "geo_initial_bearing_east_equator",
+    "reason": "From (0,0) to (0,pi/2), the atan2 arguments are y=1 and x=0, giving bearing pi/2; pi/2-atan(x/y) is that quadrant form.",
+    "reference": "Movable Type, Bearing: initial bearing formula",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(-pi/2-atan((cos(0)*sin(0)-sin(0)*cos(0)*cos(-pi/2))/(sin(-pi/2)*cos(0)))+2*pi-3*pi/2)",
+    "id": "geo_initial_bearing_west_equator",
+    "reason": "From (0,0) to (0,-pi/2), atan2 gives -pi/2, which normalises by adding 2pi to 3pi/2.",
+    "reference": "Movable Type, Bearing: initial bearing and normalisation",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(atan((sin(0)*cos(pi/3))/(cos(0)*sin(pi/3)-sin(0)*cos(pi/3)*cos(0))))",
+    "id": "geo_initial_bearing_north_meridian",
+    "reason": "From (0,0) to (pi/3,0), y=0 and x=sin(pi/3)>0, so the bearing is 0.",
+    "reference": "Movable Type, Bearing: initial bearing formula",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(pi+atan((sin(0)*cos(-pi/3))/(cos(0)*sin(-pi/3)-sin(0)*cos(-pi/3)*cos(0)))-pi)",
+    "id": "geo_initial_bearing_south_meridian",
+    "reason": "From (0,0) to (-pi/3,0), y=0 and x<0; the quadrant correction pi+atan(y/x) gives bearing pi.",
+    "reference": "Movable Type, Bearing: initial bearing formula",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(atan((sin(pi/2)*cos(pi/4))/(cos(0)*sin(pi/4)-sin(0)*cos(pi/4)*cos(pi/2)))-pi/4)",
+    "id": "geo_initial_bearing_northeast",
+    "reason": "From (0,0) to (pi/4,pi/2), y=cos(pi/4) and x=sin(pi/4) are equal and positive, so atan(y/x)=pi/4.",
+    "reference": "Movable Type, Bearing: initial bearing formula",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(pi+atan((sin(pi/2)*cos(-pi/4))/(cos(0)*sin(-pi/4)-sin(0)*cos(-pi/4)*cos(pi/2)))-3*pi/4)",
+    "id": "geo_initial_bearing_southeast",
+    "reason": "From (0,0) to (-pi/4,pi/2), y>0 and x<0 with y/x=-1; pi+atan(y/x)=3pi/4.",
+    "reference": "Movable Type, Bearing: initial bearing formula",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(2*pi+atan((sin(-pi/2)*cos(pi/4))/(cos(0)*sin(pi/4)-sin(0)*cos(pi/4)*cos(-pi/2)))-7*pi/4)",
+    "id": "geo_initial_bearing_northwest",
+    "reason": "From (0,0) to (pi/4,-pi/2), atan(y/x)=-pi/4; adding 2pi normalises the bearing to 7pi/4.",
+    "reference": "Movable Type, Bearing: initial bearing and normalisation",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(pi+atan((sin(-pi/2)*cos(-pi/4))/(cos(0)*sin(-pi/4)-sin(0)*cos(-pi/4)*cos(-pi/2)))-5*pi/4)",
+    "id": "geo_initial_bearing_southwest",
+    "reason": "From (0,0) to (-pi/4,-pi/2), y and x are both negative with y/x=1; the quadrant correction pi+atan(y/x) gives 5pi/4.",
+    "reference": "Movable Type, Bearing: initial bearing formula",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(asin(sin(0)*cos(pi/6)+cos(0)*sin(pi/6)*cos(0))-pi/6)",
+    "id": "geo_destination_latitude_north",
+    "reason": "Starting at latitude 0, bearing 0, angular distance pi/6: asin(sin(pi/6))=pi/6.",
+    "reference": "Movable Type, Destination point given distance and bearing",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(atan((sin(pi/2)*sin(pi/3)*cos(0))/(cos(pi/3)-sin(0)*sin(0)))-pi/3)",
+    "id": "geo_destination_longitude_east",
+    "reason": "Starting at (0,0), bearing pi/2, angular distance pi/3, the longitude atan2 arguments are sin(pi/3) and cos(pi/3), whose ratio is sqrt(3), giving pi/3.",
+    "reference": "Movable Type, Destination point given distance and bearing",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(atan((cos(0)*sin(pi/2))/(cos(0)+cos(0)*cos(pi/2)))-pi/4)",
+    "id": "geo_midpoint_longitude_equator",
+    "reason": "For (0,0) to (0,pi/2), Bx=0 and By=1, so midpoint longitude is atan(1/(1+0))=pi/4.",
+    "reference": "Movable Type, Midpoint",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(pi/2-atan(sqrt((cos(pi/4)+cos(pi/4)*cos(pi))^2+(cos(pi/4)*sin(pi))^2)/(sin(pi/4)+sin(pi/4)))-pi/2)",
+    "id": "geo_midpoint_latitude_opposite_meridians",
+    "reason": "For latitude pi/4 points separated by pi in longitude, Bx=-cos(pi/4) and By=0; the midpoint latitude atan2 has positive numerator and zero denominator, giving pi/2.",
+    "reference": "Movable Type, Midpoint",
+    "source": "https://www.movable-type.co.uk/scripts/latlong.html"
+  },
+  {
+    "exact": "1/2",
+    "expr": "simplify(cos(pi/3))",
+    "id": "geo_parallel_radius_ratio_lat60",
+    "reason": "On a sphere a parallel at latitude phi has radius ratio cos(phi); at pi/3 this is 1/2, matching longitude spacing halving by 60 degrees.",
+    "reference": "NOAA Ocean Service, What is longitude?",
+    "source": "https://oceanservice.noaa.gov/facts/longitude.html"
+  },
+  {
+    "approx": 111.19492664455872,
+    "atol": 1e-12,
+    "expr": "numeric(6371*pi/180, digits: 16)",
+    "id": "geo_longitude_degree_equator_km",
+    "reason": "With spherical radius 6371 km, one equatorial degree is 6371*pi/180 km (about NOAA's 111 km), rounded to 15 decimals; 1e-12 covers rounding.",
+    "reference": "NOAA Ocean Service, What is longitude?",
+    "source": "https://oceanservice.noaa.gov/facts/longitude.html"
+  },
+  {
+    "approx": 55.59746332227937,
+    "atol": 1e-12,
+    "expr": "numeric(6371*pi/180*cos(pi/3), digits: 16)",
+    "id": "geo_longitude_degree_lat60_km",
+    "reason": "At latitude pi/3 the spherical longitude degree is 6371*pi/180*cos(pi/3), half the equatorial length (about NOAA's 56 km), rounded to 15 decimals; 1e-12 covers rounding.",
+    "reference": "NOAA Ocean Service, What is longitude?",
+    "source": "https://oceanservice.noaa.gov/facts/longitude.html"
+  },
+  {
+    "approx": 78.6266866639082,
+    "atol": 1e-12,
+    "expr": "numeric(6371*pi/180*cos(pi/4), digits: 16)",
+    "id": "geo_longitude_degree_lat45_km",
+    "reason": "At latitude pi/4 the spherical longitude degree is 6371*pi/180*cos(pi/4) km, rounded to 15 decimals; 1e-12 covers rounding.",
+    "reference": "NOAA Ocean Service, What is longitude?",
+    "source": "https://oceanservice.noaa.gov/facts/longitude.html"
+  },
+  {
+    "approx": 13.899365830569842,
+    "atol": 1e-12,
+    "expr": "numeric(6371*(15/2/60)*pi/180, digits: 16)",
+    "id": "geo_latitude_arc_quadrangle_km",
+    "reason": "A 7.5 arcminute latitude span is 7.5/60 degree; on a 6371 km sphere its arc is 6371*(7.5/60)*pi/180 km, rounded to 15 decimals; 1e-12 covers rounding.",
+    "reference": "USGS Fact Sheet 015-02, U.S. Geological Survey Scales: 7.5-minute quadrangle",
+    "source": "https://pubs.usgs.gov/fs/2002/0015/report.pdf"
+  },
+  {
+    "approx": 6.949682915284921,
+    "atol": 1e-12,
+    "expr": "numeric(6371*(15/2/60)*pi/180*cos(pi/3), digits: 16)",
+    "id": "geo_longitude_arc_quadrangle_lat60_km",
+    "reason": "A 7.5 arcminute longitude span at latitude pi/3 is scaled by cos(pi/3)=1/2 from the equatorial arc, rounded to 15 decimals; 1e-12 covers rounding.",
+    "reference": "USGS Fact Sheet 015-02, U.S. Geological Survey Scales: 7.5-minute quadrangle",
+    "source": "https://pubs.usgs.gov/fs/2002/0015/report.pdf"
+  },
+  {
+    "approx": 1853.248777409312,
+    "atol": 1e-09,
+    "expr": "numeric(6371000*pi/(180*60), digits: 16)",
+    "id": "geo_longitude_arcminute_equator_m",
+    "reason": "One arcminute is 1/60 degree, so at the equator on a 6371000 m sphere it spans 6371000*pi/(180*60) m, rounded to 15 decimals; 1e-9 covers rounding at this magnitude.",
+    "reference": "NOAA Ocean Service, What is longitude?",
+    "source": "https://oceanservice.noaa.gov/facts/longitude.html"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(pi/3+pi-2*pi-(-2*pi/3))",
+    "id": "geo_antipode_longitude_normalised",
+    "reason": "The antipode of longitude pi/3 is pi/3+pi=4pi/3; subtracting 2pi normalises it to -2pi/3.",
+    "reference": "NOAA Ocean Service, What is longitude?: antimeridian at 180 degrees",
+    "source": "https://oceanservice.noaa.gov/facts/longitude.html"
+  },
+  {
+    "exact": "240",
+    "expr": "24000/100",
+    "id": "geo_map_scale_cm_to_m_24000",
+    "reason": "At 1:24000, 1 cm represents 24000 cm, which is 24000/100=240 m.",
+    "reference": "USGS Fact Sheet 015-02, scale table: 1:24,000, 1 centimeter represents 240 meters",
+    "source": "https://pubs.usgs.gov/fs/2002/0015/report.pdf"
+  },
+  {
+    "exact": "7/4",
+    "expr": "(7/2)*50000/100000",
+    "id": "geo_map_scale_ground_km_50000",
+    "reason": "At 1:50000, 7/2 cm represents (7/2)*50000 cm; dividing by 100000 cm per km gives 7/4 km.",
+    "reference": "USGS Fact Sheet 015-02, representative fraction scales",
+    "source": "https://pubs.usgs.gov/fs/2002/0015/report.pdf"
+  },
+  {
+    "exact": "10",
+    "expr": "(5/2)*100000/25000",
+    "id": "geo_map_scale_map_cm_from_ground",
+    "reason": "A 5/2 km ground distance is 250000 cm; at 1:25000 the map distance is 250000/25000=10 cm.",
+    "reference": "USGS Fact Sheet 015-02, scale table: 1:25,000",
+    "source": "https://pubs.usgs.gov/fs/2002/0015/report.pdf"
+  },
+  {
+    "exact": "50000",
+    "expr": "2*100000/4",
+    "id": "geo_map_scale_denominator_from_measurement",
+    "reason": "If 4 cm on a map represents 2 km=200000 cm on the ground, the representative-fraction denominator is 200000/4=50000.",
+    "reference": "USGS Fact Sheet 015-02, representative fraction scales",
+    "source": "https://pubs.usgs.gov/fs/2002/0015/report.pdf"
+  },
+  {
+    "exact": "1/50",
+    "expr": "2*(10000/100000)^2",
+    "id": "geo_map_scale_area_km2",
+    "reason": "At 1:10000, 1 cm represents 1/10 km, so 2 square cm represents 2*(1/10)^2=1/50 square km; area scales with the square of length scale.",
+    "reference": "USGS Fact Sheet 015-02, representative fraction scales",
+    "source": "https://pubs.usgs.gov/fs/2002/0015/report.pdf"
+  },
+  {
+    "exact": "3",
+    "expr": "45/15",
+    "id": "geo_time_hours_from_longitude_degrees",
+    "reason": "Earth rotates 15 degrees per hour, so 45 degrees of longitude correspond to 45/15=3 hours of local solar time.",
+    "reference": "NOAA Ocean Service, What is longitude?: 15 degrees per hour",
+    "source": "https://oceanservice.noaa.gov/facts/longitude.html"
+  },
+  {
+    "exact": "-30",
+    "expr": "-2*15",
+    "id": "geo_longitude_west_from_time_difference",
+    "reason": "Local noon two hours after Greenwich noon means 2*15=30 degrees west, signed longitude -30 degrees.",
+    "reference": "NOAA Ocean Service, What is longitude?: two-hour example",
+    "source": "https://oceanservice.noaa.gov/facts/longitude.html"
+  },
+  {
+    "exact": "30",
+    "expr": "(15/2)*(60/15)",
+    "id": "geo_time_minutes_from_longitude_degrees",
+    "reason": "At 15 degrees per 60 minutes, each degree is 4 minutes; 15/2 degrees give (15/2)*4=30 minutes.",
+    "reference": "NOAA Ocean Service, What is longitude?: 15 degrees per hour",
+    "source": "https://oceanservice.noaa.gov/facts/longitude.html"
+  },
+  {
+    "approx": 38.88944444444444,
+    "atol": 1e-14,
+    "expr": "numeric(38+53/60+22/3600, digits: 16)",
+    "id": "geo_dms_to_decimal_degrees",
+    "reason": "38 degrees 53 minutes 22 seconds is 38+53/60+22/3600 decimal degrees, rounded to 15 decimals; 1e-14 covers rounding.",
+    "reference": "NOAA Ocean Service, What is longitude?: degrees, minutes, and seconds",
+    "source": "https://oceanservice.noaa.gov/facts/longitude.html"
+  },
+  {
+    "exact": "-170",
+    "expr": "190-360",
+    "id": "geo_longitude_normalise_190_degrees",
+    "reason": "Longitude 190 degrees exceeds the antimeridian range; subtracting 360 degrees normalises it to -170 degrees.",
+    "reference": "NOAA Ocean Service, What is longitude?: antimeridian at 180 degrees",
+    "source": "https://oceanservice.noaa.gov/facts/longitude.html"
+  }
+]

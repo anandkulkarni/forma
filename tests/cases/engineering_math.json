@@ -1,0 +1,332 @@
+[
+  {
+    "id": "axial_stress_force_area",
+    "source": "https://giophysics.com/university-physics/topics/tensile-compressive-deformation/",
+    "reference": "Normal stress sigma=F/A",
+    "reason": "48000 N over 240 mm^2 gives 200 N/mm^2 = 200 MPa.",
+    "expr": "48000/240",
+    "exact": "200"
+  },
+  {
+    "id": "axial_strain_extension_ratio",
+    "source": "https://giophysics.com/university-physics/topics/tensile-compressive-deformation/",
+    "reference": "Normal strain epsilon=deltaL/L0",
+    "reason": "A 3/1000 m extension of a 2 m bar is strain 3/2000.",
+    "expr": "(3/1000)/2",
+    "exact": "3/2000"
+  },
+  {
+    "id": "youngs_modulus_stress_strain",
+    "source": "https://giophysics.com/university-physics/topics/tensile-compressive-deformation/",
+    "reference": "Young modulus E=sigma/epsilon",
+    "reason": "200 MPa at strain 1/1000 gives E=200000 MPa.",
+    "expr": "200/(1/1000)",
+    "exact": "200000"
+  },
+  {
+    "id": "bar_elongation_axial_load",
+    "source": "https://giophysics.com/university-physics/topics/tensile-compressive-deformation/",
+    "reference": "Elongation deltaL=FL/(EA)",
+    "reason": "20000*2/(200000*100)=1/500 in consistent mm units.",
+    "expr": "20000*2/(200000*100)",
+    "exact": "1/500"
+  },
+  {
+    "id": "axial_stiffness_member",
+    "source": "https://giophysics.com/university-physics/topics/tensile-compressive-deformation/",
+    "reference": "Axial stiffness k=EA/L",
+    "reason": "200000*50/2=5000000 N/mm in consistent units.",
+    "expr": "200000*50/2",
+    "exact": "5000000"
+  },
+  {
+    "id": "cantilever_tip_deflection",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/f9a4d5764b9b0f51ffaacbdf69f7aed8_emech10_04.pdf",
+    "reference": "MIT 1.050 Ch.10 end-loaded cantilever v_max=PL^3/(3EI)",
+    "reason": "P=300, L=2, EI=2000: 300*8/(3*2000)=2/5.",
+    "expr": "300*2^3/(3*2000)",
+    "exact": "2/5"
+  },
+  {
+    "id": "cantilever_tip_slope",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/f9a4d5764b9b0f51ffaacbdf69f7aed8_emech10_04.pdf",
+    "reference": "Cantilever tip slope PL^2/(2EI)",
+    "reason": "300*4/(2*2000)=3/10 rad in consistent units.",
+    "expr": "300*2^2/(2*2000)",
+    "exact": "3/10"
+  },
+  {
+    "id": "cantilever_uniform_deflection",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/f9a4d5764b9b0f51ffaacbdf69f7aed8_emech10_04.pdf",
+    "reference": "Uniformly loaded cantilever wL^4/(8EI)",
+    "reason": "w=80,L=2,EI=2000: 80*16/(8*2000)=2/25.",
+    "expr": "80*2^4/(8*2000)",
+    "exact": "2/25"
+  },
+  {
+    "id": "simply_supported_center_deflection",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/f9a4d5764b9b0f51ffaacbdf69f7aed8_emech10_04.pdf",
+    "reference": "Simply supported center load PL^3/(48EI)",
+    "reason": "480*27/(48*2700)=1/10.",
+    "expr": "480*3^3/(48*2700)",
+    "exact": "1/10"
+  },
+  {
+    "id": "bending_stress_outer_fiber",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/f9a4d5764b9b0f51ffaacbdf69f7aed8_emech10_04.pdf",
+    "reference": "Bending stress sigma=My/I",
+    "reason": "M=900, y=1/10, I=3/1000: 90/(3/1000)=30000.",
+    "expr": "900*(1/10)/(3/1000)",
+    "exact": "30000"
+  },
+  {
+    "id": "rlc_series_impedance_magnitude",
+    "source": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_(OpenStax)/23%3A_Electromagnetic_Induction_AC_Circuits_and_Electrical_Technologies/23.03%3A_RLC_Series_AC_Circuits",
+    "reference": "OpenStax RLC impedance Z=sqrt(R^2+(XL-XC)^2)",
+    "reason": "R=3, XL-XC=4, so Z=5 ohms (3-4-5 triangle).",
+    "expr": "sqrt(3^2+(10-6)^2)",
+    "exact": "5"
+  },
+  {
+    "id": "lc_resonant_angular_frequency",
+    "source": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_(OpenStax)/23%3A_Electromagnetic_Induction_AC_Circuits_and_Electrical_Technologies/23.03%3A_RLC_Series_AC_Circuits",
+    "reference": "Resonance XL=XC, omega0=1/sqrt(LC)",
+    "reason": "L=1/100, C=1/10000, sqrt(LC)=1/1000, so omega0=1000 rad/s.",
+    "expr": "1/sqrt((1/100)*(1/10000))",
+    "exact": "1000"
+  },
+  {
+    "id": "lc_resonant_frequency_hertz",
+    "source": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_(OpenStax)/23%3A_Electromagnetic_Induction_AC_Circuits_and_Electrical_Technologies/23.03%3A_RLC_Series_AC_Circuits",
+    "reference": "OpenStax f0=1/(2 pi sqrt(LC))",
+    "reason": "omega0=1000 gives f0=500/pi Hz, rounded to 15 decimals.",
+    "expr": "numeric(500/pi, digits: 16)",
+    "approx": 159.15494309189535,
+    "atol": 1e-14
+  },
+  {
+    "id": "series_rlc_quality_factor",
+    "source": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_(OpenStax)/23%3A_Electromagnetic_Induction_AC_Circuits_and_Electrical_Technologies/23.03%3A_RLC_Series_AC_Circuits",
+    "reference": "Series Q=(1/R)sqrt(L/C)",
+    "reason": "sqrt((1/10)/(1/1000))=10, divided by R=2 gives Q=5.",
+    "expr": "sqrt((1/10)/(1/1000))/2",
+    "exact": "5"
+  },
+  {
+    "id": "rlc_bandwidth_angular",
+    "source": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_(OpenStax)/23%3A_Electromagnetic_Induction_AC_Circuits_and_Electrical_Technologies/23.03%3A_RLC_Series_AC_Circuits",
+    "reference": "Bandwidth delta omega=omega0/Q",
+    "reason": "1000/5=200 rad/s.",
+    "expr": "1000/5",
+    "exact": "200"
+  },
+  {
+    "id": "capacitive_reactance_value",
+    "source": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_(OpenStax)/23%3A_Electromagnetic_Induction_AC_Circuits_and_Electrical_Technologies/23.03%3A_RLC_Series_AC_Circuits",
+    "reference": "XC=1/(omega C)",
+    "reason": "omega=1000, C=1/10000 gives XC=10 ohms.",
+    "expr": "1/(1000*(1/10000))",
+    "exact": "10"
+  },
+  {
+    "id": "inductive_reactance_value",
+    "source": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_(OpenStax)/23%3A_Electromagnetic_Induction_AC_Circuits_and_Electrical_Technologies/23.03%3A_RLC_Series_AC_Circuits",
+    "reference": "XL=omega L",
+    "reason": "omega=1000, L=1/50 gives XL=20 ohms.",
+    "expr": "1000*(1/50)",
+    "exact": "20"
+  },
+  {
+    "id": "first_order_step_at_time_constant",
+    "source": "https://svr-sk818-web.cl.cam.ac.uk/keshav/teaching/labs/first-second-order.html",
+    "reference": "Eq. 8.8 y(t)=K(1-exp(-t/tau))",
+    "reason": "K=5 at t=tau: 5(1-1/e), rounded to 15 decimals.",
+    "expr": "numeric(5*(1-exp(-1)), digits: 16)",
+    "approx": 3.160602794142788,
+    "atol": 1e-14
+  },
+  {
+    "id": "first_order_step_two_time_constants",
+    "source": "https://svr-sk818-web.cl.cam.ac.uk/keshav/teaching/labs/first-second-order.html",
+    "reference": "Eq. 8.8 fraction 1-exp(-t/tau)",
+    "reason": "At t=2 tau the fraction is 1-exp(-2), rounded to 15 decimals.",
+    "expr": "numeric(1-exp(-2), digits: 16)",
+    "approx": 0.864664716763388,
+    "atol": 1e-14
+  },
+  {
+    "id": "first_order_step_initial_slope",
+    "source": "https://svr-sk818-web.cl.cam.ac.uk/keshav/teaching/labs/first-second-order.html",
+    "reference": "Derivative of Eq. 8.8 at t=0 is K/tau",
+    "reason": "y=6(1-exp(-2t)) has derivative 12 exp(-2t), so slope 12 at t=0.",
+    "expr": "subst(diff(6*(1-exp(-2*t)), t), t = 0)",
+    "setup": "symbol t: Real",
+    "exact": "12"
+  },
+  {
+    "id": "first_order_settling_time_estimate",
+    "source": "https://svr-sk818-web.cl.cam.ac.uk/keshav/teaching/labs/first-second-order.html",
+    "reference": "Settling about 4 tau (98%)",
+    "reason": "tau=3/4 gives 4 tau=3 s.",
+    "expr": "4*(3/4)",
+    "exact": "3"
+  },
+  {
+    "id": "second_order_step_response_value",
+    "source": "https://svr-sk818-web.cl.cam.ac.uk/keshav/teaching/labs/first-second-order.html",
+    "reference": "Second-order step 1/2-exp(-t)+(1/2)exp(-2t)",
+    "reason": "At t=1: 1/2-1/e+1/(2e^2), rounded to 15 decimals.",
+    "expr": "numeric(1/2-exp(-1)+(1/2)*exp(-2), digits: 16)",
+    "approx": 0.199788200446864,
+    "atol": 1e-14
+  },
+  {
+    "id": "laplace_exponential_partial_integral",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/a85bae85be861b27bcbb0e5332483df2_MIT18_03SCF11_laptable29.pdf",
+    "reference": "Definition F(s)=integral f(t)exp(-st) dt; exp pair",
+    "reason": "Integral 0..1 of exp(-2t)exp(-3t)=exp(-5t) is (1-exp(-5))/5, rounded to 15 decimals.",
+    "expr": "numeric(integrate(exp(-5*t), t, 0, 1), digits: 16)",
+    "setup": "symbol t: Real",
+    "approx": 0.198652410600183,
+    "atol": 1e-14
+  },
+  {
+    "id": "laplace_sine_partial_integral",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/a85bae85be861b27bcbb0e5332483df2_MIT18_03SCF11_laptable29.pdf",
+    "reference": "Definition with sin(omega t) pair",
+    "reason": "Integral 0..pi of exp(-t)sin(2t) equals (2/5)(1-exp(-pi)) by the antiderivative exp(-t)(-sin(2t)-2cos(2t))/5, rounded to 15 decimals.",
+    "expr": "numeric(integrate(exp(-t)*sin(2*t), t, 0, pi), digits: 16)",
+    "setup": "symbol t: Real",
+    "approx": 0.382714432694491,
+    "atol": 1e-14
+  },
+  {
+    "id": "laplace_exponential_pair_value",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/a85bae85be861b27bcbb0e5332483df2_MIT18_03SCF11_laptable29.pdf",
+    "reference": "Table: exp(at) -> 1/(s-a)",
+    "reason": "exp(-2t) transform 1/(s+2) at s=3 is 1/5.",
+    "expr": "1/(3+2)",
+    "exact": "1/5"
+  },
+  {
+    "id": "laplace_sine_pair_value",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/a85bae85be861b27bcbb0e5332483df2_MIT18_03SCF11_laptable29.pdf",
+    "reference": "Table: sin(omega t) -> omega/(s^2+omega^2)",
+    "reason": "omega=3, s=4: 3/(16+9)=3/25.",
+    "expr": "3/(4^2+3^2)",
+    "exact": "3/25"
+  },
+  {
+    "id": "laplace_cosine_pair_value",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/a85bae85be861b27bcbb0e5332483df2_MIT18_03SCF11_laptable29.pdf",
+    "reference": "Table: cos(omega t) -> s/(s^2+omega^2)",
+    "reason": "omega=3, s=4: 4/(16+9)=4/25.",
+    "expr": "4/(4^2+3^2)",
+    "exact": "4/25"
+  },
+  {
+    "id": "laplace_ramp_pair_value",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/a85bae85be861b27bcbb0e5332483df2_MIT18_03SCF11_laptable29.pdf",
+    "reference": "Table: t -> 1/s^2",
+    "reason": "At s=2 the ramp transform is 1/4.",
+    "expr": "1/2^2",
+    "exact": "1/4"
+  },
+  {
+    "id": "nyquist_rate_audio_band",
+    "source": "https://visionbook.mit.edu/sampling_and_aliasing.html",
+    "reference": "Sampling theorem fs>2 fmax",
+    "reason": "fmax=4000 Hz needs Nyquist rate 8000 samples/s.",
+    "expr": "2*4000",
+    "exact": "8000"
+  },
+  {
+    "id": "nyquist_frequency_sample_rate",
+    "source": "https://visionbook.mit.edu/sampling_and_aliasing.html",
+    "reference": "Nyquist frequency fs/2",
+    "reason": "fs=44100 Hz gives Nyquist frequency 22050 Hz.",
+    "expr": "44100/2",
+    "exact": "22050"
+  },
+  {
+    "id": "alias_frequency_folding",
+    "source": "https://visionbook.mit.edu/sampling_and_aliasing.html",
+    "reference": "Aliasing: apparent |f-k fs|",
+    "reason": "7000 Hz sampled at 8000 Hz folds to |7000-8000|=1000 Hz.",
+    "expr": "abs(7000-8000)",
+    "exact": "1000"
+  },
+  {
+    "id": "samples_per_cycle_count",
+    "source": "https://visionbook.mit.edu/sampling_and_aliasing.html",
+    "reference": "Samples per cycle fs/f",
+    "reason": "48000/1000=48 samples per cycle.",
+    "expr": "48000/1000",
+    "exact": "48"
+  },
+  {
+    "id": "alias_sample_equality_cosine",
+    "source": "https://visionbook.mit.edu/sampling_and_aliasing.html",
+    "reference": "Aliasing example cos(2 pi 7n/8)=cos(2 pi n/8)",
+    "reason": "At n=1 both cosines equal by 2pi periodicity, difference simplifies to 0.",
+    "expr": "simplify(cos(2*pi*7/8)-cos(2*pi/8))",
+    "exact": "0"
+  },
+  {
+    "id": "carnot_efficiency_reservoirs",
+    "source": "https://www.illustrated-physics.com/essays/the-temperature-an-engine-really-takes-its-heat-at/",
+    "reference": "Carnot eta=1-Tc/Th",
+    "reason": "Tc=300 K, Th=600 K gives eta=1/2.",
+    "expr": "1-300/600",
+    "exact": "1/2"
+  },
+  {
+    "id": "otto_cycle_efficiency_ratio",
+    "source": "https://www.illustrated-physics.com/essays/the-temperature-an-engine-really-takes-its-heat-at/",
+    "reference": "Otto eta=1-r^(1-gamma)",
+    "reason": "r=16, gamma=7/5: 1-16^(-2/5), rounded to 15 decimals.",
+    "expr": "numeric(1-16^(-2/5), digits: 16)",
+    "approx": 0.670123022306776,
+    "atol": 1e-14
+  },
+  {
+    "id": "refrigerator_cop_carnot",
+    "source": "https://www.illustrated-physics.com/essays/the-temperature-an-engine-really-takes-its-heat-at/",
+    "reference": "COP_R=Tc/(Th-Tc)",
+    "reason": "Tc=260, Th=300: 260/40=13/2.",
+    "expr": "260/(300-260)",
+    "exact": "13/2"
+  },
+  {
+    "id": "continuity_velocity_constriction",
+    "source": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/14%3A_Fluids/14.05%3A_Fluid_Dynamics_and_Bernoullis_Principle",
+    "reference": "Eq. 14.8 continuity A1 v1=A2 v2",
+    "reason": "A1=6,v1=2,A2=3 gives v2=4.",
+    "expr": "6*2/3",
+    "exact": "4"
+  },
+  {
+    "id": "bernoulli_pressure_change_horizontal",
+    "source": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/14%3A_Fluids/14.05%3A_Fluid_Dynamics_and_Bernoullis_Principle",
+    "reference": "Eq. 14.10 Bernoulli P+(1/2)rho v^2 constant",
+    "reason": "rho=1000, v1=2, v2=4: delta P=500(4-16)=-6000 Pa.",
+    "expr": "(1/2)*1000*(2^2-4^2)",
+    "exact": "-6000"
+  },
+  {
+    "id": "torricelli_exit_speed",
+    "source": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/14%3A_Fluids/14.05%3A_Fluid_Dynamics_and_Bernoullis_Principle",
+    "reference": "Torricelli v=sqrt(2gh) from Bernoulli",
+    "reason": "g=10, h=5 gives sqrt(100)=10.",
+    "expr": "sqrt(2*10*5)",
+    "exact": "10"
+  },
+  {
+    "id": "volume_flow_rate_pipe",
+    "source": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/14%3A_Fluids/14.05%3A_Fluid_Dynamics_and_Bernoullis_Principle",
+    "reference": "Eq. 14.9 Q=Av",
+    "reason": "A=3/100, v=2 gives Q=3/50.",
+    "expr": "(3/100)*2",
+    "exact": "3/50"
+  }
+]

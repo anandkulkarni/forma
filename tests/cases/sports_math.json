@@ -1,0 +1,325 @@
+[
+  {
+    "id": "sports_elo_equal_expected",
+    "source": "https://sport.com.info/learn/how-elo-ratings-work/",
+    "reference": "Elo expected-score and update formulas",
+    "reason": "Equal ratings give exponent zero, so 1/(1+1)=1/2.",
+    "expr": "1/(1+10^((1600-1600)/400))",
+    "exact": "1/2"
+  },
+  {
+    "id": "sports_elo_plus_400_expected",
+    "source": "https://sport.com.info/learn/how-elo-ratings-work/",
+    "reference": "Elo expected-score and update formulas",
+    "reason": "A 400-point edge gives 1/(1+10^-1)=10/11.",
+    "expr": "1/(1+10^((1600-2000)/400))",
+    "exact": "10/11"
+  },
+  {
+    "id": "sports_elo_minus_400_expected",
+    "source": "https://sport.com.info/learn/how-elo-ratings-work/",
+    "reference": "Elo expected-score and update formulas",
+    "reason": "A 400-point deficit gives 1/(1+10)=1/11.",
+    "expr": "1/(1+10^((2000-1600)/400))",
+    "exact": "1/11"
+  },
+  {
+    "id": "sports_elo_plus_800_expected",
+    "source": "https://sport.com.info/learn/how-elo-ratings-work/",
+    "reference": "Elo expected-score and update formulas",
+    "reason": "An 800-point edge gives 1/(1+10^-2)=100/101.",
+    "expr": "1/(1+10^((1200-2000)/400))",
+    "exact": "100/101"
+  },
+  {
+    "id": "sports_elo_update_equal_win",
+    "source": "https://sport.com.info/learn/how-elo-ratings-work/",
+    "reference": "Elo expected-score and update formulas",
+    "reason": "1500 plus K=20 times (1-1/2) equals 1510.",
+    "expr": "1500+20*(1-1/2)",
+    "exact": "1510"
+  },
+  {
+    "id": "sports_elo_update_underdog_draw",
+    "source": "https://sport.com.info/learn/how-elo-ratings-work/",
+    "reference": "Elo expected-score and update formulas",
+    "reason": "With expectation 1/11 and K=22, a draw gains 22*(1/2-1/11)=9.",
+    "expr": "22*(1/2-1/11)",
+    "exact": "9"
+  },
+  {
+    "id": "sports_elo_update_favorite_loss",
+    "source": "https://sport.com.info/learn/how-elo-ratings-work/",
+    "reference": "Elo expected-score and update formulas",
+    "reason": "With expectation 10/11 and K=22, a loss changes rating by -20.",
+    "expr": "22*(0-10/11)",
+    "exact": "-20"
+  },
+  {
+    "id": "sports_elo_zero_sum_equal_k",
+    "source": "https://sport.com.info/learn/how-elo-ratings-work/",
+    "reference": "Elo expected-score and update formulas",
+    "reason": "Equal K updates cancel because actual and expected scores sum to one for both players.",
+    "expr": "20*(1-10/11)+20*(0-1/11)",
+    "exact": "0"
+  },
+  {
+    "id": "sports_pythagorean_square_ratio",
+    "source": "https://en.wikipedia.org/wiki/Pythagorean_expectation",
+    "reference": "Pythagorean expectation formula",
+    "reason": "600 squared over 600 squared plus 400 squared simplifies to 9/13.",
+    "expr": "600^2/(600^2+400^2)",
+    "exact": "9/13"
+  },
+  {
+    "id": "sports_pythagorean_equal_runs",
+    "source": "https://en.wikipedia.org/wiki/Pythagorean_expectation",
+    "reference": "Pythagorean expectation formula",
+    "reason": "Equal runs scored and allowed give one half.",
+    "expr": "640^2/(640^2+640^2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "sports_pythagorean_expected_wins",
+    "source": "https://en.wikipedia.org/wiki/Pythagorean_expectation",
+    "reference": "Pythagorean expectation formula",
+    "reason": "500 and 300 give 25/34; times 170 games gives 125 wins.",
+    "expr": "170*500^2/(500^2+300^2)",
+    "exact": "125"
+  },
+  {
+    "id": "sports_pythagorean_exponent_183",
+    "source": "https://en.wikipedia.org/wiki/Pythagorean_expectation",
+    "reference": "Pythagorean expectation formula",
+    "reason": "Using exponent 1.83 for 600 scored and 400 allowed; rounded to 15 decimals.",
+    "expr": "numeric(600^(183/100)/(600^(183/100)+400^(183/100)),digits:16)",
+    "approx": 0.677433297087538,
+    "atol": 1e-14
+  },
+  {
+    "id": "sports_pythagenpat_exponent",
+    "source": "https://en.wikipedia.org/wiki/Pythagorean_expectation",
+    "reference": "Pythagorean expectation formula",
+    "reason": "Ten total runs per game raised to 0.287; rounded to 15 decimals.",
+    "expr": "numeric(10^(287/1000),digits:16)",
+    "approx": 1.93642196394661,
+    "atol": 1e-14
+  },
+  {
+    "id": "sports_pythagorean_luck_wins",
+    "source": "https://en.wikipedia.org/wiki/Pythagorean_expectation",
+    "reference": "Pythagorean expectation formula",
+    "reason": "Actual 132 wins minus 125 expected wins leaves 7 wins above expectation.",
+    "expr": "132-170*500^2/(500^2+300^2)",
+    "exact": "7"
+  },
+  {
+    "id": "sports_batting_average",
+    "source": "https://sport.com.info/learn/baseball-stats-explained/",
+    "reference": "Baseball batting formulas",
+    "reason": "150 hits in 500 at bats is 3/10.",
+    "expr": "150/500",
+    "exact": "3/10"
+  },
+  {
+    "id": "sports_on_base_percentage",
+    "source": "https://sport.com.info/learn/baseball-stats-explained/",
+    "reference": "Baseball batting formulas",
+    "reason": "(150+50+5)/(500+50+5+5)=205/560=41/112.",
+    "expr": "(150+50+5)/(500+50+5+5)",
+    "exact": "41/112"
+  },
+  {
+    "id": "sports_slugging_percentage",
+    "source": "https://sport.com.info/learn/baseball-stats-explained/",
+    "reference": "Baseball batting formulas",
+    "reason": "90 singles, 30 doubles, 5 triples and 25 homers give 265 total bases; 265/500=53/100.",
+    "expr": "(90+2*30+3*5+4*25)/500",
+    "exact": "53/100"
+  },
+  {
+    "id": "sports_ops_sum",
+    "source": "https://sport.com.info/learn/baseball-stats-explained/",
+    "reference": "Baseball batting formulas",
+    "reason": "OPS is 41/112 plus 53/100, which is 2509/2800.",
+    "expr": "41/112+53/100",
+    "exact": "2509/2800"
+  },
+  {
+    "id": "sports_isolated_power",
+    "source": "https://sport.com.info/learn/baseball-stats-explained/",
+    "reference": "Baseball batting formulas",
+    "reason": "ISO is slugging 53/100 minus average 3/10, equal to 23/100.",
+    "expr": "53/100-3/10",
+    "exact": "23/100"
+  },
+  {
+    "id": "sports_babip",
+    "source": "https://sport.com.info/learn/baseball-stats-explained/",
+    "reference": "Baseball batting formulas",
+    "reason": "(150-25)/(500-100-25+5)=125/380=25/76.",
+    "expr": "(150-25)/(500-100-25+5)",
+    "exact": "25/76"
+  },
+  {
+    "id": "sports_earned_run_average",
+    "source": "https://calculatorsverified.com/en/era-whip/",
+    "reference": "Pitching ERA WHIP K/9 formulas",
+    "reason": "27 earned runs in 81 innings gives 9*27/81=3.",
+    "expr": "9*27/81",
+    "exact": "3"
+  },
+  {
+    "id": "sports_whip",
+    "source": "https://calculatorsverified.com/en/era-whip/",
+    "reference": "Pitching ERA WHIP K/9 formulas",
+    "reason": "90 hits plus 30 walks over 80 innings is 3/2.",
+    "expr": "(90+30)/80",
+    "exact": "3/2"
+  },
+  {
+    "id": "sports_strikeouts_per_nine",
+    "source": "https://calculatorsverified.com/en/era-whip/",
+    "reference": "Pitching ERA WHIP K/9 formulas",
+    "reason": "120 strikeouts in 90 innings gives 9*120/90=12.",
+    "expr": "9*120/90",
+    "exact": "12"
+  },
+  {
+    "id": "sports_strikeout_walk_ratio",
+    "source": "https://calculatorsverified.com/en/era-whip/",
+    "reference": "Pitching ERA WHIP K/9 formulas",
+    "reason": "180 strikeouts divided by 45 walks is 4.",
+    "expr": "180/45",
+    "exact": "4"
+  },
+  {
+    "id": "sports_effective_field_goal",
+    "source": "https://sport.com.info/calculators/basketball-true-shooting-percentage/",
+    "reference": "Basketball eFG and true shooting formulas",
+    "reason": "10 field goals plus half of 4 threes, over 20 attempts, is 3/5.",
+    "expr": "(10+(1/2)*4)/20",
+    "exact": "3/5"
+  },
+  {
+    "id": "sports_true_shooting",
+    "source": "https://sport.com.info/calculators/basketball-true-shooting-percentage/",
+    "reference": "Basketball eFG and true shooting formulas",
+    "reason": "30 points over twice 20 plus 0.44 times 10 attempts is 75/122.",
+    "expr": "30/(2*(20+(44/100)*10))",
+    "exact": "75/122"
+  },
+  {
+    "id": "sports_points_per_possession",
+    "source": "https://sport.com.info/calculators/basketball-true-shooting-percentage/",
+    "reference": "Basketball eFG and true shooting formulas",
+    "reason": "110 points on 100 possessions is 11/10 points per possession.",
+    "expr": "110/100",
+    "exact": "11/10"
+  },
+  {
+    "id": "sports_assist_turnover_ratio",
+    "source": "https://sport.com.info/calculators/basketball-true-shooting-percentage/",
+    "reference": "Basketball eFG and true shooting formulas",
+    "reason": "24 assists divided by 8 turnovers is 3.",
+    "expr": "24/8",
+    "exact": "3"
+  },
+  {
+    "id": "sports_colley_laplace_record",
+    "source": "https://titan.dcs.bbk.ac.uk/~ale/dsta+dsat/dsta+dsat-3/dsta-3-c-r+r-colley.html",
+    "reference": "Colley rating matrix form",
+    "reason": "Laplace correction for seven wins in ten games is (1+7)/(2+10)=2/3.",
+    "expr": "(1+7)/(2+10)",
+    "exact": "2/3"
+  },
+  {
+    "id": "sports_colley_two_team_winner",
+    "source": "https://titan.dcs.bbk.ac.uk/~ale/dsta+dsat/dsta+dsat-3/dsta-3-c-r+r-colley.html",
+    "reference": "Colley rating matrix form",
+    "reason": "One win over the only opponent solves [[3,-1],[-1,3]]r=[3/2,1/2], giving winner rating 5/8.",
+    "expr": "linearSolve([[3,-1],[-1,3]],[3/2,1/2]).solution[1]",
+    "exact": "5/8"
+  },
+  {
+    "id": "sports_projectile_range_45",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+    "reference": "OpenStax University Physics 4.3 Eqs. 4.24-4.26",
+    "reason": "With stated g=10, range is 20^2 sin(pi/2)/10=40.",
+    "expr": "simplify(20^2*sin(pi/2)/10-40)",
+    "exact": "0"
+  },
+  {
+    "id": "sports_projectile_max_height",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+    "reference": "OpenStax University Physics 4.3 Eqs. 4.24-4.26",
+    "reason": "With g=10, (20 sin(pi/4))^2/(2*10)=10.",
+    "expr": "simplify((20*sin(pi/4))^2/(2*10)-10)",
+    "exact": "0"
+  },
+  {
+    "id": "sports_projectile_flight_time",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+    "reference": "OpenStax University Physics 4.3 Eqs. 4.24-4.26",
+    "reason": "With g=10 and sin(pi/6)=1/2, flight time is 2*20*(1/2)/10=2.",
+    "expr": "simplify(2*20*sin(pi/6)/10-2)",
+    "exact": "0"
+  },
+  {
+    "id": "sports_projectile_horizontal_component",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+    "reference": "OpenStax University Physics 4.3 Eqs. 4.24-4.26",
+    "reason": "Speed 50 with cosine 4/5 has horizontal component 40.",
+    "expr": "simplify(50*cos(acos(4/5))-40)",
+    "exact": "0"
+  },
+  {
+    "id": "sports_projectile_vertical_component",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+    "reference": "OpenStax University Physics 4.3 Eqs. 4.24-4.26",
+    "reason": "Speed 50 with sine 3/5 has vertical component 30.",
+    "expr": "simplify(50*sin(asin(3/5))-30)",
+    "exact": "0"
+  },
+  {
+    "id": "sports_projectile_height_at_time",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+    "reference": "OpenStax University Physics 4.3 Eqs. 4.24-4.26",
+    "reason": "Starting at height 2 with vertical speed 20 and g=10, height after one second is 2+20-5=17.",
+    "expr": "2+20*1-10*1^2/2",
+    "exact": "17"
+  },
+  {
+    "id": "sports_projectile_complementary_range",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+    "reference": "OpenStax University Physics 4.3 Eqs. 4.24-4.26",
+    "reason": "Launch angles pi/6 and pi/3 have equal sin(2 angle), so ranges match.",
+    "expr": "simplify(30^2*sin(pi/3)/10-30^2*sin(2*pi/3)/10)",
+    "exact": "0"
+  },
+  {
+    "id": "sports_projectile_landing_speed",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+    "reference": "OpenStax University Physics 4.3 Eqs. 4.24-4.26",
+    "reason": "Energy gives sqrt(20^2+2*10*5)=sqrt(500); rounded to 15 decimals.",
+    "expr": "numeric(sqrt(20^2+2*10*5),digits:16)",
+    "approx": 22.3606797749979,
+    "atol": 1e-14
+  },
+  {
+    "id": "sports_projectile_apex_time",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+    "reference": "OpenStax University Physics 4.3 Eqs. 4.24-4.26",
+    "reason": "Vertical speed 25 divided by g=10 gives apex time 5/2.",
+    "expr": "25/10",
+    "exact": "5/2"
+  },
+  {
+    "id": "sports_projectile_horizontal_distance",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+    "reference": "OpenStax University Physics 4.3 Eqs. 4.24-4.26",
+    "reason": "Constant horizontal speed 24 for 3 seconds travels 72 units.",
+    "expr": "24*3",
+    "exact": "72"
+  }
+]

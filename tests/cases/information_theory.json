@@ -1,0 +1,334 @@
+[
+  {
+    "id": "entropy_fair_coin",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, Definition 1.1 and Bernoulli example",
+    "reason": "H=-(1/2 log2(1/2)+1/2 log2(1/2))=1 bit.",
+    "expr": "simplify(-(1/2*log(1/2)+1/2*log(1/2))/log(2))",
+    "exact": "1"
+  },
+  {
+    "id": "entropy_dyadic_four_symbols",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, Definition 1.1 and Bernoulli example",
+    "reason": "Probabilities 1/2,1/4,1/8,1/8 give 1/2+1/2+3/8+3/8=7/4 bits.",
+    "expr": "simplify(-(1/2*log(1/2)+1/4*log(1/4)+1/8*log(1/8)+1/8*log(1/8))/log(2))",
+    "exact": "7/4"
+  },
+  {
+    "id": "entropy_uniform_eight_symbols",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, Theorem 1.1 uniform maximizes entropy",
+    "reason": "Uniform over 8 symbols has entropy log2(8)=3 bits.",
+    "expr": "simplify(-(8*(1/8*log(1/8)))/log(2))",
+    "exact": "3"
+  },
+  {
+    "id": "entropy_biased_coin_quarter",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, Definition 1.1 and Bernoulli example",
+    "reason": "Binary entropy h(1/4)=-(1/4 log2(1/4)+3/4 log2(3/4)).",
+    "expr": "numeric(-(1/4*log(1/4)+3/4*log(3/4))/log(2), digits: 16)",
+    "approx": 0.811278124459133,
+    "atol": 1e-14
+  },
+  {
+    "id": "entropy_biased_coin_tenth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, Definition 1.1 and Bernoulli example",
+    "reason": "Binary entropy h(1/10) from the Bernoulli formula.",
+    "expr": "numeric(-(1/10*log(1/10)+9/10*log(9/10))/log(2), digits: 16)",
+    "approx": 0.468995593589281,
+    "atol": 1e-14
+  },
+  {
+    "id": "entropy_ternary_dyadic",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, Definition 1.1 and Bernoulli example",
+    "reason": "Probabilities 1/2,1/4,1/4 give 1/2+1/2+1/2=3/2 bits.",
+    "expr": "simplify(-(1/2*log(1/2)+1/4*log(1/4)+1/4*log(1/4))/log(2))",
+    "exact": "3/2"
+  },
+  {
+    "id": "entropy_fair_coin_nats",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, log base units",
+    "reason": "With natural log the fair coin entropy is ln 2 nats.",
+    "expr": "numeric(-(1/2*log(1/2)+1/2*log(1/2)), digits: 16)",
+    "approx": 0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "mutual_information_independent_fair",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, mutual information definition",
+    "reason": "Independent fair bits: each joint 1/4 equals product of marginals, every log ratio is 0.",
+    "expr": "simplify((4*(1/4*log((1/4)/((1/2)*(1/2)))))/log(2))",
+    "exact": "0"
+  },
+  {
+    "id": "mutual_information_identical_fair",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, mutual information definition",
+    "reason": "Y=X fair: I=H(X)=1 bit; diagonal joints 1/2 give log ratio 1 each weighted 1/2.",
+    "expr": "simplify((1/2*log((1/2)/((1/2)*(1/2)))+1/2*log((1/2)/((1/2)*(1/2))))/log(2))",
+    "exact": "1"
+  },
+  {
+    "id": "mutual_information_bsc_quarter",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8a41ad57fef4487df71ea164635e1248_MIT6_441S10_lec08.pdf",
+    "reference": "MIT 6.441 Lecture 8, BSC mutual information",
+    "reason": "Fair input through BSC(1/4): I=1-h(1/4).",
+    "expr": "numeric(1-(-(1/4*log(1/4)+3/4*log(3/4))/log(2)), digits: 16)",
+    "approx": 0.188721875540867,
+    "atol": 1e-14
+  },
+  {
+    "id": "mutual_information_bec_third",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8a41ad57fef4487df71ea164635e1248_MIT6_441S10_lec08.pdf",
+    "reference": "MIT 6.441 Lecture 8, BEC capacity derivation",
+    "reason": "Fair input, erasure 1/3: I=(1-1/3)H(X)=2/3 bit.",
+    "expr": "(1-1/3)*1",
+    "exact": "2/3"
+  },
+  {
+    "id": "mutual_information_joint_chain_rule",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, chain rule Theorem 1.1",
+    "reason": "Joint (1/2,0;1/4,1/4): I=H(X)+H(Y)-H(X,Y)=1+h(1/4)-3/2.",
+    "expr": "numeric(1+(-(3/4*log(3/4)+1/4*log(1/4))/log(2))-3/2, digits: 16)",
+    "approx": 0.311278124459133,
+    "atol": 1e-14
+  },
+  {
+    "id": "mutual_information_parity_of_uniform_four",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, entropy under functions",
+    "reason": "X uniform on 4 values, Y parity is fair and deterministic given X, so I=H(Y)=1.",
+    "expr": "simplify(-(1/2*log(1/2)+1/2*log(1/2))/log(2))",
+    "exact": "1"
+  },
+  {
+    "id": "kl_divergence_identical_distributions",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, divergence definition",
+    "reason": "D(p||p)=sum p log2(p/p)=0.",
+    "expr": "simplify((3/10*log((3/10)/(3/10))+7/10*log((7/10)/(7/10)))/log(2))",
+    "exact": "0"
+  },
+  {
+    "id": "kl_fair_against_biased_quarter",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, divergence definition",
+    "reason": "D((1/2,1/2)||(1/4,3/4))=1/2 log2(2)+1/2 log2(2/3).",
+    "expr": "numeric((1/2*log((1/2)/(1/4))+1/2*log((1/2)/(3/4)))/log(2), digits: 16)",
+    "approx": 0.207518749639422,
+    "atol": 1e-14
+  },
+  {
+    "id": "kl_biased_quarter_against_fair",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, divergence definition",
+    "reason": "Reverse divergence D((1/4,3/4)||(1/2,1/2)), showing asymmetry.",
+    "expr": "numeric((1/4*log((1/4)/(1/2))+3/4*log((3/4)/(1/2)))/log(2), digits: 16)",
+    "approx": 0.188721875540867,
+    "atol": 1e-14
+  },
+  {
+    "id": "kl_uniform_four_against_dyadic",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, divergence definition",
+    "reason": "D(uniform4 || (1/2,1/4,1/8,1/8)) summed term by term.",
+    "expr": "numeric((1/4*log((1/4)/(1/2))+1/4*log((1/4)/(1/4))+1/4*log((1/4)/(1/8))+1/4*log((1/4)/(1/8)))/log(2), digits: 16)",
+    "approx": 0.25,
+    "atol": 1e-14
+  },
+  {
+    "id": "cross_entropy_fair_against_biased",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Chapter 1, entropy and divergence",
+    "reason": "Cross entropy -(1/2 log2(1/4)+1/2 log2(3/4)) equals H(p)+D(p||q).",
+    "expr": "numeric(-(1/2*log(1/4)+1/2*log(3/4))/log(2), digits: 16)",
+    "approx": 1.207518749639422,
+    "atol": 1e-14
+  },
+  {
+    "id": "bsc_capacity_noiseless",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8a41ad57fef4487df71ea164635e1248_MIT6_441S10_lec08.pdf",
+    "reference": "MIT 6.441 Lecture 8, BSC capacity 1-h(epsilon)",
+    "reason": "Crossover 0: h(0)=0 by continuity, capacity 1 bit per use.",
+    "expr": "1-0",
+    "exact": "1"
+  },
+  {
+    "id": "bsc_capacity_crossover_half",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8a41ad57fef4487df71ea164635e1248_MIT6_441S10_lec08.pdf",
+    "reference": "MIT 6.441 Lecture 8, BSC capacity 1-h(epsilon)",
+    "reason": "Crossover 1/2: h(1/2)=1, capacity 0.",
+    "expr": "simplify(1-(-(1/2*log(1/2)+1/2*log(1/2))/log(2)))",
+    "exact": "0"
+  },
+  {
+    "id": "bsc_capacity_crossover_tenth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8a41ad57fef4487df71ea164635e1248_MIT6_441S10_lec08.pdf",
+    "reference": "MIT 6.441 Lecture 8, BSC capacity 1-h(epsilon)",
+    "reason": "Capacity 1-h(1/10) bits per use.",
+    "expr": "numeric(1-(-(1/10*log(1/10)+9/10*log(9/10))/log(2)), digits: 16)",
+    "approx": 0.531004406410719,
+    "atol": 1e-14
+  },
+  {
+    "id": "bsc_capacity_crossover_quarter",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8a41ad57fef4487df71ea164635e1248_MIT6_441S10_lec08.pdf",
+    "reference": "MIT 6.441 Lecture 8, BSC capacity 1-h(epsilon)",
+    "reason": "Capacity 1-h(1/4) bits per use.",
+    "expr": "numeric(1-(-(1/4*log(1/4)+3/4*log(3/4))/log(2)), digits: 16)",
+    "approx": 0.188721875540867,
+    "atol": 1e-14
+  },
+  {
+    "id": "bec_capacity_erasure_third",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8a41ad57fef4487df71ea164635e1248_MIT6_441S10_lec08.pdf",
+    "reference": "MIT 6.441 Lecture 8, BEC capacity 1-epsilon",
+    "reason": "Erasure probability 1/3 gives capacity 2/3 bit per use.",
+    "expr": "1-1/3",
+    "exact": "2/3"
+  },
+  {
+    "id": "bec_capacity_erasure_tenth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8a41ad57fef4487df71ea164635e1248_MIT6_441S10_lec08.pdf",
+    "reference": "MIT 6.441 Lecture 8, BEC capacity 1-epsilon",
+    "reason": "Erasure probability 1/10 gives capacity 9/10 bit per use.",
+    "expr": "1-1/10",
+    "exact": "9/10"
+  },
+  {
+    "id": "shannon_hartley_capacity_snr_fifteen",
+    "source": "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/664141668bf945e751b8c98f302a94e8_MIT6_050JS08_chapter6.pdf",
+    "reference": "MIT 6.050 Chapter 6, channel capacity",
+    "reason": "Bandwidth 1000 Hz and SNR 15: C=1000 log2(1+15)=4000 bit/s.",
+    "expr": "simplify(1000*log(1+15)/log(2))",
+    "exact": "4000"
+  },
+  {
+    "id": "hamming_seven_four_codeword_count",
+    "source": "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/71667aa5e13663096278c6617fca34e5_MIT6_050JS08_chapter4.pdf",
+    "reference": "MIT 6.050 Chapter 4, Table 4.2 Hamming codes",
+    "reason": "(7,4) code has 2^4=16 codewords.",
+    "expr": "2^4",
+    "exact": "16"
+  },
+  {
+    "id": "hamming_seven_four_code_rate",
+    "source": "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/71667aa5e13663096278c6617fca34e5_MIT6_050JS08_chapter4.pdf",
+    "reference": "MIT 6.050 Chapter 4, Table 4.2 Hamming codes",
+    "reason": "Rate k/n=4/7.",
+    "expr": "4/7",
+    "exact": "4/7"
+  },
+  {
+    "id": "hamming_fifteen_eleven_code_rate",
+    "source": "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/71667aa5e13663096278c6617fca34e5_MIT6_050JS08_chapter4.pdf",
+    "reference": "MIT 6.050 Chapter 4, Table 4.2 Hamming codes",
+    "reason": "Rate k/n=11/15.",
+    "expr": "11/15",
+    "exact": "11/15"
+  },
+  {
+    "id": "hamming_seven_four_sphere_packing",
+    "source": "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/71667aa5e13663096278c6617fca34e5_MIT6_050JS08_chapter4.pdf",
+    "reference": "MIT 6.050 Chapter 4, Section 4.6.3 perfect codes",
+    "reason": "16 codewords each with radius-1 ball of 1+7 words fill 128=2^7 received words.",
+    "expr": "2^4*(1+7)",
+    "exact": "128"
+  },
+  {
+    "id": "hamming_thirtyone_parity_bit_count",
+    "source": "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/71667aa5e13663096278c6617fca34e5_MIT6_050JS08_chapter4.pdf",
+    "reference": "MIT 6.050 Chapter 4, Table 4.2 Hamming codes",
+    "reason": "(31,26) code uses 31-26=5 parity bits.",
+    "expr": "31-26",
+    "exact": "5"
+  },
+  {
+    "id": "repetition_three_majority_error_tenth",
+    "source": "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/71667aa5e13663096278c6617fca34e5_MIT6_050JS08_chapter4.pdf",
+    "reference": "MIT 6.050 Chapter 4, triple redundancy",
+    "reason": "Majority decode fails with 2 or 3 flips: 3(1/10)^2(9/10)+(1/10)^3=7/250.",
+    "expr": "3*(1/10)^2*(9/10)+(1/10)^3",
+    "exact": "7/250"
+  },
+  {
+    "id": "kraft_sum_complete_dyadic_lengths",
+    "source": "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/664141668bf945e751b8c98f302a94e8_MIT6_050JS08_chapter6.pdf",
+    "reference": "MIT 6.050 Chapter 6, Kraft inequality (6.1)",
+    "reason": "Lengths 1,2,3,3: 1/2+1/4+1/8+1/8=1, a complete prefix code.",
+    "expr": "(1/2)^1+(1/2)^2+(1/2)^3+(1/2)^3",
+    "exact": "1"
+  },
+  {
+    "id": "kraft_sum_incomplete_lengths",
+    "source": "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/664141668bf945e751b8c98f302a94e8_MIT6_050JS08_chapter6.pdf",
+    "reference": "MIT 6.050 Chapter 6, Kraft inequality (6.1)",
+    "reason": "Lengths 1,2,4,4: 1/2+1/4+1/16+1/16=7/8, below the Kraft bound.",
+    "expr": "(1/2)^1+(1/2)^2+(1/2)^4+(1/2)^4",
+    "exact": "7/8"
+  },
+  {
+    "id": "huffman_expected_length_dyadic",
+    "source": "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/95605227801c1ef2e1b6ddfd8da7a8a2_MIT6_02F12_chap03.pdf",
+    "reference": "MIT 6.02 Chapter 3, expected code length",
+    "reason": "Probabilities 1/2,1/4,1/8,1/8 with Huffman lengths 1,2,3,3 give 7/4 bits.",
+    "expr": "1/2*1+1/4*2+1/8*3+1/8*3",
+    "exact": "7/4"
+  },
+  {
+    "id": "huffman_expected_length_skewed",
+    "source": "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/95605227801c1ef2e1b6ddfd8da7a8a2_MIT6_02F12_chap03.pdf",
+    "reference": "MIT 6.02 Chapter 3, Huffman optimality",
+    "reason": "Probabilities 2/5,3/10,1/5,1/10 merge to lengths 1,2,3,3; expected length 19/10.",
+    "expr": "2/5*1+3/10*2+1/5*3+1/10*3",
+    "exact": "19/10"
+  },
+  {
+    "id": "huffman_expected_length_uniform_four",
+    "source": "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/95605227801c1ef2e1b6ddfd8da7a8a2_MIT6_02F12_chap03.pdf",
+    "reference": "MIT 6.02 Chapter 3, Huffman codes",
+    "reason": "Four equiprobable symbols get length 2 each, expected length 2.",
+    "expr": "4*(1/4*2)",
+    "exact": "2"
+  },
+  {
+    "id": "huffman_redundancy_dyadic_zero",
+    "source": "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/95605227801c1ef2e1b6ddfd8da7a8a2_MIT6_02F12_chap03.pdf",
+    "reference": "MIT 6.02 Chapter 3, expected length vs entropy",
+    "reason": "Dyadic source: expected length 7/4 equals entropy 7/4, redundancy 0.",
+    "expr": "7/4-7/4",
+    "exact": "0"
+  },
+  {
+    "id": "huffman_redundancy_skewed_source",
+    "source": "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/95605227801c1ef2e1b6ddfd8da7a8a2_MIT6_02F12_chap03.pdf",
+    "reference": "MIT 6.02 Chapter 3, expected length vs entropy",
+    "reason": "Redundancy 19/10-H(2/5,3/10,1/5,1/10) bits per symbol.",
+    "expr": "numeric(19/10-(-(2/5*log(2/5)+3/10*log(3/10)+1/5*log(1/5)+1/10*log(1/10))/log(2)), digits: 16)",
+    "approx": 0.053560655328984,
+    "atol": 1e-14
+  },
+  {
+    "id": "compression_ratio_fixed_vs_huffman_dyadic",
+    "source": "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/95605227801c1ef2e1b6ddfd8da7a8a2_MIT6_02F12_chap03.pdf",
+    "reference": "MIT 6.02 Chapter 3, compression",
+    "reason": "Fixed 3-bit code vs Huffman 7/4 bits: ratio 3/(7/4)=12/7.",
+    "expr": "3/(7/4)",
+    "exact": "12/7"
+  },
+  {
+    "id": "compression_bits_saved_per_symbol_dyadic",
+    "source": "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/95605227801c1ef2e1b6ddfd8da7a8a2_MIT6_02F12_chap03.pdf",
+    "reference": "MIT 6.02 Chapter 3, compression",
+    "reason": "Saving per symbol is 3-7/4=5/4 bits against a fixed 3-bit code.",
+    "expr": "3-7/4",
+    "exact": "5/4"
+  }
+]

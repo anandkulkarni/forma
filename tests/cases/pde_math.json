@@ -1,0 +1,340 @@
+[
+  {
+    "id": "pde_heat_dirichlet_eigenvalue_length_two",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 2, Poisson equation and eigenfunctions in 1d",
+    "reason": "Dirichlet modes on length L=2 are sin(n pi x/2) with eigenvalue (n pi/2)^2; n=1 gives pi^2/4.",
+    "expr": "numeric((pi/2)^2, digits: 16)",
+    "approx": 2.46740110027234,
+    "atol": 1e-14
+  },
+  {
+    "id": "pde_heat_eigenvalue_ratio_third_first",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 2, Poisson equation and eigenfunctions in 1d",
+    "reason": "Eigenvalues scale as n^2, so the third Dirichlet eigenvalue is 9 times the first on any rod.",
+    "expr": "simplify((3*pi/2)^2/(pi/2)^2)",
+    "exact": "9"
+  },
+  {
+    "id": "pde_heat_mode_midpoint_quarter_time",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 22, Von Neumann analysis and the heat equation",
+    "reason": "For u=3 exp(-pi^2 t) sin(pi x) on the unit rod, x=1/2 and t=1/4 give 3 exp(-pi^2/4).",
+    "expr": "numeric(3*exp(-pi^2/4)*sin(pi/2), digits: 16)",
+    "approx": 0.254414917413341,
+    "atol": 1e-14
+  },
+  {
+    "id": "pde_heat_neumann_mean_conserved",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 10, Dirichlet and Neumann boundary conditions",
+    "reason": "With insulated ends the cosine mode integrates to zero over the unit rod, so the conserved mean of 5+2cos(pi x) is 5.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(5+2*cos(pi*x), x, 0, 1)",
+    "exact": "5"
+  },
+  {
+    "id": "pde_heat_neumann_eigenvalue_length_three",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 10, Dirichlet and Neumann boundary conditions",
+    "reason": "The first nonzero Neumann mode on length 3 is cos(pi x/3) with eigenvalue (pi/3)^2.",
+    "expr": "numeric((pi/3)^2, digits: 16)",
+    "approx": 1.096622711232151,
+    "atol": 1e-14
+  },
+  {
+    "id": "pde_heat_sine_coefficient_linear_first",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 2, Poisson equation and eigenfunctions in 1d",
+    "reason": "The first sine coefficient of f(x)=x on (0,pi) is (2/pi) times the integral of x sin x, which equals 2.",
+    "setup": "symbol x: Real",
+    "expr": "simplify((2/pi)*integrate(x*sin(x), x, 0, pi))",
+    "exact": "2"
+  },
+  {
+    "id": "pde_heat_sine_coefficient_linear_second",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 2, Poisson equation and eigenfunctions in 1d",
+    "reason": "The second sine coefficient of f(x)=x on (0,pi) is (2/pi) times the integral of x sin(2x), which equals -1.",
+    "setup": "symbol x: Real",
+    "expr": "simplify((2/pi)*integrate(x*sin(2*x), x, 0, pi))",
+    "exact": "-1"
+  },
+  {
+    "id": "pde_heat_kernel_peak_unit_time",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 22, Von Neumann analysis and the heat equation",
+    "reason": "The unit-diffusivity heat kernel at x=0, t=1 is 1/sqrt(4 pi).",
+    "expr": "numeric(1/sqrt(4*pi), digits: 16)",
+    "approx": 0.282094791773878,
+    "atol": 1e-14
+  },
+  {
+    "id": "pde_heat_kernel_two_units_from_source",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 22, Von Neumann analysis and the heat equation",
+    "reason": "At x=2, t=1 the heat kernel exponent is -x^2/(4t)=-1, giving exp(-1)/sqrt(4 pi).",
+    "expr": "numeric(exp(-1)/sqrt(4*pi), digits: 16)",
+    "approx": 0.103776874355149,
+    "atol": 1e-14
+  },
+  {
+    "id": "pde_heat_steady_midpoint_temperature",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 22, Von Neumann analysis and the heat equation",
+    "reason": "A steady profile is linear; with end temperatures 10 and 30 on a rod of length 4, the midpoint x=2 has temperature 20.",
+    "expr": "10+(30-10)*(2/4)",
+    "exact": "20"
+  },
+  {
+    "id": "pde_wave_fundamental_frequency_string",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 8, separation of variables for wave equations",
+    "reason": "A fixed string of length 2 with wave speed 3 has fundamental frequency c/(2L)=3/4.",
+    "expr": "simplify(3/(2*2))",
+    "exact": "3/4"
+  },
+  {
+    "id": "pde_wave_third_harmonic_frequency_string",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 8, separation of variables for wave equations",
+    "reason": "Harmonic frequencies are integer multiples of the fundamental 3/4, so the third harmonic is 9/4.",
+    "expr": "simplify(3*3/(2*2))",
+    "exact": "9/4"
+  },
+  {
+    "id": "pde_wave_period_length_three_speed_two",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 8, separation of variables for wave equations",
+    "reason": "The fundamental period is 2L/c; L=3 and c=2 give period 3.",
+    "expr": "simplify(2*3/2)",
+    "exact": "3"
+  },
+  {
+    "id": "pde_wave_mode_quarter_time_node",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 8, separation of variables for wave equations",
+    "reason": "The mode sin(pi x/2) cos(3 pi t/2) at x=1, t=1/3 has time factor cos(pi/2)=0.",
+    "expr": "simplify(sin(pi/2)*cos(pi/2))",
+    "exact": "0"
+  },
+  {
+    "id": "pde_wave_mode_half_time_value",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 8, separation of variables for wave equations",
+    "reason": "The same mode at x=1, t=1/2 has value cos(3 pi/4)=-sqrt(2)/2.",
+    "expr": "numeric(cos(3*pi/4), digits: 16)",
+    "approx": -0.707106781186548,
+    "atol": 1e-14
+  },
+  {
+    "id": "pde_dalembert_quadratic_displacement",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 25, traveling waves and d'Alembert solution",
+    "reason": "With f(x)=x^2, zero initial velocity, c=2, x=3, t=1, d'Alembert gives (f(1)+f(5))/2=(1+25)/2=13.",
+    "expr": "simplify(((3-2)^2+(3+2)^2)/2)",
+    "exact": "13"
+  },
+  {
+    "id": "pde_dalembert_constant_initial_velocity",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 25, traveling waves and d'Alembert solution",
+    "reason": "With zero displacement, constant initial velocity 4, and c=2, the integral term at t=1 is (1/4) times the integral of 4 over an interval of length 4, namely 4.",
+    "setup": "symbol s: Real",
+    "expr": "simplify((1/4)*integrate(4, s, -2, 2))",
+    "exact": "4"
+  },
+  {
+    "id": "pde_dalembert_sine_displacement",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 25, traveling waves and d'Alembert solution",
+    "reason": "With f(x)=sin x, zero velocity, c=1, x=t=pi/2, d'Alembert gives (sin 0+sin pi)/2=0.",
+    "expr": "simplify((sin(pi/2-pi/2)+sin(pi/2+pi/2))/2)",
+    "exact": "0"
+  },
+  {
+    "id": "pde_wave_dirichlet_reflection_sign",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 10, Dirichlet and Neumann boundary conditions",
+    "reason": "Odd extension across a fixed end reflects a wave with opposite sign, so a unit incident amplitude reflects as -1.",
+    "expr": "-1",
+    "exact": "-1"
+  },
+  {
+    "id": "pde_wave_node_spacing_third_mode",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 8, separation of variables for wave equations",
+    "reason": "The third mode on a string of length 2 has nodes spaced L/3=2/3 apart.",
+    "expr": "simplify(2/3)",
+    "exact": "2/3"
+  },
+  {
+    "id": "pde_laplace_rectangle_top_edge_value",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 8, separation of variables for wave equations",
+    "reason": "The separated solution sin(pi x) sinh(pi y)/sinh(pi) equals sin(pi/2)=1 at the top-edge midpoint x=1/2, y=1.",
+    "expr": "simplify(sin(pi/2)*sinh(pi)/sinh(pi))",
+    "exact": "1"
+  },
+  {
+    "id": "pde_laplace_rectangle_half_height_value",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 8, separation of variables for wave equations",
+    "reason": "At x=1/2, y=1/2 the same separated solution is sinh(pi/2)/sinh(pi).",
+    "expr": "numeric(sinh(pi/2)/sinh(pi), digits: 16)",
+    "approx": 0.199268407669193,
+    "atol": 1e-14
+  },
+  {
+    "id": "pde_laplace_harmonic_polynomial_residual",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Lecture 1, harmonic functions, mean value theorem, maximum principle",
+    "reason": "For u=x^2-y^2 the second derivatives are 2 and -2, so the Laplacian is 0.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "diff(x^2-y^2, x, 2)+diff(x^2-y^2, y, 2)",
+    "exact": "0"
+  },
+  {
+    "id": "pde_laplace_harmonic_exponential_residual",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Lecture 1, harmonic functions, mean value theorem, maximum principle",
+    "reason": "For u=exp(x) cos(y), u_xx=exp(x)cos(y) and u_yy=-exp(x)cos(y), so the Laplacian vanishes.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(diff(exp(x)*cos(y), x, 2)+diff(exp(x)*cos(y), y, 2))",
+    "exact": "0"
+  },
+  {
+    "id": "pde_laplace_mean_value_unit_circle",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Lecture 1, harmonic functions, mean value theorem, maximum principle",
+    "reason": "The harmonic function x^2-y^2 has center value 0, and its average over the unit circle, where it equals cos^2-sin^2, is also 0.",
+    "setup": "symbol t: Real",
+    "expr": "simplify((1/(2*pi))*integrate(cos(t)^2-sin(t)^2, t, 0, 2*pi))",
+    "exact": "0"
+  },
+  {
+    "id": "pde_poisson_disk_center_constant_boundary",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Lecture 2, Poisson kernel and Poisson integral",
+    "reason": "Poisson integral at the disk center averages boundary data; constant boundary value 7 gives center value 7.",
+    "setup": "symbol t: Real",
+    "expr": "simplify((1/(2*pi))*integrate(7, t, 0, 2*pi))",
+    "exact": "7"
+  },
+  {
+    "id": "pde_poisson_kernel_nearest_boundary_point",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Lecture 2, Poisson kernel and Poisson integral",
+    "reason": "The unit-disk Poisson kernel (1-r^2)/(1-2r cos theta+r^2) at r=1/2, theta=0 is (3/4)/(1/4)=3.",
+    "expr": "simplify((1-(1/2)^2)/(1-2*(1/2)*cos(0)+(1/2)^2))",
+    "exact": "3"
+  },
+  {
+    "id": "pde_poisson_kernel_farthest_boundary_point",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Lecture 2, Poisson kernel and Poisson integral",
+    "reason": "At r=1/2, theta=pi the Poisson kernel is (3/4)/(9/4)=1/3.",
+    "expr": "simplify((1-(1/2)^2)/(1-2*(1/2)*cos(pi)+(1/2)^2))",
+    "exact": "1/3"
+  },
+  {
+    "id": "pde_poisson_cosine_boundary_interior_value",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Lecture 2, Poisson kernel and Poisson integral",
+    "reason": "Boundary data cos theta extends harmonically as u=r cos theta; at r=1/2, theta=pi/3 the value is 1/4.",
+    "expr": "simplify((1/2)*cos(pi/3))",
+    "exact": "1/4"
+  },
+  {
+    "id": "pde_laplace_rectangle_mode_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 2, Poisson equation and eigenfunctions in 1d",
+    "reason": "On a 2 by 1 rectangle the (m,n)=(1,2) Dirichlet eigenvalue is pi^2((1/2)^2+2^2)=17 pi^2/4.",
+    "expr": "numeric(17*pi^2/4, digits: 16)",
+    "approx": 41.94581870462977,
+    "atol": 1e-14
+  },
+  {
+    "id": "pde_eigenvalue_square_first_mode",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 2, Poisson equation and eigenfunctions in 1d",
+    "reason": "On the square (0,pi)^2 eigenvalues are m^2+n^2; the first mode (1,1) has eigenvalue 2.",
+    "expr": "1^2+1^2",
+    "exact": "2"
+  },
+  {
+    "id": "pde_eigenvalue_square_mixed_mode",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 2, Poisson equation and eigenfunctions in 1d",
+    "reason": "The (1,2) mode on (0,pi)^2 has eigenvalue 1+4=5.",
+    "expr": "1^2+2^2",
+    "exact": "5"
+  },
+  {
+    "id": "pde_eigenvalue_square_second_mode",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 2, Poisson equation and eigenfunctions in 1d",
+    "reason": "The (2,2) mode on (0,pi)^2 has eigenvalue 4+4=8.",
+    "expr": "2^2+2^2",
+    "exact": "8"
+  },
+  {
+    "id": "pde_eigenvalue_unit_disk_first",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 9, separation of variables in cylindrical geometries",
+    "reason": "The first Dirichlet eigenvalue of the unit disk is j^2 where j=2.404825557695773 is the first positive zero of the Bessel function J0.",
+    "expr": "numeric(2.404825557695773^2, digits: 16)",
+    "approx": 5.783185962946785,
+    "atol": 1e-14
+  },
+  {
+    "id": "pde_rayleigh_quotient_second_mode",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 2, Poisson equation and eigenfunctions in 1d",
+    "reason": "For u=sin(2x) on (0,pi) the Rayleigh quotient of squared derivative integral to squared integral equals the eigenvalue 4.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(4*cos(2*x)^2, x, 0, pi)/integrate(sin(2*x)^2, x, 0, pi))",
+    "exact": "4"
+  },
+  {
+    "id": "pde_maximum_principle_interior_below_boundary",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Lecture 1, harmonic functions, mean value theorem, maximum principle",
+    "reason": "The harmonic function x^2-y^2 equals 1/4 at the interior point (1/2,0), strictly below its unit-disk boundary maximum 1.",
+    "expr": "(1/2)^2<1",
+    "boolean": true
+  },
+  {
+    "id": "pde_maximum_principle_poisson_center_average",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Lecture 2, Poisson kernel and Poisson integral",
+    "reason": "Boundary data equal to 2 on half the circle and 5 on the other half has center value equal to the boundary average 7/2, between the boundary extremes.",
+    "expr": "simplify((2+5)/2)",
+    "exact": "7/2"
+  },
+  {
+    "id": "pde_harnack_ratio_linear_harmonic",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Lecture 1, harmonic functions, mean value theorem, maximum principle",
+    "reason": "The positive harmonic function u=2+x on the unit disk ranges from 1 to 3 on the boundary, a max-to-min ratio of 3.",
+    "expr": "simplify((2+1)/(2-1))",
+    "exact": "3"
+  },
+  {
+    "id": "pde_heat_minimum_principle_steady_midpoint",
+    "source": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-analysis-and-numerics-fall-2014/pages/lecture-summaries/",
+    "reference": "MIT 18.303 Lecture 22, Von Neumann analysis and the heat equation",
+    "reason": "A steady linear profile with end temperatures -2 and 4 has midpoint temperature 1, above the boundary minimum -2 as the minimum principle requires.",
+    "expr": "simplify(-2+(4-(-2))/2)",
+    "exact": "1"
+  },
+  {
+    "id": "pde_laplace_boundary_maximum_value",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Lecture 1, harmonic functions, mean value theorem, maximum principle",
+    "reason": "On the unit circle x^2-y^2=cos^2-sin^2 attains its maximum 1 at theta=0, on the boundary as the maximum principle requires.",
+    "expr": "simplify(cos(0)^2-sin(0)^2)",
+    "exact": "1"
+  }
+]

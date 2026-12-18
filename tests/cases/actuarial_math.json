@@ -1,0 +1,326 @@
+[
+  {
+    "id": "life_table_one_year_mortality",
+    "source": "https://finsrise.com/learn/actuarial-core/risk-modelling-and-survival-analysis/concepts-of-survival-models/life-table-functions-and-notation",
+    "reference": "Life table functions, qx=dx/lx",
+    "reason": "With l60=1000 and l61=960, deaths are 40, so q60=40/1000=1/25.",
+    "expr": "(1000-960)/1000",
+    "exact": "1/25"
+  },
+  {
+    "id": "life_table_one_year_survival",
+    "source": "https://finsrise.com/learn/actuarial-core/risk-modelling-and-survival-analysis/concepts-of-survival-models/life-table-functions-and-notation",
+    "reference": "Life table functions, px=l(x+1)/lx",
+    "reason": "p60=l61/l60=960/1000=24/25.",
+    "expr": "960/1000",
+    "exact": "24/25"
+  },
+  {
+    "id": "life_table_two_year_survival",
+    "source": "https://finsrise.com/learn/actuarial-core/risk-modelling-and-survival-analysis/concepts-of-survival-models/life-table-functions-and-notation",
+    "reference": "Life table functions, tpx=l(x+t)/lx",
+    "reason": "Two-year survival is l62/l60=900/1000=9/10.",
+    "expr": "900/1000",
+    "exact": "9/10"
+  },
+  {
+    "id": "life_table_two_year_mortality",
+    "source": "https://finsrise.com/learn/actuarial-core/risk-modelling-and-survival-analysis/concepts-of-survival-models/life-table-functions-and-notation",
+    "reference": "Life table functions, tqx=1-tpx",
+    "reason": "Death within two years has probability 1-900/1000=1/10.",
+    "expr": "1-900/1000",
+    "exact": "1/10"
+  },
+  {
+    "id": "life_table_deferred_mortality",
+    "source": "https://finsrise.com/learn/actuarial-core/risk-modelling-and-survival-analysis/concepts-of-survival-models/life-table-functions-and-notation",
+    "reference": "Life table functions, deferred mortality t|uqx",
+    "reason": "Survive one year then die in the next: (l61-l62)/l60=(960-900)/1000=3/50.",
+    "expr": "(960-900)/1000",
+    "exact": "3/50"
+  },
+  {
+    "id": "life_table_deaths_age_sixty_two",
+    "source": "https://finsrise.com/learn/actuarial-core/risk-modelling-and-survival-analysis/concepts-of-survival-models/life-table-functions-and-notation",
+    "reference": "Life table functions, dx=lx-l(x+1)",
+    "reason": "d62=l62-l63=900-810=90.",
+    "expr": "900-810",
+    "exact": "90"
+  },
+  {
+    "id": "curtate_expectation_partial_sum",
+    "source": "https://finsrise.com/learn/actuarial-core/risk-modelling-and-survival-analysis/concepts-of-survival-models/life-table-functions-and-notation",
+    "reference": "Life table functions, ex=sum of survival probabilities",
+    "reason": "First three curtate terms are 960/1000+900/1000+810/1000=267/100.",
+    "expr": "960/1000+900/1000+810/1000",
+    "exact": "267/100"
+  },
+  {
+    "id": "conditional_survival_sixty_one_to_sixty_three",
+    "source": "https://finsrise.com/learn/actuarial-core/risk-modelling-and-survival-analysis/concepts-of-survival-models/life-table-functions-and-notation",
+    "reference": "Life table functions, tpx ratio",
+    "reason": "Given alive at 61, survival to 63 is l63/l61=810/960=27/32.",
+    "expr": "810/960",
+    "exact": "27/32"
+  },
+  {
+    "id": "constant_force_survival_ten_years",
+    "source": "https://finsrise.com/learn/actuarial-core/risk-modelling-and-survival-analysis/concepts-of-survival-models/life-table-functions-and-notation",
+    "reference": "Survival from force of mortality, exp(-integral mu)",
+    "reason": "Constant force 1/50 for 10 years gives survival exp(-10/50)=exp(-1/5), rounded to 15 decimals.",
+    "expr": "numeric(exp(-10/50), digits: 16)",
+    "approx": 0.818730753077982,
+    "atol": 1e-14
+  },
+  {
+    "id": "temporary_life_annuity_due_factor",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/temporary-and-deferred-annuity-premiums/",
+    "reference": "Temporary annuity-due APV sum v^k kpx",
+    "reason": "Payments at 0,1,2: 1+(9/10)(9/10)+(9/10)^2(4/5)=1229/500.",
+    "expr": "1+(9/10)*(9/10)+(9/10)^2*(4/5)",
+    "exact": "1229/500"
+  },
+  {
+    "id": "temporary_life_annuity_immediate_factor",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/temporary-and-deferred-annuity-premiums/",
+    "reference": "Temporary annuity-immediate APV sum v^k kpx",
+    "reason": "Payments at 1,2,3 with survival 9/10,4/5,7/10 give 19683/10000.",
+    "expr": "(9/10)*(9/10)+(9/10)^2*(4/5)+(9/10)^3*(7/10)",
+    "exact": "19683/10000"
+  },
+  {
+    "id": "deferred_life_annuity_single_payment",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/temporary-and-deferred-annuity-premiums/",
+    "reference": "Deferred annuity payment weighting v^k kpx",
+    "reason": "A unit payment at time 2 weighted by discount and survival is (9/10)^2(4/5)=81/125.",
+    "expr": "(9/10)^2*(4/5)",
+    "exact": "81/125"
+  },
+  {
+    "id": "pure_endowment_present_value",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/temporary-and-deferred-annuity-premiums/",
+    "reference": "Pure endowment APV B v^n npx",
+    "reason": "1000 payable at time 2 if alive: 1000(9/10)^2(4/5)=648.",
+    "expr": "1000*(9/10)^2*(4/5)",
+    "exact": "648"
+  },
+  {
+    "id": "term_insurance_apv_two_year",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/term-insurance-premiums-from-temporary-annuities/",
+    "reference": "Term insurance APV sum v^(k+1) kpx q(x+k)",
+    "reason": "Death probs 1/10 then (9/10)(1/9); discounted: (9/10)(1/10)+(9/10)^2(1/10)=171/1000.",
+    "expr": "(9/10)*(1/10)+(9/10)^2*(9/10)*(1/9)",
+    "exact": "171/1000"
+  },
+  {
+    "id": "whole_life_truncated_apv",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/term-insurance-premiums-from-temporary-annuities/",
+    "reference": "Insurance APV as discounted deferred death probabilities",
+    "reason": "Deferred death probabilities 1/10,2/25,7/100 discounted at v=9/10 sum to 20583/100000.",
+    "expr": "(9/10)*(1/10)+(9/10)^2*(2/25)+(9/10)^3*(7/100)",
+    "exact": "20583/100000"
+  },
+  {
+    "id": "endowment_insurance_apv",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/term-insurance-premiums-from-temporary-annuities/",
+    "reference": "Endowment APV = term APV + pure endowment APV",
+    "reason": "Unit endowment: term part 171/1000 plus survival part 81/125=648/1000 gives 819/1000.",
+    "expr": "171/1000+81/125",
+    "exact": "819/1000"
+  },
+  {
+    "id": "level_net_premium_term_insurance",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/term-insurance-premiums-from-temporary-annuities/",
+    "reference": "Equivalence principle P=B A/annuity factor",
+    "reason": "Benefit APV is 171; premium annuity-due factor for 2 years is 1+81/100=181/100, so P=17100/181.",
+    "expr": "171/(1+(9/10)*(9/10))",
+    "exact": "17100/181"
+  },
+  {
+    "id": "annuity_single_premium_hundred",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/temporary-and-deferred-annuity-premiums/",
+    "reference": "Net single premium = payment times annuity factor",
+    "reason": "100 per year times factor 1229/500 equals 1229/5.",
+    "expr": "100*1229/500",
+    "exact": "1229/5"
+  },
+  {
+    "id": "prospective_reserve_life_annuity",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/temporary-life-annuity-reserves/",
+    "reference": "Prospective reserve sum v^j jpx (B-P)",
+    "reason": "After one year, one 100 payment remains; conditional survival 8/9 and v=9/10 give 100(9/10)(8/9)=80.",
+    "expr": "100*(9/10)*(8/9)",
+    "exact": "80"
+  },
+  {
+    "id": "prospective_reserve_term_insurance",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/temporary-life-annuity-reserves/",
+    "reference": "Prospective reserve = future benefit APV - future premium APV",
+    "reason": "Future benefit APV is 1000(9/10)(1/9)=100; subtracting a 50 premium due gives reserve 50.",
+    "expr": "1000*(9/10)*(1/9)-50",
+    "exact": "50"
+  },
+  {
+    "id": "commutation_d_value",
+    "source": "https://finsrise.com/learn/actuarial-core/risk-modelling-and-survival-analysis/concepts-of-survival-models/life-table-functions-and-notation",
+    "reference": "Commutation Dx=v^x lx (scaled)",
+    "reason": "With v=9/10 and l62=900, the two-year discounted survivor count is (9/10)^2*900=729.",
+    "expr": "(9/10)^2*900",
+    "exact": "729"
+  },
+  {
+    "id": "commutation_c_value",
+    "source": "https://finsrise.com/learn/actuarial-core/risk-modelling-and-survival-analysis/concepts-of-survival-models/life-table-functions-and-notation",
+    "reference": "Commutation Cx=v^(x+1) dx (scaled)",
+    "reason": "Deaths d62=90 discounted three years: (9/10)^3*90=6561/100.",
+    "expr": "(9/10)^3*90",
+    "exact": "6561/100"
+  },
+  {
+    "id": "mortality_discount_annuity_difference",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/temporary-and-deferred-annuity-premiums/",
+    "reference": "Life annuity factor versus annuity-certain factor",
+    "reason": "Annuity-certain due factor 1+9/10+81/100=271/100 exceeds life factor 1229/500 by 63/250.",
+    "expr": "(1+9/10+81/100)-1229/500",
+    "exact": "63/250"
+  },
+  {
+    "id": "gross_premium_percentage_loading",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/term-insurance-premiums-from-temporary-annuities/",
+    "reference": "Equivalence principle with expense loading",
+    "reason": "Gross premium G satisfies G=80+5+(1/10)G, so G=85/(9/10)=850/9.",
+    "expr": "(80+5)/(1-1/10)",
+    "exact": "850/9"
+  },
+  {
+    "id": "equivalence_premium_with_expenses",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/term-insurance-premiums-from-temporary-annuities/",
+    "reference": "PV premiums = PV benefits + PV expenses",
+    "reason": "Premium annuity factor 5 must fund 500 benefits plus 100 expenses: P=(500+100)/5=120.",
+    "expr": "(500+100)/5",
+    "exact": "120"
+  },
+  {
+    "id": "reserve_recursion_one_year",
+    "source": "https://www.clinicalbiostats.com/tutorials/actuarial-exam-fam/temporary-life-annuity-reserves/",
+    "reference": "Reserve recursion (V+P)(1+i)=qB+pV'",
+    "reason": "(100+20)(11/10)=132; subtract expected death cost 1000/50=20 and divide by survival 49/50 to get 800/7.",
+    "expr": "((100+20)*(11/10)-1000/50)/(49/50)",
+    "exact": "800/7"
+  },
+  {
+    "id": "insurance_loss_variance_bernoulli",
+    "source": "https://wanghemath.github.io/Book-MathFinance/chapters/chapter-28-risk-measures.html",
+    "reference": "Variance of Bernoulli loss B^2 q(1-q)",
+    "reason": "Discounted benefit 900 with death probability 1/20: variance 900^2(1/20)(19/20)=38475.",
+    "expr": "900^2*(1/20)*(19/20)",
+    "exact": "38475"
+  },
+  {
+    "id": "insurance_loss_standard_deviation",
+    "source": "https://wanghemath.github.io/Book-MathFinance/chapters/chapter-28-risk-measures.html",
+    "reference": "Standard deviation as square root of variance",
+    "reason": "Square root of variance 38475; tolerance 1e-12 covers floating rounding at this magnitude.",
+    "expr": "numeric(sqrt(38475), digits: 16)",
+    "approx": 196.1504524593303,
+    "atol": 1e-12
+  },
+  {
+    "id": "expected_utility_sqrt_lottery",
+    "source": "https://leetquant.org/learn/qt03-expected-value/expected-utility",
+    "reference": "Expected utility E[u(W)]",
+    "reason": "Equal chances of 1600 and 400 under sqrt utility: (40+20)/2=30.",
+    "expr": "(sqrt(1600)+sqrt(400))/2",
+    "exact": "30"
+  },
+  {
+    "id": "certainty_equivalent_sqrt_lottery",
+    "source": "https://leetquant.org/learn/qt03-expected-value/expected-utility",
+    "reference": "Certainty equivalent u(CE)=E[u(W)]",
+    "reason": "Expected utility 30 under sqrt utility inverts to CE=30^2=900.",
+    "expr": "((sqrt(1600)+sqrt(400))/2)^2",
+    "exact": "900"
+  },
+  {
+    "id": "risk_premium_sqrt_lottery",
+    "source": "https://leetquant.org/learn/qt03-expected-value/expected-utility",
+    "reference": "Risk premium pi=E[W]-CE",
+    "reason": "Mean wealth is 1000 and certainty equivalent is 900, so the risk premium is 100.",
+    "expr": "(1600+400)/2-900",
+    "exact": "100"
+  },
+  {
+    "id": "certainty_equivalent_log_lottery",
+    "source": "https://leetquant.org/learn/qt03-expected-value/expected-utility",
+    "reference": "Log utility certainty equivalent is geometric mean",
+    "reason": "Equal chances of 80 and 125 under log utility give CE=sqrt(80*125)=100.",
+    "expr": "sqrt(80*125)",
+    "exact": "100"
+  },
+  {
+    "id": "arrow_pratt_log_utility",
+    "source": "https://leetquant.org/learn/qt03-expected-value/expected-utility",
+    "reference": "Arrow-Pratt A(w)=-u''(w)/u'(w)",
+    "reason": "For log utility A(w)=1/w, so at wealth 200 it is 1/200.",
+    "setup": "symbol w: Real",
+    "expr": "subst(-diff(log(w), w, 2)/diff(log(w), w), w = 200)",
+    "exact": "1/200"
+  },
+  {
+    "id": "mixed_nash_indifference_probability",
+    "source": "https://cttir.github.io/strategy-in-r/sec-mixed-strategies.html",
+    "reference": "Indifference principle, equation 5.2",
+    "reason": "Row payoffs 3,0 versus 0,2: indifference 3q=2(1-q) gives q=2/5.",
+    "expr": "2/(3+2)",
+    "exact": "2/5"
+  },
+  {
+    "id": "mixed_strategy_expected_payoff",
+    "source": "https://cttir.github.io/strategy-in-r/sec-mixed-strategies.html",
+    "reference": "Expected payoff under mixing, equation 5.1",
+    "reason": "Matching-pennies payoffs with p=1/3,q=1/4: 1/12-3/12-2/12+6/12=1/6.",
+    "expr": "(1/3)*(1/4)-(1/3)*(3/4)-(2/3)*(1/4)+(2/3)*(3/4)",
+    "exact": "1/6"
+  },
+  {
+    "id": "rock_paper_scissors_uniform_value",
+    "source": "https://cttir.github.io/strategy-in-r/sec-mixed-strategies.html",
+    "reference": "Expected payoff under mixing, equation 5.1",
+    "reason": "Against a uniform mix, pure rock earns (0-1+1)/3=0.",
+    "expr": "(0-1+1)/3",
+    "exact": "0"
+  },
+  {
+    "id": "value_at_risk_uniform_loss",
+    "source": "https://wanghemath.github.io/Book-MathFinance/chapters/chapter-28-risk-measures.html",
+    "reference": "VaR as alpha-quantile of loss",
+    "reason": "Uniform loss on 0 to 1000 has 95 percent quantile 95/100*1000=950.",
+    "expr": "95/100*1000",
+    "exact": "950"
+  },
+  {
+    "id": "expected_shortfall_uniform_loss",
+    "source": "https://wanghemath.github.io/Book-MathFinance/chapters/chapter-28-risk-measures.html",
+    "reference": "ES as mean loss beyond VaR",
+    "reason": "Beyond the 950 VaR, uniform losses average (950+1000)/2=975.",
+    "expr": "(950+1000)/2",
+    "exact": "975"
+  },
+  {
+    "id": "expected_shortfall_discrete_loss",
+    "source": "https://wanghemath.github.io/Book-MathFinance/chapters/chapter-28-risk-measures.html",
+    "reference": "ES as conditional tail mean",
+    "reason": "Tail above 90 percent: (9/100*100+1/100*1000)/(1/10)=190.",
+    "expr": "((9/100)*100+(1/100)*1000)/(1/10)",
+    "exact": "190"
+  },
+  {
+    "id": "value_at_risk_normal_loss",
+    "source": "https://wanghemath.github.io/Book-MathFinance/chapters/chapter-28-risk-measures.html",
+    "reference": "Normal VaR mu+sigma z_alpha",
+    "reason": "Mean 0, sigma 100, z95=1.644853626951472 gives VaR about 164.485362695147; tolerance 1e-12 covers floating rounding at this magnitude.",
+    "expr": "numeric(100*1644853626951472/1000000000000000, digits: 16)",
+    "approx": 164.48536269514727,
+    "atol": 1e-12
+  }
+]

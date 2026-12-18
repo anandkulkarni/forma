@@ -1,0 +1,355 @@
+[
+  {
+    "id": "sophie_germain_quartic_identity",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Identities.html",
+    "reference": "Mathlib pow_four_add_four_mul_pow_four'",
+    "reason": "Sophie Germain: a^4+4b^4 factors as (a^2-2ab+2b^2)(a^2+2ab+2b^2); difference is zero.",
+    "setup": "symbol a: Real, b: Real",
+    "expr": "simplify(a^4+4*b^4-(a^2-2*a*b+2*b^2)*(a^2+2*a*b+2*b^2))",
+    "exact": "0"
+  },
+  {
+    "id": "brahmagupta_fibonacci_minus_identity",
+    "source": "https://en.wikipedia.org/wiki/Brahmagupta%E2%80%93Fibonacci_identity",
+    "reference": "Brahmagupta-Fibonacci identity, minus sign choice",
+    "reason": "(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2 by expansion.",
+    "setup": "symbol a: Real, b: Real, c: Real, d: Real",
+    "expr": "simplify((a^2+b^2)*(c^2+d^2)-((a*c-b*d)^2+(a*d+b*c)^2))",
+    "exact": "0"
+  },
+  {
+    "id": "brahmagupta_fibonacci_plus_identity",
+    "source": "https://en.wikipedia.org/wiki/Brahmagupta%E2%80%93Fibonacci_identity",
+    "reference": "Brahmagupta-Fibonacci identity, plus sign choice",
+    "reason": "The other sign choice gives (ac+bd)^2+(ad-bc)^2 for the same product.",
+    "setup": "symbol a: Real, b: Real, c: Real, d: Real",
+    "expr": "simplify((a^2+b^2)*(c^2+d^2)-((a*c+b*d)^2+(a*d-b*c)^2))",
+    "exact": "0"
+  },
+  {
+    "id": "brahmagupta_general_three_identity",
+    "source": "https://en.wikipedia.org/wiki/Brahmagupta%E2%80%93Fibonacci_identity",
+    "reference": "Brahmagupta identity with n=3",
+    "reason": "General form (a^2+nb^2)(c^2+nd^2)=(ac-nbd)^2+n(ad+bc)^2 at n=3.",
+    "setup": "symbol a: Real, b: Real, c: Real, d: Real",
+    "expr": "simplify((a^2+3*b^2)*(c^2+3*d^2)-((a*c-3*b*d)^2+3*(a*d+b*c)^2))",
+    "exact": "0"
+  },
+  {
+    "id": "lagrange_identity_three_dimensions",
+    "source": "https://en.wikipedia.org/wiki/Brahmagupta%E2%80%93Fibonacci_identity",
+    "reference": "Lagrange identity, three-dimensional form",
+    "reason": "|u|^2|v|^2=(u.v)^2+|u x v|^2 with u=(a,b,c), v=(d,e,f), expanded in components.",
+    "setup": "symbol a: Real, b: Real, c: Real, d: Real, e: Real, f: Real",
+    "expr": "simplify((a^2+b^2+c^2)*(d^2+e^2+f^2)-((a*d+b*e+c*f)^2+(b*f-c*e)^2+(c*d-a*f)^2+(a*e-b*d)^2))",
+    "exact": "0"
+  },
+  {
+    "id": "difference_of_eighth_powers_chain",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Identities.html",
+    "reference": "Difference of squares, iterated",
+    "reason": "Repeated difference of squares: (a-b)(a+b)(a^2+b^2)(a^4+b^4)=a^8-b^8.",
+    "setup": "symbol a: Real, b: Real",
+    "expr": "simplify((a-b)*(a+b)*(a^2+b^2)*(a^4+b^4)-(a^8-b^8))",
+    "exact": "0"
+  },
+  {
+    "id": "sum_of_cubes_factor_identity",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Identities.html",
+    "reference": "Sum of cubes factorisation",
+    "reason": "a^3+b^3=(a+b)(a^2-ab+b^2) by expansion.",
+    "setup": "symbol a: Real, b: Real",
+    "expr": "simplify(a^3+b^3-(a+b)*(a^2-a*b+b^2))",
+    "exact": "0"
+  },
+  {
+    "id": "difference_of_cubes_factor_identity",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Identities.html",
+    "reference": "Difference of cubes factorisation",
+    "reason": "a^3-b^3=(a-b)(a^2+ab+b^2) by expansion.",
+    "setup": "symbol a: Real, b: Real",
+    "expr": "simplify(a^3-b^3-(a-b)*(a^2+a*b+b^2))",
+    "exact": "0"
+  },
+  {
+    "id": "pythagorean_parametrization_identity",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Identities.html",
+    "reference": "Pythagorean triple parametrisation",
+    "reason": "(a^2-b^2)^2+(2ab)^2=(a^2+b^2)^2, the source of Pythagorean triples.",
+    "setup": "symbol a: Real, b: Real",
+    "expr": "simplify((a^2-b^2)^2+(2*a*b)^2-(a^2+b^2)^2)",
+    "exact": "0"
+  },
+  {
+    "id": "trinomial_square_expansion_identity",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Identities.html",
+    "reference": "Square of a trinomial",
+    "reason": "(a+b+c)^2=a^2+b^2+c^2+2ab+2ac+2bc by expansion.",
+    "setup": "symbol a: Real, b: Real, c: Real",
+    "expr": "simplify((a+b+c)^2-(a^2+b^2+c^2+2*a*b+2*a*c+2*b*c))",
+    "exact": "0"
+  },
+  {
+    "id": "binomial_fourth_power_identity",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Identities.html",
+    "reference": "Binomial theorem, fourth power",
+    "reason": "(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4 with binomial coefficients 1,4,6,4,1.",
+    "setup": "symbol a: Real, b: Real",
+    "expr": "simplify((a+b)^4-(a^4+4*a^3*b+6*a^2*b^2+4*a*b^3+b^4))",
+    "exact": "0"
+  },
+  {
+    "id": "difference_of_squares_cubes_mix_identity",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Identities.html",
+    "reference": "Polynomial identity by expansion",
+    "reason": "(a^2+ab+b^2)(a^2-ab+b^2)=a^4+a^2b^2+b^4, since it is (a^2+b^2)^2-(ab)^2.",
+    "setup": "symbol a: Real, b: Real",
+    "expr": "simplify((a^2+a*b+b^2)*(a^2-a*b+b^2)-(a^4+a^2*b^2+b^4))",
+    "exact": "0"
+  },
+  {
+    "id": "determinant_product_identity_2x2",
+    "source": "https://en.wikipedia.org/wiki/Brahmagupta%E2%80%93Fibonacci_identity",
+    "reference": "Determinant multiplicativity via Cauchy-Binet, 2x2 formula",
+    "reason": "det(AB)=det(A)det(B) for A=[[a,b],[c,d]], B=[[e,f],[g,h]], all entries written by formula.",
+    "setup": "symbol a: Real, b: Real, c: Real, d: Real, e: Real, f: Real, g: Real, h: Real",
+    "expr": "simplify(((a*e+b*g)*(c*f+d*h)-(a*f+b*h)*(c*e+d*g))-(a*d-b*c)*(e*h-f*g))",
+    "exact": "0"
+  },
+  {
+    "id": "determinant_transpose_identity_3x3",
+    "source": "https://en.wikipedia.org/wiki/Brahmagupta%E2%80%93Fibonacci_identity",
+    "reference": "Determinant of transpose, 3x3 cofactor formula",
+    "reason": "The 3x3 determinant formula is unchanged when rows and columns swap; both formulas are written out.",
+    "setup": "symbol a: Real, b: Real, c: Real, d: Real, e: Real, f: Real, g: Real, h: Real, i: Real",
+    "expr": "simplify((a*e*i+b*f*g+c*d*h-c*e*g-b*d*i-a*f*h)-(a*e*i+d*h*c+g*b*f-g*e*c-d*b*i-a*h*f))",
+    "exact": "0"
+  },
+  {
+    "id": "determinant_row_swap_sign_identity",
+    "source": "https://en.wikipedia.org/wiki/Brahmagupta%E2%80%93Fibonacci_identity",
+    "reference": "Row swap flips determinant sign, 2x2 formula",
+    "reason": "Swapping rows of [[a,b],[c,d]] gives determinant cb-da=-(ad-bc), so their sum is zero.",
+    "setup": "symbol a: Real, b: Real, c: Real, d: Real",
+    "expr": "simplify((c*b-d*a)+(a*d-b*c))",
+    "exact": "0"
+  },
+  {
+    "id": "determinant_scalar_multiple_identity",
+    "source": "https://en.wikipedia.org/wiki/Brahmagupta%E2%80%93Fibonacci_identity",
+    "reference": "det(kA)=k^2 det(A) for 2x2, k=2",
+    "reason": "Scaling both rows by 2 multiplies the 2x2 determinant by 4.",
+    "setup": "symbol a: Real, b: Real, c: Real, d: Real",
+    "expr": "simplify((2*a*2*d-2*b*2*c)-4*(a*d-b*c))",
+    "exact": "0"
+  },
+  {
+    "id": "cayley_hamilton_entry_identity",
+    "source": "https://en.wikipedia.org/wiki/Brahmagupta%E2%80%93Fibonacci_identity",
+    "reference": "Cayley-Hamilton theorem, 2x2 (1,1) entry",
+    "reason": "For A=[[a,b],[c,d]], A^2-(a+d)A+(ad-bc)I=0; its (1,1) entry is a^2+bc-(a+d)a+(ad-bc)=0.",
+    "setup": "symbol a: Real, b: Real, c: Real, d: Real",
+    "expr": "simplify((a^2+b*c)-(a+d)*a+(a*d-b*c))",
+    "exact": "0"
+  },
+  {
+    "id": "sine_sum_to_product_identity_more",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.6",
+    "reason": "sin x+sin y=2 sin((x+y)/2)cos((x-y)/2).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(sin(x)+sin(y)-2*sin((x+y)/2)*cos((x-y)/2))",
+    "exact": "0"
+  },
+  {
+    "id": "cosine_difference_sum_to_product_more",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21.9",
+    "reason": "cos x-cos y=-2 sin((x+y)/2)sin((x-y)/2).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(cos(x)-cos(y)+2*sin((x+y)/2)*sin((x-y)/2))",
+    "exact": "0"
+  },
+  {
+    "id": "sine_quadruple_angle_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21(iii) multiples of the argument",
+    "reason": "sin(4x)=2 sin(2x)cos(2x)=4 sin x cos x cos(2x) by two double-angle steps.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(sin(4*x)-4*sin(x)*cos(x)*cos(2*x))",
+    "exact": "0"
+  },
+  {
+    "id": "cosine_quadruple_angle_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21(iii) multiples of the argument",
+    "reason": "cos(4x)=8cos^4x-8cos^2x+1 from cos(2t)=2cos^2t-1 applied twice.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(cos(4*x)-(8*cos(x)^4-8*cos(x)^2+1))",
+    "exact": "0"
+  },
+  {
+    "id": "sine_cos_fourth_power_sum_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21(ii) squares and products",
+    "reason": "sin^4x+cos^4x=1-(1/2)sin^2(2x), from (sin^2+cos^2)^2 minus 2sin^2cos^2.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(sin(x)^4+cos(x)^4-(1-(1/2)*sin(2*x)^2))",
+    "exact": "0"
+  },
+  {
+    "id": "sine_cos_sixth_power_sum_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21(ii) squares and products",
+    "reason": "sin^6x+cos^6x=1-3sin^2x cos^2x, from a^3+b^3 with a=sin^2x, b=cos^2x.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(sin(x)^6+cos(x)^6-(1-3*sin(x)^2*cos(x)^2))",
+    "exact": "0"
+  },
+  {
+    "id": "sine_cofunction_identity_more",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21(i) addition formulas",
+    "reason": "sin(pi/2-x)=cos x by the sine difference formula.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(sin(pi/2-x)-cos(x))",
+    "exact": "0"
+  },
+  {
+    "id": "sine_shift_pi_identity",
+    "source": "https://dlmf.nist.gov/4.21",
+    "reference": "NIST DLMF 4.21(i) addition formulas",
+    "reason": "sin(x+pi)=-sin x, so sin(x+pi)+sin x=0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(sin(x+pi)+sin(x))",
+    "exact": "0"
+  },
+  {
+    "id": "sinh_triple_angle_identity",
+    "source": "https://dlmf.nist.gov/4.35",
+    "reference": "NIST DLMF 4.35.29",
+    "reason": "sinh(3x)=3 sinh x+4 sinh^3x.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(sinh(3*x)-(3*sinh(x)+4*sinh(x)^3))",
+    "exact": "0"
+  },
+  {
+    "id": "cosh_triple_angle_identity",
+    "source": "https://dlmf.nist.gov/4.35",
+    "reference": "NIST DLMF 4.35.30",
+    "reason": "cosh(3x)=-3 cosh x+4 cosh^3x.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(cosh(3*x)-(-3*cosh(x)+4*cosh(x)^3))",
+    "exact": "0"
+  },
+  {
+    "id": "sinh_quadruple_angle_identity",
+    "source": "https://dlmf.nist.gov/4.35",
+    "reference": "NIST DLMF 4.35.31",
+    "reason": "sinh(4x)=4 sinh^3x cosh x+4 cosh^3x sinh x.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(sinh(4*x)-(4*sinh(x)^3*cosh(x)+4*cosh(x)^3*sinh(x)))",
+    "exact": "0"
+  },
+  {
+    "id": "cosh_quadruple_angle_identity",
+    "source": "https://dlmf.nist.gov/4.35",
+    "reference": "NIST DLMF 4.35.32",
+    "reason": "cosh(4x)=cosh^4x+6 sinh^2x cosh^2x+sinh^4x.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(cosh(4*x)-(cosh(x)^4+6*sinh(x)^2*cosh(x)^2+sinh(x)^4))",
+    "exact": "0"
+  },
+  {
+    "id": "sinh_square_difference_identity",
+    "source": "https://dlmf.nist.gov/4.35",
+    "reference": "NIST DLMF 4.35.17",
+    "reason": "sinh^2x-sinh^2y=sinh(x+y)sinh(x-y).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(sinh(x)^2-sinh(y)^2-sinh(x+y)*sinh(x-y))",
+    "exact": "0"
+  },
+  {
+    "id": "cosh_sum_to_product_identity",
+    "source": "https://dlmf.nist.gov/4.35",
+    "reference": "NIST DLMF 4.35.7",
+    "reason": "cosh x+cosh y=2 cosh((x+y)/2)cosh((x-y)/2).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(cosh(x)+cosh(y)-2*cosh((x+y)/2)*cosh((x-y)/2))",
+    "exact": "0"
+  },
+  {
+    "id": "log_product_rule_numeric_identity",
+    "source": "https://openstax.org/books/precalculus/pages/4-5-logarithmic-properties",
+    "reference": "OpenStax Precalculus 4.5, product rule",
+    "reason": "For positive arguments log(35)=log(5)+log(7) since 35=5*7.",
+    "expr": "simplify(log(35)-log(5)-log(7))",
+    "exact": "0"
+  },
+  {
+    "id": "log_quotient_rule_numeric_identity",
+    "source": "https://openstax.org/books/precalculus/pages/4-5-logarithmic-properties",
+    "reference": "OpenStax Precalculus 4.5, quotient rule",
+    "reason": "log(9/4)=log(9)-log(4)=2log(3)-2log(2) for positive arguments.",
+    "expr": "simplify(log(9/4)-2*log(3)+2*log(2))",
+    "exact": "0"
+  },
+  {
+    "id": "log_power_rule_numeric_identity",
+    "source": "https://openstax.org/books/precalculus/pages/4-5-logarithmic-properties",
+    "reference": "OpenStax Precalculus 4.5, power rule",
+    "reason": "log(32)=5log(2) since 32=2^5.",
+    "expr": "simplify(log(32)-5*log(2))",
+    "exact": "0"
+  },
+  {
+    "id": "exp_sum_product_identity",
+    "source": "https://openstax.org/books/college-algebra-corequisite-support/pages/6-5-logarithmic-properties",
+    "reference": "OpenStax College Algebra 6.5, exponent product property",
+    "reason": "exp(x+y)=exp(x)exp(y) for all real x and y.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(exp(x+y)-exp(x)*exp(y))",
+    "exact": "0"
+  },
+  {
+    "id": "log_exp_inverse_identity",
+    "source": "https://openstax.org/books/precalculus/pages/4-5-logarithmic-properties",
+    "reference": "OpenStax Precalculus 4.5, inverse property",
+    "reason": "log(exp(x))=x for every real x.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(log(exp(x))-x)",
+    "exact": "0"
+  },
+  {
+    "id": "sum_first_eight_integers_formula",
+    "source": "https://openstax.org/books/college-algebra-corequisite-support/pages/6-5-logarithmic-properties",
+    "reference": "Finite arithmetic sum formula n(n+1)/2",
+    "reason": "Sum 1..8 equals 8*9/2=36 by pairing first and last terms.",
+    "expr": "simplify(sum(i in 1..8, i)-8*9/2)",
+    "exact": "0"
+  },
+  {
+    "id": "sum_squares_seven_formula_identity",
+    "source": "https://openstax.org/books/college-algebra-corequisite-support/pages/6-5-logarithmic-properties",
+    "reference": "Sum of squares formula n(n+1)(2n+1)/6",
+    "reason": "Sum of squares 1..7 equals 7*8*15/6=140.",
+    "expr": "simplify(sum(i in 1..7, i^2)-7*8*15/6)",
+    "exact": "0"
+  },
+  {
+    "id": "sum_cubes_square_of_sum_identity",
+    "source": "https://openstax.org/books/college-algebra-corequisite-support/pages/6-5-logarithmic-properties",
+    "reference": "Sum of cubes equals square of triangular sum",
+    "reason": "Sum of cubes 1..6 equals (1+...+6)^2=21^2.",
+    "expr": "simplify(sum(i in 1..6, i^3)-(sum(i in 1..6, i))^2)",
+    "exact": "0"
+  },
+  {
+    "id": "geometric_sum_ratio_three_identity",
+    "source": "https://openstax.org/books/college-algebra-corequisite-support/pages/6-5-logarithmic-properties",
+    "reference": "Finite geometric sum formula",
+    "reason": "Sum of 3^i for i=0..5 equals (3^6-1)/(3-1)=364.",
+    "expr": "simplify(sum(i in 0..5, 3^i)-(3^6-1)/2)",
+    "exact": "0"
+  }
+]

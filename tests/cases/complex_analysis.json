@@ -1,0 +1,354 @@
+[
+  {
+    "id": "cr_square_map_x_balance",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, Cauchy-Riemann equations",
+    "reason": "For z^2, u=x^2-y^2 and v=2xy, so u_x=2x and v_y=2x; their difference at (3,4) is 0.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(x^2-y^2,x)-diff(2*x*y,y), x=3, y=4)",
+    "exact": "0"
+  },
+  {
+    "id": "cr_square_map_y_balance",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, Cauchy-Riemann equations",
+    "reason": "For z^2, u_y=-2y and v_x=2y, so u_y+v_x=0 at every point, including (3,4).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(x^2-y^2,y)+diff(2*x*y,x), x=3, y=4)",
+    "exact": "0"
+  },
+  {
+    "id": "cr_exponential_x_balance",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, analytic functions",
+    "reason": "For e^z, u=e^x cos y and v=e^x sin y; u_x and v_y both equal e^x cos y, so the difference at (0,1) is 0.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(subst(diff(exp(x)*cos(y),x)-diff(exp(x)*sin(y),y), x=0, y=1))",
+    "exact": "0"
+  },
+  {
+    "id": "cr_exponential_y_balance",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, analytic functions",
+    "reason": "For e^z, u_y=-e^x sin y and v_x=e^x sin y, so u_y+v_x=0 at (2,1).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(subst(diff(exp(x)*cos(y),y)+diff(exp(x)*sin(y),x), x=2, y=1))",
+    "exact": "0"
+  },
+  {
+    "id": "cr_conjugate_map_failure",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, Cauchy-Riemann equations",
+    "reason": "Conjugation has u=x and v=-y, so u_x-v_y=1-(-1)=2, violating Cauchy-Riemann; conjugation is not analytic.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(x,x)-diff(-y,y), x=3, y=4)",
+    "exact": "2"
+  },
+  {
+    "id": "harmonic_cubic_laplacian_zero",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 5, harmonic functions",
+    "reason": "u=x^3-3xy^2 is Re(z^3); u_xx=6x and u_yy=-6x, so the Laplacian at (2,5) is 0.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(diff(x^3-3*x*y^2,x),x)+diff(diff(x^3-3*x*y^2,y),y), x=2, y=5)",
+    "exact": "0"
+  },
+  {
+    "id": "harmonic_conjugate_cubic_value",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 5, harmonic conjugates",
+    "reason": "The harmonic conjugate of Re(z^3) is Im(z^3)=3x^2y-y^3; at z=2+i this is 12-1=11.",
+    "expr": "imag((2+im)^3)",
+    "exact": "11"
+  },
+  {
+    "id": "harmonic_log_modulus_laplacian",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 5, harmonic functions",
+    "reason": "u=(1/2)log(x^2+y^2)=log|z| is harmonic away from 0; its Laplacian at (3,4) is 0.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(subst(diff(diff(log(x^2+y^2)/2,x),x)+diff(diff(log(x^2+y^2)/2,y),y), x=3, y=4))",
+    "exact": "0"
+  },
+  {
+    "id": "harmonic_conjugate_argument_value",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 5, harmonic conjugates",
+    "reason": "A harmonic conjugate of log|z| is arg z; at 1+i the argument is pi/4, rounded to 15 decimals.",
+    "expr": "numeric(atan(1), digits: 16)",
+    "approx": 0.785398163397448,
+    "atol": 1e-14
+  },
+  {
+    "id": "cr_inverse_map_balance",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, Cauchy-Riemann equations",
+    "reason": "For 1/z, u=x/(x^2+y^2) and v=-y/(x^2+y^2); u_x-v_y=0 away from 0, including (2,1).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(subst(diff(x/(x^2+y^2),x)-diff(-y/(x^2+y^2),y), x=2, y=1))",
+    "exact": "0"
+  },
+  {
+    "id": "contour_unit_reciprocal_imag_part",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, line integrals",
+    "reason": "On z=e^(it), dz/z=i dt, so the imaginary part of the unit-circle integral is integral of 1 from 0 to 2pi, namely 2pi.",
+    "setup": "symbol t: Real",
+    "expr": "numeric(integrate(1, t, 0, 2*pi), digits: 16)",
+    "approx": 6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "contour_unit_z_real_part",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, Cauchy theorem",
+    "reason": "On z=e^(it), z dz=(-sin 2t+i cos 2t)dt; the real part integrates to 0 over a full period, as Cauchy's theorem requires.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(-sin(2*t), t, 0, 2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "contour_unit_z_imag_part",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, Cauchy theorem",
+    "reason": "On z=e^(it), z dz=(-sin 2t+i cos 2t)dt; the imaginary part integrates to 0 over a full period.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(cos(2*t), t, 0, 2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "contour_unit_reciprocal_square_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "On z=e^(it), dz/z^2=(sin t+i cos t)dt; the real part integrates to 0, matching residue 0 at the double pole.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(sin(t), t, 0, 2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "contour_unit_cube_real_part",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, Cauchy theorem",
+    "reason": "On z=e^(it), z^2 dz=(-sin 3t+i cos 3t)dt; the real part integrates to 0 over a full period.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(-sin(3*t), t, 0, 2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "contour_diagonal_square_imag_part",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, line integrals",
+    "reason": "Along z=t+it for t in [0,1], z dz=2it dt, so the imaginary part is integral of 2t, which is 1; this matches (1+i)^2/2=i.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(2*t, t, 0, 1)",
+    "exact": "1"
+  },
+  {
+    "id": "contour_semicircle_reciprocal_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, line integrals",
+    "reason": "On the upper unit semicircle z=e^(it), t in [0,pi], dz/z=i dt, so the imaginary part is pi.",
+    "setup": "symbol t: Real",
+    "expr": "numeric(integrate(1, t, 0, pi), digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "contour_unit_reciprocal_cubed_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "On z=e^(it), dz/z^3=(sin 2t+i cos 2t)dt; the imaginary part integrates to 0, matching residue 0.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(cos(2*t), t, 0, 2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "residue_simple_pole_rational_shift",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10(iii)-(iv), residue",
+    "reason": "(x+2)/(x-1) has a simple pole at 1 with residue limit of (x-1)f(x), which is 3.",
+    "setup": "symbol x: Real",
+    "expr": "limit((x-1)*(x+2)/(x-1), x, 1)",
+    "exact": "3"
+  },
+  {
+    "id": "residue_double_pole_exponential",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10(iii), Laurent coefficient a_-1",
+    "reason": "e^z/z^2 = 1/z^2+1/z+1/2+..., so the residue at 0 is 1, also the derivative of e^x at 0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(exp(x),x), x=0)",
+    "exact": "1"
+  },
+  {
+    "id": "residue_cosine_over_square_zero",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10(iii), Laurent coefficient a_-1",
+    "reason": "cos z/z^2 = 1/z^2-1/2+z^2/24-..., with no 1/z term, so the residue is 0; it equals the derivative of cos at 0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(cos(x),x), x=0)",
+    "exact": "0"
+  },
+  {
+    "id": "residue_sine_over_cube_zero",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10(iii), Laurent coefficient a_-1",
+    "reason": "sin z/z^3 = 1/z^2-1/6+z^2/120-..., with no 1/z term, so the residue is 0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(diff(sin(x),x),x), x=0)/2",
+    "exact": "0"
+  },
+  {
+    "id": "residue_exponential_over_cube_half",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10(iii), Laurent coefficient a_-1",
+    "reason": "e^z/z^3 has 1/z coefficient 1/2! = 1/2, the second derivative of e^x at 0 divided by 2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(diff(exp(x),x),x), x=0)/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "residue_inverse_quadratic_at_i_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "1/(z^2+1) at z=i has residue 1/(2i)=-i/2, whose imaginary part is -1/2.",
+    "expr": "imag(1/(2*im))",
+    "exact": "-1/2"
+  },
+  {
+    "id": "residue_inverse_quadratic_at_minus_i_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "1/(z^2+1) at z=-i has residue 1/(-2i)=i/2, whose imaginary part is 1/2.",
+    "expr": "imag(1/(-2*im))",
+    "exact": "1/2"
+  },
+  {
+    "id": "residue_log_derivative_triple_zero",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10(iv), argument principle 1.10.9",
+    "reason": "For f=(z-2)^3, f'/f=3/(z-2), a simple pole at 2 with residue 3, the zero multiplicity.",
+    "setup": "symbol x: Real",
+    "expr": "limit((x-2)*3/(x-2), x, 2)",
+    "exact": "3"
+  },
+  {
+    "id": "laurent_exp_reciprocal_inverse_square_coeff",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10(iii), Laurent series 1.10.6",
+    "reason": "e^(1/z)=1+1/z+1/(2z^2)+... from the exponential series in w=1/z, so the z^-2 coefficient is 1/2! = 1/2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(diff(exp(x),x),x), x=0)/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "laurent_sine_over_z_constant_term",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10(iii), removable singularity",
+    "reason": "sin z/z = 1-z^2/6+..., a removable singularity at 0 with constant term 1, the limit of sin x/x.",
+    "setup": "symbol x: Real",
+    "expr": "limit(sin(x)/x, x, 0)",
+    "exact": "1"
+  },
+  {
+    "id": "laurent_cosine_over_square_inverse_square_coeff",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10(iii), Laurent series 1.10.6",
+    "reason": "cos z/z^2 = 1/z^2-1/2+..., so the z^-2 coefficient is 1, the limit of cos x at 0.",
+    "setup": "symbol x: Real",
+    "expr": "limit(cos(x), x, 0)",
+    "exact": "1"
+  },
+  {
+    "id": "laurent_shifted_pole_quadratic_coeff",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10(i), Taylor theorem 1.10.1",
+    "reason": "1/(z-1) = -1-z-z^2-... for |z|<1, so the z^2 coefficient is -1, the second derivative at 0 divided by 2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(diff(1/(x-1),x),x), x=0)/2",
+    "exact": "-1"
+  },
+  {
+    "id": "laurent_partial_fraction_constant_term",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10(iii), Laurent series 1.10.6",
+    "reason": "1/(z(z-1)) = -1/z-1-z-... for 0<|z|<1, so the constant term is -1, the derivative of 1/(x-1) at 0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/(x-1),x), x=0)",
+    "exact": "-1"
+  },
+  {
+    "id": "laurent_exponential_shifted_double_pole_residue",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10(iii)-(iv), residue",
+    "reason": "e^z/(z-1)^2 has residue e^1 at the double pole z=1, since the residue is the derivative of e^z there.",
+    "expr": "numeric(exp(1), digits: 16)",
+    "approx": 2.718281828459045,
+    "atol": 1e-14
+  },
+  {
+    "id": "laurent_principal_part_double_pole_coeff",
+    "source": "https://dlmf.nist.gov/1.10",
+    "reference": "NIST DLMF 1.10(iii), principal part",
+    "reason": "(z+3)/(z-1)^2 near z=1 has z^-2 coefficient equal to the numerator value 4 at z=1.",
+    "setup": "symbol x: Real",
+    "expr": "limit((x-1)^2*(x+3)/(x-1)^2, x, 1)",
+    "exact": "4"
+  },
+  {
+    "id": "conformal_cayley_at_i_real_part",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "The Cayley map (z-i)/(z+i) sends z=i to 0, whose real part is 0.",
+    "expr": "real((im-im)/(im+im))",
+    "exact": "0"
+  },
+  {
+    "id": "conformal_cayley_at_one_imag_part",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "The Cayley map at z=1 gives (1-i)/(1+i)=-i, whose imaginary part is -1.",
+    "expr": "simplify(imag((1-im)/(1+im)))",
+    "exact": "-1"
+  },
+  {
+    "id": "conformal_mobius_fixed_point_value",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "The Mobius map (2z+1)/(z+2) fixes z=1, since (2+1)/(1+2)=1.",
+    "expr": "real((2*1+1)/(1+2))",
+    "exact": "1"
+  },
+  {
+    "id": "conformal_joukowski_at_two_real_part",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "The Joukowski map (z+1/z)/2 at z=2 is (2+1/2)/2=5/4.",
+    "expr": "real((2+1/2)/2)",
+    "exact": "5/4"
+  },
+  {
+    "id": "conformal_joukowski_unit_circle_imag_part",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "The Joukowski map sends z=i to (i+1/i)/2=0, so the imaginary part is 0; the unit circle maps to the segment [-1,1].",
+    "expr": "imag((im+1/im)/2)",
+    "exact": "0"
+  },
+  {
+    "id": "conformal_square_map_angle_doubling_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "Squaring doubles arguments: (1+i)^2=2i, whose imaginary part is 2.",
+    "expr": "simplify(imag((1+im)^2))",
+    "exact": "2"
+  },
+  {
+    "id": "conformal_inversion_real_part",
+    "source": "https://dlmf.nist.gov/1.9",
+    "reference": "NIST DLMF 1.9(iv), conformal mapping",
+    "reason": "Inversion sends 3+4i to 1/(3+4i)=(3-4i)/25, whose real part is 3/25.",
+    "expr": "real(1/(3+4*im))",
+    "exact": "3/25"
+  }
+]

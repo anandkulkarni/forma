@@ -1,0 +1,333 @@
+[
+  {
+    "id": "reynolds_pipe_water_flow",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.5, Reynolds number NR=2*rho*v*r/eta",
+    "reason": "rho=1000, v=1/2, r=1/100, eta=1/1000: 2*1000*(1/2)*(1/100)/(1/1000)=10000, turbulent regime.",
+    "expr": "2*1000*(1/2)*(1/100)/(1/1000)",
+    "exact": "10000"
+  },
+  {
+    "id": "reynolds_pipe_viscous_oil",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.5, Reynolds number",
+    "reason": "rho=900, v=1/10, r=1/20, eta=9/10: 2*900*(1/10)*(1/20)/(9/10)=10, deeply laminar.",
+    "expr": "2*900*(1/10)*(1/20)/(9/10)",
+    "exact": "10"
+  },
+  {
+    "id": "reynolds_object_in_fluid",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.6, NR'=rho*v*L/eta",
+    "reason": "rho=1000, v=2, L=1/10, eta=1/1000 gives 1000*2*(1/10)/(1/1000)=200000.",
+    "expr": "1000*2*(1/10)/(1/1000)",
+    "exact": "200000"
+  },
+  {
+    "id": "critical_velocity_laminar_pipe",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.5, laminar below NR about 2000",
+    "reason": "Solving NR=2*rho*v*r/eta for v at NR=2000, eta=1/1000, rho=1000, r=1/100: v=2000*(1/1000)/(2*1000/100)=1/10.",
+    "expr": "2000*(1/1000)/(2*1000*(1/100))",
+    "exact": "1/10"
+  },
+  {
+    "id": "poiseuille_flow_rate_tube",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.4, Poiseuille law Q=(dP)*pi*r^4/(8*eta*l)",
+    "reason": "dP=64, r=1/2, eta=1/2, l=2: Q=64*pi*(1/16)/(8*(1/2)*2)=pi/2, rounded to 15 decimals.",
+    "expr": "numeric((64*pi*(1/2)^4)/(8*(1/2)*2), digits: 16)",
+    "approx": 1.570796326794897,
+    "atol": 1e-14
+  },
+  {
+    "id": "poiseuille_resistance_tube",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.4, resistance R=8*eta*l/(pi*r^4)",
+    "reason": "eta=1/2, l=2, r=1/2: R=8*(1/2)*2/(pi/16)=128/pi, rounded to 15 decimals.",
+    "expr": "numeric(8*(1/2)*2/(pi*(1/2)^4), digits: 16)",
+    "approx": 40.74366543152521,
+    "atol": 1e-14
+  },
+  {
+    "id": "poiseuille_radius_doubling_ratio",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.4, Q proportional to r^4",
+    "reason": "Doubling radius from 1/10 to 1/5 at fixed pressure drop multiplies flow by ((1/5)/(1/10))^4=2^4=16.",
+    "expr": "((1/5)/(1/10))^4",
+    "exact": "16"
+  },
+  {
+    "id": "poiseuille_pressure_drop_flow",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.4, pressure drop dP=R*Q",
+    "reason": "eta=1/2, l=2, Q=1/100, r=1/10: dP=8*(1/2)*2*(1/100)/(pi*(1/10)^4)=800/pi, rounded to 15 decimals.",
+    "expr": "numeric(8*(1/2)*2*(1/100)/(pi*(1/10)^4), digits: 16)",
+    "approx": 254.64790894703253,
+    "atol": 1e-14
+  },
+  {
+    "id": "stokes_drag_sphere_slow",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.6, viscous drag on sphere F=6*pi*eta*r*v",
+    "reason": "eta=1/10, r=1/20, v=2: F=6*pi*(1/10)*(1/20)*2=3*pi/50, rounded to 15 decimals.",
+    "expr": "numeric(6*pi*(1/10)*(1/20)*2, digits: 16)",
+    "approx": 0.188495559215388,
+    "atol": 1e-14
+  },
+  {
+    "id": "terminal_velocity_stokes_sphere",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.6, terminal velocity in viscous fluid",
+    "reason": "v=2*r^2*g*(rho_s-rho_f)/(9*eta) with r=1/100, g=10, density difference 900, eta=1/10: 2*(1/10000)*10*900/(9/10)=2.",
+    "expr": "2*(1/100)^2*10*900/(9*(1/10))",
+    "exact": "2"
+  },
+  {
+    "id": "quadratic_drag_force_body",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.6, drag proportional to v^2 at high Reynolds number",
+    "reason": "F=(1/2)*rho*v^2*Cd*A with rho=2, v=10, Cd=1/2, A=1/10: (1/2)*2*100*(1/2)*(1/10)=5.",
+    "expr": "(1/2)*2*10^2*(1/2)*(1/10)",
+    "exact": "5"
+  },
+  {
+    "id": "drag_power_cruising_body",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.6, power against drag P=F*v",
+    "reason": "P=(1/2)*rho*Cd*A*v^3 with rho=2, Cd=1/2, A=1/10, v=10: (1/2)*2*(1/2)*(1/10)*1000=50.",
+    "expr": "(1/2)*2*(1/2)*(1/10)*10^3",
+    "exact": "50"
+  },
+  {
+    "id": "continuity_velocity_contraction_pipe",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.1, continuity A1*v1=A2*v2",
+    "reason": "Radius halves from 1/5 to 1/10 so area quarters; v2=3*((1/5)/(1/10))^2=3*4=12.",
+    "expr": "3*((1/5)/(1/10))^2",
+    "exact": "12"
+  },
+  {
+    "id": "bernoulli_speed_pressure_drop",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.2, Bernoulli equation",
+    "reason": "From rest, (1/2)*rho*v^2=dP with rho=1000, dP=5000: v=sqrt(2*5000/1000)=sqrt(10), rounded to 15 decimals.",
+    "expr": "numeric(sqrt(2*5000/1000), digits: 16)",
+    "approx": 3.16227766016838,
+    "atol": 1e-14
+  },
+  {
+    "id": "hydrostatic_pressure_at_depth",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Chapter 12, pressure in a fluid P=rho*g*h",
+    "reason": "rho=1000, g=10, h=3 gives gauge pressure 1000*10*3=30000.",
+    "expr": "1000*10*3",
+    "exact": "30000"
+  },
+  {
+    "id": "buoyant_force_displaced_water",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Chapter 12, Archimedes principle",
+    "reason": "F=rho*g*V with rho=1000, g=10, V=1/500 gives 1000*10/500=20.",
+    "expr": "1000*10*(1/500)",
+    "exact": "20"
+  },
+  {
+    "id": "darcy_friction_factor_laminar",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Sections 12.4-12.5, laminar pipe flow",
+    "reason": "For laminar pipe flow f=64/Re; at Re=800, f=64/800=2/25.",
+    "expr": "64/800",
+    "exact": "2/25"
+  },
+  {
+    "id": "darcy_head_loss_pipe",
+    "source": "https://openstax.org/books/college-physics-2e/pages/12-section-summary",
+    "reference": "College Physics 2e Section 12.4, flow resistance and pressure drop",
+    "reason": "hf=f*(L/D)*v^2/(2*g) with f=1/50, L/D=100, v=2, g=10: (1/50)*100*4/20=2/5.",
+    "expr": "(1/50)*100*2^2/(2*10)",
+    "exact": "2/5"
+  },
+  {
+    "id": "carnot_efficiency_900_300",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Section 4.5, Carnot cycle",
+    "reason": "eta=1-Tc/Th=1-300/900=2/3.",
+    "expr": "1-300/900",
+    "exact": "2/3"
+  },
+  {
+    "id": "carnot_work_output_cycle",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Sections 4.2 and 4.5",
+    "reason": "Qh=900 between 900 K and 300 K: W=eta*Qh=(2/3)*900=600.",
+    "expr": "(1-300/900)*900",
+    "exact": "600"
+  },
+  {
+    "id": "heat_pump_cop_carnot_cycle",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Section 4.3, heat pump COP",
+    "reason": "COP_H=Th/(Th-Tc)=300/(300-250)=6.",
+    "expr": "300/(300-250)",
+    "exact": "6"
+  },
+  {
+    "id": "refrigerator_work_input_carnot",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Section 4.3, refrigerator COP",
+    "reason": "COP_R=Tc/(Th-Tc)=250/50=5, so removing Qc=600 needs W=600/5=120.",
+    "expr": "600/(250/(300-250))",
+    "exact": "120"
+  },
+  {
+    "id": "otto_efficiency_ratio_eight",
+    "source": "https://ocw.mit.edu/ans7870/16/16.unified/thermoF03/chapter_5.htm",
+    "reference": "MIT Unified Engineering Thermodynamics Ch 5, Otto cycle",
+    "reason": "eta=1-r^(1-gamma) with r=8, gamma=7/5: 1-8^(-2/5), rounded to 15 decimals.",
+    "expr": "numeric(1-8^(-2/5), digits: 16)",
+    "approx": 0.564724718351938,
+    "atol": 1e-14
+  },
+  {
+    "id": "otto_efficiency_ratio_thirty_two",
+    "source": "https://ocw.mit.edu/ans7870/16/16.unified/thermoF03/chapter_5.htm",
+    "reference": "MIT Unified Engineering Thermodynamics Ch 5, Otto cycle",
+    "reason": "r=32, gamma=7/5: r^(gamma-1)=32^(2/5)=4, so eta=1-1/4=3/4.",
+    "expr": "simplify(1-32^(-2/5))",
+    "exact": "3/4"
+  },
+  {
+    "id": "diesel_efficiency_cutoff_two",
+    "source": "https://ocw.mit.edu/ans7870/16/16.unified/thermoF03/chapter_5.htm",
+    "reference": "MIT Unified Engineering Thermodynamics Ch 5, Diesel cycle",
+    "reason": "eta=1-r^(1-gamma)*(rc^gamma-1)/(gamma*(rc-1)) with r=16, rc=2, gamma=7/5, rounded to 15 decimals.",
+    "expr": "numeric(1-16^(-2/5)*((2^(7/5)-1)/((7/5)*(2-1))), digits: 16)",
+    "approx": 0.613804581712214,
+    "atol": 1e-14
+  },
+  {
+    "id": "brayton_efficiency_pressure_ratio",
+    "source": "https://ocw.mit.edu/ans7870/16/16.unified/thermoF03/chapter_5.htm",
+    "reference": "MIT Unified Engineering Thermodynamics Ch 5, Brayton cycle",
+    "reason": "eta=1-rp^(-(gamma-1)/gamma) with rp=32, gamma=7/5: exponent (2/5)/(7/5)=2/7, so 1-32^(-2/7), rounded to 15 decimals.",
+    "expr": "numeric(1-32^(-2/7), digits: 16)",
+    "approx": 0.628501427715763,
+    "atol": 1e-14
+  },
+  {
+    "id": "entropy_change_reservoir_cooling",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Section 4.6, entropy dS=dQ/T",
+    "reason": "Removing Q=600 at T=300 changes reservoir entropy by -600/300=-2.",
+    "expr": "-600/300",
+    "exact": "-2"
+  },
+  {
+    "id": "entropy_isothermal_expansion_gas",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Section 4.6, entropy of ideal gas",
+    "reason": "dS=n*R*ln(V2/V1) with n=2, R=8.314, volume ratio 3: 2*8.314*ln(3), rounded to 15 decimals.",
+    "expr": "numeric(2*8.314*log(3), digits: 16)",
+    "approx": 18.26772513597333,
+    "atol": 1e-14
+  },
+  {
+    "id": "entropy_heating_constant_volume",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Section 4.6, entropy change integral",
+    "reason": "dS=n*Cv*ln(T2/T1) with n=1, Cv=25/2, T doubling 300 to 600: (25/2)*ln(2), rounded to 15 decimals.",
+    "expr": "numeric((25/2)*log(600/300), digits: 16)",
+    "approx": 8.664339756999317,
+    "atol": 1e-14
+  },
+  {
+    "id": "entropy_universe_conduction_rod",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Section 4.6, entropy generation",
+    "reason": "Heat Q=600 flows 600 K to 300 K: universe gains 600/300-600/600=2-1=1.",
+    "expr": "600/300-600/600",
+    "exact": "1"
+  },
+  {
+    "id": "entropy_melting_phase_change",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Section 4.6, entropy at constant temperature",
+    "reason": "Melting absorbs Q=27300 at T=273: dS=27300/273=100.",
+    "expr": "27300/273",
+    "exact": "100"
+  },
+  {
+    "id": "conduction_rate_through_slab",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "University Physics Vol 2 Section 1.6, heat conduction",
+    "reason": "P=k*A*(Th-Tc)/d with k=2, A=1/2, dT=40, d=1/10: 2*(1/2)*40/(1/10)=400.",
+    "expr": "2*(1/2)*40/(1/10)",
+    "exact": "400"
+  },
+  {
+    "id": "conduction_interface_temperature_slabs",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "University Physics Vol 2 Section 1.6, conduction in series",
+    "reason": "Equal thickness slabs k1=1, k2=3 between 100 and 0: flux balance 1*(100-Ti)=3*Ti gives Ti=25.",
+    "expr": "100/(1+3)",
+    "exact": "25"
+  },
+  {
+    "id": "isothermal_work_ideal_gas_expansion",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Ch 3-4, isothermal work nRT ln(V2/V1)",
+    "reason": "With nRT=2500 and volume doubling, W=2500*ln(2), rounded to 15 decimals.",
+    "expr": "numeric(2500*log(2), digits: 16)",
+    "approx": 1732.8679513998632,
+    "atol": 1e-14
+  },
+  {
+    "id": "adiabatic_work_ideal_gas_expansion",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Ch 3, adiabatic work (P1V1-P2V2)/(gamma-1)",
+    "reason": "P1V1=1000, P2V2=400, gamma=7/5: W=600/(2/5)=1500.",
+    "expr": "(1000-400)/((7/5)-1)",
+    "exact": "1500"
+  },
+  {
+    "id": "isobaric_work_gas_expansion",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Ch 3, work at constant pressure",
+    "reason": "W=P*dV with P=200000 and dV=1/100 gives 2000.",
+    "expr": "200000*(1/100)",
+    "exact": "2000"
+  },
+  {
+    "id": "isochoric_heat_input_gas",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Ch 3, heat at constant volume",
+    "reason": "Q=n*Cv*dT with n=2, Cv=25/2, dT=40: 2*(25/2)*40=1000.",
+    "expr": "2*(25/2)*40",
+    "exact": "1000"
+  },
+  {
+    "id": "adiabatic_temperature_after_compression",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Ch 3, adiabatic T*V^(gamma-1) constant",
+    "reason": "T2=T1*(V1/V2)^(gamma-1)=300*32^(2/5)=300*4=1200.",
+    "expr": "simplify(300*32^(2/5))",
+    "exact": "1200"
+  },
+  {
+    "id": "adiabatic_pressure_ratio_compression",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Ch 3, adiabatic P*V^gamma constant",
+    "reason": "P2/P1=(V1/V2)^gamma=32^(7/5)=128.",
+    "expr": "simplify(32^(7/5))",
+    "exact": "128"
+  },
+  {
+    "id": "internal_energy_monatomic_gas",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "University Physics Vol 2 Ch 3, U=(3/2)nRT monatomic",
+    "reason": "n=2, R=25/3, T=300: U=(3/2)*2*(25/3)*300=7500.",
+    "expr": "(3/2)*2*(25/3)*300",
+    "exact": "7500"
+  }
+]

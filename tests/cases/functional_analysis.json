@@ -1,0 +1,331 @@
+[
+    {
+        "exact": "11/2",
+        "expr": "abs(2)+abs(-3)+abs(1/2)",
+        "id": "fa_l1_sequence_norm",
+        "reason": "For counting measure the L1 norm is the sum of absolute values: 2+3+1/2=11/2.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 2, Proposition 2.9, equation (2.109), p. 60",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "5",
+        "expr": "sqrt(3^2+4^2)",
+        "id": "fa_l2_sequence_norm",
+        "reason": "The ell2 norm squared is 3^2+4^2=25, so the norm is 5.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 1, equation (1.24), p. 13",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "5",
+        "expr": "(abs(-2)+abs(5)+abs(abs(-2)-abs(5)))/2",
+        "id": "fa_linf_sequence_norm",
+        "reason": "The supremum norm of (-2,5,-1) is the largest absolute entry, 5; the expression evaluates that maximum.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 1, equation (1.28), p. 15",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "2",
+        "expr": "integrate(abs(x), x, 0, 2)",
+        "id": "fa_l1_linear_function_norm",
+        "reason": "On [0,2], x is nonnegative and its integral is [x^2/2] from 0 to 2, namely 2.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 2, Proposition 2.9, equation (2.109), p. 60",
+        "setup": "symbol x: Real",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "5/2",
+        "expr": "integrate(1-x, x, -1, 1)+integrate(x-1, x, 1, 2)",
+        "id": "fa_l1_shifted_linear_norm",
+        "reason": "Splitting |x-1| at x=1 on [-1,2] gives triangular areas 2 and 1/2, totaling 5/2.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 2, Proposition 2.9, equation (2.109), p. 60",
+        "setup": "symbol x: Real",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "3",
+        "expr": "sqrt(integrate(x^2, x, 0, 3))",
+        "id": "fa_l2_linear_function_norm",
+        "reason": "The squared L2 norm of x on [0,3] is the integral of x^2, which is 9; its square root is 3.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 2, Proposition 2.9, equation (2.109), p. 60",
+        "setup": "symbol x: Real",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "7/3",
+        "expr": "integrate((1+x)^2, x, 0, 1)",
+        "id": "fa_l2_affine_squared_norm",
+        "reason": "Expanding (1+x)^2 and integrating over [0,1] gives 1+1+1/3=7/3 for the squared L2 norm.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 2, Proposition 2.9, equation (2.109), p. 60",
+        "setup": "symbol x: Real",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "3",
+        "expr": "(abs(-3)+abs(1)+abs(abs(-3)-abs(1)))/2",
+        "id": "fa_linf_affine_function_norm",
+        "reason": "For 2x-3 on [0,2], the endpoint absolute values are 3 and 1, and monotonicity makes the supremum norm 3.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 1, Section 3, equation (1.28), p. 15",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "-3",
+        "expr": "dot([2,-1,3], [4,5,-2])",
+        "id": "fa_inner_product_sequence",
+        "reason": "The sequence inner product is 2*4+(-1)*5+3*(-2)=-3.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, equation (3.15), p. 67",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "0",
+        "expr": "real(simplify((1+2*im)*(3+im)+(-im)*(2-im)))",
+        "id": "fa_inner_product_complex_real_part",
+        "reason": "With linearity in the first entry, (1+2i)(3+i)+(-i)(2-i)=5i, whose real part is 0.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, equations (3.1) and (3.14), pp. 65-67",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "5",
+        "expr": "imag(simplify((1+2*im)*(3+im)+(-im)*(2-im)))",
+        "id": "fa_inner_product_complex_imag_part",
+        "reason": "With linearity in the first entry, (1+2i)(3+i)+(-i)(2-i)=5i, whose imaginary part is 5.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, equations (3.1) and (3.14), pp. 65-67",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "1/4",
+        "expr": "integrate(x*x^2, x, 0, 1)",
+        "id": "fa_inner_product_monomials_l2",
+        "reason": "The L2 inner product of x and x^2 on [0,1] is the integral of x^3, namely 1/4.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, equation (3.17), p. 67",
+        "setup": "symbol x: Real",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "0",
+        "expr": "integrate(cos(x), x, 0, pi)",
+        "id": "fa_inner_product_constant_cosine_l2",
+        "reason": "The integral of cos(x) from 0 to pi is sin(pi)-sin(0)=0, so the functions are orthogonal there.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, equation (3.17), p. 67",
+        "setup": "symbol x: Real",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "49",
+        "expr": "dot([1,2], [1,2])*dot([3,-1], [3,-1])-dot([1,2], [3,-1])^2",
+        "id": "fa_cauchy_schwarz_slack_squared",
+        "reason": "For u=(1,2) and v=(3,-1), the squared Cauchy-Schwarz slack is 5*10-1^2=49.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, Lemma 3.2, equation (3.8), p. 66",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "0",
+        "expr": "dot([3,-2], [3,-2])+dot([1,4], [1,4])-2*(dot([2,1], [2,1])+dot([1,-3], [1,-3]))",
+        "id": "fa_parallelogram_identity_residual",
+        "reason": "For u=(2,1) and v=(1,-3), the parallelogram sides give 13+17-2(5+10)=0.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, Section 7, Parallelogram law, p. 70",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "11/25",
+        "expr": "dot([1,2], [3,4])/dot([3,4], [3,4])",
+        "id": "fa_projection_coefficient_vector",
+        "reason": "Projecting (1,2) onto (3,4) has coefficient ((1,2) dot (3,4))/25=11/25.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, Lemma 3.3, equation (3.52), p. 72",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "33/25",
+        "expr": "(dot([1,2], [3,4])/dot([3,4], [3,4]))*3",
+        "id": "fa_projection_first_component_vector",
+        "reason": "The projection coefficient is 11/25, so the first component along (3,4) is 33/25.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, Lemma 3.3, equation (3.52), p. 72",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "4/25",
+        "expr": "dot([1,2], [1,2])-(dot([1,2], [3,4])/dot([3,4], [3,4]))^2*dot([3,4], [3,4])",
+        "id": "fa_projection_residual_squared_vector",
+        "reason": "Pythagoras gives residual squared norm 5-(11/25)^2*25=4/25.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, Section 9, Orthocomplements and projections, p. 71",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "1/3",
+        "expr": "integrate(x^2, x, 0, 1)",
+        "id": "fa_projection_onto_constants_l2",
+        "reason": "The unit constant function has coefficient equal to the integral of x^2 over [0,1], namely 1/3.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, Lemma 3.3, equation (3.52), p. 72",
+        "setup": "symbol x: Real",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "4/45",
+        "expr": "integrate((x^2-1/3)^2, x, 0, 1)",
+        "id": "fa_projection_residual_squared_l2",
+        "reason": "The residual x^2-1/3 has squared L2 norm 1/5-2/9+1/9=4/45 on [0,1].",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, Section 9, Orthocomplements and projections, p. 71",
+        "setup": "symbol x: Real",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "13",
+        "expr": "2^2+(-3)^2",
+        "id": "fa_projection_span_squared_norm",
+        "reason": "Projecting (2,-3,5) onto the first two coordinate axes gives (2,-3,0), with squared norm 13.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, Lemma 3.3, equation (3.52), p. 72",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "25",
+        "expr": "dot([2,-3,5], [2,-3,5])-(2^2+(-3)^2)",
+        "id": "fa_projection_distance_squared_span",
+        "reason": "The orthogonal residual from (2,-3,5) to the first coordinate plane is (0,0,5), whose squared norm is 25.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, Section 9, Orthocomplements and projections, p. 71",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "144",
+        "expr": "dot([3,4,12], [3,4,12])-(3^2+4^2)",
+        "id": "fa_bessel_slack_coordinate_axes",
+        "reason": "For u=(3,4,12), Bessel coefficients on the first two axes contribute 9+16=25, leaving slack 169-25=144.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, Proposition 3.1, equation (3.19), p. 67",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "9",
+        "expr": "dot([5,0,2], [3/5,4/5,0])^2",
+        "id": "fa_bessel_coefficient_squared_unit_vector",
+        "reason": "The unit vector (3/5,4/5,0) has inner product 3 with (5,0,2), so its Bessel term is 9.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, Proposition 3.1, equation (3.19), p. 67",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "7/18",
+        "expr": "(1/2)^2+(-1/3)^2+(1/6)^2",
+        "id": "fa_parseval_finite_coefficients",
+        "reason": "Parseval sums coefficient squares: 1/4+1/9+1/36=7/18.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, Theorem 3.2, equation (3.28), p. 69",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "0",
+        "expr": "simplify(integrate(cos(x)^2, x, 0, 2*pi)-pi)",
+        "id": "fa_parseval_cosine_mode_residual",
+        "reason": "The squared L2 norm of cos(x) on [0,2pi] is pi, equal to the square of its normalized cosine coefficient.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 4, Section 9, equation (4.191), p. 143",
+        "setup": "symbol x: Real",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "349525/1048576",
+        "expr": "sum(n in 1..10, (1/2^n)^2)",
+        "id": "fa_parseval_geometric_partial_energy",
+        "reason": "The first ten squared coefficients 4^-n sum to (1-4^-10)/3=349525/1048576.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, Theorem 3.2, equation (3.28), p. 69",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "1/192",
+        "expr": "1/3-sum(n in 1..3, (1/2^n)^2)",
+        "id": "fa_parseval_geometric_tail_energy",
+        "reason": "Total geometric energy is 1/3 and the first three terms total 21/64, leaving tail energy 1/192.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 3, Theorem 3.2, equation (3.28), p. 69",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "5",
+        "expr": "((abs(2)+abs(-5)+abs(abs(2)-abs(-5)))/2+abs(3)+abs((abs(2)+abs(-5)+abs(abs(2)-abs(-5)))/2-abs(3)))/2",
+        "id": "fa_diagonal_operator_norm_l2",
+        "reason": "A diagonal operator on ell2 has norm equal to the largest absolute diagonal entry; diag(2,-5,3) therefore has norm 5.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 1, equations (1.44)-(1.46), p. 18",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "3/4",
+        "expr": "(abs(1/2)+abs(-3/4)+abs(abs(1/2)-abs(-3/4)))/2",
+        "id": "fa_diagonal_operator_norm_fractional",
+        "reason": "For diag(1/2,-3/4), the largest absolute diagonal entry is 3/4, which is the operator norm.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 1, equations (1.44)-(1.46), p. 18",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "7",
+        "expr": "abs(-7)",
+        "id": "fa_diagonal_operator_norm_scaled_identity",
+        "reason": "Scaling the identity by -7 scales its operator norm by |-7|=7.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 1, Lemma 1.3, equation (1.47), p. 18",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "6",
+        "expr": "(abs(-6)+abs(2)+abs(abs(-6)-abs(2)))/2",
+        "id": "fa_diagonal_operator_norm_l1",
+        "reason": "For diag(-6,2) on ell1, the largest absolute column sum is 6, giving operator norm 6.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 1, equations (1.44)-(1.46), p. 18",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "9",
+        "expr": "((abs(4)+abs(-9)+abs(abs(4)-abs(-9)))/2+abs(1)+abs((abs(4)+abs(-9)+abs(abs(4)-abs(-9)))/2-abs(1)))/2",
+        "id": "fa_diagonal_operator_norm_linf",
+        "reason": "For diag(4,-9,1) on ell-infinity, the largest absolute row sum is 9, giving operator norm 9.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 1, equations (1.44)-(1.46), p. 18",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "9",
+        "expr": "(abs(2^2)+abs((-3)^2)+abs(abs(2^2)-abs((-3)^2)))/2",
+        "id": "fa_diagonal_operator_power_norm",
+        "reason": "Squaring diag(2,-3) gives diag(4,9), whose largest absolute diagonal entry and operator norm are 9.",
+        "reference": "MIT 18.102 Functional Analysis notes, Chapter 1, equations (1.44)-(1.46), p. 18",
+        "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf"
+    },
+    {
+        "exact": "3",
+        "expr": "2/(1-1/3)",
+        "id": "fa_banach_affine_fixed_point",
+        "reason": "The contraction T(x)=x/3+2 has fixed point satisfying x-x/3=2, hence x=3.",
+        "reference": "MIT 18.S190 Lecture 5, Definitions 6-7 and Theorem 8 (Banach Fixed Point Theorem), p. 2",
+        "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/mit18_s190iap23_lec5.pdf"
+    },
+    {
+        "exact": "7/4",
+        "expr": "((0/2+1)/2+1)/2+1",
+        "id": "fa_banach_third_iterate",
+        "reason": "Starting T(x)=x/2+1 at 0 gives iterates 1, 3/2, and 7/4.",
+        "reference": "MIT 18.S190 Lecture 5, Theorem 8 and constructive iteration in its proof, p. 2",
+        "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/mit18_s190iap23_lec5.pdf"
+    },
+    {
+        "exact": "1",
+        "expr": "((1/2)^4/(1-1/2))*8",
+        "id": "fa_banach_apriori_error_bound",
+        "reason": "With contraction factor 1/2, n=4, and first step 8, the a priori bound is ((1/2)^4/(1-1/2))*8=1.",
+        "reference": "MIT 18.S190 Lecture 5, Theorem 8 proof, geometric iterate bound, p. 2",
+        "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/mit18_s190iap23_lec5.pdf"
+    },
+    {
+        "exact": "3",
+        "expr": "((1/3)/(1-1/3))*6",
+        "id": "fa_banach_aposteriori_error_bound",
+        "reason": "With contraction factor 1/3 and last step 6, the a posteriori bound is ((1/3)/(1-1/3))*6=3.",
+        "reference": "MIT 18.S190 Lecture 5, Theorem 8 proof, geometric iterate bound, p. 2",
+        "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/mit18_s190iap23_lec5.pdf"
+    },
+    {
+        "exact": "1/2",
+        "expr": "(1/4)*2*1",
+        "id": "fa_banach_integral_operator_contraction_bound",
+        "reason": "A kernel bounded by 1 on an interval of length 2 with prefactor 1/4 gives contraction bound (1/4)*2*1=1/2 in supremum norm.",
+        "reference": "MIT 18.S190 Lecture 5, Example 11, integral-operator application, p. 3",
+        "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/mit18_s190iap23_lec5.pdf"
+    },
+    {
+        "exact": "4/3",
+        "expr": "1/(1-1/4)",
+        "id": "fa_banach_neumann_inverse_bound",
+        "reason": "For an operator of norm 1/4, the Neumann series bounds the inverse norm by 1/(1-1/4)=4/3.",
+        "reference": "MIT 18.S190 Lecture 5, Definitions 6-7 and Theorem 8 (Banach Fixed Point Theorem), p. 2",
+        "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/mit18_s190iap23_lec5.pdf"
+    }
+]

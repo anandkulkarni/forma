@@ -1,0 +1,325 @@
+[
+  {
+    "id": "rsa_totient_eleven_seventeen",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/resources/mit18_200_s24_lec23-24_pdf/",
+    "reference": "MIT 18.200 Lectures 23-24, Cryptography and RSA",
+    "reason": "For primes 11 and 17 the modulus is 187 and phi(187)=(11-1)(17-1)=160.",
+    "expr": "(11-1)*(17-1)",
+    "exact": "160"
+  },
+  {
+    "id": "rsa_private_exponent_check",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/resources/mit18_200_s24_lec23-24_pdf/",
+    "reference": "MIT 18.200 Lectures 23-24, Cryptography and RSA",
+    "reason": "With e=7 and phi=160, d=23 satisfies 7*23=161, which is 1 modulo 160.",
+    "expr": "(7*23-160*floor((7*23)/160))",
+    "exact": "1"
+  },
+  {
+    "id": "rsa_encrypt_forty_two",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/resources/mit18_200_s24_lec23-24_pdf/",
+    "reference": "MIT 18.200 Lectures 23-24, Cryptography and RSA",
+    "reason": "Encrypting m=42 with e=7 modulo 187 gives 42^7 mod 187 = 15.",
+    "expr": "(42^7-187*floor((42^7)/187))",
+    "exact": "15"
+  },
+  {
+    "id": "rsa_decrypt_fifteen",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/resources/mit18_200_s24_lec23-24_pdf/",
+    "reference": "MIT 18.200 Lectures 23-24, Cryptography and RSA",
+    "reason": "Decrypting c=15 with d=23 modulo 187 returns 15^23 mod 187 = 42, the original message.",
+    "expr": "(15^23-187*floor((15^23)/187))",
+    "exact": "42"
+  },
+  {
+    "id": "rsa_encrypt_nine",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/resources/mit18_200_s24_lec23-24_pdf/",
+    "reference": "MIT 18.200 Lectures 23-24, Cryptography and RSA",
+    "reason": "Encrypting m=9 with e=7 modulo 187 gives 9^7 mod 187 = 70.",
+    "expr": "(9^7-187*floor((9^7)/187))",
+    "exact": "70"
+  },
+  {
+    "id": "rsa_second_key_encrypt",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/resources/mit18_200_s24_lec23-24_pdf/",
+    "reference": "MIT 18.200 Lectures 23-24, Cryptography and RSA",
+    "reason": "For primes 13 and 19, n=247 and e=5; encrypting m=31 gives 31^5 mod 247 = 122.",
+    "expr": "(31^5-247*floor((31^5)/247))",
+    "exact": "122"
+  },
+  {
+    "id": "rsa_second_key_decrypt",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/resources/mit18_200_s24_lec23-24_pdf/",
+    "reference": "MIT 18.200 Lectures 23-24, Cryptography and RSA",
+    "reason": "Here phi(247)=216 and d=173 since 5*173=865=4*216+1; decrypting 122 gives 122^173 mod 247 = 31.",
+    "expr": "(122^173-247*floor((122^173)/247))",
+    "exact": "31"
+  },
+  {
+    "id": "mod_inverse_three_mod_eleven",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/resources/mit18_200_s24_lec23-24_pdf/",
+    "reference": "MIT 18.200 Lectures 23-24, Cryptography and RSA",
+    "reason": "The inverse of 3 modulo 11 is 4 because 3*4=12 is 1 modulo 11; the sum searches residues for that inverse.",
+    "expr": "sum(k in 1..10, if (3*k-11*floor((3*k)/11)) = 1 then k else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "mod_inverse_seven_mod_twenty_six",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/resources/mit18_200_s24_lec23-24_pdf/",
+    "reference": "MIT 18.200 Lectures 23-24, Cryptography and RSA",
+    "reason": "The inverse of 7 modulo 26 is 15 because 7*15=105=4*26+1.",
+    "expr": "sum(k in 1..25, if (7*k-26*floor((7*k)/26)) = 1 then k else 0)",
+    "exact": "15"
+  },
+  {
+    "id": "mod_inverse_eleven_mod_sixty",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/resources/mit18_200_s24_lec23-24_pdf/",
+    "reference": "MIT 18.200 Lectures 23-24, Cryptography and RSA",
+    "reason": "The inverse of 11 modulo 60 is 11 because 121=2*60+1.",
+    "expr": "sum(k in 1..59, if (11*k-60*floor((11*k)/60)) = 1 then k else 0)",
+    "exact": "11"
+  },
+  {
+    "id": "mod_inverse_seventeen_mod_3120",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/resources/mit18_200_s24_lec23-24_pdf/",
+    "reference": "MIT 18.200 Lectures 23-24, Cryptography and RSA",
+    "reason": "Bezout gives 17*2753=46801=15*3120+1, so 2753 is the inverse of 17 modulo 3120; the expression is (1+15*3120)/17.",
+    "expr": "(1+15*3120)/17",
+    "exact": "2753"
+  },
+  {
+    "id": "diffie_hellman_public_a",
+    "source": "https://mit6875.github.io/LECNOTES/lec12.pdf",
+    "reference": "MIT 6.5620 Lecture 12, Diffie-Hellman and ElGamal",
+    "reason": "With p=23, g=5 and secret a=6, the public value is 5^6 mod 23 = 8.",
+    "expr": "(5^6-23*floor((5^6)/23))",
+    "exact": "8"
+  },
+  {
+    "id": "diffie_hellman_public_b",
+    "source": "https://mit6875.github.io/LECNOTES/lec12.pdf",
+    "reference": "MIT 6.5620 Lecture 12, Diffie-Hellman and ElGamal",
+    "reason": "With p=23, g=5 and secret b=15, the public value is 5^15 mod 23 = 19.",
+    "expr": "(5^15-23*floor((5^15)/23))",
+    "exact": "19"
+  },
+  {
+    "id": "diffie_hellman_shared_secret",
+    "source": "https://mit6875.github.io/LECNOTES/lec12.pdf",
+    "reference": "MIT 6.5620 Lecture 12, Diffie-Hellman and ElGamal",
+    "reason": "Raising B=19 to a=6 modulo 23 gives 19^6 mod 23 = 2, the shared secret g^(ab).",
+    "expr": "(19^6-23*floor((19^6)/23))",
+    "exact": "2"
+  },
+  {
+    "id": "diffie_hellman_second_public",
+    "source": "https://mit6875.github.io/LECNOTES/lec12.pdf",
+    "reference": "MIT 6.5620 Lecture 12, Diffie-Hellman and ElGamal",
+    "reason": "With p=29, g=2 and secret a=7, the public value is 2^7 mod 29 = 12.",
+    "expr": "(2^7-29*floor((2^7)/29))",
+    "exact": "12"
+  },
+  {
+    "id": "diffie_hellman_second_shared",
+    "source": "https://mit6875.github.io/LECNOTES/lec12.pdf",
+    "reference": "MIT 6.5620 Lecture 12, Diffie-Hellman and ElGamal",
+    "reason": "The peer public value is 2^11 mod 29 = 18, and 18^7 mod 29 = 17 is the shared secret.",
+    "expr": "(18^7-29*floor((18^7)/29))",
+    "exact": "17"
+  },
+  {
+    "id": "elgamal_public_key",
+    "source": "https://mit6875.github.io/LECNOTES/lec12.pdf",
+    "reference": "MIT 6.5620 Lecture 12, Diffie-Hellman and ElGamal",
+    "reason": "With p=23, g=5 and secret x=6, the ElGamal public key is h=5^6 mod 23 = 8.",
+    "expr": "(5^6-23*floor((5^6)/23))",
+    "exact": "8"
+  },
+  {
+    "id": "elgamal_ciphertext_first",
+    "source": "https://mit6875.github.io/LECNOTES/lec12.pdf",
+    "reference": "MIT 6.5620 Lecture 12, Diffie-Hellman and ElGamal",
+    "reason": "With ephemeral r=3, the first ciphertext component is c1=5^3 mod 23 = 10.",
+    "expr": "(5^3-23*floor((5^3)/23))",
+    "exact": "10"
+  },
+  {
+    "id": "elgamal_shared_mask",
+    "source": "https://mit6875.github.io/LECNOTES/lec12.pdf",
+    "reference": "MIT 6.5620 Lecture 12, Diffie-Hellman and ElGamal",
+    "reason": "The mask is h^r=8^3 mod 23 = 6.",
+    "expr": "(8^3-23*floor((8^3)/23))",
+    "exact": "6"
+  },
+  {
+    "id": "elgamal_ciphertext_second",
+    "source": "https://mit6875.github.io/LECNOTES/lec12.pdf",
+    "reference": "MIT 6.5620 Lecture 12, Diffie-Hellman and ElGamal",
+    "reason": "For message m=10, c2=m*h^r mod 23 = 10*6 mod 23 = 14.",
+    "expr": "(10*6-23*floor((10*6)/23))",
+    "exact": "14"
+  },
+  {
+    "id": "elgamal_decrypt_message",
+    "source": "https://mit6875.github.io/LECNOTES/lec12.pdf",
+    "reference": "MIT 6.5620 Lecture 12, Diffie-Hellman and ElGamal",
+    "reason": "The decryptor recomputes c1^x=10^6 mod 23 = 6, whose inverse mod 23 is 4, so m=14*4 mod 23 = 10.",
+    "expr": "(14*4-23*floor((14*4)/23))",
+    "exact": "10"
+  },
+  {
+    "id": "elgamal_second_decrypt",
+    "source": "https://mit6875.github.io/LECNOTES/lec12.pdf",
+    "reference": "MIT 6.5620 Lecture 12, Diffie-Hellman and ElGamal",
+    "reason": "For p=29, g=2, x=7, r=5 and m=9 the ciphertext second component is 21 and the mask is 12 with inverse 17 mod 29, so decryption gives 21*17 mod 29 = 9.",
+    "expr": "(21*17-29*floor((21*17)/29))",
+    "exact": "9"
+  },
+  {
+    "id": "ecc_discriminant_mod_seventeen",
+    "source": "https://math.mit.edu/classes/18.783/2022/LectureNotes2.pdf",
+    "reference": "MIT 18.783 Lecture 2, group law for Weierstrass curves",
+    "reason": "For y^2=x^3+2x+2 the discriminant factor 4a^3+27b^2=140, which is 4 modulo 17, hence nonzero so the curve is nonsingular.",
+    "expr": "(4*2^3+27*2^2-17*floor((4*2^3+27*2^2)/17))",
+    "exact": "4"
+  },
+  {
+    "id": "ecc_point_on_curve_check",
+    "source": "https://math.mit.edu/classes/18.783/2022/LectureNotes2.pdf",
+    "reference": "MIT 18.783 Lecture 2, group law for Weierstrass curves",
+    "reason": "P=(5,1) lies on y^2=x^3+2x+2 over F17 because 1-(125+10+2)=-136 is 0 modulo 17.",
+    "expr": "(1-(5^3+2*5+2)-17*floor((1-(5^3+2*5+2))/17))",
+    "exact": "0"
+  },
+  {
+    "id": "ecc_doubling_slope",
+    "source": "https://math.mit.edu/classes/18.783/2022/LectureNotes2.pdf",
+    "reference": "MIT 18.783 Lecture 2, group law for Weierstrass curves",
+    "reason": "Doubling P=(5,1) on y^2=x^3+2x+2 over F17: slope (3*25+2)/(2) with inverse of 2 equal to 9 mod 17 gives 77*9 mod 17 = 13.",
+    "expr": "((3*5^2+2)*9-17*floor(((3*5^2+2)*9)/17))",
+    "exact": "13"
+  },
+  {
+    "id": "ecc_double_point_x",
+    "source": "https://math.mit.edu/classes/18.783/2022/LectureNotes2.pdf",
+    "reference": "MIT 18.783 Lecture 2, group law for Weierstrass curves",
+    "reason": "With doubling slope 13, x(2P)=13^2-2*5=159, which is 6 modulo 17.",
+    "expr": "(13^2-2*5-17*floor((13^2-2*5)/17))",
+    "exact": "6"
+  },
+  {
+    "id": "ecc_double_point_y",
+    "source": "https://math.mit.edu/classes/18.783/2022/LectureNotes2.pdf",
+    "reference": "MIT 18.783 Lecture 2, group law for Weierstrass curves",
+    "reason": "With slope 13 and x(2P)=6, y(2P)=13*(5-6)-1=-14, which is 3 modulo 17.",
+    "expr": "(13*(5-6)-1-17*floor((13*(5-6)-1)/17))",
+    "exact": "3"
+  },
+  {
+    "id": "ecc_triple_point_x",
+    "source": "https://math.mit.edu/classes/18.783/2022/LectureNotes2.pdf",
+    "reference": "MIT 18.783 Lecture 2, group law for Weierstrass curves",
+    "reason": "Adding 2P=(6,3) and P=(5,1) gives slope (1-3)/(5-6)=2, so x(3P)=4-6-5=-7, which is 10 modulo 17.",
+    "expr": "(2^2-6-5-17*floor((2^2-6-5)/17))",
+    "exact": "10"
+  },
+  {
+    "id": "ecc_quadruple_point_y",
+    "source": "https://math.mit.edu/classes/18.783/2022/LectureNotes2.pdf",
+    "reference": "MIT 18.783 Lecture 2, group law for Weierstrass curves",
+    "reason": "3P=(10,6); adding P=(5,1) gives slope (1-6)/(5-10)=1 and x(4P)=1-10-5=-14=3 mod 17, so y(4P)=1*(10-3)-6=1.",
+    "expr": "(1*(10-3)-6-17*floor((1*(10-3)-6)/17))",
+    "exact": "1"
+  },
+  {
+    "id": "birthday_pairs_twenty_three",
+    "source": "https://courses.csail.mit.edu/6.856/current/Notes/n10-hashing-advanced.html",
+    "reference": "MIT 6.856 Lecture Notes, birthday problem",
+    "reason": "23 people form 23*22/2=253 pairs, each a chance for a shared birthday.",
+    "expr": "23*22/2",
+    "exact": "253"
+  },
+  {
+    "id": "birthday_expected_collisions",
+    "source": "https://courses.csail.mit.edu/6.856/current/Notes/n10-hashing-advanced.html",
+    "reference": "MIT 6.856 Lecture Notes, birthday problem",
+    "reason": "Expected colliding pairs among 23 people over 365 days is 253/365 by linearity of expectation.",
+    "expr": "253/365",
+    "exact": "253/365"
+  },
+  {
+    "id": "birthday_collision_probability_approx",
+    "source": "https://courses.csail.mit.edu/6.856/current/Notes/n10-hashing-advanced.html",
+    "reference": "MIT 6.856 Lecture Notes, birthday problem",
+    "reason": "The exponential approximation gives collision probability 1-exp(-253/365), about 0.500001752182711, just over one half for 23 people.",
+    "expr": "numeric(1-exp(-253/365), digits: 16)",
+    "approx": 0.500001752182711,
+    "atol": 1e-14
+  },
+  {
+    "id": "birthday_threshold_people_approx",
+    "source": "https://courses.csail.mit.edu/6.856/current/Notes/n10-hashing-advanced.html",
+    "reference": "MIT 6.856 Lecture Notes, birthday problem",
+    "reason": "Solving exp(-k^2/(2*365))=1/2 gives k=sqrt(2*365*ln 2), about 22.494386895595980, explaining the threshold at 23 people.",
+    "expr": "numeric(sqrt(2*365*log(2)), digits: 16)",
+    "approx": 22.49438689559598,
+    "atol": 1e-14
+  },
+  {
+    "id": "hash_sixteen_bit_collision_approx",
+    "source": "https://courses.csail.mit.edu/6.856/current/Notes/n10-hashing-advanced.html",
+    "reference": "MIT 6.856 Lecture Notes, birthday problem",
+    "reason": "For a 16-bit hash, 256 samples give collision probability about 1-exp(-256*255/(2*65536)) = 0.392283552473655, the birthday bound at 2^8 samples.",
+    "expr": "numeric(1-exp(-256*255/(2*65536)), digits: 16)",
+    "approx": 0.392283552473655,
+    "atol": 1e-14
+  },
+  {
+    "id": "aes_field_addition_xor",
+    "source": "https://courses.csail.mit.edu/6.857/2022/handouts",
+    "reference": "MIT 6.857 Recitation 1 finite fields and Lectures 4-5 AES",
+    "reason": "AES field addition is XOR of bytes: {57} xor {83} = {d4} = 212; the sum adds bits modulo 2 place by place.",
+    "expr": "sum(i in 0..7, (((floor(87/2^i)-2*floor(87/2^(i+1)))+(floor(131/2^i)-2*floor(131/2^(i+1))))-2*floor(((floor(87/2^i)-2*floor(87/2^(i+1)))+(floor(131/2^i)-2*floor(131/2^(i+1))))/2))*2^i)",
+    "exact": "212"
+  },
+  {
+    "id": "aes_xtime_reduction",
+    "source": "https://courses.csail.mit.edu/6.857/2022/handouts",
+    "reference": "MIT 6.857 Recitation 1 finite fields and Lectures 4-5 AES",
+    "reason": "xtime({83}): doubling 131 exceeds a byte, so shift and reduce by the AES polynomial, giving {06} xor {1b} = {1d} = 29.",
+    "expr": "sum(i in 0..7, (((floor(6/2^i)-2*floor(6/2^(i+1)))+(floor(27/2^i)-2*floor(27/2^(i+1))))-2*floor(((floor(6/2^i)-2*floor(6/2^(i+1)))+(floor(27/2^i)-2*floor(27/2^(i+1))))/2))*2^i)",
+    "exact": "29"
+  },
+  {
+    "id": "aes_multiply_57_by_03",
+    "source": "https://courses.csail.mit.edu/6.857/2022/handouts",
+    "reference": "MIT 6.857 Recitation 1 finite fields and Lectures 4-5 AES",
+    "reason": "{57} times {03} is xtime({57}) xor {57} = {ae} xor {57} = {f9} = 249.",
+    "expr": "sum(i in 0..7, (((floor(174/2^i)-2*floor(174/2^(i+1)))+(floor(87/2^i)-2*floor(87/2^(i+1))))-2*floor(((floor(174/2^i)-2*floor(174/2^(i+1)))+(floor(87/2^i)-2*floor(87/2^(i+1))))/2))*2^i)",
+    "exact": "249"
+  },
+  {
+    "id": "aes_multiply_57_by_83",
+    "source": "https://courses.csail.mit.edu/6.857/2022/handouts",
+    "reference": "MIT 6.857 Recitation 1 finite fields and Lectures 4-5 AES",
+    "reason": "In GF(2^8) with modulus x^8+x^4+x^3+x+1, xtime powers of {57} are ae,47,8e,07,0e,1c,38; since {83} has bits 7,1,0, the product is 38 xor ae xor 57 = c1 = 193.",
+    "expr": "sum(i in 0..7, (((floor(56/2^i)-2*floor(56/2^(i+1)))+(floor(174/2^i)-2*floor(174/2^(i+1)))+(floor(87/2^i)-2*floor(87/2^(i+1))))-2*floor(((floor(56/2^i)-2*floor(56/2^(i+1)))+(floor(174/2^i)-2*floor(174/2^(i+1)))+(floor(87/2^i)-2*floor(87/2^(i+1))))/2))*2^i)",
+    "exact": "193"
+  },
+  {
+    "id": "aes_inverse_product_53_ca",
+    "source": "https://courses.csail.mit.edu/6.857/2022/handouts",
+    "reference": "MIT 6.857 Recitation 1 finite fields and Lectures 4-5 AES",
+    "reason": "{ca} is the multiplicative inverse of {53} in the AES field: xtime powers of {53} are a6,57,ae,47,8e,07,0e and {ca} has bits 7,6,3,1, so the product is 0e xor 07 xor ae xor a6 = 01 = 1, the basis of the S-box inversion.",
+    "expr": "sum(i in 0..7, (((floor(166/2^i)-2*floor(166/2^(i+1)))+(floor(174/2^i)-2*floor(174/2^(i+1)))+(floor(7/2^i)-2*floor(7/2^(i+1)))+(floor(14/2^i)-2*floor(14/2^(i+1))))-2*floor(((floor(166/2^i)-2*floor(166/2^(i+1)))+(floor(174/2^i)-2*floor(174/2^(i+1)))+(floor(7/2^i)-2*floor(7/2^(i+1)))+(floor(14/2^i)-2*floor(14/2^(i+1))))/2))*2^i)",
+    "exact": "1"
+  },
+  {
+    "id": "aes_mixcolumns_first_byte",
+    "source": "https://courses.csail.mit.edu/6.857/2022/handouts",
+    "reference": "MIT 6.857 Recitation 1 finite fields and Lectures 4-5 AES",
+    "reason": "MixColumns first output byte for column (db,13,53,45) is 2*db xor 3*13 xor 53 xor 45 in GF(2^8); the products are ad and 35, and ad xor 35 xor 53 xor 45 = 8e = 142.",
+    "expr": "sum(i in 0..7, (((floor(173/2^i)-2*floor(173/2^(i+1)))+(floor(53/2^i)-2*floor(53/2^(i+1)))+(floor(83/2^i)-2*floor(83/2^(i+1)))+(floor(69/2^i)-2*floor(69/2^(i+1))))-2*floor(((floor(173/2^i)-2*floor(173/2^(i+1)))+(floor(53/2^i)-2*floor(53/2^(i+1)))+(floor(83/2^i)-2*floor(83/2^(i+1)))+(floor(69/2^i)-2*floor(69/2^(i+1))))/2))*2^i)",
+    "exact": "142"
+  }
+]

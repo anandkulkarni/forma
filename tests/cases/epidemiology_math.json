@@ -1,0 +1,331 @@
+[
+  {
+    "id": "epi_sir_r0_beta_gamma",
+    "source": "https://ocw.mit.edu/courses/14-15-networks-spring-2022/mit14_15s22_lec9.pdf",
+    "reference": "MIT 14.15/6.207 Networks Lecture 9, basic reproduction number",
+    "reason": "R0=beta/gamma with beta=3/10 and gamma=1/10 gives 3.",
+    "expr": "(3/10)/(1/10)",
+    "exact": "3"
+  },
+  {
+    "id": "epi_sir_r0_second_rates",
+    "source": "https://ocw.mit.edu/courses/14-15-networks-spring-2022/mit14_15s22_lec9.pdf",
+    "reference": "MIT 14.15/6.207 Networks Lecture 9, basic reproduction number",
+    "reason": "R0=beta/gamma with beta=2/5 and gamma=1/5 gives 2.",
+    "expr": "(2/5)/(1/5)",
+    "exact": "2"
+  },
+  {
+    "id": "epi_herd_threshold_r0_four",
+    "source": "https://ocw.mit.edu/courses/14-15-networks-spring-2022/mit14_15s22_lec9.pdf",
+    "reference": "MIT 14.15/6.207 Networks Lecture 9, herd immunity threshold",
+    "reason": "The immune fraction threshold is 1-1/R0; for R0=4 this is 3/4.",
+    "expr": "1-1/4",
+    "exact": "3/4"
+  },
+  {
+    "id": "epi_herd_threshold_r0_five_halves",
+    "source": "https://ocw.mit.edu/courses/14-15-networks-spring-2022/mit14_15s22_lec9.pdf",
+    "reference": "MIT 14.15/6.207 Networks Lecture 9, herd immunity threshold",
+    "reason": "For R0=5/2, 1-1/R0=1-2/5=3/5.",
+    "expr": "1-1/(5/2)",
+    "exact": "3/5"
+  },
+  {
+    "id": "epi_sir_critical_susceptible_fraction",
+    "source": "https://ocw.mit.edu/courses/14-15-networks-spring-2022/mit14_15s22_lec9.pdf",
+    "reference": "MIT 14.15/6.207 Networks Lecture 9, herd immunity threshold",
+    "reason": "Prevalence peaks when the susceptible fraction falls to 1/R0; for R0=5 that is 1/5.",
+    "expr": "1/5",
+    "exact": "1/5"
+  },
+  {
+    "id": "epi_sir_effective_reproduction_number",
+    "source": "https://ocw.mit.edu/courses/14-15-networks-spring-2022/mit14_15s22_lec9.pdf",
+    "reference": "MIT 14.15/6.207 Networks Lecture 9, basic reproduction number",
+    "reason": "With susceptible fraction s=1/2, the effective number R0*s for R0=3 is 3/2.",
+    "expr": "3*(1/2)",
+    "exact": "3/2"
+  },
+  {
+    "id": "epi_vaccination_coverage_imperfect_efficacy",
+    "source": "https://ocw.mit.edu/courses/14-15-networks-spring-2022/mit14_15s22_lec9.pdf",
+    "reference": "MIT 14.15/6.207 Networks Lecture 9, herd immunity threshold",
+    "reason": "Coverage must reach the threshold divided by efficacy: (3/4)/(4/5)=15/16 for R0=4 and efficacy 4/5.",
+    "expr": "(1-1/4)/(4/5)",
+    "exact": "15/16"
+  },
+  {
+    "id": "epi_sir_early_growth_rate",
+    "source": "https://ocw.mit.edu/courses/14-15-networks-spring-2022/mit14_15s22_lec9.pdf",
+    "reference": "MIT 14.15/6.207 Networks Lecture 9, basic reproduction number",
+    "reason": "Early prevalence grows at rate beta-gamma=3/10-1/10=1/5 per unit time.",
+    "expr": "3/10-1/10",
+    "exact": "1/5"
+  },
+  {
+    "id": "epi_sir_doubling_time",
+    "source": "https://ocw.mit.edu/courses/14-15-networks-spring-2022/mit14_15s22_lec9.pdf",
+    "reference": "MIT 14.15/6.207 Networks Lecture 9, basic reproduction number",
+    "reason": "Doubling time is log(2)/(beta-gamma); with growth rate 1/5 this is 5*log(2), rounded to 15 decimals.",
+    "expr": "numeric(5*log(2), digits: 16)",
+    "approx": 3.465735902799727,
+    "atol": 1e-14
+  },
+  {
+    "id": "epi_sir_peak_prevalence_r0_two",
+    "source": "https://ocw.mit.edu/courses/14-15-networks-spring-2022/mit14_15s22_lec9.pdf",
+    "reference": "MIT 14.15/6.207 Networks Lecture 9, herd immunity threshold",
+    "reason": "Peak prevalence fraction is 1-(1+log(R0))/R0; for R0=2, rounded to 15 decimals.",
+    "expr": "numeric(1-(1+log(2))/2, digits: 16)",
+    "approx": 0.153426409720027,
+    "atol": 1e-14
+  },
+  {
+    "id": "epi_logistic_growth_rate_below_capacity",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation",
+    "reference": "OpenStax Calculus Volume 2, Section 4.4, eq. 4.8",
+    "reason": "dP/dt=rP(1-P/K) with r=1/2, P=200, K=1000 gives (1/2)*200*(4/5)=80.",
+    "expr": "(1/2)*200*(1-200/1000)",
+    "exact": "80"
+  },
+  {
+    "id": "epi_logistic_growth_at_capacity",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation",
+    "reference": "OpenStax Calculus Volume 2, Section 4.4, eq. 4.8",
+    "reason": "At P=K=1000 the factor 1-P/K vanishes, so growth is 0.",
+    "expr": "(1/2)*1000*(1-1000/1000)",
+    "exact": "0"
+  },
+  {
+    "id": "epi_logistic_maximum_growth_rate",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation",
+    "reference": "OpenStax Calculus Volume 2, Section 4.4, eq. 4.8",
+    "reason": "Growth is maximal at P=K/2 with value rK/4; r=2/5 and K=500 give 50.",
+    "expr": "(2/5)*500/4",
+    "exact": "50"
+  },
+  {
+    "id": "epi_logistic_inflection_population",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation",
+    "reference": "OpenStax Calculus Volume 2, Section 4.4, eq. 4.8",
+    "reason": "The inflection point is at half the carrying capacity: 840/2=420.",
+    "expr": "840/2",
+    "exact": "420"
+  },
+  {
+    "id": "epi_logistic_solution_half_capacity",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation",
+    "reference": "OpenStax Calculus Volume 2, Section 4.4, eq. 4.8",
+    "reason": "P=K/(1+A*exp(-rt)) with K=1000, A=3 and exp(-rt)=exp(-log(3))=1/3 gives 1000/2=500.",
+    "expr": "simplify(1000/(1+3*exp(-log(3))))",
+    "exact": "500"
+  },
+  {
+    "id": "epi_logistic_solution_constant_from_initial",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation",
+    "reference": "OpenStax Calculus Volume 2, Section 4.4, eq. 4.8",
+    "reason": "The solution constant is A=(K-P0)/P0=(1000-50)/50=19.",
+    "expr": "(1000-50)/50",
+    "exact": "19"
+  },
+  {
+    "id": "epi_logistic_time_to_half_capacity",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation",
+    "reference": "OpenStax Calculus Volume 2, Section 4.4, eq. 4.8",
+    "reason": "Half capacity occurs when exp(-rt)=1/A, so t=log(A)/r; A=9 and r=1/5 give 5*log(9), rounded to 15 decimals.",
+    "expr": "numeric(5*log(9), digits: 16)",
+    "approx": 10.986122886681096,
+    "atol": 1e-14
+  },
+  {
+    "id": "epi_logistic_per_capita_growth_rate",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation",
+    "reference": "OpenStax Calculus Volume 2, Section 4.4, eq. 4.8",
+    "reason": "Per-capita growth r(1-P/K) with r=3/10 and P/K=1/4 is (3/10)*(3/4)=9/40.",
+    "expr": "(3/10)*(1-1/4)",
+    "exact": "9/40"
+  },
+  {
+    "id": "epi_lv_prey_equilibrium",
+    "source": "https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/resources/predator-prey-equations/",
+    "reference": "MIT RES.18-009, Predator-Prey Equations, nonzero critical point",
+    "reason": "For dx/dt=ax-bxy, dy/dt=dxy-gy, prey equilibrium is g/d=(3/5)/(1/50)=30.",
+    "expr": "(3/5)/(1/50)",
+    "exact": "30"
+  },
+  {
+    "id": "epi_lv_predator_equilibrium",
+    "source": "https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/resources/predator-prey-equations/",
+    "reference": "MIT RES.18-009, Predator-Prey Equations, nonzero critical point",
+    "reason": "Predator equilibrium is a/b=(6/5)/(3/100)=40.",
+    "expr": "(6/5)/(3/100)",
+    "exact": "40"
+  },
+  {
+    "id": "epi_lv_prey_growth_without_predators",
+    "source": "https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/resources/predator-prey-equations/",
+    "reference": "MIT RES.18-009, Predator-Prey Equations, nonzero critical point",
+    "reason": "Without predators prey grow at rate a*x=(6/5)*50=60.",
+    "expr": "(6/5)*50",
+    "exact": "60"
+  },
+  {
+    "id": "epi_lv_predator_decline_without_prey",
+    "source": "https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/resources/predator-prey-equations/",
+    "reference": "MIT RES.18-009, Predator-Prey Equations, nonzero critical point",
+    "reason": "Without prey predators change at rate -g*y=-(3/5)*20=-12.",
+    "expr": "-(3/5)*20",
+    "exact": "-12"
+  },
+  {
+    "id": "epi_lv_prey_loss_to_predation",
+    "source": "https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/resources/predator-prey-equations/",
+    "reference": "MIT RES.18-009, Predator-Prey Equations, nonzero critical point",
+    "reason": "The predation loss term b*x*y with b=3/100, x=30, y=40 equals 36.",
+    "expr": "(3/100)*30*40",
+    "exact": "36"
+  },
+  {
+    "id": "epi_lv_predator_gain_from_prey",
+    "source": "https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/resources/predator-prey-equations/",
+    "reference": "MIT RES.18-009, Predator-Prey Equations, nonzero critical point",
+    "reason": "The predator gain term d*x*y with d=1/50, x=30, y=40 equals 24.",
+    "expr": "(1/50)*30*40",
+    "exact": "24"
+  },
+  {
+    "id": "epi_lv_small_oscillation_period",
+    "source": "https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/resources/predator-prey-equations/",
+    "reference": "MIT RES.18-009, Predator-Prey Equations, nonzero critical point",
+    "reason": "Near equilibrium the period is 2*pi/sqrt(a*g); a=4/5 and g=5/4 give sqrt(a*g)=1, so the period is 2*pi, rounded to 15 decimals.",
+    "expr": "numeric(2*pi, digits: 16)",
+    "approx": 6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "epi_lv_competition_equilibrium_first_species",
+    "source": "https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/resources/predator-prey-equations/",
+    "reference": "MIT RES.18-009, Predator-Prey Equations, critical points (competition form)",
+    "reason": "Competition equilibrium N1=(K1-a12*K2)/(1-a12*a21)=(100-40)/(7/8)=480/7.",
+    "expr": "(100-(1/2)*80)/(1-(1/2)*(1/4))",
+    "exact": "480/7"
+  },
+  {
+    "id": "epi_lv_competition_equilibrium_second_species",
+    "source": "https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/resources/predator-prey-equations/",
+    "reference": "MIT RES.18-009, Predator-Prey Equations, critical points (competition form)",
+    "reason": "Competition equilibrium N2=(K2-a21*K1)/(1-a12*a21)=(80-25)/(7/8)=440/7.",
+    "expr": "(80-(1/4)*100)/(1-(1/2)*(1/4))",
+    "exact": "440/7"
+  },
+  {
+    "id": "epi_gompertz_inflection_population",
+    "source": "https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/population1.html",
+    "reference": "Brown APMA 0330, Gompertz model N(t)=K*exp(-exp(-rt)*log(K/N0))",
+    "reason": "The Gompertz inflection point is at N=K/e; for K=1000, rounded to 15 decimals (atol 1e-12 for magnitude).",
+    "expr": "numeric(1000/exp(1), digits: 16)",
+    "approx": 367.8794411714423,
+    "atol": 1e-12
+  },
+  {
+    "id": "epi_gompertz_maximum_growth_rate",
+    "source": "https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/population1.html",
+    "reference": "Brown APMA 0330, Gompertz model N(t)=K*exp(-exp(-rt)*log(K/N0))",
+    "reason": "Maximum growth c*K/e with c=1/10 and K=1000 is 100/e, rounded to 15 decimals.",
+    "expr": "numeric(100/exp(1), digits: 16)",
+    "approx": 36.787944117144235,
+    "atol": 1e-14
+  },
+  {
+    "id": "epi_gompertz_initial_population_from_b",
+    "source": "https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/population1.html",
+    "reference": "Brown APMA 0330, Gompertz model N(t)=K*exp(-exp(-rt)*log(K/N0))",
+    "reason": "N(0)=K*exp(-b) with K=500 and b=log(5) gives 500/5=100.",
+    "expr": "simplify(500*exp(-log(5)))",
+    "exact": "100"
+  },
+  {
+    "id": "epi_gompertz_growth_rate_log_form",
+    "source": "https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/population1.html",
+    "reference": "Brown APMA 0330, Gompertz model N(t)=K*exp(-exp(-rt)*log(K/N0))",
+    "reason": "The ODE form gives dN/dt=r*N*log(K/N); r=1/5, N=100, K=1000 give 20*log(10), rounded to 15 decimals.",
+    "expr": "numeric(20*log(10), digits: 16)",
+    "approx": 46.051701859880914,
+    "atol": 1e-14
+  },
+  {
+    "id": "epi_gompertz_inflection_time",
+    "source": "https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/population1.html",
+    "reference": "Brown APMA 0330, Gompertz model N(t)=K*exp(-exp(-rt)*log(K/N0))",
+    "reason": "Inflection occurs at t=log(b)/c; b=exp(2) and c=1/4 give 2/(1/4)=8.",
+    "expr": "simplify(log(exp(2))/(1/4))",
+    "exact": "8"
+  },
+  {
+    "id": "epi_gompertz_b_from_initial_ratio",
+    "source": "https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/population1.html",
+    "reference": "Brown APMA 0330, Gompertz model N(t)=K*exp(-exp(-rt)*log(K/N0))",
+    "reason": "The displacement constant is b=log(K/N0); a ratio K/N0=100 gives log(100), rounded to 15 decimals.",
+    "expr": "numeric(log(100), digits: 16)",
+    "approx": 4.605170185988091,
+    "atol": 1e-14
+  },
+  {
+    "id": "epi_gompertz_time_to_half_capacity",
+    "source": "https://www.cfm.brown.edu/people/dobrush/am33/Mathematica/ch2/population1.html",
+    "reference": "Brown APMA 0330, Gompertz model N(t)=K*exp(-exp(-rt)*log(K/N0))",
+    "reason": "N=K/2 requires b*exp(-ct)=log(2), so t=log(b/log(2))/c; b=4 and c=1/2 give 2*log(4/log(2)), rounded to 15 decimals.",
+    "expr": "numeric(2*log(4/log(2)), digits: 16)",
+    "approx": 3.50561456340311,
+    "atol": 1e-14
+  },
+  {
+    "id": "epi_hill_response_at_ec50",
+    "source": "https://en.wikipedia.org/wiki/Dose%E2%80%93response_relationship",
+    "reference": "Dose-response relationship, Hill equation",
+    "reason": "At dose=EC50=10 with Emax=80 and n=2, response is Emax/2=40.",
+    "expr": "80*10^2/(10^2+10^2)",
+    "exact": "40"
+  },
+  {
+    "id": "epi_hill_tenth_max_response_dose",
+    "source": "https://en.wikipedia.org/wiki/Dose%E2%80%93response_relationship",
+    "reference": "Dose-response relationship, Hill equation",
+    "reason": "With Emax=100, EC50=10, n=1 and dose 10/9, response is 100*(10/9)/(10+10/9)=10, one tenth of maximum.",
+    "expr": "100*(10/9)/(10+10/9)",
+    "exact": "10"
+  },
+  {
+    "id": "epi_hill_ninety_percent_response",
+    "source": "https://en.wikipedia.org/wiki/Dose%E2%80%93response_relationship",
+    "reference": "Dose-response relationship, Hill equation",
+    "reason": "With Emax=50, EC50=2, n=2 and dose 6, response is 50*36/(4+36)=45, ninety percent of maximum.",
+    "expr": "50*6^2/(2^2+6^2)",
+    "exact": "45"
+  },
+  {
+    "id": "epi_hill_ec90_dose",
+    "source": "https://en.wikipedia.org/wiki/Dose%E2%80%93response_relationship",
+    "reference": "Dose-response relationship, Hill equation",
+    "reason": "The 90 percent dose is EC50*9^(1/n); EC50=10 and n=2 give 10*sqrt(9)=30.",
+    "expr": "simplify(10*sqrt(9))",
+    "exact": "30"
+  },
+  {
+    "id": "epi_therapeutic_index_ratio",
+    "source": "https://en.wikipedia.org/wiki/Dose%E2%80%93response_relationship",
+    "reference": "Dose-response relationship, potency and efficacy parameters",
+    "reason": "Therapeutic index TD50/ED50 with TD50=200 and ED50=20 equals 10.",
+    "expr": "200/20",
+    "exact": "10"
+  },
+  {
+    "id": "epi_emax_model_with_baseline_at_ec50",
+    "source": "https://en.wikipedia.org/wiki/Dose%E2%80%93response_relationship",
+    "reference": "Dose-response relationship, Emax model",
+    "reason": "With baseline E0=5, span Emax=60, n=1 and dose=EC50=10, response is 5+60/2=35.",
+    "expr": "5+60*10/(10+10)",
+    "exact": "35"
+  }
+]

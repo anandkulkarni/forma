@@ -1,0 +1,327 @@
+[
+  {
+    "id": "ml_sigmoid_log_three",
+    "source": "https://cs229.stanford.edu/summer2020/cs229-notes-deep_learning.pdf",
+    "reference": "Stanford CS229 Deep Learning notes, eq. 1.4 sigmoid",
+    "reason": "Sigmoid is 1/(1+exp(-z)); at z=log(3), exp(-z)=1/3, giving 3/4.",
+    "expr": "simplify(1/(1+exp(-log(3))))",
+    "exact": "3/4"
+  },
+  {
+    "id": "ml_sigmoid_negative_log_two",
+    "source": "https://cs229.stanford.edu/summer2020/cs229-notes-deep_learning.pdf",
+    "reference": "Stanford CS229 Deep Learning notes, eq. 1.4 sigmoid",
+    "reason": "At z=-log(2), exp(-z)=2, so sigmoid is 1/3.",
+    "expr": "simplify(1/(1+exp(log(2))))",
+    "exact": "1/3"
+  },
+  {
+    "id": "ml_sigmoid_derivative_at_zero",
+    "source": "https://cs229.stanford.edu/notes-spring2019/backprop.pdf",
+    "reference": "Stanford CS229 Backpropagation notes, sigmoid derivative",
+    "reason": "Sigmoid derivative is s(1-s); at z=0, s=1/2, product 1/4.",
+    "expr": "simplify((1/(1+exp(0)))*(1-1/(1+exp(0))))",
+    "exact": "1/4"
+  },
+  {
+    "id": "ml_tanh_half_log_three",
+    "source": "https://cs229.stanford.edu/summer2020/cs229-notes-deep_learning.pdf",
+    "reference": "Stanford CS229 Deep Learning notes, eq. 1.6 tanh",
+    "reason": "tanh(z)=(exp(2z)-1)/(exp(2z)+1); z=(log 3)/2 gives (3-1)/(3+1)=1/2.",
+    "expr": "simplify(tanh(log(3)/2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "ml_relu_negative_preactivation",
+    "source": "https://cs229.stanford.edu/summer2020/cs229-notes-deep_learning.pdf",
+    "reference": "Stanford CS229 Deep Learning notes, eq. 1.5 ReLU",
+    "reason": "ReLU is max(z,0); a negative preactivation -7/2 maps to 0.",
+    "expr": "if -7/2 > 0 then -7/2 else 0",
+    "exact": "0"
+  },
+  {
+    "id": "ml_leaky_relu_negative_slope",
+    "source": "https://cs229.stanford.edu/summer2020/cs229-notes-deep_learning.pdf",
+    "reference": "Stanford CS229 Deep Learning notes, activation functions",
+    "reason": "Leaky ReLU with slope 1/10 maps -5 to -1/2.",
+    "expr": "if -5 > 0 then -5 else -5/10",
+    "exact": "-1/2"
+  },
+  {
+    "id": "ml_softmax_log_logits_first",
+    "source": "https://cs229.stanford.edu/notes-spring2019/backprop.pdf",
+    "reference": "Stanford CS229 Backpropagation notes, softmax regression",
+    "reason": "Logits log2,log3,log5 exponentiate to 2,3,5; first probability 2/10=1/5.",
+    "expr": "simplify(exp(log(2))/(exp(log(2))+exp(log(3))+exp(log(5))))",
+    "exact": "1/5"
+  },
+  {
+    "id": "ml_softmax_log_logits_third",
+    "source": "https://cs229.stanford.edu/notes-spring2019/backprop.pdf",
+    "reference": "Stanford CS229 Backpropagation notes, softmax regression",
+    "reason": "Weights 2,3,5 sum to 10; third probability is 1/2.",
+    "expr": "simplify(exp(log(5))/(exp(log(2))+exp(log(3))+exp(log(5))))",
+    "exact": "1/2"
+  },
+  {
+    "id": "ml_softmax_shift_invariance_difference",
+    "source": "https://cs229.stanford.edu/notes-spring2019/backprop.pdf",
+    "reference": "Stanford CS229 Backpropagation notes, softmax regression",
+    "reason": "Adding log(7) to every logit multiplies numerator and denominator by 7, leaving probabilities unchanged; difference is 0.",
+    "expr": "simplify(exp(log(2)+log(7))/(exp(log(2)+log(7))+exp(log(3)+log(7))) - exp(log(2))/(exp(log(2))+exp(log(3))))",
+    "exact": "0"
+  },
+  {
+    "id": "ml_binary_cross_entropy_four_fifths",
+    "source": "https://cs229.stanford.edu/notes-spring2019/backprop.pdf",
+    "reference": "Stanford CS229 Backpropagation notes, logistic loss",
+    "reason": "For y=1,p=4/5 loss is -log(4/5)=log(5/4).",
+    "expr": "numeric(-log(4/5), digits: 16)",
+    "approx": 0.22314355131421,
+    "atol": 1e-14
+  },
+  {
+    "id": "ml_binary_cross_entropy_negative_class",
+    "source": "https://cs229.stanford.edu/notes-spring2019/backprop.pdf",
+    "reference": "Stanford CS229 Backpropagation notes, logistic loss",
+    "reason": "For y=0,p=1/4 loss is -log(3/4)=log(4/3).",
+    "expr": "numeric(-log(1-1/4), digits: 16)",
+    "approx": 0.287682072451781,
+    "atol": 1e-14
+  },
+  {
+    "id": "ml_multiclass_cross_entropy_half",
+    "source": "https://cs229.stanford.edu/notes-spring2019/backprop.pdf",
+    "reference": "Stanford CS229 Backpropagation notes, softmax cross entropy",
+    "reason": "True-class probability 1/2 gives loss log(2).",
+    "expr": "numeric(-log(1/2), digits: 16)",
+    "approx": 0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "ml_gradient_step_quadratic_weight",
+    "source": "https://cs229.stanford.edu/notes-spring2019/backprop.pdf",
+    "reference": "Stanford CS229 Backpropagation notes, gradient updates",
+    "reason": "Loss (w-3)^2 at w=1 has gradient -4; rate 1/8 step gives w=1+1/2=3/2.",
+    "expr": "1 - (1/8)*2*(1-3)",
+    "exact": "3/2"
+  },
+  {
+    "id": "ml_gradient_step_mse_slope",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036 Lecture 5, linear regression",
+    "reason": "MSE gradient wrt slope for x=2,y=5,pred=1 is 2*(1-5)*2=-16; rate 1/32 moves slope 1/2 to 1.",
+    "expr": "1/2 - (1/32)*2*(1-5)*2",
+    "exact": "1"
+  },
+  {
+    "id": "ml_logistic_gradient_component",
+    "source": "https://cs229.stanford.edu/notes-spring2019/backprop.pdf",
+    "reference": "Stanford CS229 Backpropagation notes, logistic regression gradient",
+    "reason": "Gradient component is (p-y)x; p=3/4,y=1,x=8 gives -2.",
+    "expr": "(3/4-1)*8",
+    "exact": "-2"
+  },
+  {
+    "id": "ml_momentum_update_velocity",
+    "source": "https://cs229.stanford.edu/summer2020/cs229-notes-deep_learning.pdf",
+    "reference": "Stanford CS229 Deep Learning notes, optimization",
+    "reason": "Momentum v'=0.9v - rate*g with v=2, rate=1/10, g=5 gives 9/5-1/2=13/10.",
+    "expr": "(9/10)*2 - (1/10)*5",
+    "exact": "13/10"
+  },
+  {
+    "id": "ml_weight_decay_shrinkage_factor",
+    "source": "https://cs229.stanford.edu/summer2020/cs229-notes-deep_learning.pdf",
+    "reference": "Stanford CS229 Deep Learning notes, regularization",
+    "reason": "Weight decay w(1-rate*lambda), rate 1/10 lambda 1/5, w=25 gives 25*49/50=49/2.",
+    "expr": "25*(1-(1/10)*(1/5))",
+    "exact": "49/2"
+  },
+  {
+    "id": "ml_linear_regression_slope_centered",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036 Lecture 5, linear regression",
+    "reason": "Centered cross-product 8 over centered square sum 5 gives slope 8/5.",
+    "expr": "((-3/2)*(-5/2)+(-1/2)*(-1/2)+(1/2)*(1/2)+(3/2)*(5/2))/((3/2)^2+(1/2)^2+(1/2)^2+(3/2)^2)",
+    "exact": "8/5"
+  },
+  {
+    "id": "ml_linear_regression_intercept_centered",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036 Lecture 5, linear regression",
+    "reason": "Intercept ybar - slope*xbar = 7/2-(8/5)(3/2)=11/10.",
+    "expr": "7/2-(8/5)*(3/2)",
+    "exact": "11/10"
+  },
+  {
+    "id": "ml_linear_regression_prediction_six",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036 Lecture 5, linear regression",
+    "reason": "Prediction at x=6 is 11/10+(8/5)*6=107/10.",
+    "expr": "11/10+(8/5)*6",
+    "exact": "107/10"
+  },
+  {
+    "id": "ml_ridge_regression_scalar_weight",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036 Lecture 5, regularized regression",
+    "reason": "Scalar ridge w=sum(xy)/(sum(x^2)+lambda); data (1,2),(2,3), lambda=1 gives 8/6=4/3.",
+    "expr": "(1*2+2*3)/(1+4+1)",
+    "exact": "4/3"
+  },
+  {
+    "id": "ml_regression_mse_three_points",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036 Lecture 5, squared loss",
+    "reason": "Residuals 1,-1,2 squares sum 6, mean over 3 is 2.",
+    "expr": "mean(i in 1..3, [1,-1,2][i]^2)",
+    "exact": "2"
+  },
+  {
+    "id": "ml_pca_covariance_trace_total_variance",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036, dimensionality reduction / PCA",
+    "reason": "Total variance is trace of covariance [[5,2],[2,2]], namely 7.",
+    "expr": "5+2",
+    "exact": "7"
+  },
+  {
+    "id": "ml_pca_first_eigenvalue_covariance",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036, PCA eigenvalues",
+    "reason": "Characteristic roots of [[5,2],[2,2]] are 6 and 1; largest is 6.",
+    "expr": "(7+sqrt(49-24))/2",
+    "exact": "6"
+  },
+  {
+    "id": "ml_pca_variance_explained_first",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036, PCA variance explained",
+    "reason": "First eigenvalue 6 of total 7 explains 6/7.",
+    "expr": "6/(6+1)",
+    "exact": "6/7"
+  },
+  {
+    "id": "ml_pca_projection_unit_direction",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036, PCA projection",
+    "reason": "Projecting centered point (3,4) onto unit direction (3/5,4/5) gives 9/5+16/5=5.",
+    "expr": "dot([3,4],[3/5,4/5])",
+    "exact": "5"
+  },
+  {
+    "id": "ml_polynomial_kernel_degree_two",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036 Lecture 9, kernels",
+    "reason": "Polynomial kernel (x.z+1)^2, x=(1,2),z=(3,-1): dot=1, so (2)^2=4.",
+    "expr": "(dot([1,2],[3,-1])+1)^2",
+    "exact": "4"
+  },
+  {
+    "id": "ml_rbf_kernel_unit_distance",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036 Lecture 9, RBF kernels",
+    "reason": "RBF exp(-gamma||x-z||^2), gamma=1/2, squared distance 2 gives exp(-1).",
+    "expr": "numeric(exp(-(1/2)*2), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "ml_linear_kernel_orthogonal_features",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036 Lecture 9, linear kernel",
+    "reason": "Linear kernel is dot product; (2,-1).(1,2)=0.",
+    "expr": "dot([2,-1],[1,2])",
+    "exact": "0"
+  },
+  {
+    "id": "ml_kernel_ridge_prediction_two_points",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036 Lecture 9, kernel regression",
+    "reason": "Kernel ridge coefficients (1/2,-1/4) with kernel values 4,2 predict 2-1/2=3/2.",
+    "expr": "(1/2)*4+(-1/4)*2",
+    "exact": "3/2"
+  },
+  {
+    "id": "ml_attention_scaled_score",
+    "source": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1184/lectures/lecture12.pdf",
+    "reference": "Stanford CS224N Lecture 12, scaled dot-product attention",
+    "reason": "q.k=8 with dk=4 scales by sqrt(4)=2, score 4.",
+    "expr": "dot([2,0,1,0],[3,5,2,7])/sqrt(4)",
+    "exact": "4"
+  },
+  {
+    "id": "ml_attention_weight_log_scores",
+    "source": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1184/lectures/lecture12.pdf",
+    "reference": "Stanford CS224N Lecture 12, attention softmax",
+    "reason": "Scores log3,log1 softmax weights are 3/4 and 1/4; first is 3/4.",
+    "expr": "simplify(exp(log(3))/(exp(log(3))+exp(log(1))))",
+    "exact": "3/4"
+  },
+  {
+    "id": "ml_attention_weighted_value_output",
+    "source": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1184/lectures/lecture12.pdf",
+    "reference": "Stanford CS224N Lecture 12, weighted sum of values",
+    "reason": "Weights 3/4,1/4 on values 8,4 give 6+1=7.",
+    "expr": "(3/4)*8+(1/4)*4",
+    "exact": "7"
+  },
+  {
+    "id": "ml_attention_head_dimension_scale",
+    "source": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1184/lectures/lecture12.pdf",
+    "reference": "Stanford CS224N Lecture 12, multi-head attention",
+    "reason": "Model dim 64 split into 8 heads gives head dim 8; scale denominator sqrt(8), squared scale 8.",
+    "expr": "64/8",
+    "exact": "8"
+  },
+  {
+    "id": "ml_convolution_patch_dot_product",
+    "source": "https://cs231n.stanford.edu/2021/",
+    "reference": "Stanford CS231N, convolutional networks",
+    "reason": "Filter [[1,0],[-1,2]] on patch [[3,4],[5,6]] gives 3+0-5+12=10.",
+    "expr": "1*3+0*4+(-1)*5+2*6",
+    "exact": "10"
+  },
+  {
+    "id": "ml_convolution_output_size_stride",
+    "source": "https://cs231n.stanford.edu/2021/",
+    "reference": "Stanford CS231N, convolution output size",
+    "reason": "Output size floor((32+2*2-5)/2)+1 = floor(31/2)+1 = 16.",
+    "expr": "floor((32+2*2-5)/2)+1",
+    "exact": "16"
+  },
+  {
+    "id": "ml_average_pooling_two_by_two",
+    "source": "https://cs231n.stanford.edu/2021/",
+    "reference": "Stanford CS231N, pooling layers",
+    "reason": "Average pool of 2,4,6,12 is 24/4=6.",
+    "expr": "mean(i in 1..4, [2,4,6,12][i])",
+    "exact": "6"
+  },
+  {
+    "id": "ml_zscore_normalized_value",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036, feature normalization",
+    "reason": "Value 9 with mean 5 and std 2 has z-score 2.",
+    "expr": "(9-5)/2",
+    "exact": "2"
+  },
+  {
+    "id": "ml_layer_norm_centered_component",
+    "source": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1184/lectures/lecture12.pdf",
+    "reference": "Stanford CS224N Lecture 12, LayerNorm",
+    "reason": "Features 1,3,5,7 mean 4 variance 5; first normalized component -3/sqrt(5).",
+    "expr": "numeric((1-4)/sqrt(5), digits: 16)",
+    "approx": -1.341640786499874,
+    "atol": 1e-14
+  },
+  {
+    "id": "ml_l2_normalized_first_component",
+    "source": "https://courses.csail.mit.edu/6.036/spring_2015/lectures.html",
+    "reference": "MIT 6.036, feature normalization",
+    "reason": "Vector (6,8) has norm 10; first unit component 3/5.",
+    "expr": "6/sqrt(6^2+8^2)",
+    "exact": "3/5"
+  }
+]

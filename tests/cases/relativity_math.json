@@ -1,0 +1,322 @@
+[
+  {
+    "id": "lorentz_gamma_beta_three_fifths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, relativistic factor",
+    "reason": "With beta=3/5, 1-beta^2=16/25, whose square root is 4/5; gamma is its reciprocal 5/4.",
+    "expr": "1/sqrt(1-(3/5)^2)",
+    "exact": "5/4"
+  },
+  {
+    "id": "lorentz_gamma_beta_four_fifths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, relativistic factor",
+    "reason": "With beta=4/5, 1-beta^2=9/25, whose square root is 3/5; gamma is its reciprocal 5/3.",
+    "expr": "1/sqrt(1-(4/5)^2)",
+    "exact": "5/3"
+  },
+  {
+    "id": "lorentz_gamma_beta_five_thirteenths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, relativistic factor",
+    "reason": "With beta=5/13, 1-beta^2=144/169, whose square root is 12/13; gamma is its reciprocal 13/12.",
+    "expr": "1/sqrt(1-(5/13)^2)",
+    "exact": "13/12"
+  },
+  {
+    "id": "lorentz_gamma_beta_twelve_thirteenths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, relativistic factor",
+    "reason": "With beta=12/13, 1-beta^2=25/169, whose square root is 5/13; gamma is its reciprocal 13/5.",
+    "expr": "1/sqrt(1-(12/13)^2)",
+    "exact": "13/5"
+  },
+  {
+    "id": "lorentz_gamma_beta_eight_seventeenths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, relativistic factor",
+    "reason": "With beta=8/17, 1-beta^2=225/289, whose square root is 15/17; gamma is its reciprocal 17/15.",
+    "expr": "1/sqrt(1-(8/17)^2)",
+    "exact": "17/15"
+  },
+  {
+    "id": "lorentz_gamma_beta_twentyfour_twentyfifths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, relativistic factor",
+    "reason": "With beta=24/25, 1-beta^2=49/625, whose square root is 7/25; gamma is its reciprocal 25/7.",
+    "expr": "1/sqrt(1-(24/25)^2)",
+    "exact": "25/7"
+  },
+  {
+    "id": "time_dilation_beta_three_fifths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, time dilation",
+    "reason": "Delta t = gamma * proper time; gamma=5/4 at beta=3/5, so 8 proper units dilate to 10.",
+    "expr": "8/sqrt(1-(3/5)^2)",
+    "exact": "10"
+  },
+  {
+    "id": "time_dilation_beta_four_fifths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, time dilation",
+    "reason": "Delta t = gamma * proper time; gamma=5/3 at beta=4/5, so 6 proper units dilate to 10.",
+    "expr": "6/sqrt(1-(4/5)^2)",
+    "exact": "10"
+  },
+  {
+    "id": "time_dilation_beta_five_thirteenths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, time dilation",
+    "reason": "Delta t = gamma * proper time; gamma=13/12 at beta=5/13, so 24 proper units dilate to 26.",
+    "expr": "24/sqrt(1-(5/13)^2)",
+    "exact": "26"
+  },
+  {
+    "id": "time_dilation_beta_fifteen_seventeenths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, time dilation",
+    "reason": "Delta t = gamma * proper time; gamma=17/8 at beta=15/17, so 16 proper units dilate to 34.",
+    "expr": "16/sqrt(1-(15/17)^2)",
+    "exact": "34"
+  },
+  {
+    "id": "time_dilation_beta_seven_twentyfifths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, time dilation",
+    "reason": "Delta t = gamma * proper time; gamma=25/24 at beta=7/25, so 48 proper units dilate to 50.",
+    "expr": "48/sqrt(1-(7/25)^2)",
+    "exact": "50"
+  },
+  {
+    "id": "length_contraction_beta_three_fifths",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/28-3-length-contraction",
+    "reference": "OpenStax College Physics AP 28.3, eq. 28.22",
+    "reason": "L = L0 sqrt(1-beta^2) = L0/gamma; gamma=5/4 at beta=3/5, so proper length 20 contracts to 16.",
+    "expr": "20*sqrt(1-(3/5)^2)",
+    "exact": "16"
+  },
+  {
+    "id": "length_contraction_beta_four_fifths",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/28-3-length-contraction",
+    "reference": "OpenStax College Physics AP 28.3, eq. 28.22",
+    "reason": "L = L0 sqrt(1-beta^2) = L0/gamma; gamma=5/3 at beta=4/5, so proper length 15 contracts to 9.",
+    "expr": "15*sqrt(1-(4/5)^2)",
+    "exact": "9"
+  },
+  {
+    "id": "length_contraction_beta_twelve_thirteenths",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/28-3-length-contraction",
+    "reference": "OpenStax College Physics AP 28.3, eq. 28.22",
+    "reason": "L = L0 sqrt(1-beta^2) = L0/gamma; gamma=13/5 at beta=12/13, so proper length 26 contracts to 10.",
+    "expr": "26*sqrt(1-(12/13)^2)",
+    "exact": "10"
+  },
+  {
+    "id": "length_contraction_beta_twenty_twenty_ninths",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/28-3-length-contraction",
+    "reference": "OpenStax College Physics AP 28.3, eq. 28.22",
+    "reason": "L = L0 sqrt(1-beta^2) = L0/gamma; gamma=29/21 at beta=20/29, so proper length 29 contracts to 21.",
+    "expr": "29*sqrt(1-(20/29)^2)",
+    "exact": "21"
+  },
+  {
+    "id": "length_contraction_beta_forty_fortyfirsts",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/28-3-length-contraction",
+    "reference": "OpenStax College Physics AP 28.3, eq. 28.22",
+    "reason": "L = L0 sqrt(1-beta^2) = L0/gamma; gamma=41/9 at beta=40/41, so proper length 82 contracts to 18.",
+    "expr": "82*sqrt(1-(40/41)^2)",
+    "exact": "18"
+  },
+  {
+    "id": "velocity_addition_half_half",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2 / University Physics 5.6 velocity transformation",
+    "reason": "Relativistic addition in units of c: (1/2+(1/2))/(1+(1/2)(1/2)) = 4/5, below or equal to 1 as required.",
+    "expr": "(1/2+(1/2))/(1+(1/2)*(1/2))",
+    "exact": "4/5"
+  },
+  {
+    "id": "velocity_addition_three_fifths_three_fifths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2 / University Physics 5.6 velocity transformation",
+    "reason": "Relativistic addition in units of c: (3/5+(3/5))/(1+(3/5)(3/5)) = 15/17, below or equal to 1 as required.",
+    "expr": "(3/5+(3/5))/(1+(3/5)*(3/5))",
+    "exact": "15/17"
+  },
+  {
+    "id": "velocity_addition_half_third",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2 / University Physics 5.6 velocity transformation",
+    "reason": "Relativistic addition in units of c: (1/2+(1/3))/(1+(1/2)(1/3)) = 5/7, below or equal to 1 as required.",
+    "expr": "(1/2+(1/3))/(1+(1/2)*(1/3))",
+    "exact": "5/7"
+  },
+  {
+    "id": "velocity_addition_four_fifths_half",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2 / University Physics 5.6 velocity transformation",
+    "reason": "Relativistic addition in units of c: (4/5+(1/2))/(1+(4/5)(1/2)) = 13/14, below or equal to 1 as required.",
+    "expr": "(4/5+(1/2))/(1+(4/5)*(1/2))",
+    "exact": "13/14"
+  },
+  {
+    "id": "velocity_addition_opposite_halves",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2 / University Physics 5.6 velocity transformation",
+    "reason": "Relativistic addition in units of c: (1/2+(-1/2))/(1+(1/2)(-1/2)) = 0, below or equal to 1 as required.",
+    "expr": "(1/2+(-1/2))/(1+(1/2)*(-1/2))",
+    "exact": "0"
+  },
+  {
+    "id": "velocity_addition_light_plus_half",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2 / University Physics 5.6 velocity transformation",
+    "reason": "Relativistic addition in units of c: (1+(1/2))/(1+(1)(1/2)) = 1, below or equal to 1 as required.",
+    "expr": "(1+(1/2))/(1+(1)*(1/2))",
+    "exact": "1"
+  },
+  {
+    "id": "doppler_wavelength_ratio_beta_three_fifths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax University Physics 5.7, relativistic Doppler effect",
+    "reason": "Receding wavelength ratio sqrt((1+beta)/(1-beta)) at beta=3/5 is sqrt(4) = 2.",
+    "expr": "sqrt((1+(3/5))/(1-(3/5)))",
+    "exact": "2"
+  },
+  {
+    "id": "doppler_wavelength_ratio_beta_five_thirteenths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax University Physics 5.7, relativistic Doppler effect",
+    "reason": "Receding wavelength ratio sqrt((1+beta)/(1-beta)) at beta=5/13 is sqrt(9/4) = 3/2.",
+    "expr": "sqrt((1+(5/13))/(1-(5/13)))",
+    "exact": "3/2"
+  },
+  {
+    "id": "doppler_wavelength_ratio_beta_nine_fortyfirsts",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax University Physics 5.7, relativistic Doppler effect",
+    "reason": "Receding wavelength ratio sqrt((1+beta)/(1-beta)) at beta=9/41 is sqrt(25/16) = 5/4.",
+    "expr": "sqrt((1+(9/41))/(1-(9/41)))",
+    "exact": "5/4"
+  },
+  {
+    "id": "doppler_wavelength_ratio_beta_twentyone_twenty_ninths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax University Physics 5.7, relativistic Doppler effect",
+    "reason": "Receding wavelength ratio sqrt((1+beta)/(1-beta)) at beta=21/29 is sqrt(25/4) = 5/2.",
+    "expr": "sqrt((1+(21/29))/(1-(21/29)))",
+    "exact": "5/2"
+  },
+  {
+    "id": "doppler_frequency_ratio_beta_three_fifths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax University Physics 5.7, relativistic Doppler effect",
+    "reason": "Receding frequency ratio sqrt((1-beta)/(1+beta)) at beta=3/5 is sqrt(1/4)=1/2.",
+    "expr": "sqrt((1-(3/5))/(1+(3/5)))",
+    "exact": "1/2"
+  },
+  {
+    "id": "total_energy_ratio_beta_three_fifths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, relativistic energy",
+    "reason": "Total energy over rest energy equals gamma=5/4 at beta=3/5.",
+    "expr": "1/sqrt(1-(3/5)^2)",
+    "exact": "5/4"
+  },
+  {
+    "id": "kinetic_energy_ratio_beta_four_fifths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, relativistic kinetic energy",
+    "reason": "K/(mc^2)=gamma-1=5/3-1=2/3 at beta=4/5.",
+    "expr": "1/sqrt(1-(4/5)^2)-1",
+    "exact": "2/3"
+  },
+  {
+    "id": "kinetic_energy_ratio_beta_twelve_thirteenths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, relativistic kinetic energy",
+    "reason": "K/(mc^2)=gamma-1=13/5-1=8/5 at beta=12/13.",
+    "expr": "1/sqrt(1-(12/13)^2)-1",
+    "exact": "8/5"
+  },
+  {
+    "id": "momentum_pc_over_energy_beta_three_fifths",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, relativistic momentum and energy",
+    "reason": "pc/E = gamma beta / gamma = beta = 3/5.",
+    "expr": "((3/5)/sqrt(1-(3/5)^2))/(1/sqrt(1-(3/5)^2))",
+    "exact": "3/5"
+  },
+  {
+    "id": "energy_momentum_invariant_ratio",
+    "source": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "reference": "OpenStax Physics 10.2, relativistic energy",
+    "reason": "In units mc^2=1 at beta=3/5, E=5/4 and pc=3/4, so E^2-(pc)^2=25/16-9/16=1, the invariant rest energy squared.",
+    "expr": "(5/4)^2-(3/4)^2",
+    "exact": "1"
+  },
+  {
+    "id": "schwarzschild_radius_ten_solar",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/34-2-general-relativity-and-quantum-gravity",
+    "reference": "OpenStax College Physics AP 34.2, eq. 34.2",
+    "reason": "Rs=2GM/c^2 is proportional to M; at the stated scale of 3 km per solar mass, 10 solar masses give 30 km.",
+    "expr": "10*3",
+    "exact": "30"
+  },
+  {
+    "id": "schwarzschild_radius_million_solar",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/34-2-general-relativity-and-quantum-gravity",
+    "reference": "OpenStax College Physics AP 34.2, eq. 34.2",
+    "reason": "Rs scales linearly with mass; 4 million solar masses at 3 km per solar mass give 12 million km.",
+    "expr": "4000000*3",
+    "exact": "12000000"
+  },
+  {
+    "id": "schwarzschild_radius_mass_ratio",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/34-2-general-relativity-and-quantum-gravity",
+    "reference": "OpenStax College Physics AP 34.2, eq. 34.2",
+    "reason": "Doubling mass doubles Rs, so the ratio for 6 versus 3 solar masses is 2.",
+    "expr": "(2*6)/(2*3)",
+    "exact": "2"
+  },
+  {
+    "id": "schwarzschild_mean_density_scaling",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/34-2-general-relativity-and-quantum-gravity",
+    "reference": "OpenStax College Physics AP 34.2, eq. 34.2",
+    "reason": "Mean density inside Rs scales as M/Rs^3, hence as 1/M^2; a hole 10 times as massive has 1/100 the mean density ratio.",
+    "expr": "(10)/(10^3)",
+    "exact": "1/100"
+  },
+  {
+    "id": "hubble_recession_velocity",
+    "source": "https://openstax.org/books/astronomy/pages/26-5-the-expanding-universe",
+    "reference": "OpenStax Astronomy 26.5, Hubble's law",
+    "reason": "v = H d; with H=22 km/s per million light-years and d=500 million light-years, v=11000 km/s.",
+    "expr": "22*500",
+    "exact": "11000"
+  },
+  {
+    "id": "friedmann_hubble_density_scaling",
+    "source": "https://openstax.org/books/astronomy/pages/26-5-the-expanding-universe",
+    "reference": "OpenStax Astronomy 26.5; flat Friedmann H^2 proportional to density",
+    "reason": "For a flat matter model H^2 is proportional to density, so quadrupling density doubles H: sqrt(4)=2.",
+    "expr": "sqrt(4)",
+    "exact": "2"
+  },
+  {
+    "id": "scale_factor_redshift_three",
+    "source": "https://openstax.org/books/astronomy/pages/26-5-the-expanding-universe",
+    "reference": "OpenStax Astronomy 26.5, expanding universe redshift",
+    "reason": "Scale factor at emission a=1/(1+z); z=3 gives a=1/4 of today's size.",
+    "expr": "1/(1+3)",
+    "exact": "1/4"
+  },
+  {
+    "id": "matter_density_scale_factor_half",
+    "source": "https://openstax.org/books/astronomy/pages/26-5-the-expanding-universe",
+    "reference": "OpenStax Astronomy 26.5; matter density scales as a^-3",
+    "reason": "Matter density scales as a^-3; at a=1/2 it was (1/(1/2))^3=8 times today's.",
+    "expr": "(1/(1/2))^3",
+    "exact": "8"
+  }
+]

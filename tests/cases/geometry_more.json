@@ -1,0 +1,337 @@
+[
+  {
+    "id": "law_of_sines_opposite_side",
+    "source": "https://openstax.org/books/precalculus-2e/pages/8-key-equations",
+    "reference": "OpenStax Precalculus 2e, Ch. 8 Key Equations, Law of Sines",
+    "reason": "Side b over sin(pi/2) equals 10 over sin(pi/6)=20, so b=20.",
+    "expr": "10*sin(pi/2)/sin(pi/6)",
+    "exact": "20"
+  },
+  {
+    "id": "law_of_sines_circumdiameter",
+    "source": "https://openstax.org/books/precalculus-2e/pages/8-key-equations",
+    "reference": "OpenStax Precalculus 2e, Ch. 8 Key Equations, Law of Sines",
+    "reason": "The common ratio a/sin(A) is the circumdiameter: 7/(1/2)=14.",
+    "expr": "7/sin(pi/6)",
+    "exact": "14"
+  },
+  {
+    "id": "law_of_cosines_third_side_squared",
+    "source": "https://openstax.org/books/precalculus-2e/pages/8-key-equations",
+    "reference": "OpenStax Precalculus 2e, Ch. 8 Key Equations, Law of Cosines",
+    "reason": "c^2=25+36-2*5*6*cos(pi/3)=61-30=31.",
+    "expr": "5^2+6^2-2*5*6*cos(pi/3)",
+    "exact": "31"
+  },
+  {
+    "id": "law_of_cosines_angle_cosine",
+    "source": "https://openstax.org/books/precalculus-2e/pages/8-key-equations",
+    "reference": "OpenStax Precalculus 2e, Ch. 8 Key Equations, Law of Cosines",
+    "reason": "For sides 5,6,7, cos(C)=(25+36-49)/(2*5*6)=12/60=1/5.",
+    "expr": "(5^2+6^2-7^2)/(2*5*6)",
+    "exact": "1/5"
+  },
+  {
+    "id": "heron_area_thirteen_fourteen_fifteen",
+    "source": "https://openstax.org/books/precalculus-2e/pages/8-key-equations",
+    "reference": "OpenStax Precalculus 2e, Ch. 8 Key Equations, Heron's formula",
+    "reason": "Semiperimeter s=21; area=sqrt(21*8*7*6)=sqrt(7056)=84.",
+    "expr": "sqrt(21*(21-13)*(21-14)*(21-15))",
+    "exact": "84"
+  },
+  {
+    "id": "oblique_triangle_area_sas",
+    "source": "https://openstax.org/books/precalculus-2e/pages/8-key-equations",
+    "reference": "OpenStax Precalculus 2e, Ch. 8 Key Equations, area for oblique triangles",
+    "reason": "Area=(1/2)*8*5*sin(pi/6)=20*(1/2)=10.",
+    "expr": "(1/2)*8*5*sin(pi/6)",
+    "exact": "10"
+  },
+  {
+    "id": "regular_hexagon_area_side_two",
+    "source": "https://openstax.org/books/precalculus-2e/pages/5-1-angles",
+    "reference": "OpenStax Precalculus 2e, Section 5.1, angles; regular hexagon area",
+    "reason": "A regular hexagon of side 2 is six equilateral triangles: area=(3*sqrt(3)/2)*4=6*sqrt(3), rounded to 15 decimals.",
+    "expr": "numeric(6*sqrt(3), digits: 16)",
+    "approx": 10.392304845413264,
+    "atol": 1e-14
+  },
+  {
+    "id": "regular_octagon_interior_angle",
+    "source": "https://openstax.org/books/precalculus-2e/pages/5-1-angles",
+    "reference": "OpenStax Precalculus 2e, Section 5.1, angles; polygon interior angles",
+    "reason": "Interior angle sum is (8-2)*pi=6*pi; each of 8 equal angles is 3*pi/4, rounded to 15 decimals.",
+    "expr": "numeric((8-2)*pi/8, digits: 16)",
+    "approx": 2.356194490192345,
+    "atol": 1e-14
+  },
+  {
+    "id": "octagon_diagonal_count",
+    "source": "https://openstax.org/books/precalculus-2e/pages/5-1-angles",
+    "reference": "OpenStax Precalculus 2e, Section 5.1, angles; polygon diagonals",
+    "reason": "Diagonals=n(n-3)/2=8*5/2=20.",
+    "expr": "8*(8-3)/2",
+    "exact": "20"
+  },
+  {
+    "id": "trapezoid_area_parallel_sides",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-2-determining-volumes-by-slicing",
+    "reference": "OpenStax Calculus Volume 2, Section 2.2, areas by slicing; trapezoid area",
+    "reason": "Area is the average of parallel sides times height: (7+11)/2*4=36.",
+    "expr": "(7+11)/2*4",
+    "exact": "36"
+  },
+  {
+    "id": "rhombus_area_from_diagonals",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-2-determining-volumes-by-slicing",
+    "reference": "OpenStax Calculus Volume 2, Section 2.2, areas; rhombus diagonal area",
+    "reason": "Perpendicular diagonals give area=d1*d2/2=10*24/2=120.",
+    "expr": "10*24/2",
+    "exact": "120"
+  },
+  {
+    "id": "chord_length_central_angle",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/11-1-distance-and-midpoint-formulas-circles",
+    "reference": "OpenStax Intermediate Algebra 2e, Section 11.1, circles; chord length",
+    "reason": "Chord=2*r*sin(theta/2)=20*sin(pi/6)=10.",
+    "expr": "2*10*sin((pi/3)/2)",
+    "exact": "10"
+  },
+  {
+    "id": "inscribed_angle_half_central",
+    "source": "https://openstax.org/books/precalculus-2e/pages/5-1-angles",
+    "reference": "OpenStax Precalculus 2e, Section 5.1, angles; inscribed angle theorem",
+    "reason": "An inscribed angle is half its central angle: (2*pi/3)/2=pi/3, rounded to 15 decimals.",
+    "expr": "numeric((2*pi/3)/2, digits: 16)",
+    "approx": 1.047197551196598,
+    "atol": 1e-14
+  },
+  {
+    "id": "tangent_length_external_point",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/11-1-distance-and-midpoint-formulas-circles",
+    "reference": "OpenStax Intermediate Algebra 2e, Section 11.1, circles; tangent-radius right triangle",
+    "reason": "Tangent length=sqrt(13^2-5^2)=sqrt(144)=12.",
+    "expr": "sqrt(13^2-5^2)",
+    "exact": "12"
+  },
+  {
+    "id": "intersecting_chords_segment",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/11-1-distance-and-midpoint-formulas-circles",
+    "reference": "OpenStax Intermediate Algebra 2e, Section 11.1, circles; intersecting chords",
+    "reason": "Segment products are equal: 4*9=6*x, so x=6.",
+    "expr": "4*9/6",
+    "exact": "6"
+  },
+  {
+    "id": "circular_segment_area_quarter",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, polar area; circular segment",
+    "reason": "Segment area=(1/2)*36*(pi/2-sin(pi/2))=9*pi-18, rounded to 15 decimals.",
+    "expr": "numeric((1/2)*6^2*(pi/2-sin(pi/2)), digits: 16)",
+    "approx": 10.274333882308138,
+    "atol": 1e-14
+  },
+  {
+    "id": "annulus_area_radii_five_three",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/11-1-distance-and-midpoint-formulas-circles",
+    "reference": "OpenStax Intermediate Algebra 2e, Section 11.1, circles; annulus area",
+    "reason": "Annulus area=pi*(5^2-3^2)=16*pi, rounded to 15 decimals.",
+    "expr": "numeric(pi*(5^2-3^2), digits: 16)",
+    "approx": 50.26548245743669,
+    "atol": 1e-14
+  },
+  {
+    "id": "parabola_focus_offset_twelve",
+    "source": "https://openstax.org/books/precalculus/pages/10-5-conic-sections-in-polar-coordinates",
+    "reference": "OpenStax Precalculus, Section 10.5, conics focus-directrix; parabola x^2=4py",
+    "reason": "x^2=12y gives 4p=12, so the focus is p=3 units from the vertex.",
+    "expr": "12/4",
+    "exact": "3"
+  },
+  {
+    "id": "parabola_directrix_value_eight",
+    "source": "https://openstax.org/books/precalculus/pages/10-5-conic-sections-in-polar-coordinates",
+    "reference": "OpenStax Precalculus, Section 10.5, conics focus-directrix; parabola x^2=4py",
+    "reason": "x^2=8y gives p=2, so the directrix is y=-2.",
+    "expr": "-8/4",
+    "exact": "-2"
+  },
+  {
+    "id": "ellipse_focal_distance_five_three",
+    "source": "https://openstax.org/books/algebra-and-trigonometry/pages/12-1-the-ellipse",
+    "reference": "OpenStax Algebra and Trigonometry, Section 12.1, ellipse c^2=a^2-b^2",
+    "reason": "c=sqrt(5^2-3^2)=sqrt(16)=4.",
+    "expr": "sqrt(5^2-3^2)",
+    "exact": "4"
+  },
+  {
+    "id": "ellipse_eccentricity_four_fifths",
+    "source": "https://openstax.org/books/algebra-and-trigonometry/pages/12-1-the-ellipse",
+    "reference": "OpenStax Algebra and Trigonometry, Section 12.1, ellipse eccentricity",
+    "reason": "With a=5 and c=4, eccentricity e=c/a=4/5.",
+    "expr": "4/5",
+    "exact": "4/5"
+  },
+  {
+    "id": "hyperbola_focal_distance_three_four",
+    "source": "https://openstax.org/books/precalculus/pages/10-5-conic-sections-in-polar-coordinates",
+    "reference": "OpenStax Precalculus, Section 10.5, conics; hyperbola c^2=a^2+b^2",
+    "reason": "c=sqrt(3^2+4^2)=5.",
+    "expr": "sqrt(3^2+4^2)",
+    "exact": "5"
+  },
+  {
+    "id": "hyperbola_asymptote_slope",
+    "source": "https://openstax.org/books/precalculus/pages/10-5-conic-sections-in-polar-coordinates",
+    "reference": "OpenStax Precalculus, Section 10.5, conics; hyperbola asymptotes",
+    "reason": "For a=3, b=4 the asymptote slope magnitude is b/a=4/3.",
+    "expr": "4/3",
+    "exact": "4/3"
+  },
+  {
+    "id": "ellipse_latus_rectum_length",
+    "source": "https://openstax.org/books/algebra-and-trigonometry/pages/12-1-the-ellipse",
+    "reference": "OpenStax Algebra and Trigonometry, Section 12.1, ellipse latus rectum",
+    "reason": "Latus rectum length=2*b^2/a=2*9/5=18/5.",
+    "expr": "2*3^2/5",
+    "exact": "18/5"
+  },
+  {
+    "id": "polar_conic_radius_at_quarter_turn",
+    "source": "https://openstax.org/books/precalculus/pages/10-5-conic-sections-in-polar-coordinates",
+    "reference": "OpenStax Precalculus, Section 10.5, polar equation of a conic",
+    "reason": "For r=6/(3+2*sin(theta)) at theta=pi/2, r=6/(3+2)=6/5.",
+    "expr": "6/(3+2*sin(pi/2))",
+    "exact": "6/5"
+  },
+  {
+    "id": "polar_to_cartesian_x_component",
+    "source": "https://openstax.org/books/precalculus-2e/pages/8-key-equations",
+    "reference": "OpenStax Precalculus 2e, Ch. 8 Key Equations, conversion formulas",
+    "reason": "x=r*cos(theta)=4*cos(pi/3)=4*(1/2)=2.",
+    "expr": "4*cos(pi/3)",
+    "exact": "2"
+  },
+  {
+    "id": "polar_to_cartesian_y_component",
+    "source": "https://openstax.org/books/precalculus-2e/pages/8-key-equations",
+    "reference": "OpenStax Precalculus 2e, Ch. 8 Key Equations, conversion formulas",
+    "reason": "y=r*sin(theta)=4*sin(pi/6)=4*(1/2)=2.",
+    "expr": "4*sin(pi/6)",
+    "exact": "2"
+  },
+  {
+    "id": "cartesian_to_polar_radius_six_eight",
+    "source": "https://openstax.org/books/precalculus-2e/pages/8-key-equations",
+    "reference": "OpenStax Precalculus 2e, Ch. 8 Key Equations, conversion formulas",
+    "reason": "r=sqrt(6^2+8^2)=sqrt(100)=10.",
+    "expr": "sqrt(6^2+8^2)",
+    "exact": "10"
+  },
+  {
+    "id": "cartesian_to_polar_angle_diagonal",
+    "source": "https://openstax.org/books/precalculus-2e/pages/8-key-equations",
+    "reference": "OpenStax Precalculus 2e, Ch. 8 Key Equations, conversion formulas",
+    "reason": "For point (5,5), tan(theta)=1 in the first quadrant, so theta=pi/4, rounded to 15 decimals.",
+    "expr": "numeric(atan(5/5), digits: 16)",
+    "approx": 0.785398163397448,
+    "atol": 1e-14
+  },
+  {
+    "id": "polar_cardioid_area",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, area in polar coordinates",
+    "reason": "Area=(1/2) integral of (2(1+cos t))^2 from 0 to 2*pi equals 6*pi, rounded to 15 decimals.",
+    "setup": "symbol t: Real",
+    "expr": "numeric((1/2)*integrate((2*(1+cos(t)))^2, t, 0, 2*pi), digits: 16)",
+    "approx": 18.84955592153876,
+    "atol": 1e-14
+  },
+  {
+    "id": "polar_circle_area_integral",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, area in polar coordinates",
+    "reason": "r=4*cos(t) traces a circle of radius 2; polar area integral from -pi/2 to pi/2 equals 4*pi, rounded to 15 decimals.",
+    "setup": "symbol t: Real",
+    "expr": "numeric((1/2)*integrate((4*cos(t))^2, t, -pi/2, pi/2), digits: 16)",
+    "approx": 12.566370614359172,
+    "atol": 1e-14
+  },
+  {
+    "id": "parametric_circle_speed_radius_three",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, parametric arc length speed",
+    "reason": "Speed=sqrt((-3*sin(pi/6))^2+(3*cos(pi/6))^2)=sqrt(9)=3.",
+    "expr": "sqrt((-3*sin(pi/6))^2+(3*cos(pi/6))^2)",
+    "exact": "3"
+  },
+  {
+    "id": "parametric_ellipse_x_at_pi_third",
+    "source": "https://openstax.org/books/algebra-and-trigonometry/pages/12-1-the-ellipse",
+    "reference": "OpenStax Algebra and Trigonometry, Section 12.1, ellipse parametrization",
+    "reason": "x=5*cos(pi/3)=5/2.",
+    "expr": "5*cos(pi/3)",
+    "exact": "5/2"
+  },
+  {
+    "id": "cycloid_slope_at_pi_half",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, parametric derivatives",
+    "reason": "For x=t-sin(t), y=1-cos(t), dy/dx=sin(t)/(1-cos(t)); at pi/2 this is 1.",
+    "expr": "sin(pi/2)/(1-cos(pi/2))",
+    "exact": "1"
+  },
+  {
+    "id": "sphere_surface_area_radius_three",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-2-determining-volumes-by-slicing",
+    "reference": "OpenStax Calculus Volume 2, Section 2.2, volumes by slicing; sphere surface area",
+    "reason": "Surface area=4*pi*3^2=36*pi, rounded to 15 decimals.",
+    "expr": "numeric(4*pi*3^2, digits: 16)",
+    "approx": 113.09733552923255,
+    "atol": 1e-14
+  },
+  {
+    "id": "cylinder_total_surface_area",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-2-determining-volumes-by-slicing",
+    "reference": "OpenStax Calculus Volume 2, Section 2.2, volumes by slicing; cylinder surface area",
+    "reason": "Total area=2*pi*r*(r+h)=2*pi*2*7=28*pi, rounded to 15 decimals.",
+    "expr": "numeric(2*pi*2*(2+5), digits: 16)",
+    "approx": 87.96459430051421,
+    "atol": 1e-14
+  },
+  {
+    "id": "cone_lateral_surface_area",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-2-determining-volumes-by-slicing",
+    "reference": "OpenStax Calculus Volume 2, Section 2.2, volumes by slicing; cone lateral area",
+    "reason": "Lateral area=pi*r*l=pi*3*5=15*pi, rounded to 15 decimals.",
+    "expr": "numeric(pi*3*5, digits: 16)",
+    "approx": 47.12388980384689,
+    "atol": 1e-14
+  },
+  {
+    "id": "frustum_volume_radii_four_one",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-2-determining-volumes-by-slicing",
+    "reference": "OpenStax Calculus Volume 2, Section 2.2, volumes by slicing; frustum volume",
+    "reason": "V=(pi*3/3)*(4^2+4*1+1^2)=21*pi, rounded to 15 decimals.",
+    "expr": "numeric((pi*3/3)*(4^2+4*1+1^2), digits: 16)",
+    "approx": 65.97344572538566,
+    "atol": 1e-14
+  },
+  {
+    "id": "similar_triangle_area_ratio",
+    "source": "https://openstax.org/books/precalculus-2e/pages/5-1-angles",
+    "reference": "OpenStax Precalculus 2e, Section 5.1, angles; similar figures area scaling",
+    "reason": "Linear scale 3/2 squares to area ratio 9/4.",
+    "expr": "(3/2)^2",
+    "exact": "9/4"
+  },
+  {
+    "id": "bearing_north_component",
+    "source": "https://openstax.org/books/precalculus-2e/pages/8-key-equations",
+    "reference": "OpenStax Precalculus 2e, Ch. 8 Key Equations, Law of Sines applications; bearings",
+    "reason": "A 10-unit displacement at bearing pi/6 east of north has north component 10*cos(pi/6)=5*sqrt(3), rounded to 15 decimals.",
+    "expr": "numeric(10*cos(pi/6), digits: 16)",
+    "approx": 8.660254037844386,
+    "atol": 1e-14
+  }
+]

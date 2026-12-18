@@ -1,0 +1,332 @@
+[
+  {
+    "id": "music_octave_frequency_ratio",
+    "source": "https://en.wikipedia.org/wiki/12-tone_equal_temperament",
+    "reference": "12-tone equal temperament, octave ratio 2/1",
+    "reason": "880 Hz divided by 440 Hz is exactly 2, the octave ratio.",
+    "expr": "880/440",
+    "exact": "2"
+  },
+  {
+    "id": "music_perfect_fifth_ratio",
+    "source": "https://en.wikipedia.org/wiki/12-tone_equal_temperament",
+    "reference": "Just intonation comparison, perfect fifth 3/2",
+    "reason": "660/440 reduces by 220 to 3/2.",
+    "expr": "660/440",
+    "exact": "3/2"
+  },
+  {
+    "id": "music_perfect_fourth_ratio",
+    "source": "https://en.wikipedia.org/wiki/12-tone_equal_temperament",
+    "reference": "Just intonation comparison, perfect fourth 4/3",
+    "reason": "A fourth above 440 Hz is 440*4/3; dividing by 440 leaves 4/3.",
+    "expr": "(440*4/3)/440",
+    "exact": "4/3"
+  },
+  {
+    "id": "music_major_third_ratio",
+    "source": "https://en.wikipedia.org/wiki/12-tone_equal_temperament",
+    "reference": "Just intonation comparison, major third 5/4",
+    "reason": "550/440 reduces by 110 to 5/4.",
+    "expr": "550/440",
+    "exact": "5/4"
+  },
+  {
+    "id": "music_minor_third_ratio",
+    "source": "https://en.wikipedia.org/wiki/12-tone_equal_temperament",
+    "reference": "Just intonation comparison, minor third 6/5",
+    "reason": "528/440 reduces by 88 to 6/5.",
+    "expr": "528/440",
+    "exact": "6/5"
+  },
+  {
+    "id": "music_cents_in_octave",
+    "source": "https://www.oreilly.com/library/view/acoustics-and-psychoacoustics/9781317508298/xhtml/appendix3.xhtml",
+    "reference": "Appendix 3, equation A3.1",
+    "reason": "Cents are 1200*log2(ratio); for ratio 2, log2(2)=1, giving 1200.",
+    "expr": "simplify(1200*log(2)/log(2))",
+    "exact": "1200"
+  },
+  {
+    "id": "music_cents_just_fifth",
+    "source": "https://www.oreilly.com/library/view/acoustics-and-psychoacoustics/9781317508298/xhtml/appendix3.xhtml",
+    "reference": "Appendix 3, equation A3.1",
+    "reason": "1200*log2(3/2) evaluates to about 701.955 cents. Tolerance 1e-12 covers decimal and floating rounding at this magnitude.",
+    "expr": "numeric(1200*log(3/2)/log(2), digits: 16)",
+    "approx": 701.9550008653874,
+    "atol": 1e-12
+  },
+  {
+    "id": "music_cents_just_major_third",
+    "source": "https://www.oreilly.com/library/view/acoustics-and-psychoacoustics/9781317508298/xhtml/appendix3.xhtml",
+    "reference": "Appendix 3, equation A3.1",
+    "reason": "1200*log2(5/4) evaluates to about 386.314 cents. Tolerance 1e-12 covers decimal and floating rounding at this magnitude.",
+    "expr": "numeric(1200*log(5/4)/log(2), digits: 16)",
+    "approx": 386.3137138648348,
+    "atol": 1e-12
+  },
+  {
+    "id": "music_cents_equal_semitone",
+    "source": "https://www.oreilly.com/library/view/acoustics-and-psychoacoustics/9781317508298/xhtml/appendix3.xhtml",
+    "reference": "Appendix 3, equation A3.1",
+    "reason": "The semitone ratio 2^(1/12) has log2 equal to 1/12, so 1200/12=100 cents.",
+    "expr": "simplify(1200*log(2^(1/12))/log(2))",
+    "exact": "100"
+  },
+  {
+    "id": "music_equal_semitone_ratio",
+    "source": "https://en.wikipedia.org/wiki/12-tone_equal_temperament",
+    "reference": "Equal temperament, semitone ratio 2^(1/12)",
+    "reason": "The twelfth root of 2 is about 1.059463. Rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(2^(1/12), digits: 16)",
+    "approx": 1.059463094359295,
+    "atol": 1e-14
+  },
+  {
+    "id": "music_equal_fifth_ratio",
+    "source": "https://en.wikipedia.org/wiki/12-tone_equal_temperament",
+    "reference": "Equal temperament, seven semitones",
+    "reason": "Seven semitones multiply frequency by 2^(7/12), about 1.498307. Rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(2^(7/12), digits: 16)",
+    "approx": 1.498307076876682,
+    "atol": 1e-14
+  },
+  {
+    "id": "music_a4_to_c5_frequency",
+    "source": "https://en.wikipedia.org/wiki/12-tone_equal_temperament",
+    "reference": "Equal temperament from A4=440 Hz, three semitones",
+    "reason": "440*2^(3/12) is about 523.251 Hz. Tolerance 1e-12 covers decimal and floating rounding at this magnitude.",
+    "expr": "numeric(440*2^(3/12), digits: 16)",
+    "approx": 523.2511306011972,
+    "atol": 1e-12
+  },
+  {
+    "id": "music_equal_fifth_cents_error",
+    "source": "https://www.oreilly.com/library/view/acoustics-and-psychoacoustics/9781317508298/xhtml/appendix3.xhtml",
+    "reference": "Appendix 3, equation A3.1",
+    "reason": "The tempered fifth is 700 cents; subtracting the just fifth 701.955 cents gives about -1.955 cents. Rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(700-1200*log(3/2)/log(2), digits: 16)",
+    "approx": -1.955000865387418,
+    "atol": 1e-14
+  },
+  {
+    "id": "music_pythagorean_comma_ratio",
+    "source": "https://en.wikipedia.org/wiki/12-tone_equal_temperament",
+    "reference": "Just ratios 3/2 and octave 2/1",
+    "reason": "Twelve just fifths over seven octaves: (3/2)^12/2^7 = 531441/524288.",
+    "expr": "(3/2)^12/2^7",
+    "exact": "531441/524288"
+  },
+  {
+    "id": "music_pythagorean_comma_cents",
+    "source": "https://www.oreilly.com/library/view/acoustics-and-psychoacoustics/9781317508298/xhtml/appendix3.xhtml",
+    "reference": "Appendix 3, equation A3.1",
+    "reason": "1200*log2(531441/524288) is about 23.460 cents. Rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(1200*log(531441/524288)/log(2), digits: 16)",
+    "approx": 23.46001038464901,
+    "atol": 1e-14
+  },
+  {
+    "id": "music_third_harmonic_frequency",
+    "source": "https://chem.libretexts.org/Courses/Colorado_State_University_Pueblo/Elementary_Concepts_in_Physics_and_Chemistry/09:_Chapter_9_-_Waves/9.06:_Sound_Interference_and_Resonance-_Standing_Waves_in_Air_Columns",
+    "reference": "Section 9.6, harmonics are integral multiples",
+    "reason": "The third harmonic of 110 Hz is 3*110=330 Hz.",
+    "expr": "3*110",
+    "exact": "330"
+  },
+  {
+    "id": "music_fifth_harmonic_frequency",
+    "source": "https://chem.libretexts.org/Courses/Colorado_State_University_Pueblo/Elementary_Concepts_in_Physics_and_Chemistry/09:_Chapter_9_-_Waves/9.06:_Sound_Interference_and_Resonance-_Standing_Waves_in_Air_Columns",
+    "reference": "Section 9.6, harmonics are integral multiples",
+    "reason": "The fifth harmonic of 220 Hz is 5*220=1100 Hz.",
+    "expr": "5*220",
+    "exact": "1100"
+  },
+  {
+    "id": "music_harmonic_fifth_interval",
+    "source": "https://chem.libretexts.org/Courses/Colorado_State_University_Pueblo/Elementary_Concepts_in_Physics_and_Chemistry/09:_Chapter_9_-_Waves/9.06:_Sound_Interference_and_Resonance-_Standing_Waves_in_Air_Columns",
+    "reference": "Section 9.6, integral multiples of fundamental",
+    "reason": "Third over second harmonic is (3*110)/(2*110)=3/2, a perfect fifth.",
+    "expr": "(3*110)/(2*110)",
+    "exact": "3/2"
+  },
+  {
+    "id": "music_closed_pipe_third_harmonic",
+    "source": "https://chem.libretexts.org/Courses/Colorado_State_University_Pueblo/Elementary_Concepts_in_Physics_and_Chemistry/09:_Chapter_9_-_Waves/9.06:_Sound_Interference_and_Resonance-_Standing_Waves_in_Air_Columns",
+    "reference": "Section 9.6, closed tube f_n=n*v/(4L), odd n",
+    "reason": "With v=340 and L=85/100, f1=100 Hz; the third harmonic is 300 Hz.",
+    "expr": "3*340/(4*(85/100))",
+    "exact": "300"
+  },
+  {
+    "id": "music_open_pipe_fundamental",
+    "source": "https://chem.libretexts.org/Courses/Colorado_State_University_Pueblo/Elementary_Concepts_in_Physics_and_Chemistry/09:_Chapter_9_-_Waves/9.06:_Sound_Interference_and_Resonance-_Standing_Waves_in_Air_Columns",
+    "reference": "Section 9.6, open tube f_n=n*v/(2L)",
+    "reason": "With v=340 and L=85/100, f1=340/(2*0.85)=200 Hz.",
+    "expr": "340/(2*(85/100))",
+    "exact": "200"
+  },
+  {
+    "id": "music_string_third_harmonic_wavelength",
+    "source": "https://chem.libretexts.org/Courses/Colorado_State_University_Pueblo/Elementary_Concepts_in_Physics_and_Chemistry/09:_Chapter_9_-_Waves/9.06:_Sound_Interference_and_Resonance-_Standing_Waves_in_Air_Columns",
+    "reference": "Section 9.6, harmonic wavelengths divide the string",
+    "reason": "For L=3/5, the third harmonic wavelength 2L/3 equals 2/5.",
+    "expr": "2*(3/5)/3",
+    "exact": "2/5"
+  },
+  {
+    "id": "music_beat_frequency_difference",
+    "source": "https://www.oreilly.com/library/view/acoustics-and-psychoacoustics/9781317508298/xhtml/appendix3.xhtml",
+    "reference": "Appendix 3, frequency ratios and cents",
+    "reason": "Tones at 442 and 440 Hz differ by 2 Hz, the beat rate.",
+    "expr": "abs(442-440)",
+    "exact": "2"
+  },
+  {
+    "id": "music_dotted_half_quarter_beats",
+    "source": "https://human.libretexts.org/Under_Construction/Purgatory/Open_Music_Theory_-_Fundamentals/02:_Unit_2-_Basics_of_Rhtythm/2.01:_Rhythmic_and_Rest_Values",
+    "reference": "Section 2.1, dots add half the value",
+    "reason": "A half note is 2 quarters; dotted it is 2*3/2=3 quarters.",
+    "expr": "2*(3/2)",
+    "exact": "3"
+  },
+  {
+    "id": "music_dotted_quarter_eighth_count",
+    "source": "https://human.libretexts.org/Under_Construction/Purgatory/Open_Music_Theory_-_Fundamentals/02:_Unit_2-_Basics_of_Rhtythm/2.01:_Rhythmic_and_Rest_Values",
+    "reference": "Section 2.1, dots add half the value",
+    "reason": "A dotted quarter is (1/4)(3/2)=3/8 of a whole note, i.e. 3 eighths.",
+    "expr": "(1/4)*(3/2)/(1/8)",
+    "exact": "3"
+  },
+  {
+    "id": "music_double_dotted_half_beats",
+    "source": "https://human.libretexts.org/Under_Construction/Purgatory/Open_Music_Theory_-_Fundamentals/02:_Unit_2-_Basics_of_Rhtythm/2.01:_Rhythmic_and_Rest_Values",
+    "reference": "Section 2.1, subsequent dots add half the previous dot",
+    "reason": "A half note with two dots is 2*(1+1/2+1/4)=7/2 quarter beats.",
+    "expr": "2*(1+1/2+1/4)",
+    "exact": "7/2"
+  },
+  {
+    "id": "music_three_four_measure_remainder",
+    "source": "https://human.libretexts.org/Under_Construction/Purgatory/Open_Music_Theory_-_Fundamentals/02:_Unit_2-_Basics_of_Rhtythm/2.01:_Rhythmic_and_Rest_Values",
+    "reference": "Section 2.1, rhythmic values",
+    "reason": "A 3/4 measure minus a dotted quarter (3/8) leaves 3/8.",
+    "expr": "3/4-3/8",
+    "exact": "3/8"
+  },
+  {
+    "id": "music_quarter_triplet_duration",
+    "source": "https://human.libretexts.org/Under_Construction/Purgatory/Open_Music_Theory_-_Fundamentals/02:_Unit_2-_Basics_of_Rhtythm/2.01:_Rhythmic_and_Rest_Values",
+    "reference": "Section 2.1, rhythmic values are relative",
+    "reason": "Three triplet quarters fit in two ordinary quarters, so each lasts 2/3 of a quarter.",
+    "expr": "2/3",
+    "exact": "2/3"
+  },
+  {
+    "id": "music_tempo_quarter_duration",
+    "source": "https://human.libretexts.org/Under_Construction/Purgatory/Open_Music_Theory_-_Fundamentals/02:_Unit_2-_Basics_of_Rhtythm/2.01:_Rhythmic_and_Rest_Values",
+    "reference": "Section 2.1, rhythmic values and tempo",
+    "reason": "At 120 quarters per minute each quarter lasts 60/120=1/2 second.",
+    "expr": "60/120",
+    "exact": "1/2"
+  },
+  {
+    "id": "music_six_eight_eighth_count",
+    "source": "https://human.libretexts.org/Under_Construction/Purgatory/Open_Music_Theory_-_Fundamentals/02:_Unit_2-_Basics_of_Rhtythm/2.01:_Rhythmic_and_Rest_Values",
+    "reference": "Section 2.1, rhythmic values",
+    "reason": "A 6/8 measure contains (6/8)/(1/8)=6 eighth notes.",
+    "expr": "(6/8)/(1/8)",
+    "exact": "6"
+  },
+  {
+    "id": "music_polyrhythm_alignment_cycle",
+    "source": "https://human.libretexts.org/Under_Construction/Purgatory/Open_Music_Theory_-_Fundamentals/02:_Unit_2-_Basics_of_Rhtythm/2.01:_Rhythmic_and_Rest_Values",
+    "reference": "Section 2.1, rhythmic values are relative",
+    "reason": "Patterns of 3 and 4 equal subdivisions first realign after lcm(3,4)=12 subdivisions.",
+    "expr": "3*4",
+    "exact": "12"
+  },
+  {
+    "id": "art_golden_ratio_phi_value",
+    "source": "https://math.libretexts.org/Courses/Coastline_College/Math_C100%3A_Liberal_Arts_Mathematics_(Tran)/07%3A_Mathematics_and_the_Arts/7.02%3A_The_Golden_Ratio_and_Fibonacci_Sequence",
+    "reference": "Section 7.2, phi=(1+sqrt(5))/2",
+    "reason": "Phi is about 1.618034. Rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric((1+sqrt(5))/2, digits: 16)",
+    "approx": 1.618033988749895,
+    "atol": 1e-14
+  },
+  {
+    "id": "art_golden_ratio_square_minus_phi",
+    "source": "https://math.libretexts.org/Courses/Coastline_College/Math_C100%3A_Liberal_Arts_Mathematics_(Tran)/07%3A_Mathematics_and_the_Arts/7.02%3A_The_Golden_Ratio_and_Fibonacci_Sequence",
+    "reference": "Section 7.2, phi satisfies phi^2=phi+1",
+    "reason": "Phi squared minus phi equals 1 by the defining equation.",
+    "expr": "simplify(((1+sqrt(5))/2)^2-(1+sqrt(5))/2)",
+    "exact": "1"
+  },
+  {
+    "id": "art_golden_ratio_reciprocal_difference",
+    "source": "https://math.libretexts.org/Courses/Coastline_College/Math_C100%3A_Liberal_Arts_Mathematics_(Tran)/07%3A_Mathematics_and_the_Arts/7.02%3A_The_Golden_Ratio_and_Fibonacci_Sequence",
+    "reference": "Section 7.2, 1/phi=phi-1",
+    "reason": "2/(1+sqrt(5)) and (sqrt(5)-1)/2 are both 1/phi, so their difference is 0.",
+    "expr": "simplify(2/(1+sqrt(5))-(sqrt(5)-1)/2)",
+    "exact": "0"
+  },
+  {
+    "id": "art_golden_rectangle_width",
+    "source": "https://math.libretexts.org/Courses/Coastline_College/Math_C100%3A_Liberal_Arts_Mathematics_(Tran)/07%3A_Mathematics_and_the_Arts/7.02%3A_The_Golden_Ratio_and_Fibonacci_Sequence",
+    "reference": "Section 7.2, golden ratio proportion",
+    "reason": "A golden rectangle of length 10 has width 10/phi=20/(1+sqrt(5)), about 6.180. Rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(20/(1+sqrt(5)), digits: 16)",
+    "approx": 6.180339887498949,
+    "atol": 1e-14
+  },
+  {
+    "id": "art_golden_angle_degrees",
+    "source": "https://math.libretexts.org/Courses/Coastline_College/Math_C100%3A_Liberal_Arts_Mathematics_(Tran)/07%3A_Mathematics_and_the_Arts/7.02%3A_The_Golden_Ratio_and_Fibonacci_Sequence",
+    "reference": "Section 7.2, golden ratio proportion",
+    "reason": "The golden angle 360/phi^2 is about 137.508 degrees. Tolerance 1e-12 covers decimal and floating rounding at this magnitude.",
+    "expr": "numeric(360/((1+sqrt(5))/2)^2, digits: 16)",
+    "approx": 137.5077640500379,
+    "atol": 1e-12
+  },
+  {
+    "id": "art_fibonacci_ratio_approximation",
+    "source": "https://math.libretexts.org/Courses/Coastline_College/Math_C100%3A_Liberal_Arts_Mathematics_(Tran)/07%3A_Mathematics_and_the_Arts/7.02%3A_The_Golden_Ratio_and_Fibonacci_Sequence",
+    "reference": "Section 7.2, Fibonacci ratios approach phi",
+    "reason": "Consecutive Fibonacci numbers 34 and 21 give the exact ratio 34/21.",
+    "expr": "34/21",
+    "exact": "34/21"
+  },
+  {
+    "id": "art_perspective_projection_x",
+    "source": "https://hieutnn.github.io/notes/computer-vision/book/02-image-formation.html",
+    "reference": "Section 2, perspective projection x=fX/Z",
+    "reason": "With f=50, X=2, Z=10: x=50*2/10=10.",
+    "expr": "50*2/10",
+    "exact": "10"
+  },
+  {
+    "id": "art_perspective_projection_y",
+    "source": "https://hieutnn.github.io/notes/computer-vision/book/02-image-formation.html",
+    "reference": "Section 2, perspective projection y=fY/Z",
+    "reason": "With f=35, Y=-3, Z=7: y=35*(-3)/7=-15.",
+    "expr": "35*(-3)/7",
+    "exact": "-15"
+  },
+  {
+    "id": "art_perspective_depth_doubling_ratio",
+    "source": "https://hieutnn.github.io/notes/computer-vision/book/02-image-formation.html",
+    "reference": "Section 2, image size fH/Z",
+    "reason": "Doubling depth from 10 to 20 halves projected size: (50*2/20)/(50*2/10)=1/2.",
+    "expr": "(50*2/20)/(50*2/10)",
+    "exact": "1/2"
+  },
+  {
+    "id": "art_perspective_image_height",
+    "source": "https://hieutnn.github.io/notes/computer-vision/book/02-image-formation.html",
+    "reference": "Section 2, image height fH/Z",
+    "reason": "With f=24, H=9, Z=12: image height is 24*9/12=18.",
+    "expr": "24*9/12",
+    "exact": "18"
+  }
+]

@@ -1,0 +1,328 @@
+[
+  {
+    "id": "conditional_dice_sum_given_even_first",
+    "source": "https://openstax.org/books/principles-data-science/pages/3-4-probability-theory",
+    "reference": "OpenStax Principles of Data Science, Section 3.4, conditional probability",
+    "reason": "Three of the 18 outcomes with an even first die sum to eight, so the conditional probability is 3/18=1/6.",
+    "expr": "(3/36)/(18/36)",
+    "exact": "1/6"
+  },
+  {
+    "id": "bayes_positive_test_posterior",
+    "source": "https://openstax.org/books/principles-data-science/pages/3-4-probability-theory",
+    "reference": "OpenStax Principles of Data Science, Section 3.4, Bayes theorem",
+    "reason": "Prior 1/100, sensitivity 99/100, false-positive rate 5/100: numerator 99/10000 and evidence 99/10000+495/10000, so the posterior is 99/594=1/6.",
+    "expr": "((1/100)*(99/100))/((1/100)*(99/100)+(99/100)*(5/100))",
+    "exact": "1/6"
+  },
+  {
+    "id": "bayes_factory_line_posterior",
+    "source": "https://openstax.org/books/principles-data-science/pages/3-4-probability-theory",
+    "reference": "OpenStax Principles of Data Science, Section 3.4, Bayes theorem",
+    "reason": "Line A makes 3/5 of items with defect rate 1/50; line B makes 2/5 with rate 1/20. The posterior for A is (3/250)/(3/250+1/50)=3/8.",
+    "expr": "((3/5)*(1/50))/((3/5)*(1/50)+(2/5)*(1/20))",
+    "exact": "3/8"
+  },
+  {
+    "id": "bayes_two_urns_red_draw",
+    "source": "https://openstax.org/books/principles-data-science/pages/3-4-probability-theory",
+    "reference": "OpenStax Principles of Data Science, Section 3.4, Bayes theorem",
+    "reason": "Equal urn choice; red chances 3/5 and 1/5. Posterior for the first urn is (3/10)/(3/10+1/10)=3/4.",
+    "expr": "((1/2)*(3/5))/((1/2)*(3/5)+(1/2)*(1/5))",
+    "exact": "3/4"
+  },
+  {
+    "id": "hypergeometric_two_defective_draw",
+    "source": "https://openstax.org/books/introductory-business-statistics-2e/pages/4-1-hypergeometric-distribution",
+    "reference": "OpenStax Introductory Business Statistics 2e, Section 4.1, hypergeometric formula",
+    "reason": "C(3,2)C(7,2)/C(10,4)=3*21/210=3/10, with C(10,4) written as a product of ratios.",
+    "expr": "(3*21)/product(i in 1..4, (11-i)/i)",
+    "exact": "3/10"
+  },
+  {
+    "id": "hypergeometric_no_aces_in_five",
+    "source": "https://openstax.org/books/introductory-business-statistics-2e/pages/4-1-hypergeometric-distribution",
+    "reference": "OpenStax Introductory Business Statistics 2e, Section 4.1, hypergeometric formula",
+    "reason": "C(48,5)/C(52,5)=1712304/2598960=35673/54145, about 0.658841998337797.",
+    "expr": "numeric(product(i in 1..5, (49-i)/i)/product(i in 1..5, (53-i)/i), digits: 16)",
+    "approx": 0.658841998337797,
+    "atol": 1e-14
+  },
+  {
+    "id": "hypergeometric_mean_draw",
+    "source": "https://openstax.org/books/introductory-business-statistics-2e/pages/4-1-hypergeometric-distribution",
+    "reference": "OpenStax Introductory Business Statistics 2e, Section 4.1, hypergeometric mean",
+    "reason": "Drawing 4 from 10 with 3 successes has mean nK/N=4*3/10=6/5.",
+    "expr": "4*3/10",
+    "exact": "6/5"
+  },
+  {
+    "id": "hypergeometric_variance_draw",
+    "source": "https://openstax.org/books/introductory-business-statistics-2e/pages/4-1-hypergeometric-distribution",
+    "reference": "OpenStax Introductory Business Statistics 2e, Section 4.1, hypergeometric variance",
+    "reason": "With p=3/10, variance is n p(1-p)(N-n)/(N-1)=4*(3/10)*(7/10)*(6/9)=14/25.",
+    "expr": "4*(3/10)*(7/10)*(6/9)",
+    "exact": "14/25"
+  },
+  {
+    "id": "poisson_zero_events_rate_two",
+    "source": "https://openstax.org/books/introductory-business-statistics/pages/4-4-poisson-distribution",
+    "reference": "OpenStax Introductory Business Statistics, Section 4.4, Poisson formula",
+    "reason": "P(X=0)=e^(-2), about 0.135335283236613.",
+    "expr": "numeric(exp(-2), digits: 16)",
+    "approx": 0.135335283236613,
+    "atol": 1e-14
+  },
+  {
+    "id": "poisson_two_events_rate_three",
+    "source": "https://openstax.org/books/introductory-business-statistics/pages/4-4-poisson-distribution",
+    "reference": "OpenStax Introductory Business Statistics, Section 4.4, Poisson formula",
+    "reason": "P(X=2)=3^2 e^(-3)/2!=(9/2)e^(-3), about 0.224041807655388.",
+    "expr": "numeric((9/2)*exp(-3), digits: 16)",
+    "approx": 0.224041807655388,
+    "atol": 1e-14
+  },
+  {
+    "id": "poisson_at_least_one_rate_one",
+    "source": "https://openstax.org/books/introductory-business-statistics/pages/4-4-poisson-distribution",
+    "reference": "OpenStax Introductory Business Statistics, Section 4.4, Poisson formula",
+    "reason": "P(X>=1)=1-P(X=0)=1-e^(-1), about 0.632120558828558.",
+    "expr": "numeric(1-exp(-1), digits: 16)",
+    "approx": 0.632120558828558,
+    "atol": 1e-14
+  },
+  {
+    "id": "poisson_standard_deviation_rate_nine",
+    "source": "https://openstax.org/books/introductory-business-statistics/pages/4-4-poisson-distribution",
+    "reference": "OpenStax Introductory Business Statistics, Section 4.4, Poisson mean and variance",
+    "reason": "Poisson variance equals its mean, so the standard deviation at rate 9 is sqrt(9)=3.",
+    "expr": "sqrt(9)",
+    "exact": "3"
+  },
+  {
+    "id": "standard_normal_density_at_zero",
+    "source": "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution",
+    "reference": "OpenStax Introductory Statistics 2e, Section 6.1, standard normal distribution",
+    "reason": "The standard normal density at zero is 1/sqrt(2 pi), about 0.398942280401433.",
+    "expr": "numeric(1/sqrt(2*pi), digits: 16)",
+    "approx": 0.398942280401433,
+    "atol": 1e-14
+  },
+  {
+    "id": "normal_approx_binomial_z_score",
+    "source": "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution",
+    "reference": "OpenStax Introductory Statistics 2e, Section 6.1, z-scores",
+    "reason": "For n=100, p=1/2 the mean is 50 and sd is 5; with continuity correction z=(121/2-50)/5=21/10.",
+    "expr": "(121/2-50)/5",
+    "exact": "21/10"
+  },
+  {
+    "id": "uniform_distribution_mean",
+    "source": "https://openstax.org/books/introductory-statistics/pages/4-formula-review",
+    "reference": "OpenStax Introductory Statistics, Chapter 4 Formula Review, uniform distribution",
+    "reason": "A uniform distribution on [2,8] has mean (2+8)/2=5.",
+    "expr": "(2+8)/2",
+    "exact": "5"
+  },
+  {
+    "id": "uniform_distribution_variance",
+    "source": "https://openstax.org/books/introductory-statistics/pages/4-formula-review",
+    "reference": "OpenStax Introductory Statistics, Chapter 4 Formula Review, uniform distribution",
+    "reason": "Variance on [2,8] is (8-2)^2/12=36/12=3.",
+    "expr": "(8-2)^2/12",
+    "exact": "3"
+  },
+  {
+    "id": "exponential_mean_quarter_rate",
+    "source": "https://openstax.org/books/introductory-statistics/pages/4-formula-review",
+    "reference": "OpenStax Introductory Statistics, Chapter 4 Formula Review, exponential distribution",
+    "reason": "An exponential rate of 1/4 has mean 1/(1/4)=4.",
+    "expr": "1/(1/4)",
+    "exact": "4"
+  },
+  {
+    "id": "exponential_variance_quarter_rate",
+    "source": "https://openstax.org/books/introductory-statistics/pages/4-formula-review",
+    "reference": "OpenStax Introductory Statistics, Chapter 4 Formula Review, exponential distribution",
+    "reason": "Exponential variance is 1/rate^2=1/(1/16)=16.",
+    "expr": "1/(1/4)^2",
+    "exact": "16"
+  },
+  {
+    "id": "geometric_variance_half_success",
+    "source": "https://openstax.org/books/introductory-statistics-2e/pages/4-4-geometric-distribution",
+    "reference": "OpenStax Introductory Statistics 2e, Section 4.4, geometric distribution",
+    "reason": "Geometric variance (1-p)/p^2 at p=1/2 is (1/2)/(1/4)=2.",
+    "expr": "(1-1/2)/(1/2)^2",
+    "exact": "2"
+  },
+  {
+    "id": "discrete_table_expectation",
+    "source": "https://openstax.org/books/introductory-statistics/pages/4-formula-review",
+    "reference": "OpenStax Introductory Statistics, Chapter 4 Formula Review, expected value",
+    "reason": "Values 0,1,2 with probabilities 1/2,1/3,1/6 give E=0+1/3+2/6=2/3, computed as a dot product.",
+    "expr": "dot([0,1,2],[1/2,1/3,1/6])",
+    "exact": "2/3"
+  },
+  {
+    "id": "discrete_table_variance",
+    "source": "https://openstax.org/books/introductory-statistics/pages/4-formula-review",
+    "reference": "OpenStax Introductory Statistics, Chapter 4 Formula Review, variance",
+    "reason": "E[X^2]=1/3+4/6=1 and E[X]=2/3, so variance is 1-4/9=5/9.",
+    "expr": "dot([0,1,4],[1/2,1/3,1/6])-(2/3)^2",
+    "exact": "5/9"
+  },
+  {
+    "id": "regression_slope_four_points",
+    "source": "https://openstax.org/books/introductory-statistics/pages/12-3-the-regression-equation",
+    "reference": "OpenStax Introductory Statistics, Section 12.3, least-squares slope",
+    "reason": "For x=(1,2,3,4), y=(2,4,5,8): Sxy=57-4*(5/2)*(19/4)=19/2 and Sxx=30-25=5, so slope is 19/10.",
+    "expr": "(dot([1,2,3,4],[2,4,5,8])-4*(5/2)*(19/4))/(dot([1,2,3,4],[1,2,3,4])-4*(5/2)^2)",
+    "exact": "19/10"
+  },
+  {
+    "id": "regression_intercept_four_points",
+    "source": "https://openstax.org/books/introductory-statistics/pages/12-3-the-regression-equation",
+    "reference": "OpenStax Introductory Statistics, Section 12.3, least-squares intercept",
+    "reason": "Intercept is ybar-b xbar=19/4-(19/10)(5/2)=19/4-19/4=0.",
+    "expr": "19/4-(19/10)*(5/2)",
+    "exact": "0"
+  },
+  {
+    "id": "regression_prediction_at_five",
+    "source": "https://openstax.org/books/introductory-statistics/pages/12-3-the-regression-equation",
+    "reference": "OpenStax Introductory Statistics, Section 12.3, regression equation",
+    "reason": "The fitted line is yhat=(19/10)x, so at x=5 the prediction is 19/2.",
+    "expr": "(19/10)*5",
+    "exact": "19/2"
+  },
+  {
+    "id": "correlation_squared_four_points",
+    "source": "https://openstax.org/books/introductory-statistics/pages/12-3-the-regression-equation",
+    "reference": "OpenStax Introductory Statistics, Section 12.3, correlation coefficient",
+    "reason": "r^2=Sxy^2/(Sxx Syy)=(19/2)^2/(5*(75/4))=361/375.",
+    "expr": "(19/2)^2/(5*(75/4))",
+    "exact": "361/375"
+  },
+  {
+    "id": "correlation_four_points",
+    "source": "https://openstax.org/books/introductory-statistics/pages/12-3-the-regression-equation",
+    "reference": "OpenStax Introductory Statistics, Section 12.3, correlation coefficient",
+    "reason": "The slope is positive, so r=sqrt(361/375), about 0.981155781039212.",
+    "expr": "numeric(sqrt(361/375), digits: 16)",
+    "approx": 0.981155781039212,
+    "atol": 1e-14
+  },
+  {
+    "id": "sample_covariance_four_points",
+    "source": "https://openstax.org/books/introductory-statistics/pages/12-3-the-regression-equation",
+    "reference": "OpenStax Introductory Statistics, Section 12.3, least-squares slope",
+    "reason": "Sample covariance is Sxy/(n-1)=(19/2)/3=19/6.",
+    "expr": "(19/2)/3",
+    "exact": "19/6"
+  },
+  {
+    "id": "regression_residual_fourth_point",
+    "source": "https://openstax.org/books/introductory-statistics/pages/12-3-the-regression-equation",
+    "reference": "OpenStax Introductory Statistics, Section 12.3, residuals",
+    "reason": "At x=4 the fit is 38/5 and y=8, so the residual is 8-38/5=2/5.",
+    "expr": "8-(19/10)*4",
+    "exact": "2/5"
+  },
+  {
+    "id": "regression_slope_negative_trend",
+    "source": "https://openstax.org/books/introductory-statistics/pages/12-3-the-regression-equation",
+    "reference": "OpenStax Introductory Statistics, Section 12.3, least-squares slope",
+    "reason": "For x=(1,2,3,4), y=(8,5,4,2): Sxy=38-95/2=-19/2 and Sxx=5, so slope is -19/10.",
+    "expr": "(dot([1,2,3,4],[8,5,4,2])-4*(5/2)*(19/4))/(dot([1,2,3,4],[1,2,3,4])-4*(5/2)^2)",
+    "exact": "-19/10"
+  },
+  {
+    "id": "first_quartile_eight_points",
+    "source": "https://openstax.org/books/introductory-statistics-2e/pages/2-3-measures-of-the-location-of-the-data",
+    "reference": "OpenStax Introductory Statistics 2e, Section 2.3, quartiles",
+    "reason": "Sorted data 3,5,7,9,11,13,15,17: Q1 is the median of the lower half, (5+7)/2=6.",
+    "expr": "([3,5,7,9,11,13,15,17][2]+[3,5,7,9,11,13,15,17][3])/2",
+    "exact": "6"
+  },
+  {
+    "id": "third_quartile_eight_points",
+    "source": "https://openstax.org/books/introductory-statistics-2e/pages/2-3-measures-of-the-location-of-the-data",
+    "reference": "OpenStax Introductory Statistics 2e, Section 2.3, quartiles",
+    "reason": "Q3 is the median of the upper half 11,13,15,17, namely (13+15)/2=14.",
+    "expr": "([3,5,7,9,11,13,15,17][6]+[3,5,7,9,11,13,15,17][7])/2",
+    "exact": "14"
+  },
+  {
+    "id": "interquartile_range_eight_points",
+    "source": "https://openstax.org/books/introductory-statistics-2e/pages/2-3-measures-of-the-location-of-the-data",
+    "reference": "OpenStax Introductory Statistics 2e, Section 2.3, interquartile range",
+    "reason": "IQR=Q3-Q1=14-6=8.",
+    "expr": "14-6",
+    "exact": "8"
+  },
+  {
+    "id": "upper_outlier_fence_eight_points",
+    "source": "https://openstax.org/books/introductory-statistics-2e/pages/2-3-measures-of-the-location-of-the-data",
+    "reference": "OpenStax Introductory Statistics 2e, Section 2.3, outlier fences",
+    "reason": "The upper fence is Q3+1.5 IQR=14+12=26.",
+    "expr": "14+(3/2)*8",
+    "exact": "26"
+  },
+  {
+    "id": "z_score_above_mean",
+    "source": "https://openstax.org/books/introductory-business-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data",
+    "reference": "OpenStax Introductory Business Statistics 2e, Section 2.7, z-scores",
+    "reason": "z=(85-70)/10=3/2.",
+    "expr": "(85-70)/10",
+    "exact": "3/2"
+  },
+  {
+    "id": "z_score_below_mean",
+    "source": "https://openstax.org/books/introductory-business-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data",
+    "reference": "OpenStax Introductory Business Statistics 2e, Section 2.7, z-scores",
+    "reason": "z=(52-70)/9=-2.",
+    "expr": "(52-70)/9",
+    "exact": "-2"
+  },
+  {
+    "id": "chebyshev_two_sigma_bound",
+    "source": "https://openstax.org/books/introductory-business-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data",
+    "reference": "OpenStax Introductory Business Statistics 2e, Section 2.7, Chebyshev rule",
+    "reason": "At k=2 at least 1-1/k^2=3/4 of the data lie within two standard deviations.",
+    "expr": "1-1/2^2",
+    "exact": "3/4"
+  },
+  {
+    "id": "confidence_margin_mean_known_sigma",
+    "source": "https://openstax.org/books/statistics/pages/8-1-a-single-population-mean-using-the-normal-distribution",
+    "reference": "OpenStax Statistics, Section 8.1, error bound for a mean",
+    "reason": "EBM=z sigma/sqrt(n)=(196/100)*10/sqrt(100)=49/25.",
+    "expr": "(196/100)*10/sqrt(100)",
+    "exact": "49/25"
+  },
+  {
+    "id": "confidence_margin_proportion_half",
+    "source": "https://openstax.org/books/statistics/pages/8-1-a-single-population-mean-using-the-normal-distribution",
+    "reference": "OpenStax Statistics, Section 8.1, error bound",
+    "reason": "EBP=z sqrt(p(1-p)/n) with z=196/100, p=1/2, n=400 gives (196/100)*(1/40)=49/1000.",
+    "expr": "(196/100)*sqrt((1/2)*(1/2)/400)",
+    "exact": "49/1000"
+  },
+  {
+    "id": "confidence_sample_size_mean",
+    "source": "https://openstax.org/books/statistics/pages/8-1-a-single-population-mean-using-the-normal-distribution",
+    "reference": "OpenStax Statistics, Section 8.1, sample size for a mean",
+    "reason": "n=(z sigma/EBM)^2=((196/100)*10/2)^2=2401/25=96.04, rounded up to 97.",
+    "expr": "ceil(((196/100)*10/2)^2)",
+    "exact": "97"
+  },
+  {
+    "id": "confidence_interval_upper_bound",
+    "source": "https://openstax.org/books/statistics/pages/8-1-a-single-population-mean-using-the-normal-distribution",
+    "reference": "OpenStax Statistics, Section 8.1, confidence interval form",
+    "reason": "Upper bound is point estimate plus EBM: 50+49/25=1299/25.",
+    "expr": "50+49/25",
+    "exact": "1299/25"
+  }
+]

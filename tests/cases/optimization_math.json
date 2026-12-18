@@ -1,0 +1,324 @@
+[
+  {
+    "id": "lp_primal_optimal_value",
+    "source": "https://openstax.org/books/contemporary-mathematics/pages/5-11-linear-programming",
+    "reference": "OpenStax Contemporary Mathematics 5.11, corner points",
+    "reason": "Corner values of 3x+2y are 0, 6 at (0,3), 10 at (2,2) and 12 at (4,0), so the maximum is 12.",
+    "expr": "dot([3,2],[4,0])",
+    "exact": "12"
+  },
+  {
+    "id": "lp_dual_optimal_value",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Duality theory I-III",
+    "reason": "The dual min 4y1+6y2 subject to y1+y2>=3, y1+2y2>=2 is minimized at y=(3,0), giving 12, matching the primal by strong duality.",
+    "expr": "dot([4,6],[3,0])",
+    "exact": "12"
+  },
+  {
+    "id": "lp_complementary_slackness_product",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Duality theory",
+    "reason": "At the optimum the second constraint slack is 6-4=2 and its dual variable is 0, so complementary slackness gives product 0.",
+    "expr": "(6-(4+2*0))*0",
+    "exact": "0"
+  },
+  {
+    "id": "lp_shadow_price_first_resource",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Sensitivity analysis",
+    "reason": "Raising the first right-hand side from 4 to 5 moves the optimum to (5,0) and the value from 12 to 15, a shadow price of 3.",
+    "expr": "3*5-3*4",
+    "exact": "3"
+  },
+  {
+    "id": "lp_weak_duality_gap",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Duality theory",
+    "reason": "Feasible primal point (2,2) has value 10 and feasible dual point (2,1) has value 14, so the weak-duality gap is 4.",
+    "expr": "dot([4,6],[2,1])-dot([3,2],[2,2])",
+    "exact": "4"
+  },
+  {
+    "id": "simplex_tableau_pivot_update_entry",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Simplex method I-IV",
+    "reason": "A tableau entry updates as aij - ai,pivot*apivot,j/apivot,pivot; with values 3, 2, 4 and pivot 2 this is 3-4=-1.",
+    "expr": "3-2*4/2",
+    "exact": "-1"
+  },
+  {
+    "id": "simplex_ratio_test_minimum",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Simplex method",
+    "reason": "The leaving-variable ratios are 12/3=4 and 10/5=2; the minimum ratio, written with the absolute-value min formula, is 2.",
+    "expr": "(12/3+10/5-abs(12/3-10/5))/2",
+    "exact": "2"
+  },
+  {
+    "id": "simplex_reduced_cost_entering",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Simplex method",
+    "reason": "Reduced cost cj - pi dot Aj with cj=5, pi=(2,1) and column (1,3) is 5-(2+3)=0, so the variable is priced out.",
+    "expr": "5-dot([2,1],[1,3])",
+    "exact": "0"
+  },
+  {
+    "id": "simplex_basic_solution_second_component",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Simplex method",
+    "reason": "The basic solution of 3x+y=7, x+2y=5 has determinant 5 and second component (3*5-7)/5=8/5.",
+    "expr": "linearSolve([[3,1],[1,2]],[7,5]).solution[2]",
+    "exact": "8/5"
+  },
+  {
+    "id": "transportation_optimal_cost",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Network flows",
+    "reason": "Shipping 25 and 5 from source 1 and 20 from source 2 to destination 2 costs 25*4+5*6+20*3=190, and potentials certify optimality.",
+    "expr": "dot([25,5,0,20],[4,6,5,3])",
+    "exact": "190"
+  },
+  {
+    "id": "transportation_reduced_cost_nonbasic",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Network flows",
+    "reason": "Basic-cell potentials u=(0,-3), v=(4,6) give nonbasic reduced cost c21-u2-v1=5-(-3)-4=4, nonnegative as required.",
+    "expr": "5-(-3)-4",
+    "exact": "4"
+  },
+  {
+    "id": "transportation_northwest_corner_allocation",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Network flows",
+    "reason": "The northwest-corner first allocation is min(supply 30, demand 25)=25 by the absolute-value min formula.",
+    "expr": "(30+25-abs(30-25))/2",
+    "exact": "25"
+  },
+  {
+    "id": "transportation_vogel_row_penalty",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Network flows",
+    "reason": "Vogel's penalty for a row with costs 4 and 6 is the difference of the two smallest costs, 6-4=2.",
+    "expr": "6-4",
+    "exact": "2"
+  },
+  {
+    "id": "assignment_optimal_total_cost",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Network flows",
+    "reason": "Assigning rows to columns 2,1,3 in the cost matrix [[9,2,7],[6,4,3],[5,8,1]] costs 2+6+1=9, below every other permutation.",
+    "expr": "2+6+1",
+    "exact": "9"
+  },
+  {
+    "id": "assignment_row_reduction_entry",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Network flows",
+    "reason": "Hungarian row reduction subtracts the row minimum 2 from the first row, so entry 7 becomes 5.",
+    "expr": "7-2",
+    "exact": "5"
+  },
+  {
+    "id": "assignment_dual_bound_row_column_minima",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Network flows",
+    "reason": "Row minima sum to 2+3+1=6 and column minima of the row-reduced matrix sum to 3, giving dual bound 9 equal to the assignment cost.",
+    "expr": "(2+3+1)+(3+0+0)",
+    "exact": "9"
+  },
+  {
+    "id": "assignment_dual_slack_unassigned_cell",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Network flows",
+    "reason": "Dual potentials u=(2,3,1), v=(3,0,0) satisfy u+v<=c; cell (2,2) has slack 4-(3+0)=1.",
+    "expr": "4-(3+0)",
+    "exact": "1"
+  },
+  {
+    "id": "knapsack_optimal_value_capacity_five",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, formulations and integer programming context",
+    "reason": "With weights 2,3,4, values 3,4,5 and capacity 5, taking the first two items fills the knapsack with value 3+4=7.",
+    "expr": "dot([1,1,0],[3,4,5])",
+    "exact": "7"
+  },
+  {
+    "id": "knapsack_fractional_bound_capacity_six",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, LP relaxation",
+    "reason": "At capacity 6 the fractional relaxation takes items 1 and 2 plus one quarter of item 3, value 7+5/4=33/4.",
+    "expr": "3+4+(1/4)*5",
+    "exact": "33/4"
+  },
+  {
+    "id": "knapsack_dp_recurrence_maximum",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, dynamic programming context",
+    "reason": "The DP recurrence takes max(skip value 7, take value 5+3=8); the absolute-value max formula gives 8.",
+    "expr": "(7+8+abs(7-8))/2",
+    "exact": "8"
+  },
+  {
+    "id": "knapsack_integrality_gap_capacity_six",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, LP relaxation",
+    "reason": "Fractional bound 33/4 minus integer optimum 8 (items 1 and 3) leaves an integrality gap of 1/4.",
+    "expr": "33/4-8",
+    "exact": "1/4"
+  },
+  {
+    "id": "mm1_utilization_eight_ten",
+    "source": "https://equivariant.org/queuing-theory-basics-mm1.html",
+    "reference": "M/M/1 single-server queue, utilization",
+    "reason": "Utilization rho=lambda/mu=8/10=4/5.",
+    "expr": "8/10",
+    "exact": "4/5"
+  },
+  {
+    "id": "mm1_expected_number_in_system",
+    "source": "https://equivariant.org/queuing-theory-basics-mm1.html",
+    "reference": "M/M/1 expected number in system",
+    "reason": "L=rho/(1-rho) with rho=4/5 gives (4/5)/(1/5)=4.",
+    "expr": "(4/5)/(1-4/5)",
+    "exact": "4"
+  },
+  {
+    "id": "mm1_expected_number_in_queue",
+    "source": "https://equivariant.org/queuing-theory-basics-mm1.html",
+    "reference": "M/M/1 expected number waiting",
+    "reason": "Lq=rho^2/(1-rho) with rho=4/5 gives (16/25)/(1/5)=16/5.",
+    "expr": "(4/5)^2/(1-4/5)",
+    "exact": "16/5"
+  },
+  {
+    "id": "mm1_expected_time_in_queue",
+    "source": "https://equivariant.org/queuing-theory-basics-mm1.html",
+    "reference": "M/M/1 expected waiting time",
+    "reason": "Wq=lambda/(mu(mu-lambda))=8/(10*2)=2/5 hour.",
+    "expr": "8/(10*(10-8))",
+    "exact": "2/5"
+  },
+  {
+    "id": "mm1_idle_probability",
+    "source": "https://equivariant.org/queuing-theory-basics-mm1.html",
+    "reference": "M/M/1 steady-state probabilities",
+    "reason": "P0=1-rho=1-4/5=1/5.",
+    "expr": "1-4/5",
+    "exact": "1/5"
+  },
+  {
+    "id": "eoq_optimal_order_quantity",
+    "source": "https://www.lawfaregroup.com/knowledge/academy/business/method-studio/operations-uncertainty.html",
+    "reference": "Economic order quantity Q*=sqrt(2DS/H)",
+    "reason": "sqrt(2*6400*50/4)=sqrt(160000)=400.",
+    "expr": "sqrt(2*6400*50/4)",
+    "exact": "400"
+  },
+  {
+    "id": "eoq_annual_ordering_cost_at_optimum",
+    "source": "https://www.lawfaregroup.com/knowledge/academy/business/method-studio/operations-uncertainty.html",
+    "reference": "EOQ cost balance",
+    "reason": "Annual ordering cost DS/Q=6400*50/400=800 at the optimum.",
+    "expr": "6400*50/400",
+    "exact": "800"
+  },
+  {
+    "id": "eoq_annual_holding_cost_at_optimum",
+    "source": "https://www.lawfaregroup.com/knowledge/academy/business/method-studio/operations-uncertainty.html",
+    "reference": "EOQ cost balance",
+    "reason": "Annual holding cost HQ/2=4*400/2=800, equal to ordering cost at the optimum.",
+    "expr": "4*400/2",
+    "exact": "800"
+  },
+  {
+    "id": "eoq_reorder_point_lead_demand",
+    "source": "https://www.lawfaregroup.com/knowledge/academy/business/method-studio/operations-uncertainty.html",
+    "reference": "Reorder point as lead-time demand",
+    "reason": "Daily demand 6400/320=20 over a 5-day lead time gives reorder point 100.",
+    "expr": "(6400/320)*5",
+    "exact": "100"
+  },
+  {
+    "id": "matching_pennies_mixed_value",
+    "source": "https://economics.mit.edu/sites/default/files/inline-files/Lecture%2010%20-%20Introduction%20to%20Game%20Theory-2.pdf",
+    "reference": "MIT game theory lecture, mixed strategy equilibrium",
+    "reason": "Matching pennies with both mixing equally: expected payoff (1/4)(1-1-1+1)=0.",
+    "expr": "(1/4)*(1-1-1+1)",
+    "exact": "0"
+  },
+  {
+    "id": "prisoners_dilemma_equilibrium_payoff",
+    "source": "https://economics.mit.edu/sites/default/files/inline-files/Lecture%2010%20-%20Introduction%20to%20Game%20Theory-2.pdf",
+    "reference": "MIT game theory lecture, Nash equilibrium",
+    "reason": "In the payoff matrix [[3,0],[5,1]] defection dominates, so equilibrium is the (2,2) entry 1.",
+    "expr": "[[3,0],[5,1]][2,2]",
+    "exact": "1"
+  },
+  {
+    "id": "battle_of_sexes_mixed_probability",
+    "source": "https://economics.mit.edu/sites/default/files/inline-files/Lecture%2010%20-%20Introduction%20to%20Game%20Theory-2.pdf",
+    "reference": "MIT game theory lecture, mixed equilibria",
+    "reason": "Making the column player indifferent between payoffs p and 2(1-p) gives p=2/3, computed as 2/(1+2).",
+    "expr": "2/(1+2)",
+    "exact": "2/3"
+  },
+  {
+    "id": "battle_of_sexes_equilibrium_value",
+    "source": "https://economics.mit.edu/sites/default/files/inline-files/Lecture%2010%20-%20Introduction%20to%20Game%20Theory-2.pdf",
+    "reference": "MIT game theory lecture, mixed equilibria",
+    "reason": "With row mixing 2/3 and column mixing 1/3 on the first action, row value is 2*(2/3)*(1/3)+1*(1/3)*(2/3)=2/3.",
+    "expr": "2*(2/3)*(1/3)+1*(1/3)*(2/3)",
+    "exact": "2/3"
+  },
+  {
+    "id": "hawk_dove_mixed_probability",
+    "source": "https://economics.mit.edu/sites/default/files/inline-files/Lecture%2010%20-%20Introduction%20to%20Game%20Theory-2.pdf",
+    "reference": "MIT game theory lecture, hawk-dove mixed equilibrium",
+    "reason": "For value V=4 and cost C=6 the symmetric mixed equilibrium plays hawk with probability V/C=2/3.",
+    "expr": "4/6",
+    "exact": "2/3"
+  },
+  {
+    "id": "conjugate_half_square_at_three",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/functions.pdf",
+    "reference": "Boyd-Vandenberghe convex functions, conjugate",
+    "reason": "For f(x)=x^2/2 the conjugate is y^2/2, so at y=3 it is 9/2.",
+    "expr": "3^2/2",
+    "exact": "9/2"
+  },
+  {
+    "id": "conjugate_scaled_quadratic_at_six",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/functions.pdf",
+    "reference": "Boyd-Vandenberghe convex functions, conjugate",
+    "reason": "For f(x)=2x^2=(4/2)x^2 the conjugate is y^2/(2*4); at y=6 this is 36/8=9/2.",
+    "expr": "6^2/(2*4)",
+    "exact": "9/2"
+  },
+  {
+    "id": "fenchel_young_gap_absolute_value",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Boyd-Vandenberghe duality, conjugate function",
+    "reason": "For f(x)=|x|, f*(1/2)=0 since |1/2|<=1; the Fenchel-Young gap at x=2 is 2+0-2*(1/2)=1.",
+    "expr": "abs(2)+0-2*(1/2)",
+    "exact": "1"
+  },
+  {
+    "id": "conjugate_exponential_at_two",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/functions.pdf",
+    "reference": "Boyd-Vandenberghe convex functions, conjugate",
+    "reason": "For f(x)=exp(x), f*(y)=y log y-y for y>0; at y=2 this is 2log2-2, about -0.613705638880109.",
+    "expr": "numeric(2*log(2)-2, digits: 16)",
+    "approx": -0.613705638880109,
+    "atol": 1e-14
+  },
+  {
+    "id": "conjugate_negative_log_at_minus_two",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/functions.pdf",
+    "reference": "Boyd-Vandenberghe convex functions, conjugate",
+    "reason": "For f(x)=-log x, f*(y)=-1-log(-y) for y<0; at y=-2 this is -1-log2, about -1.693147180559945.",
+    "expr": "numeric(-1-log(2), digits: 16)",
+    "approx": -1.693147180559945,
+    "atol": 1e-14
+  }
+]
