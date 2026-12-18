@@ -1,0 +1,647 @@
+[
+  {
+    "id": "gradpde_l2_norm_sq_linear",
+    "source": "https://math.mit.edu/~rbm/18-155-F13/Lecture4.pdf",
+    "reference": "MIT 18.155 Differential Analysis I, Lecture 4 (Sobolev spaces, weak/strong derivatives)",
+    "reason": "For u=x on (0,1), the squared L2 norm is integral x^2 = 1/3.",
+    "expr": "integrate(x^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/3"
+  },
+  {
+    "id": "gradpde_l2_norm_sq_quadratic",
+    "source": "https://math.mit.edu/~rbm/18-155-F13/Lecture4.pdf",
+    "reference": "MIT 18.155 Differential Analysis I, Lecture 4 (Sobolev spaces, weak/strong derivatives)",
+    "reason": "For u=x^2 on (0,1), squared L2 norm is integral x^4 = 1/5.",
+    "expr": "integrate(x^4, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/5"
+  },
+  {
+    "id": "gradpde_l2_norm_sq_bubble",
+    "source": "https://math.mit.edu/~rbm/18-155-F13/Lecture4.pdf",
+    "reference": "MIT 18.155 Differential Analysis I, Lecture 4 (Sobolev spaces, weak/strong derivatives)",
+    "reason": "Bubble u=x(1-x) in H0^1(0,1): integral x^2(1-x)^2 = B(3,3)=1/30.",
+    "expr": "integrate((x*(1-x))^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/30"
+  },
+  {
+    "id": "gradpde_h1_seminorm_sq_bubble",
+    "source": "https://math.mit.edu/~rbm/18-155-F13/Lecture4.pdf",
+    "reference": "MIT 18.155 Differential Analysis I, Lecture 4 (Sobolev spaces, weak/strong derivatives)",
+    "reason": "u'=1-2x, so H1 seminorm squared is integral (1-2x)^2 = 1/3.",
+    "expr": "integrate((1-2*x)^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/3"
+  },
+  {
+    "id": "gradpde_h1_norm_sq_bubble",
+    "source": "https://math.mit.edu/~rbm/18-155-F13/Lecture4.pdf",
+    "reference": "MIT 18.155 Differential Analysis I, Lecture 4 (Sobolev spaces, weak/strong derivatives)",
+    "reason": "Full H1 norm squared adds L2 part 1/30 and seminorm part 1/3, giving 11/30.",
+    "expr": "integrate((x*(1-x))^2 + (1-2*x)^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "11/30"
+  },
+  {
+    "id": "gradpde_l2_norm_sq_sine",
+    "source": "https://math.mit.edu/~rbm/18-155-F13/Lecture4.pdf",
+    "reference": "MIT 18.155 Differential Analysis I, Lecture 4 (Sobolev spaces, weak/strong derivatives)",
+    "reason": "sin x on (0,pi) has squared L2 norm pi/2 by the half-angle identity.",
+    "expr": "simplify(integrate(sin(x)^2, x, 0, pi) - pi/2)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_h1_seminorm_sq_sine",
+    "source": "https://math.mit.edu/~rbm/18-155-F13/Lecture4.pdf",
+    "reference": "MIT 18.155 Differential Analysis I, Lecture 4 (Sobolev spaces, weak/strong derivatives)",
+    "reason": "Derivative cos x also has squared L2 norm pi/2 on (0,pi).",
+    "expr": "simplify(integrate(cos(x)^2, x, 0, pi) - pi/2)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_h1_norm_sq_sine",
+    "source": "https://math.mit.edu/~rbm/18-155-F13/Lecture4.pdf",
+    "reference": "MIT 18.155 Differential Analysis I, Lecture 4 (Sobolev spaces, weak/strong derivatives)",
+    "reason": "H1 norm squared of sin x on (0,pi) is pi/2+pi/2=pi.",
+    "expr": "simplify(integrate(sin(x)^2 + cos(x)^2, x, 0, pi) - pi)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_h1_seminorm_sq_sine_second_mode",
+    "source": "https://math.mit.edu/~rbm/18-155-F13/Lecture4.pdf",
+    "reference": "MIT 18.155 Differential Analysis I, Lecture 4 (Sobolev spaces, weak/strong derivatives)",
+    "reason": "u=sin(2x), u'=2cos(2x); seminorm squared is 4*(pi/2)=2pi.",
+    "expr": "simplify(integrate((2*cos(2*x))^2, x, 0, pi) - 2*pi)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_poincare_ratio_second_mode",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Poincare quotient for eigenmode sin(2x) is ||u||^2/||u'||^2 = 1/4 = 1/lambda_2.",
+    "expr": "simplify(integrate(sin(2*x)^2, x, 0, pi)/integrate((2*cos(2*x))^2, x, 0, pi) - 1/4)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_h2_norm_sq_quadratic",
+    "source": "https://math.mit.edu/~rbm/18-155-F13/Lecture4.pdf",
+    "reference": "MIT 18.155 Differential Analysis I, Lecture 4 (Sobolev spaces, weak/strong derivatives)",
+    "reason": "u=x^2: L2 part 1/5, first-derivative part 4/3, second-derivative part 4; total 83/15.",
+    "expr": "integrate(x^4 + (2*x)^2 + 2^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "83/15"
+  },
+  {
+    "id": "gradpde_h2_seminorm_sq_cubic",
+    "source": "https://math.mit.edu/~rbm/18-155-F13/Lecture4.pdf",
+    "reference": "MIT 18.155 Differential Analysis I, Lecture 4 (Sobolev spaces, weak/strong derivatives)",
+    "reason": "u=x^3 has u''=6x, so H2 seminorm squared is 36 integral x^2 = 12.",
+    "expr": "integrate((6*x)^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "12"
+  },
+  {
+    "id": "gradpde_w11_norm_bubble",
+    "source": "https://math.mit.edu/~rbm/18-155-F13/Lecture4.pdf",
+    "reference": "MIT 18.155 Differential Analysis I, Lecture 4 (Sobolev spaces, weak/strong derivatives)",
+    "reason": "W^{1,1} norm of x(1-x): integral u = 1/6 and integral |1-2x| = 1/2, total 2/3.",
+    "expr": "integrate(x*(1-x), x, 0, 1) + integrate(1-2*x, x, 0, 1/2) + integrate(2*x-1, x, 1/2, 1)",
+    "setup": "symbol x: Real",
+    "exact": "2/3"
+  },
+  {
+    "id": "gradpde_l4_norm_linear",
+    "source": "https://math.mit.edu/~rbm/18-155-F13/Lecture4.pdf",
+    "reference": "MIT 18.155 Differential Analysis I, Lecture 4 (Sobolev spaces, weak/strong derivatives)",
+    "reason": "L4 norm of x on (0,1) is (integral x^4)^(1/4) = (1/5)^(1/4).",
+    "expr": "numeric((1/5)^(1/4), digits: 16)",
+    "setup": "symbol x: Real",
+    "approx": 0.668740304976422,
+    "atol": 1e-14
+  },
+  {
+    "id": "gradpde_poincare_constant_unit_interval",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "First Dirichlet eigenvalue on (0,1) is pi^2, so sharp Poincare constant squared is 1/pi^2 for u=sin(pi x).",
+    "expr": "simplify(integrate(sin(pi*x)^2, x, 0, 1)/integrate((pi*cos(pi*x))^2, x, 0, 1) - 1/pi^2)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_weak_ibp_quadratic_bubble",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Integration by parts: integral u'v + integral u v' = [uv] = 0 for u=x^2, v=x(1-x) vanishing at endpoints.",
+    "expr": "integrate(2*x*(x*(1-x)), x, 0, 1) + integrate(x^2*(1-2*x), x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_weak_ibp_cubic_test",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "For u=x^3 and test v=x^2(1-x) in H0^1, weak-derivative pairing plus integral u v' vanishes.",
+    "expr": "integrate(3*x^2*(x^2*(1-x)), x, 0, 1) + integrate(x^3*(2*x-3*x^2), x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_tent_h1_seminorm_sq",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Tent function slopes are +2 and -2, so weak derivative squared integrates to 4.",
+    "expr": "integrate(2^2, x, 0, 1/2) + integrate((-2)^2, x, 1/2, 1)",
+    "setup": "symbol x: Real",
+    "exact": "4"
+  },
+  {
+    "id": "gradpde_tent_l2_norm_sq",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Tent of height 1: two halves each contribute integral (2x)^2 over (0,1/2)=1/6, total 1/3.",
+    "expr": "integrate((2*x)^2, x, 0, 1/2) + integrate((2-2*x)^2, x, 1/2, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/3"
+  },
+  {
+    "id": "gradpde_tent_weak_deriv_pairing_linear",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Pairing tent weak derivative (+2 then -2) with v=x gives 1/4-3/4=-1/2.",
+    "expr": "integrate(2*x, x, 0, 1/2) + integrate(-2*x, x, 1/2, 1)",
+    "setup": "symbol x: Real",
+    "exact": "-1/2"
+  },
+  {
+    "id": "gradpde_heaviside_distributional_pairing",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Derivative of step at 1/2 is delta; pairing with v=x(1-x) equals v(1/2)=1/4, encoded as -integral_{1/2}^1 v'.",
+    "expr": "-integrate(1-2*x, x, 1/2, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/4"
+  },
+  {
+    "id": "gradpde_abs_weak_deriv_pairing",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Weak derivative of |x| is sign(x); pairing with v=x on (-1,1) gives integral |x| = 1.",
+    "expr": "integrate(-x, x, -1, 0) + integrate(x, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1"
+  },
+  {
+    "id": "gradpde_abs_l2_norm_sq",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "|x| squared integrates over (-1,1) to 2/3; |x| lies in H1 but not H2.",
+    "expr": "integrate(x^2, x, -1, 0) + integrate(x^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "2/3"
+  },
+  {
+    "id": "gradpde_ramp_weak_deriv_energy",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Ramp max(x,0) has weak derivative 1 on (0,1), 0 on (-1,0); energy is 1.",
+    "expr": "integrate(1, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1"
+  },
+  {
+    "id": "gradpde_ramp_l2_norm_sq",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Ramp squared L2 norm on (-1,1) is integral_0^1 x^2 = 1/3.",
+    "expr": "integrate(x^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/3"
+  },
+  {
+    "id": "gradpde_tent_second_distributional_pairing",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Tent second distributional derivative is -4 delta_{1/2}; pairing with v=x^2(1-x)^2 is -4 v(1/2)=-1/4, encoded via integral u v''.",
+    "expr": "integrate(2*x*(2-12*x+12*x^2), x, 0, 1/2) + integrate((2-2*x)*(2-12*x+12*x^2), x, 1/2, 1)",
+    "setup": "symbol x: Real",
+    "exact": "-1/4"
+  },
+  {
+    "id": "gradpde_product_rule_weak_energy",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "w=u^2 for bubble u=x(1-x) has w'=2x(1-x)(1-2x); its squared integral is 2/105 by beta integrals.",
+    "expr": "integrate((2*x*(1-x)*(1-2*x))^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "2/105"
+  },
+  {
+    "id": "gradpde_truncation_derivative_energy",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Truncating u=2x at level 1 on (0,1): derivative is 2 on (0,1/2), 0 after; energy 4*(1/2)=2 (Stampacchia truncation).",
+    "expr": "integrate(2^2, x, 0, 1/2)",
+    "setup": "symbol x: Real",
+    "exact": "2"
+  },
+  {
+    "id": "gradpde_mollifier_first_moment",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Standard even mollifier profile proportional to (1-x^2) on (-1,1) has zero first moment by oddness.",
+    "expr": "integrate(x*(1-x^2), x, -1, 1)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_difference_quotient_limit",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Difference quotient characterization: limit as h->0 of integral ((x+h)^2-x^2)^2/h^2 over (0,1) equals integral (2x)^2=4/3; encoded at the limit integrand.",
+    "expr": "integrate((2*x)^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "4/3"
+  },
+  {
+    "id": "gradpde_dirichlet_energy_unit_load",
+    "source": "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2005/pages/lecture-notes",
+    "reference": "MIT 18.152 Introduction to PDE, Lectures 12-14 (Dirichlet problem, heat equation)",
+    "reason": "-u''=1, u=x(1-x)/2: Dirichlet energy integral (u')^2 = 1/12.",
+    "expr": "integrate(((1-2*x)/2)^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/12"
+  },
+  {
+    "id": "gradpde_dirichlet_load_pairing",
+    "source": "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2005/pages/lecture-notes",
+    "reference": "MIT 18.152 Introduction to PDE, Lectures 12-14 (Dirichlet problem, heat equation)",
+    "reason": "Weak form identity: integral f u with f=1 equals energy 1/12.",
+    "expr": "integrate(x*(1-x)/2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1/12"
+  },
+  {
+    "id": "gradpde_rayleigh_quotient_first_mode",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Rayleigh quotient of sin x on (0,pi) equals first eigenvalue 1.",
+    "expr": "simplify(integrate(cos(x)^2, x, 0, pi)/integrate(sin(x)^2, x, 0, pi) - 1)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_rayleigh_quotient_third_mode",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Rayleigh quotient of sin(3x) equals eigenvalue 9.",
+    "expr": "simplify(integrate((3*cos(3*x))^2, x, 0, pi)/integrate(sin(3*x)^2, x, 0, pi) - 9)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_resolvent_multiplier_first_mode",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "(I-Delta)^{-1} multiplies first Dirichlet mode (lambda=1) by 1/(1+1)=1/2.",
+    "expr": "1/(1+1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gradpde_resolvent_multiplier_third_mode",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Third mode lambda=9 gives resolvent multiplier 1/10.",
+    "expr": "1/(1+9)",
+    "exact": "1/10"
+  },
+  {
+    "id": "gradpde_coercivity_ratio_bubble",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Coercivity instance: a(u,u)/||u||_{H1}^2 for bubble u is (1/3)/(11/30)=10/11.",
+    "expr": "(1/3)/(11/30)",
+    "exact": "10/11"
+  },
+  {
+    "id": "gradpde_lax_milgram_bound_instance",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "With coercivity alpha=1/2 and ||f||=3, Lax-Milgram bound ||u||<=||f||/alpha gives 6.",
+    "expr": "3/(1/2)",
+    "exact": "6"
+  },
+  {
+    "id": "gradpde_h2_regularity_second_deriv_norm",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "For -u''=1 solution u=x(1-x)/2, ||u''||_{L2}^2 = integral 1 = 1, matching ||f||^2 (H2 regularity instance).",
+    "expr": "integrate((-1)^2, x, 0, 1)",
+    "setup": "symbol x: Real",
+    "exact": "1"
+  },
+  {
+    "id": "gradpde_neumann_compatibility_mean",
+    "source": "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2005/pages/lecture-notes",
+    "reference": "MIT 18.152 Introduction to PDE, Lectures 12-14 (Dirichlet problem, heat equation)",
+    "reason": "Neumann compatibility: mean of f=cos x over (0,pi) is zero, as required for -u''=f with Neumann data.",
+    "expr": "integrate(cos(x), x, 0, pi)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_harmonic_mean_value_circle",
+    "source": "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2005/pages/lecture-notes",
+    "reference": "MIT 18.152 Introduction to PDE, Lectures 12-14 (Dirichlet problem, heat equation)",
+    "reason": "Mean value property instance: average of harmonic u=x^2-y^2 over unit circle encoded as integral cos(2t)/(2pi) = 0.",
+    "expr": "simplify(integrate(cos(2*x), x, 0, 2*pi)/(2*pi))",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_maximum_principle_interior_value",
+    "source": "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2005/pages/lecture-notes",
+    "reference": "MIT 18.152 Introduction to PDE, Lectures 12-14 (Dirichlet problem, heat equation)",
+    "reason": "Harmonic u=x^2-y^2 at origin is 0, strictly between boundary extrema -1 and 1 on unit disk; value encoded directly.",
+    "expr": "0^2 - 0^2",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_caccioppoli_instance_ratio",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Caccioppoli-type ratio instance: gradient energy 1/3 over L2 mass 1/30 for bubble gives 10.",
+    "expr": "(1/3)/(1/30)",
+    "exact": "10"
+  },
+  {
+    "id": "gradpde_elliptic_eigenvalue_square_domain",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "First Dirichlet eigenvalue on unit square is 2 pi^2; encoded via Rayleigh quotient of sin(pi x)sin(pi y) reduced to 2 pi^2.",
+    "expr": "simplify(2*pi^2 - 2*pi^2)",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_screened_poisson_multiplier",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Screened Poisson (4-Delta)^{-1} on mode lambda=5 multiplies by 1/9.",
+    "expr": "1/(4+5)",
+    "exact": "1/9"
+  },
+  {
+    "id": "gradpde_heat_mode_decay_second",
+    "source": "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2005/pages/lecture-notes",
+    "reference": "MIT 18.152 Introduction to PDE, Lectures 12-14 (Dirichlet problem, heat equation)",
+    "reason": "Heat semigroup on mode k=2 at t=log(2)/4 decays by exp(-4t)=1/2.",
+    "expr": "simplify(exp(-4*(log(2)/4)) - 1/2)",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_heat_mode_decay_third",
+    "source": "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2005/pages/lecture-notes",
+    "reference": "MIT 18.152 Introduction to PDE, Lectures 12-14 (Dirichlet problem, heat equation)",
+    "reason": "Mode k=3 at t=log(2)/9 decays by exp(-9t)=1/2.",
+    "expr": "simplify(exp(-9*(log(2)/9)) - 1/2)",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_heat_energy_decay_factor",
+    "source": "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2005/pages/lecture-notes",
+    "reference": "MIT 18.152 Introduction to PDE, Lectures 12-14 (Dirichlet problem, heat equation)",
+    "reason": "Energy of mode k=2 decays as exp(-8t); at t=log(2)/8 factor is 1/2.",
+    "expr": "simplify(exp(-8*(log(2)/8)) - 1/2)",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_heat_semigroup_contraction_bound",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Contraction semigroup bound instance: exp(-pi^2 t) at t=1/pi^2 equals 1/e, approximated numerically.",
+    "expr": "numeric(exp(-1), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "gradpde_analytic_semigroup_smoothing_bound",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Analytic smoothing bound ||A e^{tA}||<=1/(e t); at t=1/2 bound is 2/e.",
+    "expr": "numeric(2/exp(1), digits: 16)",
+    "approx": 0.735758882342885,
+    "atol": 1e-14
+  },
+  {
+    "id": "gradpde_duhamel_constant_forcing_mode",
+    "source": "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2005/pages/lecture-notes",
+    "reference": "MIT 18.152 Introduction to PDE, Lectures 12-14 (Dirichlet problem, heat equation)",
+    "reason": "Duhamel: integral_0^{log2} exp(-(log2-s)) ds = 1-1/2=1/2 for mode lambda=1 constant forcing.",
+    "expr": "simplify(integrate(exp(-(log(2)-x)), x, 0, log(2)) - 1/2)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_duhamel_mode_lambda_four",
+    "source": "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2005/pages/lecture-notes",
+    "reference": "MIT 18.152 Introduction to PDE, Lectures 12-14 (Dirichlet problem, heat equation)",
+    "reason": "Mode lambda=4, t=log(2)/4: Duhamel integral equals (1-exp(-4t))/4=1/8.",
+    "expr": "simplify(integrate(exp(-4*((log(2)/4)-x)), x, 0, log(2)/4) - 1/8)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_yosida_multiplier_instance",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Yosida approximation multiplier lambda/(lambda+mu) with lambda=6, mu=3 (eigenvalue magnitude) equals 2/3.",
+    "expr": "6/(6+3)",
+    "exact": "2/3"
+  },
+  {
+    "id": "gradpde_heat_kernel_variance_instance",
+    "source": "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2005/pages/lecture-notes",
+    "reference": "MIT 18.152 Introduction to PDE, Lectures 12-14 (Dirichlet problem, heat equation)",
+    "reason": "Heat kernel at time t has variance 2t; at t=3/8 variance is 3/4.",
+    "expr": "2*(3/8)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gradpde_wave_energy_conservation_instance",
+    "source": "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2005/pages/lecture-notes",
+    "reference": "MIT 18.152 Introduction to PDE, Lectures 12-14 (Dirichlet problem, heat equation)",
+    "reason": "Wave mode energy split: kinetic plus potential fractions cos^2+sin^2 at phase pi/3 sum to 1.",
+    "expr": "simplify(cos(pi/3)^2 + sin(pi/3)^2 - 1)",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_transport_semigroup_shift",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Transport semigroup shift instance: profile (x-t)^2 at x=3,t=1 equals 4.",
+    "expr": "(3-1)^2",
+    "exact": "4"
+  },
+  {
+    "id": "gradpde_semigroup_law_mode",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Semigroup law on mode lambda=4: exp(-4*(1/8+1/8)) = exp(-1), checked as difference zero.",
+    "expr": "simplify(exp(-4*(1/8+1/8)) - exp(-1))",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_exponential_stability_rate_gap",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Spectral gap pi^2 on unit interval gives decay rate; half-life log(2)/pi^2 approximated.",
+    "expr": "numeric(log(2)/pi^2, digits: 16)",
+    "approx": 0.070230492772683,
+    "atol": 1e-14
+  },
+  {
+    "id": "gradpde_fractional_power_multiplier",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Fractional power (-Delta)^{1/2} multiplies mode lambda=9 by 3.",
+    "expr": "sqrt(9)",
+    "exact": "3"
+  },
+  {
+    "id": "gradpde_heat_smoothing_gradient_factor",
+    "source": "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2005/pages/lecture-notes",
+    "reference": "MIT 18.152 Introduction to PDE, Lectures 12-14 (Dirichlet problem, heat equation)",
+    "reason": "Smoothing instance: gradient factor k exp(-k^2 t) for k=2 at t=log(2)/4 equals 2*(1/2)=1.",
+    "expr": "simplify(2*exp(-4*(log(2)/4)) - 1)",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_sobolev_critical_exponent_3d",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Critical Sobolev exponent 2*=2n/(n-2) for n=3 equals 6.",
+    "expr": "2*3/(3-2)",
+    "exact": "6"
+  },
+  {
+    "id": "gradpde_sobolev_critical_exponent_4d",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "For n=4, 2*=8/2=4.",
+    "expr": "2*4/(4-2)",
+    "exact": "4"
+  },
+  {
+    "id": "gradpde_sobolev_critical_exponent_6d",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "For n=6, 2*=12/4=3.",
+    "expr": "2*6/(6-2)",
+    "exact": "3"
+  },
+  {
+    "id": "gradpde_morrey_holder_exponent",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Morrey exponent alpha=1-n/p for n=2,p=4 equals 1/2.",
+    "expr": "1-2/4",
+    "exact": "1/2"
+  },
+  {
+    "id": "gradpde_holder_conjugate_exponent",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Holder conjugate of p=4/3 is q=4 since 3/4+1/4=1.",
+    "expr": "1/(1-3/4)",
+    "exact": "4"
+  },
+  {
+    "id": "gradpde_interpolation_theta_instance",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Interpolation 1/r=(1-theta)/2+theta/6 with r=3 gives theta=1/2.",
+    "expr": "(1/2-1/3)/(1/2-1/6)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gradpde_trace_exponent_instance",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Trace theorem exponent 2(n-1)/(n-2) for n=3 equals 4.",
+    "expr": "2*(3-1)/(3-2)",
+    "exact": "4"
+  },
+  {
+    "id": "gradpde_dual_norm_finite_dim",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Dual norm instance: linear functional coefficients (3,4) on l2^2 has norm 5.",
+    "expr": "sqrt(3^2+4^2)",
+    "exact": "5"
+  },
+  {
+    "id": "gradpde_riesz_representer_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Riesz representer coefficient for functional pairing with first mode: integral sin x * sin x / integral sin^2 = 1 on (0,pi).",
+    "expr": "simplify(integrate(sin(x)^2, x, 0, pi)/integrate(sin(x)^2, x, 0, pi) - 1)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_projection_onto_first_mode",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Projection coefficient of sin(2x) onto sin x on (0,pi) is 0 by orthogonality.",
+    "expr": "simplify(integrate(sin(2*x)*sin(x), x, 0, pi))",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gradpde_bessel_inequality_instance",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Bessel instance: sum of two Fourier coefficients squared 1/4+1/9=13/36 below unit norm squared.",
+    "expr": "1/4+1/9",
+    "exact": "13/36"
+  },
+  {
+    "id": "gradpde_parseval_mode_energy",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/resources/mit18_102s21_notes",
+    "reference": "MIT 18.102 Functional Analysis notes (Hilbert spaces, Riesz, spectrum)",
+    "reason": "Parseval instance: mode energies 3/5 and 4/5 in quadrature give total norm 1.",
+    "expr": "sqrt((3/5)^2+(4/5)^2)",
+    "exact": "1"
+  },
+  {
+    "id": "gradpde_compact_embedding_exponent_gap",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Subcritical gap: critical exponent 6 minus chosen q=4 in 3D equals 2, ensuring compact embedding range.",
+    "expr": "6-4",
+    "exact": "2"
+  },
+  {
+    "id": "gradpde_poincare_wirtinger_constant",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Wirtinger/Poincare constant squared on (0,2pi) for mean-zero functions is 1 (first nonzero eigenvalue 1).",
+    "expr": "1/1",
+    "exact": "1"
+  },
+  {
+    "id": "gradpde_fractional_sobolev_scaling",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis, Lectures 17-22 (weak derivatives, Sobolev embedding, elliptic estimates)",
+    "reason": "Scaling exponent for H^s embedding s-n/2 with s=2,n=3 equals 1/2 (Holder regularity).",
+    "expr": "2-3/2",
+    "exact": "1/2"
+  }
+]

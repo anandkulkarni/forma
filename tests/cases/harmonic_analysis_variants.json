@@ -1,0 +1,618 @@
+[
+  {
+    "id": "harm30_stein_tomas_n4",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Stein-Tomas extension exponent q=2(n+1)/(n-1); n=4 gives 10/3.",
+    "expr": "2*(4+1)/(4-1)",
+    "exact": "10/3"
+  },
+  {
+    "id": "harm30_stein_tomas_n5",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Stein-Tomas extension exponent q=2(n+1)/(n-1); n=5 gives 12/4=3.",
+    "expr": "2*(5+1)/(5-1)",
+    "exact": "3"
+  },
+  {
+    "id": "harm30_restriction_dual_n4",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Restriction exponent p is dual to q=10/3 in n=4, so p=1/(1-3/10)=10/7.",
+    "expr": "1/(1-3/10)",
+    "exact": "10/7"
+  },
+  {
+    "id": "harm30_restriction_dual_n5",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Restriction exponent p is dual to q=3 in n=5, so p=1/(1-1/3)=3/2.",
+    "expr": "1/(1-1/3)",
+    "exact": "3/2"
+  },
+  {
+    "id": "harm30_bochner_riesz_n4",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Bochner-Riesz critical index delta=n*|1/p-1/2|-1/2; n=4,p=4/3 gives 4*(1/4)-1/2=1/2.",
+    "expr": "4*(3/4-1/2)-1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "harm30_bochner_riesz_n5",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Bochner-Riesz critical index for n=5,p=5/4 is 5*(4/5-1/2)-1/2=1.",
+    "expr": "5*(4/5-1/2)-1/2",
+    "exact": "1"
+  },
+  {
+    "id": "harm30_strichartz_schrodinger_n3",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Schrodinger-admissible pair (q,r)=(4,3) in n=3 satisfies 2/q+n/r=1/2+1=3/2=n/2.",
+    "expr": "2/4+3/3",
+    "exact": "3/2"
+  },
+  {
+    "id": "harm30_strichartz_schrodinger_n2",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Schrodinger-admissible pair (q,r)=(6,3) in n=2 satisfies 2/6+2/3=1=n/2.",
+    "expr": "2/6+2/3",
+    "exact": "1"
+  },
+  {
+    "id": "harm30_strichartz_endpoint_n4",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Endpoint Schrodinger pair (q,r)=(2,4) in n=4 satisfies 2/2+4/4=2=n/2.",
+    "expr": "2/2+4/4",
+    "exact": "2"
+  },
+  {
+    "id": "harm30_strichartz_wave_regularity_n3",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Wave Strichartz scaling regularity s=n/2-1/q-n/r; n=3,q=r=4 gives 3/2-1/4-3/4=1/2.",
+    "expr": "3/2-1/4-3/4",
+    "exact": "1/2"
+  },
+  {
+    "id": "harm30_ttstar_dual_exponent",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "TT* argument dualizes L^4 in time to L^(4/3), since 1/(1-1/4)=4/3.",
+    "expr": "1/(1-1/4)",
+    "exact": "4/3"
+  },
+  {
+    "id": "harm30_complex_interpolation_theta",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Complex interpolation 1/3=(1-theta)/2+theta/6 gives theta=(1/2-1/3)/(1/2-1/6)=1/2.",
+    "expr": "(1/2-1/3)/(1/2-1/6)",
+    "exact": "1/2"
+  },
+  {
+    "id": "harm30_hausdorff_young_pair",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Hausdorff-Young pair p=4/3,q=4 is conjugate: 3/4+1/4=1.",
+    "expr": "3/4+1/4",
+    "exact": "1"
+  },
+  {
+    "id": "harm30_hausdorff_young_pair_six",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Hausdorff-Young pair p=6/5,q=6 is conjugate: 5/6+1/6=1.",
+    "expr": "5/6+1/6",
+    "exact": "1"
+  },
+  {
+    "id": "harm30_uncertainty_gaussian_product",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "For exp(-pi*x^2), position and frequency variances under |f|^2 and |fhat|^2 are each 1/(4*pi), so their product is 1/(16*pi^2).",
+    "expr": "numeric(1/(16*pi^2), digits: 16)",
+    "approx": 0.006332573977646,
+    "atol": 1e-14
+  },
+  {
+    "id": "harm30_uncertainty_gaussian_spread",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Gaussian uncertainty spread Delta_x*Delta_xi=1/(4*pi), saturating the Heisenberg bound in this convention.",
+    "expr": "numeric(1/(4*pi), digits: 16)",
+    "approx": 0.079577471545948,
+    "atol": 1e-14
+  },
+  {
+    "id": "harm30_poisson_theta_truncated",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Poisson summation theta value sum_n exp(-pi*n^2), truncated to |n|<=2, is 1+2*exp(-pi)+2*exp(-4*pi).",
+    "expr": "numeric(1+2*exp(-pi)+2*exp(-4*pi), digits: 16)",
+    "approx": 1.086434811212257,
+    "atol": 1e-14
+  },
+  {
+    "id": "harm30_gauss_circle_radius_sqrt5",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Lattice points with x^2+y^2<=5 count by squared radius 0,1,2,4,5: 1+4+4+4+8=21.",
+    "expr": "1+4+4+4+8",
+    "exact": "21"
+  },
+  {
+    "id": "harm30_lattice_circle_radius5",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Representations of 25 as a sum of two squares give 12 lattice points on the circle of radius 5.",
+    "expr": "4+8",
+    "exact": "12"
+  },
+  {
+    "id": "harm30_riemann_lebesgue_cosine",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Riemann-Lebesgue oscillation: integral_0^1 x*cos(20*pi*x) dx=0 since endpoint sine and cosine terms cancel.",
+    "expr": "integrate(x*cos(20*pi*x),x,0,1)",
+    "exact": "0",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "harm30_fourier_sine_coefficient_ramp",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Sine coefficient integral_0^1 x*sin(2*pi*x) dx=-1/(2*pi) by integration by parts.",
+    "expr": "simplify(integrate(x*sin(2*pi*x),x,0,1)+1/(2*pi))",
+    "exact": "0",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "harm30_dirichlet_kernel_peak",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Dirichlet kernel D_N(0)=2N+1; for N=10 the peak value is 21.",
+    "expr": "sum(k in -10..10, 1)",
+    "exact": "21"
+  },
+  {
+    "id": "harm30_fejer_kernel_peak",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Fejer kernel F_N(0)=N+1; for N=9 the peak value is 10, half the Dirichlet peak scale.",
+    "expr": "9+1",
+    "exact": "10"
+  },
+  {
+    "id": "harm30_gibbs_overshoot_fraction",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Gibbs phenomenon: limiting overshoot beyond a unit jump is (1/pi)*Si(pi)-1/2 with Si(pi)=1.8519370519824662, about 0.08949.",
+    "expr": "numeric(1.8519370519824662/pi-1/2, digits: 16)",
+    "approx": 0.089489872236084,
+    "atol": 1e-14
+  },
+  {
+    "id": "harm30_summability_cesaro_mean",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Cesaro mean of partial sums 2,4,6,8 is 20/4=5, the Fejer summability average.",
+    "expr": "(2+4+6+8)/4",
+    "exact": "5"
+  },
+  {
+    "id": "harm30_hls_exponent_n4",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Hardy-Littlewood-Sobolev: 1/q=1/p-alpha/n; n=4,alpha=1,p=2 gives 1/q=1/4, q=4.",
+    "expr": "1/(1/2-1/4)",
+    "exact": "4"
+  },
+  {
+    "id": "harm30_hls_exponent_n5",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "HLS with n=5,alpha=2,p=5/3 gives 1/q=3/5-2/5=1/5, so q=5.",
+    "expr": "1/(3/5-2/5)",
+    "exact": "5"
+  },
+  {
+    "id": "harm30_riesz_potential_kernel_degree",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Riesz potential I_alpha in n=4 with alpha=1 has kernel homogeneity alpha-n=-3.",
+    "expr": "1-4",
+    "exact": "-3"
+  },
+  {
+    "id": "harm30_hardy_atom_size",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "H^1 atom supported on interval of length 4 has L2 size bound |I|^(-1/2)=1/2.",
+    "expr": "simplify(1/sqrt(4)-1/2)",
+    "exact": "0"
+  },
+  {
+    "id": "harm30_hardy_atom_moments",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "H^1 atoms in one dimension require one vanishing moment (mean zero) in the standard atomic decomposition.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "harm30_bmo_log_mean",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Mean of log(x) over [1,e] is integral_1^e log(x)dx/(e-1)=1/(e-1), the BMO logarithm scale.",
+    "expr": "numeric(1/(exp(1)-1), digits: 16)",
+    "approx": 0.581976706869326,
+    "atol": 1e-14
+  },
+  {
+    "id": "harm30_sharp_maximal_constant",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Sharp maximal function of a constant is 0 because mean oscillation on every cube vanishes.",
+    "expr": "integrate(5-5,x,0,3)/3",
+    "exact": "0",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "harm30_dyadic_stopping_measure",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Dyadic Calderon-Zygmund stopping cubes satisfy sum|Q|<=||f||_1/lambda; mass 6 at lambda=2 gives bound 3.",
+    "expr": "6/2",
+    "exact": "3"
+  },
+  {
+    "id": "harm30_good_lambda_epsilon_third",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Good-lambda decay factor epsilon^2 at epsilon=1/3 equals 1/9.",
+    "expr": "(1/3)^2",
+    "exact": "1/9"
+  },
+  {
+    "id": "harm30_ap_dual_exponent",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "For p=4, dual exponent p'=4/3 and A_p dual weight exponent is -1/(p-1)=-1/3; encoded p' value.",
+    "expr": "1/(1-1/4)",
+    "exact": "4/3"
+  },
+  {
+    "id": "harm30_weighted_norm_constant_weight",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Constant weight w=8 scales L^3(w) norm by 8^(1/3)=2.",
+    "expr": "simplify(8^(1/3)-2)",
+    "exact": "0"
+  },
+  {
+    "id": "harm30_sparse_average_outer",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Sparse operator average of indicator [0,1/2] over outer cube [0,1] is 1/2.",
+    "expr": "integrate(1,x,0,1/2)/1",
+    "exact": "1/2",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "harm30_sparse_average_inner",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Sparse operator average of indicator [0,1/2] over inner cube [0,1/2] is 1.",
+    "expr": "integrate(1,x,0,1/2)/(1/2)",
+    "exact": "1",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "harm30_carleson_box_ratio",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Carleson box condition ratio mu(Q)/|Q| for mu(Q)=6, |Q|=3 equals 2.",
+    "expr": "6/3",
+    "exact": "2"
+  },
+  {
+    "id": "harm30_truncated_hilbert_l1_epsilon",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Truncated Hilbert kernel L1 mass (2/pi)*log(1/epsilon) at epsilon=exp(-pi) equals 2.",
+    "expr": "simplify((2/pi)*pi-2)",
+    "exact": "0"
+  },
+  {
+    "id": "harm30_cz_kernel_homogeneity_n4",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Calderon-Zygmund kernel in n=4 is homogeneous of degree -n=-4.",
+    "expr": "-4",
+    "exact": "-4"
+  },
+  {
+    "id": "harm30_cz_cancellation_cosine",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Spherical cancellation model integral_0^(2*pi) cos(theta) dtheta=0 for a mean-zero angular kernel.",
+    "expr": "integrate(cos(x),x,0,2*pi)",
+    "exact": "0",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "harm30_dini_condition_sqrt",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Dini condition integral_0^1 omega(t)/t dt with omega(t)=sqrt(t) equals integral t^(-1/2)=2.",
+    "expr": "simplify(integrate(x^(-1/2),x,0,1)-2)",
+    "exact": "0",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "harm30_weak_l1_distribution",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "For f(x)=1/x on (0,1), distribution function |{f>4}|=1/4, the weak-L1 borderline.",
+    "expr": "1/4",
+    "exact": "1/4"
+  },
+  {
+    "id": "harm30_lorentz_scaling_exponent",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Lorentz space L^(p,q) scaling exponent in n=3,p=3 is n/p=1.",
+    "expr": "3/3",
+    "exact": "1"
+  },
+  {
+    "id": "harm30_john_nirenberg_tail",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Normalized John-Nirenberg tail exp(-c*lambda) with c=1/2, lambda=2 equals exp(-1).",
+    "expr": "numeric(exp(-1), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "harm30_extrapolation_exponent",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Rubio de Francia extrapolation passes through p=2 fixed point; exponent ratio p/2 at p=6 equals 3.",
+    "expr": "6/2",
+    "exact": "3"
+  },
+  {
+    "id": "harm30_reverse_holder_gap",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Reverse Holder improvement from r=4/3 to r=2 has exponent gap 2-4/3=2/3.",
+    "expr": "2-4/3",
+    "exact": "2/3"
+  },
+  {
+    "id": "harm30_fractional_maximal_scaling",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Fractional maximal M_alpha scaling: alpha/n for alpha=1,n=4 is 1/4, shifting reciprocal exponent by that amount.",
+    "expr": "1/4",
+    "exact": "1/4"
+  },
+  {
+    "id": "harm30_endpoint_bmo_duality",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II (graduate), Lectures 22-28 Fourier analysis, interpolation, Calderon-Zygmund, Littlewood-Paley; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "H^1-BMO duality pairs one Hardy atom scale with BMO oscillation; normalized pairing of constants 2 and 3 over unit interval is 6.",
+    "expr": "integrate(6,x,0,1)",
+    "exact": "6",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "harm30_gabor_critical_density",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Gabor lattice a=1/2,b=1 has density 1/(a*b)=2, twice critical density.",
+    "expr": "1/((1/2)*1)",
+    "exact": "2"
+  },
+  {
+    "id": "harm30_gabor_redundancy",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Gabor frame redundancy at lattice area a*b=1/4 is 1/(1/4)=4.",
+    "expr": "1/(1/4)",
+    "exact": "4"
+  },
+  {
+    "id": "harm30_stft_energy_preservation",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "STFT is an isometry up to window norm; unit-energy signal and unit window give spectrogram energy 1.",
+    "expr": "1*1",
+    "exact": "1"
+  },
+  {
+    "id": "harm30_ambiguity_at_origin",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Ambiguity function at origin equals signal energy; amplitudes 3 and 4 in orthogonal modes give energy 25.",
+    "expr": "3^2+4^2",
+    "exact": "25"
+  },
+  {
+    "id": "harm30_wigner_marginal_mass",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Wigner distribution frequency marginal integrates to |f(x)|^2; for f=2 at a point the marginal value is 4.",
+    "expr": "2^2",
+    "exact": "4"
+  },
+  {
+    "id": "harm30_moyal_identity_value",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Moyal identity: STFT inner product magnitude squared for orthogonal unit windows is 0.",
+    "expr": "integrate(sin(2*pi*x)*cos(2*pi*x),x,0,1)",
+    "exact": "0",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "harm30_daubechies_db4_taps",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Daubechies db4 filter has 2N=8 taps for N=4 vanishing moments.",
+    "expr": "2*4",
+    "exact": "8"
+  },
+  {
+    "id": "harm30_daubechies_db4_support",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Daubechies scaling function with N=4 has support length 2N-1=7.",
+    "expr": "2*4-1",
+    "exact": "7"
+  },
+  {
+    "id": "harm30_coiflet_moment_count",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Coiflet with parameter L=2 has 2L=4 vanishing moments for both scaling function and wavelet in the standard convention.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "harm30_meyer_partition_squares",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Meyer frequency partition values 3/5 and 4/5 satisfy squared partition of unity 9/25+16/25=1.",
+    "expr": "(3/5)^2+(4/5)^2",
+    "exact": "1"
+  },
+  {
+    "id": "harm30_shannon_nyquist_rate",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Bandlimited signal with bandwidth 5 Hz requires Nyquist sampling rate 2*5=10 Hz.",
+    "expr": "2*5",
+    "exact": "10"
+  },
+  {
+    "id": "harm30_aliasing_folded_frequency",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Sampling at 10 Hz folds frequency 7 Hz to alias |7-10|=3 Hz.",
+    "expr": "abs(7-10)",
+    "exact": "3"
+  },
+  {
+    "id": "harm30_curvelet_parabolic_scaling",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Curvelet parabolic scaling width=length^2; length 1/4 gives width 1/16, ratio length/width=4.",
+    "expr": "(1/4)/(1/16)",
+    "exact": "4"
+  },
+  {
+    "id": "harm30_shearlet_anisotropy_exponent",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Shearlet anisotropic dilation uses exponent 1/2 in the transverse direction, diag(a,sqrt(a)) scaling.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "harm30_wavelet_coefficient_decay",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Wavelet coefficient decay for smoothness s=2 at scale j=6: 2^(-j*(s+1/2))=2^(-15)=1/32768.",
+    "expr": "1/2^15",
+    "exact": "1/32768"
+  },
+  {
+    "id": "harm30_besov_embedding_exponent",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Besov embedding smoothness excess s-n*(1/p-1/q); n=2,s=1,p=1,q=2 gives 1-2*(1/2)=0, the critical case.",
+    "expr": "1-2*(1-1/2)",
+    "exact": "0"
+  },
+  {
+    "id": "harm30_filterbank_alias_cancellation",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Haar lowpass response (1+cos(omega))/2 vanishes at omega=pi, the alias-cancellation point.",
+    "expr": "simplify((1+cos(pi))/2)",
+    "exact": "0"
+  },
+  {
+    "id": "harm30_quadrature_mirror_haar",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Quadrature mirror identity for Haar at omega=pi/2: |H|^2+|H(omega+pi)|^2=1+1=2 in unnormalized convention.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "harm30_lifting_haar_normalization",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Normalized Haar lifting update multiplies the average by sqrt(2).",
+    "expr": "numeric(sqrt(2), digits: 16)",
+    "approx": 1.414213562373095,
+    "atol": 1e-14
+  },
+  {
+    "id": "harm30_dual_tree_redundancy_3d",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Dual-tree complex wavelet transform redundancy in 3D is 2^3=8.",
+    "expr": "2^3",
+    "exact": "8"
+  },
+  {
+    "id": "harm30_stationary_wavelet_count",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Stationary wavelet transform of length 256 with J=4 levels stores (J+1)*256=1280 coefficients.",
+    "expr": "5*256",
+    "exact": "1280"
+  },
+  {
+    "id": "harm30_wavelet_packet_entropy_split",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Wavelet packet split of energy 9 and 16 into two children preserves total energy 25.",
+    "expr": "9+16",
+    "exact": "25"
+  },
+  {
+    "id": "harm30_frame_bound_ratio",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Frame with bounds A=2,B=8 has condition ratio B/A=4.",
+    "expr": "8/2",
+    "exact": "4"
+  },
+  {
+    "id": "harm30_balanced_filter_bank_channels",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "M-band filter bank with M=4 channels downsamples each channel by factor 4 for critical sampling.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "harm30_boundary_wavelet_count",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/handout1/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Handout 1 and filter-bank/MRA lectures",
+    "reason": "Boundary wavelets for filter length 8 need L-1=7 boundary functions at each edge in the interval construction.",
+    "expr": "8-1",
+    "exact": "7"
+  }
+]

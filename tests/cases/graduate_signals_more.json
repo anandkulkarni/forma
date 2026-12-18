@@ -1,0 +1,607 @@
+[
+  {
+    "id": "gsig36_lms_scalar_update",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "LMS: w+mu*e*x = 1/4+(1/20)*2*3.",
+    "expr": "1/4+(1/20)*2*3",
+    "exact": "11/20"
+  },
+  {
+    "id": "gsig36_lms_second_tap_update",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Second tap: -1/2+(1/25)*5*(-2).",
+    "expr": "-1/2+(1/25)*5*(-2)",
+    "exact": "-9/10"
+  },
+  {
+    "id": "gsig36_nlms_increment",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "NLMS increment mu*e*x_i/||x||^2=(1/2)*4*2/8.",
+    "expr": "(1/2)*4*2/8",
+    "exact": "1/2"
+  },
+  {
+    "id": "gsig36_nlms_regularized_increment",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Regularized NLMS denominator eps+||x||^2=1+15.",
+    "expr": "(3/4)*2*4/(1+15)",
+    "exact": "3/8"
+  },
+  {
+    "id": "gsig36_sign_lms_update",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Sign-LMS uses sign(e)=-1: 2+(1/10)*(-1)*3.",
+    "expr": "2+(1/10)*(-1)*3",
+    "exact": "17/10"
+  },
+  {
+    "id": "gsig36_lms_mean_mode_factor",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Mean weight-error mode multiplies by 1-mu*lambda=1-(1/10)*5.",
+    "expr": "1-(1/10)*5",
+    "exact": "1/2"
+  },
+  {
+    "id": "gsig36_lms_mse_mode_factor",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Modal MSE factor is the square of 1-mu*lambda with mu=1/20, lambda=4.",
+    "expr": "(1-(1/20)*4)^2",
+    "exact": "16/25"
+  },
+  {
+    "id": "gsig36_lms_step_stable",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Mean stability needs mu<2/lambda_max=1/4; 1/5 satisfies it.",
+    "expr": "1/5<2/8",
+    "boolean": true
+  },
+  {
+    "id": "gsig36_lms_misadjustment",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Small-step misadjustment M approx mu*tr(R)/2=(1/50)*10/2.",
+    "expr": "(1/50)*10/2",
+    "exact": "1/10"
+  },
+  {
+    "id": "gsig36_lms_excess_mse",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Excess MSE = M*Jmin=(1/10)*5.",
+    "expr": "(1/10)*5",
+    "exact": "1/2"
+  },
+  {
+    "id": "gsig36_lms_steady_mse",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Steady MSE = Jmin(1+M)=4*(1+1/8).",
+    "expr": "4*(1+1/8)",
+    "exact": "9/2"
+  },
+  {
+    "id": "gsig36_leaky_lms_decay",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Leakage multiplies the tap by 1-mu*alpha=1-(1/10)*(1/5).",
+    "expr": "1-(1/10)*(1/5)",
+    "exact": "49/50"
+  },
+  {
+    "id": "gsig36_momentum_lms_update",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Momentum adds beta times previous increment: 1+1/5+(1/2)*(2/5).",
+    "expr": "1+1/5+(1/2)*(2/5)",
+    "exact": "7/5"
+  },
+  {
+    "id": "gsig36_block_lms_gradient",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Block gradient averages e*x products (6-2+8)/4.",
+    "expr": "(6-2+8)/4",
+    "exact": "3"
+  },
+  {
+    "id": "gsig36_apa_projection_increment",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Affine-projection increment mu*e*x_i/||x||^2 with mu=1: 3*2/12.",
+    "expr": "3*2/12",
+    "exact": "1/2"
+  },
+  {
+    "id": "gsig36_rls_gain_scalar",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "RLS gain P*x/(lambda+x^2*P)=2*3/(1+9*2).",
+    "expr": "2*3/(1+9*2)",
+    "exact": "6/19"
+  },
+  {
+    "id": "gsig36_rls_covariance_update",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Scalar RLS P update: P/lambda - k*x*P/lambda with P=2,x=3,lambda=1,k=6/19.",
+    "expr": "2-(6/19)*3*2",
+    "exact": "2/19"
+  },
+  {
+    "id": "gsig36_rls_effective_window",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "Forgetting factor lambda=19/20 gives effective window 1/(1-lambda).",
+    "expr": "1/(1-19/20)",
+    "exact": "20"
+  },
+  {
+    "id": "gsig36_rls_weight_update",
+    "source": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 2.161 Lecture 25, Adaptive filtering",
+    "reason": "RLS weight update w+k*e=1/2+(6/19)*(19/12).",
+    "expr": "1/2+(6/19)*(19/12)",
+    "exact": "1"
+  },
+  {
+    "id": "gsig36_kalman_gain_scalar",
+    "source": "https://ocw.mit.edu/courses/16-322-stochastic-estimation-and-control-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 16.322 Lecture 23, Discrete Kalman filter",
+    "reason": "Gain K=P/(P+R)=3/(3+1).",
+    "expr": "3/(3+1)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gsig36_kalman_posterior_variance",
+    "source": "https://ocw.mit.edu/courses/16-322-stochastic-estimation-and-control-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 16.322 Lecture 23, Discrete Kalman filter",
+    "reason": "Posterior variance (1-K)P=(1-3/4)*3.",
+    "expr": "(1-3/4)*3",
+    "exact": "3/4"
+  },
+  {
+    "id": "gsig36_kalman_predict_variance",
+    "source": "https://ocw.mit.edu/courses/16-322-stochastic-estimation-and-control-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 16.322 Lecture 23, Discrete Kalman filter",
+    "reason": "Prediction variance a^2*P+Q=(1/2)^2*4+1.",
+    "expr": "(1/2)^2*4+1",
+    "exact": "2"
+  },
+  {
+    "id": "gsig36_kalman_innovation_variance",
+    "source": "https://ocw.mit.edu/courses/16-322-stochastic-estimation-and-control-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 16.322 Lecture 23, Discrete Kalman filter",
+    "reason": "Innovation variance H^2*P+R=4*2+1 for H=2.",
+    "expr": "4*2+1",
+    "exact": "9"
+  },
+  {
+    "id": "gsig36_kalman_state_update",
+    "source": "https://ocw.mit.edu/courses/16-322-stochastic-estimation-and-control-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 16.322 Lecture 23, Discrete Kalman filter",
+    "reason": "Update x+K*(y-x)=2+(3/4)*(6-2).",
+    "expr": "2+(3/4)*(6-2)",
+    "exact": "5"
+  },
+  {
+    "id": "gsig36_wiener_hopf_tap",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/a33df95be7026a9f73ff4a04a90df4ed_rec12.pdf",
+    "reference": "MIT 6.432 Recitation 12, Discrete-time Wiener filtering",
+    "reason": "Wiener-Hopf R w=p with R=[[5,2],[2,5]], p=[3,0] gives first tap 15/21.",
+    "expr": "linearSolve([[5,2],[2,5]],[3,0]).solution[1]",
+    "exact": "5/7"
+  },
+  {
+    "id": "gsig36_periodogram_value",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/f7f2cddb73b838d1020fdc287504d1a0_rec14.pdf",
+    "reference": "MIT 6.432 Recitation 14, Estimation using periodograms",
+    "reason": "Periodogram |X|^2/N=(3^2+4^2)/10.",
+    "expr": "(3^2+4^2)/10",
+    "exact": "5/2"
+  },
+  {
+    "id": "gsig36_bartlett_segment_count",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 18, Periodogram",
+    "reason": "Nonoverlapping length-256 segments in 4096 samples: 4096/256.",
+    "expr": "4096/256",
+    "exact": "16"
+  },
+  {
+    "id": "gsig36_welch_segment_count",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 18, Periodogram",
+    "reason": "Welch segments: floor((1024-256)/128)+1 with 50 percent overlap.",
+    "expr": "(1024-256)/128+1",
+    "exact": "7"
+  },
+  {
+    "id": "gsig36_welch_variance_factor",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 18, Periodogram",
+    "reason": "Averaging 9 roughly independent periodograms scales variance by 1/9.",
+    "expr": "1/9",
+    "exact": "1/9"
+  },
+  {
+    "id": "gsig36_hann_coherent_gain",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 17, Spectral analysis with the DFT",
+    "reason": "Hann window mean (coherent gain) is 1/2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gsig36_hann_enbw_bins",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 17, Spectral analysis with the DFT",
+    "reason": "Hann equivalent noise bandwidth is 3/2 bins.",
+    "expr": "3/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "gsig36_rectangular_enbw_bins",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 17, Spectral analysis with the DFT",
+    "reason": "Rectangular window ENBW is 1 bin.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gsig36_hann_scalloping_loss_db",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 17, Spectral analysis with the DFT",
+    "reason": "Hann scalloping loss is about 1.42 dB; value uses 20*log10(2/pi) magnitude form stated as positive loss. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-20*log(2/pi)/log(10), digits: 16)",
+    "approx": 3.922397540603053,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig36_dft_bin_spacing_hz",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 15, The DFT",
+    "reason": "Bin spacing Fs/N=48000/1024 Hz.",
+    "expr": "48000/1024",
+    "exact": "375/8"
+  },
+  {
+    "id": "gsig36_zero_padding_bin_spacing",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 17, Spectral analysis with the DFT",
+    "reason": "Zero-padding 256 samples to 1024 at Fs=8000 gives spacing 8000/1024.",
+    "expr": "8000/1024",
+    "exact": "125/16"
+  },
+  {
+    "id": "gsig36_capon_power_diagonal",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Array processing background",
+    "reason": "Capon power 1/(a^H R^-1 a); a=[1,1], R=diag(2,2) gives denominator 1.",
+    "expr": "1/(1/2+1/2)",
+    "exact": "1"
+  },
+  {
+    "id": "gsig36_mvdr_weight_first",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Array processing background",
+    "reason": "MVDR w=R^-1 a/(a^H R^-1 a); R=diag(1,3), a=[1,1] first weight=(1)/(4/3).",
+    "expr": "1/(1+1/3)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gsig36_mvdr_weight_second",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Array processing background",
+    "reason": "Second MVDR weight=(1/3)/(4/3) for R=diag(1,3).",
+    "expr": "(1/3)/(1+1/3)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gsig36_array_gain_elements",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Array processing background",
+    "reason": "Coherent array gain against uncorrelated noise equals N=16.",
+    "expr": "16",
+    "exact": "16"
+  },
+  {
+    "id": "gsig36_array_gain_db",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Array processing background",
+    "reason": "Array gain 10*log10(16) dB. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(10*log(16)/log(10), digits: 16)",
+    "approx": 12.041199826559248,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig36_ula_first_null_sine",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Array processing background",
+    "reason": "First null sin(theta)=lambda/(N*d); d=lambda/2, N=8 gives 1/4.",
+    "expr": "1/(8*(1/2))",
+    "exact": "1/4"
+  },
+  {
+    "id": "gsig36_ula_beamwidth_rad",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Array processing background",
+    "reason": "Half-power beamwidth approx 0.886*lambda/(N*d)=0.886/4 rad for d=lambda/2,N=8. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(886/1000/4, digits: 16)",
+    "approx": 0.2215,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig36_grating_lobe_free",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Array processing background",
+    "reason": "Spacing d/lambda=1/2 is below 1/(1+|sin theta_max|)=2/3 for theta_max=30 degrees, so no grating lobe.",
+    "expr": "1/2<1/(1+1/2)",
+    "boolean": true
+  },
+  {
+    "id": "gsig36_steering_phase_step",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Array processing background",
+    "reason": "Phase step 2*pi*(d/lambda)*sin(theta)=2*pi*(1/2)*(1/2), as a multiple of pi.",
+    "expr": "2*(1/2)*(1/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gsig36_bartlett_power_broadside",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Bartlett beamformer",
+    "reason": "Bartlett power a^H R a/N^2 with a=[1,1,1,1], R=I gives 4/16.",
+    "expr": "4/16",
+    "exact": "1/4"
+  },
+  {
+    "id": "gsig36_music_noise_subspace_dim",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Array processing background",
+    "reason": "MUSIC noise subspace dimension M-D=10-3.",
+    "expr": "10-3",
+    "exact": "7"
+  },
+  {
+    "id": "gsig36_spatial_smoothing_subarrays",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Array processing background",
+    "reason": "Subarrays of length 6 from 10 sensors: 10-6+1.",
+    "expr": "10-6+1",
+    "exact": "5"
+  },
+  {
+    "id": "gsig36_diagonal_loading_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Array processing background",
+    "reason": "Diagonal loading shifts eigenvalue 1/10 by delta=1/5.",
+    "expr": "1/10+1/5",
+    "exact": "3/10"
+  },
+  {
+    "id": "gsig36_sample_covariance_rank_bound",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Array processing background",
+    "reason": "Rank bound min(M,K)=min(12,9) for 9 snapshots.",
+    "expr": "9",
+    "exact": "9"
+  },
+  {
+    "id": "gsig36_white_noise_gain_uniform",
+    "source": "https://ocw.mit.edu/courses/2-682-acoustical-oceanography-spring-2012/02e4289db5d222757e3927a24cdcc141_MIT2_682S12_bglec11.pdf",
+    "reference": "MIT 2.682 Lecture 11, Array processing background",
+    "reason": "White-noise gain 1/||w||^2 for uniform weights 1/8 on 8 sensors equals 8.",
+    "expr": "1/(8*(1/8)^2)",
+    "exact": "8"
+  },
+  {
+    "id": "gsig36_stft_frame_count",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 21, Short-time Fourier analysis",
+    "reason": "Frames floor((4096-512)/128)+1.",
+    "expr": "(4096-512)/128+1",
+    "exact": "29"
+  },
+  {
+    "id": "gsig36_stft_overlap_fraction",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 21, Short-time Fourier analysis",
+    "reason": "Overlap 1-hop/window=1-128/512.",
+    "expr": "1-128/512",
+    "exact": "3/4"
+  },
+  {
+    "id": "gsig36_stft_hop_seconds",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 21, Short-time Fourier analysis",
+    "reason": "Hop 128 samples at 16000 Hz is 128/16000 s.",
+    "expr": "128/16000",
+    "exact": "1/125"
+  },
+  {
+    "id": "gsig36_stft_bin_spacing_hz",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 21, Short-time Fourier analysis",
+    "reason": "STFT bin spacing 16000/512 Hz.",
+    "expr": "16000/512",
+    "exact": "125/4"
+  },
+  {
+    "id": "gsig36_cola_hann_half_overlap",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 21, Short-time Fourier analysis",
+    "reason": "Hann windows at 50 percent overlap sum to constant 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gsig36_gabor_density_critical",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 21, Short-time Fourier analysis",
+    "reason": "Critical Gabor density: time step 128, frequency step 1/128 in normalized units gives product 1.",
+    "expr": "128*(1/128)",
+    "exact": "1"
+  },
+  {
+    "id": "gsig36_uncertainty_product_min",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 21, Short-time Fourier analysis",
+    "reason": "Heisenberg bound sigma_t*sigma_f >= 1/(4*pi); minimum value shown. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1/(4*pi), digits: 16)",
+    "approx": 0.079577471545948,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig36_spectrogram_time_resolution",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 21, Short-time Fourier analysis",
+    "reason": "Window duration 512/16000 s.",
+    "expr": "512/16000",
+    "exact": "4/125"
+  },
+  {
+    "id": "gsig36_wavelet_packet_nodes_depth3",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-327-wavelets-filter-banks-and-applications-spring-2003/lecture-notes/Handout20.pdf",
+    "reference": "MIT 18.327 Handout 20, M-band wavelets and filter banks",
+    "reason": "Full wavelet-packet tree leaves at depth 3: 2^3.",
+    "expr": "2^3",
+    "exact": "8"
+  },
+  {
+    "id": "gsig36_dwt_level3_approx_length",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-327-wavelets-filter-banks-and-applications-spring-2003/lecture-notes/Handout20.pdf",
+    "reference": "MIT 18.327 Handout 20, M-band wavelets and filter banks",
+    "reason": "Length-1024 signal approximation at level 3 has 1024/8 coefficients.",
+    "expr": "1024/8",
+    "exact": "128"
+  },
+  {
+    "id": "gsig36_m_band_channels",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-327-wavelets-filter-banks-and-applications-spring-2003/lecture-notes/Handout20.pdf",
+    "reference": "MIT 18.327 Handout 20, M-band filter banks",
+    "reason": "An M=8 bank has M-1=7 wavelet channels.",
+    "expr": "8-1",
+    "exact": "7"
+  },
+  {
+    "id": "gsig36_pr_alias_terms_m4",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-327-wavelets-filter-banks-and-applications-spring-2003/lecture-notes/Handout20.pdf",
+    "reference": "MIT 18.327 Handout 20, Perfect reconstruction",
+    "reason": "M=4 perfect reconstruction imposes M-1=3 alias-cancellation conditions.",
+    "expr": "4-1",
+    "exact": "3"
+  },
+  {
+    "id": "gsig36_polyphase_branches_m8",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-327-wavelets-filter-banks-and-applications-spring-2003/lecture-notes/Handout20.pdf",
+    "reference": "MIT 18.327 Handout 20, Polyphase representation",
+    "reason": "Polyphase decomposition with M=8 has 8 branches.",
+    "expr": "8",
+    "exact": "8"
+  },
+  {
+    "id": "gsig36_haar_lowpass_coeff",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-327-wavelets-filter-banks-and-applications-spring-2003/lecture-notes/Handout20.pdf",
+    "reference": "MIT 18.327 Wavelets and Filter Banks, Haar filter bank",
+    "reason": "Haar lowpass average of 6 and 2 with 1/sqrt(2) normalization squared-energy form: (6+2)^2/2 /16 stated via ((6+2)/2)^2/4.",
+    "expr": "((6+2)/2)^2/4",
+    "exact": "4"
+  },
+  {
+    "id": "gsig36_haar_detail_energy",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-327-wavelets-filter-banks-and-applications-spring-2003/lecture-notes/Handout20.pdf",
+    "reference": "MIT 18.327 Wavelets and Filter Banks, Haar filter bank",
+    "reason": "Haar detail coefficient (6-2)/sqrt(2) has energy (6-2)^2/2.",
+    "expr": "(6-2)^2/2",
+    "exact": "8"
+  },
+  {
+    "id": "gsig36_lifting_predict_detail",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-327-wavelets-filter-banks-and-applications-spring-2003/lecture-notes/Handout20.pdf",
+    "reference": "MIT 18.327 Wavelets and Filter Banks, Lifting",
+    "reason": "5/3 predict detail d=x_odd-(x_left+x_right)/2=10-(4+8)/2.",
+    "expr": "10-(4+8)/2",
+    "exact": "4"
+  },
+  {
+    "id": "gsig36_lifting_update_smooth",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-327-wavelets-filter-banks-and-applications-spring-2003/lecture-notes/Handout20.pdf",
+    "reference": "MIT 18.327 Wavelets and Filter Banks, Lifting",
+    "reason": "5/3 update s=x_even+(d_left+d_right)/4=8+(4+8)/4.",
+    "expr": "8+(4+8)/4",
+    "exact": "11"
+  },
+  {
+    "id": "gsig36_levinson_reflection_first",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 12-13, Linear prediction and Levinson-Durbin",
+    "reason": "First reflection coefficient k1=-r1/r0=-2/5.",
+    "expr": "-2/5",
+    "exact": "-2/5"
+  },
+  {
+    "id": "gsig36_prediction_error_update",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 12-13, Linear prediction and Levinson-Durbin",
+    "reason": "Error update E1=E0(1-k1^2)=5*(1-4/25).",
+    "expr": "5*(1-4/25)",
+    "exact": "21/5"
+  },
+  {
+    "id": "gsig36_ar2_coefficient_from_reflections",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 12-13, Linear prediction and Levinson-Durbin",
+    "reason": "Step-up: a2_2=k2=-1/3 for second-order lattice.",
+    "expr": "-1/3",
+    "exact": "-1/3"
+  },
+  {
+    "id": "gsig36_burg_reflection_harmonic",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 12-13, Linear prediction and Levinson-Durbin",
+    "reason": "Burg reflection -2*sum(f*b)/sum(f^2+b^2) with sums 3 and 12.",
+    "expr": "-2*3/12",
+    "exact": "-1/2"
+  },
+  {
+    "id": "gsig36_lpc_gain_squared",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 12-13, Linear prediction and Levinson-Durbin",
+    "reason": "All-pole gain squared equals prediction error variance 21/5 in this normalization.",
+    "expr": "21/5",
+    "exact": "21/5"
+  },
+  {
+    "id": "gsig36_formant_bandwidth_hz",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 12-13, Linear prediction and Levinson-Durbin",
+    "reason": "Pole radius r=0.9 at Fs=8000: bandwidth approx -ln(r)*Fs/pi Hz. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-log(9/10)*8000/pi, digits: 16)",
+    "approx": 268.29834997846547,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig36_cepstral_first_coefficient",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 12-13, Linear prediction and Levinson-Durbin",
+    "reason": "For log spectrum model, c1=-a1 with a1=-1/2 gives 1/2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gsig36_lattice_stage_output",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 12-13, Linear prediction and Levinson-Durbin",
+    "reason": "Lattice forward output f+k*b_prev=3+(-1/2)*2.",
+    "expr": "3+(-1/2)*2",
+    "exact": "2"
+  }
+]

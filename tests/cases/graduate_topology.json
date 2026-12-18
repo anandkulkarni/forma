@@ -1,0 +1,602 @@
+[
+  {
+    "id": "gtopo_h0_rank_three_spheres",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/fbfde8b8ae0b5b731ffa4641efbdee06_MIT18_905F16_lec2.pdf",
+    "reference": "MIT OCW 18.905 Lecture 2, homology of a point",
+    "reason": "Reduced homology splits over wedge summands and H0 counts path components; three disjoint sphere components give rank 1+1+1.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo_h2_rank_wedge_two_s2_s5",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes, Definition 14.5 and Example 14.6",
+    "reason": "A wedge S2 v S2 v S5 has one 2-cell from each S2 summand and none from S5, so rank H2 is 2.",
+    "expr": "1+1+0",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo_total_rank_s2_times_s3",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, Corollary 23.14, rational Betti numbers",
+    "reason": "By the Kuenneth formula S2 x S3 has rational homology in degrees 0,2,3,5, each of dimension 1, for a total Betti sum of 4.",
+    "expr": "1+1+1+1",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo_h1_torsion_order_rp4",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, Proposition 17.1, homology of real projective space",
+    "reason": "Proposition 17.1 gives H1(RP4)=Z/2, whose torsion subgroup has order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo_h3_torsion_order_rp4",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, Proposition 17.1, homology of real projective space",
+    "reason": "For odd k with 0<k<4, Hk(RP4)=Z/2; at k=3 the torsion order is 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo_h5_rank_rp5",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, Proposition 17.1, homology of real projective space",
+    "reason": "RP5 is a closed orientable 5-manifold, so H5=Z and its rank is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo_h6_rank_rp6",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, Proposition 17.1, homology of real projective space",
+    "reason": "RP6 is nonorientable, so its top integral homology H6 vanishes and has rank 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo_mod2_total_dim_rp7",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/5ce6e8fd72d7196cf756c1062fa96d16_MIT18_905F16_lec19.pdf",
+    "reference": "MIT OCW 18.905 Lecture 19, coefficients and Moore spaces",
+    "reason": "With F2 coefficients RP7 has one homology class in each degree 0 through 7, a total dimension of 8.",
+    "expr": "sum(i in 0..7, 1)",
+    "exact": "8"
+  },
+  {
+    "id": "gtopo_total_rank_cp2",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes, Definition 14.5 and Example 14.6",
+    "reason": "CP2 has one cell in each even dimension 0,2,4 and no odd cells, so its total rational Betti number is 3.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo_total_rank_cp3",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes, Definition 14.5 and Example 14.6",
+    "reason": "CP3 has cells only in dimensions 0,2,4,6, one each, giving total rational Betti number 4.",
+    "expr": "sum(i in 0..3, 1)",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo_h1_torsion_order_klein",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/4852e0aebeaf746db9ebe484bdb767aa_MIT18_905F16_pset3.pdf",
+    "reference": "MIT OCW 18.905 Problem Set 3, Problem 12, Mayer-Vietoris for the Klein bottle",
+    "reason": "Mayer-Vietoris gives H1 of the Klein bottle as Z plus Z/2; the torsion subgroup has order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo_h2_rank_klein",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/4852e0aebeaf746db9ebe484bdb767aa_MIT18_905F16_pset3.pdf",
+    "reference": "MIT OCW 18.905 Problem Set 3, Problem 12, Mayer-Vietoris for the Klein bottle",
+    "reason": "The Klein bottle is closed and nonorientable, so H2=0 and its rank is 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo_moore_space_h2_torsion_order",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/5ce6e8fd72d7196cf756c1062fa96d16_MIT18_905F16_lec19.pdf",
+    "reference": "MIT OCW 18.905 Lecture 19, coefficients and Moore spaces",
+    "reason": "A Moore space M(Z/6,2) is built so its reduced homology is Z/6 in degree 2; the torsion order is 6.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "gtopo_lens_space_h1_torsion_order",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, Proposition 17.1, homology of real projective space",
+    "reason": "A lens space L(7;q) has cellular chain with boundary multiplication by 7 in degree 2, so H1=Z/7 has torsion order 7.",
+    "expr": "7",
+    "exact": "7"
+  },
+  {
+    "id": "gtopo_h1_rank_genus_four_surface",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/814487341940af3b7b590d4486d5fbcb_MIT18_905F16_lec30.pdf",
+    "reference": "MIT OCW 18.905 Lecture 30, Proposition 30.8, connected sums of surfaces",
+    "reason": "A closed orientable genus-g surface has H1 of rank 2g; for g=4 the rank is 8.",
+    "expr": "2*4",
+    "exact": "8"
+  },
+  {
+    "id": "gtopo_euler_s4",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, Corollary 23.14, rational Betti numbers",
+    "reason": "A sphere Sn has Betti numbers 1 in degrees 0 and n, so chi=1+(-1)^n; for n=4 this is 2.",
+    "expr": "1+(-1)^4",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo_euler_s5",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, Corollary 23.14, rational Betti numbers",
+    "reason": "For S5, chi=1+(-1)^5=0.",
+    "expr": "1+(-1)^5",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo_euler_cp4",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes, Definition 14.5 and Example 14.6",
+    "reason": "CP4 has one cell in each even dimension 0,2,4,6,8, all contributing +1 to chi, for a total of 5.",
+    "expr": "sum(i in 0..4, 1)",
+    "exact": "5"
+  },
+  {
+    "id": "gtopo_euler_rp4",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, Proposition 17.1, homology of real projective space",
+    "reason": "RP4 has one cell in each dimension 0 through 4, so chi=1-1+1-1+1=1.",
+    "expr": "1-1+1-1+1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo_euler_rp5",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, Proposition 17.1, homology of real projective space",
+    "reason": "RP5 has one cell in each dimension 0 through 5, so the alternating sum is 0.",
+    "expr": "1-1+1-1+1-1",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo_euler_three_torus",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, Corollary 23.14, rational Betti numbers",
+    "reason": "Euler characteristic multiplies under products and chi(S1)=0, so chi(T3)=0^3=0.",
+    "expr": "0^3",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo_euler_wedge_s2_s3",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes, Definition 14.5 and Example 14.6",
+    "reason": "For a wedge chi(X v Y)=chi(X)+chi(Y)-1; with chi(S2)=2 and chi(S3)=0 this gives 1.",
+    "expr": "2+0-1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo_euler_wedge_four_circles",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes, Definition 14.5 and Example 14.6",
+    "reason": "A wedge of four circles is a graph with one vertex and four edges, so chi=1-4=-3.",
+    "expr": "1-4",
+    "exact": "-3"
+  },
+  {
+    "id": "gtopo_b1_theta_graph",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, Corollary 23.14, rational Betti numbers",
+    "reason": "The theta graph has 2 vertices and 3 edges and is connected, so b1=1-chi=1-(2-3)=2.",
+    "expr": "1-(2-3)",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo_euler_cw_cells_1321",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes, Definition 14.5 and Example 14.6",
+    "reason": "A finite CW complex with 1,3,2,1 cells in dimensions 0,1,2,3 has chi=1-3+2-1=-1.",
+    "expr": "1-3+2-1",
+    "exact": "-1"
+  },
+  {
+    "id": "gtopo_euler_connected_sum_genus3_genus2",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/814487341940af3b7b590d4486d5fbcb_MIT18_905F16_lec30.pdf",
+    "reference": "MIT OCW 18.905 Lecture 30, Proposition 30.8, connected sums of surfaces",
+    "reason": "Connected sum satisfies chi(A#B)=chi(A)+chi(B)-2; genus 3 and genus 2 surfaces have chi -4 and -2, giving -8.",
+    "expr": "-4+(-2)-2",
+    "exact": "-8"
+  },
+  {
+    "id": "gtopo_euler_sphere_minus_five_points",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, Corollary 23.14, rational Betti numbers",
+    "reason": "Removing a point lowers chi by 1; removing five points from S2 gives chi=2-5=-3.",
+    "expr": "2-5",
+    "exact": "-3"
+  },
+  {
+    "id": "gtopo_b1_disk_minus_three_points",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, Corollary 23.14, rational Betti numbers",
+    "reason": "A disk minus three interior points deformation retracts to a wedge of three circles, so b1=3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo_total_betti_genus_six_surface",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/814487341940af3b7b590d4486d5fbcb_MIT18_905F16_lec30.pdf",
+    "reference": "MIT OCW 18.905 Lecture 30, Proposition 30.8, connected sums of surfaces",
+    "reason": "A genus-6 closed orientable surface has Betti numbers 1,12,1, whose sum is 14.",
+    "expr": "1+12+1",
+    "exact": "14"
+  },
+  {
+    "id": "gtopo_b1_from_boundary_ranks",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, Corollary 23.14, rational Betti numbers",
+    "reason": "For a 2-complex with cell counts 5,7,3 and boundary ranks 4 and 2, b1=7-4-2=1 by rank-nullity.",
+    "expr": "7-4-2",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo_pi1_wedge_five_circles_rank",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "The fundamental group of a wedge of five circles is the free group F5, of rank 5.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "gtopo_pi1_genus_two_deficiency",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "A genus-2 surface group has 4 generators and 1 surface relation, so its deficiency is 4-1=3.",
+    "expr": "4-1",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo_pi1_rp3_order",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "S3 is the simply connected double cover of RP3, so pi1(RP3) has order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo_pi1_lens_space_order",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "S3 covers a lens space L(7;q) with 7 sheets and is simply connected, so the fundamental group has order 7.",
+    "expr": "7",
+    "exact": "7"
+  },
+  {
+    "id": "gtopo_pi1_s2_times_s1_rank",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "pi1 of a product is the product of fundamental groups; S2 contributes nothing and S1 contributes Z, a free abelian rank of 1.",
+    "expr": "0+1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo_pi1_three_torus_rank",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "pi1(T3)=Z^3, whose rank is 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo_pi1_klein_abelianization_rank",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "The Klein bottle group abelianizes to Z plus Z/2, whose free rank is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo_pi1_figure_eight_commutator_length",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "In F2 the commutator aba^-1b^-1 is a reduced word with four letters.",
+    "expr": "1+1+1+1",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo_pi1_trefoil_complement_abelianization_rank",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "A knot complement in S3 has H1=Z generated by a meridian, so the abelianization of its fundamental group has rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo_pi1_hopf_link_complement_rank",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "The Hopf link complement is T2 x interval, so its fundamental group is Z^2 of rank 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo_pi1_punctured_torus_rank",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "A once-punctured torus deformation retracts to a wedge of two circles, so pi1 is F2 of rank 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo_pi1_poincare_sphere_order",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "The Poincare homology sphere has fundamental group the binary icosahedral group, of order 120.",
+    "expr": "120",
+    "exact": "120"
+  },
+  {
+    "id": "gtopo_pi1_genus_three_abelianization_rank",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "Abelianizing a genus-g surface group gives Z^(2g); for g=3 the rank is 6.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "gtopo_pi1_circle_subgroup_index",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "Subgroups of pi1(S1)=Z are nZ; the subgroup 6Z has index 6.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "gtopo_pi1_graph_rank_v4_e7",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "A connected graph with 4 vertices and 7 edges retracts to a wedge of E-V+1=4 circles, so pi1 has rank 4.",
+    "expr": "7-4+1",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo_degree_z5_circle",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/4852e0aebeaf746db9ebe484bdb767aa_MIT18_905F16_pset3.pdf",
+    "reference": "MIT OCW 18.905 Problem Set 3, Problem 11, degree of maps of spheres",
+    "reason": "The map z -> z^5 on S1 wraps the circle five times positively, so its degree is 5.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "gtopo_degree_z_negative_three_circle",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/4852e0aebeaf746db9ebe484bdb767aa_MIT18_905F16_pset3.pdf",
+    "reference": "MIT OCW 18.905 Problem Set 3, Problem 11, degree of maps of spheres",
+    "reason": "The map z -> z^-3 wraps S1 three times in the negative direction, so its degree is -3.",
+    "expr": "-3",
+    "exact": "-3"
+  },
+  {
+    "id": "gtopo_degree_antipodal_s2",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/4852e0aebeaf746db9ebe484bdb767aa_MIT18_905F16_pset3.pdf",
+    "reference": "MIT OCW 18.905 Problem Set 3, Problem 11, degree of maps of spheres",
+    "reason": "The antipodal map on Sn has degree (-1)^(n+1); for n=2 this is -1.",
+    "expr": "(-1)^(2+1)",
+    "exact": "-1"
+  },
+  {
+    "id": "gtopo_degree_antipodal_s3",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/4852e0aebeaf746db9ebe484bdb767aa_MIT18_905F16_pset3.pdf",
+    "reference": "MIT OCW 18.905 Problem Set 3, Problem 11, degree of maps of spheres",
+    "reason": "The antipodal map on S3 has degree (-1)^4=1.",
+    "expr": "(-1)^(3+1)",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo_degree_reflection_s4",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/4852e0aebeaf746db9ebe484bdb767aa_MIT18_905F16_pset3.pdf",
+    "reference": "MIT OCW 18.905 Problem Set 3, Problem 11, degree of maps of spheres",
+    "reason": "Reflecting one coordinate of S4 reverses orientation, so the degree is -1.",
+    "expr": "-1",
+    "exact": "-1"
+  },
+  {
+    "id": "gtopo_degree_constant_map_s3",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/4852e0aebeaf746db9ebe484bdb767aa_MIT18_905F16_pset3.pdf",
+    "reference": "MIT OCW 18.905 Problem Set 3, Problem 11, degree of maps of spheres",
+    "reason": "A constant map S3 -> S3 induces zero on H3, so its degree is 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo_degree_composition_3_negative2",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/4852e0aebeaf746db9ebe484bdb767aa_MIT18_905F16_pset3.pdf",
+    "reference": "MIT OCW 18.905 Problem Set 3, Problem 11, degree of maps of spheres",
+    "reason": "Degree multiplies under composition; degrees 3 and -2 compose to degree -6.",
+    "expr": "3*(-2)",
+    "exact": "-6"
+  },
+  {
+    "id": "gtopo_degree_suspension_preserves",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/4852e0aebeaf746db9ebe484bdb767aa_MIT18_905F16_pset3.pdf",
+    "reference": "MIT OCW 18.905 Problem Set 3, Problem 11, degree of maps of spheres",
+    "reason": "Suspension preserves degree, so suspending a degree-4 map of S2 gives a degree-4 map of S3.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo_degree_complex_square_riemann_sphere",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/4852e0aebeaf746db9ebe484bdb767aa_MIT18_905F16_pset3.pdf",
+    "reference": "MIT OCW 18.905 Problem Set 3, Problem 11, degree of maps of spheres",
+    "reason": "The rational map z -> z^2 on the Riemann sphere is a 2-to-1 branched cover of positive orientation, of degree 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo_attaching_degree_rp4_top_cell",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, Proposition 17.1, homology of real projective space",
+    "reason": "The cellular boundary for RPn is multiplication by 1+(-1)^n; for n=4 this degree is 2.",
+    "expr": "1+(-1)^4",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo_attaching_degree_rp5_top_cell",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, Proposition 17.1, homology of real projective space",
+    "reason": "For RP5 the top cellular boundary is multiplication by 1+(-1)^5=0.",
+    "expr": "1+(-1)^5",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo_lefschetz_identity_s2",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, Corollary 23.14, rational Betti numbers",
+    "reason": "The Lefschetz number of the identity is chi; for S2 it is 1+1=2.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo_lefschetz_degree_three_s2",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, Corollary 23.14, rational Betti numbers",
+    "reason": "A degree-3 map of S2 acts as 1 on H0 and 3 on H2, so its Lefschetz number is 1+3=4.",
+    "expr": "1+3",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo_lefschetz_torus_matrix",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, Corollary 23.14, rational Betti numbers",
+    "reason": "For a torus map with H1 matrix [[2,1],[1,1]], trace is 3 and determinant is 1, so L=1-3+1=-1.",
+    "expr": "1-3+1",
+    "exact": "-1"
+  },
+  {
+    "id": "gtopo_index_sum_vector_field_genus_three",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/814487341940af3b7b590d4486d5fbcb_MIT18_905F16_lec30.pdf",
+    "reference": "MIT OCW 18.905 Lecture 30, Proposition 30.8, connected sums of surfaces",
+    "reason": "By Poincare-Hopf the indices of a vector field on a genus-3 surface sum to chi=2-2*3=-4.",
+    "expr": "2-2*3",
+    "exact": "-4"
+  },
+  {
+    "id": "gtopo_cover_z6_circle_sheets",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "The covering z -> z^6 of S1 has six preimages of each point, so it has 6 sheets.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "gtopo_cover_s3_rp3_sheets",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "The antipodal quotient S3 -> RP3 identifies pairs x and -x, a 2-sheeted covering.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo_cover_s3_lens_sheets",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "A lens space L(7;q) is S3 modulo a free Z/7 action, so the covering has 7 sheets.",
+    "expr": "7",
+    "exact": "7"
+  },
+  {
+    "id": "gtopo_cover_torus_diag_2_3_sheets",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "A torus covering induced by diag(2,3) on pi1=Z^2 has sheet count |det|=6.",
+    "expr": "abs(2*3-0*0)",
+    "exact": "6"
+  },
+  {
+    "id": "gtopo_cover_torus_matrix_det_negative2_sheets",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "The matrix [[1,2],[3,4]] has determinant -2, so the induced torus covering has 2 sheets.",
+    "expr": "abs(1*4-2*3)",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo_cover_circle_subgroup_4z_degree",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "The connected covering of S1 corresponding to subgroup 4Z has degree equal to the index 4.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo_cover_genus_two_three_sheeted_euler",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "Euler characteristic multiplies by sheet count in finite covers; a 3-sheeted cover of a genus-2 surface has chi=3*(-2)=-6.",
+    "expr": "3*(-2)",
+    "exact": "-6"
+  },
+  {
+    "id": "gtopo_cover_genus_two_three_sheeted_genus",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "That cover has chi=-6=2-2g, so its genus is (2+6)/2=4.",
+    "expr": "(2+6)/2",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo_cover_wedge_three_circles_four_sheeted_b1",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "A 4-sheeted cover of a wedge of 3 circles has chi=4*(1-3)=-8 and is connected, so b1=1-chi=9.",
+    "expr": "1-4*(1-3)",
+    "exact": "9"
+  },
+  {
+    "id": "gtopo_cover_klein_double_is_torus_euler",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "The orientable double cover of the Klein bottle is the torus, with chi=0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo_connected_covers_s2_count",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "S2 is simply connected, so its only connected covering space is itself: 1 cover.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo_lift_winding_six_through_z3_closes",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "A loop of winding number 6 lifts through the z^3 covering to a loop of winding 6/3=2, so the lift closes.",
+    "expr": "6/3 = 2",
+    "boolean": true
+  },
+  {
+    "id": "gtopo_lift_winding_five_through_z3_not_close",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "A loop of winding number 5 cannot lift to a closed loop through z^3 because 3 does not divide 5; the statement that it closes is false.",
+    "expr": "5/3 = 2",
+    "boolean": false
+  },
+  {
+    "id": "gtopo_double_covers_torus_count",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "Connected double covers correspond to nonzero homomorphisms Z^2 -> Z/2, of which there are 2^2-1=3.",
+    "expr": "2^2-1",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo_double_covers_wedge_two_circles_count",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/lecture-summaries",
+    "reference": "MIT OCW 18.904 Lecture Summaries, Sessions 2-12, fundamental group and covering spaces",
+    "reason": "Connected double covers of a wedge of two circles correspond to nonzero maps F2 -> Z/2, numbering 2^2-1=3.",
+    "expr": "2^2-1",
+    "exact": "3"
+  }
+]

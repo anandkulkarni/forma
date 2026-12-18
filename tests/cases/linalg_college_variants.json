@@ -1,0 +1,669 @@
+[
+  {
+    "id": "la27_solve_first",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 2-4: elimination, inverses, LU factorization",
+    "reason": "3x+y=9 and x+2y=8 give x=2, y=3 by elimination.",
+    "setup": "A := [[3,1],[1,2]]",
+    "expr": "linearSolve(A,[9,8]).solution[1]",
+    "exact": "2"
+  },
+  {
+    "id": "la27_solve_second",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 2-4: elimination, inverses, LU factorization",
+    "reason": "3x+y=9 and x+2y=8 give x=2, y=3 by elimination.",
+    "setup": "A := [[3,1],[1,2]]",
+    "expr": "linearSolve(A,[9,8]).solution[2]",
+    "exact": "3"
+  },
+  {
+    "id": "la27_solve_3x3_middle",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 2-4: elimination, inverses, LU factorization",
+    "reason": "x=1,y=2,z=3 satisfies 2x+y=4, x+3y+z=10, y+2z=8; uniqueness follows from nonzero pivots.",
+    "setup": "A := [[2,1,0],[1,3,1],[0,1,2]]",
+    "expr": "linearSolve(A,[4,10,8]).solution[2]",
+    "exact": "2"
+  },
+  {
+    "id": "la27_inverse_entry_21",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 2-4: elimination, inverses, LU factorization",
+    "reason": "det A=10 and A^-1=(1/10)[[3,-1],[-2,4]], so the (2,1) entry is -1/5; it is the second component of A^-1 e1.",
+    "setup": "A := [[4,1],[2,3]]",
+    "expr": "linearSolve(A,[1,0]).solution[2]",
+    "exact": "-1/5"
+  },
+  {
+    "id": "la27_inverse_entry_12",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 2-4: elimination, inverses, LU factorization",
+    "reason": "det A=10 and A^-1=(1/10)[[3,-1],[-2,4]], so the (1,2) entry is -1/10; it is the first component of A^-1 e2.",
+    "setup": "A := [[4,1],[2,3]]",
+    "expr": "linearSolve(A,[0,1]).solution[1]",
+    "exact": "-1/10"
+  },
+  {
+    "id": "la27_det_2x2_variant",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 18-20: determinant formulas",
+    "reason": "det=5*4-2*3=14.",
+    "setup": "A := [[5,2],[3,4]]",
+    "expr": "A[1,1]*A[2,2]-A[1,2]*A[2,1]",
+    "exact": "14"
+  },
+  {
+    "id": "la27_det_triangular_3x3",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 18-20: determinant formulas",
+    "reason": "Upper triangular determinant is the diagonal product 2*3*(-4)=-24; the cofactor expansion in the expression evaluates the same determinant.",
+    "setup": "A := [[2,7,1],[0,3,5],[0,0,-4]]",
+    "expr": "A[1,1]*(A[2,2]*A[3,3]-A[2,3]*A[3,2])-A[1,2]*(A[2,1]*A[3,3]-A[2,3]*A[3,1])+A[1,3]*(A[2,1]*A[3,2]-A[2,2]*A[3,1])",
+    "exact": "-24"
+  },
+  {
+    "id": "la27_lu_second_pivot_variant",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 2-4: elimination, inverses, LU factorization",
+    "reason": "Multiplier l21=6/2=3, so the second pivot is 13-3*4=1.",
+    "setup": "A := [[2,4],[6,13]]",
+    "expr": "A[2,2]-(A[2,1]/A[1,1])*A[1,2]",
+    "exact": "1"
+  },
+  {
+    "id": "la27_det_pivot_product",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 2-4: elimination, inverses, LU factorization",
+    "reason": "Elimination pivots are 1, 2, 5 with no row exchange, so det=1*2*5=10; cofactor expansion confirms it.",
+    "setup": "A := [[1,2,1],[3,8,1],[0,4,1]]",
+    "expr": "A[1,1]*(A[2,2]*A[3,3]-A[2,3]*A[3,2])-A[1,2]*(A[2,1]*A[3,3]-A[2,3]*A[3,1])+A[1,3]*(A[2,1]*A[3,2]-A[2,2]*A[3,1])",
+    "exact": "10"
+  },
+  {
+    "id": "la27_cramer_first_unknown",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 18-20: Cramer's rule",
+    "reason": "det A=-5 and det with b in column 1 is -11, so x=(-11)/(-5)=11/5.",
+    "setup": "A := [[2,3],[1,-1]]",
+    "expr": "linearSolve(A,[8,1]).solution[1]",
+    "exact": "11/5"
+  },
+  {
+    "id": "la27_singular_rows_proportional",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 2-4: elimination, inverses, LU factorization",
+    "reason": "Row 2 is (2/3) of row 1, so the determinant 6*6-9*4 vanishes and A is singular.",
+    "setup": "A := [[6,9],[4,6]]",
+    "expr": "A[1,1]*A[2,2]-A[1,2]*A[2,1]=0",
+    "boolean": true
+  },
+  {
+    "id": "la27_permutation_det_sign",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 18-20: determinant sign under row exchange",
+    "reason": "One row exchange from the identity flips the determinant sign: 0*0-1*1=-1.",
+    "setup": "A := [[0,1],[1,0]]",
+    "expr": "A[1,1]*A[2,2]-A[1,2]*A[2,1]",
+    "exact": "-1"
+  },
+  {
+    "id": "la27_gram_entry_23",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 2-4: elimination, inverses, LU factorization",
+    "reason": "(A^T A)[2,3] is the dot product of columns 2 and 3: 2*3+5*6=36.",
+    "setup": "A := [[1,2,3],[4,5,6]]",
+    "expr": "(transpose(A)*A)[2,3]",
+    "exact": "36"
+  },
+  {
+    "id": "la27_noncommute_difference",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 2-4: elimination, inverses, LU factorization",
+    "reason": "(AB)[1,1]=1+2*3=7 while (BA)[1,1]=1, so the difference is 6; matrix multiplication is not commutative.",
+    "setup": "A := [[1,2],[0,1]]; B := [[1,0],[3,1]]",
+    "expr": "(A*B)[1,1]-(B*A)[1,1]",
+    "exact": "6"
+  },
+  {
+    "id": "la27_permutation_action_first",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 2-4: elimination, inverses, LU factorization",
+    "reason": "The permutation matrix swaps the first two components, so the first component of P[5,7,9] is 7.",
+    "setup": "P := [[0,1,0],[1,0,0],[0,0,1]]",
+    "expr": "(P*[5,7,9])[1]",
+    "exact": "7"
+  },
+  {
+    "id": "la27_nullspace_check_first",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "1-4+3=0, so [1,-2,1] is in the nullspace and the first component of A v is 0.",
+    "setup": "A := [[1,2,3],[2,4,6]]; v := [1,-2,1]",
+    "expr": "(A*v)[1]",
+    "exact": "0"
+  },
+  {
+    "id": "la27_independent_columns_det",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "det[[1,2],[3,4]]=4-6=-2 is nonzero, so the two columns are independent.",
+    "setup": "A := [[1,2],[3,4]]",
+    "expr": "A[1,1]*A[2,2]-A[1,2]*A[2,1]",
+    "exact": "-2"
+  },
+  {
+    "id": "la27_dependent_columns_det",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "Column 2 is twice column 1, so det=2*6-4*3=0 and the columns are dependent.",
+    "setup": "A := [[2,4],[3,6]]",
+    "expr": "A[1,1]*A[2,2]-A[1,2]*A[2,1]",
+    "exact": "0"
+  },
+  {
+    "id": "la27_basis_coords_first",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "[5,1]=3[1,1]+2[1,-1], so the first coordinate in this basis is 3.",
+    "setup": "A := [[1,1],[1,-1]]",
+    "expr": "linearSolve(A,[5,1]).solution[1]",
+    "exact": "3"
+  },
+  {
+    "id": "la27_basis_coords_3d_second",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "Back substitution on the upper triangular basis matrix gives coordinates [2,3,2] for [4,5,2]; the second is 3.",
+    "setup": "A := [[1,0,1],[0,1,1],[0,0,1]]",
+    "expr": "linearSolve(A,[4,5,2]).solution[2]",
+    "exact": "3"
+  },
+  {
+    "id": "la27_column_combination_second",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "2[1,3]+3[2,-1]=[8,3], so the second component of the column combination is 3.",
+    "expr": "(2*[1,3]+3*[2,-1])[2]",
+    "exact": "3"
+  },
+  {
+    "id": "la27_span_membership_coeff",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "[5,11]=1[1,3]+2[2,4], so b is in the column space with second coefficient 2.",
+    "setup": "A := [[1,2],[3,4]]",
+    "expr": "linearSolve(A,[5,11]).solution[2]",
+    "exact": "2"
+  },
+  {
+    "id": "la27_left_nullspace_check",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "y=[2,-1] satisfies y^T A=[0,0] since row 2 of A is twice row 1; the first component of A^T y is 0.",
+    "setup": "A := [[1,2],[2,4]]; y := [2,-1]",
+    "expr": "(transpose(A)*y)[1]",
+    "exact": "0"
+  },
+  {
+    "id": "la27_special_solution_check",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "For free variable y=1, elimination gives z=0 and x=-2, so [-2,1,0] is a special solution and the second component of A v is 0.",
+    "setup": "A := [[1,2,1],[2,4,3]]; v := [-2,1,0]",
+    "expr": "(A*v)[2]",
+    "exact": "0"
+  },
+  {
+    "id": "la27_independent_3d_det",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "The determinant is 1*(0-1)+2*(0-1)=-3, nonzero, so the three columns form a basis of R^3.",
+    "setup": "A := [[1,0,2],[0,1,1],[1,1,0]]",
+    "expr": "A[1,1]*(A[2,2]*A[3,3]-A[2,3]*A[3,2])-A[1,2]*(A[2,1]*A[3,3]-A[2,3]*A[3,1])+A[1,3]*(A[2,1]*A[3,2]-A[2,2]*A[3,1])",
+    "exact": "-3"
+  },
+  {
+    "id": "la27_change_of_basis_second",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "[7,11]=2[2,1]+3[1,3], so the second coordinate in the basis {[2,1],[1,3]} is 3.",
+    "setup": "A := [[2,1],[1,3]]",
+    "expr": "linearSolve(A,[7,11]).solution[2]",
+    "exact": "3"
+  },
+  {
+    "id": "la27_four_subspaces_dim_sum",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "For a 5x7 matrix of rank 3: column space 3, nullspace 7-3=4, row space 3, left nullspace 5-3=2; the dimensions sum to 12.",
+    "expr": "3+(7-3)+3+(5-3)",
+    "exact": "12"
+  },
+  {
+    "id": "la27_rank_nullity_3x5",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "Rank-nullity: a 3x5 matrix of rank 2 has nullity 5-2=3.",
+    "expr": "5-2",
+    "exact": "3"
+  },
+  {
+    "id": "la27_row_space_orthogonal_null",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "Row [1,2] is orthogonal to null vector [2,-1] since 2-2=0, illustrating row space perpendicular to nullspace.",
+    "expr": "dot([1,2],[2,-1])=0",
+    "boolean": true
+  },
+  {
+    "id": "la27_particular_plus_null_check",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 6-10: column/null spaces, independence, basis, four subspaces",
+    "reason": "x_p=[3,0] solves x+2y=3 and adding null vector [-2,1] keeps the equation: (3-2)+2(0+1)=3.",
+    "expr": "(3-2)+2*(0+1)",
+    "exact": "3"
+  },
+  {
+    "id": "la27_proj_coeff_variant",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 14-17: orthogonality, projections, least squares, Gram-Schmidt",
+    "reason": "a^T b=2+2+6=10 and a^T a=9, so the projection coefficient is 10/9.",
+    "setup": "a := [2,1,2]; b := [1,2,3]",
+    "expr": "dot(b,a)/dot(a,a)",
+    "exact": "10/9"
+  },
+  {
+    "id": "la27_proj_vector_first_variant",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 14-17: orthogonality, projections, least squares, Gram-Schmidt",
+    "reason": "The projection is (10/9)a, whose first component is 20/9.",
+    "setup": "a := [2,1,2]; b := [1,2,3]",
+    "expr": "((dot(b,a)/dot(a,a))*a)[1]",
+    "exact": "20/9"
+  },
+  {
+    "id": "la27_proj_residual_orthogonal",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 14-17: orthogonality, projections, least squares, Gram-Schmidt",
+    "reason": "The residual b-(10/9)a is orthogonal to a: a^T b-(10/9)a^T a=10-10=0.",
+    "setup": "a := [2,1,2]; b := [1,2,3]",
+    "expr": "dot(b-(dot(b,a)/dot(a,a))*a,a)",
+    "exact": "0"
+  },
+  {
+    "id": "la27_proj_matrix_entry_11",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 14-17: orthogonality, projections, least squares, Gram-Schmidt",
+    "reason": "P=a a^T/(a^T a) has (1,1) entry 4/9.",
+    "setup": "a := [2,1,2]",
+    "expr": "a[1]*a[1]/dot(a,a)",
+    "exact": "4/9"
+  },
+  {
+    "id": "la27_proj_idempotent_entry",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 14-17: orthogonality, projections, least squares, Gram-Schmidt",
+    "reason": "P=(1/9)[[4,2,4],[2,1,2],[4,2,4]] satisfies P^2=P; the (1,1) entry of P^2 is (16+4+16)/81=4/9.",
+    "setup": "P := (1/9)*[[4,2,4],[2,1,2],[4,2,4]]",
+    "expr": "(P*P)[1,1]",
+    "exact": "4/9"
+  },
+  {
+    "id": "la27_gram_schmidt_residual_second",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 14-17: orthogonality, projections, least squares, Gram-Schmidt",
+    "reason": "b-((a^T b)/(a^T a))a = [1,0,1]-(1/2)[1,1,0]=[1/2,-1/2,1]; the second component is -1/2.",
+    "setup": "a := [1,1,0]; b := [1,0,1]",
+    "expr": "(b-(dot(b,a)/dot(a,a))*a)[2]",
+    "exact": "-1/2"
+  },
+  {
+    "id": "la27_gram_schmidt_residual_norm_sq",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 14-17: orthogonality, projections, least squares, Gram-Schmidt",
+    "reason": "The Gram-Schmidt residual [1/2,-1/2,1] has squared norm 1/4+1/4+1=3/2.",
+    "setup": "a := [1,1,0]; b := [1,0,1]; r := b-(dot(b,a)/dot(a,a))*a",
+    "expr": "dot(r,r)",
+    "exact": "3/2"
+  },
+  {
+    "id": "la27_qr_r12_variant",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 14-17: orthogonality, projections, least squares, Gram-Schmidt",
+    "reason": "R[1,2]=q1^T b=(a^T b)/||a||=1/sqrt(2), rounded to 15 decimals.",
+    "setup": "a := [1,1,0]; b := [1,0,1]",
+    "expr": "numeric(dot(a,b)/sqrt(dot(a,a)), digits: 16)",
+    "approx": 0.707106781186547,
+    "atol": 1e-14
+  },
+  {
+    "id": "la27_qr_r22_variant",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 14-17: orthogonality, projections, least squares, Gram-Schmidt",
+    "reason": "R[2,2] is the residual norm sqrt(3/2), rounded to 15 decimals.",
+    "setup": "a := [1,1,0]; b := [1,0,1]; r := b-(dot(b,a)/dot(a,a))*a",
+    "expr": "numeric(sqrt(dot(r,r)), digits: 16)",
+    "approx": 1.224744871391589,
+    "atol": 1e-14
+  },
+  {
+    "id": "la27_orthonormal_columns_dot",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 14-17: orthogonality, projections, least squares, Gram-Schmidt",
+    "reason": "Columns [3/5,4/5] and [-4/5,3/5] have dot product -12/25+12/25=0.",
+    "expr": "dot([3/5,4/5],[-4/5,3/5])",
+    "exact": "0"
+  },
+  {
+    "id": "la27_ls_slope_variant",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "For points (0,1),(1,2),(2,2),(3,4): Sxy=9/2 and Sxx=5, so the least squares slope is 9/10.",
+    "setup": "A := [[1,0],[1,1],[1,2],[1,3]]; b := [1,2,2,4]",
+    "expr": "linearSolve(transpose(A)*A, transpose(A)*b).solution[2]",
+    "exact": "9/10"
+  },
+  {
+    "id": "la27_ls_intercept_variant",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Intercept = ybar - slope*xbar = 9/4-(9/10)(3/2)=9/10.",
+    "setup": "A := [[1,0],[1,1],[1,2],[1,3]]; b := [1,2,2,4]",
+    "expr": "linearSolve(transpose(A)*A, transpose(A)*b).solution[1]",
+    "exact": "9/10"
+  },
+  {
+    "id": "la27_ls_residual_last_variant",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Fitted value at x=3 is 9/10+27/10=18/5, so the last residual is 4-18/5=2/5.",
+    "setup": "A := [[1,0],[1,1],[1,2],[1,3]]; b := [1,2,2,4]",
+    "expr": "b[4]-(A*linearSolve(transpose(A)*A, transpose(A)*b).solution)[4]",
+    "exact": "2/5"
+  },
+  {
+    "id": "la27_ls_residual_norm_sq_variant",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Residuals are 1/10,1/5,-7/10,2/5; squared norm is 1/100+4/100+49/100+16/100=7/10.",
+    "setup": "A := [[1,0],[1,1],[1,2],[1,3]]; b := [1,2,2,4]; xhat := linearSolve(transpose(A)*A, transpose(A)*b).solution",
+    "expr": "dot(b-A*xhat,b-A*xhat)",
+    "exact": "7/10"
+  },
+  {
+    "id": "la27_proj_onto_plane_first",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 14-17: orthogonality, projections, least squares, Gram-Schmidt",
+    "reason": "Projecting [3,0,0] onto the plane x+y+z=0 subtracts ((3)/3)[1,1,1], giving [2,-1,-1]; first component 2.",
+    "setup": "b := [3,0,0]; n := [1,1,1]",
+    "expr": "(b-(dot(b,n)/dot(n,n))*n)[1]",
+    "exact": "2"
+  },
+  {
+    "id": "la27_eigen_triangular_large",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Triangular A has eigenvalues 3 and 2; A[1,0]=[3,0], first component 3.",
+    "setup": "A := [[3,1],[0,2]]",
+    "expr": "(A*[1,0])[1]",
+    "exact": "3"
+  },
+  {
+    "id": "la27_eigen_triangular_small_second",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "A[1,-1]=[2,-2]=2[1,-1], so the second component is -2.",
+    "setup": "A := [[3,1],[0,2]]",
+    "expr": "(A*[1,-1])[2]",
+    "exact": "-2"
+  },
+  {
+    "id": "la27_eigen_trace_variant",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Eigenvalues 3 and 2 sum to the trace 3+2=5.",
+    "setup": "A := [[3,1],[0,2]]",
+    "expr": "A[1,1]+A[2,2]",
+    "exact": "5"
+  },
+  {
+    "id": "la27_eigen_det_variant",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Eigenvalues 3 and 2 multiply to det A=6-0=6.",
+    "setup": "A := [[3,1],[0,2]]",
+    "expr": "A[1,1]*A[2,2]-A[1,2]*A[2,1]",
+    "exact": "6"
+  },
+  {
+    "id": "la27_eigen_power5_second",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "A^5 scales eigenvector [1,-1] by 2^5=32, so the second component is -32.",
+    "setup": "A := [[3,1],[0,2]]",
+    "expr": "(A*A*A*A*A*[1,-1])[2]",
+    "exact": "-32"
+  },
+  {
+    "id": "la27_eigen_5_action_first",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "A[2,1]=[10,5]=5[2,1], so 5 is an eigenvalue and the first component is 10.",
+    "setup": "A := [[4,2],[1,3]]",
+    "expr": "(A*[2,1])[1]",
+    "exact": "10"
+  },
+  {
+    "id": "la27_char_poly_at_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "det(A-5I)=(-1)(-2)-2*1=0, confirming 5 is a root of the characteristic polynomial.",
+    "setup": "A := [[4,2],[1,3]]",
+    "expr": "(A[1,1]-5)*(A[2,2]-5)-A[1,2]*A[2,1]",
+    "exact": "0"
+  },
+  {
+    "id": "la27_cayley_hamilton_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Eigenvalues 5 and 2 give A^2-7A+10I=0; its (1,1) entry is 18-28+10=0.",
+    "setup": "A := [[4,2],[1,3]]",
+    "expr": "(A*A-7*A+10*[[1,0],[0,1]])[1,1]",
+    "exact": "0"
+  },
+  {
+    "id": "la27_symmetric_eigen_large_first",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Symmetric A sends [1,1] to [7,7], so 7 is an eigenvalue and the first component is 7.",
+    "setup": "A := [[5,2],[2,5]]",
+    "expr": "(A*[1,1])[1]",
+    "exact": "7"
+  },
+  {
+    "id": "la27_symmetric_eigen_small_second",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Symmetric A sends [1,-1] to [3,-3], so 3 is an eigenvalue and the second component is -3.",
+    "setup": "A := [[5,2],[2,5]]",
+    "expr": "(A*[1,-1])[2]",
+    "exact": "-3"
+  },
+  {
+    "id": "la27_quadratic_form_variant",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 25-27: symmetric matrices and positive definiteness",
+    "reason": "A[1,2]=[9,12], so x^T A x=9+24=33.",
+    "setup": "A := [[5,2],[2,5]]; x := [1,2]",
+    "expr": "dot(x,A*x)",
+    "exact": "33"
+  },
+  {
+    "id": "la27_positive_definite_det",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 25-27: symmetric matrices and positive definiteness",
+    "reason": "Leading minors are 5 and det=25-4=21, both positive, so A is positive definite; the determinant is 21.",
+    "setup": "A := [[5,2],[2,5]]",
+    "expr": "A[1,1]*A[2,2]-A[1,2]*A[2,1]",
+    "exact": "21"
+  },
+  {
+    "id": "la27_indefinite_quadratic_negative",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lectures 25-27: symmetric matrices and positive definiteness",
+    "reason": "For x=[1,-1], x^T A x=1-4+1=-2, so this symmetric matrix is not positive definite.",
+    "setup": "A := [[1,2],[2,1]]; x := [1,-1]",
+    "expr": "dot(x,A*x)",
+    "exact": "-2"
+  },
+  {
+    "id": "la27_rotation_squared_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "The 90-degree rotation squared is -I, whose (1,1) entry is -1; its eigenvalues are complex with modulus 1.",
+    "setup": "A := [[0,-1],[1,0]]",
+    "expr": "(A*A)[1,1]",
+    "exact": "-1"
+  },
+  {
+    "id": "la27_jordan_nilpotent_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "A-2I=[[0,1],[0,0]] is nilpotent: (A-2I)^2=0, so its (1,2) entry is 0; A is defective with one eigenvector direction.",
+    "setup": "A := [[2,1],[0,2]]",
+    "expr": "((A-2*[[1,0],[0,1]])*(A-2*[[1,0],[0,1]]))[1,2]",
+    "exact": "0"
+  },
+  {
+    "id": "la27_sigma_max_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "A^T A=diag(9,4), so the largest singular value is sqrt(9)=3.",
+    "setup": "A := [[3,0],[0,-2]]",
+    "expr": "sqrt((transpose(A)*A)[1,1])",
+    "exact": "3"
+  },
+  {
+    "id": "la27_frobenius_norm_sq_variant",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Squared Frobenius norm is 1+4+9+16=30, the sum of squared singular values.",
+    "setup": "A := [[1,2],[3,4]]",
+    "expr": "sum(i in 1..2, sum(j in 1..2, A[i,j]^2))",
+    "exact": "30"
+  },
+  {
+    "id": "la27_nuclear_norm_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Singular values of diag(3,-2) are 3 and 2, so the nuclear norm is 5.",
+    "setup": "A := [[3,0],[0,-2]]",
+    "expr": "sqrt((transpose(A)*A)[1,1])+sqrt((transpose(A)*A)[2,2])",
+    "exact": "5"
+  },
+  {
+    "id": "la27_rank_one_sigma",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Rank-one A has one nonzero singular value equal to its Frobenius norm sqrt(4+16+1+4)=5.",
+    "setup": "A := [[2,4],[1,2]]",
+    "expr": "sqrt(sum(i in 1..2, sum(j in 1..2, A[i,j]^2)))",
+    "exact": "5"
+  },
+  {
+    "id": "la27_ata_eigen_action_first",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "A[1,2]=[10,5] and A^T[10,5]=[25,50]=25[1,2], so 25=sigma^2 is an eigenvalue of A^T A; first component 25.",
+    "setup": "A := [[2,4],[1,2]]",
+    "expr": "(transpose(A)*A*[1,2])[1]",
+    "exact": "25"
+  },
+  {
+    "id": "la27_condition_number_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Singular values are 6 and 2, so the condition number is 6/2=3.",
+    "setup": "A := [[6,0],[0,2]]",
+    "expr": "sqrt((transpose(A)*A)[1,1])/sqrt((transpose(A)*A)[2,2])",
+    "exact": "3"
+  },
+  {
+    "id": "la27_pseudoinverse_tall_apply",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "For A=[1,2]^T, the pseudoinverse solution of the least squares problem is (3+8)/(1+4)=11/5.",
+    "setup": "A := [[1],[2]]; b := [3,4]",
+    "expr": "linearSolve(transpose(A)*A, transpose(A)*b).solution[1]",
+    "exact": "11/5"
+  },
+  {
+    "id": "la27_min_norm_solution_first",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Minimum-norm solution of x+2y=5 is [1,2] (parallel to [1,2]); first component 5*1/(1+4)=1.",
+    "expr": "5*1/(1+4)",
+    "exact": "1"
+  },
+  {
+    "id": "la27_markov_steady_first_variant",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Steady state satisfies pi1+pi2=1 and -pi1/2+pi2/4=0, giving pi=[1/3,2/3]; first component 1/3.",
+    "expr": "linearSolve([[1,1],[-1/2,1/4]],[1,0]).solution[1]",
+    "exact": "1/3"
+  },
+  {
+    "id": "la27_markov_second_eigenvalue_variant",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Trace is 1/2+3/4=5/4 and one eigenvalue is 1, so the other eigenvalue is 1/4.",
+    "expr": "(1/2+3/4)-1",
+    "exact": "1/4"
+  },
+  {
+    "id": "la27_markov_one_step_second",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Column 1 of the column-stochastic P is [1/2,1/2], so one step from [1,0] has second component 1/2.",
+    "setup": "P := [[1/2,1/4],[1/2,3/4]]",
+    "expr": "(P*[1,0])[2]",
+    "exact": "1/2"
+  },
+  {
+    "id": "la27_markov_steady_check_first",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "P[1/3,2/3] first component is 1/6+1/6=1/3, confirming the steady state.",
+    "setup": "P := [[1/2,1/4],[1/2,3/4]]",
+    "expr": "(P*[1/3,2/3])[1]",
+    "exact": "1/3"
+  },
+  {
+    "id": "la27_spectral_radius_symmetric_variant",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "A[1,1]=[2,2], so 2 is an eigenvalue; with eigenvalue -2 on [1,-1] the spectral radius is 2 and the first component is 2.",
+    "setup": "A := [[0,2],[2,0]]",
+    "expr": "(A*[1,1])[1]",
+    "exact": "2"
+  },
+  {
+    "id": "la27_gershgorin_bound_variant",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Row Gershgorin radii give discs centered 4 radius 1 and centered 3 radius 2, so every eigenvalue has modulus at most 5; the larger row sum is 4+1=5.",
+    "expr": "4+1",
+    "exact": "5"
+  },
+  {
+    "id": "la27_operator_norm_diagonal_variant",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "The operator 2-norm is the largest singular value sqrt(49)=7 for diag(7,-3).",
+    "setup": "A := [[7,0],[0,-3]]",
+    "expr": "sqrt((transpose(A)*A)[1,1])",
+    "exact": "7"
+  }
+]

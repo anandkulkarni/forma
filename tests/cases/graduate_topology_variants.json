@@ -1,0 +1,604 @@
+[
+  {
+    "id": "gtopo30_morse_index_negative_eigenvalues",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "The Morse index counts negative Hessian eigenvalues; diag(-2,-3,5,7) has two.",
+    "expr": "sum(i in 1..4, if [-2,-3,5,7][i] < 0 then 1 else 0)",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo30_morse_coindex_dim4_index2",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "Coindex is dimension minus index, here 4-2.",
+    "expr": "4-2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo30_morse_hessian_signature_diag",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "For diag(-2,-2,2) the signature is (#positive)-(#negative)=1-2.",
+    "expr": "1-2",
+    "exact": "-1"
+  },
+  {
+    "id": "gtopo30_morse_torus_critical_total",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 6, Morse complex and homology",
+    "reason": "A height function on the upright torus has critical counts c0=1, c1=2, c2=1, totaling four.",
+    "expr": "1+2+1",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_morse_torus_euler_from_counts",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "The alternating sum of torus Morse counts is 1-2+1, the Euler characteristic.",
+    "expr": "1-2+1",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo30_morse_genus3_euler_from_counts",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "A perfect Morse function on a genus-3 surface has counts 1,6,1, so chi=1-6+1.",
+    "expr": "1-6+1",
+    "exact": "-4"
+  },
+  {
+    "id": "gtopo30_morse_weak_inequality_slack_genus2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 6, Morse homology",
+    "reason": "Weak Morse inequality b1<=c1: a genus-2 surface has b1=4, so c1=7 leaves slack 7-4.",
+    "expr": "7-4",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo30_morse_lacunary_cp2_b2",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "CP2 has Morse counts only in even degrees, so the lacunary principle gives b2=c2=1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo30_morse_cp3_critical_total",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "CP3 has one critical point in each even degree 0,2,4,6 and none in odd degrees.",
+    "expr": "sum(i in 1..7, [1,0,1,0,1,0,1][i])",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_handle_cocore_dim_n6_k2",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "A k-handle in an n-manifold has cocore of dimension n-k; for n=6, k=2 this is 4.",
+    "expr": "6-2",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_handle_dual_index_n7_k3",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "Turning a cobordism upside down replaces a k-handle by an (n-k)-handle; 7-3=4.",
+    "expr": "7-3",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_handle_belt_sphere_dim_n5_k2",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "The belt sphere of a k-handle in dimension n is S^(n-k-1); for n=5, k=2 its dimension is 2.",
+    "expr": "5-2-1",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo30_morse_trajectory_moduli_dim_5_2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 6, gradient trajectories",
+    "reason": "Unparametrized gradient trajectories from index 5 to index 2 form a moduli space of dimension 5-2-1.",
+    "expr": "5-2-1",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo30_morse_differential_target_index4",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 6, Morse complex",
+    "reason": "The Morse differential lowers index by one, sending index 4 generators to index 3.",
+    "expr": "4-1",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo30_morse_stable_manifold_dim_n6_ind2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 6, gradient trajectories",
+    "reason": "The stable manifold of an index-2 critical point in a 6-manifold has dimension 6-2.",
+    "expr": "6-2",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_morse_unstable_manifold_dim_ind3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 6, gradient trajectories",
+    "reason": "The unstable manifold of a critical point has dimension equal to its index, here 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo30_morse_intersection_expected_dim_5_3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 6, Morse-Smale transversality",
+    "reason": "W^u(p) meeting W^s(q) transversely has expected dimension ind(p)-ind(q)=5-3.",
+    "expr": "5-3",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo30_arnold_torus_t4_fixed_lower_bound",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 6, Arnold conjecture",
+    "reason": "Arnold's conjecture bounds fixed points below by the sum of Betti numbers; for T4 that sum is 2^4.",
+    "expr": "2^4",
+    "exact": "16"
+  },
+  {
+    "id": "gtopo30_arnold_cp4_fixed_lower_bound",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 6, Arnold conjecture",
+    "reason": "CP4 has one Betti class in each even degree 0 through 8, five in all, giving the Arnold lower bound.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "gtopo30_morse_homology_total_rank_genus4",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 6, Morse homology",
+    "reason": "Morse homology of a genus-4 surface has ranks 1,8,1 in degrees 0,1,2, totaling 10.",
+    "expr": "1+8+1",
+    "exact": "10"
+  },
+  {
+    "id": "gtopo30_lusternik_schnirelmann_cp3_critical_lower",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "Lusternik-Schnirelmann gives at least cat(X)+1 critical points; cat(CP3)=3, so at least four.",
+    "expr": "3+1",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_whitney_embedding_dim_n4",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 21-22, strong Whitney embedding theorem",
+    "reason": "Whitney embeds every smooth 4-manifold in R^(2*4).",
+    "expr": "2*4",
+    "exact": "8"
+  },
+  {
+    "id": "gtopo30_whitney_immersion_dim_n4",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 21-22, Whitney theorems",
+    "reason": "Whitney immerses every smooth 4-manifold in R^(2*4-1).",
+    "expr": "2*4-1",
+    "exact": "7"
+  },
+  {
+    "id": "gtopo30_sard_regular_fiber_dim_7_3",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 18-19, Sard theorem",
+    "reason": "By Sard and the regular value theorem, a regular fiber of a map R7 to R3 has dimension 7-3.",
+    "expr": "7-3",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_transversality_intersection_dim_3_4_6",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965, parametric transversality",
+    "reason": "Transverse submanifolds of dimensions 3 and 4 in a 6-manifold meet in dimension 3+4-6.",
+    "expr": "3+4-6",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo30_derham_harmonic_1forms_genus5",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 15, Hodge decomposition",
+    "reason": "Harmonic 1-forms represent H1; a genus-5 surface has b1=2*5.",
+    "expr": "2*5",
+    "exact": "10"
+  },
+  {
+    "id": "gtopo30_hodge_star_square_n5_k2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 15, Hodge star operator",
+    "reason": "On k-forms in dimension n, star squared is (-1)^(k(n-k)); for n=5, k=2 the exponent is 6.",
+    "expr": "(-1)^(2*3)",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo30_hodge_star_square_n4_k1",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 15, Hodge star operator",
+    "reason": "For n=4, k=1, star squared is (-1)^(1*3).",
+    "expr": "(-1)^(1*3)",
+    "exact": "-1"
+  },
+  {
+    "id": "gtopo30_selfdual_2forms_dim_4d",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 15, Hodge star operator",
+    "reason": "In dimension 4 the six 2-forms split evenly into self-dual and anti-self-dual parts, three each.",
+    "expr": "6/2",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo30_cp2_b2_plus",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 24, intersection pairings",
+    "reason": "The intersection form of CP2 is (1), so b2^+ is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo30_k3_b2_plus",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 24, intersection pairings",
+    "reason": "For K3, b2=22 and signature=-16, so b2^+=(22-16)/2.",
+    "expr": "(22-16)/2",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo30_k3_b2_minus",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 24, intersection pairings",
+    "reason": "For K3, b2^-=(b2-signature)/2=(22+16)/2.",
+    "expr": "(22+16)/2",
+    "exact": "19"
+  },
+  {
+    "id": "gtopo30_k3_h11",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond",
+    "reason": "The K3 Hodge diamond has h20=h02=1 and b2=22, leaving h11=22-1-1.",
+    "expr": "22-1-1",
+    "exact": "20"
+  },
+  {
+    "id": "gtopo30_k3_h20",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond",
+    "reason": "A K3 surface has a one-dimensional space of holomorphic 2-forms, so h20=1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo30_complex_torus_dim2_h11",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond",
+    "reason": "For a complex 2-torus h11 is C(2,1)^2.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_complex_torus_dim3_h21",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond",
+    "reason": "For a complex 3-torus h21=C(3,2)*C(3,1)=3*3.",
+    "expr": "3*3",
+    "exact": "9"
+  },
+  {
+    "id": "gtopo30_hard_lefschetz_power_n3_k1",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 17, hard Lefschetz theorem",
+    "reason": "Hard Lefschetz uses L^(n-k) from H^k to H^(2n-k); for n=3, k=1 the power is 2.",
+    "expr": "3-1",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo30_primitive_cohomology_dim_kahler3_b2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 17, hard Lefschetz theorem",
+    "reason": "On a Kahler 3-fold with b2=15, primitive H2 has dimension b2-b0=15-1.",
+    "expr": "15-1",
+    "exact": "14"
+  },
+  {
+    "id": "gtopo30_symplectic_volume_coefficient_n2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 2, symplectic manifolds",
+    "reason": "The symplectic volume form is omega^n/n!; for n=2 the coefficient is 1/2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gtopo30_lagrangian_dim_ambient8",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 3, Lagrangian submanifolds",
+    "reason": "A Lagrangian submanifold has half the ambient dimension, here 8/2.",
+    "expr": "8/2",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_cotangent_bundle_dim_base5",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 3, cotangent bundle",
+    "reason": "The cotangent bundle of a 5-manifold has dimension 2*5.",
+    "expr": "2*5",
+    "exact": "10"
+  },
+  {
+    "id": "gtopo30_flux_group_rank_t4",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 4, flux homomorphism",
+    "reason": "The flux group is H1 of the manifold; for T4 this has rank 4.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_derham_period_integral_circle",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 1, de Rham cohomology",
+    "reason": "The period of d(theta) over the circle is the integral from 0 to 2*pi, namely 2*pi; tolerance covers 15-decimal rounding.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(1, x, 0, 2*pi), digits: 16)",
+    "approx": 6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "gtopo30_kahler_form_total_degree",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 13, Kahler manifolds",
+    "reason": "A Kahler form has type (1,1), hence total degree 1+1.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo30_dolbeault_h01_genus4_curve",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 12, Dolbeault cohomology",
+    "reason": "For a genus-g curve h01=g; here g=4.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_intersection_signature_diag_1_1_minus1",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 24, intersection pairings",
+    "reason": "The form diag(1,1,-1) has two positive and one negative eigenvalue, signature 2-1.",
+    "expr": "2-1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo30_donaldson_negative_definite_rank5_signature",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 24, intersection pairings",
+    "reason": "A negative definite form of rank 5, diagonalizable by Donaldson in the smooth case, has signature -5.",
+    "expr": "-5",
+    "exact": "-5"
+  },
+  {
+    "id": "gtopo30_rochlin_k3_signature_quotient",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 24, spin structures",
+    "reason": "Rochlin's theorem makes the signature of a smooth spin 4-manifold divisible by 16; for K3, -16/16.",
+    "expr": "-16/16",
+    "exact": "-1"
+  },
+  {
+    "id": "gtopo30_adjunction_genus_degree5_cp2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 13, complex projective space",
+    "reason": "A smooth degree-d curve in CP2 has genus (d-1)(d-2)/2; for d=5 this is 4*3/2.",
+    "expr": "4*3/2",
+    "exact": "6"
+  },
+  {
+    "id": "gtopo30_seiberg_witten_dimension_example",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lectures 25-26, Seiberg-Witten equations",
+    "reason": "The expected dimension (c1^2-2*chi-3*sigma)/4 with c1^2=16, chi=12, sigma=-8 is (16-24+24)/4.",
+    "expr": "(16-2*12-3*(-8))/4",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_gysin_euler_class_degree_rank5",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 26, Gysin sequence",
+    "reason": "In the Gysin sequence of a rank-5 oriented bundle the Euler class has degree 5.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "gtopo30_thom_isomorphism_target_degree_r4_k3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 35, Thom class",
+    "reason": "The Thom isomorphism for a rank-4 bundle shifts cohomology degree by 4, sending degree 3 to 7.",
+    "expr": "3+4",
+    "exact": "7"
+  },
+  {
+    "id": "gtopo30_leray_hirsch_total_dim_cp2_s2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 33, Leray-Hirsch theorem",
+    "reason": "With fiber CP2 contributing three classes and base S2 two, Leray-Hirsch gives total dimension 3*2.",
+    "expr": "3*2",
+    "exact": "6"
+  },
+  {
+    "id": "gtopo30_serre_e2_total_dim_t2_over_s2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 24, Serre spectral sequence",
+    "reason": "For fiber T2 over base S2, E2 has total dimension (1+1)*(1+2+1).",
+    "expr": "(1+1)*(1+2+1)",
+    "exact": "8"
+  },
+  {
+    "id": "gtopo30_serre_differential_total_degree_shift",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 24, Serre spectral sequence",
+    "reason": "Spectral sequence differentials raise total degree by one, sending total degree 5 to 6.",
+    "expr": "5+1",
+    "exact": "6"
+  },
+  {
+    "id": "gtopo30_transgression_target_degree_fiber4",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 26, transgression",
+    "reason": "A fiber class of degree 4 transgresses to a base class of degree 5.",
+    "expr": "4+1",
+    "exact": "5"
+  },
+  {
+    "id": "gtopo30_obstruction_group_degree_k3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906, basic homotopy theory and obstruction theory",
+    "reason": "The obstruction to extending over (k+1)-cells lies in H^(k+1); for k=3 the degree is 4.",
+    "expr": "3+1",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_classifying_pi5_bsu3_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906, classifying spaces",
+    "reason": "pi5(BSU(3)) is pi4(SU(3)), which vanishes, so its rank is 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo30_classifying_pi6_bsu3_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906, classifying spaces",
+    "reason": "pi6(BSU(3)) is pi5(SU(3))=Z, of rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo30_bu2_h10_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n))",
+    "reason": "Monomials c1^a c2^b with 2a+4b=10 are c1^5, c1^3 c2, c1 c2^2: three in all.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo30_bu3_h6_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n))",
+    "reason": "Degree-6 monomials in c1,c2,c3 are c1^3, c1 c2, and c3: three in all.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo30_bo_h5_mod2_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 33, Stiefel-Whitney classes",
+    "reason": "H*(BO;F2) is polynomial on the w_i, so degree 5 has one monomial per partition of 5, seven in all.",
+    "expr": "7",
+    "exact": "7"
+  },
+  {
+    "id": "gtopo30_bso_h4_mod2_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 33, Stiefel-Whitney classes",
+    "reason": "With w1=0, degree-4 monomials for BSO are w4 and w2^2: two in all.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo30_steenrod_sq5_on_degree3_vanishes",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 37, Steenrod operations",
+    "reason": "Instability says Sq^i vanishes on classes of degree less than i; here 5 exceeds 3.",
+    "expr": "5 > 3",
+    "boolean": true
+  },
+  {
+    "id": "gtopo30_adem_sq2_sq4_sq6_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 37, Steenrod operations",
+    "reason": "The Adem relation gives Sq2 Sq4 a Sq6 coefficient of binomial(3,2)=3, which is 1 mod 2.",
+    "expr": "3-2*1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo30_adem_sq4_sq4_sq7sq1_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 37, Steenrod operations",
+    "reason": "In Sq4 Sq4 the Sq7 Sq1 coefficient is binomial(2,2)=1 mod 2.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo30_cartan_sq2_term_count",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 37, Steenrod operations",
+    "reason": "The Cartan formula for Sq2 of a product sums over i=0,1,2, giving three terms.",
+    "expr": "sum(i in 0..2, 1)",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo30_steenrod_top_square_degree_n3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 37, Steenrod operations",
+    "reason": "Sq3 on a degree-3 class is its cup square, of degree 3+3.",
+    "expr": "3+3",
+    "exact": "6"
+  },
+  {
+    "id": "gtopo30_freudenthal_stable_max_k_n7",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal suspension",
+    "reason": "Suspension is stable for k<n-1; for n=7 the largest stable k is 5.",
+    "expr": "7-2",
+    "exact": "5"
+  },
+  {
+    "id": "gtopo30_postnikov_k_invariant_degree_stage3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906, basic homotopy theory",
+    "reason": "The k-invariant at Postnikov stage n lies in cohomology of degree n+1; for n=3 this is 4.",
+    "expr": "3+1",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_kz2_1_h5_mod2_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 37, Steenrod operations",
+    "reason": "H*(K(Z/2,1);F2) is polynomial on a degree-1 class, so degree 5 is one-dimensional.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo30_kz2_2_h5_mod2_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 37, Steenrod operations",
+    "reason": "H5 of K(Z/2,2) mod 2 has basis given by the product of the degree-2 and degree-3 generators and the degree-5 generator.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo30_loop_s4_h6_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 24, Serre spectral sequence",
+    "reason": "H*(Omega S4) is polynomial on a degree-3 class rationally, so degree 6 is spanned by its square.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo30_pure_braid_abelianization_rank_n4",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906, basic homotopy theory",
+    "reason": "The pure braid group on 4 strands abelianizes to Z^C(4,2), of rank 4*3/2.",
+    "expr": "4*3/2",
+    "exact": "6"
+  },
+  {
+    "id": "gtopo30_surface_bundle_euler_genus2_genus3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 24, Serre spectral sequence",
+    "reason": "Euler characteristic multiplies in a fiber bundle: chi of genus-2 base times genus-3 fiber is (-2)*(-4).",
+    "expr": "(-2)*(-4)",
+    "exact": "8"
+  }
+]

@@ -1,0 +1,616 @@
+[
+  {
+    "id": "gphys3_legendre_momentum",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 15, Legendre transformation",
+    "reason": "For L=3v^2/2 the conjugate momentum is p=dL/dv=3v, which is 12 at v=4.",
+    "setup": "symbol v: Real",
+    "expr": "subst(diff(3*v^2/2, v), v=4)",
+    "exact": "12"
+  },
+  {
+    "id": "gphys3_hamiltonian_value",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 14, Hamilton's equations",
+    "reason": "With m=2, p=6 and potential q^2 (q=3), H=p^2/(2m)+q^2=9+9=18.",
+    "expr": "6^2/(2*2)+3^2",
+    "exact": "18"
+  },
+  {
+    "id": "gphys3_poisson_bracket_q2_p",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 16, Poisson brackets",
+    "reason": "{q^2,p}=2q{q,p}=2q, evaluated at q=3.",
+    "setup": "symbol q: Real",
+    "expr": "subst(diff(q^2, q), q=3)",
+    "exact": "6"
+  },
+  {
+    "id": "gphys3_poisson_bracket_q_p2",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 16, Poisson brackets",
+    "reason": "{q,p^2}=2p{q,p}=2p, evaluated at p=5.",
+    "setup": "symbol p: Real",
+    "expr": "subst(diff(p^2, p), p=5)",
+    "exact": "10"
+  },
+  {
+    "id": "gphys3_canonical_rotation_jacobian",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 28, symplectic conditions",
+    "reason": "A phase-space rotation has Jacobian determinant cos^2+sin^2=1, here at angle pi/6.",
+    "expr": "simplify(cos(pi/6)^2+sin(pi/6)^2)",
+    "exact": "1"
+  },
+  {
+    "id": "gphys3_generating_function_coordinate",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 29, mixed-variable generating functions",
+    "reason": "For F2(q,P)=qP+q^2/2, the new coordinate is Q=dF2/dP=q, which is 7 at q=7.",
+    "setup": "symbol q: Real, P: Real",
+    "expr": "subst(diff(q*P+q^2/2, P), q=7)",
+    "exact": "7"
+  },
+  {
+    "id": "gphys3_oscillator_action_variable",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 31, Hamilton-Jacobi/action-angle",
+    "reason": "The action is the phase-orbit area over 2pi: J=(pi*a*pmax)/(2pi)=a*pmax/2=2*6/2=6.",
+    "expr": "2*6/2",
+    "exact": "6"
+  },
+  {
+    "id": "gphys3_action_angle_frequency",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 31, Hamilton-Jacobi/action-angle",
+    "reason": "For H=3J^2/2 the angle frequency is dH/dJ=3J, which is 6 at J=2.",
+    "setup": "symbol J: Real",
+    "expr": "subst(diff(3*J^2/2, J), J=2)",
+    "exact": "6"
+  },
+  {
+    "id": "gphys3_normal_mode_inphase_frequency",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 11, free rigid body/normal modes context; coupled oscillators",
+    "reason": "The in-phase mode of two equal masses (m=2) on springs k=8 has omega=sqrt(k/m)=2.",
+    "expr": "sqrt(8/2)",
+    "exact": "2"
+  },
+  {
+    "id": "gphys3_normal_mode_frequency_ratio",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 23, linear stability",
+    "reason": "The out-of-phase to in-phase frequency ratio for the symmetric coupled oscillator is sqrt(3). Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(3), digits: 16)",
+    "approx": 1.7320508075688772,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys3_euler_equation_omega1_dot",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 11, motion of a free rigid body",
+    "reason": "Torque-free Euler equation: omega1dot=((I2-I3)/I1)omega2 omega3 with I=(2,3,4), omega=(1,2,3) gives -3.",
+    "expr": "(3-4)/2*2*3",
+    "exact": "-3"
+  },
+  {
+    "id": "gphys3_euler_equation_omega2_dot",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 11, motion of a free rigid body",
+    "reason": "Torque-free Euler equation: omega2dot=((I3-I1)/I2)omega3 omega1 with I=(2,3,4), omega=(1,2,3) gives 2.",
+    "expr": "(4-2)/3*3*1",
+    "exact": "2"
+  },
+  {
+    "id": "gphys3_euler_equation_omega3_dot",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 11, motion of a free rigid body",
+    "reason": "Torque-free Euler equation: omega3dot=((I1-I2)/I3)omega1 omega2 with I=(2,3,4), omega=(1,2,3) gives -1/2.",
+    "expr": "(2-3)/4*1*2",
+    "exact": "-1/2"
+  },
+  {
+    "id": "gphys3_rigid_body_rotational_ke",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 9, moments of inertia",
+    "reason": "T=(1/2)sum I_i omega_i^2=(1/2)(2+12+36)=25 for I=(2,3,4), omega=(1,2,3).",
+    "expr": "(2*1^2+3*2^2+4*3^2)/2",
+    "exact": "25"
+  },
+  {
+    "id": "gphys3_rigid_body_angular_momentum_sq",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 9, moments of inertia",
+    "reason": "L^2=sum (I_i omega_i)^2=2^2+6^2+12^2=184 for I=(2,3,4), omega=(1,2,3).",
+    "expr": "(2*1)^2+(3*2)^2+(4*3)^2",
+    "exact": "184"
+  },
+  {
+    "id": "gphys3_symmetric_top_free_precession",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 12, axisymmetric top",
+    "reason": "Body-frame free-precession rate ((I3-I1)/I1)omega3 with I1=2, I3=4, omega3=3 equals 3.",
+    "expr": "(4-2)/2*3",
+    "exact": "3"
+  },
+  {
+    "id": "gphys3_solid_sphere_moment_of_inertia",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 9, moments of inertia",
+    "reason": "A uniform solid sphere has I=(2/5)MR^2; M=5, R=2 gives 8.",
+    "expr": "2/5*5*2^2",
+    "exact": "8"
+  },
+  {
+    "id": "gphys3_inertia_tensor_offdiagonal",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 9, moments of inertia",
+    "reason": "Ixy=-sum m x y for unit masses at (1,1,0) and (-1,-1,0) equals -2.",
+    "expr": "-(1*1*1+1*(-1)*(-1))",
+    "exact": "-2"
+  },
+  {
+    "id": "gphys3_kepler_circular_orbit_radius",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 8, conserved quantities/central force",
+    "reason": "For V=-k/r the circular radius is r=L^2/(mk); L=6, m=2, k=9 gives 2.",
+    "expr": "6^2/(2*9)",
+    "exact": "2"
+  },
+  {
+    "id": "gphys3_effective_potential_minimum",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 8, conserved quantities/central force",
+    "reason": "Veff=L^2/(2mr^2)-k/r at L=6, m=2, k=9, r=2 is 36/16-9/2=-9/4.",
+    "expr": "6^2/(2*2*2^2)-9/2",
+    "exact": "-9/4"
+  },
+  {
+    "id": "gphys3_rutherford_tan_half_angle",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 8, conserved quantities/scattering",
+    "reason": "Rutherford scattering obeys tan(theta/2)=a/(2b) with a=k/(mv^2); a=2, b=2 gives 1/2.",
+    "expr": "2/(2*2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys3_kepler_virial_kinetic_energy",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 8, conserved quantities",
+    "reason": "For a bound Kepler orbit E=-<T>; E=-3 gives mean kinetic energy 3.",
+    "expr": "-(-3)",
+    "exact": "3"
+  },
+  {
+    "id": "gphys3_double_pendulum_frequency_ratio",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 23, linear stability",
+    "reason": "Equal double-pendulum frequencies are proportional to sqrt(2-sqrt(2)) and sqrt(2+sqrt(2)); their ratio simplifies to 1+sqrt(2), so the residual is zero.",
+    "expr": "simplify(sqrt((2+sqrt(2))/(2-sqrt(2)))-(1+sqrt(2)))",
+    "exact": "0"
+  },
+  {
+    "id": "gphys3_hamilton_jacobi_momentum",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 31, Hamilton-Jacobi equation",
+    "reason": "For principal function S=5x-25t/4 (free particle, m=2), p=dS/dx=5.",
+    "setup": "symbol x: Real, t: Real",
+    "expr": "diff(5*x-25*t/4, x)",
+    "exact": "5"
+  },
+  {
+    "id": "gphys3_liouville_shear_jacobian",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics (graduate), Session 20, Liouville theorem",
+    "reason": "The shear Q=q+2p, P=p has Jacobian matrix [[1,2],[0,1]] with determinant 1, preserving phase volume.",
+    "expr": "1*1-2*0",
+    "exact": "1"
+  },
+  {
+    "id": "gphys3_dipole_potential_on_axis",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: electrostatics/multipoles",
+    "reason": "In units 4pi epsilon0=1, Phi=p cos(theta)/r^2; p=6, r=3, theta=0 gives 2/3.",
+    "expr": "6/3^2",
+    "exact": "2/3"
+  },
+  {
+    "id": "gphys3_dipole_field_on_axis",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: electrostatics/multipoles",
+    "reason": "In units 4pi epsilon0=1, the axial dipole field is 2p/r^3; p=6, r=3 gives 4/9.",
+    "expr": "2*6/3^3",
+    "exact": "4/9"
+  },
+  {
+    "id": "gphys3_quadrupole_potential_on_axis",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: electrostatics/multipoles",
+    "reason": "Phi=Q(3cos^2(theta)-1)/(2r^3) on axis with Q=12, r=2 gives 12*2/16=3/2 (units 4pi epsilon0=1).",
+    "expr": "12*2/(2*2^3)",
+    "exact": "3/2"
+  },
+  {
+    "id": "gphys3_image_charge_force",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: electrostatics/boundary value problems",
+    "reason": "A charge q=2 at distance d=1 from a grounded plane feels its image at 2d: F=-q^2/(2d)^2=-1 (units 4pi epsilon0=1).",
+    "expr": "-2^2/(2*1)^2",
+    "exact": "-1"
+  },
+  {
+    "id": "gphys3_dielectric_sphere_internal_field",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: electric properties of matter",
+    "reason": "Inside a dielectric sphere E_in=3E0/(epsilon+2); epsilon=4, E0=6 gives 3.",
+    "expr": "3*6/(4+2)",
+    "exact": "3"
+  },
+  {
+    "id": "gphys3_dielectric_sphere_dipole_moment",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: electric properties of matter",
+    "reason": "Induced dipole p=((epsilon-1)/(epsilon+2))a^3 E0; epsilon=4, a=1, E0=6 gives 3 (units 4pi epsilon0=1).",
+    "expr": "(4-1)/(4+2)*1^3*6",
+    "exact": "3"
+  },
+  {
+    "id": "gphys3_magnetic_dipole_field_on_axis",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: magnetostatics",
+    "reason": "In units mu0/(4pi)=1, the axial field is 2mu/r^3; mu=8, r=2 gives 2.",
+    "expr": "2*8/2^3",
+    "exact": "2"
+  },
+  {
+    "id": "gphys3_larmor_radiation_power",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: radiation of electromagnetic waves",
+    "reason": "Larmor P=2q^2a^2/(3c^3) with q=3, a=2, c=1 gives 24 (Gaussian-style scaled units).",
+    "expr": "2*3^2*2^2/3",
+    "exact": "24"
+  },
+  {
+    "id": "gphys3_dipole_radiation_power",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: radiation of electromagnetic waves",
+    "reason": "Dipole power P=2|pddot|^2/(3c^3) with pddot=3, c=1 gives 6 (scaled units).",
+    "expr": "2*3^2/3",
+    "exact": "6"
+  },
+  {
+    "id": "gphys3_dipole_angular_distribution_integral",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: radiation of electromagnetic waves",
+    "reason": "Integrating sin^2(theta) over solid angle gives 8pi/3, so the residual against that value is zero.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate(sin(t)^3, t, 0, pi)*2*pi-8*pi/3)",
+    "exact": "0"
+  },
+  {
+    "id": "gphys3_thomson_cross_section_ratio",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: scattering/radiation",
+    "reason": "The Thomson cross section (8pi/3)r_e^2 divided by pi r_e^2 is 8/3, so the residual is zero.",
+    "expr": "simplify((8*pi/3)/pi-8/3)",
+    "exact": "0"
+  },
+  {
+    "id": "gphys3_fresnel_reflection_amplitude_normal",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: propagation of electromagnetic waves",
+    "reason": "Normal-incidence amplitude reflection r=(n1-n2)/(n1+n2); n1=1, n2=3 gives -1/2.",
+    "expr": "(1-3)/(1+3)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "gphys3_fresnel_power_transmission_normal",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: propagation of electromagnetic waves",
+    "reason": "Power transmission T=(n2/n1)|t|^2 with t=2n1/(n1+n2)=1/2, n1=1, n2=3 gives 3/4.",
+    "expr": "3*(1/2)^2",
+    "exact": "3/4"
+  },
+  {
+    "id": "gphys3_brewster_tan_angle",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: propagation of electromagnetic waves",
+    "reason": "Brewster's law tan(theta_B)=n2/n1; n2=3, n1=2 gives 3/2.",
+    "expr": "3/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "gphys3_skin_depth_frequency_scaling",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: electromagnetic waves in conductors",
+    "reason": "Skin depth scales as omega^(-1/2), so quadrupling frequency multiplies it by sqrt(1/4)=1/2.",
+    "expr": "sqrt(1/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys3_plasma_frequency_scaled",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: electromagnetic waves in plasma",
+    "reason": "omega_p=sqrt(n e^2/(epsilon0 m)); scaled n=9, e=2, epsilon0 m=1 gives sqrt(36)=6.",
+    "expr": "sqrt(9*2^2)",
+    "exact": "6"
+  },
+  {
+    "id": "gphys3_waveguide_te10_cutoff",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: wave guides",
+    "reason": "TE10 cutoff omega_c=c pi/a with c=1, a=2 is pi/2. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(pi/2, digits: 16)",
+    "approx": 1.5707963267948966,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys3_waveguide_group_velocity",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: wave guides",
+    "reason": "v_g=c sqrt(1-(omega_c/omega)^2); c=1 and omega_c/omega=3/5 gives 4/5.",
+    "expr": "sqrt(1-(3/5)^2)",
+    "exact": "4/5"
+  },
+  {
+    "id": "gphys3_rectangular_cavity_resonance",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: wave guides/cavities",
+    "reason": "The (1,1) cavity mode with c=1, a=b=1 has omega=pi sqrt(2). Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(pi*sqrt(2), digits: 16)",
+    "approx": 4.442882938158366,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys3_poynting_vector_magnitude",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: conservation laws",
+    "reason": "In units epsilon0=mu0=c=1, |S|=|E x B|=EB for perpendicular fields E=3, B=4, giving 12.",
+    "expr": "3*4",
+    "exact": "12"
+  },
+  {
+    "id": "gphys3_radiation_pressure_absorber",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: conservation laws",
+    "reason": "A perfect absorber feels pressure S/c; S=12, c=3 gives 4.",
+    "expr": "12/3",
+    "exact": "4"
+  },
+  {
+    "id": "gphys3_cherenkov_cos_angle",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: charge moving in a dielectric",
+    "reason": "cos(theta)=1/(n beta); n=2, beta=3/4 gives 2/3.",
+    "expr": "1/(2*3/4)",
+    "exact": "2/3"
+  },
+  {
+    "id": "gphys3_lienard_power_parallel",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: radiation of relativistic particles",
+    "reason": "For parallel acceleration P=(2q^2/(3c^3))gamma^6 a^2; with prefactor 2, gamma=sqrt(2), a=1/2 this is 2*8/4=4.",
+    "expr": "simplify(2*(sqrt(2))^6*(1/2)^2)",
+    "exact": "4"
+  },
+  {
+    "id": "gphys3_lorenz_gauge_condition_value",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: Maxwell equations/potentials",
+    "reason": "The Lorenz condition (1/c)dphi/dt+div A with terms 2 and -2 sums to zero.",
+    "expr": "2+(-2)",
+    "exact": "0"
+  },
+  {
+    "id": "gphys3_field_transformation_e_perp",
+    "source": "https://ocw.mit.edu/courses/8-311-electromagnetic-theory-spring-2004/resources/lecture-notes/",
+    "reference": "MIT 8.311 Electromagnetic Theory (graduate), lecture notes: Lorentz transformations of fields",
+    "reason": "E'_y=gamma(E_y-beta B_z); gamma=5/4, beta=3/5, E_y=4, B_z=5 gives (5/4)(4-3)=5/4.",
+    "expr": "5/4*(4-3/5*5)",
+    "exact": "5/4"
+  },
+  {
+    "id": "gphys3_j32_total_angular_momentum_sq",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec19.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 19, eq. 19.31ff",
+    "reason": "J^2 eigenvalue j(j+1) hbar^2 with hbar=1, j=3/2 gives 15/4.",
+    "expr": "3/2*5/2",
+    "exact": "15/4"
+  },
+  {
+    "id": "gphys3_ladder_jplus_coefficient",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec19.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 19, ladder operators eq. 19.33",
+    "reason": "J+ coefficient sqrt(j(j+1)-m(m+1)) for j=2, m=0 is sqrt(6) (hbar=1). Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(6), digits: 16)",
+    "approx": 2.449489742783178,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys3_ladder_jminus_coefficient",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec19.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 19, ladder operators eq. 19.33",
+    "reason": "J- coefficient sqrt(j(j+1)-m(m-1)) for j=3, m=2 is sqrt(10) (hbar=1). Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(10), digits: 16)",
+    "approx": 3.162277660168379,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys3_angular_momentum_addition_dimension",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec21.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 21, addition of angular momentum",
+    "reason": "Combining j1=1 and j2=1/2 gives (2j1+1)(2j2+1)=3*2=6 states.",
+    "expr": "(2*1+1)*(2*(1/2)+1)",
+    "exact": "6"
+  },
+  {
+    "id": "gphys3_triplet_m0_cg_coefficient_sq",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec21.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 21, Clebsch-Gordon coefficients",
+    "reason": "The triplet m=0 state has CG coefficients 1/sqrt(2), whose square is 1/2.",
+    "expr": "simplify((1/sqrt(2))^2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys3_singlet_spin_dot_product",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec21.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 21, addition of angular momentum",
+    "reason": "S1.S2=(S^2-S1^2-S2^2)/2; singlet S=0 gives (0-3/4-3/4)/2=-3/4 (hbar=1).",
+    "expr": "(0-3/4-3/4)/2",
+    "exact": "-3/4"
+  },
+  {
+    "id": "gphys3_triplet_spin_dot_product",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec21.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 21, addition of angular momentum",
+    "reason": "S1.S2=(S^2-S1^2-S2^2)/2; triplet S=1 gives (2-3/4-3/4)/2=1/4 (hbar=1).",
+    "expr": "(2-3/4-3/4)/2",
+    "exact": "1/4"
+  },
+  {
+    "id": "gphys3_parity_eigenvalue_l3",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec21.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 21, discrete symmetries/parity",
+    "reason": "Orbital parity is (-1)^l; l=3 gives -1.",
+    "expr": "(-1)^3",
+    "exact": "-1"
+  },
+  {
+    "id": "gphys3_time_reversal_squared_spin_half",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec21.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 21, discrete symmetries",
+    "reason": "T^2=(-1)^(2j); for j=1/2 this is -1, equal to cos(pi).",
+    "expr": "cos(pi)",
+    "exact": "-1"
+  },
+  {
+    "id": "gphys3_spinor_rotation_2pi_sign",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec19.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 19, rotations/SO(3) vs SU(2)",
+    "reason": "A 2pi rotation multiplies a spinor by exp(-i pi)=-1, so cos(pi)+1=0.",
+    "expr": "simplify(cos(pi)+1)",
+    "exact": "0"
+  },
+  {
+    "id": "gphys3_wigner_d_half_matrix_element",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec19.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 19, rotations",
+    "reason": "d^(1/2)_{1/2,1/2}(theta)=cos(theta/2); theta=2pi/3 gives cos(pi/3)=1/2.",
+    "expr": "cos(pi/3)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys3_perturbation_first_order_oscillator",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec24.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 24, eq. 24.11",
+    "reason": "First-order shift lambda<x^2> for the oscillator ground state: lambda=4, <x^2>=1/(2 m omega)=1/4 (m=1, omega=2), giving 1.",
+    "expr": "4/(2*1*2)",
+    "exact": "1"
+  },
+  {
+    "id": "gphys3_perturbation_second_order_two_level",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec24.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 24, second-order shift",
+    "reason": "Second-order shift |V12|^2/(E1-E2) with V12=2 and E1-E2=-4 equals -1.",
+    "expr": "2^2/(-4)",
+    "exact": "-1"
+  },
+  {
+    "id": "gphys3_degenerate_perturbation_splitting",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec24.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 24, degenerate perturbation theory",
+    "reason": "A degenerate pair coupled by v=3 splits into eigenvalues +3 and -3, a splitting of 6.",
+    "expr": "3-(-3)",
+    "exact": "6"
+  },
+  {
+    "id": "gphys3_hellmann_feynman_derivative",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec24.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 24, perturbation theory",
+    "reason": "Hellmann-Feynman: dE/dlambda for E=lambda^2/2+3lambda at lambda=2 is lambda+3=5.",
+    "setup": "symbol lam: Real",
+    "expr": "subst(diff(lam^2/2+3*lam, lam), lam=2)",
+    "exact": "5"
+  },
+  {
+    "id": "gphys3_variational_helium_effective_z",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec24.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 24, variational/perturbation examples",
+    "reason": "The variational helium ground state optimizes the screened charge at Z*=27/16.",
+    "expr": "27/16",
+    "exact": "27/16"
+  },
+  {
+    "id": "gphys3_spin_orbit_expectation_j32",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec19.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 19, angular momentum eigensystem",
+    "reason": "<L.S>=[j(j+1)-l(l+1)-s(s+1)]/2 hbar^2; l=1, s=1/2, j=3/2, hbar=1 gives 1/2.",
+    "expr": "(3/2*5/2-1*2-1/2*3/2)/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys3_lande_g_factor_p32",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec19.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 19, angular momentum",
+    "reason": "Lande g=1+[j(j+1)+s(s+1)-l(l+1)]/[2j(j+1)] for l=1, s=1/2, j=3/2 equals 4/3.",
+    "expr": "1+(3/2*5/2+1/2*3/2-1*2)/(2*3/2*5/2)",
+    "exact": "4/3"
+  },
+  {
+    "id": "gphys3_zeeman_splitting_scaled",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec24.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 24, spin in a magnetic field",
+    "reason": "Zeeman splitting g mu_B B Delta m with g=2, mu_B B=3 (scaled), Delta m=1 gives 6.",
+    "expr": "2*3*1",
+    "exact": "6"
+  },
+  {
+    "id": "gphys3_identical_boson_state_dimension",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec21.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 21, symmetry/identical particles context",
+    "reason": "Two bosons in d=3 one-particle states span d(d+1)/2=6 symmetric states.",
+    "expr": "3*4/2",
+    "exact": "6"
+  },
+  {
+    "id": "gphys3_identical_fermion_state_dimension",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec21.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 21, symmetry/identical particles context",
+    "reason": "Two fermions in d=3 one-particle states span d(d-1)/2=3 antisymmetric states.",
+    "expr": "3*2/2",
+    "exact": "3"
+  },
+  {
+    "id": "gphys3_exchange_energy_splitting",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec21.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 21, symmetry/identical particles context",
+    "reason": "Singlet/triplet spatial energies J+K and J-K differ (triplet minus singlet) by -2K; K=2 gives -4.",
+    "expr": "-2*2",
+    "exact": "-4"
+  },
+  {
+    "id": "gphys3_berry_phase_spin_half",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec19.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 19, rotations/geometric phase",
+    "reason": "A spin-1/2 Berry phase is -Omega/2; solid angle Omega=pi gives -pi/2. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(-pi/2, digits: 16)",
+    "approx": -1.5707963267948966,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys3_electric_dipole_parity_selection",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec21.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 21, discrete symmetries/parity",
+    "reason": "E1 transitions require l+l' odd; l=0, l'=1 gives an odd sum, so the parity selection rule is satisfied.",
+    "expr": "(0+1) != 2*floor((0+1)/2)",
+    "boolean": true
+  },
+  {
+    "id": "gphys3_wigner_eckart_cg_ratio",
+    "source": "https://old.ocw.mit.edu/courses/physics/8-321-quantum-theory-i-fall-2017/lecture-notes/MIT8_321F17_lec21.pdf",
+    "reference": "MIT 8.321 Quantum Theory I (graduate), Lecture 21, Clebsch-Gordon coefficients",
+    "reason": "CG coefficients <1 1;1 -1|0 0>=1/sqrt(3) and <1 0;1 0|0 0>=-1/sqrt(3) have ratio -1.",
+    "expr": "simplify((1/sqrt(3))/(-1/sqrt(3)))",
+    "exact": "-1"
+  }
+]

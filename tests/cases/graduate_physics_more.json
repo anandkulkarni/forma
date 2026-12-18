@@ -1,0 +1,616 @@
+[
+  {
+    "id": "gphys2_kg_dispersion_energy",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Natural units: E=sqrt(p^2+m^2)=sqrt(3^2+4^2)=5.",
+    "expr": "sqrt(3^2+4^2)",
+    "exact": "5"
+  },
+  {
+    "id": "gphys2_kg_group_velocity",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Group velocity p/E with p=3 and E=5 is 3/5 (c=1).",
+    "expr": "3/5",
+    "exact": "3/5"
+  },
+  {
+    "id": "gphys2_kg_phase_velocity",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Phase velocity E/p with E=5 and p=3 is 5/3 (c=1).",
+    "expr": "5/3",
+    "exact": "5/3"
+  },
+  {
+    "id": "gphys2_compton_wavelength_scaled",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Reduced Compton wavelength hbar/(mc); scaled hbar=c=1 and m=2 give 1/2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys2_yukawa_potential_value",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Yukawa factor exp(-mr)/r with mr=ln2 and r=1 equals 1/2.",
+    "expr": "exp(-log(2))/1",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys2_scalar_propagator_denominator",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Scalar propagator magnitude 1/(p^2-m^2) with p^2=25 and m^2=9 is 1/16, omitting the conventional i factor.",
+    "expr": "1/(25-9)",
+    "exact": "1/16"
+  },
+  {
+    "id": "gphys2_mode_zero_point_energy",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "One field mode has zero-point energy hbar*omega/2; scaled hbar=1 and omega=6 give 3.",
+    "expr": "6/2",
+    "exact": "3"
+  },
+  {
+    "id": "gphys2_creation_operator_norm",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "a-dagger acting on |n> has norm sqrt(n+1); n=8 gives 3.",
+    "expr": "sqrt(8+1)",
+    "exact": "3"
+  },
+  {
+    "id": "gphys2_annihilation_operator_norm",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "a acting on |n> has norm sqrt(n); n=9 gives 3.",
+    "expr": "sqrt(9)",
+    "exact": "3"
+  },
+  {
+    "id": "gphys2_coherent_mean_photons",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Coherent state mean occupation is |alpha|^2; alpha=2 gives 4.",
+    "expr": "2^2",
+    "exact": "4"
+  },
+  {
+    "id": "gphys2_coherent_vacuum_probability",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Poisson occupation law gives P(0)=exp(-|alpha|^2)=exp(-4) for alpha=2. Rounded to 15 decimals; stated atol covers rounding.",
+    "expr": "numeric(exp(-4), digits: 16)",
+    "approx": 0.018315638888734,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys2_wick_four_fields",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Four free fields have 3 complete pairings in Wick's theorem.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gphys2_wick_six_fields",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Six free fields have 5*3*1=15 complete pairings.",
+    "expr": "5*3*1",
+    "exact": "15"
+  },
+  {
+    "id": "gphys2_phi4_symmetry_factor",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "The phi^4 vertex combinatoric factor is 4!=24 before dividing by the coupling convention.",
+    "expr": "4*3*2*1",
+    "exact": "24"
+  },
+  {
+    "id": "gphys2_scalar_dimension_d4",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Canonical scalar dimension (d-2)/2 at d=4 is 1.",
+    "expr": "(4-2)/2",
+    "exact": "1"
+  },
+  {
+    "id": "gphys2_scalar_dimension_d3",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Canonical scalar dimension (d-2)/2 at d=3 is 1/2.",
+    "expr": "(3-2)/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys2_phi4_coupling_dimension_d3",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Phi^4 coupling mass dimension 4-d equals 1 in d=3, so the interaction is relevant.",
+    "expr": "4-3",
+    "exact": "1"
+  },
+  {
+    "id": "gphys2_yukawa_coupling_dimension_d4",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Yukawa coupling mass dimension 4-d equals 0 in d=4, so it is marginal at tree level.",
+    "expr": "4-4",
+    "exact": "0"
+  },
+  {
+    "id": "gphys2_dirac_weyl_component_ratio",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec08.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 8 (Dirac spinors, chiral symmetry, anomaly)",
+    "reason": "A Dirac spinor has 4 complex components and a Weyl spinor has 2, so the ratio is 2.",
+    "expr": "4/2",
+    "exact": "2"
+  },
+  {
+    "id": "gphys2_gamma_trace_identity",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec08.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 8 (Dirac spinors, chiral symmetry, anomaly)",
+    "reason": "In four dimensions tr(I_4)=4, the normalization behind gamma-matrix trace identities.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "gphys2_gamma_spatial_trace",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec08.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 8 (Dirac spinors, chiral symmetry, anomaly)",
+    "reason": "With mostly-plus metric, tr(gamma^i gamma^i)=4*eta^{ii}=-4 for a fixed spatial i (no sum).",
+    "expr": "4*(-1)",
+    "exact": "-4"
+  },
+  {
+    "id": "gphys2_axial_anomaly_coefficient",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec08.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 8 (Dirac spinors, chiral symmetry, anomaly)",
+    "reason": "The axial anomaly coefficient magnitude is 1/(16*pi^2) in natural units. Rounded to 15 decimals; stated atol covers rounding.",
+    "expr": "numeric(1/(16*pi^2), digits: 16)",
+    "approx": 0.006332573977646,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys2_casimir_energy_density_unit",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Parallel-plate Casimir energy per area is -pi^2/(720*a^4); scaled hbar=c=1 and a=1. Rounded to 15 decimals; stated atol covers rounding.",
+    "expr": "numeric(-pi^2/720, digits: 16)",
+    "approx": -0.013707783890402,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys2_unruh_temperature_scaled",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Unruh temperature T=a/(2*pi) in natural units; a=2*pi gives T=1, checked as a residual.",
+    "expr": "simplify((2*pi)/(2*pi)-1)",
+    "exact": "0"
+  },
+  {
+    "id": "gphys2_schwinger_exponent_factor",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec01.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Recitation 1 (relativistic dispersion and units)",
+    "reason": "Schwinger suppression exp(-pi*m^2/(eE)); choosing pi*m^2/(eE)=ln2 gives 1/2.",
+    "expr": "exp(-log(2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys2_hard_sphere_second_virial",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/6739dd6055176b78b9103e2de8850978_MIT8_333F13_Lec17.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 17 (virial coefficient and van der Waals equation)",
+    "reason": "Hard-sphere second virial coefficient B2=2*pi*sigma^3/3; sigma=1 in scaled units. Rounded to 15 decimals; stated atol covers rounding.",
+    "expr": "numeric(2*pi/3, digits: 16)",
+    "approx": 2.094395102393195,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys2_vdw_pressure_instance",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/6739dd6055176b78b9103e2de8850978_MIT8_333F13_Lec17.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 17 (virial coefficient and van der Waals equation)",
+    "reason": "Van der Waals pressure kT/(v-b)-a/v^2 with kT=3, v=2, b=1, a=1 gives 3-1/4=11/4 in scaled units.",
+    "expr": "3/(2-1)-1/2^2",
+    "exact": "11/4"
+  },
+  {
+    "id": "gphys2_vdw_critical_temperature",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/6739dd6055176b78b9103e2de8850978_MIT8_333F13_Lec17.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 17 (virial coefficient and van der Waals equation)",
+    "reason": "Critical temperature 8a/(27*R*b); scaled a=27 and R*b=8 give 1.",
+    "expr": "8*27/(27*8)",
+    "exact": "1"
+  },
+  {
+    "id": "gphys2_vdw_critical_pressure",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/6739dd6055176b78b9103e2de8850978_MIT8_333F13_Lec17.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 17 (virial coefficient and van der Waals equation)",
+    "reason": "Critical pressure a/(27*b^2); scaled a=27 and b=1 give 1.",
+    "expr": "27/(27*1^2)",
+    "exact": "1"
+  },
+  {
+    "id": "gphys2_vdw_critical_compressibility",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/6739dd6055176b78b9103e2de8850978_MIT8_333F13_Lec17.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 17 (virial coefficient and van der Waals equation)",
+    "reason": "Van der Waals critical compressibility Pc*vc/(R*Tc)=3/8.",
+    "expr": "3/8",
+    "exact": "3/8"
+  },
+  {
+    "id": "gphys2_sackur_tetrode_temperature_doubling",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/89259a8fd183acfaec06922c88a6024b_MIT8_333F13_Lec14.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 14 (canonical and grand-canonical ensembles)",
+    "reason": "Ideal-gas entropy change per particle from doubling T at fixed volume is (3/2)*ln2 in units k_B=1. Rounded to 15 decimals; stated atol covers rounding.",
+    "expr": "numeric((3/2)*log(2), digits: 16)",
+    "approx": 1.039720770839918,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys2_monatomic_gamma",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/89259a8fd183acfaec06922c88a6024b_MIT8_333F13_Lec14.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 14 (canonical and grand-canonical ensembles)",
+    "reason": "Monatomic ideal gas gamma=Cp/Cv=(5/2)/(3/2)=5/3.",
+    "expr": "(5/2)/(3/2)",
+    "exact": "5/3"
+  },
+  {
+    "id": "gphys2_diatomic_gamma",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/89259a8fd183acfaec06922c88a6024b_MIT8_333F13_Lec14.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 14 (canonical and grand-canonical ensembles)",
+    "reason": "Diatomic ideal gas with rotation active has gamma=(7/2)/(5/2)=7/5.",
+    "expr": "(7/2)/(5/2)",
+    "exact": "7/5"
+  },
+  {
+    "id": "gphys2_einstein_heat_capacity_x_ln2",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (quantum partition functions)",
+    "reason": "Einstein Cv/k_B=x^2*exp(x)/(exp(x)-1)^2 at x=ln2 equals 2*(ln2)^2. Rounded to 15 decimals; stated atol covers rounding.",
+    "expr": "numeric(2*log(2)^2, digits: 16)",
+    "approx": 0.960906027836403,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys2_fermi_energy_density_doubling",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/9d5207eef23c4d6e18ef3afbca5d9d81_MIT8_333F13_Lec24.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 24 (degenerate Fermi gas)",
+    "reason": "Fermi energy scales as n^(2/3), so doubling density multiplies EF by 2^(2/3). Rounded to 15 decimals; stated atol covers rounding.",
+    "expr": "numeric(2^(2/3), digits: 16)",
+    "approx": 1.587401051968199,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys2_fermi_pressure_zero_temperature",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/9d5207eef23c4d6e18ef3afbca5d9d81_MIT8_333F13_Lec24.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 24 (degenerate Fermi gas)",
+    "reason": "Zero-temperature Fermi pressure P=(2/5)*n*EF; scaled n=5 and EF=2 give 4.",
+    "expr": "(2/5)*5*2",
+    "exact": "4"
+  },
+  {
+    "id": "gphys2_sommerfeld_cv_coefficient",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/9d5207eef23c4d6e18ef3afbca5d9d81_MIT8_333F13_Lec24.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 24 (degenerate Fermi gas)",
+    "reason": "Low-temperature Fermi Cv/(N*k_B)=(pi^2/2)*(T/TF); at T/TF=1/10 the value is pi^2/20. Rounded to 15 decimals; stated atol covers rounding.",
+    "expr": "numeric(pi^2/20, digits: 16)",
+    "approx": 0.493480220054468,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys2_bec_condensate_fraction",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (quantum partition functions)",
+    "reason": "Ideal Bose gas condensate fraction 1-(T/Tc)^(3/2); T/Tc=1/4 gives 1-1/8=7/8.",
+    "expr": "1-(1/4)^(3/2)",
+    "exact": "7/8"
+  },
+  {
+    "id": "gphys2_radiation_pressure_ratio",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (quantum partition functions)",
+    "reason": "Photon-gas pressure is one third of energy density, P/u=1/3.",
+    "expr": "1/3",
+    "exact": "1/3"
+  },
+  {
+    "id": "gphys2_ising_mean_field_tc",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/89259a8fd183acfaec06922c88a6024b_MIT8_333F13_Lec14.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 14 (canonical and grand-canonical ensembles)",
+    "reason": "Mean-field Ising Tc=z*J/k_B; scaled z=4, J=1, k_B=1 give Tc=4.",
+    "expr": "4*1/1",
+    "exact": "4"
+  },
+  {
+    "id": "gphys2_rushbrooke_scaling_check",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/89259a8fd183acfaec06922c88a6024b_MIT8_333F13_Lec14.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 14 (canonical and grand-canonical ensembles)",
+    "reason": "Rushbrooke law alpha+2*beta+gamma=2; mean-field alpha=0, beta=1/2, gamma=1 satisfy it.",
+    "expr": "0+2*(1/2)+1",
+    "exact": "2"
+  },
+  {
+    "id": "gphys2_widom_scaling_check",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/89259a8fd183acfaec06922c88a6024b_MIT8_333F13_Lec14.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 14 (canonical and grand-canonical ensembles)",
+    "reason": "Widom law gamma=beta*(delta-1); mean-field beta=1/2 and delta=3 give gamma=1.",
+    "expr": "(1/2)*(3-1)",
+    "exact": "1"
+  },
+  {
+    "id": "gphys2_energy_fluctuation_variance",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/89259a8fd183acfaec06922c88a6024b_MIT8_333F13_Lec14.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 14 (canonical and grand-canonical ensembles)",
+    "reason": "Canonical energy variance is k_B*T^2*Cv; scaled k_B=1, T=2, Cv=3/2 give 6, checked numerically. Rounded to 15 decimals; stated atol covers rounding.",
+    "expr": "numeric(1*2^2*(3/2), digits: 16)",
+    "approx": 6.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys2_particle_number_fluctuation",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/89259a8fd183acfaec06922c88a6024b_MIT8_333F13_Lec14.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 14 (canonical and grand-canonical ensembles)",
+    "reason": "Grand-canonical relative variance <(delta N)^2>/<N>^2=k_B*T*kappa_T/v; scaled factors 1, 1/4, and v=1 give 1/4.",
+    "expr": "1*(1/4)/1",
+    "exact": "1/4"
+  },
+  {
+    "id": "gphys2_jarzynski_factor",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/89259a8fd183acfaec06922c88a6024b_MIT8_333F13_Lec14.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 14 (canonical and grand-canonical ensembles)",
+    "reason": "Jarzynski equality <exp(-beta*W)>=exp(-beta*DeltaF); beta*DeltaF=ln2 gives 1/2.",
+    "expr": "exp(-log(2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys2_einstein_diffusion_relation",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/89259a8fd183acfaec06922c88a6024b_MIT8_333F13_Lec14.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 14 (canonical and grand-canonical ensembles)",
+    "reason": "Einstein relation D=mu*k_B*T; scaled mu=1/2 and k_B*T=2 give D=1.",
+    "expr": "(1/2)*2",
+    "exact": "1"
+  },
+  {
+    "id": "gphys2_brownian_msd_3d",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/89259a8fd183acfaec06922c88a6024b_MIT8_333F13_Lec14.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 14 (canonical and grand-canonical ensembles)",
+    "reason": "Three-dimensional Brownian mean-square displacement is 6*D*t; D=1 and t=2 give 12.",
+    "expr": "6*1*2",
+    "exact": "12"
+  },
+  {
+    "id": "gphys2_kramers_escape_factor",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/89259a8fd183acfaec06922c88a6024b_MIT8_333F13_Lec14.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 14 (canonical and grand-canonical ensembles)",
+    "reason": "Kramers Arrhenius factor exp(-DeltaE/(k_B*T)); exponent ln4 gives 1/4.",
+    "expr": "exp(-log(4))",
+    "exact": "1/4"
+  },
+  {
+    "id": "gphys2_curie_weiss_susceptibility",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/89259a8fd183acfaec06922c88a6024b_MIT8_333F13_Lec14.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 14 (canonical and grand-canonical ensembles)",
+    "reason": "Curie-Weiss susceptibility C/(T-theta); scaled C=2, T=5, theta=1 give 1/2.",
+    "expr": "2/(5-1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys2_landau_critical_exponent_beta",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/89259a8fd183acfaec06922c88a6024b_MIT8_333F13_Lec14.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 14 (canonical and grand-canonical ensembles)",
+    "reason": "Landau theory order parameter scales as |t|^(1/2), so beta=1/2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys2_schwarzschild_radius_m3",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 (spherical compact sources and Schwarzschild exterior)",
+    "reason": "Geometrized units G=c=1: Schwarzschild radius r_s=2M; M=3 gives 6.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "gphys2_photon_sphere_radius",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 (spherical compact sources and Schwarzschild exterior)",
+    "reason": "Schwarzschild photon sphere is at r=3M; M=3 gives 9.",
+    "expr": "3*3",
+    "exact": "9"
+  },
+  {
+    "id": "gphys2_isco_radius",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 (spherical compact sources and Schwarzschild exterior)",
+    "reason": "Schwarzschild ISCO is at r=6M; M=3 gives 18.",
+    "expr": "6*3",
+    "exact": "18"
+  },
+  {
+    "id": "gphys2_horizon_area_m2",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Horizon area A=16*pi*M^2; M=2 gives 64*pi in geometrized units. Rounded to 15 decimals; stated atol covers rounding.",
+    "expr": "numeric(16*pi*2^2, digits: 16)",
+    "approx": 201.06192982974676,
+    "atol": 1e-12
+  },
+  {
+    "id": "gphys2_hawking_temperature_m1",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Hawking temperature T=1/(8*pi*M); M=1 in geometrized units. Rounded to 15 decimals; stated atol covers rounding.",
+    "expr": "numeric(1/(8*pi), digits: 16)",
+    "approx": 0.039788735772974,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys2_bekenstein_entropy_m1",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Bekenstein-Hawking entropy S=A/4=4*pi*M^2; M=1 gives 4*pi. Rounded to 15 decimals; stated atol covers rounding.",
+    "expr": "numeric(4*pi, digits: 16)",
+    "approx": 12.566370614359172,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys2_surface_gravity_m2",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Schwarzschild surface gravity kappa=1/(4M); M=2 gives 1/8.",
+    "expr": "1/(4*2)",
+    "exact": "1/8"
+  },
+  {
+    "id": "gphys2_kretschmann_at_horizon",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Kretschmann scalar 48*M^2/r^6 at r=2M and M=1 equals 48/64=3/4.",
+    "expr": "48/2^6",
+    "exact": "3/4"
+  },
+  {
+    "id": "gphys2_tidal_acceleration_instance",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Radial tidal acceleration magnitude 2*M*xi/r^3; M=1, xi=1, r=2 give 1/4.",
+    "expr": "2*1*1/2^3",
+    "exact": "1/4"
+  },
+  {
+    "id": "gphys2_gravitational_redshift_factor",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 (spherical compact sources and Schwarzschild exterior)",
+    "reason": "Static redshift factor sqrt(1-2M/r); M=1 and r=8/3 give sqrt(1/4)=1/2.",
+    "expr": "sqrt(1-2/(8/3))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys2_perihelion_precession_instance",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Perihelion advance per orbit 6*pi*M/(a*(1-e^2)); M=1, a=10, e=0 give 3*pi/5 radians. Rounded to 15 decimals; stated atol covers rounding.",
+    "expr": "numeric(6*pi/10, digits: 16)",
+    "approx": 1.884955592153876,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys2_light_deflection_instance",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Weak-field light deflection 4M/b; M=1 and b=8 give 1/2 radian in the scaled instance.",
+    "expr": "4*1/8",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys2_lense_thirring_rate",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Lense-Thirring precession magnitude 2J/r^3; J=4 and r=2 give 1 in geometrized units.",
+    "expr": "2*4/2^3",
+    "exact": "1"
+  },
+  {
+    "id": "gphys2_kerr_outer_horizon",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Kerr outer horizon r+=M+sqrt(M^2-a^2); M=5 and a=3 give 5+4=9.",
+    "expr": "5+sqrt(5^2-3^2)",
+    "exact": "9"
+  },
+  {
+    "id": "gphys2_kerr_ergosphere_equator",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Kerr stationary-limit surface at the equator is r=2M; M=5 gives 10.",
+    "expr": "2*5",
+    "exact": "10"
+  },
+  {
+    "id": "gphys2_extremal_kerr_condition",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Extremal Kerr has a=M; the scaled instance a=2 and M=2 satisfies equality.",
+    "expr": "2=2",
+    "boolean": true
+  },
+  {
+    "id": "gphys2_irreducible_mass_instance",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Irreducible mass sqrt(A/(16*pi)); A=64*pi gives sqrt(4)=2, checked as a residual.",
+    "expr": "simplify(sqrt(64*pi/(16*pi))-2)",
+    "exact": "0"
+  },
+  {
+    "id": "gphys2_christodoulou_mass_squared",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Christodoulou formula M^2=M_irr^2+J^2/(4*M_irr^2); M_irr=1 and J=2 give 2.",
+    "expr": "1+2^2/(4*1)",
+    "exact": "2"
+  },
+  {
+    "id": "gphys2_de_sitter_hubble_rate",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "De Sitter Hubble rate H=sqrt(Lambda/3); Lambda=12 gives 2.",
+    "expr": "sqrt(12/3)",
+    "exact": "2"
+  },
+  {
+    "id": "gphys2_matter_deceleration_parameter",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Flat matter-dominated cosmology has deceleration parameter q=1/2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys2_radiation_deceleration_parameter",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Flat radiation-dominated cosmology has deceleration parameter q=1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gphys2_lambda_deceleration_parameter",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Pure cosmological-constant cosmology has deceleration parameter q=-1.",
+    "expr": "-1",
+    "exact": "-1"
+  },
+  {
+    "id": "gphys2_matter_scale_factor_doubling",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity, Lectures 18-22 (cosmology, compact sources, black holes)",
+    "reason": "Matter-era scale factor a proportional to t^(2/3); doubling time multiplies a by 2^(2/3). Rounded to 15 decimals; stated atol covers rounding.",
+    "expr": "numeric(2^(2/3), digits: 16)",
+    "approx": 1.587401051968199,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys2_circular_orbit_angular_frequency",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 (spherical compact sources and Schwarzschild exterior)",
+    "reason": "Schwarzschild circular geodesic Omega=sqrt(M/r^3); M=8 and r=4 give sqrt(1/8), checked by squaring residual.",
+    "expr": "simplify((sqrt(8/4^3))^2-1/8)",
+    "exact": "0"
+  },
+  {
+    "id": "gphys2_epicyclic_frequency_ratio_isco",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 (spherical compact sources and Schwarzschild exterior)",
+    "reason": "Radial epicyclic frequency ratio sqrt(1-6M/r) vanishes at the ISCO r=6M; M=1 gives 0.",
+    "expr": "sqrt(1-6/6)",
+    "exact": "0"
+  }
+]

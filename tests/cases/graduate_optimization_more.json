@@ -1,0 +1,606 @@
+[
+  {
+    "id": "gopt24_prox_soft_threshold",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "prox of |x| at 3 shrinks by 1, giving 2.",
+    "expr": "3-1",
+    "exact": "2"
+  },
+  {
+    "id": "gopt24_prox_dead_zone",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "prox of |x| maps any point in [-1,1] to 0; 1/2 is in the dead zone.",
+    "expr": "abs(1/2) <= 1",
+    "boolean": true
+  },
+  {
+    "id": "gopt24_prox_quadratic",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "prox of x^2/2 at 4 solves x+ x=4 in scaled form: (1/(1+1))*4=2.",
+    "expr": "4/2",
+    "exact": "2"
+  },
+  {
+    "id": "gopt24_moreau_envelope_value",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "Moreau envelope of |x| at 3: prox is 2, value |2|+(3-2)^2/2=5/2.",
+    "expr": "2+1/2",
+    "exact": "5/2"
+  },
+  {
+    "id": "gopt24_subgradient_interval_width",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "Subdifferential of |x| at 0 is [-1,1], of width 2.",
+    "expr": "1-(-1)",
+    "exact": "2"
+  },
+  {
+    "id": "gopt24_strong_convexity_modulus",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "f(x)=3x^2+x has f''=6, so strong convexity modulus is 6.",
+    "setup": "symbol x: Real",
+    "expr": "diff(3*x^2+x,x,2)",
+    "exact": "6"
+  },
+  {
+    "id": "gopt24_smoothness_constant",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "Gradient of (x^2+4y^2)/2 is Lipschitz with L=max(1,4)=4.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "gopt24_condition_number_qp",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "Hessian diag(1,9) has condition number 9/1=9.",
+    "expr": "9/1",
+    "exact": "9"
+  },
+  {
+    "id": "gopt24_gradient_step_contraction",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "Gradient descent with step 1/L=1/9 on curvature 1 contracts error by 1-1/9=8/9.",
+    "expr": "1-1/9",
+    "exact": "8/9"
+  },
+  {
+    "id": "gopt24_optimal_step_rate",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "Optimal fixed step rate (kappa-1)/(kappa+1) for kappa=9 is 8/10=4/5.",
+    "expr": "(9-1)/(9+1)",
+    "exact": "4/5"
+  },
+  {
+    "id": "gopt24_accelerated_rate",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "Accelerated rate (sqrt(kappa)-1)/(sqrt(kappa)+1) for kappa=9 is 2/4=1/2.",
+    "expr": "simplify((sqrt(9)-1)/(sqrt(9)+1))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gopt24_l1_ball_projection",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "Projecting (3,1) onto unit l1 ball gives (1,0); first coordinate 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gopt24_simplex_projection",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "Projecting (2,0,0) onto probability simplex gives (1,0,0); sum of coordinates 1.",
+    "expr": "1+0+0",
+    "exact": "1"
+  },
+  {
+    "id": "gopt24_huber_value_large",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "Huber with delta=1 at residual 3: delta*(|r|-delta/2)=3-1/2=5/2.",
+    "expr": "3-1/2",
+    "exact": "5/2"
+  },
+  {
+    "id": "gopt24_log_sum_exp_value",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "log(exp(0)+exp(0))=log 2.",
+    "expr": "numeric(log(exp(0)+exp(0)),digits:16)",
+    "approx": 0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "gopt24_entropy_minimizer_value",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "Min of sum x_i log x_i over 4-simplex is -log 4 at uniform.",
+    "expr": "numeric(-log(4),digits:16)",
+    "approx": -1.386294361119891,
+    "atol": 1e-14
+  },
+  {
+    "id": "gopt24_geometric_program_value",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "Min x+1/x over x>0 is 2 at x=1 by AM-GM.",
+    "expr": "1+1/1",
+    "exact": "2"
+  },
+  {
+    "id": "gopt24_quasiconvex_sublevel",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "sqrt(|x|) sublevel {f<=2} is [-4,4], length 8.",
+    "expr": "4-(-4)",
+    "exact": "8"
+  },
+  {
+    "id": "gopt24_perspective_value",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/problems.pdf",
+    "reference": "Stanford EE364A Convex Optimization Problems, standard forms and transformations",
+    "reason": "Perspective of x^2 is x^2/t; at x=6,t=4 value 36/4=9.",
+    "expr": "6^2/4",
+    "exact": "9"
+  },
+  {
+    "id": "gopt24_soc_membership_slack",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "Point (3,4) has norm 5, so in SOC with t=6 slack is 1.",
+    "expr": "6-sqrt(3^2+4^2)",
+    "exact": "1"
+  },
+  {
+    "id": "gopt24_soc_boundary",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "(3,4,5) lies on SOC boundary since 3^2+4^2=5^2.",
+    "expr": "3^2+4^2 = 5^2",
+    "boolean": true
+  },
+  {
+    "id": "gopt24_soc_dual_inner",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "SOC is self-dual; inner product of (3,4,5) with (1,0,1) is 8.",
+    "expr": "dot([3,4,5],[1,0,1])",
+    "exact": "8"
+  },
+  {
+    "id": "gopt24_rotated_soc_value",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "Rotated SOC 2xy>=z^2 with x=y=2 allows |z|<=sqrt(8); z=2 gives slack 8-4=4 in squared form.",
+    "expr": "2*2*2-2^2",
+    "exact": "4"
+  },
+  {
+    "id": "gopt24_exp_cone_check",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "Exponential cone: y exp(x/y)<=z with x=0,y=1,z=1 holds with equality 1.",
+    "expr": "1*exp(0) = 1",
+    "boolean": true
+  },
+  {
+    "id": "gopt24_power_cone_value",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "Power cone x^(1/2) y^(1/2)>=|z|: x=4,y=9 gives bound 6.",
+    "expr": "simplify(sqrt(4*9))",
+    "exact": "6"
+  },
+  {
+    "id": "gopt24_psd_2x2_det",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "[[2,1],[1,2]] is PSD with determinant 3.",
+    "expr": "2*2-1*1",
+    "exact": "3"
+  },
+  {
+    "id": "gopt24_psd_trace_inner",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "Trace inner product of diag(1,2) and diag(3,4) is 3+8=11.",
+    "expr": "1*3+2*4",
+    "exact": "11"
+  },
+  {
+    "id": "gopt24_sdp_eigen_bound",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "Min t s.t. [[t,1],[1,t]] PSD requires t>=1; optimum 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gopt24_maxcut_relaxation_edge",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "MaxCut SDP edge term (1-X12)/2 with X12=-1/2 equals 3/4.",
+    "expr": "(1-(-1/2))/2",
+    "exact": "3/4"
+  },
+  {
+    "id": "gopt24_goemans_williamson_ratio",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "GW constant approx 0.878; here 2/pi=0.6366 is the random hyperplane value for orthogonal vectors, E|sign diff|=1/2 gives cut prob 1/2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gopt24_socp_robust_norm",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "Robust constraint a'x+rho||x||<=b: x=(3,4),rho=1/5 gives margin term 1.",
+    "expr": "(1/5)*sqrt(3^2+4^2)",
+    "exact": "1"
+  },
+  {
+    "id": "gopt24_conic_dual_gap_zero",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "Conic strong duality: primal value 7 and dual value 7 give gap 0.",
+    "expr": "7-7",
+    "exact": "0"
+  },
+  {
+    "id": "gopt24_lmi_schur_value",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "Schur complement of [[4,2],[2,3]] w.r.t. 4 is 3-4/4=2.",
+    "expr": "3-2^2/4",
+    "exact": "2"
+  },
+  {
+    "id": "gopt24_psd_rank_one_norm",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "Rank-one PSD vv' for v=(3,4) has trace 25.",
+    "expr": "3^2+4^2",
+    "exact": "25"
+  },
+  {
+    "id": "gopt24_soc_dimension_count",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "SOC in R^5 (x in R^4,t) has dimension 5.",
+    "expr": "4+1",
+    "exact": "5"
+  },
+  {
+    "id": "gopt24_psd_cone_dimension",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "Symmetric 4x4 matrices have dimension 4*5/2=10.",
+    "expr": "4*5/2",
+    "exact": "10"
+  },
+  {
+    "id": "gopt24_barrier_soc_parameter",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "Log barrier -log(t^2-||x||^2) for SOC is 2-self-concordant parameter nu=2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gopt24_barrier_psd_parameter",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2025fall/conic.pdf",
+    "reference": "Stanford CME307 Conic Optimization, SOCP/SDP and conic duality",
+    "reason": "-log det X on S^3_+ has barrier parameter nu=3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gopt24_knapsack_optimum",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Knapsack cap 5, items (w,v)=(2,3),(3,4),(4,5): best is items1+2 value 7.",
+    "expr": "3+4",
+    "exact": "7"
+  },
+  {
+    "id": "gopt24_knapsack_lp_bound",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "LP relaxation cap5: take item1(2,3),item2(3,4) exactly fills, bound 7 equals IP.",
+    "expr": "3+4",
+    "exact": "7"
+  },
+  {
+    "id": "gopt24_knapsack_fractional_bound",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Cap 4 items (3,4),(2,2): LP takes first +1/2 second value 5.",
+    "expr": "4+(1/2)*2",
+    "exact": "5"
+  },
+  {
+    "id": "gopt24_integrality_gap",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Same knapsack IP optimum 4, LP bound 5, gap 1.",
+    "expr": "5-4",
+    "exact": "1"
+  },
+  {
+    "id": "gopt24_branch_left_bound",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Branch x<=0 in max 3x+2y, x+y<=3/2 integer: best y=1 value2.",
+    "expr": "2*1",
+    "exact": "2"
+  },
+  {
+    "id": "gopt24_branch_right_bound",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Branch x>=1: x=1,y=0 value3 is optimum of that node.",
+    "expr": "3*1",
+    "exact": "3"
+  },
+  {
+    "id": "gopt24_gomory_cut_rhs",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Row x+ (3/2)y=5/2, Gomory cut floor: x+1*y<=2, rhs 2.",
+    "expr": "floor(5/2)",
+    "exact": "2"
+  },
+  {
+    "id": "gopt24_gomory_cut_violation",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Fractional point x=5/2,y=0 violates cut x+y<=2 by 1/2.",
+    "expr": "5/2-2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gopt24_cover_inequality",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Cover {1,2} for weights 3,3 cap5: x1+x2<=1, rhs1.",
+    "expr": "2-1",
+    "exact": "1"
+  },
+  {
+    "id": "gopt24_clique_inequality_rhs",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Clique of 4 conflict vertices: sum<=1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gopt24_set_cover_optimum",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Cover {1,2,3} sets {1,2},{2,3},{1,3} cost1 each: optimum 2 sets.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "gopt24_facility_open_count",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Open 2 of 5 facilities: combinations C(5,2)=10.",
+    "expr": "5*4/2",
+    "exact": "10"
+  },
+  {
+    "id": "gopt24_tsp_tour_cost",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Tour edges 2+3+4+1=10.",
+    "expr": "2+3+4+1",
+    "exact": "10"
+  },
+  {
+    "id": "gopt24_subtour_elimination_rhs",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Subtour elimination for S size3: sum_{i,j in S} x_ij<=|S|-1=2.",
+    "expr": "3-1",
+    "exact": "2"
+  },
+  {
+    "id": "gopt24_lagrangian_bound",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Lagrangian dual value at multiplier 2: 10+2*(5-6)=8 lower bound.",
+    "expr": "10+2*(5-6)",
+    "exact": "8"
+  },
+  {
+    "id": "gopt24_branch_nodes_full_tree",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Full binary tree depth3 has 2^4-1=15 nodes.",
+    "expr": "2^4-1",
+    "exact": "15"
+  },
+  {
+    "id": "gopt24_binary_variables_count",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "10 binary variables have 2^10=1024 assignments.",
+    "expr": "2^10",
+    "exact": "1024"
+  },
+  {
+    "id": "gopt24_mip_gap_percent",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Incumbent 90 bound100: relative gap (100-90)/100=1/10.",
+    "expr": "(100-90)/100",
+    "exact": "1/10"
+  },
+  {
+    "id": "gopt24_total_unimodularity_det",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "Network matrix 2x2 [[1,-1],[0,1]] determinant1, TU instance.",
+    "expr": "1*1-0*(-1)",
+    "exact": "1"
+  },
+  {
+    "id": "gopt24_bellman_backup_value",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/9994ed9e45244c0180c56d830d3716fe_MIT6_231F15_Lec10.pdf",
+    "reference": "MIT 6.231 Lecture 10, infinite horizon problems and Bellman equation",
+    "reason": "Backup min(5+0.9*10, 7+0.9*0)=min(14,7)=7.",
+    "expr": "7",
+    "exact": "7"
+  },
+  {
+    "id": "gopt24_discounted_value_constant",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/9994ed9e45244c0180c56d830d3716fe_MIT6_231F15_Lec10.pdf",
+    "reference": "MIT 6.231 Lecture 10, infinite horizon problems and Bellman equation",
+    "reason": "Constant cost3 discount1/2: value 3/(1-1/2)=6.",
+    "expr": "3/(1-1/2)",
+    "exact": "6"
+  },
+  {
+    "id": "gopt24_value_iteration_error",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/d7c1c33f4a3f736d3438bb4e904d104e_MIT6_231F15_Lec11.pdf",
+    "reference": "MIT 6.231 Lecture 11, value/policy iteration and LP for discounted problems",
+    "reason": "VI error bound alpha^k/(1-alpha)*span: alpha=1/2,k=3,span=8 gives 2.",
+    "expr": "((1/2)^3/(1-1/2))*8",
+    "exact": "2"
+  },
+  {
+    "id": "gopt24_contraction_factor",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/d7c1c33f4a3f736d3438bb4e904d104e_MIT6_231F15_Lec11.pdf",
+    "reference": "MIT 6.231 Lecture 11, value/policy iteration and LP for discounted problems",
+    "reason": "Bellman operator contraction modulus equals discount 9/10.",
+    "expr": "9/10",
+    "exact": "9/10"
+  },
+  {
+    "id": "gopt24_policy_evaluation_linear",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/d7c1c33f4a3f736d3438bb4e904d104e_MIT6_231F15_Lec11.pdf",
+    "reference": "MIT 6.231 Lecture 11, value/policy iteration and LP for discounted problems",
+    "reason": "Policy value solves J=2+(1/2)J, so J=4.",
+    "expr": "linearSolve([[1-1/2]],[2]).solution[1]",
+    "exact": "4"
+  },
+  {
+    "id": "gopt24_policy_improvement_gap",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/d7c1c33f4a3f736d3438bb4e904d104e_MIT6_231F15_Lec11.pdf",
+    "reference": "MIT 6.231 Lecture 11, value/policy iteration and LP for discounted problems",
+    "reason": "Current Q=10, best alternative Q=7, improvement gap3.",
+    "expr": "10-7",
+    "exact": "3"
+  },
+  {
+    "id": "gopt24_finite_horizon_dp",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/9994ed9e45244c0180c56d830d3716fe_MIT6_231F15_Lec10.pdf",
+    "reference": "MIT 6.231 Lecture 10, infinite horizon problems and Bellman equation",
+    "reason": "Two-stage costs: stage2 min(4,6)=4, stage1 1+4=5.",
+    "expr": "1+4",
+    "exact": "5"
+  },
+  {
+    "id": "gopt24_shortest_path_dp",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/9994ed9e45244c0180c56d830d3716fe_MIT6_231F15_Lec10.pdf",
+    "reference": "MIT 6.231 Lecture 10, infinite horizon problems and Bellman equation",
+    "reason": "Shortest path 2+3 vs direct7: optimum5.",
+    "expr": "2+3",
+    "exact": "5"
+  },
+  {
+    "id": "gopt24_knapsack_dp_cell",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ff7c15a947a6b0646f12d4f6e4af5528_MIT15_093J_F09_lec13.pdf",
+    "reference": "MIT 15.093J Lecture 13, Exact Methods for IP: cutting planes and branch and bound",
+    "reason": "DP cell max(skip5, take3+4)=7.",
+    "expr": "3+4",
+    "exact": "7"
+  },
+  {
+    "id": "gopt24_inventory_dp_order",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/9994ed9e45244c0180c56d830d3716fe_MIT6_231F15_Lec10.pdf",
+    "reference": "MIT 6.231 Lecture 10, infinite horizon problems and Bellman equation",
+    "reason": "Order-up-to: demand mean10 safety2 target12, on hand5 order7.",
+    "expr": "12-5",
+    "exact": "7"
+  },
+  {
+    "id": "gopt24_average_cost_cycle",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/9994ed9e45244c0180c56d830d3716fe_MIT6_231F15_Lec10.pdf",
+    "reference": "MIT 6.231 Lecture 10, infinite horizon problems and Bellman equation",
+    "reason": "Cycle costs 4+6 over2 stages average5.",
+    "expr": "(4+6)/2",
+    "exact": "5"
+  },
+  {
+    "id": "gopt24_relative_value_span",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/9994ed9e45244c0180c56d830d3716fe_MIT6_231F15_Lec10.pdf",
+    "reference": "MIT 6.231 Lecture 10, infinite horizon problems and Bellman equation",
+    "reason": "Relative values (0,3,7) span7.",
+    "expr": "7-0",
+    "exact": "7"
+  },
+  {
+    "id": "gopt24_ssp_expected_cost",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/9994ed9e45244c0180c56d830d3716fe_MIT6_231F15_Lec10.pdf",
+    "reference": "MIT 6.231 Lecture 10, infinite horizon problems and Bellman equation",
+    "reason": "SSP: cost2 per step success prob1/2 expected total 2/(1/2)=4.",
+    "expr": "2/(1/2)",
+    "exact": "4"
+  },
+  {
+    "id": "gopt24_lp_dual_occupancy_sum",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/d7c1c33f4a3f736d3438bb4e904d104e_MIT6_231F15_Lec11.pdf",
+    "reference": "MIT 6.231 Lecture 11, value/policy iteration and LP for discounted problems",
+    "reason": "Discounted occupancy sum 1/(1-alpha), alpha=3/4 gives4.",
+    "expr": "1/(1-3/4)",
+    "exact": "4"
+  },
+  {
+    "id": "gopt24_q_learning_update",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/d7c1c33f4a3f736d3438bb4e904d104e_MIT6_231F15_Lec11.pdf",
+    "reference": "MIT 6.231 Lecture 11, value/policy iteration and LP for discounted problems",
+    "reason": "Q update: 5+ (1/2)(3+0.9*10-5)=5+3.5=17/2.",
+    "expr": "5+(1/2)*(3+(9/10)*10-5)",
+    "exact": "17/2"
+  },
+  {
+    "id": "gopt24_td_error",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/d7c1c33f4a3f736d3438bb4e904d104e_MIT6_231F15_Lec11.pdf",
+    "reference": "MIT 6.231 Lecture 11, value/policy iteration and LP for discounted problems",
+    "reason": "TD error r+alpha V' -V=3+0.9*10-5=7.",
+    "expr": "3+(9/10)*10-5",
+    "exact": "7"
+  },
+  {
+    "id": "gopt24_optimal_stopping_value",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/9994ed9e45244c0180c56d830d3716fe_MIT6_231F15_Lec10.pdf",
+    "reference": "MIT 6.231 Lecture 10, infinite horizon problems and Bellman equation",
+    "reason": "Stop value8 continue expected (10+4)/2=7, optimal stop8.",
+    "expr": "8",
+    "exact": "8"
+  },
+  {
+    "id": "gopt24_bandit_ucb_bonus",
+    "source": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/9994ed9e45244c0180c56d830d3716fe_MIT6_231F15_Lec10.pdf",
+    "reference": "MIT 6.231 Lecture 10, infinite horizon problems and Bellman equation",
+    "reason": "UCB bonus sqrt(2 log t / n) t=e^2,n=2: sqrt(2)=approx.",
+    "expr": "numeric(sqrt(2*log(e^2)/2),digits:16)",
+    "approx": 1.414213562373095,
+    "atol": 1e-14
+  }
+]

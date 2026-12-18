@@ -1,0 +1,616 @@
+[
+  {
+    "id": "gphys_two_level_partition",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Levels 0 and eps with beta*eps=ln2 give Z=1+exp(-ln2)=3/2.",
+    "expr": "1+exp(-log(2))",
+    "exact": "3/2"
+  },
+  {
+    "id": "gphys_two_level_excited_probability",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Excited weight 1/2 divided by Z=3/2 gives 1/3.",
+    "expr": "exp(-log(2))/(1+exp(-log(2)))",
+    "exact": "1/3"
+  },
+  {
+    "id": "gphys_two_level_mean_energy_units",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Mean energy in units of eps equals the excited probability 1/3.",
+    "expr": "(0*1+1*exp(-log(2)))/(1+exp(-log(2)))",
+    "exact": "1/3"
+  },
+  {
+    "id": "gphys_three_level_partition",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Weights 1, 1/2, 1/3 for beta*eps=0,ln2,ln3 sum to 11/6.",
+    "expr": "1+exp(-log(2))+exp(-log(3))",
+    "exact": "11/6"
+  },
+  {
+    "id": "gphys_three_level_ground_probability",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Ground weight 1 over Z=11/6 gives 6/11.",
+    "expr": "1/(1+exp(-log(2))+exp(-log(3)))",
+    "exact": "6/11"
+  },
+  {
+    "id": "gphys_harmonic_oscillator_partition",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Excluding zero-point energy, Z=1/(1-exp(-beta*hbar*omega)); beta*hbar*omega=ln2 gives 2.",
+    "expr": "1/(1-exp(-log(2)))",
+    "exact": "2"
+  },
+  {
+    "id": "gphys_bose_mean_occupation",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Bose occupation 1/(exp(beta*(eps-mu))-1) at exponent ln2 equals 1.",
+    "expr": "1/(exp(log(2))-1)",
+    "exact": "1"
+  },
+  {
+    "id": "gphys_fermi_mean_occupation",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Fermi occupation 1/(exp(beta*(eps-mu))+1) at exponent ln3 equals 1/4.",
+    "expr": "1/(exp(log(3))+1)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gphys_bose_grand_partition_mode",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Single bosonic mode Xi=1/(1-z*exp(-beta*eps)); z=1/2 and beta*eps=ln2 give 4/3.",
+    "expr": "1/(1-(1/2)*exp(-log(2)))",
+    "exact": "4/3"
+  },
+  {
+    "id": "gphys_fermi_grand_partition_mode",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Single fermionic mode Xi=1+z*exp(-beta*eps); z=1/2 and beta*eps=ln2 give 5/4.",
+    "expr": "1+(1/2)*exp(-log(2))",
+    "exact": "5/4"
+  },
+  {
+    "id": "gphys_ideal_gas_volume_doubling_ratio",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Classical ideal-gas Z_N is proportional to V^N/N!; doubling V at N=3 multiplies Z by 2^3=8.",
+    "expr": "2^3",
+    "exact": "8"
+  },
+  {
+    "id": "gphys_entropy_volume_doubling_per_particle",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Entropy change per particle on doubling volume is k_B*ln2; in units k_B=1 this is ln2. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(2), digits: 16)",
+    "approx": 0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys_einstein_solid_multiplicity",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Einstein solid multiplicity C(q+N-1,N-1) for q=4 quanta and N=3 oscillators is C(6,2)=15.",
+    "expr": "6*5/2",
+    "exact": "15"
+  },
+  {
+    "id": "gphys_two_state_max_entropy",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Equal probabilities give S/k_B=-2*(1/2)ln(1/2)=ln2. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-((1/2)*log(1/2)+(1/2)*log(1/2)), digits: 16)",
+    "approx": 0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys_free_energy_two_level",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "F=-k_B*T*lnZ with k_B*T=2 and Z=3/2 gives -2ln(3/2). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-2*log(3/2), digits: 16)",
+    "approx": -0.810930216216329,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys_two_level_heat_capacity",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "C/k_B=x^2*exp(x)/(1+exp(x))^2 with x=beta*eps=2. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(4*exp(2)/(1+exp(2))^2, digits: 16)",
+    "approx": 0.419974341614026,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys_ising_correlation_third_neighbor",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "1D Ising correlation decays as (tanh K)^r; tanh K=1/3 and r=3 give 1/27.",
+    "expr": "(1/3)^3",
+    "exact": "1/27"
+  },
+  {
+    "id": "gphys_landau_order_parameter_squared",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Landau F=a*m^2+b*m^4 is minimized at m^2=-a/(2b); a=-2,b=1 give 1.",
+    "expr": "-(-2)/(2*1)",
+    "exact": "1"
+  },
+  {
+    "id": "gphys_landau_minimum_free_energy",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Minimum Landau free energy -a^2/(4b) for a=-2,b=1 equals -1.",
+    "expr": "-((-2)^2)/(4*1)",
+    "exact": "-1"
+  },
+  {
+    "id": "gphys_debye_heat_capacity_doubling_ratio",
+    "source": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/97bfdfb93240e2f48984629ad0c037de_MIT8_333F13_Lec23.pdf",
+    "reference": "MIT 8.333 Statistical Mechanics I, Lecture 23 (canonical/grand-canonical partition functions)",
+    "reason": "Low-temperature Debye heat capacity is proportional to T^3; doubling T multiplies it by 8.",
+    "expr": "2^3",
+    "exact": "8"
+  },
+  {
+    "id": "gphys_scalar_propagator_denominator_value",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "Stripping the factor i, scalar propagator 1/(p^2-m^2) at p^2=5,m^2=1 equals 1/4.",
+    "expr": "1/(5-1)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gphys_relativistic_dispersion_energy",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/1oizM2WmmSHhQce3xlU6Bw1o0YTIXiZyF_transcript.pdf",
+    "reference": "MIT 8.323 Lecture 5 (free scalar field, relativistic particles)",
+    "reason": "E=sqrt(p^2+m^2) for p=3,m=4 gives 5.",
+    "expr": "sqrt(3^2+4^2)",
+    "exact": "5"
+  },
+  {
+    "id": "gphys_yukawa_potential_unit_distance",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "Yukawa potential exp(-m*r)/r with m=ln2,r=1 equals 1/2.",
+    "expr": "exp(-log(2)*1)/1",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys_yukawa_potential_double_distance",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "Yukawa potential exp(-m*r)/r with m=ln2,r=2 equals exp(-2ln2)/2=1/8.",
+    "expr": "exp(-log(2)*2)/2",
+    "exact": "1/8"
+  },
+  {
+    "id": "gphys_coulomb_fourier_component",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "Fourier transform of Coulomb potential is proportional to 1/q^2; q=2 gives 1/4 in stripped units.",
+    "expr": "1/2^2",
+    "exact": "1/4"
+  },
+  {
+    "id": "gphys_klein_gordon_onshell_operator",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "Klein-Gordon operator eigenvalue -p^2+m^2 vanishes on shell p^2=m^2=25.",
+    "expr": "-25+25",
+    "exact": "0"
+  },
+  {
+    "id": "gphys_dirac_trace_time_component",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "In mostly-plus signature tr(gamma^mu gamma^nu)=4*eta^(mu nu); mu=nu=0 gives 4.",
+    "expr": "4*1",
+    "exact": "4"
+  },
+  {
+    "id": "gphys_dirac_identity_trace",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "Trace of the 4x4 Dirac identity is 4.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "gphys_gamma5_squared",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "(gamma^5)^2 is the identity, whose stripped eigenvalue is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gphys_spinor_normalization_ubar_u",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "Relativistic normalization ubar*u=2m; m=3 gives 6.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "gphys_mandelstam_s_head_on",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "Massless head-on collision with E=5 per particle gives s=4E^2=100.",
+    "expr": "4*5^2",
+    "exact": "100"
+  },
+  {
+    "id": "gphys_mandelstam_t_right_angle",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "Massless 2-to-2 scattering at 90 degrees has t=-s/2; s=100 gives -50.",
+    "expr": "-100/2",
+    "exact": "-50"
+  },
+  {
+    "id": "gphys_qed_beta_coefficient",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "One-loop QED running d(alpha)/d(ln mu)=2*alpha^2/(3pi); stripped coefficient is 2/(3pi). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2/(3*pi), digits: 16)",
+    "approx": 0.212206590789194,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys_qcd_beta0_six_flavors",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "QCD beta0=11-2*n_f/3; n_f=6 gives 7.",
+    "expr": "11-2*6/3",
+    "exact": "7"
+  },
+  {
+    "id": "gphys_qcd_beta0_three_flavors",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "QCD beta0=11-2*n_f/3; n_f=3 gives 9.",
+    "expr": "11-2*3/3",
+    "exact": "9"
+  },
+  {
+    "id": "gphys_casimir_energy_separation_ratio",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "Casimir energy density scales as a^-4; doubling plate separation multiplies it by 1/16.",
+    "expr": "(1/2)^4",
+    "exact": "1/16"
+  },
+  {
+    "id": "gphys_casimir_force_coefficient",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_pset_07sol.pdf",
+    "reference": "MIT 8.323 Relativistic Quantum Field Theory I, Problem Set 7 solutions (Feynman rules/propagators)",
+    "reason": "Casimir force per area magnitude is pi^2/(240*a^4) in natural units; stripped coefficient pi^2/240. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(pi^2/240, digits: 16)",
+    "approx": 0.041123351671206,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys_wick_rotation_i_squared",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/1oizM2WmmSHhQce3xlU6Bw1o0YTIXiZyF_transcript.pdf",
+    "reference": "MIT 8.323 Lecture 5 (propagators)",
+    "reason": "Wick rotation brings factors of i; i^2=-1.",
+    "expr": "simplify(im^2)",
+    "exact": "-1"
+  },
+  {
+    "id": "gphys_schwarzschild_radius",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 slides (Schwarzschild exterior)",
+    "reason": "In G=c=1 units r_s=2M; M=3 gives 6.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "gphys_schwarzschild_gtt_at_4m",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 slides (Schwarzschild exterior)",
+    "reason": "g_tt=-(1-2M/r); at r=4M this is -(1-1/2)=-1/2.",
+    "expr": "-(1-2/4)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "gphys_schwarzschild_grr_at_4m",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 slides (Schwarzschild exterior)",
+    "reason": "g_rr=1/(1-2M/r); at r=4M this is 2.",
+    "expr": "1/(1-2/4)",
+    "exact": "2"
+  },
+  {
+    "id": "gphys_gravitational_redshift_factor",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 slides (Schwarzschild exterior)",
+    "reason": "Static redshift factor sqrt(1-r_s/r); r_s=2,r=8/3 gives sqrt(1-3/4)=1/2.",
+    "expr": "sqrt(1-2/(8/3))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys_photon_sphere_radius",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 slides (Schwarzschild exterior)",
+    "reason": "Photon sphere is at r=3M; M=2 gives 6.",
+    "expr": "3*2",
+    "exact": "6"
+  },
+  {
+    "id": "gphys_isco_radius",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 slides (Schwarzschild exterior)",
+    "reason": "ISCO for Schwarzschild is at r=6M; M=2 gives 12.",
+    "expr": "6*2",
+    "exact": "12"
+  },
+  {
+    "id": "gphys_hawking_temperature_unit_mass",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity lecture notes index (compact sources/black holes)",
+    "reason": "Hawking temperature T=1/(8pi*M) in natural units; M=1 gives 1/(8pi). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1/(8*pi), digits: 16)",
+    "approx": 0.039788735772974,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys_bekenstein_entropy_m2",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity lecture notes index (compact sources/black holes)",
+    "reason": "Bekenstein-Hawking S=A/4=4pi*M^2; M=2 gives 16pi. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(16*pi, digits: 16)",
+    "approx": 50.26548245743669,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys_kretschmann_schwarzschild",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 slides (Schwarzschild exterior)",
+    "reason": "Kretschmann scalar K=48M^2/r^6; M=1,r=2 gives 48/64=3/4.",
+    "expr": "48*1^2/2^6",
+    "exact": "3/4"
+  },
+  {
+    "id": "gphys_tidal_acceleration",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 slides (Schwarzschild exterior)",
+    "reason": "Radial tidal acceleration scale 2M/r^3; M=4,r=2 gives 1 in natural units.",
+    "expr": "2*4/2^3",
+    "exact": "1"
+  },
+  {
+    "id": "gphys_perihelion_precession_value",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity lecture notes index (Schwarzschild geodesics)",
+    "reason": "Precession per orbit 6pi*M/(a(1-e^2)); with M=1 and a(1-e^2)=6 this is pi. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(6*pi*1/6, digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys_light_deflection_angle",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 slides (Schwarzschild exterior)",
+    "reason": "Light deflection 4M/b in natural units; M=1,b=2 gives 2 (weak-field formula value).",
+    "expr": "4*1/2",
+    "exact": "2"
+  },
+  {
+    "id": "gphys_shapiro_delay_coefficient",
+    "source": "https://web.mit.edu/sahughes/www/8.962/lec21_slides.pdf",
+    "reference": "MIT 8.962 General Relativity, Lecture 21 slides (Schwarzschild exterior)",
+    "reason": "Shapiro delay scale 2M*ln(ratio); M=3 and ln(ratio)=ln(e)=1 give 6.",
+    "expr": "2*3*log(exp(1))",
+    "exact": "6"
+  },
+  {
+    "id": "gphys_friedmann_hubble_squared",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity lecture notes index (cosmology/Friedmann equations)",
+    "reason": "Flat Friedmann H^2=8pi*rho/3; rho=3/(8pi) gives H^2=1, written with pi cancelling as 8*3/(3*8).",
+    "expr": "8*3/(3*8)",
+    "exact": "1"
+  },
+  {
+    "id": "gphys_critical_density_h2",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity lecture notes index (cosmology/Friedmann equations)",
+    "reason": "Critical density 3H^2/(8pi); H=2 gives 3/(2pi). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(3*2^2/(8*pi), digits: 16)",
+    "approx": 0.477464829275686,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys_de_sitter_hubble",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity lecture notes index (cosmology)",
+    "reason": "de Sitter H=sqrt(Lambda/3); Lambda=12 gives 2.",
+    "expr": "sqrt(12/3)",
+    "exact": "2"
+  },
+  {
+    "id": "gphys_kerr_outer_horizon",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity lecture notes index (compact sources)",
+    "reason": "Kerr outer horizon r_+=M+sqrt(M^2-a^2); M=5,a=3 gives 9.",
+    "expr": "5+sqrt(5^2-3^2)",
+    "exact": "9"
+  },
+  {
+    "id": "gphys_kerr_ergosphere_equator",
+    "source": "https://web.mit.edu/sahughes/www/8.962/index.html",
+    "reference": "MIT 8.962 General Relativity lecture notes index (compact sources)",
+    "reason": "Kerr ergosphere at equator is r=2M; M=5 gives 10.",
+    "expr": "2*5",
+    "exact": "10"
+  },
+  {
+    "id": "gphys_fermi_wavevector_density_doubling",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 10 (density of states/Fermi level)",
+    "reason": "k_F is proportional to n^(1/3); doubling density multiplies k_F by 2^(1/3). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2^(1/3), digits: 16)",
+    "approx": 1.259921049894873,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys_fermi_energy_density_octupling",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 10 (density of states/Fermi level)",
+    "reason": "E_F is proportional to n^(2/3); eightfold density multiplies E_F by 4.",
+    "expr": "8^(2/3)",
+    "exact": "4"
+  },
+  {
+    "id": "gphys_density_of_states_at_fermi",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 10 (density of states/Fermi level)",
+    "reason": "3D free-electron g(E_F)=3n/(2E_F); n=4,E_F=2 give 3.",
+    "expr": "3*4/(2*2)",
+    "exact": "3"
+  },
+  {
+    "id": "gphys_fermi_gas_mean_kinetic_energy",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 10 (density of states/Fermi level)",
+    "reason": "Mean kinetic energy at T=0 is 3E_F/5; E_F=5 gives 3.",
+    "expr": "3*5/5",
+    "exact": "3"
+  },
+  {
+    "id": "gphys_degeneracy_pressure",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 10 (density of states/Fermi level)",
+    "reason": "Degeneracy pressure P=2nE_F/5; n=5,E_F=5 give 10.",
+    "expr": "2*5*5/5",
+    "exact": "10"
+  },
+  {
+    "id": "gphys_sommerfeld_coefficient",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 10 (density of states/Fermi level)",
+    "reason": "Electronic C/T=pi^2*k_B^2*g(E_F)/3; k_B=1,g=3 give pi^2. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(pi^2*1^2*3/3, digits: 16)",
+    "approx": 9.869604401089358,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys_debye_heat_capacity_half_theta",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 10 (density of states/Fermi level)",
+    "reason": "Debye C=(12pi^4/5)(T/theta_D)^3 per mole in units R=1; T=theta_D/2 gives 3pi^4/10. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((12*pi^4/5)*(1/2)^3, digits: 16)",
+    "approx": 29.222727310200725,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys_einstein_heat_capacity_ln2",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 10 (density of states/Fermi level)",
+    "reason": "Einstein C/(3R)=x^2*exp(x)/(exp(x)-1)^2 with x=ln2 gives 2(ln2)^2; expr uses x=ln2 directly. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((log(2)^2)*exp(log(2))/(exp(log(2))-1)^2, digits: 16)",
+    "approx": 0.960906027836403,
+    "atol": 1e-14
+  },
+  {
+    "id": "gphys_debye_phonon_dos_doubling",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 10 (density of states/Fermi level)",
+    "reason": "Debye phonon density of states is proportional to omega^2; doubling omega multiplies it by 4.",
+    "expr": "2^2",
+    "exact": "4"
+  },
+  {
+    "id": "gphys_tight_binding_energy_pi_third",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 6 (Bloch theorem/bands)",
+    "reason": "1D tight-binding E=-2t*cos(k*a); t=2,k*a=pi/3 gives -2.",
+    "expr": "-2*2*cos(pi/3)",
+    "exact": "-2"
+  },
+  {
+    "id": "gphys_tight_binding_bandwidth",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 6 (Bloch theorem/bands)",
+    "reason": "1D tight-binding bandwidth is 4t; t=3 gives 12.",
+    "expr": "4*3",
+    "exact": "12"
+  },
+  {
+    "id": "gphys_tight_binding_effective_mass",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec10/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 6 (Bloch theorem/bands)",
+    "reason": "Band-bottom effective mass hbar^2/(2*t*a^2); hbar=a=1,t=2 give 1/4.",
+    "expr": "1/(2*2*1^2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gphys_bcs_gap_ratio",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec22/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 22 (Cooper instability/BCS)",
+    "reason": "BCS weak-coupling 2Delta/(k_B*T_c)=3.528, i.e. 441/125.",
+    "expr": "2*1764/1000",
+    "exact": "441/125"
+  },
+  {
+    "id": "gphys_bcs_tc_from_gap",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec22/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 22 (Cooper instability/BCS)",
+    "reason": "Delta=1.764*k_B*T_c; Delta/k_B=4.41 gives T_c=2.5=5/2.",
+    "expr": "441/100/(1764/1000)",
+    "exact": "5/2"
+  },
+  {
+    "id": "gphys_london_penetration_density_ratio",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec22/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 22 (superconductivity)",
+    "reason": "London penetration depth scales as n_s^(-1/2); quadrupling n_s multiplies lambda by 1/2.",
+    "expr": "1/sqrt(4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys_flux_quantum_ratio",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec14/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 14 (flux/quantum Hall)",
+    "reason": "Superconducting flux quantum h/(2e) is half of h/e.",
+    "expr": "(1/2)/1",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys_quantum_hall_conductance_nu3",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec14/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 14 (quantum Hall effect)",
+    "reason": "Hall conductance sigma_xy=nu*e^2/h; nu=3 gives 3 in units e^2/h.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gphys_quantum_hall_resistance_nu2_ratio",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec14/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 14 (quantum Hall effect)",
+    "reason": "Hall resistance h/(nu*e^2) at nu=2 is half of h/e^2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gphys_landau_level_degeneracy_ratio",
+    "source": "https://ocw.mit.edu/courses/8-511-theory-of-solids-i-fall-2004/resources/lec14/",
+    "reference": "MIT 8.511 Theory of Solids I, Lecture 14 (quantum Hall effect)",
+    "reason": "Landau degeneracy per area eB/h is proportional to B; doubling B doubles degeneracy, ratio 2.",
+    "expr": "2/1",
+    "exact": "2"
+  }
+]

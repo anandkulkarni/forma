@@ -1,0 +1,602 @@
+[
+  {
+    "id": "gtopo26_char_line_bundle_o2_cp3_c1_cube",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "For O(2) over CP^3, c1=2h and h^3 evaluates to 1, so c1^3 evaluates to 2^3.",
+    "expr": "2^3",
+    "exact": "8"
+  },
+  {
+    "id": "gtopo26_char_line_bundle_o_minus3_cp4_c1_fourth",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "For O(-3) over CP^4, c1=-3h and h^4 evaluates to 1, giving (-3)^4.",
+    "expr": "(-3)^4",
+    "exact": "81"
+  },
+  {
+    "id": "gtopo26_char_sum_roots_2_minus1_c2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 35, Thom class and Whitney sum formula",
+    "reason": "By splitting and Whitney multiplicativity, roots 2h and -h give c2=(2)(-1)h^2.",
+    "expr": "2*(-1)",
+    "exact": "-2"
+  },
+  {
+    "id": "gtopo26_char_sum_roots_3_2_minus1_c3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 35, Thom class and Whitney sum formula",
+    "reason": "The top Chern class is the product of Chern roots 3, 2, and -1 in units of h.",
+    "expr": "3*2*(-1)",
+    "exact": "-6"
+  },
+  {
+    "id": "gtopo26_char_dual_roots_1_2_3_c2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "Dualizing negates roots to -1,-2,-3; c2 is the pairwise sum 2+3+6.",
+    "expr": "2+3+6",
+    "exact": "11"
+  },
+  {
+    "id": "gtopo26_char_twist_roots_1_2_by_3_c2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "Twisting roots 1 and 2 by a line bundle of root 3 gives roots 4 and 5, whose product is c2.",
+    "expr": "4*5",
+    "exact": "20"
+  },
+  {
+    "id": "gtopo26_char_rp6_w3_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "The tangent Stiefel-Whitney class of RP^6 is (1+a)^7 truncated; the a^3 coefficient is 35, odd.",
+    "expr": "35-2*17",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_char_rp6_w6_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "In (1+a)^7 the a^6 coefficient is 7, odd, so w6 has coefficient 1 mod 2.",
+    "expr": "7-2*3",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_char_rp7_w4_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "For RP^7 the total class is (1+a)^8 truncated; the a^4 coefficient 70 is even.",
+    "expr": "70-2*35",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo26_char_rp8_w8_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "For RP^8 the total class is (1+a)^9 truncated; the a^8 coefficient 9 is odd.",
+    "expr": "9-2*4",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_char_rp8_w2_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "For RP^8, w2 has coefficient binomial(9,2)=36, which vanishes mod 2.",
+    "expr": "36-2*18",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo26_char_rp2_product_w2_monomials",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 35, Thom class and Whitney sum formula",
+    "reason": "Whitney product gives w2=a^2+ab+b^2 for RP^2 x RP^2, with three monomials.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo26_char_rp2_product_w4_eval",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 35, Thom class and Whitney sum formula",
+    "reason": "The degree-four term of (1+a+a^2)(1+b+b^2) is a^2 b^2, evaluating to 1.",
+    "expr": "1*1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_char_tangent_s6_euler_eval",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "The Euler class of TS^6 evaluates to the Euler characteristic 1+1=2.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_char_tangent_s5_euler_eval",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "The Euler class of TS^5 evaluates to chi(S^5)=1-1=0.",
+    "expr": "1-1",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo26_char_chern_character2_roots_2_3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "For Chern roots 2 and 3, ch2=(2^2+3^2)/2.",
+    "expr": "(2^2+3^2)/2",
+    "exact": "13/2"
+  },
+  {
+    "id": "gtopo26_char_chern_character3_roots_1_2_3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "For roots 1,2,3, ch3=(1+8+27)/6.",
+    "expr": "(1+8+27)/6",
+    "exact": "6"
+  },
+  {
+    "id": "gtopo26_char_todd_degree2_cp2_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "On CP^2, c1=3h and c2=3h^2; the Todd degree-two coefficient is (c1^2+c2)/12=(9+3)/12.",
+    "expr": "(9+3)/12",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_char_cp4_p1_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 36, Pontryagin classes",
+    "reason": "For CP^4, c1=5h and c2=10h^2, so p1=c1^2-2c2 has coefficient 25-20.",
+    "expr": "25-20",
+    "exact": "5"
+  },
+  {
+    "id": "gtopo26_char_cp4_p2_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 36, Pontryagin classes",
+    "reason": "Using c1=5,c2=10,c3=10,c4=5 in units of h, p2=c2^2-2c1c3+2c4=100-100+10.",
+    "expr": "100-100+10",
+    "exact": "10"
+  },
+  {
+    "id": "gtopo26_char_cp4_l_genus_degree8",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 36, Pontryagin classes",
+    "reason": "The Hirzebruch L-class degree-eight term is (7p2-p1^2)/45=(70-25)/45 for CP^4.",
+    "expr": "(7*10-25)/45",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_char_k3_ahat_genus",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 36, Pontryagin classes",
+    "reason": "For a K3 surface signature is -16 and A-hat genus is -signature/8.",
+    "expr": "16/8",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_char_hp2_p1_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 36, Pontryagin classes",
+    "reason": "For quaternionic projective plane HP^2, p1=2u for the positive generator u of H^4, so its coefficient is 2.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_char_rp2_wu_v2_eval",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 37, Steenrod operations",
+    "reason": "For RP^2, w1=a and w2=a^2; Wu class v2=w1^2+w2 has mod-2 coefficient 1+1-2=0.",
+    "expr": "1+1-2",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo26_char_bu2_h8_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "H^8(BU(2)) has monomials c1^4, c1^2 c2, and c2^2, hence dimension 3.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo26_bord_mo2_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Unoriented bordism is polynomial on generators in degrees not one less than a power of 2; degree 2 has the single partition [2].",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_bord_mo3_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Degree 3 has no partition into allowed unoriented generator degrees 2,4,5,... , so MO_3 has dimension 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo26_bord_mo4_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Allowed partitions of 4 are [4] and [2+2], giving dimension 2.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_bord_mo5_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "The only allowed partition of 5 is [5], since 3+2 uses the forbidden degree 3.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_bord_mo6_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Allowed partitions of 6 are [6], [4+2], and [2+2+2], giving dimension 3.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo26_bord_mo7_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Allowed partitions of 7 reduce to [5+2], since degree 7 itself is forbidden.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_bord_mo8_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Allowed partitions of 8 are 8, 6+2, 4+4, 4+2+2, and 2+2+2+2: five in total.",
+    "expr": "1+1+1+1+1",
+    "exact": "5"
+  },
+  {
+    "id": "gtopo26_bord_mo9_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Allowed partitions of 9 are 9, 5+4, and 5+2+2, giving dimension 3.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo26_bord_mo10_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Allowed partitions of 10 are 10,8+2,6+4,6+2+2,5+5,4+4+2,4+2+2+2,2+2+2+2+2: eight total.",
+    "expr": "sum(i in 1..8, 1)",
+    "exact": "8"
+  },
+  {
+    "id": "gtopo26_bord_oriented4_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Oriented bordism in degree 4 is Z, detected by signature, so its rank is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_bord_oriented5_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 40, Applications of cobordism",
+    "reason": "Oriented bordism in degree 5 is Z/2, generated by the Wu manifold, hence order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_bord_oriented8_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Oriented bordism in degree 8 has rank 2, with Pontryagin numbers giving two independent rational invariants.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_bord_oriented9_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 40, Applications of cobordism",
+    "reason": "Oriented bordism in degree 9 is (Z/2)^2, whose order is 2*2.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo26_bord_signature_cp2_times_reverse_cp2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Signature is multiplicative under products and changes sign under orientation reversal: 1*(-1).",
+    "expr": "1*(-1)",
+    "exact": "-1"
+  },
+  {
+    "id": "gtopo26_bord_spin1_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 40, Applications of cobordism",
+    "reason": "Spin bordism in degree 1 is Z/2, detected by the mod-2 index, so its order is 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_bord_spin2_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 40, Applications of cobordism",
+    "reason": "Spin bordism in degree 2 is Z/2, detected by the Arf invariant, so its order is 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_bord_spin4_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 40, Applications of cobordism",
+    "reason": "Spin bordism in degree 4 is Z, detected by A-hat genus, hence rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_bord_spin8_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 40, Applications of cobordism",
+    "reason": "Spin bordism in degree 8 has rank 2, corresponding to the two rational Pontryagin directions.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_bord_string3_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 40, Applications of cobordism",
+    "reason": "String bordism in degree 3 is Z/24, so the group order is 24.",
+    "expr": "24",
+    "exact": "24"
+  },
+  {
+    "id": "gtopo26_bord_complex_real6_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Complex bordism in real degree 6 has rank equal to partitions of complex dimension 3: three partitions.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo26_bord_complex_real8_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Complex bordism in real degree 8 has rank equal to partitions of 4, namely 5.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "gtopo26_bord_complex_real5_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Complex bordism is concentrated in even real degrees, so degree 5 has rank 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo26_bord_framed3_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 40, Applications of cobordism",
+    "reason": "Framed bordism in degree 3 is the stable stem pi_3^S=Z/24, of order 24.",
+    "expr": "24",
+    "exact": "24"
+  },
+  {
+    "id": "gtopo26_bord_framed7_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 40, Applications of cobordism",
+    "reason": "Framed bordism in degree 7 is pi_7^S=Z/240, of order 240.",
+    "expr": "240",
+    "exact": "240"
+  },
+  {
+    "id": "gtopo26_bord_cp3_c1_c2_number",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "For CP^3, c1=4h and c2=6h^2, so the Chern number c1 c2 evaluates to 24.",
+    "expr": "4*6",
+    "exact": "24"
+  },
+  {
+    "id": "gtopo26_hom_stable_stem4_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "The stable stem pi_4^S is zero, a group of order 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_hom_stable_stem5_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "The stable stem pi_5^S is zero, a group of order 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_hom_stable_stem6_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "The stable stem pi_6^S is Z/2, of order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_hom_stable_stem8_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "The stable stem pi_8^S is (Z/2)^2, whose order is 2*2.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo26_hom_stable_stem9_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "The stable stem pi_9^S is (Z/2)^3, whose order is 2^3.",
+    "expr": "2^3",
+    "exact": "8"
+  },
+  {
+    "id": "gtopo26_hom_stable_stem10_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "The stable stem pi_10^S is Z/2 x Z/3, of order 2*3.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "gtopo26_hom_stable_stem11_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "The stable stem pi_11^S is Z/504, of order 504.",
+    "expr": "504",
+    "exact": "504"
+  },
+  {
+    "id": "gtopo26_hom_pi4_su2_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, Homotopy long exact sequence and homotopy fibers",
+    "reason": "SU(2) is S^3 and pi_4(S^3)=Z/2, so the order is 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_hom_pi5_su2_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, Homotopy long exact sequence and homotopy fibers",
+    "reason": "SU(2) is S^3 and pi_5(S^3)=Z/2, so the order is 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_hom_pi6_su2_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, Homotopy long exact sequence and homotopy fibers",
+    "reason": "SU(2) is S^3 and pi_6(S^3)=Z/12, so the order is 12.",
+    "expr": "12",
+    "exact": "12"
+  },
+  {
+    "id": "gtopo26_hom_pi3_su3_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, Homotopy long exact sequence and homotopy fibers",
+    "reason": "The fibration SU(2)->SU(3)->S^5 gives pi_3(SU(3))=Z, of rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_hom_pi5_su3_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, Homotopy long exact sequence and homotopy fibers",
+    "reason": "The fibration SU(2)->SU(3)->S^5 gives pi_5(SU(3))=Z, of rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_hom_pi3_so4_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, Homotopy long exact sequence and homotopy fibers",
+    "reason": "SO(4) has two simple factors in its double cover SU(2)xSU(2), so pi_3 has rank 1+1.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_hom_pi2_so3_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, Homotopy long exact sequence and homotopy fibers",
+    "reason": "SO(3) has universal cover S^3, whose pi_2 vanishes, so the rank is 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo26_hom_pi4_bsu2_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, Homotopy long exact sequence and homotopy fibers",
+    "reason": "For a classifying space pi_4(BSU(2)) is pi_3(SU(2))=Z, hence rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_hom_loop_s3_pi2_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, Homotopy long exact sequence and homotopy fibers",
+    "reason": "Looping shifts homotopy groups: pi_2(Omega S^3)=pi_3(S^3)=Z, of rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_hom_vector_fields_s7_max",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 15, Obstruction theory",
+    "reason": "Radon-Hurwitz gives rho(8)-1=8-1=7 independent vector fields on S^7 at most, and this bound is attained.",
+    "expr": "8-1",
+    "exact": "7"
+  },
+  {
+    "id": "gtopo26_hom_vector_fields_s11_max",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 15, Obstruction theory",
+    "reason": "For S^11, 12=4*3 gives Radon-Hurwitz number rho(12)=4, so the maximum is 4-1.",
+    "expr": "4-1",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo26_hom_hopf_invariant_dimensions_count",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 15, Obstruction theory",
+    "reason": "Hopf invariant one occurs only in dimensions 1,2,4,8: four dimensions.",
+    "expr": "1+1+1+1",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo26_hom_kz2_h4_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 14, Representability of cohomology",
+    "reason": "H^*(K(Z,2);Z) is polynomial on a degree-two class; degree 4 is spanned by its square, rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_hom_kz2_h5_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 14, Representability of cohomology",
+    "reason": "The polynomial algebra on an even degree-two generator has no degree-five part, so H^5 rank is 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo26_hom_kz2_h6_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 14, Representability of cohomology",
+    "reason": "Degree 6 in the polynomial algebra on a degree-two class is spanned by the cube, rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_hom_ko1_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "Real K-theory KO_1 is Z/2 by Bott periodicity, of order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_hom_ko2_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "Real K-theory KO_2 is Z/2 by Bott periodicity, of order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_hom_ku1_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "Complex K-theory is 2-periodic with KU_1=0, hence rank 0.",
+    "expr": "0",
+    "exact": "0"
+  }
+]

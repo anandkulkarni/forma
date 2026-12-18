@@ -1,0 +1,612 @@
+[
+  {
+    "id": "gtc_tree_edges_17",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Theorem 5",
+    "reason": "A tree on 17 vertices has one fewer edge than vertices, namely 17-1=16.",
+    "expr": "17-1",
+    "exact": "16"
+  },
+  {
+    "id": "gtc_forest_edges_components",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Section 4",
+    "reason": "A forest with 23 vertices and 5 tree components has sum(n_i-1)=23-5=18 edges.",
+    "expr": "23-5",
+    "exact": "18"
+  },
+  {
+    "id": "gtc_tree_degree_sum",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Theorem 5",
+    "reason": "A 14-vertex tree has 13 edges, and each edge contributes 2 to the degree sum, giving 26.",
+    "expr": "2*(14-1)",
+    "exact": "26"
+  },
+  {
+    "id": "gtc_tree_leaf_count_degree_sequence",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Theorem 6",
+    "reason": "The degree sequence sums to 14=2(9-1), as required for a 9-vertex tree; exactly six entries equal 1, so there are six leaves.",
+    "setup": "d := [1,1,1,1,1,1,2,3,3]",
+    "expr": "sum(i in 1..9, if d[i]=1 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "gtc_tree_internal_count_degree_sequence",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Theorem 6",
+    "reason": "In the same 9-vertex tree degree sequence, the entries greater than 1 are 2,3,3, so there are three internal vertices.",
+    "setup": "d := [1,1,1,1,1,1,2,3,3]",
+    "expr": "sum(i in 1..9, if d[i]>1 then 1 else 0)",
+    "exact": "3"
+  },
+  {
+    "id": "gtc_prufer_sequences_eight_labels",
+    "source": "https://math.mit.edu/~apost/courses/18.212_2024/",
+    "reference": "MIT 18.212 Lecture 26, Prufer coding",
+    "reason": "Prufer codes for 8 labeled vertices have length 8-2=6 with 8 choices per entry, giving 8^6=262144 codes.",
+    "expr": "8^6",
+    "exact": "262144"
+  },
+  {
+    "id": "gtc_prufer_degree_from_occurrences",
+    "source": "https://math.mit.edu/~apost/courses/18.212_2024/",
+    "reference": "MIT 18.212 Lecture 26, Prufer coding",
+    "reason": "In a Prufer code a vertex degree is one plus its number of occurrences. Vertex 2 occurs three times in this code, so its degree is 4.",
+    "setup": "p := [2,2,5,2,7,5]",
+    "expr": "1+sum(i in 1..6, if p[i]=2 then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "gtc_cayley_k7_spanning_trees",
+    "source": "https://math.mit.edu/~apost/courses/18.212_2024/",
+    "reference": "MIT 18.212 Lecture 25, Cayley formula",
+    "reason": "Cayley's formula gives 7^(7-2)=7^5=16807 spanning trees of K7.",
+    "expr": "7^5",
+    "exact": "16807"
+  },
+  {
+    "id": "gtc_complete_bipartite_spanning_trees",
+    "source": "https://www.ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/1c947fa02a84f4538bdd3caf95e67ee5_MIT18_212S19_lec26.pdf",
+    "reference": "MIT 18.212 Lecture 26, Corollary 11",
+    "reason": "For K_{3,5}, the complete-bipartite spanning-tree formula gives 3^(5-1)*5^(3-1)=81*25=2025.",
+    "expr": "3^4*5^2",
+    "exact": "2025"
+  },
+  {
+    "id": "gtc_cycle_spanning_trees",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_session21.pdf",
+    "reference": "MIT 6.042J Section 11.10.3",
+    "reason": "A spanning tree of C12 is obtained by deleting exactly one of its 12 cycle edges, so there are 12 spanning trees.",
+    "expr": "12",
+    "exact": "12"
+  },
+  {
+    "id": "gtc_perfect_binary_tree_nodes",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_session21.pdf",
+    "reference": "MIT 6.042J Section 11.10.1",
+    "reason": "A perfect binary tree with levels 0 through 5 has 1+2+4+8+16+32=63 vertices.",
+    "expr": "sum(i in 0..5, 2^i)",
+    "exact": "63"
+  },
+  {
+    "id": "gtc_perfect_binary_tree_leaves",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_session21.pdf",
+    "reference": "MIT 6.042J Section 11.10.1",
+    "reason": "The bottom level, level 5, of a perfect binary tree contains 2^5=32 leaves.",
+    "expr": "2^5",
+    "exact": "32"
+  },
+  {
+    "id": "gtc_full_binary_tree_edges",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_session21.pdf",
+    "reference": "MIT 6.042J Theorem 11.10.3(6)",
+    "reason": "A full binary tree with 19 internal vertices has 20 leaves and 39 vertices total, hence 38 edges.",
+    "expr": "2*19",
+    "exact": "38"
+  },
+  {
+    "id": "gtc_kruskal_mst_weight",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_session21.pdf",
+    "reference": "MIT 6.042J Section 11.10.4, Algorithm 2 (Kruskal)",
+    "reason": "On a six-vertex weighted graph, Kruskal's algorithm accepts edges of weights 2,3,5,7,11 in that order; the MST weight is their sum, 28.",
+    "expr": "2+3+5+7+11",
+    "exact": "28"
+  },
+  {
+    "id": "gtc_weighted_tree_diameter_path",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_session21.pdf",
+    "reference": "MIT 6.042J Theorem 11.10.3(2)",
+    "reason": "The unique tree path between the diameter endpoints has edge weights 4,1,6,2,3, whose sum is the diameter 16.",
+    "expr": "4+1+6+2+3",
+    "exact": "16"
+  },
+  {
+    "id": "gtc_path_graph_endpoint_distance",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Definitions 1-3",
+    "reason": "The endpoints of P5 are joined by its unique path with 5-1=4 edges.",
+    "expr": "5-1",
+    "exact": "4"
+  },
+  {
+    "id": "gtc_cycle_graph_distance",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Definitions 1-3",
+    "reason": "Vertices at cyclic separation 4 on C9 have route lengths 4 and 5 around the two sides, so their distance is the smaller value 4.",
+    "expr": "if 4<5 then 4 else 5",
+    "exact": "4"
+  },
+  {
+    "id": "gtc_grid_graph_corner_distance",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Definitions 1-3",
+    "reason": "Opposite corners of a 4-by-7 grid graph differ by 3 row steps and 6 column steps, and monotone routes attain 9 steps.",
+    "expr": "3+6",
+    "exact": "9"
+  },
+  {
+    "id": "gtc_hypercube_complement_distance",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Definitions 1-3",
+    "reason": "Complementary vertices of the 6-dimensional hypercube differ in all six coordinates, and each edge flips one coordinate, so the distance is 6.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "gtc_dijkstra_weighted_distance",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d819e7f4568aced8d5b59e03db6c7b67_MIT6_006S20_lec13.pdf",
+    "reference": "MIT 6.006 Lecture 13, Dijkstra relaxation",
+    "reason": "With edges s-a=2,a-b=1,b-c=1,c-t=3 and alternatives s-b=5,a-c=4,b-t=7, the route s-a-b-c-t has weight 7 and Dijkstra relaxation shows no route is shorter.",
+    "expr": "2+1+1+3",
+    "exact": "7"
+  },
+  {
+    "id": "gtc_bellman_ford_negative_edge_distance",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/7d7d5c35490f41b7b037cafbda7019ad_MIT6_006S20_lec14.pdf",
+    "reference": "MIT 6.006 Lecture 14, Bellman-Ford summary",
+    "reason": "With s-a=4,s-b=1,b-a=-2,a-t=3,b-t=6 and no negative cycle, the shortest s-t route is s-b-a-t with weight 1-2+3=2.",
+    "expr": "1-2+3",
+    "exact": "2"
+  },
+  {
+    "id": "gtc_dag_longest_path",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/7d7d5c35490f41b7b037cafbda7019ad_MIT6_006S20_lec14.pdf",
+    "reference": "MIT 6.006 Lecture 14, DAG relaxation summary",
+    "reason": "In the DAG with s-a=3,a-b=4,b-t=2,s-b=5,a-t=5,s-t=6, topological relaxation gives the longest s-t path s-a-b-t of weight 9.",
+    "expr": "3+4+2",
+    "exact": "9"
+  },
+  {
+    "id": "gtc_floyd_warshall_relaxation",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/7d7d5c35490f41b7b037cafbda7019ad_MIT6_006S20_lec14.pdf",
+    "reference": "MIT 6.006 Lecture 14, all-pairs shortest paths",
+    "reason": "A Floyd-Warshall update compares the current distance 11 with the two-leg route 4+5=9 and keeps 9.",
+    "expr": "if 11<4+5 then 11 else 4+5",
+    "exact": "9"
+  },
+  {
+    "id": "gtc_johnson_reweighted_edge",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/7d7d5c35490f41b7b037cafbda7019ad_MIT6_006S20_lec14.pdf",
+    "reference": "MIT 6.006 Lecture 14, Johnson reweighting",
+    "reason": "Johnson reweighting replaces w(u,v)=-2 by w(u,v)+h(u)-h(v); with h(u)=5 and h(v)=2 this is -2+5-2=1.",
+    "expr": "-2+5-2",
+    "exact": "1"
+  },
+  {
+    "id": "gtc_star_walks_length_two_center",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Definition 1",
+    "reason": "A length-2 walk from the center of K_{1,5} to itself chooses one of five leaves for the outward step and must return along the same edge, giving 5 walks.",
+    "expr": "sum(i in 1..5, 1)",
+    "exact": "5"
+  },
+  {
+    "id": "gtc_path_walks_length_three_endpoints",
+    "source": "https://www.ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/1c947fa02a84f4538bdd3caf95e67ee5_MIT18_212S19_lec26.pdf",
+    "reference": "MIT 18.212 Lecture 26, Definition 2",
+    "reason": "The (1,4) entry of A^3 counts length-3 walks from vertex 1 to vertex 4 in P4; the only such walk is 1-2-3-4, so the count is 1.",
+    "setup": "A := [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]",
+    "expr": "(A*A*A)[1,4]",
+    "exact": "1"
+  },
+  {
+    "id": "gtc_cycle_walks_length_four_opposite",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Definition 1",
+    "reason": "Length-4 walks between opposite vertices of C4 use three steps in one cyclic direction and one in the other: 2 choices of majority direction and 4 positions for the minority step, giving 8.",
+    "expr": "2*(4*3*2/(3*2*1))",
+    "exact": "8"
+  },
+  {
+    "id": "gtc_shortest_path_tree_edges",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d819e7f4568aced8d5b59e03db6c7b67_MIT6_006S20_lec13.pdf",
+    "reference": "MIT 6.006 Lecture 13, Dijkstra correctness",
+    "reason": "A shortest-path tree spanning 13 reachable vertices is a tree, so it has 13-1=12 edges.",
+    "expr": "13-1",
+    "exact": "12"
+  },
+  {
+    "id": "gtc_bellman_ford_relaxation_count",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/7d7d5c35490f41b7b037cafbda7019ad_MIT6_006S20_lec14.pdf",
+    "reference": "MIT 6.006 Lecture 14, Bellman-Ford summary",
+    "reason": "Bellman-Ford performs |V|-1=8 rounds over |E|=23 edges, for 8*23=184 edge relaxations.",
+    "expr": "(9-1)*23",
+    "exact": "184"
+  },
+  {
+    "id": "gtc_floyd_warshall_update_count",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/7d7d5c35490f41b7b037cafbda7019ad_MIT6_006S20_lec14.pdf",
+    "reference": "MIT 6.006 Lecture 14, all-pairs shortest paths",
+    "reason": "Floyd-Warshall updates all ordered vertex pairs for each intermediate vertex, giving 8^3=512 updates on eight vertices.",
+    "expr": "8^3",
+    "exact": "512"
+  },
+  {
+    "id": "gtc_even_cycle_chromatic_number",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/31.%20Chromatic%20Numbers%20and%20Polynomials/Chromatic%20Numbers%20and%20Polynomials.pdf",
+    "reference": "MIT 18.211 Lecture 31, Example 4",
+    "reason": "C10 is bipartite and has edges, so its chromatic number is 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtc_odd_cycle_chromatic_number",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/31.%20Chromatic%20Numbers%20and%20Polynomials/Chromatic%20Numbers%20and%20Polynomials.pdf",
+    "reference": "MIT 18.211 Lecture 31, Example 4",
+    "reason": "C11 is not bipartite, so two colors do not suffice, while alternating two colors around ten vertices and using a third on the last gives a proper coloring; chi=3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gtc_complete_graph_chromatic_number",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/31.%20Chromatic%20Numbers%20and%20Polynomials/Chromatic%20Numbers%20and%20Polynomials.pdf",
+    "reference": "MIT 18.211 Lecture 31, Example 5",
+    "reason": "Every pair of vertices in K8 is adjacent, so all eight vertices need distinct colors and chi(K8)=8.",
+    "expr": "8",
+    "exact": "8"
+  },
+  {
+    "id": "gtc_complete_bipartite_chromatic_number",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/31.%20Chromatic%20Numbers%20and%20Polynomials/Chromatic%20Numbers%20and%20Polynomials.pdf",
+    "reference": "MIT 18.211 Lecture 31, Example 3",
+    "reason": "K_{4,7} is bipartite with edges present; coloring the two parts differently is proper and one color cannot work, so chi=2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtc_greedy_degree_color_bound",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_session20.pdf",
+    "reference": "MIT 6.042J Theorem 11.7.3",
+    "reason": "A graph of maximum degree 8 is greedily colorable with at most 8+1=9 colors.",
+    "expr": "8+1",
+    "exact": "9"
+  },
+  {
+    "id": "gtc_brooks_degree_color_bound",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/32.%20Brooks%27%20Theorem/Brooks%27%20Theorem.pdf",
+    "reference": "MIT 18.211 Lecture 32, Theorem 4 (Brooks)",
+    "reason": "A connected graph with maximum degree 6 that is neither complete nor an odd cycle satisfies chi<=6 by Brooks' theorem, so the Brooks bound is 6.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "gtc_path_chromatic_polynomial_value",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/31.%20Chromatic%20Numbers%20and%20Polynomials/Chromatic%20Numbers%20and%20Polynomials.pdf",
+    "reference": "MIT 18.211 Lecture 31, Example 9",
+    "reason": "P5 has chromatic polynomial k(k-1)^4; at k=4 this is 4*3^4=324 proper colorings.",
+    "expr": "4*3^4",
+    "exact": "324"
+  },
+  {
+    "id": "gtc_cycle_chromatic_polynomial_value",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/0.%20Problem%20Sets/PS6%20Solutions/PS6%20Solutions.pdf",
+    "reference": "MIT 18.211 Problem Set 6, Problem 4",
+    "reason": "C6 has chromatic polynomial (k-1)^6+(k-1); at k=3 this is 2^6+2=66.",
+    "expr": "2^6+2",
+    "exact": "66"
+  },
+  {
+    "id": "gtc_complete_chromatic_polynomial_value",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/31.%20Chromatic%20Numbers%20and%20Polynomials/Chromatic%20Numbers%20and%20Polynomials.pdf",
+    "reference": "MIT 18.211 Lecture 31, Example 10",
+    "reason": "Proper 7-colorings of K5 assign distinct colors successively: 7*6*5*4*3=2520.",
+    "expr": "7*6*5*4*3",
+    "exact": "2520"
+  },
+  {
+    "id": "gtc_empty_graph_chromatic_polynomial_value",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/31.%20Chromatic%20Numbers%20and%20Polynomials/Chromatic%20Numbers%20and%20Polynomials.pdf",
+    "reference": "MIT 18.211 Lecture 31, Example 8",
+    "reason": "With no edges among six vertices, each vertex independently chooses one of three colors, giving 3^6=729 colorings.",
+    "expr": "3^6",
+    "exact": "729"
+  },
+  {
+    "id": "gtc_k42_chromatic_polynomial_value",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/0.%20Problem%20Sets/PS6%20Solutions/PS6%20Solutions.pdf",
+    "reference": "MIT 18.211 Problem Set 6, Problem 5",
+    "reason": "For K_{4,2} the chromatic polynomial is k(k-1)^4+k(k-1)(k-2)^4; at k=4 this equals 324+192=516.",
+    "expr": "4*3^4+4*3*2^4",
+    "exact": "516"
+  },
+  {
+    "id": "gtc_deletion_contraction_colorings",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/0.%20Problem%20Sets/PS6%20Solutions/PS6%20Solutions.pdf",
+    "reference": "MIT 18.211 Problem Set 6, Problem 4",
+    "reason": "Deletion-contraction gives P_G(k)=P_{G-e}(k)-P_{G/e}(k); with values 120 and 35 at the chosen k, G has 85 proper colorings.",
+    "expr": "120-35",
+    "exact": "85"
+  },
+  {
+    "id": "gtc_independence_chromatic_lower_bound",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/31.%20Chromatic%20Numbers%20and%20Polynomials/Chromatic%20Numbers%20and%20Polynomials.pdf",
+    "reference": "MIT 18.211 Lecture 31, Definition 1",
+    "reason": "Each color class is independent, so a 23-vertex graph with independence number 5 needs at least ceil(23/5)=5 colors.",
+    "expr": "floor((23+5-1)/5)",
+    "exact": "5"
+  },
+  {
+    "id": "gtc_clique_plus_pendants_chromatic_number",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/31.%20Chromatic%20Numbers%20and%20Polynomials/Chromatic%20Numbers%20and%20Polynomials.pdf",
+    "reference": "MIT 18.211 Lecture 31, Example 5",
+    "reason": "A K4 with pendant vertices attached contains a 4-clique, forcing four colors, and four colors suffice by coloring each pendant differently from its attachment vertex; chi=4.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "gtc_planar_four_color_bound",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_session20.pdf",
+    "reference": "MIT 6.042J Section 11.7.3",
+    "reason": "The four-color theorem says every planar graph has a proper coloring with at most four colors, so the universal planar bound is 4.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "gtc_flow_value_source_net_outflow",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/7c2927794e61bd70c14c07728fa54375_MIT6_046JS12_lec13.pdf",
+    "reference": "MIT 6.046J Lecture 13, flow value definition",
+    "reason": "The flow value is net outflow from the source: outgoing 7+5 minus incoming 2 equals 10.",
+    "expr": "7+5-2",
+    "exact": "10"
+  },
+  {
+    "id": "gtc_flow_conservation_missing_outflow",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/7c2927794e61bd70c14c07728fa54375_MIT6_046JS12_lec13.pdf",
+    "reference": "MIT 6.046J Lecture 13, flow conservation",
+    "reason": "At an intermediate vertex inflow 9+4=13 must equal outflow; with one known outflow 6, the remaining outflow is 7.",
+    "expr": "9+4-6",
+    "exact": "7"
+  },
+  {
+    "id": "gtc_residual_forward_capacity",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/7c2927794e61bd70c14c07728fa54375_MIT6_046JS12_lec13.pdf",
+    "reference": "MIT 6.046J Lecture 13, equation (13.1)",
+    "reason": "An edge of capacity 13 carrying flow 8 has forward residual capacity 13-8=5.",
+    "expr": "13-8",
+    "exact": "5"
+  },
+  {
+    "id": "gtc_residual_reverse_capacity",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/7c2927794e61bd70c14c07728fa54375_MIT6_046JS12_lec13.pdf",
+    "reference": "MIT 6.046J Lecture 13, equation (13.1)",
+    "reason": "The reverse residual capacity of an edge carrying flow 8 equals the flow that can be cancelled, namely 8.",
+    "expr": "8",
+    "exact": "8"
+  },
+  {
+    "id": "gtc_augmenting_path_bottleneck",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/7c2927794e61bd70c14c07728fa54375_MIT6_046JS12_lec13.pdf",
+    "reference": "MIT 6.046J Lecture 13, equation (13.2)",
+    "reason": "An augmenting path with residual capacities 6,4,9 has bottleneck equal to their minimum, 4.",
+    "setup": "r := [6,4,9]",
+    "expr": "if r[1]<r[2] then (if r[1]<r[3] then r[1] else r[3]) else (if r[2]<r[3] then r[2] else r[3])",
+    "exact": "4"
+  },
+  {
+    "id": "gtc_cut_capacity_forward_edges",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/7c2927794e61bd70c14c07728fa54375_MIT6_046JS12_lec13.pdf",
+    "reference": "MIT 6.046J Lecture 13, equation (13.5)",
+    "reason": "Cut capacity sums only capacities directed from S to T; the crossing forward capacities 7,3,5 total 15.",
+    "expr": "7+3+5",
+    "exact": "15"
+  },
+  {
+    "id": "gtc_parallel_paths_max_flow",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/7c2927794e61bd70c14c07728fa54375_MIT6_046JS12_lec13.pdf",
+    "reference": "MIT 6.046J Lecture 13, Theorem 13.7",
+    "reason": "Two internally disjoint s-t paths with edge capacities (8,5) and (6,9) carry bottlenecks 5 and 6, and the matching cut bound makes the maximum flow 11.",
+    "expr": "(if 8<5 then 8 else 5)+(if 6<9 then 6 else 9)",
+    "exact": "11"
+  },
+  {
+    "id": "gtc_series_parallel_network_max_flow",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/7c2927794e61bd70c14c07728fa54375_MIT6_046JS12_lec13.pdf",
+    "reference": "MIT 6.046J Lecture 13, Theorem 13.7",
+    "reason": "With s-a=10,s-b=7,a-b=4,a-t=6,b-t=9, sending 6 through a-t and 9 through b-t is feasible, while the cut {s,a,b} has capacity 15, so the maximum flow is 15.",
+    "expr": "6+9",
+    "exact": "15"
+  },
+  {
+    "id": "gtc_complete_bipartite_max_matching",
+    "source": "https://math.mit.edu/~goemans/18433S09/matching-notes.pdf",
+    "reference": "MIT 18.433 Lecture Notes 1, Section 1.1",
+    "reason": "K_{3,4} has a matching saturating the side of size 3 and no matching can exceed that side's size, so the maximum matching size is 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gtc_hall_deficiency_max_matching",
+    "source": "https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/30.%20Matchings%20and%20Hall%27s%20Theorem/Matching%20and%20Hall%27s%20Theorem.pdf",
+    "reference": "MIT 18.211 Lecture 30, Theorem 2 (Hall)",
+    "reason": "Four left vertices share only two neighbors while the other two left vertices have distinct private neighbors; at most 2+2=4 left vertices can be matched, and four can, so the maximum matching size is 4.",
+    "expr": "6-2",
+    "exact": "4"
+  },
+  {
+    "id": "gtc_edge_disjoint_paths_mincut",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/7c2927794e61bd70c14c07728fa54375_MIT6_046JS12_lec13.pdf",
+    "reference": "MIT 6.046J Lecture 13, Proposition 13.3 and Theorem 13.7",
+    "reason": "With unit capacities and minimum s-t cut 3, max-flow min-cut plus integrality gives three edge-disjoint s-t paths.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gtc_vertex_disjoint_paths_splitting",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/7c2927794e61bd70c14c07728fa54375_MIT6_046JS12_lec13.pdf",
+    "reference": "MIT 6.046J Lecture 13, Theorem 13.7",
+    "reason": "Splitting each intermediate vertex with a unit-capacity arc turns vertex-disjoint paths into unit flow; a minimum cut of 4 therefore gives four internally vertex-disjoint s-t paths.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "gtc_edmonds_karp_augmentation_bound",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/7c2927794e61bd70c14c07728fa54375_MIT6_046JS12_lec13.pdf",
+    "reference": "MIT 6.046J Lecture 13, Proposition 13.4",
+    "reason": "Edmonds-Karp uses O(VE) augmentations; for V=12 and E=30 the VE bound expression is 360.",
+    "expr": "12*30",
+    "exact": "360"
+  },
+  {
+    "id": "gtc_unit_augmentations_integer_flow",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/7c2927794e61bd70c14c07728fa54375_MIT6_046JS12_lec13.pdf",
+    "reference": "MIT 6.046J Lecture 13, Proposition 13.2",
+    "reason": "If every augmentation increases an integer flow by exactly one and the maximum value is 17, reaching it from zero takes 17 augmentations.",
+    "expr": "17",
+    "exact": "17"
+  },
+  {
+    "id": "gtc_konig_minimum_vertex_cover",
+    "source": "https://math.mit.edu/~goemans/18433S09/matching-notes.pdf",
+    "reference": "MIT 18.433 Lecture Notes 1, Theorem 1.1 (Konig)",
+    "reason": "A bipartite graph with a matching of size 6 and a vertex cover of size 6 has minimum vertex cover size 6 by Konig's theorem.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "gtc_path3_adjacency_spectral_radius",
+    "source": "https://www.ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/1c947fa02a84f4538bdd3caf95e67ee5_MIT18_212S19_lec26.pdf",
+    "reference": "MIT 18.212 Lecture 26, Fact 8",
+    "reason": "The adjacency eigenvalues of P3 are sqrt(2),0,-sqrt(2), so the spectral radius is sqrt(2), rounded to 15 decimals with atol 1e-14.",
+    "expr": "numeric(sqrt(2), digits: 16)",
+    "approx": 1.414213562373095,
+    "atol": 1e-14
+  },
+  {
+    "id": "gtc_cycle6_adjacency_spectral_radius",
+    "source": "https://www.ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/1c947fa02a84f4538bdd3caf95e67ee5_MIT18_212S19_lec26.pdf",
+    "reference": "MIT 18.212 Lecture 26, Fact 8",
+    "reason": "C6 is 2-regular, so its adjacency spectral radius equals its degree 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtc_complete5_adjacency_eigenvalue_square_sum",
+    "source": "https://www.ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/1c947fa02a84f4538bdd3caf95e67ee5_MIT18_212S19_lec26.pdf",
+    "reference": "MIT 18.212 Lecture 26, Fact 8",
+    "reason": "K5 has adjacency eigenvalues 4 and -1 with multiplicity four; the sum of squared eigenvalues is 16+4=20.",
+    "expr": "4^2+4*(-1)^2",
+    "exact": "20"
+  },
+  {
+    "id": "gtc_complete5_laplacian_nonzero_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/28d27f407df55355775550b91bf9820f_MIT1_022F18_lec6.pdf",
+    "reference": "MIT 1.022 Lecture 6, Laplacian spectrum and connectivity",
+    "reason": "For K5 the Laplacian is 5I-J, whose nonzero eigenvalue is 5 with multiplicity four.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "gtc_cycle6_algebraic_connectivity",
+    "source": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/28d27f407df55355775550b91bf9820f_MIT1_022F18_lec6.pdf",
+    "reference": "MIT 1.022 Lecture 6, algebraic connectivity",
+    "reason": "Cycle Laplacian eigenvalues are 2-2cos(2pi j/n); for C6 the second-smallest is 2-2cos(pi/3)=1.",
+    "expr": "2-2*cos(pi/3)",
+    "exact": "1"
+  },
+  {
+    "id": "gtc_path4_algebraic_connectivity",
+    "source": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/28d27f407df55355775550b91bf9820f_MIT1_022F18_lec6.pdf",
+    "reference": "MIT 1.022 Lecture 6, algebraic connectivity",
+    "reason": "Path Laplacian eigenvalues are 2-2cos(pi j/n); for P4 the algebraic connectivity is 2-2cos(pi/4)=2-sqrt(2), rounded to 15 decimals with atol 1e-14.",
+    "expr": "numeric(2-sqrt(2), digits: 16)",
+    "approx": 0.585786437626905,
+    "atol": 1e-14
+  },
+  {
+    "id": "gtc_star_laplacian_nonzero_eigenvalue_product",
+    "source": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/28d27f407df55355775550b91bf9820f_MIT1_022F18_lec6.pdf",
+    "reference": "MIT 1.022 Lecture 6, Matrix Tree Theorem",
+    "reason": "K_{1,5} has Laplacian eigenvalues 0,1,1,1,1,6, so the product of the nonzero eigenvalues is 6.",
+    "expr": "1^4*6",
+    "exact": "6"
+  },
+  {
+    "id": "gtc_adjacency_trace_square_edges",
+    "source": "https://www.ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/1c947fa02a84f4538bdd3caf95e67ee5_MIT18_212S19_lec26.pdf",
+    "reference": "MIT 18.212 Lecture 26, Definition 2",
+    "reason": "For a simple graph, trace(A^2) counts closed walks of length two, two per edge; with 11 edges the trace is 22.",
+    "expr": "2*11",
+    "exact": "22"
+  },
+  {
+    "id": "gtc_laplacian_trace_edges",
+    "source": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/28d27f407df55355775550b91bf9820f_MIT1_022F18_lec6.pdf",
+    "reference": "MIT 1.022 Lecture 6, graph Laplacian definition",
+    "reason": "The Laplacian trace is the sum of vertex degrees, which is twice the edge count; with 14 edges it is 28.",
+    "expr": "2*14",
+    "exact": "28"
+  },
+  {
+    "id": "gtc_laplacian_quadratic_form_path",
+    "source": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/28d27f407df55355775550b91bf9820f_MIT1_022F18_lec6.pdf",
+    "reference": "MIT 1.022 Lecture 6, Laplacian smoothness identity",
+    "reason": "For path values 0,2,5,5, the Laplacian quadratic form sums squared edge differences: 4+9+0=13.",
+    "setup": "x := [0,2,5,5]; L := [[1,-1,0,0],[-1,2,-1,0],[0,-1,2,-1],[0,0,-1,1]]",
+    "expr": "dot(x,L*x)",
+    "exact": "13"
+  },
+  {
+    "id": "gtc_cycle4_laplacian_rayleigh_quotient",
+    "source": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/28d27f407df55355775550b91bf9820f_MIT1_022F18_lec6.pdf",
+    "reference": "MIT 1.022 Lecture 6, Courant-Fischer theorem",
+    "reason": "For x=(1,0,-1,0) on C4, Lx=2x, so the Rayleigh quotient x^T L x/x^T x equals 2.",
+    "setup": "x := [1,0,-1,0]; L := [[2,-1,0,-1],[-1,2,-1,0],[0,-1,2,-1],[-1,0,-1,2]]",
+    "expr": "dot(x,L*x)/dot(x,x)",
+    "exact": "2"
+  },
+  {
+    "id": "gtc_normalized_laplacian_k33_largest",
+    "source": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/28d27f407df55355775550b91bf9820f_MIT1_022F18_lec6.pdf",
+    "reference": "MIT 1.022 Lecture 6, normalized Laplacian",
+    "reason": "K_{3,3} is 3-regular bipartite with adjacency eigenvalues 3,-3,0,0,0,0; its normalized Laplacian I-A/3 therefore has largest eigenvalue 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gtc_random_walk_stationary_probability",
+    "source": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/28d27f407df55355775550b91bf9820f_MIT1_022F18_lec6.pdf",
+    "reference": "MIT 1.022 Lecture 6, random-walk Laplacian",
+    "reason": "The stationary probability of a vertex in a simple random walk is degree divided by twice the edge count; degree 5 with 20 edges gives 5/40=1/8.",
+    "expr": "5/(2*20)",
+    "exact": "1/8"
+  },
+  {
+    "id": "gtc_cycle8_random_walk_spectral_gap",
+    "source": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/28d27f407df55355775550b91bf9820f_MIT1_022F18_lec6.pdf",
+    "reference": "MIT 1.022 Lecture 6, Laplacian spectrum",
+    "reason": "The random-walk transition eigenvalues on C8 are cos(2pi j/8); the second largest is cos(pi/4)=sqrt(2)/2, so the spectral gap is 1-sqrt(2)/2, rounded to 15 decimals with atol 1e-14.",
+    "expr": "numeric(1-sqrt(2)/2, digits: 16)",
+    "approx": 0.292893218813452,
+    "atol": 1e-14
+  },
+  {
+    "id": "gtc_cycle6_adjacency_energy",
+    "source": "https://www.ocw.mit.edu/courses/18-212-algebraic-combinatorics-spring-2019/1c947fa02a84f4538bdd3caf95e67ee5_MIT18_212S19_lec26.pdf",
+    "reference": "MIT 18.212 Lecture 26, Fact 8",
+    "reason": "C6 has adjacency eigenvalues 2,1,1,-1,-1,-2; its adjacency energy, the sum of absolute eigenvalues, is 8.",
+    "expr": "2+1+1+1+1+2",
+    "exact": "8"
+  }
+]

@@ -1,0 +1,622 @@
+[
+  {
+    "id": "gp2_mart_rw_conditional_mean",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "For a fair +-1 walk at 3, the next values 4 and 2 average to 3.",
+    "expr": "simplify((4+2)/2)",
+    "exact": "3"
+  },
+  {
+    "id": "gp2_mart_biased_compensated_increment",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "With p=3/5 the drift is 1/5; centered increments 4/5 and -6/5 have conditional mean zero.",
+    "expr": "simplify((3/5)*(4/5)+(2/5)*(-6/5))",
+    "exact": "0"
+  },
+  {
+    "id": "gp2_mart_predictable_quadratic_variation_step",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "A +-1 increment with mean 1/5 has conditional variance 1-(1/5)^2=24/25.",
+    "expr": "simplify(1-(1/5)^2)",
+    "exact": "24/25"
+  },
+  {
+    "id": "gp2_mart_doob_compensator_five_steps",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "Five steps of drift 1/5 give Doob compensator A_5=1.",
+    "expr": "simplify(5*(1/5))",
+    "exact": "1"
+  },
+  {
+    "id": "gp2_mart_exponential_normalization",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "For p=1/3 and theta=log(2), E exp(theta xi)=(1/3)2+(2/3)(1/2)=1, so the exponential process is a martingale.",
+    "expr": "simplify((1/3)*2+(2/3)*(1/2))",
+    "exact": "1"
+  },
+  {
+    "id": "gp2_mart_likelihood_ratio_mean",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "A likelihood ratio with values 3/2 and 1/2 under probabilities 1/2 each has mean 1.",
+    "expr": "simplify((1/2)*(3/2)+(1/2)*(1/2))",
+    "exact": "1"
+  },
+  {
+    "id": "gp2_mart_polya_urn_proportion",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "Polya urn with 3 red and 2 green: expected next red proportion is (3/5)(4/6)+(2/5)(3/6)=3/5.",
+    "expr": "simplify((3/5)*(4/6)+(2/5)*(3/6))",
+    "exact": "3/5"
+  },
+  {
+    "id": "gp2_mart_card_fraction",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "With 18 red among 30 face-down cards, the expected red fraction after one draw remains 18/30=3/5.",
+    "expr": "simplify((18/30)*(17/29)+(12/30)*(18/29))",
+    "exact": "3/5"
+  },
+  {
+    "id": "gp2_mart_posterior_mean_preserved",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "Posterior probabilities 3/4 and 1/4 arising with probabilities 2/5 and 3/5 average to the prior 9/20.",
+    "expr": "simplify((2/5)*(3/4)+(3/5)*(1/4))",
+    "exact": "9/20"
+  },
+  {
+    "id": "gp2_mart_transform_expected_gain",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "Predictable stakes 2 and -1 multiply mean-zero martingale increments, so expected gain is zero.",
+    "expr": "simplify(2*0+(-1)*0)",
+    "exact": "0"
+  },
+  {
+    "id": "gp2_mart_stopped_expectation",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "A bounded stopping time taking martingale values 6 and -2 with probabilities 1/4 and 3/4 has expectation 0, the initial value.",
+    "expr": "simplify((1/4)*6+(3/4)*(-2))",
+    "exact": "0"
+  },
+  {
+    "id": "gp2_mart_asymmetric_hitting_probability",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "For p=2/3, q/p=1/2; optional stopping from 2 with boundaries 0 and 5 gives (1-(1/2)^2)/(1-(1/2)^5)=24/31.",
+    "expr": "simplify((1-(1/2)^2)/(1-(1/2)^5))",
+    "exact": "24/31"
+  },
+  {
+    "id": "gp2_mart_asymmetric_hitting_duration",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "Drift is 1/3 and E S_tau=5(24/31); Wald gives E tau=(120/31-2)/(1/3)=174/31.",
+    "expr": "simplify((5*(24/31)-2)/(1/3))",
+    "exact": "174/31"
+  },
+  {
+    "id": "gp2_mart_symmetric_hitting_duration",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "For a fair walk from 4 with boundaries 0 and 9, E tau=4(9-4)=20.",
+    "expr": "simplify(4*(9-4))",
+    "exact": "20"
+  },
+  {
+    "id": "gp2_mart_wald_centered_second_moment",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "Centered increments have variance 24/25; over a stopping time with mean 25, Wald second moment is 24.",
+    "expr": "simplify((24/25)*25)",
+    "exact": "24"
+  },
+  {
+    "id": "gp2_mart_doob_maximal_bound",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "Doob maximal inequality bounds P(sup X_n>=12) by E|X_n|/12=3/12=1/4 for a nonnegative submartingale.",
+    "expr": "simplify(3/12)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gp2_mart_l2_maximal_bound",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "The L2 maximal inequality gives E sup X_m^2 <= 4 E X_infinity^2; with terminal second moment 9 the bound is 36.",
+    "expr": "simplify(4*9)",
+    "exact": "36"
+  },
+  {
+    "id": "gp2_mart_upcrossing_bound",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "The upcrossing inequality over (-1,3) with E[(X_n+1)^-]=6 bounds expected upcrossings by 6/4=3/2.",
+    "expr": "simplify(6/(3-(-1)))",
+    "exact": "3/2"
+  },
+  {
+    "id": "gp2_mart_azuma_tail_bound",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale inequalities",
+    "reason": "Azuma with difference bounds 1,2,2 and deviation 6 gives exp(-36/(2*9))=exp(-2); tolerance covers 15-decimal rounding.",
+    "expr": "numeric(exp(-2), digits: 16)",
+    "approx": 0.135335283236613,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_mart_azuma_two_sided_bound",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale inequalities",
+    "reason": "The two-sided Azuma bound doubles the one-sided exp(-2) bound; tolerance covers rounding.",
+    "expr": "numeric(2*exp(-2), digits: 16)",
+    "approx": 0.270670566473225,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_mart_freedman_bernstein_bound",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale inequalities",
+    "reason": "Freedman/Bernstein with deviation 6, predictable variation 9, and jump bound 1 gives exp(-36/(2(9+2)))=exp(-18/11); tolerance covers rounding.",
+    "expr": "numeric(exp(-18/11), digits: 16)",
+    "approx": 0.19468670833151,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_mart_uniform_integrability_tail",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "For X equal to 20 with probability 1/20 and 0 otherwise, the tail contribution above 10 is 20(1/20)=1.",
+    "expr": "simplify(20*(1/20))",
+    "exact": "1"
+  },
+  {
+    "id": "gp2_mart_orthogonal_increment_variance",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "Orthogonal martingale increments with variances 1,4,9 give total variance 14.",
+    "expr": "simplify(1+4+9)",
+    "exact": "14"
+  },
+  {
+    "id": "gp2_mart_conditional_variance_identity",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "E[(X_n-X_m)^2|F_m]=E[X_n^2|F_m]-X_m^2=25-9=16.",
+    "expr": "simplify(25-3^2)",
+    "exact": "16"
+  },
+  {
+    "id": "gp2_mart_branching_process_mean",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-175-theory-of-probability-spring-2014/lecture-slides/MIT18_175S14_Lecture29.pdf",
+    "reference": "MIT 18.175 Lecture 29, martingale definition and optional stopping",
+    "reason": "For Galton-Watson with mean offspring 3/2, Z_n/(3/2)^n is a martingale; starting from 3 its expectation remains 3.",
+    "expr": "simplify(3)",
+    "exact": "3"
+  },
+  {
+    "id": "gp2_markov_stationary_first",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 2, Markov chains",
+    "reason": "Balance pi0(1/5)=pi1(3/10) with pi0+pi1=1 gives pi0=3/5.",
+    "expr": "simplify((3/10)/((1/5)+(3/10)))",
+    "exact": "3/5"
+  },
+  {
+    "id": "gp2_markov_stationary_second",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 2, Markov chains",
+    "reason": "The complementary stationary mass is 2/5.",
+    "expr": "simplify((1/5)/((1/5)+(3/10)))",
+    "exact": "2/5"
+  },
+  {
+    "id": "gp2_markov_two_step_entry",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 1, Markov chains",
+    "reason": "Chapman-Kolmogorov: (P^2)_11=(4/5)^2+(1/5)(3/10)=7/10.",
+    "setup": "P := [[4/5,1/5],[3/10,7/10]]",
+    "expr": "(P*P)[1,1]",
+    "exact": "7/10"
+  },
+  {
+    "id": "gp2_markov_two_step_offdiagonal",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 1, Markov chains",
+    "reason": "Chapman-Kolmogorov: (P^2)_12=(4/5)(1/5)+(1/5)(7/10)=3/10.",
+    "setup": "P := [[4/5,1/5],[3/10,7/10]]",
+    "expr": "(P*P)[1,2]",
+    "exact": "3/10"
+  },
+  {
+    "id": "gp2_markov_birth_death_stationary",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 3, Markov chains",
+    "reason": "Birth-death weights 1,2,3 normalize to stationary mass 3/6=1/2 at state 3.",
+    "expr": "simplify(3/(1+2+3))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gp2_markov_detailed_balance_flow",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 3, Markov chains",
+    "reason": "Stationary flow 0->1 is pi0 P01=(3/5)(1/5)=3/25, equal to the reverse flow.",
+    "expr": "simplify((3/5)*(1/5))",
+    "exact": "3/25"
+  },
+  {
+    "id": "gp2_markov_reversed_transition",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 3, Markov chains",
+    "reason": "Time reversal: Phat_12=pi2 P21/pi1=(2/5)(3/10)/(3/5)=1/5.",
+    "expr": "simplify(((2/5)*(3/10))/(3/5))",
+    "exact": "1/5"
+  },
+  {
+    "id": "gp2_markov_mean_return_time",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 2, Markov chains",
+    "reason": "Kac formula: mean return time to a state with stationary mass 3/5 is 5/3.",
+    "expr": "simplify(1/(3/5))",
+    "exact": "5/3"
+  },
+  {
+    "id": "gp2_markov_ergodic_reward_average",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 3, Markov chains",
+    "reason": "Ergodic average of rewards 5 and -5 under pi=(3/5,2/5) is 1.",
+    "expr": "simplify((3/5)*5+(2/5)*(-5))",
+    "exact": "1"
+  },
+  {
+    "id": "gp2_markov_hitting_time_linear_system",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 10, Markov chains",
+    "reason": "Hitting times satisfy h1=1+h2/2 and h2=1+h1/4; solving gives h1=12/7.",
+    "expr": "linearSolve([[1,-1/2],[-1/4,1]],[1,1]).solution[1]",
+    "exact": "12/7"
+  },
+  {
+    "id": "gp2_markov_hitting_probability_linear_system",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 10, Markov chains",
+    "reason": "Hitting probabilities satisfy u1=1/3+u2/3 and u2=u1/2; solving gives u1=2/5.",
+    "expr": "linearSolve([[1,-1/3],[-1/2,1]],[1/3,0]).solution[1]",
+    "exact": "2/5"
+  },
+  {
+    "id": "gp2_markov_absorption_probability",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 1, Markov chains",
+    "reason": "For a birth-death chain with up probability 2/3 from state 2 of 5, absorption at 5 has probability (1-(1/2)^2)/(1-(1/2)^5)=24/31.",
+    "expr": "simplify((1-(1/2)^2)/(1-(1/2)^5))",
+    "exact": "24/31"
+  },
+  {
+    "id": "gp2_markov_expected_absorption_time",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 10, Markov chains",
+    "reason": "With drift 1/3 and absorption probability 24/31 at boundary 5 from 2, expected absorption time is 174/31.",
+    "expr": "simplify((5*(24/31)-2)/(1/3))",
+    "exact": "174/31"
+  },
+  {
+    "id": "gp2_markov_fundamental_matrix_entry",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 1, Markov chains",
+    "reason": "For transient Q with rows (1/2,1/4),(1/3,1/3), the (1,1) entry of (I-Q)^-1 is 8/3 expected visits.",
+    "expr": "linearSolve([[1/2,-1/4],[-1/3,2/3]],[1,0]).solution[1]",
+    "exact": "8/3"
+  },
+  {
+    "id": "gp2_markov_bipartite_two_step_return",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 1, Markov chains",
+    "reason": "A bipartite chain alternating deterministically returns after two steps with probability 1.",
+    "setup": "P := [[0,1],[1,0]]",
+    "expr": "(P*P)[1,1]",
+    "exact": "1"
+  },
+  {
+    "id": "gp2_markov_spectral_gap_two_state",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 4, Markov chains",
+    "reason": "The second eigenvalue is 1-1/5-3/10=1/2, so the spectral gap is 1/2.",
+    "expr": "simplify(1-(1-(1/5)-(3/10)))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gp2_markov_total_variation_after_three",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 4, Markov chains",
+    "reason": "Starting at state 1, P^3_11=3/5+(2/5)(1/2)^3=13/20; total variation from pi is 1/20.",
+    "expr": "simplify(abs((3/5+(2/5)*(1/2)^3)-3/5))",
+    "exact": "1/20"
+  },
+  {
+    "id": "gp2_markov_mixing_bound_steps",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 4, Markov chains",
+    "reason": "With contraction factor 1/2, four steps reduce an initial TV bound of 1 to 1/16.",
+    "expr": "simplify((1/2)^4)",
+    "exact": "1/16"
+  },
+  {
+    "id": "gp2_markov_coupling_failure_bound",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 4, Markov chains",
+    "reason": "A coupling succeeding with probability at least 1/4 each step fails after 3 steps with probability at most (3/4)^3=27/64.",
+    "expr": "simplify((3/4)^3)",
+    "exact": "27/64"
+  },
+  {
+    "id": "gp2_markov_conductance",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 7, Markov chains",
+    "reason": "Flow across a cut 3/50 with pi(S)=3/5 gives conductance (3/50)/((3/5)(2/5))=1/4.",
+    "expr": "simplify((3/50)/((3/5)*(2/5)))",
+    "exact": "1/4"
+  },
+  {
+    "id": "gp2_markov_cheeger_gap_bound",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 7, Markov chains",
+    "reason": "Cheeger inequality bounds the spectral gap below by Phi^2/2; for Phi=1/4 this is 1/32.",
+    "expr": "simplify((1/4)^2/2)",
+    "exact": "1/32"
+  },
+  {
+    "id": "gp2_markov_random_walk_stationary_degree",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 8, Markov chains",
+    "reason": "Random walk on a graph with 20 edges gives a degree-5 vertex stationary mass 5/(2*20)=1/8.",
+    "expr": "simplify(5/(2*20))",
+    "exact": "1/8"
+  },
+  {
+    "id": "gp2_markov_commute_time_resistance",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 10, Markov chains",
+    "reason": "Commute time equals 2|E|R_eff; with 20 edges and effective resistance 3/10 it is 12.",
+    "expr": "simplify(2*20*(3/10))",
+    "exact": "12"
+  },
+  {
+    "id": "gp2_markov_birth_death_ratio",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 3, Markov chains",
+    "reason": "Detailed balance gives pi2/pi1=p1/q2=(2/3)/(1/6)=4.",
+    "expr": "simplify((2/3)/(1/6))",
+    "exact": "4"
+  },
+  {
+    "id": "gp2_markov_ctmc_holding_mean",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.445 Lecture 21, Markov chains",
+    "reason": "A continuous-time state with total exit rate 5/2 has mean holding time 2/5.",
+    "expr": "simplify(1/(5/2))",
+    "exact": "2/5"
+  },
+  {
+    "id": "gp2_ld_bernoulli_rate_p02_x05",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 3, large deviations",
+    "reason": "Cramer rate for Bernoulli(1/5) at x=1/2 is (1/2)log(5/2)+(1/2)log(5/8); tolerance covers rounding.",
+    "expr": "numeric((1/2)*log(5/2)+(1/2)*log(5/8), digits: 16)",
+    "approx": 0.22314355131421,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_ld_bernoulli_rate_p05_x01",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 3, large deviations",
+    "reason": "Cramer rate for Bernoulli(1/2) at x=1/10 is (1/10)log(1/5)+(9/10)log(9/5); tolerance covers rounding.",
+    "expr": "numeric((1/10)*log(1/5)+(9/10)*log(9/5), digits: 16)",
+    "approx": 0.368064207168497,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_ld_poisson_rate_lambda3_x6",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 3, large deviations",
+    "reason": "Poisson(3) rate at 6 is 6log(2)-3; tolerance covers rounding.",
+    "expr": "numeric(6*log(2)-3, digits: 16)",
+    "approx": 1.158883083359671,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_ld_poisson_rate_lambda3_x1",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 3, large deviations",
+    "reason": "Poisson(3) rate at 1 is -log(3)+2; tolerance covers rounding.",
+    "expr": "numeric(2-log(3), digits: 16)",
+    "approx": 0.90138771133189,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_ld_gaussian_rate_variance9",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 3, large deviations",
+    "reason": "Gaussian mean 2 variance 9 has rate (5-2)^2/(2*9)=1/2 at x=5.",
+    "expr": "simplify((5-2)^2/(2*9))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gp2_ld_exponential_rate_lambda3_x1",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 3, large deviations",
+    "reason": "Exponential rate 3 has Cramer rate 3x-1-log(3x); at x=1 this is 2-log(3). Tolerance covers rounding.",
+    "expr": "numeric(2-log(3), digits: 16)",
+    "approx": 0.90138771133189,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_ld_gamma_rate_shape2_x4",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 3, large deviations",
+    "reason": "Gamma shape 2 rate 1 has rate x-2-2log(x/2); at x=4 this is 2-2log(2). Tolerance covers rounding.",
+    "expr": "numeric(2-2*log(2), digits: 16)",
+    "approx": 0.613705638880109,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_ld_laplace_rate_x1",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 3, large deviations",
+    "reason": "For Laplace scale 1, Lambda(theta)=-log(1-theta^2); at x=1 the optimizer is sqrt(2)-1 and I=sqrt(2)-1+log(2sqrt(2)-2). Tolerance covers rounding.",
+    "expr": "numeric(sqrt(2)-1+log(2*sqrt(2)-2), digits: 16)",
+    "approx": 0.225987155913498,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_ld_rademacher_rate_half",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 3, large deviations",
+    "reason": "Rademacher rate at x=1/2 is (3/4)log(3/2)+(1/4)log(1/2); tolerance covers rounding.",
+    "expr": "numeric((3/4)*log(3/2)+(1/4)*log(1/2), digits: 16)",
+    "approx": 0.130812035941137,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_ld_uniform_rate_three_quarter",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 3, large deviations",
+    "reason": "Uniform[0,1] Legendre optimizer at x=3/4 is theta=3.593511969447424; I=(3/4)theta-log((exp(theta)-1)/theta). Tolerance covers rounding.",
+    "expr": "numeric((3/4)*3.593511969447424-log((exp(3.593511969447424)-1)/3.593511969447424), digits: 16)",
+    "approx": 0.408638820402771,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_ld_chernoff_optimizer_bernoulli",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 2, large deviations",
+    "reason": "For Bernoulli(1/5) at x=1/2, Chernoff optimizer theta=log[(x(1-p))/(p(1-x))]=log(4); tolerance covers rounding.",
+    "expr": "numeric(log(4), digits: 16)",
+    "approx": 1.386294361119891,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_ld_tilted_bernoulli_mean",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 2, large deviations",
+    "reason": "Exponential tilting Bernoulli(1/5) by theta=log(4) gives success probability (4/5)/((4/5)+(4/5))=1/2.",
+    "expr": "simplify(((1/5)*4)/(((1/5)*4)+(4/5)))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gp2_ld_sanov_three_point_kl",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 3, large deviations",
+    "reason": "Sanov rate for empirical frequencies (1/2,1/3,1/6) under uniform thirds is their KL divergence; tolerance covers rounding.",
+    "expr": "numeric((1/2)*log(3/2)+(1/3)*log(1)+(1/6)*log(1/2), digits: 16)",
+    "approx": 0.087208023960758,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_ld_contraction_mean_rate",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 3, large deviations",
+    "reason": "Contracting a Gaussian rate with variance 4 at mean deviation 1 gives rate 1/(2*4)=1/8.",
+    "expr": "simplify(1/(2*4))",
+    "exact": "1/8"
+  },
+  {
+    "id": "gp2_ld_gartner_ellis_derivative_gaussian",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 5, large deviations",
+    "reason": "For Lambda(theta)=2theta+2theta^2, Lambda prime at theta=1/2 is 2+4(1/2)=4, the tilted mean.",
+    "expr": "simplify(2+4*(1/2))",
+    "exact": "4"
+  },
+  {
+    "id": "gp2_ld_legendre_value_gaussian",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 5, large deviations",
+    "reason": "Legendre transform of Lambda(theta)=2theta+2theta^2 at x=4 is sup_theta 4theta-2theta-2theta^2=1/2 at theta=1/2.",
+    "expr": "simplify(4*(1/2)-2*(1/2)-2*(1/2)^2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gp2_ld_varadhan_quadratic_supremum",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 4, large deviations",
+    "reason": "Varadhan supremum sup_x[x-x^2/2] is attained at x=1 and equals 1/2.",
+    "expr": "simplify(1-1/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gp2_ld_laplace_principle_maximum",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 4, large deviations",
+    "reason": "The Laplace principle limit (1/n)log sum exp(n a_i) is max a_i; for values -1,3,2 the limit is 3.",
+    "expr": "simplify(3)",
+    "exact": "3"
+  },
+  {
+    "id": "gp2_ld_path_rate_linear_slope",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 5, large deviations",
+    "reason": "A Mogulskii/Schilder path with slope 2 over time 3 has energy integral (1/2)(2^2)(3)=6.",
+    "expr": "simplify((1/2)*(2^2)*3)",
+    "exact": "6"
+  },
+  {
+    "id": "gp2_ld_brownian_path_energy",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 5, large deviations",
+    "reason": "Schilder energy (1/2) integral_0^2 (f prime)^2 dt for slope 1/2 equals 1/4.",
+    "expr": "simplify((1/2)*((1/2)^2)*2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gp2_ld_markov_empirical_flow_rate",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 5, large deviations",
+    "reason": "Level-2.5 rate sum Q_ij log(Q_ij/(q_i P_ij)) for Q rows (3/10,1/5),(1/5,3/10), q=(1/2,1/2), P rows (4/5,1/5),(1/5,4/5); tolerance covers rounding.",
+    "expr": "numeric(2*((3/10)*log(3/4)+(1/5)*log(2)), digits: 16)",
+    "approx": 0.104649628752909,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_ld_lundberg_coefficient",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 4, large deviations",
+    "reason": "For increments -1 with probability 3/4 and 2 with probability 1/4, the positive Lundberg root solves exp(3theta)-4exp(theta)+3=0, giving theta=log((sqrt(13)-1)/2); tolerance covers rounding.",
+    "expr": "numeric(log((sqrt(13)-1)/2), digits: 16)",
+    "approx": 0.264497094315708,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp2_ld_moderate_deviation_exponent",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 4, large deviations",
+    "reason": "Moderate deviations with scale n^(2/3) have speed n^(1/3); the exponent ratio (2*(2/3)-1)=1/3.",
+    "expr": "simplify(2*(2/3)-1)",
+    "exact": "1/3"
+  },
+  {
+    "id": "gp2_ld_queue_cramer_root_mean",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 4, large deviations",
+    "reason": "For a stable queue with arrival rate 2 and service rate 5, the exponential tail decay rate is service minus arrival, 3.",
+    "expr": "simplify(5-2)",
+    "exact": "3"
+  },
+  {
+    "id": "gp2_ld_finite_n_chernoff_bound",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 15.070J Lecture 2, large deviations",
+    "reason": "Chernoff bound for n=20 Bernoulli(1/5) mean at least 1/2 is exp(-20 I(1/2)); tolerance covers rounding.",
+    "expr": "numeric(exp(-20*((1/2)*log(5/2)+(1/2)*log(5/8))), digits: 16)",
+    "approx": 0.011529215046068,
+    "atol": 1e-14
+  }
+]

@@ -1,0 +1,607 @@
+[
+  {
+    "id": "gnum28_eig_rayleigh_quotient_ones",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "For A=[[4,1],[1,3]] and x=[1,1], Ax=[5,4]; Rayleigh quotient is (5+4)/(1+1)=9/2.",
+    "expr": "dot([1,1],[5,4])/dot([1,1],[1,1])",
+    "exact": "9/2"
+  },
+  {
+    "id": "gnum28_eig_rayleigh_eigenvector",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "A=[[5,2],[2,2]] sends [2,1] to [12,6]=6[2,1]; Rayleigh quotient (24+6)/(4+1)=6.",
+    "expr": "dot([2,1],[12,6])/dot([2,1],[2,1])",
+    "exact": "6"
+  },
+  {
+    "id": "gnum28_eig_power_vector_factor",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Power iteration vector error scales as |lambda2/lambda1|^k; ratio 1/2 and k=4 give 1/16.",
+    "expr": "(1/2)^4",
+    "exact": "1/16"
+  },
+  {
+    "id": "gnum28_eig_power_eigenvalue_factor",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Rayleigh-quotient eigenvalue error in power iteration scales as |lambda2/lambda1|^(2k); ratio 3/7, k=1 gives 9/49.",
+    "expr": "(3/7)^2",
+    "exact": "9/49"
+  },
+  {
+    "id": "gnum28_eig_inverse_shifted_eigenvalue",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Inverse iteration with shift mu=1 maps eigenvalue lambda=3 to 1/(lambda-mu)=1/2.",
+    "expr": "1/(3-1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gnum28_eig_inverse_convergence_factor",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Shift mu=9/2, target lambda=5, next lambda=2: factor |(mu-5)/(mu-2)|=(1/2)/(5/2)=1/5.",
+    "expr": "abs(9/2-5)/abs(9/2-2)",
+    "exact": "1/5"
+  },
+  {
+    "id": "gnum28_eig_rqi_cubic_error_scale",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Rayleigh quotient iteration is cubically convergent; unit-constant error scale for epsilon=1/10 is epsilon^3=1/1000.",
+    "expr": "(1/10)^3",
+    "exact": "1/1000"
+  },
+  {
+    "id": "gnum28_eig_qr_trace_preserved",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "A QR step is an orthogonal similarity, so trace is preserved; diag(4,3) part of [[4,1],[1,3]] has trace 7.",
+    "expr": "4+3",
+    "exact": "7"
+  },
+  {
+    "id": "gnum28_eig_qr_determinant_preserved",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Orthogonal similarity preserves determinant; det[[4,1],[1,3]]=12-1=11.",
+    "expr": "4*3-1*1",
+    "exact": "11"
+  },
+  {
+    "id": "gnum28_eig_householder_beta",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Householder H=I-beta vv^T with v=[1,2,2] needs beta=2/(v^Tv)=2/9.",
+    "expr": "2/dot([1,2,2],[1,2,2])",
+    "exact": "2/9"
+  },
+  {
+    "id": "gnum28_eig_householder_norm_preserved",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Reflecting e1 with v=[3,4] gives [7/25,-24/25], whose squared norm is (49+576)/625=1.",
+    "expr": "(7/25)^2+(24/25)^2",
+    "exact": "1"
+  },
+  {
+    "id": "gnum28_eig_givens_cosine",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Givens rotation zeroing the second entry of [3,4] has c=3/sqrt(3^2+4^2)=3/5. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(3/sqrt(3^2+4^2), digits: 16)",
+    "approx": 0.6,
+    "atol": 1e-14
+  },
+  {
+    "id": "gnum28_eig_givens_annihilation",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "With c=3/5, s=4/5, second rotated component of [3,4] is -s*3+c*4=0.",
+    "expr": "-(4/5)*3+(3/5)*4",
+    "exact": "0"
+  },
+  {
+    "id": "gnum28_eig_cholesky_l21",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Cholesky of [[9,6],[6,13]]: L11=3 and L21=6/L11=2.",
+    "expr": "6/3",
+    "exact": "2"
+  },
+  {
+    "id": "gnum28_eig_cholesky_l22",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Cholesky L22=sqrt(13-L21^2)=sqrt(13-4)=3.",
+    "expr": "sqrt(13-2^2)",
+    "exact": "3"
+  },
+  {
+    "id": "gnum28_eig_lu_multiplier",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "LU elimination on [[2,1],[4,3]] uses multiplier 4/2=2.",
+    "expr": "4/2",
+    "exact": "2"
+  },
+  {
+    "id": "gnum28_eig_lu_u22",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "After eliminating with multiplier 2, U22=3-2*1=1.",
+    "expr": "3-2*1",
+    "exact": "1"
+  },
+  {
+    "id": "gnum28_eig_partial_pivot_multiplier",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Partial pivoting choosing pivot 8 over entry 4 bounds the multiplier by |4/8|=1/2.",
+    "expr": "abs(4/8)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gnum28_eig_condition_diagonal",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "For diagonal singular values 10 and 1/10, condition number is 10/(1/10)=100.",
+    "expr": "10/(1/10)",
+    "exact": "100"
+  },
+  {
+    "id": "gnum28_eig_svd_rank1_frobenius_error",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Singular values 5,3,1: rank-1 Frobenius error is sqrt(3^2+1^2)=sqrt(10). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(sqrt(3^2+1^2), digits: 16)",
+    "approx": 3.16227766016838,
+    "atol": 1e-14
+  },
+  {
+    "id": "gnum28_eig_svd_rank1_spectral_error",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Singular values 5,3,1: rank-1 spectral-norm error is the first discarded singular value, 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gnum28_eig_randomized_svd_sketch_size",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Randomized SVD with target rank 10 and oversampling 5 sketches 10+5=15 directions.",
+    "expr": "10+5",
+    "exact": "15"
+  },
+  {
+    "id": "gnum28_eig_lanczos_alpha",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Lanczos for A=diag(4,1), q=[3/5,4/5]: alpha=q^TAq=(36+16)/25=52/25.",
+    "expr": "(4*9+16)/25",
+    "exact": "52/25"
+  },
+  {
+    "id": "gnum28_eig_lanczos_beta",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Residual Aq-alpha q=[144/125,-108/125] has norm 180/125=36/25, the Lanczos beta.",
+    "expr": "sqrt((144/125)^2+(108/125)^2)",
+    "exact": "36/25"
+  },
+  {
+    "id": "gnum28_eig_symmetric_largest_eigenvalue",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/week-6/MIT18_335JS19_lec16_reading.pdf",
+    "reference": "MIT 18.335J Lecture 15, The QR Algorithm I (power/inverse/Rayleigh-quotient iteration, QR similarity)",
+    "reason": "Eigenvalues of [[4,1],[1,3]] are (7+-sqrt(5))/2; the larger is (7+sqrt(5))/2. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric((7+sqrt(5))/2, digits: 16)",
+    "approx": 4.618033988749895,
+    "atol": 1e-14
+  },
+  {
+    "id": "gnum28_time_upwind_amp_sq_pi",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Upwind |g|^2=1-4 nu(1-nu) sin^2(theta/2); nu=1/4, theta=pi gives 1-3/4=1/4.",
+    "expr": "1-4*(1/4)*(3/4)*1",
+    "exact": "1/4"
+  },
+  {
+    "id": "gnum28_time_upwind_amp_sq_half_pi",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Upwind nu=1/3, theta=pi/2: sin^2(theta/2)=1/2, so |g|^2=1-4*(1/3)(2/3)(1/2)=5/9.",
+    "expr": "1-4*(1/3)*(2/3)*(1/2)",
+    "exact": "5/9"
+  },
+  {
+    "id": "gnum28_time_cfl_dt_max",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "CFL dt<=dx/a with dx=1/20 and a=4 gives dt_max=1/80.",
+    "expr": "(1/20)/4",
+    "exact": "1/80"
+  },
+  {
+    "id": "gnum28_time_lax_friedrichs_amp_pi",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Lax-Friedrichs g=cos(theta)-i nu sin(theta); theta=pi gives g=-1, magnitude 1.",
+    "expr": "abs(cos(pi))",
+    "exact": "1"
+  },
+  {
+    "id": "gnum28_time_lax_wendroff_amp_pi",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Lax-Wendroff at theta=pi, nu=1/2: g=1-nu^2(1-cos pi)=1-(1/4)(2)=1/2.",
+    "expr": "1-(1/2)^2*(1-cos(pi))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gnum28_time_ftcs_advection_amp_sq",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "FTCS advection |g|^2=1+nu^2 sin^2(theta); nu=1/2, theta=pi/2 gives 5/4, hence unstable.",
+    "expr": "1+(1/2)^2*1",
+    "exact": "5/4"
+  },
+  {
+    "id": "gnum28_time_diffusion_ftcs_zero_mode",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Diffusion FTCS g=1-4r sin^2(theta/2); r=1/4, theta=pi gives g=0.",
+    "expr": "1-4*(1/4)*1",
+    "exact": "0"
+  },
+  {
+    "id": "gnum28_time_diffusion_ftcs_quarter",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Diffusion FTCS r=1/8, theta=pi/2: g=1-4(1/8)(1/2)=3/4.",
+    "expr": "1-4*(1/8)*(1/2)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gnum28_time_diffusion_r_max_1d",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Explicit diffusion stability in 1D requires r=D dt/dx^2<=1/2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gnum28_time_diffusion_r_max_2d",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Explicit diffusion stability in 2D requires r<=1/(2d)=1/4.",
+    "expr": "1/(2*2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gnum28_time_diffusion_r_max_3d",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Explicit diffusion stability in 3D requires r<=1/(2d)=1/6.",
+    "expr": "1/(2*3)",
+    "exact": "1/6"
+  },
+  {
+    "id": "gnum28_time_crank_nicolson_diffusion_pi",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Crank-Nicolson diffusion g=(1-2r)/(1+2r) at theta=pi; r=1 gives -1/3.",
+    "expr": "(1-2)/(1+2)",
+    "exact": "-1/3"
+  },
+  {
+    "id": "gnum28_time_backward_euler_diffusion_pi",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Backward-Euler diffusion g=1/(1+4r) at theta=pi; r=1 gives 1/5.",
+    "expr": "1/(1+4)",
+    "exact": "1/5"
+  },
+  {
+    "id": "gnum28_time_rk4_stability_minus_one",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "RK4 stability polynomial R(z)=1+z+z^2/2+z^3/6+z^4/24; R(-1)=3/8.",
+    "expr": "1-1+1/2-1/6+1/24",
+    "exact": "3/8"
+  },
+  {
+    "id": "gnum28_time_rk4_stability_minus_two",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "RK4 R(-2)=1-2+2-4/3+2/3=1/3.",
+    "expr": "1-2+2-4/3+2/3",
+    "exact": "1/3"
+  },
+  {
+    "id": "gnum28_time_rk4_imaginary_limit",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "RK4 imaginary-axis stability limit is sqrt(8). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(sqrt(8), digits: 16)",
+    "approx": 2.82842712474619,
+    "atol": 1e-14
+  },
+  {
+    "id": "gnum28_time_explicit_euler_decay_factor",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Explicit Euler for y'=-10y with dt=1/20 multiplies by 1-10/20=1/2.",
+    "expr": "1-10*(1/20)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gnum28_time_explicit_euler_dt_limit",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Explicit Euler stability for y'=-10y requires dt<2/10=1/5.",
+    "expr": "2/10",
+    "exact": "1/5"
+  },
+  {
+    "id": "gnum28_time_implicit_euler_factor",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Implicit Euler for y'=-10y, dt=1/10 multiplies by 1/(1+10 dt)=1/2.",
+    "expr": "1/(1+10*(1/10))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gnum28_time_trapezoidal_factor_minus_two",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Trapezoidal factor (1+z/2)/(1-z/2) at z=-2 is 0/2=0.",
+    "expr": "(1-1)/(1+1)",
+    "exact": "0"
+  },
+  {
+    "id": "gnum28_time_trapezoidal_factor_minus_six",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Trapezoidal factor at z=-6 is (1-3)/(1+3)=-1/2, showing A-stability without L-stability.",
+    "expr": "(1-3)/(1+3)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "gnum28_time_bdf2_second_root",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "BDF2 zero-stability polynomial 3r^2-4r+1=(3r-1)(r-1) has parasitic root 1/3.",
+    "expr": "1/3",
+    "exact": "1/3"
+  },
+  {
+    "id": "gnum28_time_adams_bashforth2_coefficient_sum",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Adams-Bashforth 2 coefficients 3/2 and -1/2 sum to 1, as consistency requires.",
+    "expr": "3/2-1/2",
+    "exact": "1"
+  },
+  {
+    "id": "gnum28_time_strang_splitting_error_scaling",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Strang splitting is second order; halving dt scales leading error by (1/2)^2=1/4.",
+    "expr": "(1/2)^2",
+    "exact": "1/4"
+  },
+  {
+    "id": "gnum28_time_upwind_modified_diffusion",
+    "source": "https://math.mit.edu/~stevenj/18.336/",
+    "reference": "MIT 18.336 Numerical Methods for PDEs, Lectures 5-10 (finite differences, von Neumann stability, time stepping)",
+    "reason": "Upwind modified-equation diffusion is a dx (1-nu)/2; a=2, dx=1/10, nu=1/2 gives 1/20.",
+    "expr": "2*(1/10)*(1-1/2)/2",
+    "exact": "1/20"
+  },
+  {
+    "id": "gnum28_cons_godunov_upwind_flux",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Godunov flux for linear advection a=3>0 uses left state uL=2, flux a*uL=6.",
+    "expr": "3*2",
+    "exact": "6"
+  },
+  {
+    "id": "gnum28_cons_rusanov_burgers_flux",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Burgers Rusanov flux, uL=2,uR=0,alpha=2: (2+0)/2-(2/2)(0-2)=3.",
+    "expr": "(2+0)/2-(2/2)*(0-2)",
+    "exact": "3"
+  },
+  {
+    "id": "gnum28_cons_burgers_shock_speed",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Burgers shock uL=3,uR=1: speed=(1/2-9/2)/(1-3)=2.",
+    "expr": "(1/2-9/2)/(1-3)",
+    "exact": "2"
+  },
+  {
+    "id": "gnum28_cons_burgers_rarefaction_head",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Burgers rarefaction from uL=1 to uR=3 has head speed f'(uR)=3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gnum28_cons_minmod_limiter",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Minmod limiter of same-sign slopes 2 and 1 picks the smaller magnitude, 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gnum28_cons_superbee_limiter",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Superbee limiter for slopes 1 and 2 (ratio 2) picks 2*min(1,2)=2 in the stated normalization.",
+    "expr": "2*1",
+    "exact": "2"
+  },
+  {
+    "id": "gnum28_cons_dg_dofs_per_element_2d",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Tensor-product DG degree p=3 in 2D has (p+1)^2=16 local degrees of freedom.",
+    "expr": "(3+1)^2",
+    "exact": "16"
+  },
+  {
+    "id": "gnum28_cons_dg_total_dofs",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "100 DG elements with 16 local dofs each carry 1600 total dofs before hybridization.",
+    "expr": "100*16",
+    "exact": "1600"
+  },
+  {
+    "id": "gnum28_cons_dg_cfl_denominator",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "DG explicit CFL scales as dx/((2p+1)a); p=3 gives denominator factor 2p+1=7.",
+    "expr": "2*3+1",
+    "exact": "7"
+  },
+  {
+    "id": "gnum28_cons_fv_conservation_update",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Finite-volume update u-dt/dx(F_R-F_L) with u=5, dt/dx=1/4, fluxes 6 and 2 gives 5-1=4.",
+    "expr": "5-(1/4)*(6-2)",
+    "exact": "4"
+  },
+  {
+    "id": "gnum28_cons_harmonic_average_coefficient",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Harmonic average diffusion coefficient 2ab/(a+b) for a=2,b=6 is 24/8=3.",
+    "expr": "2*2*6/(2+6)",
+    "exact": "3"
+  },
+  {
+    "id": "gnum28_cons_surface_volume_unknown_ratio",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Boundary unknowns scale N^2 vs volume N^3; at N=20 the ratio is 1/20.",
+    "expr": "20^2/20^3",
+    "exact": "1/20"
+  },
+  {
+    "id": "gnum28_cons_green_2d_at_e",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "2D Laplace Green function log(r) at r=e equals 1 (normalization as in the notes).",
+    "expr": "log(exp(1))",
+    "exact": "1"
+  },
+  {
+    "id": "gnum28_cons_green_3d_at_four",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "3D Laplace Green function 1/r at r=4 equals 1/4.",
+    "expr": "1/4",
+    "exact": "1/4"
+  },
+  {
+    "id": "gnum28_cons_green_2d_radial_derivative",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "d/dr log(r)=1/r, so at r=2 the radial derivative is 1/2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gnum28_cons_green_3d_radial_derivative",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "d/dr (1/r)=-1/r^2, so at r=2 it is -1/4.",
+    "expr": "-1/2^2",
+    "exact": "-1/4"
+  },
+  {
+    "id": "gnum28_cons_single_layer_jump",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Single-layer potential normal-derivative jump across a smooth surface has coefficient 1/2 in the standard normalization.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gnum28_cons_fmm_interaction_list_3d",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "3D fast-multipole interaction list count is 6^3-3^3=216-27=189.",
+    "expr": "6^3-3^3",
+    "exact": "189"
+  },
+  {
+    "id": "gnum28_cons_fmm_neighbor_boxes_3d",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "A 3D octree box has 3^3=27 boxes in its near-neighbor block including itself.",
+    "expr": "3^3",
+    "exact": "27"
+  },
+  {
+    "id": "gnum28_cons_capacitance_charge",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Capacitance relation q=CV with C=3, V=4 gives q=12.",
+    "expr": "3*4",
+    "exact": "12"
+  },
+  {
+    "id": "gnum28_cons_galerkin_orthogonality",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Galerkin residual orthogonality: residual [1,-1] against test [1,1] has inner product 0.",
+    "expr": "dot([1,-1],[1,1])",
+    "exact": "0"
+  },
+  {
+    "id": "gnum28_cons_collocation_equations",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Collocation at 40 test points for 40 source strengths gives a 40 by 40 system; equation count is 40.",
+    "expr": "40",
+    "exact": "40"
+  },
+  {
+    "id": "gnum28_cons_nystrom_trapezoid_weight",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Periodic trapezoid/Nystrom weight on [0,2pi] with N=8 panels is 2pi/8=pi/4; normalized by pi it is 1/4.",
+    "expr": "(2*pi/8)/pi",
+    "exact": "1/4"
+  },
+  {
+    "id": "gnum28_cons_pml_attenuation",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "PML attenuation exp(-sigma L) with sigma L=2 is exp(-2). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(exp(-2), digits: 16)",
+    "approx": 0.135335283236613,
+    "atol": 1e-14
+  },
+  {
+    "id": "gnum28_cons_adjoint_gradient_dot",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/902283b7f9a1816017d8121272d8ff96_lec20_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Integral Equation Methods Lecture 1 (Green functions, collocation/Galerkin, fast solvers)",
+    "reason": "Adjoint sensitivity gradient is a dot product; lambda=[1,2], dR/dp=[3,-1] gives 3-2=1.",
+    "expr": "dot([1,2],[3,-1])",
+    "exact": "1"
+  }
+]

@@ -1,0 +1,620 @@
+[
+  {
+    "id": "gsig20_est_fisher_matrix_mu_crlb",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 6, nonrandom parameter estimation, Fisher information and Cramer-Rao bound (graduate)",
+    "reason": "Gaussian mean/variance Fisher matrix with n=12, v=3 is diag(4,2/3); solving F x=(1,0) gives CRLB for the mean 1/4.",
+    "expr": "linearSolve([[4,0],[0,2/3]],[1,0]).solution[1]",
+    "exact": "1/4"
+  },
+  {
+    "id": "gsig20_est_fisher_matrix_var_crlb",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 6, nonrandom parameter estimation, Fisher information and Cramer-Rao bound (graduate)",
+    "reason": "Same Fisher matrix diag(4,2/3); solving F x=(0,1) gives CRLB for the variance parameter 3/2.",
+    "expr": "linearSolve([[4,0],[0,2/3]],[0,1]).solution[2]",
+    "exact": "3/2"
+  },
+  {
+    "id": "gsig20_est_delta_method_square",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 6, nonrandom parameter estimation, Fisher information and Cramer-Rao bound (graduate)",
+    "reason": "Delta method for g(theta)=theta^2 at theta=3 with estimator variance 1/36: (2*3)^2*(1/36)=1.",
+    "expr": "(2*3)^2*(1/36)",
+    "exact": "1"
+  },
+  {
+    "id": "gsig20_est_delta_method_log",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 6, nonrandom parameter estimation, Fisher information and Cramer-Rao bound (graduate)",
+    "reason": "Delta method for log theta at theta=4 with estimator variance 1/16: (1/4)^2*(1/16)=1/256.",
+    "expr": "(1/4)^2*(1/16)",
+    "exact": "1/256"
+  },
+  {
+    "id": "gsig20_est_james_stein_factor",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 5, Bayes least-squares estimation and linear least squares (graduate)",
+    "reason": "James-Stein factor for p=5 and ||y||^2=12 is 1-(5-2)/12=3/4.",
+    "expr": "1-(5-2)/12",
+    "exact": "3/4"
+  },
+  {
+    "id": "gsig20_est_james_stein_risk_at_zero",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 5, Bayes least-squares estimation and linear least squares (graduate)",
+    "reason": "For p=5, S=||y||^2~chi-square_5 at mu=0: risk E[S]-2(3)+9E[1/S]=5-6+9*(1/3)=2, below MLE risk 5.",
+    "expr": "5-2*3+9*(1/3)",
+    "exact": "2"
+  },
+  {
+    "id": "gsig20_est_james_stein_divergence",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 5, Bayes least-squares estimation and linear least squares (graduate)",
+    "reason": "Divergence of James-Stein estimator at p=5, ||y||^2=12 is p-(p-2)^2/||y||^2=5-9/12=17/4.",
+    "expr": "5-(5-2)^2/12",
+    "exact": "17/4"
+  },
+  {
+    "id": "gsig20_est_ridge_effective_df",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 5, Bayes least-squares estimation and linear least squares (graduate)",
+    "reason": "Ridge effective degrees of freedom with squared singular values 9 and 1 and lambda=1: 9/10+1/2=7/5.",
+    "expr": "9/(9+1)+1/(1+1)",
+    "exact": "7/5"
+  },
+  {
+    "id": "gsig20_est_lasso_soft_threshold",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 5, Bayes least-squares estimation and linear least squares (graduate)",
+    "reason": "Scalar lasso solution is soft-thresholding: sign(7/2)*max(7/2-3/2,0)=2.",
+    "expr": "7/2-3/2",
+    "exact": "2"
+  },
+  {
+    "id": "gsig20_est_elastic_net_scalar",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 5, Bayes least-squares estimation and linear least squares (graduate)",
+    "reason": "Elastic-net scalar solution soft-thresholds then shrinks: (6-1)/(1+1/4)=4.",
+    "expr": "(6-1)/(1+1/4)",
+    "exact": "4"
+  },
+  {
+    "id": "gsig20_est_huber_psi_cap",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 6, nonrandom parameter estimation, Fisher information and Cramer-Rao bound (graduate)",
+    "reason": "Huber psi with c=2 at residual 5 is capped at 2; min(5,2) via (5+2-|5-2|)/2=2.",
+    "expr": "(5+2-abs(5-2))/2",
+    "exact": "2"
+  },
+  {
+    "id": "gsig20_est_median_are_gaussian",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 6, nonrandom parameter estimation, Fisher information and Cramer-Rao bound (graduate)",
+    "reason": "Asymptotic relative efficiency of sample median vs mean under Gaussian noise is 2/pi. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(2/pi, digits: 16)",
+    "approx": 0.636619772367581,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig20_est_median_are_laplace",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 6, nonrandom parameter estimation, Fisher information and Cramer-Rao bound (graduate)",
+    "reason": "Under Laplace noise the median (MLE) has asymptotic variance b^2/n vs mean 2b^2/n, so ARE of median to mean is 2.",
+    "expr": "2/1",
+    "exact": "2"
+  },
+  {
+    "id": "gsig20_est_em_responsibility",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 5, Bayes least-squares estimation and linear least squares (graduate)",
+    "reason": "EM responsibility with mixing weight 1/3 and component densities 2 and 1: ((1/3)*2)/((1/3)*2+(2/3)*1)=1/2.",
+    "expr": "((1/3)*2)/((1/3)*2+(2/3)*1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gsig20_est_em_weighted_mean",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 5, Bayes least-squares estimation and linear least squares (graduate)",
+    "reason": "EM M-step weighted mean with responsibilities 1/2,1/4 and data 4,8: (2+2)/(3/4)=16/3.",
+    "expr": "((1/2)*4+(1/4)*8)/((1/2)+(1/4))",
+    "exact": "16/3"
+  },
+  {
+    "id": "gsig20_est_laplace_posterior_sd",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 5, Bayes least-squares estimation and linear least squares (graduate)",
+    "reason": "Laplace approximation with log-posterior curvature -25 gives posterior sd 1/sqrt(25)=1/5.",
+    "expr": "1/sqrt(25)",
+    "exact": "1/5"
+  },
+  {
+    "id": "gsig20_est_beta_posterior_mean",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 5, Bayes least-squares estimation and linear least squares (graduate)",
+    "reason": "Beta(2,2) prior with 7 successes and 3 failures gives Beta(9,5), posterior mean 9/14.",
+    "expr": "9/(9+5)",
+    "exact": "9/14"
+  },
+  {
+    "id": "gsig20_est_gamma_poisson_posterior_mean",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 5, Bayes least-squares estimation and linear least squares (graduate)",
+    "reason": "Gamma(2,rate1) prior, Poisson data sum 10 over n=4: posterior Gamma(12,rate5), mean 12/5.",
+    "expr": "(2+10)/(1+4)",
+    "exact": "12/5"
+  },
+  {
+    "id": "gsig20_est_rao_blackwell_variance",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 5, Bayes least-squares estimation and linear least squares (graduate)",
+    "reason": "Law of total variance: Var(E[T|S])=Var(T)-E[Var(T|S)]=5-2=3.",
+    "expr": "5-2",
+    "exact": "3"
+  },
+  {
+    "id": "gsig20_est_yule_walker_first",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 12, discrete-time Wiener filtering, prediction and smoothing (graduate)",
+    "reason": "Yule-Walker with r0=5,r1=2,r2=1: first AR(2) coefficient solves [[5,2],[2,5]]a=(2,1), a1=8/21.",
+    "expr": "linearSolve([[5,2],[2,5]],[2,1]).solution[1]",
+    "exact": "8/21"
+  },
+  {
+    "id": "gsig20_est_yule_walker_second",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 12, discrete-time Wiener filtering, prediction and smoothing (graduate)",
+    "reason": "Same Yule-Walker system gives second coefficient a2=(5-4)/21=1/21.",
+    "expr": "linearSolve([[5,2],[2,5]],[2,1]).solution[2]",
+    "exact": "1/21"
+  },
+  {
+    "id": "gsig20_est_ar2_prediction_mse",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 12, discrete-time Wiener filtering, prediction and smoothing (graduate)",
+    "reason": "AR(2) one-step prediction MSE r0-a1*r1-a2*r2=5-(8/21)*2-(1/21)*1=88/21.",
+    "expr": "5-(8/21)*2-(1/21)*1",
+    "exact": "88/21"
+  },
+  {
+    "id": "gsig20_est_ar1_spectrum_zero_freq",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 14, estimation and detection using periodograms (graduate)",
+    "reason": "AR(1) spectrum at zero frequency sigma_e^2/(1-a)^2 with sigma_e^2=3, a=1/2 gives 3/(1/4)=12.",
+    "expr": "3/(1-1/2)^2",
+    "exact": "12"
+  },
+  {
+    "id": "gsig20_est_ar1_spectrum_nyquist",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 14, estimation and detection using periodograms (graduate)",
+    "reason": "AR(1) spectrum at Nyquist sigma_e^2/(1+a)^2 with sigma_e^2=3, a=1/2 gives 4/3.",
+    "expr": "3/(1+1/2)^2",
+    "exact": "4/3"
+  },
+  {
+    "id": "gsig20_est_welch_averaging_sd_factor",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 14, estimation and detection using periodograms (graduate)",
+    "reason": "Averaging K=9 independent periodogram segments divides variance by 9, so the sd factor is 1/sqrt(9)=1/3.",
+    "expr": "1/sqrt(9)",
+    "exact": "1/3"
+  },
+  {
+    "id": "gsig20_det_gaussian_llr_value",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 10, binary detection in white and colored Gaussian noise (graduate)",
+    "reason": "Gaussian shift LLR mu*y/sigma^2-mu^2/(2sigma^2) with mu=2,y=3,sigma=1: 6-2=4.",
+    "expr": "2*3-2^2/2",
+    "exact": "4"
+  },
+  {
+    "id": "gsig20_det_map_llr_threshold",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests, ROC and M-ary geometry (graduate)",
+    "reason": "MAP LLR threshold log(pi0/pi1) with priors pi1=1/4, pi0=3/4 is log(3). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(log(3), digits: 16)",
+    "approx": 1.09861228866811,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig20_det_map_observation_threshold",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests, ROC and M-ary geometry (graduate)",
+    "reason": "MAP threshold on y for mu=2,sigma=1,pi1=1/4: mu/2+(sigma^2/mu)log(pi0/pi1)=1+(1/2)log(3). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(1+(1/2)*log(3), digits: 16)",
+    "approx": 1.549306144334055,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig20_det_false_alarm_threshold_one",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests, ROC and M-ary geometry (graduate)",
+    "reason": "Pfa=Q(1)=1-Phi(1) for unit Gaussian noise and threshold 1. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(1-phi(1), digits: 16)",
+    "approx": 0.158655253931457,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig20_det_detection_prob_threshold_one",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests, ROC and M-ary geometry (graduate)",
+    "reason": "Pd=Q(1-2)=Phi(1) for mean shift 2, unit noise, threshold 1. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(phi(1), digits: 16)",
+    "approx": 0.841344746068543,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig20_det_roc_auc_shift_two",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests, ROC and M-ary geometry (graduate)",
+    "reason": "ROC AUC for Gaussian shift d'=2 is Phi(d'/sqrt(2))=Phi(sqrt(2)). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(phi(sqrt(2)), digits: 16)",
+    "approx": 0.921350396474857,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig20_det_whitened_deflection",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 11, linear detection, Karhunen-Loeve expansions and whitening (graduate)",
+    "reason": "Whitened deflection s^T Sigma^-1 s for s=(1,-1), Sigma=[[2,1],[1,2]]: Sigma^-1 s=(1,-1), so the quadratic form is 2.",
+    "expr": "1*linearSolve([[2,1],[1,2]],[1,-1]).solution[1]+(-1)*linearSolve([[2,1],[1,2]],[1,-1]).solution[2]",
+    "exact": "2"
+  },
+  {
+    "id": "gsig20_det_kl_first_mode_energy_fraction",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 11, linear detection, Karhunen-Loeve expansions and whitening (graduate)",
+    "reason": "Karhunen-Loeve eigenvalues of [[5,2],[2,5]] are 7 and 3; first mode carries 7/(7+3)=7/10 of energy.",
+    "expr": "7/(7+3)",
+    "exact": "7/10"
+  },
+  {
+    "id": "gsig20_det_bhattacharyya_distance",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 3, hypothesis testing for Gaussian random vectors (graduate)",
+    "reason": "Bhattacharyya distance for equal-variance Gaussians separated by 2 with sigma=1 is (2^2)/(8*1)=1/2.",
+    "expr": "2^2/(8*1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gsig20_det_bhattacharyya_coefficient",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 3, hypothesis testing for Gaussian random vectors (graduate)",
+    "reason": "Bhattacharyya coefficient exp(-B) with B=1/2 is exp(-1/2). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(exp(-1/2), digits: 16)",
+    "approx": 0.606530659712633,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig20_det_kl_variance_change",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 3, hypothesis testing for Gaussian random vectors (graduate)",
+    "reason": "KL(N(0,4)||N(0,1))=(1/2)(4-1-log(4))=3/2-log(2). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(3/2-log(2), digits: 16)",
+    "approx": 0.806852819440055,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig20_det_bhattacharyya_unequal_variance",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 3, hypothesis testing for Gaussian random vectors (graduate)",
+    "reason": "Bhattacharyya distance N(0,1) vs N(0,4), equal means: (1/2)log((1+4)/(2*sqrt(4)))=(1/2)log(5/4). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric((1/2)*log(5/4), digits: 16)",
+    "approx": 0.111571775657105,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig20_det_glrt_projection_statistic",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 10, binary detection in white and colored Gaussian noise (graduate)",
+    "reason": "GLRT statistic (h^T y)^2/(sigma^2 h^T h) with h=(1,2,2), y=(2,1,4), sigma=1: 12^2/9=16.",
+    "expr": "(1*2+2*1+2*4)^2/(1^2+2^2+2^2)",
+    "exact": "16"
+  },
+  {
+    "id": "gsig20_det_cfar_exponential_threshold",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 10, binary detection in white and colored Gaussian noise (graduate)",
+    "reason": "Exponential power detector Pfa=exp(-T/mu); mu=2 and Pfa=exp(-3) give T=-2*log(exp(-3))=6.",
+    "expr": "simplify(-2*log(exp(-3)))",
+    "exact": "6"
+  },
+  {
+    "id": "gsig20_det_energy_detector_mean",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 10, binary detection in white and colored Gaussian noise (graduate)",
+    "reason": "Energy detector sum of N=10 squared unit-variance-scaled samples with sigma^2=2 has mean N*sigma^2=20.",
+    "expr": "10*2",
+    "exact": "20"
+  },
+  {
+    "id": "gsig20_det_energy_detector_variance",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 10, binary detection in white and colored Gaussian noise (graduate)",
+    "reason": "Energy detector variance 2*N*sigma^4 with N=10, sigma^2=2 is 2*10*4=80.",
+    "expr": "2*10*2^2",
+    "exact": "80"
+  },
+  {
+    "id": "gsig20_det_sprt_upper_boundary",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests, ROC and M-ary geometry (graduate)",
+    "reason": "SPRT upper boundary A=(1-beta)/alpha with alpha=1/20, beta=1/10 is (9/10)/(1/20)=18.",
+    "expr": "(1-1/10)/(1/20)",
+    "exact": "18"
+  },
+  {
+    "id": "gsig20_det_sprt_lower_boundary",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests, ROC and M-ary geometry (graduate)",
+    "reason": "SPRT lower boundary B=beta/(1-alpha) with alpha=1/20, beta=1/10 is (1/10)/(19/20)=2/19.",
+    "expr": "(1/10)/(1-1/20)",
+    "exact": "2/19"
+  },
+  {
+    "id": "gsig20_det_sprt_wald_asn_h1",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests, ROC and M-ary geometry (graduate)",
+    "reason": "Wald ASN under H1 approx ((1-beta)log A+beta log B)/D1 with A=18,B=2/19,beta=1/10,D1=2. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(((9/10)*log(18)+(1/10)*log(2/19))/2, digits: 16)",
+    "approx": 1.188102701122949,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig20_det_bayes_risk_costs",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests, ROC and M-ary geometry (graduate)",
+    "reason": "Bayes risk pi0*Cfa*Pfa+pi1*Cmiss*Pmiss=(3/4)*4*(1/20)+(1/4)*8*(1/10)=7/20.",
+    "expr": "(3/4)*4*(1/20)+(1/4)*8*(1/10)",
+    "exact": "7/20"
+  },
+  {
+    "id": "gsig20_det_poisson_llr",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 3, hypothesis testing for Gaussian random vectors (graduate)",
+    "reason": "Poisson LLR y log(lambda1/lambda0)-(lambda1-lambda0) with y=3, lambda1=4, lambda0=1 is 3log(4)-3. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(3*log(4)-3, digits: 16)",
+    "approx": 1.158883083359672,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig20_det_bernoulli_llr_counts",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 3, hypothesis testing for Gaussian random vectors (graduate)",
+    "reason": "Bernoulli LLR with k=7 of n=10, p1=3/5, p0=2/5 simplifies to 4log(3/2). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(7*log(3/2)+3*log(2/3), digits: 16)",
+    "approx": 1.621860432432658,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig20_det_mary_union_bound",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests, ROC and M-ary geometry (graduate)",
+    "reason": "Union bound for M=8 orthogonal signals with pairwise error Q(sqrt(2)): Pe<=7(1-Phi(sqrt(2))). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(7*(1-phi(sqrt(2))), digits: 16)",
+    "approx": 0.550547224675998,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig20_det_radar_range_power_factor",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 10, binary detection in white and colored Gaussian noise (graduate)",
+    "reason": "Radar received power scales as R^-4, so doubling range at fixed SNR needs 2^4=16 times the power.",
+    "expr": "2^4",
+    "exact": "16"
+  },
+  {
+    "id": "gsig20_det_coherent_integration_gain_db",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/pages/recitations/",
+    "reference": "MIT 6.432 Recitation 10, binary detection in white and colored Gaussian noise (graduate)",
+    "reason": "Coherent integration of N=16 pulses gains 10log10(16) dB in SNR. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(10*log(16)/log(10), digits: 16)",
+    "approx": 12.041199826559248,
+    "atol": 1e-14
+  },
+  {
+    "id": "gsig20_cs_measurement_ratio",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "Measurement ratio m/n with m=128 measurements of an n=1024 signal is 1/8.",
+    "expr": "128/1024",
+    "exact": "1/8"
+  },
+  {
+    "id": "gsig20_cs_s_log_n_scaling_bits",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "s log2(n/s) scaling count with s=16, n=1024: 16*log2(64)=96.",
+    "expr": "simplify(16*log(64)/log(2))",
+    "exact": "96"
+  },
+  {
+    "id": "gsig20_cs_support_count_choose",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "Number of 3-element supports in n=20 coordinates is C(20,3)=20*19*18/6=1140.",
+    "expr": "20*19*18/6",
+    "exact": "1140"
+  },
+  {
+    "id": "gsig20_cs_spark_uniqueness_condition",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "Uniqueness of s-sparse recovery needs spark(A)>2s; spark=11 and s=5 satisfy 11>10.",
+    "expr": "11>2*5",
+    "boolean": true
+  },
+  {
+    "id": "gsig20_cs_coherence_two_columns",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "Coherence between unit columns (1,0) and (3/5,4/5) is their inner product 3/5.",
+    "expr": "1*(3/5)+0*(4/5)",
+    "exact": "3/5"
+  },
+  {
+    "id": "gsig20_cs_coherence_recovery_sparsity",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "Coherence guarantee s<(1+1/mu)/2 with mu=3/5 gives s<4/3, so s=1 is guaranteed recoverable.",
+    "expr": "1<(1+1/(3/5))/2",
+    "boolean": true
+  },
+  {
+    "id": "gsig20_cs_welch_bound_value",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "Welch bound sqrt((n-m)/(m(n-1))) with m=3, n=9 is sqrt(6/24)=1/2.",
+    "expr": "sqrt((9-3)/(3*(9-1)))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gsig20_cs_rip_lower_bound",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate) Def. 6.4",
+    "reason": "RIP lower bound (1-delta)||x||^2 with delta=1/4 and ||x||^2=16 is 12.",
+    "expr": "(1-1/4)*16",
+    "exact": "12"
+  },
+  {
+    "id": "gsig20_cs_rip_upper_bound",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate) Def. 6.4",
+    "reason": "RIP upper bound (1+delta)||x||^2 with delta=1/4 and ||x||^2=16 is 20.",
+    "expr": "(1+1/4)*16",
+    "exact": "20"
+  },
+  {
+    "id": "gsig20_cs_rip_condition_bound",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate) Def. 6.4",
+    "reason": "RIP implies submatrix condition number at most sqrt((1+delta)/(1-delta)); delta=3/5 gives sqrt(4)=2.",
+    "expr": "sqrt((1+3/5)/(1-3/5))",
+    "exact": "2"
+  },
+  {
+    "id": "gsig20_cs_gershgorin_delta_bound",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "Gershgorin coherence bound delta_s<=(s-1)mu with s=5, mu=1/16 gives 1/4.",
+    "expr": "(5-1)*(1/16)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gsig20_cs_nsp_ratio_example",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate) Def. 6.5",
+    "reason": "For v=(1,1,1,1) and |S|=1, NSP ratio ||v_S||_1/||v_Sc||_1=1/3<1.",
+    "expr": "1/3",
+    "exact": "1/3"
+  },
+  {
+    "id": "gsig20_cs_basis_pursuit_l1_value",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate) eq. (56)",
+    "reason": "Basis pursuit min ||z||_1 subject to z1+z2=1 has optimal value 1, attained at a 1-sparse vector.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gsig20_cs_dual_certificate_objective",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate) eq. (61)",
+    "reason": "Dual program max u^T y s.t. ||A^T u||_inf<=1 with A=(1,1), y=1, u=1 gives objective 1 matching primal.",
+    "expr": "1*1",
+    "exact": "1"
+  },
+  {
+    "id": "gsig20_cs_omp_normalized_correlation",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "OMP normalized correlation of residual (3,4) with atom (1,0) is 3/sqrt(3^2+4^2)=3/5.",
+    "expr": "3/sqrt(3^2+4^2)",
+    "exact": "3/5"
+  },
+  {
+    "id": "gsig20_cs_omp_residual_energy",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "After projecting (3,4) onto atom (1,0), residual (0,4) has energy 16.",
+    "expr": "4^2",
+    "exact": "16"
+  },
+  {
+    "id": "gsig20_cs_iht_gradient_step_entry",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "IHT gradient step from x=(1,0), A=(1,1/2), y=2: first entry 1+1*(2-1)=2 before hard thresholding.",
+    "expr": "1+1*(2-1)",
+    "exact": "2"
+  },
+  {
+    "id": "gsig20_cs_iht_thresholded_value",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "Hard thresholding the IHT step (2,1/2) to sparsity 1 keeps the entry 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gsig20_cs_gaussian_measurement_energy",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "Gaussian A with entry variance 1/m preserves expected energy: E||Ax||^2=||x||^2=25 when ||x||=5.",
+    "expr": "5^2",
+    "exact": "25"
+  },
+  {
+    "id": "gsig20_cs_bernoulli_column_norm",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "Bernoulli measurement column with m=16 entries +-1/sqrt(m) has squared norm 16*(1/16)=1.",
+    "expr": "sum(i in 1..16, 1/16)",
+    "exact": "1"
+  },
+  {
+    "id": "gsig20_cs_fourier_spike_coherence",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate) Sec. 6.4",
+    "reason": "Identity/Fourier coherence mu=1/sqrt(n) with n=64 is 1/8.",
+    "expr": "1/sqrt(64)",
+    "exact": "1/8"
+  },
+  {
+    "id": "gsig20_cs_bpdn_error_bound_value",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "Stable recovery bound C0*sigma_s(x)_1/sqrt(s)+C1*eps with C0=2,sigma=6,s=9,C1=3,eps=1/3 equals 5.",
+    "expr": "2*6/sqrt(9)+3*(1/3)",
+    "exact": "5"
+  },
+  {
+    "id": "gsig20_cs_support_ls_error_bound",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate) Def. 6.4",
+    "reason": "Oracle support least-squares error bound ||w||/sqrt(1-delta) with ||w||=3, delta=7/16 gives 3/(3/4)=4.",
+    "expr": "3/sqrt(1-7/16)",
+    "exact": "4"
+  },
+  {
+    "id": "gsig20_cs_rip_implies_nsp_threshold",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "RIP-to-NSP sufficient condition delta_{2s}<1/3 is satisfied by delta=1/4.",
+    "expr": "1/4<1/3",
+    "boolean": true
+  },
+  {
+    "id": "gsig20_cs_phase_transition_sparsity_fraction",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-of-data-science-fall-2015/e819e378cf61f25069e3d38d30e0d520_MIT18_S096F15_Ses18_19.pdf",
+    "reference": "MIT 18.S096 Sessions 18-19, Compressed Sensing and Sparse Recovery, Sec. 6 (graduate)",
+    "reason": "With undersampling delta=m/n=1/4 and sparsity ratio rho=s/m=1/2, overall sparsity s/n=delta*rho=1/8.",
+    "expr": "(1/4)*(1/2)",
+    "exact": "1/8"
+  }
+]

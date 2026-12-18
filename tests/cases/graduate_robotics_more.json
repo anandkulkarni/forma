@@ -1,0 +1,606 @@
+[
+  {
+    "id": "grob2_transform_compose_x",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Compose translation (2,-1) with Rz(pi/2)(3,4)=(-4,3); x=2-4=-2.",
+    "expr": "2-4",
+    "exact": "-2"
+  },
+  {
+    "id": "grob2_transform_compose_y",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Compose translation (2,-1) with Rz(pi/2)(3,4)=(-4,3); y=-1+3=2.",
+    "expr": "-1+3",
+    "exact": "2"
+  },
+  {
+    "id": "grob2_inverse_transform_x",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Inverse Rz(pi/2) transform: Rz(-pi/2)((5,7)-(1,2))=Rz(-pi/2)(4,5)=(5,-4); x=5.",
+    "expr": "7-2",
+    "exact": "5"
+  },
+  {
+    "id": "grob2_inverse_transform_y",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Inverse Rz(pi/2) transform gives (5,-4) as derived from Rz(-pi/2)(4,5); y=-4.",
+    "expr": "-(5-1)",
+    "exact": "-4"
+  },
+  {
+    "id": "grob2_rotation_preserves_norm",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Rotations preserve Euclidean norm; |(3,4,12)|=sqrt(9+16+144)=13.",
+    "expr": "simplify(sqrt(3^2+4^2+12^2))",
+    "exact": "13"
+  },
+  {
+    "id": "grob2_rodrigues_parallel_component",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Rodrigues rotation about z leaves the z component of (2,0,3) unchanged at 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "grob2_rodrigues_quarter_turn_x",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Rodrigues quarter-turn about z sends (2,0,3) to (0,2,3); x component is 2cos(pi/2)=0.",
+    "expr": "simplify(2*cos(pi/2))",
+    "exact": "0"
+  },
+  {
+    "id": "grob2_slerp_midpoint_scalar",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Slerp halfway from identity to a z quarter-turn is a pi/4 rotation; quaternion scalar cos(pi/8). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(cos(pi/8), digits: 16)",
+    "approx": 0.923879532511287,
+    "atol": 1e-14
+  },
+  {
+    "id": "grob2_slerp_midpoint_z",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Slerp halfway from identity to a z quarter-turn has quaternion z component sin(pi/8). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sin(pi/8), digits: 16)",
+    "approx": 0.38268343236509,
+    "atol": 1e-14
+  },
+  {
+    "id": "grob2_pseudoinverse_min_norm_first",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "For J=[1,2], v=5, min-norm qdot=J^T(JJ^T)^-1 v=(1,2); first component 5/5=1.",
+    "expr": "5/(1^2+2^2)",
+    "exact": "1"
+  },
+  {
+    "id": "grob2_pseudoinverse_min_norm_second",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "For J=[1,2], v=5, min-norm qdot=(1,2); second component 2*5/5=2.",
+    "expr": "2*5/(1^2+2^2)",
+    "exact": "2"
+  },
+  {
+    "id": "grob2_nullspace_projection_first",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Project (3,1) onto null(J), J=[1,1]: subtract mean component (2,2), giving (1,-1); first is (3-1)/2=1.",
+    "expr": "(3-1)/2",
+    "exact": "1"
+  },
+  {
+    "id": "grob2_damped_least_squares_step",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Damped scalar step Jv/(J^2+lambda^2) with J=2, v=10, lambda=1 gives 20/5=4.",
+    "expr": "2*10/(2^2+1^2)",
+    "exact": "4"
+  },
+  {
+    "id": "grob2_manipulability_diagonal",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Manipulability sqrt(det(JJ^T)) for J=diag(2,3) is 2*3=6.",
+    "expr": "simplify(sqrt((2*3)^2))",
+    "exact": "6"
+  },
+  {
+    "id": "grob2_manipulability_shear",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "For J=[[1,1],[0,1]], JJ^T=[[2,1],[1,1]] has determinant 1, so manipulability is 1.",
+    "expr": "simplify(sqrt(2*1-1^2))",
+    "exact": "1"
+  },
+  {
+    "id": "grob2_jacobian_condition_number",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Singular values of diag(4,1) are 4 and 1; condition number 4/1=4.",
+    "expr": "4/1",
+    "exact": "4"
+  },
+  {
+    "id": "grob2_joint_centering_gradient",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Derivative of ((q-1)/2)^2 at q=3 is 2*(1)*(1/2)=1, the joint-centering gradient.",
+    "expr": "2*((3-1)/2)*(1/2)",
+    "exact": "1"
+  },
+  {
+    "id": "grob2_differential_ik_newton_step",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Newton/differential-IK step for q^2=9 from q=2 is (9-4)/(2*2)=5/4.",
+    "expr": "(9-2^2)/(2*2)",
+    "exact": "5/4"
+  },
+  {
+    "id": "grob2_task_velocity_x",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "J qdot with J=[[2,1],[-1,3]], qdot=(1,2): x velocity 2+2=4.",
+    "expr": "2*1+1*2",
+    "exact": "4"
+  },
+  {
+    "id": "grob2_task_velocity_y",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "J qdot with J=[[2,1],[-1,3]], qdot=(1,2): y velocity -1+6=5.",
+    "expr": "-1*1+3*2",
+    "exact": "5"
+  },
+  {
+    "id": "grob2_static_torque_first",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "tau=J^T F, J=[[2,1],[-1,3]], F=(3,-1): tau1=6+1=7.",
+    "expr": "2*3+(-1)*(-1)",
+    "exact": "7"
+  },
+  {
+    "id": "grob2_static_torque_second",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "tau=J^T F, J=[[2,1],[-1,3]], F=(3,-1): tau2=3-3=0.",
+    "expr": "1*3+3*(-1)",
+    "exact": "0"
+  },
+  {
+    "id": "grob2_operational_space_inertia",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "Scalar Lambda=(J M^-1 J^T)^-1 with J=2, M=8: (4/8)^-1=2.",
+    "expr": "1/(2*(1/8)*2)",
+    "exact": "2"
+  },
+  {
+    "id": "grob2_redundancy_dimension",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "A 7-DOF arm performing a 6-DOF spatial task has 7-6=1 redundant dimension.",
+    "expr": "7-6",
+    "exact": "1"
+  },
+  {
+    "id": "grob2_jacobian_determinant",
+    "source": "https://manipulation.mit.edu/pick.html",
+    "reference": "MIT Robotic Manipulation Ch. 3, Basic Pick and Place (spatial algebra/Jacobians)",
+    "reason": "det[[3,1],[1,2]]=6-1=5, the signed singularity measure.",
+    "expr": "3*2-1*1",
+    "exact": "5"
+  },
+  {
+    "id": "grob2_kinetic_energy_mass_matrix",
+    "source": "https://underactuated.mit.edu/multibody.html",
+    "reference": "MIT Underactuated Robotics Ch. 23, Multi-Body Dynamics (manipulator equations)",
+    "reason": "T=(1/2)v^T M v, M=[[4,1],[1,3]], v=(1,2): quadratic form 4+4+12=20, so T=10.",
+    "expr": "(4*1^2+2*1*1*2+3*2^2)/2",
+    "exact": "10"
+  },
+  {
+    "id": "grob2_double_pendulum_gravity_torque",
+    "source": "https://underactuated.mit.edu/multibody.html",
+    "reference": "MIT Underactuated Robotics Ch. 23, Multi-Body Dynamics (simple double pendulum)",
+    "reason": "Scaled g=10, masses/lengths giving tau_g1=-10(2sin(pi/2)+sin(pi/2))=-30 at q=(pi/2,0).",
+    "expr": "simplify(-10*(2*sin(pi/2)+sin(pi/2)))",
+    "exact": "-30"
+  },
+  {
+    "id": "grob2_coriolis_velocity_term",
+    "source": "https://underactuated.mit.edu/multibody.html",
+    "reference": "MIT Underactuated Robotics Ch. 23, Multi-Body Dynamics (simple double pendulum)",
+    "reason": "First Coriolis term -m2*l1*l2*sin(q2)(2qd1+qd2)qd2 with m2=2, lengths 1, sin=1, qd=(1,2): -2*4*2=-16.",
+    "expr": "-2*(2*1+2)*2",
+    "exact": "-16"
+  },
+  {
+    "id": "grob2_manipulator_acceleration",
+    "source": "https://underactuated.mit.edu/multibody.html",
+    "reference": "MIT Underactuated Robotics Ch. 23, Multi-Body Dynamics (manipulator equations)",
+    "reason": "Scalar M qdd + bias = tau: qdd=(20-2-6)/4=3.",
+    "expr": "(20-2-6)/4",
+    "exact": "3"
+  },
+  {
+    "id": "grob2_constraint_force_lambda",
+    "source": "https://underactuated.mit.edu/multibody.html",
+    "reference": "MIT Underactuated Robotics Ch. 23, Multi-Body Dynamics (bilateral constraints)",
+    "reason": "lambda=-(H M^-1 H^T)^-1(H M^-1 tau+Hdot v), H=1,M=2,tau=6,Hdot v=1: -(4)/(1/2)=-8.",
+    "expr": "-((1/2)*6+1)/(1/2)",
+    "exact": "-8"
+  },
+  {
+    "id": "grob2_baumgarte_correction",
+    "source": "https://underactuated.mit.edu/multibody.html",
+    "reference": "MIT Underactuated Robotics Ch. 23, Multi-Body Dynamics (Baumgarte stabilization)",
+    "reason": "2*alpha*Hv+alpha^2*h with alpha=2,Hv=1,h=1/2 gives 4+2=6.",
+    "expr": "2*2*1+2^2*(1/2)",
+    "exact": "6"
+  },
+  {
+    "id": "grob2_contact_generalized_force",
+    "source": "https://manipulation.mit.edu/clutter.html",
+    "reference": "MIT Robotic Manipulation Ch. 5, Bin Picking (static equilibrium)",
+    "reason": "Generalized contact force J^T F with J column (2,-1), F=(3,4): 6-4=2.",
+    "expr": "2*3+(-1)*4",
+    "exact": "2"
+  },
+  {
+    "id": "grob2_friction_cone_tangential_limit",
+    "source": "https://manipulation.mit.edu/clutter.html",
+    "reference": "MIT Robotic Manipulation Ch. 5, Bin Picking (Coulomb friction cone)",
+    "reason": "Max tangential force mu*f_n=(1/2)*20=10.",
+    "expr": "(1/2)*20",
+    "exact": "10"
+  },
+  {
+    "id": "grob2_friction_cone_margin",
+    "source": "https://manipulation.mit.edu/clutter.html",
+    "reference": "MIT Robotic Manipulation Ch. 5, Bin Picking (contact wrench cone)",
+    "reason": "Tangential norm |(3,4)|=5 and mu*f_n=10, so cone margin is 10-5=5.",
+    "expr": "10-simplify(sqrt(3^2+4^2))",
+    "exact": "5"
+  },
+  {
+    "id": "grob2_required_normal_force",
+    "source": "https://manipulation.mit.edu/clutter.html",
+    "reference": "MIT Robotic Manipulation Ch. 5, Bin Picking (Coulomb friction cone)",
+    "reason": "To resist tangential force 6 with mu=3/4 requires normal force 6/(3/4)=8.",
+    "expr": "6/(3/4)",
+    "exact": "8"
+  },
+  {
+    "id": "grob2_antipodal_grasp_squeeze",
+    "source": "https://manipulation.mit.edu/clutter.html",
+    "reference": "MIT Robotic Manipulation Ch. 5, Bin Picking (antipodal grasps)",
+    "reason": "Two contacts lift weight 20: 2*mu*N=20 with mu=1/2 gives squeeze N=20.",
+    "expr": "20/(2*(1/2))",
+    "exact": "20"
+  },
+  {
+    "id": "grob2_grasp_wrench_torque_z",
+    "source": "https://manipulation.mit.edu/clutter.html",
+    "reference": "MIT Robotic Manipulation Ch. 5, Bin Picking (spatial force)",
+    "reason": "Torque r cross f for r=(2,0,0), f=(0,3,0) has z component 2*3=6.",
+    "expr": "2*3-0*0",
+    "exact": "6"
+  },
+  {
+    "id": "grob2_force_closure_residual_x",
+    "source": "https://manipulation.mit.edu/clutter.html",
+    "reference": "MIT Robotic Manipulation Ch. 5, Bin Picking (contact wrench cone)",
+    "reason": "Contact x-forces 5, -2, -3 sum to zero residual wrench x-force.",
+    "expr": "5-2-3",
+    "exact": "0"
+  },
+  {
+    "id": "grob2_soft_contact_penalty_force",
+    "source": "https://underactuated.mit.edu/multibody.html",
+    "reference": "MIT Underactuated Robotics Ch. 23, Multi-Body Dynamics (contact models)",
+    "reason": "Penalty force k*penetration=200*(1/20)=10.",
+    "expr": "200*(1/20)",
+    "exact": "10"
+  },
+  {
+    "id": "grob2_hunt_crossley_damping_force",
+    "source": "https://underactuated.mit.edu/multibody.html",
+    "reference": "MIT Underactuated Robotics Ch. 23, Multi-Body Dynamics (contact models)",
+    "reason": "Damping c*delta^(3/2)*delta_dot with c=16, delta=1/4, delta_dot=2: 16*(1/8)*2=4.",
+    "expr": "16*((1/4)*simplify(sqrt(1/4)))*2",
+    "exact": "4"
+  },
+  {
+    "id": "grob2_restitution_rebound_speed",
+    "source": "https://underactuated.mit.edu/multibody.html",
+    "reference": "MIT Underactuated Robotics Ch. 23, Multi-Body Dynamics (impact dynamics)",
+    "reason": "Rebound speed e*v=(3/5)*10=6 for restitution e=3/5.",
+    "expr": "(3/5)*10",
+    "exact": "6"
+  },
+  {
+    "id": "grob2_impact_impulse",
+    "source": "https://underactuated.mit.edu/multibody.html",
+    "reference": "MIT Underactuated Robotics Ch. 23, Multi-Body Dynamics (impact dynamics)",
+    "reason": "Normal impulse m(1+e)v=2*(8/5)*5=16.",
+    "expr": "2*(1+3/5)*5",
+    "exact": "16"
+  },
+  {
+    "id": "grob2_impedance_contact_force",
+    "source": "https://manipulation.mit.edu/force.html",
+    "reference": "MIT Robotic Manipulation Ch. 8, Manipulator Control (force/impedance control)",
+    "reason": "Series stiffness (100*300)/(100+300)=75 times commanded penetration 1/5 gives force 15.",
+    "expr": "((100*300)/(100+300))*(1/5)",
+    "exact": "15"
+  },
+  {
+    "id": "grob2_impedance_natural_frequency",
+    "source": "https://manipulation.mit.edu/force.html",
+    "reference": "MIT Robotic Manipulation Ch. 8, Manipulator Control (manipulator control)",
+    "reason": "omega_n=sqrt(k/m)=sqrt(200/2)=10.",
+    "expr": "simplify(sqrt(200/2))",
+    "exact": "10"
+  },
+  {
+    "id": "grob2_impedance_damping_ratio",
+    "source": "https://manipulation.mit.edu/force.html",
+    "reference": "MIT Robotic Manipulation Ch. 8, Manipulator Control (manipulator control)",
+    "reason": "zeta=c/(2sqrt(km))=20/(2*sqrt(400))=20/40=1/2.",
+    "expr": "20/(2*simplify(sqrt(100*4)))",
+    "exact": "1/2"
+  },
+  {
+    "id": "grob2_pd_steady_state_error",
+    "source": "https://manipulation.mit.edu/force.html",
+    "reference": "MIT Robotic Manipulation Ch. 8, Manipulator Control (trajectory tracking)",
+    "reason": "PD steady error mg/kp with m=2,g=10,kp=50 is 20/50=2/5.",
+    "expr": "2*10/50",
+    "exact": "2/5"
+  },
+  {
+    "id": "grob2_gravity_compensation_torque",
+    "source": "https://manipulation.mit.edu/force.html",
+    "reference": "MIT Robotic Manipulation Ch. 8, Manipulator Control (gravity compensation)",
+    "reason": "Gravity torque m*g*l*sin(q)=2*10*(1/2)*1=10 at horizontal configuration.",
+    "expr": "2*10*(1/2)*1",
+    "exact": "10"
+  },
+  {
+    "id": "grob2_inverse_dynamics_torque",
+    "source": "https://manipulation.mit.edu/force.html",
+    "reference": "MIT Robotic Manipulation Ch. 8, Manipulator Control (inverse dynamics)",
+    "reason": "u=M(qdd_d+kp e+kd e_dot)-tau_g with M=3, bracket 2+4+1=7, tau_g=-5: 21+5=26.",
+    "expr": "3*(2+4*1+2*(1/2))-(-5)",
+    "exact": "26"
+  },
+  {
+    "id": "grob2_hybrid_selection_projection",
+    "source": "https://manipulation.mit.edu/force.html",
+    "reference": "MIT Robotic Manipulation Ch. 8, Manipulator Control (hybrid force-position control)",
+    "reason": "Selection S=diag(1,0) projects desired wrench (7,9) to force-controlled x component 7.",
+    "expr": "1*7+0*9",
+    "exact": "7"
+  },
+  {
+    "id": "grob2_peg_hole_radial_clearance",
+    "source": "https://manipulation.mit.edu/force.html",
+    "reference": "MIT Robotic Manipulation Ch. 8, Manipulator Control (peg-in-hole)",
+    "reason": "Radial clearance (hole diameter 51/5 minus peg diameter 10)/2=(1/5)/2=1/10.",
+    "expr": "((51/5)-10)/2",
+    "exact": "1/10"
+  },
+  {
+    "id": "grob2_center_of_pressure_x",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (CoP/ZMP)",
+    "reason": "CoP x=(-1*30+2*10)/(30+10)=-10/40=-1/4.",
+    "expr": "(-1*30+2*10)/(30+10)",
+    "exact": "-1/4"
+  },
+  {
+    "id": "grob2_zmp_com_acceleration",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (ZMP equations)",
+    "reason": "xdd=g(x-xcp)/(z-zcp), scaled g=10, x=1/2,xcp=-1/4,z-zcp=5/4: 10*(3/4)/(5/4)=6.",
+    "expr": "10*((1/2)-(-1/4))/(5/4)",
+    "exact": "6"
+  },
+  {
+    "id": "grob2_capture_point",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (footstep planning/push recovery)",
+    "reason": "Capture point x+v/omega, omega=sqrt(g/z)=sqrt(10/(5/2))=2, x=1,v=3: 1+3/2=5/2.",
+    "expr": "1+3/simplify(sqrt(10/(5/2)))",
+    "exact": "5/2"
+  },
+  {
+    "id": "grob2_lipm_natural_frequency",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (CoM planning)",
+    "reason": "LIPM omega=sqrt(g/z)=sqrt(10/(4/5))=sqrt(25/2). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(10/(4/5)), digits: 16)",
+    "approx": 3.535533905932738,
+    "atol": 1e-14
+  },
+  {
+    "id": "grob2_support_polygon_margin",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (CoP/ZMP)",
+    "reason": "CoP at x=1/10 inside support half-width 3/10 has margin 3/10-1/10=1/5.",
+    "expr": "3/10-1/10",
+    "exact": "1/5"
+  },
+  {
+    "id": "grob2_friction_acceleration_limit",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (friction cone)",
+    "reason": "Constant-height CoM horizontal acceleration limit mu*g=(2/5)*10=4.",
+    "expr": "(2/5)*10",
+    "exact": "4"
+  },
+  {
+    "id": "grob2_vertical_acceleration_bound",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (CoP/ZMP)",
+    "reason": "Unilateral ground contact requires zdd>=-g; scaled g=10, so zdd=-9 satisfies the bound.",
+    "expr": "-9 >= -10",
+    "boolean": true
+  },
+  {
+    "id": "grob2_centroidal_linear_momentum",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (centroidal dynamics)",
+    "reason": "Linear momentum m*v=60*(3/2)=90.",
+    "expr": "60*(3/2)",
+    "exact": "90"
+  },
+  {
+    "id": "grob2_centroidal_angular_momentum",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (centroidal dynamics)",
+    "reason": "Angular momentum I*omega=12*(1/3)=4.",
+    "expr": "12*(1/3)",
+    "exact": "4"
+  },
+  {
+    "id": "grob2_ground_reaction_vertical",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (centroidal dynamics)",
+    "reason": "Total vertical GRF m(g+zdd)=50*(10+2)=600 with scaled g=10.",
+    "expr": "50*(10+2)",
+    "exact": "600"
+  },
+  {
+    "id": "grob2_ground_reaction_horizontal",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (centroidal dynamics)",
+    "reason": "Total horizontal GRF m*xdd=50*(3/2)=75.",
+    "expr": "50*(3/2)",
+    "exact": "75"
+  },
+  {
+    "id": "grob2_footstep_horizontal_reach",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (footstep planning)",
+    "reason": "Leg length 1 at height 3/5 reaches horizontally sqrt(1-9/25)=4/5.",
+    "expr": "simplify(sqrt(1-(3/5)^2))",
+    "exact": "4/5"
+  },
+  {
+    "id": "grob2_quadrotor_hover_thrust_per_rotor",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (spacecraft/thruster model)",
+    "reason": "Hover thrust per rotor mg/4 with m=2, scaled g=10: 20/4=5.",
+    "expr": "2*10/4",
+    "exact": "5"
+  },
+  {
+    "id": "grob2_planar_quadrotor_x_acceleration",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (planar quadrotor model)",
+    "reason": "xdd=-(u1+u2)sin(theta)/m, thrust sum 20, sin=3/5, m=2: -6.",
+    "expr": "-(20)*(3/5)/2",
+    "exact": "-6"
+  },
+  {
+    "id": "grob2_planar_quadrotor_y_acceleration",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (planar quadrotor model)",
+    "reason": "ydd=(u1+u2)cos(theta)/m-g, thrust sum 20, cos=4/5, m=2, scaled g=10: 8-10=-2.",
+    "expr": "20*(4/5)/2-10",
+    "exact": "-2"
+  },
+  {
+    "id": "grob2_planar_quadrotor_torque",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 5, Highly-articulated Legged Robots (planar quadrotor model)",
+    "reason": "Torque r(u1-u2)=(1/4)(12-8)=1.",
+    "expr": "(1/4)*(12-8)",
+    "exact": "1"
+  },
+  {
+    "id": "grob2_differential_flatness_tan_theta",
+    "source": "https://manipulation.mit.edu/trajectories.html",
+    "reference": "MIT Robotic Manipulation Ch. 6, Motion Planning (motion planning)",
+    "reason": "Flatness relation tan(theta)=-xdd/(ydd+g), xdd=-3,ydd=2,scaled g=10: 3/12=1/4.",
+    "expr": "-(-3)/(2+10)",
+    "exact": "1/4"
+  },
+  {
+    "id": "grob2_flatness_thrust_magnitude",
+    "source": "https://manipulation.mit.edu/trajectories.html",
+    "reference": "MIT Robotic Manipulation Ch. 6, Motion Planning (motion planning)",
+    "reason": "Thrust m*sqrt(xdd^2+(ydd+g)^2) with m=2,xdd=6,ydd+g=8: 2*10=20.",
+    "expr": "2*simplify(sqrt(6^2+8^2))",
+    "exact": "20"
+  },
+  {
+    "id": "grob2_rrt_nearest_neighbor_distance",
+    "source": "https://manipulation.mit.edu/trajectories.html",
+    "reference": "MIT Robotic Manipulation Ch. 6, Motion Planning (sampling-based planning)",
+    "reason": "Nearest-neighbor distance for offset (3,4) is sqrt(9+16)=5.",
+    "expr": "simplify(sqrt(3^2+4^2))",
+    "exact": "5"
+  },
+  {
+    "id": "grob2_prm_edge_collision_checks",
+    "source": "https://manipulation.mit.edu/trajectories.html",
+    "reference": "MIT Robotic Manipulation Ch. 6, Motion Planning (sampling-based planning)",
+    "reason": "Edge length 2 checked every 1/10 needs 2/(1/10)=20 intervals.",
+    "expr": "2/(1/10)",
+    "exact": "20"
+  },
+  {
+    "id": "grob2_prm_expected_neighbors",
+    "source": "https://manipulation.mit.edu/trajectories.html",
+    "reference": "MIT Robotic Manipulation Ch. 6, Motion Planning (sampling-based planning)",
+    "reason": "Expected neighbors n*pi*r^2/A with n=100,r=1/2,A=25: 100*pi/100=pi. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(100*pi*(1/2)^2/25, digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "grob2_narrow_passage_hit_probability",
+    "source": "https://manipulation.mit.edu/trajectories.html",
+    "reference": "MIT Robotic Manipulation Ch. 6, Motion Planning (sampling-based planning)",
+    "reason": "At least one hit in 2 samples with hit probability 1/10: 1-(9/10)^2=19/100.",
+    "expr": "1-(9/10)^2",
+    "exact": "19/100"
+  },
+  {
+    "id": "grob2_expected_samples_to_hit",
+    "source": "https://manipulation.mit.edu/trajectories.html",
+    "reference": "MIT Robotic Manipulation Ch. 6, Motion Planning (sampling-based planning)",
+    "reason": "Geometric mean samples to hit a region of probability 1/50 is 50.",
+    "expr": "1/(1/50)",
+    "exact": "50"
+  },
+  {
+    "id": "grob2_gcs_path_length",
+    "source": "https://manipulation.mit.edu/trajectories.html",
+    "reference": "MIT Robotic Manipulation Ch. 6, Motion Planning (graphs of convex sets)",
+    "reason": "Path via waypoint has segment lengths 5 and 7, total 12.",
+    "expr": "5+7",
+    "exact": "12"
+  },
+  {
+    "id": "grob2_shortcut_saving_fraction",
+    "source": "https://manipulation.mit.edu/trajectories.html",
+    "reference": "MIT Robotic Manipulation Ch. 6, Motion Planning (sampling-based planning)",
+    "reason": "Shortcutting path length 10 to 6 saves fraction (10-6)/10=2/5.",
+    "expr": "(10-6)/10",
+    "exact": "2/5"
+  }
+]

@@ -1,0 +1,606 @@
+[
+  {
+    "id": "gopt30_gd_step_curvature_eight",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "For f(x)=4(x-3)^2 the gradient at x=5 is 16; a step of 1/8 (the reciprocal curvature) lands at 5-2=3, the minimizer.",
+    "setup": "symbol x: Real",
+    "expr": "5-(1/8)*subst(diff(4*(x-3)^2,x),x=5)",
+    "exact": "3"
+  },
+  {
+    "id": "gopt30_gd_descent_lemma_decrease",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "With L=12, step 1/12 and squared gradient norm 36, the quadratic upper bound guarantees a decrease of (1/12-12/(2*144))*36=3/2.",
+    "expr": "(1/12-12/(2*12^2))*36",
+    "exact": "3/2"
+  },
+  {
+    "id": "gopt30_quartic_local_smoothness",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "f(x)=x^4/4 has f''(x)=3x^2, so the local smoothness constant at x=2 is 12.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^4/4,x,2),x=2)",
+    "exact": "12"
+  },
+  {
+    "id": "gopt30_hessian_strong_convexity_modulus",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "A Hessian with eigenvalues 2 and 50 gives strong-convexity modulus equal to the smaller eigenvalue, 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gopt30_condition_number_fifty_two",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Eigenvalues 50 and 2 give condition number 50/2=25.",
+    "expr": "50/2",
+    "exact": "25"
+  },
+  {
+    "id": "gopt30_optimal_step_mu_l",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "For mu=2 and L=50 the optimal fixed gradient step 2/(mu+L) equals 2/52=1/26.",
+    "expr": "2/(2+50)",
+    "exact": "1/26"
+  },
+  {
+    "id": "gopt30_gd_contraction_kappa_25",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec13.pdf",
+    "reference": "MIT 6.7220 Lecture 13, Acceleration and Momentum",
+    "reason": "Optimal-step gradient descent on a quadratic with kappa=25 contracts error by (25-1)/(25+1)=12/13 per step.",
+    "expr": "(25-1)/(25+1)",
+    "exact": "12/13"
+  },
+  {
+    "id": "gopt30_accelerated_rate_kappa_25",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec13.pdf",
+    "reference": "MIT 6.7220 Lecture 13, Acceleration and Momentum",
+    "reason": "Acceleration improves the contraction to (sqrt(25)-1)/(sqrt(25)+1)=4/6=2/3.",
+    "expr": "simplify((sqrt(25)-1)/(sqrt(25)+1))",
+    "exact": "2/3"
+  },
+  {
+    "id": "gopt30_heavy_ball_momentum_beta",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec13.pdf",
+    "reference": "MIT 6.7220 Lecture 13, Acceleration and Momentum",
+    "reason": "For mu=4 and L=36, heavy-ball momentum ((sqrt(L)-sqrt(mu))/(sqrt(L)+sqrt(mu)))^2 equals ((6-2)/(6+2))^2=1/4.",
+    "expr": "simplify(((sqrt(36)-sqrt(4))/(sqrt(36)+sqrt(4)))^2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gopt30_heavy_ball_update",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec13.pdf",
+    "reference": "MIT 6.7220 Lecture 13, Acceleration and Momentum",
+    "reason": "From x=10, previous iterate 8, gradient 72, step 1/36 and momentum 1/4: 10-72/36+(1/4)(10-8)=17/2.",
+    "expr": "10-72/36+(1/4)*(10-8)",
+    "exact": "17/2"
+  },
+  {
+    "id": "gopt30_armijo_required_decrease",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Armijo with c=1/4, step 1/8 and squared gradient norm 32 requires decrease at least (1/4)(1/8)(32)=1.",
+    "expr": "(1/4)*(1/8)*32",
+    "exact": "1"
+  },
+  {
+    "id": "gopt30_backtracking_step_after_three",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Backtracking from step 1 with shrink factor 1/2 three times gives step (1/2)^3=1/8.",
+    "expr": "(1/2)^3",
+    "exact": "1/8"
+  },
+  {
+    "id": "gopt30_newton_step_first_coordinate",
+    "source": "https://www.mit.edu/~gfarina/2025/67220s25_L17_newton/L17.pdf",
+    "reference": "MIT 6.7220 Lecture 17, Hessians, Preconditioning, and Newton's Method",
+    "reason": "Newton direction for Hessian diag(4,9) and gradient (8,-18) is -(2,-2); from (5,1) the first coordinate becomes 5-8/4=3.",
+    "expr": "5-8/4",
+    "exact": "3"
+  },
+  {
+    "id": "gopt30_newton_decrement_half_squared",
+    "source": "https://www.mit.edu/~gfarina/2025/67220s25_L17_newton/L17.pdf",
+    "reference": "MIT 6.7220 Lecture 17, Hessians, Preconditioning, and Newton's Method",
+    "reason": "Half the squared Newton decrement is (1/2)(8^2/4+18^2/9)=(1/2)(16+36)=26, the predicted quadratic decrease.",
+    "expr": "(1/2)*(8^2/4+18^2/9)",
+    "exact": "26"
+  },
+  {
+    "id": "gopt30_newton_sqrt_two_iterate",
+    "source": "https://www.mit.edu/~gfarina/2025/67220s25_L17_newton/L17.pdf",
+    "reference": "MIT 6.7220 Lecture 17, Hessians, Preconditioning, and Newton's Method",
+    "reason": "One Newton step for x^2=2 from 3/2 averages 3/2 and 2/(3/2)=4/3, giving 17/12.",
+    "expr": "(3/2+2/(3/2))/2",
+    "exact": "17/12"
+  },
+  {
+    "id": "gopt30_damped_newton_iterate",
+    "source": "https://www.mit.edu/~gfarina/2025/67220s25_L17_newton/L17.pdf",
+    "reference": "MIT 6.7220 Lecture 17, Hessians, Preconditioning, and Newton's Method",
+    "reason": "A damped Newton step from x=4 along direction -2 with damping 1/4 gives 4-(1/4)*2=7/2.",
+    "expr": "4-(1/4)*2",
+    "exact": "7/2"
+  },
+  {
+    "id": "gopt30_preconditioned_condition_number",
+    "source": "https://www.mit.edu/~gfarina/2025/67220s25_L17_newton/L17.pdf",
+    "reference": "MIT 6.7220 Lecture 17, Hessians, Preconditioning, and Newton's Method",
+    "reason": "Preconditioning diag(1,100) by diag(1,1/10) on both sides gives the identity, whose condition number is 1.",
+    "expr": "100*(1/10)^2",
+    "exact": "1"
+  },
+  {
+    "id": "gopt30_adagrad_effective_step",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec18.pdf",
+    "reference": "MIT 6.7220 Lecture 18, Adaptive Preconditioning: AdaGrad and ADAM",
+    "reason": "Gradients 3 and 4 accumulate squared sum 25; with base step 1 the AdaGrad effective step is 1/sqrt(25)=1/5.",
+    "expr": "simplify(1/sqrt(3^2+4^2))",
+    "exact": "1/5"
+  },
+  {
+    "id": "gopt30_adam_first_moment_bias_factor",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec18.pdf",
+    "reference": "MIT 6.7220 Lecture 18, Adaptive Preconditioning: AdaGrad and ADAM",
+    "reason": "With beta1=9/10 at t=2, bias correction divides by 1-(9/10)^2=19/100, a factor of 100/19.",
+    "expr": "1/(1-(9/10)^2)",
+    "exact": "100/19"
+  },
+  {
+    "id": "gopt30_adam_second_moment_bias_factor",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec18.pdf",
+    "reference": "MIT 6.7220 Lecture 18, Adaptive Preconditioning: AdaGrad and ADAM",
+    "reason": "With beta2=999/1000 at t=1, bias correction divides by 1-999/1000=1/1000, a factor of 1000.",
+    "expr": "1/(1-999/1000)",
+    "exact": "1000"
+  },
+  {
+    "id": "gopt30_sgd_minibatch_variance",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec15.pdf",
+    "reference": "MIT 6.7220 Lecture 15, Stochastic Gradient Descent",
+    "reason": "Averaging 9 independent gradient estimates of variance 36 gives minibatch variance 36/9=4.",
+    "expr": "36/9",
+    "exact": "4"
+  },
+  {
+    "id": "gopt30_sgd_unbiased_estimator_mean",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec15.pdf",
+    "reference": "MIT 6.7220 Lecture 15, Stochastic Gradient Descent",
+    "reason": "Gradient samples 2 and 6 with equal probability have mean (2+6)/2=4, the full gradient they estimate unbiasedly.",
+    "expr": "(2+6)/2",
+    "exact": "4"
+  },
+  {
+    "id": "gopt30_erm_average_loss",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec15.pdf",
+    "reference": "MIT 6.7220 Lecture 15, Stochastic Gradient Descent",
+    "reason": "Empirical risk over losses 1,4,9,16 is their average 30/4=15/2.",
+    "expr": "(1+4+9+16)/4",
+    "exact": "15/2"
+  },
+  {
+    "id": "gopt30_pl_gap_bound",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf",
+    "reference": "MIT 6.7220 Lecture 12, Gradient Descent and Descent Lemmas",
+    "reason": "Under a Polyak-Lojasiewicz constant mu=2, squared gradient norm 18 bounds the optimality gap by 18/(2*2)=9/2.",
+    "expr": "18/(2*2)",
+    "exact": "9/2"
+  },
+  {
+    "id": "gopt30_projected_gd_box_clip",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec14.pdf",
+    "reference": "MIT 6.7220 Lecture 14, Projected Gradient Descent and Mirror Descent",
+    "reason": "Projected gradient descent from x=7 with gradient -4 and step 1/2 proposes 9, which projection onto [0,8] clips to 8.",
+    "expr": "7-(1/2)*(-4)>8",
+    "boolean": true
+  },
+  {
+    "id": "gopt30_simplex_reduced_cost",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/0a506ec77f46e9366688254eb6026cb9_MIT15_093J_F09_lec03.pdf",
+    "reference": "MIT 15.093J Lecture 3, The Simplex Method",
+    "reason": "Reduced cost c_j-p^T A_j with c_j=5, p=(2,1), A_j=(1,2) is 5-(2+2)=1, so entering this variable cannot improve a minimization.",
+    "expr": "5-(2*1+1*2)",
+    "exact": "1"
+  },
+  {
+    "id": "gopt30_simplex_ratio_test",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/0a506ec77f46e9366688254eb6026cb9_MIT15_093J_F09_lec03.pdf",
+    "reference": "MIT 15.093J Lecture 3, The Simplex Method",
+    "reason": "Ratios 12/3=4, 10/2=5, 9/1=9 have minimum 4, the simplex step length.",
+    "expr": "12/3",
+    "exact": "4"
+  },
+  {
+    "id": "gopt30_simplex_objective_improvement",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/0a506ec77f46e9366688254eb6026cb9_MIT15_093J_F09_lec03.pdf",
+    "reference": "MIT 15.093J Lecture 3, The Simplex Method",
+    "reason": "An entering variable with reduced cost -3 moving theta=4 improves (decreases) the objective by 3*4=12.",
+    "expr": "3*4",
+    "exact": "12"
+  },
+  {
+    "id": "gopt30_basic_solution_first_entry",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/227bd50822ccfd66c653bccf0a3e11fe_MIT15_093J_F09_lec04.pdf",
+    "reference": "MIT 15.093J Lecture 4, The Simplex Method II",
+    "reason": "Solving 2x+y=7 and x+3y=8 gives x=13/5 (and y=9/5), a basic solution entry.",
+    "expr": "linearSolve([[2,1],[1,3]],[7,8]).solution[1]",
+    "exact": "13/5"
+  },
+  {
+    "id": "gopt30_basis_inverse_entry",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/227bd50822ccfd66c653bccf0a3e11fe_MIT15_093J_F09_lec04.pdf",
+    "reference": "MIT 15.093J Lecture 4, The Simplex Method II",
+    "reason": "The inverse of [[2,1],[1,3]] has (1,1) entry 3/5, read off by solving against the first unit vector.",
+    "expr": "linearSolve([[2,1],[1,3]],[1,0]).solution[1]",
+    "exact": "3/5"
+  },
+  {
+    "id": "gopt30_dual_objective_value",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/9b3769b35cc093dec3ff1ba457d00769_MIT15_093J_F09_lec05.pdf",
+    "reference": "MIT 15.093J Lecture 5, Duality Theory I",
+    "reason": "Dual objective p^T b for p=(2,3) and b=(4,5) is 8+15=23.",
+    "expr": "2*4+3*5",
+    "exact": "23"
+  },
+  {
+    "id": "gopt30_weak_duality_gap",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/9b3769b35cc093dec3ff1ba457d00769_MIT15_093J_F09_lec05.pdf",
+    "reference": "MIT 15.093J Lecture 5, Duality Theory I",
+    "reason": "A primal feasible value 30 and dual feasible value 23 leave a weak-duality gap of 7, bounding suboptimality.",
+    "expr": "30-23",
+    "exact": "7"
+  },
+  {
+    "id": "gopt30_complementary_slackness_products",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/9b3769b35cc093dec3ff1ba457d00769_MIT15_093J_F09_lec05.pdf",
+    "reference": "MIT 15.093J Lecture 5, Duality Theory I",
+    "reason": "Complementary slackness products 3*0 and 0*5 both vanish, as optimality requires.",
+    "expr": "3*0+0*5",
+    "exact": "0"
+  },
+  {
+    "id": "gopt30_farkas_certificate_sign",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/c930c770869890f3a1a41067d5b0299d_MIT6_251JF09_lec11.pdf",
+    "reference": "MIT 6.251J Lecture 11, Duality Theory IV (Farkas lemma)",
+    "reason": "A Farkas certificate for infeasibility of Ax=b, x>=0 needs p^T b<0; here p=(1,-2), b=(3,4) gives 3-8=-5<0.",
+    "expr": "1*3-2*4<0",
+    "boolean": true
+  },
+  {
+    "id": "gopt30_farkas_pa_component",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/c930c770869890f3a1a41067d5b0299d_MIT6_251JF09_lec11.pdf",
+    "reference": "MIT 6.251J Lecture 11, Duality Theory IV (Farkas lemma)",
+    "reason": "The same certificate needs p^T A>=0; for a column (2,1) and p=(1,-1) the component is 2-1=1>=0.",
+    "expr": "1*2-1*1",
+    "exact": "1"
+  },
+  {
+    "id": "gopt30_shadow_price_value_change",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/9b3769b35cc093dec3ff1ba457d00769_MIT15_093J_F09_lec05.pdf",
+    "reference": "MIT 15.093J Lecture 5, Duality Theory I",
+    "reason": "A shadow price of 3 with right-hand side increased by 2/3 raises the optimal value by 3*(2/3)=2.",
+    "expr": "3*(2/3)",
+    "exact": "2"
+  },
+  {
+    "id": "gopt30_allowable_rhs_increase",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/227bd50822ccfd66c653bccf0a3e11fe_MIT15_093J_F09_lec04.pdf",
+    "reference": "MIT 15.093J Lecture 4, The Simplex Method II",
+    "reason": "Basic values (6,10) with basis-inverse column (2,-1): increasing b keeps feasibility while 6-2t>=0, so t can grow by 3.",
+    "expr": "6/2",
+    "exact": "3"
+  },
+  {
+    "id": "gopt30_degenerate_basic_zero_count",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/0a506ec77f46e9366688254eb6026cb9_MIT15_093J_F09_lec03.pdf",
+    "reference": "MIT 15.093J Lecture 3, The Simplex Method",
+    "reason": "Basic values (0,5,0) contain two zeros, so this basic feasible solution is degenerate with degeneracy count 2.",
+    "expr": "sum(i in 1..3, if [0,5,0][i]=0 then 1 else 0)",
+    "exact": "2"
+  },
+  {
+    "id": "gopt30_nonbasic_zero_count",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/0a506ec77f46e9366688254eb6026cb9_MIT15_093J_F09_lec03.pdf",
+    "reference": "MIT 15.093J Lecture 3, The Simplex Method",
+    "reason": "In standard form with n=7 variables and m=3 equations, a basic solution sets n-m=4 nonbasic variables to zero.",
+    "expr": "7-3",
+    "exact": "4"
+  },
+  {
+    "id": "gopt30_cube_vertex_count",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/7b9fce7a721cbd6edd8a9e7e0c354057_MIT6_251JF09_lec04.pdf",
+    "reference": "MIT 6.251J Lecture 4, Geometry of Linear Optimization III",
+    "reason": "The unit cube in R^3, a bounded polyhedron, is the convex hull of its 2^3=8 vertices.",
+    "expr": "2^3",
+    "exact": "8"
+  },
+  {
+    "id": "gopt30_fourier_motzkin_pair_count",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/7b9fce7a721cbd6edd8a9e7e0c354057_MIT6_251JF09_lec04.pdf",
+    "reference": "MIT 6.251J Lecture 4, Geometry of Linear Optimization III",
+    "reason": "Eliminating one variable with 4 lower and 3 upper bounds creates at most 4*3=12 paired inequalities.",
+    "expr": "4*3",
+    "exact": "12"
+  },
+  {
+    "id": "gopt30_standard_form_variable_count",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/0a506ec77f46e9366688254eb6026cb9_MIT15_093J_F09_lec03.pdf",
+    "reference": "MIT 15.093J Lecture 3, The Simplex Method",
+    "reason": "Converting 5 variables and 6 inequality constraints to standard form adds 6 slacks, for 11 variables total.",
+    "expr": "5+6",
+    "exact": "11"
+  },
+  {
+    "id": "gopt30_dual_variable_count",
+    "source": "https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/9b3769b35cc093dec3ff1ba457d00769_MIT15_093J_F09_lec05.pdf",
+    "reference": "MIT 15.093J Lecture 5, Duality Theory I",
+    "reason": "An LP with 11 primal constraints has one dual variable per constraint, hence 11 dual variables.",
+    "expr": "11",
+    "exact": "11"
+  },
+  {
+    "id": "gopt30_network_flow_conservation",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/5b44cdffc721e334af32183b190996ed_MIT6_251JF09_lec16.pdf",
+    "reference": "MIT 6.251J Lecture 16, Network Flows I",
+    "reason": "Flow conservation at a transshipment node: inflow 9 minus outflows 4 and 5 leaves residual 0.",
+    "expr": "9-4-5",
+    "exact": "0"
+  },
+  {
+    "id": "gopt30_min_cut_capacity",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/5b44cdffc721e334af32183b190996ed_MIT6_251JF09_lec16.pdf",
+    "reference": "MIT 6.251J Lecture 16, Network Flows I",
+    "reason": "A source-sink cut crossing arcs of capacities 3, 5 and 2 has capacity 10, bounding the max flow.",
+    "expr": "3+5+2",
+    "exact": "10"
+  },
+  {
+    "id": "gopt30_shortest_path_reduced_cost",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/5b44cdffc721e334af32183b190996ed_MIT6_251JF09_lec16.pdf",
+    "reference": "MIT 6.251J Lecture 16, Network Flows I",
+    "reason": "Reduced arc cost c+pi_u-pi_v with c=7, pi_u=2, pi_v=5 equals 4, nonnegative as optimality requires.",
+    "expr": "7+2-5",
+    "exact": "4"
+  },
+  {
+    "id": "gopt30_min_cost_flow_value",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/5b44cdffc721e334af32183b190996ed_MIT6_251JF09_lec16.pdf",
+    "reference": "MIT 6.251J Lecture 16, Network Flows I",
+    "reason": "Sending 2 units at cost 3 and 3 units at cost 5 costs 6+15=21.",
+    "expr": "2*3+3*5",
+    "exact": "21"
+  },
+  {
+    "id": "gopt30_assignment_dual_slack",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/5b44cdffc721e334af32183b190996ed_MIT6_251JF09_lec16.pdf",
+    "reference": "MIT 6.251J Lecture 16, Network Flows I",
+    "reason": "Assignment dual slack c_ij-u_i-v_j with c=9, u=4, v=3 is 2, so this pairing is not tight at the dual optimum.",
+    "expr": "9-4-3",
+    "exact": "2"
+  },
+  {
+    "id": "gopt30_transportation_balance",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/5b44cdffc721e334af32183b190996ed_MIT6_251JF09_lec16.pdf",
+    "reference": "MIT 6.251J Lecture 16, Network Flows I",
+    "reason": "Supplies 7+8+5=20 match demands 6+9+5=20, so the transportation problem is balanced with difference 0.",
+    "expr": "(7+8+5)-(6+9+5)",
+    "exact": "0"
+  },
+  {
+    "id": "gopt30_spanning_tree_cycle_rank",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/5b44cdffc721e334af32183b190996ed_MIT6_251JF09_lec16.pdf",
+    "reference": "MIT 6.251J Lecture 16, Network Flows I",
+    "reason": "A connected graph with 17 edges and 13 vertices has cycle rank 17-13+1=5 independent cycles beyond a spanning tree.",
+    "expr": "17-13+1",
+    "exact": "5"
+  },
+  {
+    "id": "gopt30_bregman_euclidean_divergence",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec14.pdf",
+    "reference": "MIT 6.7220 Lecture 14, Projected Gradient Descent and Mirror Descent",
+    "reason": "For phi=||x||^2/2 the Bregman divergence is half squared distance: D((3,1)||(1,1))=((3-1)^2+0)/2=2.",
+    "expr": "((3-1)^2+(1-1)^2)/2",
+    "exact": "2"
+  },
+  {
+    "id": "gopt30_bregman_entropy_kl",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec14.pdf",
+    "reference": "MIT 6.7220 Lecture 14, Projected Gradient Descent and Mirror Descent",
+    "reason": "Negative entropy on the simplex induces KL divergence: KL((1/2,1/2)||(1/4,3/4))=(1/2)log(4/3). Approximate value rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric((1/2)*log(4/3),digits:16)",
+    "approx": 0.14384103622589,
+    "atol": 1e-14
+  },
+  {
+    "id": "gopt30_mirror_descent_log_weight_ratio",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec14.pdf",
+    "reference": "MIT 6.7220 Lecture 14, Projected Gradient Descent and Mirror Descent",
+    "reason": "Exponentiated-gradient weights with step 1/2 and gradient difference -2 change log weight ratio by -(1/2)(-2)=1.",
+    "expr": "-(1/2)*(-2)",
+    "exact": "1"
+  },
+  {
+    "id": "gopt30_exponentiated_gradient_probability",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec14.pdf",
+    "reference": "MIT 6.7220 Lecture 14, Projected Gradient Descent and Mirror Descent",
+    "reason": "Unnormalized mirror-descent weights (2,3,5) normalize to first probability 2/(2+3+5)=1/5.",
+    "expr": "2/(2+3+5)",
+    "exact": "1/5"
+  },
+  {
+    "id": "gopt30_prox_l1_threshold_two",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec14.pdf",
+    "reference": "MIT 6.7220 Lecture 14, Projected Gradient Descent and Mirror Descent",
+    "reason": "prox of 2|x| soft-thresholds by 2, mapping 5 to 3.",
+    "expr": "5-2",
+    "exact": "3"
+  },
+  {
+    "id": "gopt30_prox_box_projection",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec14.pdf",
+    "reference": "MIT 6.7220 Lecture 14, Projected Gradient Descent and Mirror Descent",
+    "reason": "The proximal map of the indicator of [-1,2] is projection, mapping 5 to the endpoint 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gopt30_prox_simplex_projection_first",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec14.pdf",
+    "reference": "MIT 6.7220 Lecture 14, Projected Gradient Descent and Mirror Descent",
+    "reason": "Projecting (2,0,0) onto the probability simplex gives (1,0,0); the first coordinate is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gopt30_moreau_identity_sum",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec14.pdf",
+    "reference": "MIT 6.7220 Lecture 14, Projected Gradient Descent and Mirror Descent",
+    "reason": "Moreau decomposition at x=5 for |x|: prox is 4 and prox of the conjugate is 1, summing back to 5.",
+    "expr": "4+1",
+    "exact": "5"
+  },
+  {
+    "id": "gopt30_prox_firm_nonexpansive_gap",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec14.pdf",
+    "reference": "MIT 6.7220 Lecture 14, Projected Gradient Descent and Mirror Descent",
+    "reason": "Soft-thresholding maps 5 to 4 and 1 to 0; squared output gap 16 does not exceed input-output inner product (5-1)(4-0)=16, firm nonexpansiveness with equality here.",
+    "expr": "(5-1)*(4-0)-(4-0)^2",
+    "exact": "0"
+  },
+  {
+    "id": "gopt30_douglas_rachford_relaxed_update",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec14.pdf",
+    "reference": "MIT 6.7220 Lecture 14, Projected Gradient Descent and Mirror Descent",
+    "reason": "Relaxed Douglas-Rachford with relaxation 1/2: z=6, prox_A(z)=4, prox_B(2*4-6)=3, so z+ = 6+(1/2)(3-4)=11/2.",
+    "expr": "6+(1/2)*(3-4)",
+    "exact": "11/2"
+  },
+  {
+    "id": "gopt30_admm_primal_residual_sq",
+    "source": "https://ocw.mit.edu/courses/15-094j-systems-optimization-models-and-computation-sma-5223-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 15.094J Systems Optimization, lecture notes (column generation, stochastic optimization, Benders decomposition)",
+    "reason": "ADMM primal residual for x=(3,1), z=(1,2) has squared norm (3-1)^2+(1-2)^2=5.",
+    "expr": "(3-1)^2+(1-2)^2",
+    "exact": "5"
+  },
+  {
+    "id": "gopt30_admm_dual_residual_sq",
+    "source": "https://ocw.mit.edu/courses/15-094j-systems-optimization-models-and-computation-sma-5223-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 15.094J Systems Optimization, lecture notes (column generation, stochastic optimization, Benders decomposition)",
+    "reason": "With penalty rho=2 and z moving from (0,1) to (1,2), squared dual residual is rho^2*((1-0)^2+(2-1)^2)=8.",
+    "expr": "2^2*((1-0)^2+(2-1)^2)",
+    "exact": "8"
+  },
+  {
+    "id": "gopt30_augmented_lagrangian_value",
+    "source": "https://ocw.mit.edu/courses/15-094j-systems-optimization-models-and-computation-sma-5223-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 15.094J Systems Optimization, lecture notes (column generation, stochastic optimization, Benders decomposition)",
+    "reason": "Augmented Lagrangian f+lambda*r+(rho/2)r^2 with f=5, lambda=2, residual r=3, rho=4 equals 5+6+18=29.",
+    "expr": "5+2*3+(4/2)*3^2",
+    "exact": "29"
+  },
+  {
+    "id": "gopt30_quadratic_penalty_value",
+    "source": "https://ocw.mit.edu/courses/15-094j-systems-optimization-models-and-computation-sma-5223-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 15.094J Systems Optimization, lecture notes (column generation, stochastic optimization, Benders decomposition)",
+    "reason": "Quadratic penalty f+(rho/2)*violation^2 with f=7, rho=6, violation=2 equals 7+12=19.",
+    "expr": "7+(6/2)*2^2",
+    "exact": "19"
+  },
+  {
+    "id": "gopt30_barrier_duality_gap",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/b7e0327ff40019baae4c41c208fd8cc3_MIT6_251JF09_lec21.pdf",
+    "reference": "MIT 6.251J Lecture 21, Interior Point Methods II (primal barrier)",
+    "reason": "A barrier subproblem with m=8 inequalities and barrier weight t=4 has duality gap at most m/t=2.",
+    "expr": "8/4",
+    "exact": "2"
+  },
+  {
+    "id": "gopt30_central_path_complementarity_sum",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/b7e0327ff40019baae4c41c208fd8cc3_MIT6_251JF09_lec21.pdf",
+    "reference": "MIT 6.251J Lecture 21, Interior Point Methods II (primal barrier)",
+    "reason": "On the central path each of m=6 complementarity products equals mu=1/3, summing to 2.",
+    "expr": "6*(1/3)",
+    "exact": "2"
+  },
+  {
+    "id": "gopt30_analytic_center_interval_shifted",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/b7e0327ff40019baae4c41c208fd8cc3_MIT6_251JF09_lec21.pdf",
+    "reference": "MIT 6.251J Lecture 21, Interior Point Methods II (primal barrier)",
+    "reason": "The analytic center of interval [-2,6] maximizes log(x+2)+log(6-x), whose derivative vanishes at the midpoint 2.",
+    "expr": "(-2+6)/2",
+    "exact": "2"
+  },
+  {
+    "id": "gopt30_self_concordant_gap_bound",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/b7e0327ff40019baae4c41c208fd8cc3_MIT6_251JF09_lec21.pdf",
+    "reference": "MIT 6.251J Lecture 21, Interior Point Methods II (primal barrier)",
+    "reason": "For Newton decrement lambda=1/2, the self-concordant gap bound -log(1-lambda)-lambda equals log(2)-1/2. Approximate value rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(log(2)-1/2,digits:16)",
+    "approx": 0.193147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "gopt30_robbins_monro_step",
+    "source": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec15.pdf",
+    "reference": "MIT 6.7220 Lecture 15, Stochastic Gradient Descent",
+    "reason": "A Robbins-Monro step from x=4 with step 1/4 and noisy gradient 8 gives 4-(1/4)*8=2.",
+    "expr": "4-(1/4)*8",
+    "exact": "2"
+  },
+  {
+    "id": "gopt30_sample_average_objective",
+    "source": "https://ocw.mit.edu/courses/15-094j-systems-optimization-models-and-computation-sma-5223-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 15.094J Systems Optimization, lecture notes (column generation, stochastic optimization, Benders decomposition)",
+    "reason": "Sample-average approximation over scenario costs 4,7,10,15 with equal probability estimates expected cost 36/4=9.",
+    "expr": "(4+7+10+15)/4",
+    "exact": "9"
+  },
+  {
+    "id": "gopt30_two_stage_expected_recourse",
+    "source": "https://ocw.mit.edu/courses/15-094j-systems-optimization-models-and-computation-sma-5223-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 15.094J Systems Optimization, lecture notes (column generation, stochastic optimization, Benders decomposition)",
+    "reason": "Ordering 10 against demands 6 and 14 with equal probability: expected shortage is (0+4)/2=2 units of recourse.",
+    "expr": "(0+4)/2",
+    "exact": "2"
+  },
+  {
+    "id": "gopt30_newsvendor_critical_fractile",
+    "source": "https://ocw.mit.edu/courses/15-094j-systems-optimization-models-and-computation-sma-5223-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 15.094J Systems Optimization, lecture notes (column generation, stochastic optimization, Benders decomposition)",
+    "reason": "With underage cost 9 and overage cost 3, the newsvendor critical fractile is 9/(9+3)=3/4.",
+    "expr": "9/(9+3)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gopt30_benders_cut_value",
+    "source": "https://ocw.mit.edu/courses/15-094j-systems-optimization-models-and-computation-sma-5223-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 15.094J Systems Optimization, lecture notes (column generation, stochastic optimization, Benders decomposition)",
+    "reason": "A Benders optimality cut eta>=12-2x evaluated at x=5 requires eta>=2; the cut value is 2.",
+    "expr": "12-2*5",
+    "exact": "2"
+  },
+  {
+    "id": "gopt30_column_generation_reduced_cost",
+    "source": "https://ocw.mit.edu/courses/15-094j-systems-optimization-models-and-computation-sma-5223-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 15.094J Systems Optimization, lecture notes (column generation, stochastic optimization, Benders decomposition)",
+    "reason": "A generated column with cost 11 and dual-weighted coefficients 3*2+1*4=10 has reduced cost 1, so it does not enter.",
+    "expr": "11-(3*2+1*4)",
+    "exact": "1"
+  },
+  {
+    "id": "gopt30_cutting_plane_master_bound",
+    "source": "https://ocw.mit.edu/courses/15-094j-systems-optimization-models-and-computation-sma-5223-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 15.094J Systems Optimization, lecture notes (column generation, stochastic optimization, Benders decomposition)",
+    "reason": "At a trial point, cutting-plane lower bounds 3, 7 and 5 give master lower bound max=7, here the second cut value.",
+    "expr": "7",
+    "exact": "7"
+  }
+]

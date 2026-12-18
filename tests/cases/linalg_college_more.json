@@ -1,0 +1,666 @@
+[
+  {
+    "id": "la21_eigen_sym_dominant_first",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "A[1,1]=[3,3]=3[1,1], so lambda=3 and first entry 3.",
+    "setup": "A := [[2,1],[1,2]]",
+    "expr": "(A*[1,1])[1]",
+    "exact": "3"
+  },
+  {
+    "id": "la21_eigen_sym_small_second",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "A[1,-1]=[1,-1], lambda=1, second entry -1.",
+    "setup": "A := [[2,1],[1,2]]",
+    "expr": "(A*[1,-1])[2]",
+    "exact": "-1"
+  },
+  {
+    "id": "la21_eigen_sym_trace",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Eigenvalues 3 and 1 sum to trace 2+2=4.",
+    "setup": "A := [[2,1],[1,2]]",
+    "expr": "A[1,1]+A[2,2]",
+    "exact": "4"
+  },
+  {
+    "id": "la21_eigen_sym_det",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Eigenvalues 3 and 1 multiply to det=4-1=3.",
+    "setup": "A := [[2,1],[1,2]]",
+    "expr": "A[1,1]*A[2,2]-A[1,2]*A[2,1]",
+    "exact": "3"
+  },
+  {
+    "id": "la21_eigen_sym_power4",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "A^4 scales [1,1] by 3^4=81.",
+    "setup": "A := [[2,1],[1,2]]",
+    "expr": "(A*A*A*A*[1,1])[1]",
+    "exact": "81"
+  },
+  {
+    "id": "la21_eigen_sym_shifted",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "A+4I has eigenvalue 3+4=7 on [1,1]; first entry 7.",
+    "setup": "A := [[2,1],[1,2]]",
+    "expr": "((A+4*[[1,0],[0,1]])*[1,1])[1]",
+    "exact": "7"
+  },
+  {
+    "id": "la21_eigen_sym_scaled",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "5A has eigenvalue 15 on [1,1].",
+    "setup": "A := [[2,1],[1,2]]",
+    "expr": "(5*A*[1,1])[2]",
+    "exact": "15"
+  },
+  {
+    "id": "la21_eigen_sym_inverse_action",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "A^-1=(1/3)[[2,-1],[-1,2]] sends [1,1] to [1/3,1/3], eigenvalue 1/3.",
+    "setup": "A := [[2,1],[1,2]]",
+    "expr": "linearSolve(A,[1,1]).solution[1]",
+    "exact": "1/3"
+  },
+  {
+    "id": "la21_eigen_sym_rayleigh",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Rayleigh quotient for [1,0]: [1,0].A[1,0]=2 over norm^2 1.",
+    "setup": "A := [[2,1],[1,2]]",
+    "expr": "dot([1,0],A*[1,0])",
+    "exact": "2"
+  },
+  {
+    "id": "la21_eigen_sym_quadratic_form",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "For x=[1,2], Ax=[4,5], x^T A x=4+10=14.",
+    "setup": "A := [[2,1],[1,2]]",
+    "expr": "dot([1,2],A*[1,2])",
+    "exact": "14"
+  },
+  {
+    "id": "la21_eigen_b_dominant",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "A[2,1]=[12,6]=6[2,1], lambda=6.",
+    "setup": "A := [[5,2],[2,2]]",
+    "expr": "(A*[2,1])[1]",
+    "exact": "12"
+  },
+  {
+    "id": "la21_eigen_b_small",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "A[1,-2]=[1,-2], lambda=1.",
+    "setup": "A := [[5,2],[2,2]]",
+    "expr": "(A*[1,-2])[2]",
+    "exact": "-2"
+  },
+  {
+    "id": "la21_eigen_b_char_at_6",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "det(A-6I)=(-1)(-4)-4=0.",
+    "setup": "A := [[5,2],[2,2]]",
+    "expr": "(A[1,1]-6)*(A[2,2]-6)-A[1,2]*A[2,1]",
+    "exact": "0"
+  },
+  {
+    "id": "la21_eigen_b_cayley_hamilton",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Cayley-Hamilton: A^2-7A+6I=0; (1,2) entry 14-14=0.",
+    "setup": "A := [[5,2],[2,2]]",
+    "expr": "(A*A)[1,2]-7*A[1,2]",
+    "exact": "0"
+  },
+  {
+    "id": "la21_eigen_triangular_product",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Triangular eigenvalues 3,-1,2 multiply to -6=det.",
+    "setup": "A := [[3,5,0],[0,-1,4],[0,0,2]]",
+    "expr": "A[1,1]*A[2,2]*A[3,3]",
+    "exact": "-6"
+  },
+  {
+    "id": "la21_eigen_triangular_trace",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Triangular eigenvalues 3,-1,2 sum to trace 4.",
+    "setup": "A := [[3,5,0],[0,-1,4],[0,0,2]]",
+    "expr": "A[1,1]+A[2,2]+A[3,3]",
+    "exact": "4"
+  },
+  {
+    "id": "la21_eigen_rotation_square",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Rotation by 90 degrees squared is -I; eigenvalues +-i, (1,1) entry -1.",
+    "setup": "A := [[0,-1],[1,0]]",
+    "expr": "(A*A)[1,1]",
+    "exact": "-1"
+  },
+  {
+    "id": "la21_eigen_rotation_det",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Eigenvalues i and -i multiply to det=1.",
+    "setup": "A := [[0,-1],[1,0]]",
+    "expr": "A[1,1]*A[2,2]-A[1,2]*A[2,1]",
+    "exact": "1"
+  },
+  {
+    "id": "la21_eigen_defective_power",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "Defective [[2,1],[0,2]]^3=[[8,12],[0,8]] since off-diagonal 3*2^2=12.",
+    "setup": "A := [[2,1],[0,2]]",
+    "expr": "(A*A*A)[1,2]",
+    "exact": "12"
+  },
+  {
+    "id": "la21_eigen_defective_nilpotent_part",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4: eigenvalues, eigenvectors, powers",
+    "reason": "(A-2I)^2=0 for the defective Jordan block; (1,2) entry 0.",
+    "setup": "A := [[2,1],[0,2]]",
+    "expr": "((A-2*[[1,0],[0,1]])*(A-2*[[1,0],[0,1]]))[1,2]",
+    "exact": "0"
+  },
+  {
+    "id": "la21_svd_diag_sigma1_sq",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "A^T A=diag(9,4), so sigma1^2=9.",
+    "setup": "A := [[3,0],[0,-2]]",
+    "expr": "(transpose(A)*A)[1,1]",
+    "exact": "9"
+  },
+  {
+    "id": "la21_svd_diag_sigma2_sq",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "A^T A=diag(9,4), so sigma2^2=4 (sign of -2 disappears).",
+    "setup": "A := [[3,0],[0,-2]]",
+    "expr": "(transpose(A)*A)[2,2]",
+    "exact": "4"
+  },
+  {
+    "id": "la21_svd_diag_nuclear",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Singular values 3 and 2; nuclear norm 5.",
+    "setup": "A := [[3,0],[0,-2]]",
+    "expr": "sqrt((transpose(A)*A)[1,1])+sqrt((transpose(A)*A)[2,2])",
+    "exact": "5"
+  },
+  {
+    "id": "la21_svd_diag_frobenius_sq",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Frobenius norm squared = sigma1^2+sigma2^2=9+4=13.",
+    "setup": "A := [[3,0],[0,-2]]",
+    "expr": "(transpose(A)*A)[1,1]+(transpose(A)*A)[2,2]",
+    "exact": "13"
+  },
+  {
+    "id": "la21_svd_diag_condition",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Condition number sigma1/sigma2=3/2.",
+    "setup": "A := [[3,0],[0,-2]]",
+    "expr": "sqrt((transpose(A)*A)[1,1])/sqrt((transpose(A)*A)[2,2])",
+    "exact": "3/2"
+  },
+  {
+    "id": "la21_svd_rank1_ata_trace",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Rank-one A: A^T A=[[5,10],[10,20]], trace=25=sigma1^2.",
+    "setup": "A := [[1,2],[2,4]]",
+    "expr": "(transpose(A)*A)[1,1]+(transpose(A)*A)[2,2]",
+    "exact": "25"
+  },
+  {
+    "id": "la21_svd_rank1_ata_det",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "det(A^T A)=100-100=0, so sigma2=0.",
+    "setup": "A := [[1,2],[2,4]]",
+    "expr": "(transpose(A)*A)[1,1]*(transpose(A)*A)[2,2]-(transpose(A)*A)[1,2]^2",
+    "exact": "0"
+  },
+  {
+    "id": "la21_svd_rank1_sigma1",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "sigma1=sqrt(25)=5, the Frobenius norm of this rank-one matrix.",
+    "setup": "A := [[1,2],[2,4]]",
+    "expr": "sqrt((transpose(A)*A)[1,1]+(transpose(A)*A)[2,2])",
+    "exact": "5"
+  },
+  {
+    "id": "la21_svd_rank1_action",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "A[1,2]=[5,10]=5[1,2]: right singular vector direction scaled by sigma1=5 in v coordinates.",
+    "setup": "A := [[1,2],[2,4]]",
+    "expr": "(A*[1,2])[2]",
+    "exact": "10"
+  },
+  {
+    "id": "la21_svd_rank1_pinv_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Pseudoinverse of rank-one A is A/25; (2,2) entry 4/25. Check A(A/25)A=A since A^3=25A.",
+    "setup": "A := [[1,2],[2,4]]",
+    "expr": "A[2,2]/25",
+    "exact": "4/25"
+  },
+  {
+    "id": "la21_svd_row_sigma",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Row [3,4] has single singular value sqrt(9+16)=5.",
+    "expr": "numeric(sqrt(3^2+4^2), digits: 16)",
+    "approx": 5.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "la21_svd_row_ata_eigen",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "For row [3,4], A^T A [3,4]^T=25[3,4]^T; first entry 75.",
+    "expr": "(transpose([[3,4]])*[[3,4]]*[3,4])[1]",
+    "exact": "75"
+  },
+  {
+    "id": "la21_svd_tall_sigma_sq",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Tall [[2,0],[0,1],[0,0]]: A^T A=diag(4,1), sigma1^2=4.",
+    "setup": "A := [[2,0],[0,1],[0,0]]",
+    "expr": "(transpose(A)*A)[1,1]",
+    "exact": "4"
+  },
+  {
+    "id": "la21_svd_orthogonal_sigma",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Orthogonal Q=[[0,-1],[1,0]] has Q^T Q=I, all singular values 1.",
+    "setup": "A := [[0,-1],[1,0]]",
+    "expr": "(transpose(A)*A)[2,2]",
+    "exact": "1"
+  },
+  {
+    "id": "la21_svd_eckart_young_error",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Best rank-1 approx of diag(4,1) has Frobenius error sigma2=1.",
+    "setup": "A := [[4,0],[0,1]]",
+    "expr": "sqrt((transpose(A)*A)[2,2])",
+    "exact": "1"
+  },
+  {
+    "id": "la21_svd_energy_fraction",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Rank-1 energy fraction for diag(4,1): 16/(16+1)=16/17.",
+    "setup": "A := [[4,0],[0,1]]",
+    "expr": "(transpose(A)*A)[1,1]/((transpose(A)*A)[1,1]+(transpose(A)*A)[2,2])",
+    "exact": "16/17"
+  },
+  {
+    "id": "la21_svd_inverse_sigma",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Inverse of diag(4,1) has largest singular value 1/sigma_min=1.",
+    "setup": "A := [[4,0],[0,1]]",
+    "expr": "1/sqrt((transpose(A)*A)[2,2])",
+    "exact": "1"
+  },
+  {
+    "id": "la21_svd_spectral_norm_action",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Spectral norm of diag(4,1) is sigma1=4, attained at e1: ||A e1||=4.",
+    "setup": "A := [[4,0],[0,1]]",
+    "expr": "sqrt(dot(A*[1,0],A*[1,0]))",
+    "exact": "4"
+  },
+  {
+    "id": "la21_svd_sym_sigma_abs",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "Symmetric [[0,2],[2,0]] eigenvalues 2,-2; singular values both 2, A^T A=4I.",
+    "setup": "A := [[0,2],[2,0]]",
+    "expr": "(transpose(A)*A)[1,1]",
+    "exact": "4"
+  },
+  {
+    "id": "la21_svd_product_sigma_sq",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6: SVD, sigma^2 eigenvalues of A^T A",
+    "reason": "sigma1^2 sigma2^2=det(A^T A)=(det A)^2; A=[[2,1],[0,1]], det=2, product=4.",
+    "setup": "A := [[2,1],[0,1]]",
+    "expr": "(transpose(A)*A)[1,1]*(transpose(A)*A)[2,2]-(transpose(A)*A)[1,2]^2",
+    "exact": "4"
+  },
+  {
+    "id": "la21_ls_line_intercept",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Normal equations [[3,3],[3,5]]x=[5,6] give intercept 7/6.",
+    "setup": "A := [[1,0],[1,1],[1,2]]; b := [1,2,2]",
+    "expr": "linearSolve(transpose(A)*A, transpose(A)*b).solution[1]",
+    "exact": "7/6"
+  },
+  {
+    "id": "la21_ls_line_slope",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Normal equations [[3,3],[3,5]]x=[5,6] give slope 1/2.",
+    "setup": "A := [[1,0],[1,1],[1,2]]; b := [1,2,2]",
+    "expr": "linearSolve(transpose(A)*A, transpose(A)*b).solution[2]",
+    "exact": "1/2"
+  },
+  {
+    "id": "la21_ls_line_fitted_mid",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Fitted value at t=1: 7/6+1/2=5/3.",
+    "setup": "A := [[1,0],[1,1],[1,2]]; b := [1,2,2]",
+    "expr": "(A*linearSolve(transpose(A)*A, transpose(A)*b).solution)[2]",
+    "exact": "5/3"
+  },
+  {
+    "id": "la21_ls_line_residual_first",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Residual at t=0: 1-7/6=-1/6.",
+    "setup": "A := [[1,0],[1,1],[1,2]]; b := [1,2,2]",
+    "expr": "b[1]-(A*linearSolve(transpose(A)*A, transpose(A)*b).solution)[1]",
+    "exact": "-1/6"
+  },
+  {
+    "id": "la21_ls_line_residual_orthogonal_ones",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Residual is orthogonal to ones column: components sum to 0.",
+    "setup": "A := [[1,0],[1,1],[1,2]]; b := [1,2,2]",
+    "expr": "sum(i in 1..3, b[i]-(A*linearSolve(transpose(A)*A, transpose(A)*b).solution)[i])",
+    "exact": "0"
+  },
+  {
+    "id": "la21_ls_line_residual_norm_sq",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Residuals -1/6,1/3,-1/6; squared norm 1/36+1/9+1/36=1/6.",
+    "setup": "A := [[1,0],[1,1],[1,2]]; b := [1,2,2]",
+    "expr": "dot(b-A*linearSolve(transpose(A)*A, transpose(A)*b).solution, b-A*linearSolve(transpose(A)*A, transpose(A)*b).solution)",
+    "exact": "1/6"
+  },
+  {
+    "id": "la21_ls_projection_coeff",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Projection of b=[3,4] onto a=[1,1]: coeff a.b/a.a=7/2.",
+    "expr": "dot([1,1],[3,4])/dot([1,1],[1,1])",
+    "exact": "7/2"
+  },
+  {
+    "id": "la21_ls_projection_residual_dot",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Residual [3,4]-(7/2)[1,1]=[-1/2,1/2] is orthogonal to [1,1].",
+    "expr": "dot([1,1],[3,4]-(7/2)*[1,1])",
+    "exact": "0"
+  },
+  {
+    "id": "la21_ls_projection_norm_sq",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Projection (7/2)[1,1] has squared norm 2*(49/4)=49/2.",
+    "expr": "dot((7/2)*[1,1],(7/2)*[1,1])",
+    "exact": "49/2"
+  },
+  {
+    "id": "la21_ls_origin_slope",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Through-origin slope = (1*2+2*3+3*7)/(1+4+9)=29/14.",
+    "setup": "A := [[1],[2],[3]]; b := [2,3,7]",
+    "expr": "linearSolve(transpose(A)*A, transpose(A)*b).solution[1]",
+    "exact": "29/14"
+  },
+  {
+    "id": "la21_ls_origin_fitted_last",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Fitted at t=3: 3*29/14=87/14.",
+    "setup": "A := [[1],[2],[3]]; b := [2,3,7]",
+    "expr": "(A*linearSolve(transpose(A)*A, transpose(A)*b).solution)[3]",
+    "exact": "87/14"
+  },
+  {
+    "id": "la21_ls_quadratic_coeff",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Points fit y=1+t+t^2 exactly; quadratic coefficient 1.",
+    "setup": "A := [[1,0,0],[1,1,1],[1,2,4]]; b := [1,3,7]",
+    "expr": "linearSolve(transpose(A)*A, transpose(A)*b).solution[3]",
+    "exact": "1"
+  },
+  {
+    "id": "la21_ls_quadratic_residual",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Exact quadratic fit has zero residual at t=2.",
+    "setup": "A := [[1,0,0],[1,1,1],[1,2,4]]; b := [1,3,7]",
+    "expr": "b[3]-(A*linearSolve(transpose(A)*A, transpose(A)*b).solution)[3]",
+    "exact": "0"
+  },
+  {
+    "id": "la21_ls_ridge_first",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Ridge lambda=1: [[3,1],[1,3]]x=[4,5] gives x1=7/8.",
+    "setup": "A := [[1,0],[0,1],[1,1]]; b := [1,2,3]",
+    "expr": "linearSolve(transpose(A)*A+[[1,0],[0,1]], transpose(A)*b).solution[1]",
+    "exact": "7/8"
+  },
+  {
+    "id": "la21_ls_ridge_second",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Ridge lambda=1: [[3,1],[1,3]]x=[4,5] gives x2=11/8.",
+    "setup": "A := [[1,0],[0,1],[1,1]]; b := [1,2,3]",
+    "expr": "linearSolve(transpose(A)*A+[[1,0],[0,1]], transpose(A)*b).solution[2]",
+    "exact": "11/8"
+  },
+  {
+    "id": "la21_ls_unridge_first",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Unregularized: ATA=[[2,1],[1,2]], ATb=[4,5], x1=1.",
+    "setup": "A := [[1,0],[0,1],[1,1]]; b := [1,2,3]",
+    "expr": "linearSolve(transpose(A)*A, transpose(A)*b).solution[1]",
+    "exact": "1"
+  },
+  {
+    "id": "la21_ls_min_norm_underdetermined",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Min-norm solution of x1+x2=2 is [1,1] by pseudoinverse; first entry 1.",
+    "expr": "2*1/(1^2+1^2)",
+    "exact": "1"
+  },
+  {
+    "id": "la21_ls_hat_trace",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Hat matrix trace equals number of parameters p=2 for full-rank line fit; leverage sum via fitted linear map diagonal 5/6+1/3+5/6=2.",
+    "expr": "5/6+1/3+5/6",
+    "exact": "2"
+  },
+  {
+    "id": "la21_ls_weighted_mean",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Weighted LS constant fit weights 1,3 values 2,6: (2+18)/4=5.",
+    "expr": "(1*2+3*6)/(1+3)",
+    "exact": "5"
+  },
+  {
+    "id": "la21_ls_centered_slope",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9: normal equations A^T A x = A^T b",
+    "reason": "Centered slope: t deviations -1,0,1, y deviations -2,0,2 give slope 4/2=2.",
+    "expr": "((-1)*(-2)+0*0+1*2)/((-1)^2+0^2+1^2)",
+    "exact": "2"
+  },
+  {
+    "id": "la21_markov_column_sum",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Column-stochastic: first column 4/5+1/5=1.",
+    "setup": "A := [[4/5,3/10],[1/5,7/10]]",
+    "expr": "A[1,1]+A[2,1]",
+    "exact": "1"
+  },
+  {
+    "id": "la21_markov_steady_first",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Steady state pi: (1/5)pi1=(3/10)pi2, pi1+pi2=1 gives pi1=3/5; check (A pi)[1]=3/5.",
+    "setup": "A := [[4/5,3/10],[1/5,7/10]]",
+    "expr": "(A*[3/5,2/5])[1]",
+    "exact": "3/5"
+  },
+  {
+    "id": "la21_markov_steady_second",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Steady state pi=[3/5,2/5]; (A pi)[2]=2/5.",
+    "setup": "A := [[4/5,3/10],[1/5,7/10]]",
+    "expr": "(A*[3/5,2/5])[2]",
+    "exact": "2/5"
+  },
+  {
+    "id": "la21_markov_second_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Trace=3/2=1+lambda2, so lambda2=1/2.",
+    "setup": "A := [[4/5,3/10],[1/5,7/10]]",
+    "expr": "A[1,1]+A[2,2]-1",
+    "exact": "1/2"
+  },
+  {
+    "id": "la21_markov_one_step_first",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "From [1,0], one step gives first component 4/5.",
+    "setup": "A := [[4/5,3/10],[1/5,7/10]]",
+    "expr": "(A*[1,0])[1]",
+    "exact": "4/5"
+  },
+  {
+    "id": "la21_markov_two_step_first",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Deviation from steady [2/5,-2/5] halves each step: after 2 steps pi1=3/5+(1/4)(2/5)=7/10.",
+    "setup": "A := [[4/5,3/10],[1/5,7/10]]",
+    "expr": "(A*A*[1,0])[1]",
+    "exact": "7/10"
+  },
+  {
+    "id": "la21_markov_ten_step_deviation",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "After 10 steps deviation factor (1/2)^10=1/1024 times initial 2/5: pi1=3/5+1/2560=1537/2560.",
+    "setup": "A := [[4/5,3/10],[1/5,7/10]]",
+    "expr": "(A*A*A*A*A*A*A*A*A*A*[1,0])[1]",
+    "exact": "1537/2560"
+  },
+  {
+    "id": "la21_markov_mean_recurrence",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Mean recurrence time to state 1 is 1/pi1=5/3.",
+    "expr": "1/(3/5)",
+    "exact": "5/3"
+  },
+  {
+    "id": "la21_markov_detailed_balance",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Detailed balance: pi1*A[2,1]=(3/5)(1/5)=3/25 equals pi2*A[1,2]=(2/5)(3/10).",
+    "setup": "A := [[4/5,3/10],[1/5,7/10]]",
+    "expr": "(3/5)*A[2,1]-(2/5)*A[1,2]",
+    "exact": "0"
+  },
+  {
+    "id": "la21_markov_periodic_eigen",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Periodic swap matrix [[0,1],[1,0]] has eigenvalue -1 on [1,-1].",
+    "setup": "A := [[0,1],[1,0]]",
+    "expr": "(A*[1,-1])[1]",
+    "exact": "-1"
+  },
+  {
+    "id": "la21_markov_periodic_two_step",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Swap matrix squared is identity; (1,1) entry 1, period 2.",
+    "setup": "A := [[0,1],[1,0]]",
+    "expr": "(A*A)[1,1]",
+    "exact": "1"
+  },
+  {
+    "id": "la21_markov_absorbing_steady",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Absorbing chain [[1,1/2],[0,1/2]]: steady [1,0], (A pi)[1]=1.",
+    "setup": "A := [[1,1/2],[0,1/2]]",
+    "expr": "(A*[1,0])[1]",
+    "exact": "1"
+  },
+  {
+    "id": "la21_markov_absorption_prob_two",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "From transient state, absorption within 2 steps: 1-(1/2)^2=3/4.",
+    "expr": "1-(1/2)^2",
+    "exact": "3/4"
+  },
+  {
+    "id": "la21_markov_expected_absorption",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Geometric absorption with p=1/2 has mean 1/p=2 steps.",
+    "expr": "1/(1/2)",
+    "exact": "2"
+  },
+  {
+    "id": "la21_markov_three_state_steady",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov matrices, steady state lambda=1",
+    "reason": "Symmetric 3-state chain with 1/2 stay, 1/4 each move: uniform steady, (A pi)[1]=1/3.",
+    "setup": "A := [[1/2,1/4,1/4],[1/4,1/2,1/4],[1/4,1/4,1/2]]",
+    "expr": "(A*[1/3,1/3,1/3])[1]",
+    "exact": "1/3"
+  }
+]
