@@ -1,0 +1,45 @@
+# Run from the repository root to regenerate the README figures.
+symbol x: Real, t: Real
+volume(x) := x*(12 - 2*x)^2
+
+# Draw the volume curve and a vertical guide at its interior maximum.
+peak := root(diff(volume(x), x) = 0, x in interval(0, 3))
+samples := 121
+rows := 1..(samples + 2)
+cut := [if i <= samples then 6*(i-1)/(samples-1) else peak for i in rows]
+boxes := table(
+    cut: cut,
+    capacity: [if i = samples + 1 then 0 else volume(cut[i]) for i in rows],
+    base: [0 for i in rows],
+    series: [if i <= samples then "Volume" else "Maximum at (2, 128)" for i in rows]
+)
+box := (
+    plot(boxes, x: "cut", y: "capacity", color: col("series")) +
+    line(width: 2.5) + band(low: "base", high: "capacity") +
+    labels(title: "Volume of a folded box", x: "Corner cut", y: "Volume")
+)
+save(box, "docs/graphs/box.png", width: 860, height: 340)
+
+# Two views of the temperature field from heat.forma.
+temp(x, t, k) := sin(pi*x)*exp(-k*(t + sin(t)))
+rod := (
+    heatmap(temp(x, t, 1), x in interval(0, 1), t in interval(0, 1)) +
+    labels(title: "Temperature along the rod", x: "Position", y: "Time")
+)
+save(rod, "docs/graphs/rod.png", width: 480, height: 340)
+
+rates := [1/2, 1, 2]
+names := ["k = 0.5", "k = 1", "k = 2"]
+steps := 50
+times := [i/steps for i in 0..steps]
+count := 3*(steps + 1)
+trials := table(
+    time: reshape([times for k in rates], count),
+    center: reshape([[temp(1/2, s, k) for s in times] for k in rates], count),
+    rate: reshape([[label for s in times] for label in names], count)
+)
+cooling := (
+    plot(trials, x: "time", y: "center", color: col("rate")) + line(width: 2.5) +
+    labels(title: "Cooling at the center", x: "Time", y: "Temperature")
+)
+save(cooling, "docs/graphs/cooling.png", width: 480, height: 340)

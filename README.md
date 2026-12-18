@@ -14,7 +14,11 @@ print(slope, critical.values)
 12*(x - 6)*(x - 2) set(2, 6)
 ```
 
-The [complete box example](examples/box.forma) checks the stationary points and interval endpoints. It finds a cut of 2 and volume of 128. The [box proof](examples/box-bound.forma) checks the upper bound, feasibility and attainment separately.
+Cut a square from each corner of a 12 × 12 sheet and fold up the sides. The [box example](examples/box.forma) compares the stationary points and endpoints. A cut of **2 units** gives the largest volume, **128 cubic units**.
+
+![Box volume rises from zero to 128 at a corner cut of 2, then falls to zero at a cut of 6.](docs/graphs/box.png)
+
+The [box proof](examples/box-bound.forma) checks the upper bound, feasibility and attainment separately.
 
 ## Install
 
@@ -63,10 +67,25 @@ forma repl
 
 `display(fig)` writes a fresh `forma-N.svg` and prints the path and a text summary. To choose the directory, run `forma run examples/box.forma --output-dir figures`. Use `save(fig, "plot.png")` to specify a path directly. Scripts can load modules, print and write figures. Run trusted code only.
 
+## Heat flow
+
+The [heat example](examples/heat.forma) models a rod with both ends held at zero temperature. The heatmap shows the rod cooling over time with `k = 1`. The curves track the midpoint for three values of `k`. A higher value makes the center cool faster.
+
+| Temperature across the rod | Temperature at the midpoint |
+| --- | --- |
+| ![Temperature is highest at the center initially and falls over time. Both ends stay at zero.](docs/graphs/rod.png) | ![Starting at 1, the center temperature falls to about 0.40, 0.16 and 0.03 at time 1 for k equal to 0.5, 1 and 2 respectively.](docs/graphs/cooling.png) |
+
+For `k = 1`, the center first reaches `1/e` at time **0.510973429388569**. Run `forma run examples/heat.forma` to compute the crossing and check the equation's residual.
+
+To regenerate all three README graphs, install the `plots` extra and run [the plotting script](examples/graphs.forma) from the repository root.
+
+```sh
+forma run examples/graphs.forma
+```
+
 ## What to try
 
 - [Box](examples/box.forma) combines exact algebra, a plot, polynomial optimization and a factored gap.
-- [Heat](examples/heat.forma) checks the PDE residual and computes a numerical crossing near 0.510973429388569.
 - [Supply](examples/supply.forma) chooses production lines. Its exact cost is 75/2. Add `method: "highs"` to `solve` to compare a numerical result.
 - [Box bound](examples/box-bound.forma) has three proofs. Remove a hypothesis to see how `verify` handles missing evidence.
 - [Language guide](docs/language.md) covers syntax, solvers, evidence, budgets and limitations.
