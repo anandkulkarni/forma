@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install ".[plots]"
+      - run: python -m pip install ".[plots,solvers]"
       - run: python -m unittest discover -v
       - run: forma check examples/box.forma
       - run: forma run examples/box.forma

@@ -260,6 +260,21 @@ def info(x):
 def rounded(x, digits, at):
     if isinstance(x, tuple):
         return tuple(rounded(i, digits, at) for i in x)
+    if isinstance(x, Family):
+        return Family({k: rounded(v, digits, at) for k, v in x.entries.items()})
+    if isinstance(x, dict) and "point" in x and "trace" in x:
+        trace = x["trace"]
+        discrete = trace.get("discrete", ())
+        point = x["point"]
+        if point is not None:
+            point = {k: v if k in discrete else rounded(v, digits, at) for k, v in point.items()}
+        return {
+            **x,
+            "point": point,
+            "objectives": rounded(x["objectives"], digits, at),
+            "bound": rounded(x["bound"], digits, at),
+            "trace": {**trace, "kind": "approximate", "mode": "numeric", "precision": digits},
+        }
     if isinstance(x, dict):
         return (
             {

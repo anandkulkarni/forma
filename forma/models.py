@@ -144,7 +144,7 @@ class Model:
                 result[name] = Family(pieces)
         return result
 
-    def validate(self, point):
+    def validate(self, point, trace):
         if len(point) != len(self.vars):
             return None
         sub = dict(zip(self.vars, point))
@@ -153,8 +153,19 @@ class Model:
                 return None
             if d != "Real" and v.is_integer is not True or d == "Binary" and v not in (0, 1):
                 return None
-        if any(c.xreplace(sub) is not sp.true for c in self.constraints):
-            return None
+        for c in self.constraints:
+            if c.xreplace(sub) is sp.true:
+                continue
+            if "validationAtol" not in trace or not isinstance(
+                c, (sp.Equality, sp.LessThan, sp.GreaterThan)
+            ):
+                return None
+            left, right = float(c.lhs.xreplace(sub)), float(c.rhs.xreplace(sub))
+            residual = abs(left - right)
+            if not residual <= trace["validationAtol"] + trace["validationRtol"] * max(
+                abs(left), abs(right)
+            ):
+                return None
         return sub
 
     def solve(self, engine, options, at):
@@ -188,6 +199,12 @@ class Search:
             "seconds": self.seconds,
             "mode": engine.mode,
             "options": options,
+            "kind": "approximate" if self.method in ("adam", "gradient_descent") else "exact",
+            "discrete": tuple(
+                name
+                for name, (_, entries) in model.groups.items()
+                if entries and next(iter(entries.values())).domain != "Real"
+            ),
         }
         self.discrete = [i for i, d in enumerate(model.domains) if d != "Real"]
 
@@ -205,7 +222,7 @@ class Search:
         m = self.model
         values, objectives, bound, gap = None, {}, None, None
         if point is not None:
-            sub = m.validate(point)
+            sub = m.validate(point, self.trace)
             if sub is None:
                 return self.report(
                     termination="failed", reason="point failed validation in the original model"
@@ -242,13 +259,22 @@ class Search:
     def solve(self):
         m, opts = self.model, self.options
         goals = directions(m.objectives, opts.get("policy"), self.at)
-        if opts.get("backend", "auto") not in ("auto", "forma"):
+        backend = opts.get("backend", "auto")
+        if (
+            backend not in ("auto", "forma", "scipy")
+            or self.method == "highs"
+            and backend == "forma"
+        ):
             return self.unsupported("unknown backend")
         if any(
             expr.free_symbols - set(m.vars)
             for expr in (*m.constraints, *(f for _, f in m.objectives.values()))
         ):
             return self.unsupported("unresolved model parameters")
+        if backend == "scipy" or self.method == "highs":
+            from .highs import solve
+
+            return solve(self, goals or [])
         if goals is None:
             return self.pareto()
         if self.method in ("adam", "gradient_descent"):
@@ -341,7 +367,7 @@ class Search:
             roots = sp.solveset(goal.diff(x), x, domain=domain)
             if roots is not sp.EmptySet and not isinstance(roots, sp.FiniteSet):
                 return self.unsupported("stationary set is unresolved")
-            candidates = [domain.start, domain.end, *roots]
+            candidates = list(dict.fromkeys([domain.start, domain.end, *roots]))
             best = min(candidates, key=lambda v: goal.subs(x, v))
             diff = sp.factor(goal - goal.subs(x, best))
             self.trace.update(
