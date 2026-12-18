@@ -1,0 +1,385 @@
+[
+  {
+    "id": "gaussian_substitution_exponential",
+    "source": "https://dlmf.nist.gov/4.10",
+    "reference": "NIST DLMF 4.10.8",
+    "reason": "Substitute u=x^2, du=2x dx; integral becomes exp(u) from 0 to 1, giving e-1.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(2*x*exp(x^2), x, 0, 1), digits: 16)",
+    "approx": 1.718281828459045,
+    "atol": 1e-14
+  },
+  {
+    "id": "log_over_x_substitution",
+    "source": "https://dlmf.nist.gov/4.10",
+    "reference": "NIST DLMF 4.10.3",
+    "reason": "Substitute u=ln x; integral is u^2/2 from 0 to ln 2, giving (ln 2)^2/2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(log(x)/x, x, 1, 2), digits: 16)",
+    "approx": 0.240226506959101,
+    "atol": 1e-14
+  },
+  {
+    "id": "sine_cosine_product_quarter",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2",
+    "reason": "Substitute u=sin x; integral is u^2/2 from 0 to 1, giving 1/2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(x)*cos(x), x, 0, pi/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "x_sqrt_quadratic_substitution",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem",
+    "reference": "OpenStax Calculus Volume 1, Section 5.4",
+    "reason": "Substitute u=1+x^2; integral is (1/3)(u^(3/2)) from 1 to 2, giving (2 sqrt(2)-1)/3. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(x*sqrt(1+x^2), x, 0, 1), digits: 16)",
+    "approx": 0.60947570824873,
+    "atol": 1e-14
+  },
+  {
+    "id": "quadratic_exponential_by_parts",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.1, Theorem 3.2",
+    "reason": "Repeated parts gives antiderivative (x^2-2x+2)exp(x); endpoints give e-2.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(x^2*exp(x), x, 0, 1), digits: 16)",
+    "approx": 0.718281828459045,
+    "atol": 1e-14
+  },
+  {
+    "id": "x_log_x_improper_unit",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7",
+    "reason": "Antiderivative x^2 ln(x)/2-x^2/4 tends to 0 at 0 and equals -1/4 at 1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x*log(x), x, 0, 1)",
+    "exact": "-1/4"
+  },
+  {
+    "id": "x_sine_half_period_parts",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.1",
+    "reason": "Parts gives -x cos x+sin x; from 0 to pi this is pi. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(x*sin(x), x, 0, pi), digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "arctan_unit_by_parts",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.1",
+    "reason": "Parts: x atan x - (1/2)ln(1+x^2); endpoints give pi/4-(ln 2)/2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(atan(x), x, 0, 1), digits: 16)",
+    "approx": 0.438824573117476,
+    "atol": 1e-14
+  },
+  {
+    "id": "sine_cubed_quarter_period",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2",
+    "reason": "Write sin^3=(1-cos^2)sin and substitute u=cos x; result 1-1/3=2/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(x)^3, x, 0, pi/2)",
+    "exact": "2/3"
+  },
+  {
+    "id": "cosine_fourth_quarter_period",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2",
+    "reason": "Power reduction gives average 3/8 over the quarter period length pi/2, so 3pi/16. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(cos(x)^4, x, 0, pi/2), digits: 16)",
+    "approx": 0.589048622548086,
+    "atol": 1e-14
+  },
+  {
+    "id": "cosine_squared_full_period",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2",
+    "reason": "cos^2=(1+cos 2x)/2; over a full period the cosine integrates to zero, leaving pi. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(cos(x)^2, x, 0, 2*pi), digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "sine_cosine_squared_quarter",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2",
+    "reason": "Substitute u=cos x; integral is u^3/3 evaluated to give 1/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(x)*cos(x)^2, x, 0, pi/2)",
+    "exact": "1/3"
+  },
+  {
+    "id": "sine_cosine_double_product",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2, product-to-sum",
+    "reason": "sin x cos 2x=(sin 3x-sin x)/2; integrating 0 to pi gives (2/3-2)/2=-2/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(x)*cos(2*x), x, 0, pi)",
+    "exact": "-2/3"
+  },
+  {
+    "id": "cosine_harmonics_orthogonal",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2, product-to-sum",
+    "reason": "cos 3x cos x=(cos 4x+cos 2x)/2, both integrate to zero over 0 to pi.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(cos(3*x)*cos(x), x, 0, pi)",
+    "exact": "0"
+  },
+  {
+    "id": "tangent_eighth_turn_log",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2",
+    "reason": "Antiderivative -ln(cos x); at pi/4 the integral is (ln 2)/2, so subtracting that simplifies to zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(tan(x), x, 0, pi/4) - log(2)/2)",
+    "exact": "0"
+  },
+  {
+    "id": "x_over_quadratic_log",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem",
+    "reference": "OpenStax Calculus Volume 1, Section 5.4",
+    "reason": "Substitute u=1+x^2; integral is (1/2)ln u from 1 to 2, giving (ln 2)/2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(x/(1+x^2), x, 0, 1), digits: 16)",
+    "approx": 0.346573590279973,
+    "atol": 1e-14
+  },
+  {
+    "id": "reciprocal_product_partial_fractions",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem",
+    "reference": "OpenStax Calculus Volume 1, Section 5.4",
+    "reason": "1/(x(x+1))=1/x-1/(x+1); antiderivative ln(x/(x+1)) gives ln(4/3) from 1 to 2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(1/(x*(x+1)), x, 1, 2), digits: 16)",
+    "approx": 0.287682072451781,
+    "atol": 1e-14
+  },
+  {
+    "id": "shifted_quadratic_arctan",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-7-integrals-resulting-in-inverse-trigonometric-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 5.7, formula 5.24",
+    "reason": "Complete the square: denominator (x+1)^2+1, antiderivative atan(x+1); endpoints atan 2-atan 1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(1/(x^2+2*x+2), x, 0, 1), digits: 16)",
+    "approx": 0.321750554396642,
+    "atol": 1e-14
+  },
+  {
+    "id": "scaled_arctan_integral",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-7-integrals-resulting-in-inverse-trigonometric-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 5.7, formula 5.24",
+    "reason": "Formula with a=2 gives (1/2)atan(x/2); from 0 to 2 this is pi/8. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(1/(4+x^2), x, 0, 2), digits: 16)",
+    "approx": 0.392699081698724,
+    "atol": 1e-14
+  },
+  {
+    "id": "unit_circle_quarter_area",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2",
+    "reason": "The integral is the quarter unit disk area, pi/4. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(sqrt(1-x^2), x, 0, 1), digits: 16)",
+    "approx": 0.785398163397448,
+    "atol": 1e-14
+  },
+  {
+    "id": "arcsine_endpoint_improper",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-7-integrals-resulting-in-inverse-trigonometric-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 5.7, formula 5.23",
+    "reason": "Antiderivative asin x, improper at x=1, tends to pi/2, so subtracting pi/2 simplifies to zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(1/sqrt(1-x^2), x, 0, 1) - pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "radius_three_quarter_circle",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2",
+    "reason": "Quarter disk of radius 3 has area 9pi/4. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(sqrt(9-x^2), x, 0, 3), digits: 16)",
+    "approx": 7.068583470577035,
+    "atol": 1e-14
+  },
+  {
+    "id": "x_over_sqrt_circle_improper",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7",
+    "reason": "Antiderivative -sqrt(1-x^2); improper endpoint limit gives 1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x/sqrt(1-x^2), x, 0, 1)",
+    "exact": "1"
+  },
+  {
+    "id": "double_exponential_unit",
+    "source": "https://dlmf.nist.gov/4.10",
+    "reference": "NIST DLMF 4.10.8",
+    "reason": "Antiderivative exp(2x)/2; endpoints give (e^2-1)/2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(exp(2*x), x, 0, 1), digits: 16)",
+    "approx": 3.194528049465325,
+    "atol": 1e-14
+  },
+  {
+    "id": "x_log_x_one_to_two",
+    "source": "https://dlmf.nist.gov/4.10",
+    "reference": "NIST DLMF 4.10.3",
+    "reason": "DLMF formula with n=1: x^2 ln(x)/2-x^2/4; from 1 to 2 gives 2 ln 2-3/4. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(x*log(x), x, 1, 2), digits: 16)",
+    "approx": 0.636294361119891,
+    "atol": 1e-14
+  },
+  {
+    "id": "log_one_plus_x_unit",
+    "source": "https://dlmf.nist.gov/4.10",
+    "reference": "NIST DLMF 4.10.2",
+    "reason": "Antiderivative (1+x)ln(1+x)-x; endpoints give 2 ln 2-1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(log(1+x), x, 0, 1), digits: 16)",
+    "approx": 0.386294361119891,
+    "atol": 1e-14
+  },
+  {
+    "id": "negative_log_improper_unit",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7",
+    "reason": "Antiderivative x-x ln x tends to 0 at 0 and equals 1 at 1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(-log(x), x, 0, 1)",
+    "exact": "1"
+  },
+  {
+    "id": "reciprocal_sqrt_one_minus_x",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7",
+    "reason": "Antiderivative -2 sqrt(1-x); improper at x=1, value 2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1/sqrt(1-x), x, 0, 1)",
+    "exact": "2"
+  },
+  {
+    "id": "inverse_three_halves_power",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7",
+    "reason": "Antiderivative -2/sqrt(x); from 1 to 4 gives -1+2=1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1/(x*sqrt(x)), x, 1, 4)",
+    "exact": "1"
+  },
+  {
+    "id": "odd_cubic_cosine_symmetric",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem",
+    "reference": "OpenStax Calculus Volume 1, Section 5.4, even/odd functions",
+    "reason": "x^3 cos x is odd, so its symmetric integral over -1 to 1 is zero.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^3*cos(x), x, -1, 1)",
+    "exact": "0"
+  },
+  {
+    "id": "cosine_cubed_symmetric",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2",
+    "reason": "Even integrand; twice the 0 to pi/2 value 2/3 gives 4/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(cos(x)^3, x, -pi/2, pi/2)",
+    "exact": "4/3"
+  },
+  {
+    "id": "sine_squared_cosine_period",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2",
+    "reason": "Antiderivative sin^3(x)/3 has equal values at 0 and 2pi, so the integral is zero.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(x)^2*cos(x), x, 0, 2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "abs_sine_full_period",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2",
+    "reason": "Each half period contributes 2, so the full period contributes 4.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(abs(sin(x)), x, 0, 2*pi)",
+    "exact": "4"
+  },
+  {
+    "id": "sinh_unit_integral",
+    "source": "https://dlmf.nist.gov/4.10",
+    "reference": "NIST DLMF 4.10",
+    "reason": "Antiderivative cosh x; endpoints give cosh 1-1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(sinh(x), x, 0, 1), digits: 16)",
+    "approx": 0.543080634815244,
+    "atol": 1e-14
+  },
+  {
+    "id": "tanh_unit_integral",
+    "source": "https://dlmf.nist.gov/4.10",
+    "reference": "NIST DLMF 4.10",
+    "reason": "Antiderivative ln(cosh x); endpoints give ln(cosh 1). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(tanh(x), x, 0, 1), digits: 16)",
+    "approx": 0.433780830483027,
+    "atol": 1e-14
+  },
+  {
+    "id": "logistic_kernel_log_two",
+    "source": "https://dlmf.nist.gov/4.10",
+    "reference": "NIST DLMF 4.10.9",
+    "reason": "Substitute u=1+exp(x); integral is ln u from 2 to 3, giving ln(3/2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(exp(x)/(1+exp(x)), x, 0, log(2)), digits: 16)",
+    "approx": 0.405465108108164,
+    "atol": 1e-14
+  },
+  {
+    "id": "sqrt_x_one_to_four",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem",
+    "reference": "OpenStax Calculus Volume 1, Section 5.4",
+    "reason": "Antiderivative (2/3)x^(3/2); from 1 to 4 gives 16/3-2/3=14/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sqrt(x), x, 1, 4)",
+    "exact": "14/3"
+  },
+  {
+    "id": "x_exp_decay_two_units",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.1",
+    "reason": "Parts gives antiderivative -(x+1)exp(-x); from 0 to 2 this is 1-3exp(-2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(x*exp(-x), x, 0, 2), digits: 16)",
+    "approx": 0.593994150290162,
+    "atol": 1e-14
+  },
+  {
+    "id": "arcsin_unit_by_parts",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.1",
+    "reason": "Parts: x asin x+sqrt(1-x^2); endpoints give pi/2-1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(asin(x), x, 0, 1), digits: 16)",
+    "approx": 0.570796326794897,
+    "atol": 1e-14
+  },
+  {
+    "id": "quadratic_ratio_unit",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-7-integrals-resulting-in-inverse-trigonometric-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 5.7, formula 5.24",
+    "reason": "x^2/(1+x^2)=1-1/(1+x^2); integral is 1-pi/4. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(x^2/(1+x^2), x, 0, 1), digits: 16)",
+    "approx": 0.214601836602552,
+    "atol": 1e-14
+  }
+]

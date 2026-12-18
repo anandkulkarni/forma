@@ -1,0 +1,324 @@
+[
+  {
+    "id": "units_mod_twelve_count",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Theorem 3.3",
+    "reason": "Units modulo 12 are residues coprime to 12, namely 1, 5, 7, and 11, so the count is 4.",
+    "expr": "sum(a in 1..11, (if a-2*floor(a/2) != 0 then 1 else 0)*(if a-3*floor(a/3) != 0 then 1 else 0))",
+    "exact": "4"
+  },
+  {
+    "id": "units_mod_eighteen_count",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Theorem 3.3",
+    "reason": "Residues coprime to 18 are 1, 5, 7, 11, 13, and 17, giving 6 units.",
+    "expr": "sum(a in 1..17, (if a-2*floor(a/2) != 0 then 1 else 0)*(if a-3*floor(a/3) != 0 then 1 else 0))",
+    "exact": "6"
+  },
+  {
+    "id": "units_mod_twenty_count",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Theorem 3.3",
+    "reason": "Residues coprime to 20 avoid factors 2 and 5; there are 8 of them.",
+    "expr": "sum(a in 1..19, (if a-2*floor(a/2) != 0 then 1 else 0)*(if a-5*floor(a/5) != 0 then 1 else 0))",
+    "exact": "8"
+  },
+  {
+    "id": "units_mod_thirty_count",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Theorem 3.3",
+    "reason": "Residues coprime to 30 avoid factors 2, 3, and 5; the count is 8.",
+    "expr": "sum(a in 1..29, (if a-2*floor(a/2) != 0 then 1 else 0)*(if a-3*floor(a/3) != 0 then 1 else 0)*(if a-5*floor(a/5) != 0 then 1 else 0))",
+    "exact": "8"
+  },
+  {
+    "id": "cyclic_generators_z_fifteen_count",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec2.pdf",
+    "reference": "MIT RES.18-011 Lecture 2, Section 2.4",
+    "reason": "Generators of the cyclic group Z/15 are residues coprime to 15, and there are 8.",
+    "expr": "sum(a in 0..14, (if a-3*floor(a/3) != 0 then 1 else 0)*(if a-5*floor(a/5) != 0 then 1 else 0))",
+    "exact": "8"
+  },
+  {
+    "id": "cyclic_generators_z_sixteen_count",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec2.pdf",
+    "reference": "MIT RES.18-011 Lecture 2, Section 2.4",
+    "reason": "Generators of Z/16 are its odd residues, of which there are 8.",
+    "expr": "sum(a in 0..15, (if a-2*floor(a/2) != 0 then 1 else 0))",
+    "exact": "8"
+  },
+  {
+    "id": "cyclic_generators_z_twenty_four_count",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec2.pdf",
+    "reference": "MIT RES.18-011 Lecture 2, Section 2.4",
+    "reason": "Generators of Z/24 are residues coprime to 24, and there are 8.",
+    "expr": "sum(a in 0..23, (if a-2*floor(a/2) != 0 then 1 else 0)*(if a-3*floor(a/3) != 0 then 1 else 0))",
+    "exact": "8"
+  },
+  {
+    "id": "multiplicative_order_two_mod_seven_cube",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec5.pdf",
+    "reference": "MIT RES.18-011 Lecture 5, Corollary 5.4",
+    "reason": "Modulo 7, 2^3=8 has residue 1, while 2 and 4 are not 1, so 2 has order 3.",
+    "expr": "(2^3)-7*floor((2^3)/7)",
+    "exact": "1"
+  },
+  {
+    "id": "multiplicative_order_three_mod_seven_half_power",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec5.pdf",
+    "reference": "MIT RES.18-011 Lecture 5, Corollary 5.4",
+    "reason": "Modulo 7, 3^3=27 has residue 6, not 1; together with 3^6=1 this shows order 6.",
+    "expr": "(3^3)-7*floor((3^3)/7)",
+    "exact": "6"
+  },
+  {
+    "id": "primitive_root_two_mod_eleven_check",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Example 3.1",
+    "reason": "The multiplicative group modulo 11 has order 10. Since 2^5 has residue 10 and 2^10 has residue 1, 2 is a generator; the two indicator terms sum to 2.",
+    "expr": "(if (2^5)-11*floor((2^5)/11) = 10 then 1 else 0)+(if (2^10)-11*floor((2^10)/11) = 1 then 1 else 0)",
+    "exact": "2"
+  },
+  {
+    "id": "additive_order_six_mod_fifteen",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec2.pdf",
+    "reference": "MIT RES.18-011 Lecture 2, Section 2.4",
+    "reason": "The additive order of 6 modulo 15 is 15/gcd(15,6)=15/3=5.",
+    "expr": "15/3",
+    "exact": "5"
+  },
+  {
+    "id": "additive_order_eight_mod_twelve",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec2.pdf",
+    "reference": "MIT RES.18-011 Lecture 2, Section 2.4",
+    "reason": "The additive order of 8 modulo 12 is 12/gcd(12,8)=12/4=3.",
+    "expr": "12/4",
+    "exact": "3"
+  },
+  {
+    "id": "symmetric_group_s_five_order",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec1.pdf",
+    "reference": "MIT RES.18-011 Lecture 1, Definition 1.11",
+    "reason": "The symmetric group S5 has 5! elements, computed as the product 1 through 5.",
+    "expr": "product(i in 1..5, i)",
+    "exact": "120"
+  },
+  {
+    "id": "alternating_group_a_five_order",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec21.pdf",
+    "reference": "MIT RES.18-011 Lecture 21, Section 21.2",
+    "reason": "Half of the 120 permutations in S5 are even, so A5 has order 60.",
+    "expr": "product(i in 1..5, i)/2",
+    "exact": "60"
+  },
+  {
+    "id": "permutation_sign_three_cycle",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec21.pdf",
+    "reference": "MIT RES.18-011 Lecture 21, Section 21.2",
+    "reason": "The one-line form 2,3,1 has two inversions, so its sign is (+1).",
+    "expr": "(-1)^(sum(i in 1..3, sum(j in i+1..3, if [2,3,1][i] > [2,3,1][j] then 1 else 0)))",
+    "exact": "1"
+  },
+  {
+    "id": "permutation_sign_transposition",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec21.pdf",
+    "reference": "MIT RES.18-011 Lecture 21, Section 21.2",
+    "reason": "The one-line form 2,1,3 has one inversion, so its sign is -1.",
+    "expr": "(-1)^(sum(i in 1..3, sum(j in i+1..3, if [2,1,3][i] > [2,1,3][j] then 1 else 0)))",
+    "exact": "-1"
+  },
+  {
+    "id": "permutation_sign_four_cycle",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec21.pdf",
+    "reference": "MIT RES.18-011 Lecture 21, Section 21.2",
+    "reason": "The one-line form 2,3,4,1 has three inversions, so a 4-cycle has sign -1.",
+    "expr": "(-1)^(sum(i in 1..4, sum(j in i+1..4, if [2,3,4,1][i] > [2,3,4,1][j] then 1 else 0)))",
+    "exact": "-1"
+  },
+  {
+    "id": "permutation_sign_double_transposition",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec21.pdf",
+    "reference": "MIT RES.18-011 Lecture 21, Section 21.2",
+    "reason": "The one-line form 2,1,4,3 has two inversions, so the double transposition is even.",
+    "expr": "(-1)^(sum(i in 1..4, sum(j in i+1..4, if [2,1,4,3][i] > [2,1,4,3][j] then 1 else 0)))",
+    "exact": "1"
+  },
+  {
+    "id": "permutation_composition_first_image",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec1.pdf",
+    "reference": "MIT RES.18-011 Lecture 1, Definitions 1.8-1.10",
+    "reason": "For p with images 2,3,1 and q with images 2,1,3, q after p sends 1 to q(2)=1.",
+    "expr": "[2,1,3][[2,3,1][1]]",
+    "exact": "1"
+  },
+  {
+    "id": "permutation_composition_second_image",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec1.pdf",
+    "reference": "MIT RES.18-011 Lecture 1, Definitions 1.8-1.10",
+    "reason": "For p with images 2,3,1 and q with images 2,1,3, q after p sends 2 to q(3)=3.",
+    "expr": "[2,1,3][[2,3,1][2]]",
+    "exact": "3"
+  },
+  {
+    "id": "permutation_inverse_preimage_of_one",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec1.pdf",
+    "reference": "MIT RES.18-011 Lecture 1, Definition 1.9",
+    "reason": "The permutation with images 3,1,2 sends 2 to 1, so the inverse sends 1 to 2; the sum selects that index.",
+    "expr": "sum(i in 1..3, if [3,1,2][i] = 1 then i else 0)",
+    "exact": "2"
+  },
+  {
+    "id": "permutation_order_disjoint_two_three_cycles",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec1.pdf",
+    "reference": "MIT RES.18-011 Lecture 1, Section 1.3",
+    "reason": "Disjoint cycles of lengths 2 and 3 commute, so the permutation order is lcm(2,3)=6.",
+    "expr": "2*3/1",
+    "exact": "6"
+  },
+  {
+    "id": "coset_index_s_four_a_four",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec5.pdf",
+    "reference": "MIT RES.18-011 Lecture 5, Corollary 5.2",
+    "reason": "S4 has order 24 and A4 has order 12, so the coset index is 24/12=2.",
+    "expr": "24/12",
+    "exact": "2"
+  },
+  {
+    "id": "coset_index_z_twelve_order_three_subgroup",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec4.pdf",
+    "reference": "MIT RES.18-011 Lecture 4, Section 4.4",
+    "reason": "The subgroup of Z/12 of order 3 has coset representatives 0,1,2,3, giving index 4.",
+    "expr": "sum(a in 0..11, if a < 4 then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "coset_index_z_eighteen_order_six_subgroup",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec4.pdf",
+    "reference": "MIT RES.18-011 Lecture 4, Section 4.4",
+    "reason": "The subgroup of Z/18 generated by 3 has order 6 and representatives 0,1,2, so its index is 3.",
+    "expr": "sum(a in 0..17, if a < 3 then 1 else 0)",
+    "exact": "3"
+  },
+  {
+    "id": "lagrange_a_four_order_divides_s_four",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec5.pdf",
+    "reference": "MIT RES.18-011 Lecture 5, Theorem 5.3",
+    "reason": "Lagrange's theorem applies because 12 divides 24 with remainder 0.",
+    "expr": "(24)-12*floor((24)/12) = 0",
+    "boolean": true
+  },
+  {
+    "id": "quotient_group_s_three_a_three_order",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lec5.pdf",
+    "reference": "MIT RES.18-011 Lecture 5, Example 5.14",
+    "reason": "A3 is the kernel of the sign map on S3, so the quotient has 6/3=2 elements.",
+    "expr": "6/3",
+    "exact": "2"
+  },
+  {
+    "id": "matrix_determinant_mod_five_singular",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Section 3.1",
+    "reason": "The determinant of [[2,3],[1,4]] is 2*4-3*1=5, whose residue modulo 5 is 0, so the matrix is not in GL2(F5).",
+    "expr": "(2*4-3*1)-5*floor((2*4-3*1)/5)",
+    "exact": "0"
+  },
+  {
+    "id": "field_mod_seven_inverse_of_three",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Theorem 3.3",
+    "reason": "In F7, 3*5=15 has residue 1, so the inverse of 3 is 5; the sum searches residues for that inverse.",
+    "expr": "sum(a in 1..6, if (3*a)-7*floor((3*a)/7) = 1 then a else 0)",
+    "exact": "5"
+  },
+  {
+    "id": "field_mod_eleven_inverse_of_four",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Theorem 3.3",
+    "reason": "In F11, 4*3=12 has residue 1, so the inverse of 4 is 3.",
+    "expr": "sum(a in 1..10, if (4*a)-11*floor((4*a)/11) = 1 then a else 0)",
+    "exact": "3"
+  },
+  {
+    "id": "field_mod_thirteen_product_residue",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Definition 3.2",
+    "reason": "In F13, 8*9=72=5*13+7, so the product residue is 7.",
+    "expr": "(8*9)-13*floor((8*9)/13)",
+    "exact": "7"
+  },
+  {
+    "id": "ring_mod_six_zero_divisor_product",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Definition 3.2",
+    "reason": "In Z/6, the nonzero residues 2 and 3 multiply to 6, whose residue is 0.",
+    "expr": "(2*3)-6*floor((2*3)/6)",
+    "exact": "0"
+  },
+  {
+    "id": "ring_mod_eight_unit_square",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Definition 3.2",
+    "reason": "In Z/8, 3^2=9 has residue 1, so 3 is a unit equal to its own inverse.",
+    "expr": "(3^2)-8*floor((3^2)/8)",
+    "exact": "1"
+  },
+  {
+    "id": "polynomial_quotient_f_four_alpha_cube_identity",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/9e54a882c5f1c445b05c7e222d4a843a_MIT18_782F13_lec3.pdf",
+    "reference": "MIT 18.782 Lecture 3, Section 3.2",
+    "reason": "In F2[x]/(x^2+x+1), x^3+1 factors through the modulus in characteristic 2; adding back twice the cross terms makes the integer polynomial identity zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify((x^3+1)-(x+1)*(x^2+x+1)+2*x^2+2*x)",
+    "exact": "0"
+  },
+  {
+    "id": "polynomial_quotient_f_eight_product_identity",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/9e54a882c5f1c445b05c7e222d4a843a_MIT18_782F13_lec3.pdf",
+    "reference": "MIT 18.782 Lecture 3, Example 3.2",
+    "reason": "In F2[t]/(t^3+t+1), (t^2+1)(t^2+t) reduces to t+1; the displayed integer identity restores the characteristic-2 cancellations.",
+    "setup": "symbol x: Real",
+    "expr": "simplify((x^2+1)*(x^2+x)-x*(x^3+x+1)-(x^3+x+1)+2*x+2-(x+1))",
+    "exact": "0"
+  },
+  {
+    "id": "polynomial_mod_five_evaluation_residue",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/9e54a882c5f1c445b05c7e222d4a843a_MIT18_782F13_lec3.pdf",
+    "reference": "MIT 18.782 Lecture 3, Section 3.2",
+    "reason": "Evaluating x^2+3x+4 at x=4 gives 32, whose residue modulo 5 is 2.",
+    "expr": "(4^2+3*4+4)-5*floor((4^2+3*4+4)/5)",
+    "exact": "2"
+  },
+  {
+    "id": "polynomial_mod_seven_quadratic_root_count",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Theorem 3.3",
+    "reason": "Over F7, x^2-1=0 exactly at x=1 and x=6, so there are 2 roots.",
+    "expr": "sum(a in 0..6, if (a^2-1)-7*floor((a^2-1)/7) = 0 then 1 else 0)",
+    "exact": "2"
+  },
+  {
+    "id": "general_linear_group_gl_two_f_two_order",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Section 3.1",
+    "reason": "An invertible 2x2 matrix over F2 has 4-1 choices for a nonzero first column and 4-2 choices for a second column outside its span, giving 6.",
+    "expr": "(2^2-1)*(2^2-2)",
+    "exact": "6"
+  },
+  {
+    "id": "general_linear_group_gl_two_f_three_order",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Section 3.1",
+    "reason": "Over F3 there are 9-1 nonzero first columns and 9-3 choices for an independent second column, giving 48 matrices.",
+    "expr": "(3^2-1)*(3^2-3)",
+    "exact": "48"
+  },
+  {
+    "id": "special_linear_group_sl_two_f_three_order",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/b6d0aef71278ad8c1d8b5144c4138cb7_MIT18_783S21_notes3.pdf",
+    "reference": "MIT 18.783 Lecture 3, Section 3.1",
+    "reason": "The determinant map from GL2(F3), of order 48, onto the two nonzero field elements has kernel SL2(F3) of order 24.",
+    "expr": "48/(3-1)",
+    "exact": "24"
+  }
+]

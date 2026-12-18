@@ -1,0 +1,358 @@
+[
+  {
+    "id": "divergence_polynomial_field_at_point",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "For F=<x^2*y,y^2*z,z^2*x>, div F=2*x*y+2*y*z+2*z*x. At (1,2,3) this is 4+12+6=22.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "subst(diff(x^2*y,x)+diff(y^2*z,y)+diff(z^2*x,z), x=1, y=2, z=3)",
+    "exact": "22"
+  },
+  {
+    "id": "divergence_trig_exp_field_at_origin",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "For F=<sin(x),cos(y),exp(z)>, div F=cos(x)-sin(y)+exp(z), which at the origin is 1-0+1=2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "subst(diff(sin(x),x)+diff(cos(y),y)+diff(exp(z),z), x=0, y=0, z=0)",
+    "exact": "2"
+  },
+  {
+    "id": "divergence_rotational_field_zero",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "For F=<-y,x,0>, the x-partial of -y and y-partial of x are both zero, so the field is source free.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "simplify(diff(-y,x)+diff(x,y))",
+    "exact": "0"
+  },
+  {
+    "id": "divergence_cubic_field_at_point",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "For F=<x^3,y^3,z^3>, div F=3*x^2+3*y^2+3*z^2. At (1,1,2) this is 3+3+12=18.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "subst(diff(x^3,x)+diff(y^3,y)+diff(z^3,z), x=1, y=1, z=2)",
+    "exact": "18"
+  },
+  {
+    "id": "divergence_saddle_field_zero",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "For F=<x,-y>, div F=1-1=0, so inflow and outflow balance.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "simplify(diff(x,x)+diff(-y,y))",
+    "exact": "0"
+  },
+  {
+    "id": "divergence_exponential_field_at_point",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "For F=<exp(x)*y,exp(y)*z,exp(z)*x>, div F=exp(x)*y+exp(y)*z+exp(z)*x. At (0,1,0) this is 1+0+0=1.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "subst(diff(exp(x)*y,x)+diff(exp(y)*z,y)+diff(exp(z)*x,z), x=0, y=1, z=0)",
+    "exact": "1"
+  },
+  {
+    "id": "curl_x_component_quadratic_field",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "For F=<y^2,z^2,x^2>, the x-component of curl is d(x^2)/dy-d(z^2)/dz=-2*z, which is -6 at z=3.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "subst(diff(x^2,y)-diff(z^2,z), z=3)",
+    "exact": "-6"
+  },
+  {
+    "id": "curl_y_component_quadratic_field",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "For F=<y^2,z^2,x^2>, the y-component of curl is d(y^2)/dz-d(x^2)/dx=-2*x, which is -4 at x=2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "subst(diff(y^2,z)-diff(x^2,x), x=2)",
+    "exact": "-4"
+  },
+  {
+    "id": "curl_z_component_quadratic_field",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "For F=<y^2,z^2,x^2>, the z-component of curl is d(z^2)/dx-d(y^2)/dy=-2*y, which is -10 at y=5.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "subst(diff(z^2,x)-diff(y^2,y), y=5)",
+    "exact": "-10"
+  },
+  {
+    "id": "curl_rotational_field_z_component",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "For F=<-y,x,0>, Q_x-P_y=1-(-1)=2, the constant counterclockwise rotation rate.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "simplify(diff(x,x)-diff(-y,y))",
+    "exact": "2"
+  },
+  {
+    "id": "curl_gradient_field_zero",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "F=<2*x,2*y,2*z> is the gradient of x^2+y^2+z^2, and curl of a gradient is zero; here Q_x-P_y=0-0.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "simplify(diff(2*y,x)-diff(2*x,y))",
+    "exact": "0"
+  },
+  {
+    "id": "curl_symmetric_product_field_x",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "For F=<y*z,x*z,x*y>, the x-component of curl is d(x*y)/dy-d(x*z)/dz=x-x=0.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "simplify(diff(x*y,y)-diff(x*z,z))",
+    "exact": "0"
+  },
+  {
+    "id": "divergence_of_curl_quadratic_field",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "The curl of <y^2,z^2,x^2> is <-2*z,-2*x,-2*y>, whose divergence is 0+0+0, illustrating div(curl F)=0.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "simplify(diff(-2*z,x)+diff(-2*x,y)+diff(-2*y,z))",
+    "exact": "0"
+  },
+  {
+    "id": "line_integral_parabola_path",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 6.2, evaluating line integrals",
+    "reason": "On r(t)=<t,t^2>, F=<y,x> becomes <t^2,t> and r'(t)=<1,2*t>, so the integrand is t^2+2*t^2=3*t^2, integrating to 1 on [0,1].",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(dot([t^2,t],[1,2*t]), t, 0, 1)",
+    "exact": "1"
+  },
+  {
+    "id": "line_integral_radial_field_unit_circle",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 6.2, evaluating line integrals",
+    "reason": "On the unit circle F=<x,y> is radial and r'(t) is tangential, so their dot product is zero and the circulation is 0.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(dot([cos(t),sin(t)],[-sin(t),cos(t)]), t, 0, 2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "line_integral_rotational_field_unit_circle",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 6.2, evaluating line integrals",
+    "reason": "On the unit circle F=<-y,x> equals r'(t), so the integrand is sin(t)^2+cos(t)^2=1 and the circulation over [0,2*pi] is 2*pi, rounded to 15 decimals.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "numeric(integrate(dot([-sin(t),cos(t)],[-sin(t),cos(t)]), t, 0, 2*pi), digits: 16)",
+    "approx": 6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "scalar_line_integral_diagonal_segment",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 6.2, evaluating line integrals",
+    "reason": "For f=x+y on r(t)=<t,t>, f=2*t and the speed is sqrt(2), so the integral on [0,1] is sqrt(2), rounded to 15 decimals.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "numeric(integrate(2*t*sqrt(2), t, 0, 1), digits: 16)",
+    "approx": 1.414213562373095,
+    "atol": 1e-14
+  },
+  {
+    "id": "work_constant_field_straight_path",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 6.2, evaluating line integrals",
+    "reason": "For constant F=<3,4> on r(t)=<t,2*t>, F dot r'(t)=3+8=11, so the work on [0,2] is 22.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(dot([3,4],[1,2]), t, 0, 2)",
+    "exact": "22"
+  },
+  {
+    "id": "line_integral_square_field_diagonal",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 6.2, evaluating line integrals",
+    "reason": "For F=<x^2,y^2> on r(t)=<t,t>, the integrand is t^2+t^2=2*t^2, integrating to 2/3 on [0,1].",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(dot([t^2,t^2],[1,1]), t, 0, 1)",
+    "exact": "2/3"
+  },
+  {
+    "id": "line_integral_vertical_field_helix",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 6.2, evaluating line integrals",
+    "reason": "For F=<0,0,1> on the helix r(t)=<cos(t),sin(t),t>, the dot product with r'(t) is 1, so the integral on [0,3] is 3.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(dot([0,0,1],[-sin(t),cos(t),1]), t, 0, 3)",
+    "exact": "3"
+  },
+  {
+    "id": "greens_circulation_rotational_unit_square",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem",
+    "reference": "OpenStax Calculus Volume 3, Section 6.4, Theorem 6.12 (Green's theorem)",
+    "reason": "For F=<-y,x>, Q_x-P_y=2. Green's theorem over the unit square gives 2 times area 1, namely 2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(integrate(diff(x,x)-diff(-y,y), x, 0, 1), y, 0, 1)",
+    "exact": "2"
+  },
+  {
+    "id": "greens_circulation_mixed_field_unit_square",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem",
+    "reference": "OpenStax Calculus Volume 3, Section 6.4, Theorem 6.12 (Green's theorem)",
+    "reason": "For F=<x^2,x*y>, Q_x-P_y=y. Integrating y over the unit square gives 1/2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(integrate(diff(x*y,x)-diff(x^2,y), x, 0, 1), y, 0, 1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "greens_flux_radial_field_unit_square",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem",
+    "reference": "OpenStax Calculus Volume 3, Section 6.4, Theorem 6.12 (Green's theorem)",
+    "reason": "The flux form uses div F. For F=<x,y> the divergence is 2, so flux across the unit square boundary is 2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(integrate(diff(x,x)+diff(y,y), x, 0, 1), y, 0, 1)",
+    "exact": "2"
+  },
+  {
+    "id": "greens_flux_quadratic_field_unit_square",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem",
+    "reference": "OpenStax Calculus Volume 3, Section 6.4, Theorem 6.12 (Green's theorem)",
+    "reason": "For F=<x^2,y^2>, div F=2*x+2*y. Its integral over the unit square is 1+1=2.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(integrate(diff(x^2,x)+diff(y^2,y), x, 0, 1), y, 0, 1)",
+    "exact": "2"
+  },
+  {
+    "id": "greens_area_rectangle",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem",
+    "reference": "OpenStax Calculus Volume 3, Section 6.4, Theorem 6.12 (Green's theorem)",
+    "reason": "With F=<-y/2,x/2>, Q_x-P_y=1, so Green's theorem gives the area of the 2 by 3 rectangle, which is 6.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(integrate(diff(x/2,x)-diff(-y/2,y), x, 0, 2), y, 0, 3)",
+    "exact": "6"
+  },
+  {
+    "id": "greens_area_right_triangle",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem",
+    "reference": "OpenStax Calculus Volume 3, Section 6.4, Theorem 6.12 (Green's theorem)",
+    "reason": "Integrating 1 over the triangle under y=1-x on [0,1] gives its area 1/2, the Green area integrand case.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(integrate(1, y, 0, 1-x), x, 0, 1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "potential_gradient_first_component",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields",
+    "reference": "OpenStax Calculus Volume 3, Section 6.3, potential functions and Fundamental Theorem for Line Integrals",
+    "reason": "For f=x^2*y+y^3, the first gradient component is 2*x*y, which is 12 at (2,3).",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "subst(grad(x^2*y+y^3,[x,y])[1], x=2, y=3)",
+    "exact": "12"
+  },
+  {
+    "id": "potential_gradient_second_component",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields",
+    "reference": "OpenStax Calculus Volume 3, Section 6.3, potential functions and Fundamental Theorem for Line Integrals",
+    "reason": "For f=x^2*y+y^3, the second gradient component is x^2+3*y^2, which is 4+27=31 at (2,3).",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "subst(grad(x^2*y+y^3,[x,y])[2], x=2, y=3)",
+    "exact": "31"
+  },
+  {
+    "id": "conservative_work_quadratic_potential",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields",
+    "reference": "OpenStax Calculus Volume 3, Section 6.3, potential functions and Fundamental Theorem for Line Integrals",
+    "reason": "For potential f=x^2+y^2, work from (0,0) to (3,4) is f(3,4)-f(0,0)=25 by the Fundamental Theorem for Line Integrals.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "subst(x^2+y^2, x=3, y=4)-subst(x^2+y^2, x=0, y=0)",
+    "exact": "25"
+  },
+  {
+    "id": "conservative_work_exponential_potential",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields",
+    "reference": "OpenStax Calculus Volume 3, Section 6.3, potential functions and Fundamental Theorem for Line Integrals",
+    "reason": "For potential f=exp(x)*sin(y), work from (0,0) to (1,pi/2) is exp(1)*1-0=e, rounded to 15 decimals.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "numeric(subst(exp(x)*sin(y), x=1, y=pi/2)-subst(exp(x)*sin(y), x=0, y=0), digits: 16)",
+    "approx": 2.718281828459045,
+    "atol": 1e-14
+  },
+  {
+    "id": "conservative_cross_partial_test",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields",
+    "reference": "OpenStax Calculus Volume 3, Section 6.3, potential functions and Fundamental Theorem for Line Integrals",
+    "reason": "For F=<2*x*y,x^2>, Q_x=2*x and P_y=2*x, so Q_x-P_y=0 and the field passes the conservative test.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "simplify(diff(x^2,x)-diff(2*x*y,y))",
+    "exact": "0"
+  },
+  {
+    "id": "nonconservative_cross_partial_test",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields",
+    "reference": "OpenStax Calculus Volume 3, Section 6.3, potential functions and Fundamental Theorem for Line Integrals",
+    "reason": "For F=<y,0>, Q_x-P_y=0-1=-1, nonzero, so the field is not conservative.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "simplify(diff(0,x)-diff(y,y))",
+    "exact": "-1"
+  },
+  {
+    "id": "potential_gradient_third_component",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields",
+    "reference": "OpenStax Calculus Volume 3, Section 6.3, potential functions and Fundamental Theorem for Line Integrals",
+    "reason": "For f=x*y*z, the third gradient component is x*y, which is 6 at (2,3,4).",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "subst(grad(x*y*z,[x,y,z])[3], x=2, y=3, z=4)",
+    "exact": "6"
+  },
+  {
+    "id": "flux_upward_field_unit_square",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem",
+    "reference": "OpenStax Calculus Volume 3, Section 6.4, Theorem 6.12 (Green's theorem)",
+    "reason": "Flux of F=<0,0,x+y> upward through the unit square in z=0 is the integral of x+y over the square, 1/2+1/2=1.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(integrate(x+y, x, 0, 1), y, 0, 1)",
+    "exact": "1"
+  },
+  {
+    "id": "flux_radial_field_top_face_cube",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem",
+    "reference": "OpenStax Calculus Volume 3, Section 6.4, Theorem 6.12 (Green's theorem)",
+    "reason": "On the top face z=1 of the unit cube, F=<x,y,z> has upward component 1, so flux through that unit square face is 1.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(integrate(1, x, 0, 1), y, 0, 1)",
+    "exact": "1"
+  },
+  {
+    "id": "divergence_theorem_radial_unit_cube",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "For F=<x,y,z>, div F=3. By the divergence theorem, outward flux from the unit cube is 3 times volume 1.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(integrate(integrate(diff(x,x)+diff(y,y)+diff(z,z), x, 0, 1), y, 0, 1), z, 0, 1)",
+    "exact": "3"
+  },
+  {
+    "id": "divergence_theorem_quadratic_unit_cube",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+    "reference": "OpenStax Calculus Volume 3, Section 6.5, divergence and curl definitions",
+    "reason": "For F=<x^2,0,0>, div F=2*x, whose integral over the unit cube is 1, the outward flux.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "integrate(integrate(integrate(diff(x^2,x), x, 0, 1), y, 0, 1), z, 0, 1)",
+    "exact": "1"
+  },
+  {
+    "id": "surface_area_tilted_plane_unit_square",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem",
+    "reference": "OpenStax Calculus Volume 3, Section 6.4, Theorem 6.12 (Green's theorem)",
+    "reason": "For the plane z=2*x+3*y over the unit square, the area factor sqrt(1+2^2+3^2)=sqrt(14) is constant, so area is sqrt(14), rounded to 15 decimals.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "numeric(integrate(integrate(sqrt(1+2^2+3^2), x, 0, 1), y, 0, 1), digits: 16)",
+    "approx": 3.741657386773941,
+    "atol": 1e-14
+  },
+  {
+    "id": "surface_area_parabolic_sheet",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem",
+    "reference": "OpenStax Calculus Volume 3, Section 6.4, Theorem 6.12 (Green's theorem)",
+    "reason": "For z=x^2 over the unit square, area is the integral of sqrt(1+4*x^2) on [0,1], equal to sqrt(5)/2+asinh(2)/4, rounded to 15 decimals.",
+    "setup": "symbol x: Real, y: Real, z: Real, t: Real",
+    "expr": "numeric(integrate(sqrt(1+4*x^2), x, 0, 1), digits: 16)",
+    "approx": 1.478942857544597,
+    "atol": 1e-14
+  }
+]

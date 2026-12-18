@@ -1,0 +1,349 @@
+[
+  {
+    "id": "third_derivative_cubic_exponential_at_zero",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, product rule",
+    "reason": "Leibniz expansion gives exp(x)(x^3+9x^2+18x+6) for the third derivative; at 0 this is 6.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^3*exp(x), x, 3), x = 0)",
+    "exact": "6"
+  },
+  {
+    "id": "third_derivative_logarithm_at_two",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 3.9, derivative of ln x",
+    "reason": "Successive derivatives of ln x are 1/x, -1/x^2, 2/x^3; at x=2 the third is 2/8=1/4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(log(x), x, 3), x = 2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "fourth_derivative_shifted_sine_identity",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-5-derivatives-of-trigonometric-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 3.5, derivatives of sine and cosine",
+    "reason": "Four differentiations cycle sine back to itself, including with the phase shift, so the difference is zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(diff(sin(x+pi/3), x, 4) - sin(x+pi/3))",
+    "exact": "0"
+  },
+  {
+    "id": "second_derivative_arctangent_at_one",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 3.7, Theorem 3.13",
+    "reason": "The first derivative 1/(1+x^2) differentiates to -2x/(1+x^2)^2; at x=1 this is -2/4=-1/2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(atan(x), x, 2), x = 1)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "third_derivative_reciprocal_at_two",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, power rule",
+    "reason": "Derivatives of 1/x are -1/x^2, 2/x^3, -6/x^4; at x=2 the third is -6/16=-3/8.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/x, x, 3), x = 2)",
+    "exact": "-3/8"
+  },
+  {
+    "id": "second_derivative_square_root_at_four",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, power rule",
+    "reason": "The second derivative of sqrt(x) is -1/(4x^(3/2)); at x=4, x^(3/2)=8, giving -1/32.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sqrt(x), x, 2), x = 4)",
+    "exact": "-1/32"
+  },
+  {
+    "id": "fifth_derivative_cosine_at_zero",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-5-derivatives-of-trigonometric-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 3.5, derivatives of sine and cosine",
+    "reason": "The derivative cycle gives cos^(5)(x) = -sin(x), which is 0 at x=0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(cos(x), x, 5), x = 0)",
+    "exact": "0"
+  },
+  {
+    "id": "second_derivative_tanh_at_one",
+    "source": "https://dlmf.nist.gov/4.34",
+    "reference": "NIST DLMF 4.34.3",
+    "reason": "tanh'' = -2(1-tanh^2 x)tanh x; at x=1 this rounds to -0.639700008449225 at 15 decimals.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(subst(diff(tanh(x), x, 2), x = 1), digits: 16)",
+    "approx": -0.639700008449225,
+    "atol": 1e-14
+  },
+  {
+    "id": "implicit_circle_slope_at_three_four",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-8-implicit-differentiation",
+    "reference": "OpenStax Calculus Volume 1, Section 3.8, implicit differentiation",
+    "reason": "On x^2+y^2=25 the upper branch y=sqrt(25-x^2) has slope -x/y; at (3,4) this is -3/4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sqrt(25-x^2), x), x = 3)",
+    "exact": "-3/4"
+  },
+  {
+    "id": "implicit_hyperbola_slope_at_two",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-8-implicit-differentiation",
+    "reference": "OpenStax Calculus Volume 1, Section 3.8, implicit differentiation",
+    "reason": "On xy=6, implicit differentiation gives y'=-y/x; at x=2, y=3, so the slope is -3/2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(6/x, x), x = 2)",
+    "exact": "-3/2"
+  },
+  {
+    "id": "implicit_mixed_quadratic_slope",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-8-implicit-differentiation",
+    "reference": "OpenStax Calculus Volume 1, Section 3.8, implicit differentiation",
+    "reason": "For x^2+xy+y^2=7, y'=-(2x+y)/(x+2y); at (1,2) this is -4/5. The expression uses the upper branch through that point.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((-x+sqrt(28-3*x^2))/2, x), x = 1)",
+    "exact": "-4/5"
+  },
+  {
+    "id": "logarithmic_derivative_x_to_x_at_one",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 3.9, logarithmic differentiation",
+    "reason": "Logarithmic differentiation gives (x^x)' = x^x(ln x+1); at x=1 this is 1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^x, x), x = 1)",
+    "exact": "1"
+  },
+  {
+    "id": "logarithmic_derivative_x_to_x_at_two",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 3.9, logarithmic differentiation",
+    "reason": "(x^x)' = x^x(ln x+1); at x=2 this is 4(ln 2+1), rounding to 6.772588722239781.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(subst(diff(x^x, x), x = 2), digits: 16)",
+    "approx": 6.772588722239781,
+    "atol": 1e-14
+  },
+  {
+    "id": "logarithmic_derivative_quadratic_base_at_zero",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 3.9, logarithmic differentiation",
+    "reason": "For (x^2+1)^x the logarithmic derivative is ln(x^2+1)+2x^2/(x^2+1), which is 0 at x=0, and the function value there is 1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((x^2+1)^x, x), x = 0)",
+    "exact": "0"
+  },
+  {
+    "id": "logarithmic_derivative_x_to_sine_at_quarter_turn",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 3.9, logarithmic differentiation",
+    "reason": "For x^(sin x), f'/f = cos(x)ln x + sin(x)/x; at pi/2 this is 2/pi and f=pi/2, so f'=1.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(subst(diff(x^sin(x), x), x = pi/2))",
+    "exact": "1"
+  },
+  {
+    "id": "logarithmic_derivative_product_at_one",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 3.9, logarithmic differentiation",
+    "reason": "The derivative of ln(x^2(x+1)^3) is 2/x+3/(x+1); at x=1 this is 2+3/2=7/2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(log(x^2*(x+1)^3), x), x = 1)",
+    "exact": "7/2"
+  },
+  {
+    "id": "logarithmic_derivative_quotient_at_zero",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 3.9, logarithmic differentiation",
+    "reason": "The derivative of ln((x+2)/(x+1)) is 1/(x+2)-1/(x+1); at x=0 this is 1/2-1=-1/2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(log((x+2)/(x+1)), x), x = 0)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "inverse_cubic_plus_linear_derivative",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 3.7, Theorem 3.11",
+    "reason": "For f(x)=x^3+x, f(1)=2 and f'(1)=4, so the inverse derivative at 2 is 1/4.",
+    "setup": "symbol x: Real",
+    "expr": "1/subst(diff(x^3+x, x), x = 1)",
+    "exact": "1/4"
+  },
+  {
+    "id": "inverse_exponential_derivative_at_e",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 3.7, Theorem 3.11",
+    "reason": "The inverse of exp is ln, whose derivative at e is 1/e, rounding to 0.367879441171442.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(1/subst(diff(exp(x), x), x = 1), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "inverse_square_derivative_at_nine",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions",
+    "reference": "OpenStax Calculus Volume 1, Section 3.7, Theorem 3.12",
+    "reason": "The inverse of x^2 on nonnegative x is sqrt(x), with derivative 1/(2sqrt(x)); at x=9 this is 1/6.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sqrt(x), x), x = 9)",
+    "exact": "1/6"
+  },
+  {
+    "id": "inverse_tangent_derivative_at_sqrt_three",
+    "source": "https://dlmf.nist.gov/4.24.E2",
+    "reference": "NIST DLMF 4.24.9",
+    "reason": "The derivative of arctan x is 1/(1+x^2); at x=sqrt(3) the denominator is 4, giving 1/4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(atan(x), x), x = sqrt(3))",
+    "exact": "1/4"
+  },
+  {
+    "id": "lhopital_sine_minus_angle_cubic_limit",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+    "reference": "OpenStax Calculus Volume 1, Section 4.8, L'Hopital's Rule",
+    "reason": "The sine series gives sin x - x = -x^3/6 plus higher terms, so the ratio tends to -1/6.",
+    "setup": "symbol x: Real",
+    "expr": "limit((sin(x)-x)/x^3, x, 0)",
+    "exact": "-1/6"
+  },
+  {
+    "id": "lhopital_log_linear_quadratic_limit",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+    "reference": "OpenStax Calculus Volume 1, Section 4.8, L'Hopital's Rule",
+    "reason": "ln(1+x)-x = -x^2/2 plus higher terms, so the ratio tends to -1/2.",
+    "setup": "symbol x: Real",
+    "expr": "limit((log(1+x)-x)/x^2, x, 0)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "lhopital_scaled_exponential_quadratic_limit",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+    "reference": "OpenStax Calculus Volume 1, Section 4.8, L'Hopital's Rule",
+    "reason": "exp(2x)-1-2x = 2x^2 plus higher terms, so the ratio tends to 2.",
+    "setup": "symbol x: Real",
+    "expr": "limit((exp(2*x)-1-2*x)/x^2, x, 0)",
+    "exact": "2"
+  },
+  {
+    "id": "lhopital_cosine_triple_angle_limit",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+    "reference": "OpenStax Calculus Volume 1, Section 4.8, L'Hopital's Rule",
+    "reason": "1-cos(3x) has leading term 9x^2/2, so the ratio tends to 9/2.",
+    "setup": "symbol x: Real",
+    "expr": "limit((1-cos(3*x))/x^2, x, 0)",
+    "exact": "9/2"
+  },
+  {
+    "id": "lhopital_x_log_x_right_limit",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+    "reference": "OpenStax Calculus Volume 1, Section 4.8, L'Hopital's Rule",
+    "reason": "Writing x ln x as ln x/(1/x) and applying L'Hopital gives -x, which tends to 0 from the right.",
+    "setup": "symbol x: Real",
+    "expr": "limit(x*log(x), x, 0, side: \"right\")",
+    "exact": "0"
+  },
+  {
+    "id": "lhopital_tangent_minus_angle_cubic_limit",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+    "reference": "OpenStax Calculus Volume 1, Section 4.8, L'Hopital's Rule",
+    "reason": "The tangent series gives tan x - x = x^3/3 plus higher terms, so the ratio tends to 1/3.",
+    "setup": "symbol x: Real",
+    "expr": "limit((tan(x)-x)/x^3, x, 0)",
+    "exact": "1/3"
+  },
+  {
+    "id": "lhopital_sqrt_binomial_quadratic_limit",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+    "reference": "OpenStax Calculus Volume 1, Section 4.8, L'Hopital's Rule",
+    "reason": "sqrt(1+x) = 1+x/2-x^2/8 plus higher terms, so the ratio tends to -1/8.",
+    "setup": "symbol x: Real",
+    "expr": "limit((sqrt(1+x)-1-x/2)/x^2, x, 0)",
+    "exact": "-1/8"
+  },
+  {
+    "id": "lhopital_arcsine_minus_angle_cubic_limit",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+    "reference": "OpenStax Calculus Volume 1, Section 4.8, L'Hopital's Rule",
+    "reason": "The arcsine series gives asin x - x = x^3/6 plus higher terms, so the ratio tends to 1/6.",
+    "setup": "symbol x: Real",
+    "expr": "limit((asin(x)-x)/x^3, x, 0)",
+    "exact": "1/6"
+  },
+  {
+    "id": "one_sided_abs_shift_right_limit",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function",
+    "reference": "OpenStax Calculus Volume 1, Section 2.2, one-sided limits",
+    "reason": "For x>2, abs(x-2)=x-2, so the quotient is identically 1 on the right.",
+    "setup": "symbol x: Real",
+    "expr": "limit(abs(x-2)/(x-2), x, 2, side: \"right\")",
+    "exact": "1"
+  },
+  {
+    "id": "one_sided_abs_shift_left_limit",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function",
+    "reference": "OpenStax Calculus Volume 1, Section 2.2, one-sided limits",
+    "reason": "For x<2, abs(x-2)=-(x-2), so the quotient is identically -1 on the left.",
+    "setup": "symbol x: Real",
+    "expr": "limit(abs(x-2)/(x-2), x, 2, side: \"left\")",
+    "exact": "-1"
+  },
+  {
+    "id": "squeeze_linear_sine_reciprocal_limit",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, squeeze theorem",
+    "reason": "The bound |x sin(1/x)| <= |x| and |x| tends to 0, so the squeeze theorem gives 0.",
+    "setup": "symbol x: Real",
+    "expr": "limit(x*sin(1/x), x, 0)",
+    "exact": "0"
+  },
+  {
+    "id": "asymptotic_log_ratio_limit",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+    "reference": "OpenStax Calculus Volume 1, Section 4.8, L'Hopital's Rule",
+    "reason": "ln(1+2x) is asymptotic to 2x near 0, so the ratio tends to 1.",
+    "setup": "symbol x: Real",
+    "expr": "limit(log(1+2*x)/(2*x), x, 0)",
+    "exact": "1"
+  },
+  {
+    "id": "compound_growth_limit_triple_rate",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+    "reference": "OpenStax Calculus Volume 1, Section 4.8, indeterminate forms",
+    "reason": "Taking logs, ln(1+3x)/x tends to 3, so (1+3x)^(1/x) tends to e^3, rounding to 20.085536923187668.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(limit((1+3*x)^(1/x), x, 0), digits: 16)",
+    "approx": 20.085536923187668,
+    "atol": 1e-14
+  },
+  {
+    "id": "asymptotic_reciprocal_ratio_right_limit",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, limit laws",
+    "reason": "With u=1/x large, u/(u+1) tends to 1; as x tends to 0 from the right the same ratio tends to 1.",
+    "setup": "symbol x: Real",
+    "expr": "limit((1/x)/((1/x)+1), x, 0, side: \"right\")",
+    "exact": "1"
+  },
+  {
+    "id": "ftc_derivative_square_accumulation_at_two",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+    "reference": "OpenStax Calculus Volume 1, Section 5.3, Fundamental Theorem Part 1",
+    "reason": "The derivative of the accumulation integral of t^2 is x^2; at x=2 this is 4.",
+    "setup": "symbol x: Real, t: Real",
+    "expr": "subst(diff(integrate(t^2, t, 0, x), x), x = 2)",
+    "exact": "4"
+  },
+  {
+    "id": "ftc_derivative_exponential_squared_bound",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+    "reference": "OpenStax Calculus Volume 1, Section 5.3, Fundamental Theorem Part 1 with chain rule",
+    "reason": "The derivative is exp(x^2)*2x; at x=1 this is 2e, rounding to 5.436563656918090.",
+    "setup": "symbol x: Real, t: Real",
+    "expr": "numeric(subst(diff(integrate(exp(t), t, 0, x^2), x), x = 1), digits: 16)",
+    "approx": 5.43656365691809,
+    "atol": 1e-14
+  },
+  {
+    "id": "ftc_derivative_sine_lower_bound",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+    "reference": "OpenStax Calculus Volume 1, Section 5.3, Fundamental Theorem Part 1",
+    "reason": "With x as the lower bound the derivative is -sin(x); at x=pi/2 this is -1.",
+    "setup": "symbol x: Real, t: Real",
+    "expr": "subst(diff(integrate(sin(t), t, x, pi), x), x = pi/2)",
+    "exact": "-1"
+  }
+]

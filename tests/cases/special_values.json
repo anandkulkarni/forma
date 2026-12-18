@@ -1,0 +1,342 @@
+[
+  {
+    "id": "beta_one_one_integral",
+    "source": "https://dlmf.nist.gov/5.12",
+    "reference": "NIST DLMF 5.12.1",
+    "reason": "B(1,1)=Gamma(1)Gamma(1)/Gamma(2)=1; the integrand is 1 on [0,1].",
+    "expr": "integrate(1, x, 0, 1)",
+    "exact": "1",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "beta_two_two_integral",
+    "source": "https://dlmf.nist.gov/5.12",
+    "reference": "NIST DLMF 5.12.1",
+    "reason": "B(2,2)=1!1!/3!=1/6.",
+    "expr": "integrate(x*(1-x), x, 0, 1)",
+    "exact": "1/6",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "beta_three_two_integral",
+    "source": "https://dlmf.nist.gov/5.12",
+    "reference": "NIST DLMF 5.12.1",
+    "reason": "B(3,2)=2!1!/4!=1/12.",
+    "expr": "integrate(x^2*(1-x), x, 0, 1)",
+    "exact": "1/12",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "beta_four_three_integral",
+    "source": "https://dlmf.nist.gov/5.12",
+    "reference": "NIST DLMF 5.12.1",
+    "reason": "B(4,3)=3!2!/6!=12/720=1/60.",
+    "expr": "integrate(x^3*(1-x)^2, x, 0, 1)",
+    "exact": "1/60",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "beta_half_half_integral",
+    "source": "https://dlmf.nist.gov/5.12.E1",
+    "reference": "NIST DLMF 5.12.1",
+    "reason": "B(1/2,1/2)=Gamma(1/2)^2/Gamma(1)=pi, since Gamma(1/2)=sqrt(pi). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(integrate(1/sqrt(x*(1-x)), x, 0, 1), digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "neg_log_square_integral_unit",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "NIST DLMF 5.2, gamma integral via substitution",
+    "reason": "Substituting x=e^(-t) gives Gamma(3)=2!=2.",
+    "expr": "integrate(log(x)^2, x, 0, 1)",
+    "exact": "2",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "neg_log_cube_integral_unit",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "NIST DLMF 5.2, gamma integral via substitution",
+    "reason": "Substituting x=e^(-t) gives Gamma(4)=3!=6.",
+    "expr": "integrate(-log(x)^3, x, 0, 1)",
+    "exact": "6",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "log_factorial_five_sum",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "NIST DLMF 5.5, gamma recurrence",
+    "reason": "log Gamma(6)=log(5!)=log 120; the sum of log k for k=2..5 is that value. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sum(i in 2..5, log(i)), digits: 16)",
+    "approx": 4.787491742782046,
+    "atol": 1e-14
+  },
+  {
+    "id": "log_factorial_ten_sum",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "NIST DLMF 5.5, gamma recurrence",
+    "reason": "log Gamma(11)=log(10!); the sum of log k for k=2..10 is that value. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sum(i in 2..10, log(i)), digits: 16)",
+    "approx": 15.104412573075516,
+    "atol": 1e-14
+  },
+  {
+    "id": "zeta_two_partial_ten",
+    "source": "https://dlmf.nist.gov/25.11",
+    "reference": "NIST DLMF 25.11.1",
+    "reason": "Exact rational sum of 1/i^2 for i=1..10, a partial sum of zeta(2)=pi^2/6.",
+    "expr": "sum(i in 1..10, 1/i^2)",
+    "exact": "1968329/1270080"
+  },
+  {
+    "id": "zeta_two_partial_hundred",
+    "source": "https://dlmf.nist.gov/25.11",
+    "reference": "NIST DLMF 25.11.1",
+    "reason": "Partial sum of 1/i^2 to i=100, below zeta(2)=pi^2/6 by about 0.01. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sum(i in 1..100, 1/i^2), digits: 16)",
+    "approx": 1.634983900184893,
+    "atol": 1e-14
+  },
+  {
+    "id": "zeta_three_partial_ten",
+    "source": "https://dlmf.nist.gov/25.11",
+    "reference": "NIST DLMF 25.11.1",
+    "reason": "Exact rational sum of 1/i^3 for i=1..10, a partial sum of Apery constant zeta(3).",
+    "expr": "sum(i in 1..10, 1/i^3)",
+    "exact": "19164113947/16003008000"
+  },
+  {
+    "id": "zeta_four_partial_ten",
+    "source": "https://dlmf.nist.gov/25.11",
+    "reference": "NIST DLMF 25.11.1",
+    "reason": "Exact rational sum of 1/i^4 for i=1..10, a partial sum of zeta(4)=pi^4/90.",
+    "expr": "sum(i in 1..10, 1/i^4)",
+    "exact": "43635917056897/40327580160000"
+  },
+  {
+    "id": "eta_two_partial_ten",
+    "source": "https://dlmf.nist.gov/25.11",
+    "reference": "NIST DLMF 25.11.1",
+    "reason": "Alternating sum (-1)^(i+1)/i^2 to i=10, partial sum of eta(2)=pi^2/12.",
+    "expr": "sum(i in 1..10, (-1)^(i+1)/i^2)",
+    "exact": "5194387/6350400"
+  },
+  {
+    "id": "catalan_partial_ten",
+    "source": "https://dlmf.nist.gov/25.15",
+    "reference": "NIST DLMF 25.15.1",
+    "reason": "Catalan constant is L(2,chi) for the mod-4 character: sum (-1)^i/(2i+1)^2; ten terms i=0..9. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sum(i in 0..9, (-1)^i/(2*i+1)^2), digits: 16)",
+    "approx": 0.914724781654844,
+    "atol": 1e-14
+  },
+  {
+    "id": "catalan_partial_hundred",
+    "source": "https://dlmf.nist.gov/25.15",
+    "reference": "NIST DLMF 25.15.1",
+    "reason": "One hundred terms of the Catalan series sum (-1)^i/(2i+1)^2, approaching 0.915965. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sum(i in 0..99, (-1)^i/(2*i+1)^2), digits: 16)",
+    "approx": 0.915953095114524,
+    "atol": 1e-14
+  },
+  {
+    "id": "euler_mascheroni_hundred",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "NIST DLMF 5.2.3",
+    "reason": "H_100 - log 100, approaching Euler constant gamma=0.5772156649... from above. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sum(i in 1..100, 1/i) - log(100), digits: 16)",
+    "approx": 0.582207331651529,
+    "atol": 1e-14
+  },
+  {
+    "id": "euler_mascheroni_thousand",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "NIST DLMF 5.2.3",
+    "reason": "H_1000 - log 1000, closer to gamma=0.5772156649... than the 100-term value. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sum(i in 1..1000, 1/i) - log(1000), digits: 16)",
+    "approx": 0.577715581568208,
+    "atol": 1e-14
+  },
+  {
+    "id": "golden_ratio_square_identity",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "Golden ratio definition, root of t^2=t+1",
+    "reason": "phi=(1+sqrt5)/2 satisfies phi^2=phi+1, so the difference simplifies to 0.",
+    "expr": "simplify(((1+sqrt(5))/2)^2 - ((1+sqrt(5))/2) - 1)",
+    "exact": "0"
+  },
+  {
+    "id": "golden_ratio_reciprocal_identity",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "Golden ratio definition, root of t^2=t+1",
+    "reason": "Dividing phi^2=phi+1 by phi gives 1/phi=phi-1.",
+    "expr": "simplify(1/((1+sqrt(5))/2) - (((1+sqrt(5))/2)-1))",
+    "exact": "0"
+  },
+  {
+    "id": "golden_ratio_cube_identity",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "Golden ratio definition, root of t^2=t+1",
+    "reason": "phi^3=phi*phi^2=phi(phi+1)=phi^2+phi=2phi+1.",
+    "expr": "simplify(((1+sqrt(5))/2)^3 - 2*((1+sqrt(5))/2) - 1)",
+    "exact": "0"
+  },
+  {
+    "id": "golden_ratio_value",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "Golden ratio definition",
+    "reason": "(1+sqrt5)/2 = 1.618033988749895. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(((1+sqrt(5))/2), digits: 16)",
+    "approx": 1.618033988749895,
+    "atol": 1e-14
+  },
+  {
+    "id": "continued_fraction_sqrt_two_second",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "Continued fraction of sqrt(2)=[1;2,2,...]",
+    "reason": "Convergent [1;2,2]=1+1/(2+1/2)=7/5.",
+    "expr": "1+1/(2+1/2)",
+    "exact": "7/5"
+  },
+  {
+    "id": "continued_fraction_sqrt_two_fourth",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "Continued fraction of sqrt(2)=[1;2,2,...]",
+    "reason": "Convergent [1;2,2,2,2]=41/29.",
+    "expr": "1+1/(2+1/(2+1/(2+1/2)))",
+    "exact": "41/29"
+  },
+  {
+    "id": "continued_fraction_sqrt_three_convergent",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "Continued fraction of sqrt(3)=[1;1,2,1,2,...]",
+    "reason": "Convergent [1;1,2,1]=1+1/(1+1/(2+1))=7/4.",
+    "expr": "1+1/(1+1/(2+1))",
+    "exact": "7/4"
+  },
+  {
+    "id": "continued_fraction_sqrt_two_error",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "Continued fraction of sqrt(2)=[1;2,2,...]",
+    "reason": "|99/70 - sqrt2| for the convergent 99/70. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(abs(99/70 - sqrt(2)), digits: 16)",
+    "approx": 7.2151912619e-05,
+    "atol": 1e-14
+  },
+  {
+    "id": "leibniz_pi_hundred_terms",
+    "source": "https://dlmf.nist.gov/25.15",
+    "reference": "Gregory-Leibniz series for pi/4",
+    "reason": "4*sum (-1)^i/(2i+1), i=0..99; alternating error about 4/201. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(4*sum(i in 0..99, (-1)^i/(2*i+1)), digits: 16)",
+    "approx": 3.131592903558553,
+    "atol": 1e-14
+  },
+  {
+    "id": "leibniz_pi_thousand_terms",
+    "source": "https://dlmf.nist.gov/25.15",
+    "reference": "Gregory-Leibniz series for pi/4",
+    "reason": "4*sum (-1)^i/(2i+1), i=0..999, within about 0.001 of pi. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(4*sum(i in 0..999, (-1)^i/(2*i+1)), digits: 16)",
+    "approx": 3.140592653839793,
+    "atol": 1e-14
+  },
+  {
+    "id": "nilakantha_pi_twenty_terms",
+    "source": "https://dlmf.nist.gov/25.15",
+    "reference": "Nilakantha series for pi",
+    "reason": "3 + sum (-1)^i 4/((2i+2)(2i+3)(2i+4)), i=0..19. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(3+sum(i in 0..19, (-1)^i*4/((2*i+2)*(2*i+3)*(2*i+4))), digits: 16)",
+    "approx": 3.141565734658547,
+    "atol": 1e-14
+  },
+  {
+    "id": "wallis_product_fifty_factors",
+    "source": "https://dlmf.nist.gov/25.15",
+    "reference": "Wallis product for pi/2",
+    "reason": "2*product (2i)^2/((2i-1)(2i+1)), i=1..50, approaching pi from below. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(2*product(i in 1..50, (2*i)^2/((2*i-1)*(2*i+1))), digits: 16)",
+    "approx": 3.126078900215411,
+    "atol": 1e-14
+  },
+  {
+    "id": "machin_pi_formula",
+    "source": "https://dlmf.nist.gov/25.15",
+    "reference": "Machin formula pi/4=4 atan(1/5)-atan(1/239)",
+    "reason": "16 atan(1/5)-4 atan(1/239)=pi exactly. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(16*atan(1/5)-4*atan(1/239), digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "fresnel_sine_square_unit",
+    "source": "https://dlmf.nist.gov/7.5",
+    "reference": "NIST DLMF 7.2, Fresnel integrals",
+    "reason": "Integral of sin(x^2) on [0,1], related to Fresnel S by scaling. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(integrate(sin(x^2), x, 0, 1), digits: 16)",
+    "approx": 0.310268301723381,
+    "atol": 1e-14,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "fresnel_cosine_square_unit",
+    "source": "https://dlmf.nist.gov/7.5",
+    "reference": "NIST DLMF 7.2, Fresnel integrals",
+    "reason": "Integral of cos(x^2) on [0,1], related to Fresnel C by scaling. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(integrate(cos(x^2), x, 0, 1), digits: 16)",
+    "approx": 0.904524237900272,
+    "atol": 1e-14,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "fresnel_sine_square_sqrt_bound",
+    "source": "https://dlmf.nist.gov/7.5",
+    "reference": "NIST DLMF 7.5, Fresnel interrelations",
+    "reason": "Integral of sin(x^2) to sqrt(pi/2) equals sqrt(pi/2)*S(1) with S(1)=0.4382591474. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(integrate(sin(x^2), x, 0, sqrt(pi/2)), digits: 16)",
+    "approx": 0.549276385232169,
+    "atol": 1e-14,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "gaussian_integral_unit",
+    "source": "https://dlmf.nist.gov/7.2.E1",
+    "reference": "NIST DLMF 7.2.1, error function",
+    "reason": "Integral of exp(-x^2) on [0,1] = (sqrt(pi)/2) erf(1). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(integrate(exp(-x^2), x, 0, 1), digits: 16)",
+    "approx": 0.746824132812427,
+    "atol": 1e-14,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "gaussian_integral_two",
+    "source": "https://dlmf.nist.gov/7.2.E1",
+    "reference": "NIST DLMF 7.2.1, error function",
+    "reason": "Integral of exp(-x^2) on [0,2] = (sqrt(pi)/2) erf(2), near sqrt(pi)/2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(integrate(exp(-x^2), x, 0, 2), digits: 16)",
+    "approx": 0.882081390762422,
+    "atol": 1e-14,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "exp_neg_fourth_power_unit",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "NIST DLMF 5.2, gamma integral",
+    "reason": "Integral of exp(-x^4) on [0,1]; full half-line value is Gamma(1/4)/4. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(integrate(exp(-x^4), x, 0, 1), digits: 16)",
+    "approx": 0.844838594757102,
+    "atol": 1e-14,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "dilog_integral_unit",
+    "source": "https://dlmf.nist.gov/25.12.E2",
+    "reference": "NIST DLMF 25.12.2, dilogarithm integral at z = 1",
+    "reason": "Integral of -log(1-x)/x on [0,1] equals zeta(2)=pi^2/6 by expanding log as a series. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(integrate(-log(1-x)/x, x, 0, 1), digits: 16)",
+    "approx": 1.644934066848226,
+    "atol": 1e-14,
+    "setup": "symbol x: Real"
+  }
+]

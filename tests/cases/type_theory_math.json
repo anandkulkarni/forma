@@ -1,0 +1,267 @@
+[
+  {
+    "id": "tt_lambda_identity_beta",
+    "source": "https://ocw.mit.edu/courses/6-827-multithreaded-parallelism-languages-and-compilers-fall-2002/7814103283d8bfe5bb35ecc8fb552124_L03LambdaCalculusPrint.pdf",
+    "reference": "MIT 6.827 Lecture 3, beta rule",
+    "reason": "Beta-reducing (lambda x.x) 7 substitutes 7 for x, giving 7.",
+    "setup": "id := fn(t) => t",
+    "expr": "id(7)",
+    "exact": "7"
+  },
+  {
+    "id": "tt_lambda_const_beta",
+    "source": "https://ocw.mit.edu/courses/6-827-multithreaded-parallelism-languages-and-compilers-fall-2002/7814103283d8bfe5bb35ecc8fb552124_L03LambdaCalculusPrint.pdf",
+    "reference": "MIT 6.827 Lecture 3, beta rule",
+    "reason": "The K combinator lambda a.lambda b.a applied to 5 then 9 discards 9 and returns 5.",
+    "setup": "k := fn(a) => fn(b) => a",
+    "expr": "k(5)(9)",
+    "exact": "5"
+  },
+  {
+    "id": "tt_lambda_flip_subtraction",
+    "source": "https://ocw.mit.edu/courses/6-827-multithreaded-parallelism-languages-and-compilers-fall-2002/7814103283d8bfe5bb35ecc8fb552124_L03LambdaCalculusPrint.pdf",
+    "reference": "MIT 6.827 Lecture 3, beta rule",
+    "reason": "Flip swaps arguments, so flipped subtraction on 3 and 10 computes 10-3=7.",
+    "setup": "flip := fn(f) => fn(a) => fn(b) => f(b)(a); sub := fn(a) => fn(b) => a-b",
+    "expr": "flip(sub)(3)(10)",
+    "exact": "7"
+  },
+  {
+    "id": "tt_church_three_successor",
+    "source": "https://ocw.mit.edu/courses/6-827-multithreaded-parallelism-languages-and-compilers-fall-2002/7814103283d8bfe5bb35ecc8fb552124_L03LambdaCalculusPrint.pdf",
+    "reference": "MIT 6.827 Lecture 3, Church numerals",
+    "reason": "Church numeral 3 applies successor three times to zero: 0+1+1+1=3.",
+    "setup": "inc := fn(t) => t+1",
+    "expr": "inc(inc(inc(0)))",
+    "exact": "3"
+  },
+  {
+    "id": "tt_church_add_two_three",
+    "source": "https://ocw.mit.edu/courses/6-827-multithreaded-parallelism-languages-and-compilers-fall-2002/7814103283d8bfe5bb35ecc8fb552124_L03LambdaCalculusPrint.pdf",
+    "reference": "MIT 6.827 Lecture 3, Church numerals",
+    "reason": "Church addition applies successor 2+3=5 times to zero, giving 5.",
+    "setup": "inc := fn(t) => t+1",
+    "expr": "inc(inc(inc(inc(inc(0)))))",
+    "exact": "5"
+  },
+  {
+    "id": "tt_church_multiply_three_four",
+    "source": "https://ocw.mit.edu/courses/6-827-multithreaded-parallelism-languages-and-compilers-fall-2002/7814103283d8bfe5bb35ecc8fb552124_L03LambdaCalculusPrint.pdf",
+    "reference": "MIT 6.827 Lecture 3, Church numerals",
+    "reason": "Church multiplication 3*4 iterates adding 3 four times from zero: 3+3+3+3=12.",
+    "setup": "add3 := fn(t) => t+3",
+    "expr": "add3(add3(add3(add3(0))))",
+    "exact": "12"
+  },
+  {
+    "id": "tt_church_power_two_three",
+    "source": "https://ocw.mit.edu/courses/6-827-multithreaded-parallelism-languages-and-compilers-fall-2002/7814103283d8bfe5bb35ecc8fb552124_L03LambdaCalculusPrint.pdf",
+    "reference": "MIT 6.827 Lecture 3, Church numerals",
+    "reason": "Church exponentiation 2^3 iterates doubling three times from one: 1,2,4,8.",
+    "setup": "dbl := fn(t) => 2*t",
+    "expr": "dbl(dbl(dbl(1)))",
+    "exact": "8"
+  },
+  {
+    "id": "tt_lambda_composition_beta",
+    "source": "https://ocw.mit.edu/courses/6-827-multithreaded-parallelism-languages-and-compilers-fall-2002/7814103283d8bfe5bb35ecc8fb552124_L03LambdaCalculusPrint.pdf",
+    "reference": "MIT 6.827 Lecture 3, beta rule",
+    "reason": "Composition beta-reduces to f(g(2))=(2+1)^2=9.",
+    "setup": "f := fn(t) => t^2; g := fn(t) => t+1",
+    "expr": "f(g(2))",
+    "exact": "9"
+  },
+  {
+    "id": "tt_lambda_boolean_and_select",
+    "source": "https://ocw.mit.edu/courses/6-827-multithreaded-parallelism-languages-and-compilers-fall-2002/7814103283d8bfe5bb35ecc8fb552124_L03LambdaCalculusPrint.pdf",
+    "reference": "MIT 6.827 Lecture 3, booleans and conditionals",
+    "reason": "Church AND of true and false selects the false branch, encoded here as the value 20 rather than 10.",
+    "expr": "if 1 = 1 then (if 1 = 2 then 10 else 20) else 20",
+    "exact": "20"
+  },
+  {
+    "id": "tt_lambda_factorial_fixed_point",
+    "source": "https://ocw.mit.edu/courses/6-827-multithreaded-parallelism-languages-and-compilers-fall-2002/7814103283d8bfe5bb35ecc8fb552124_L03LambdaCalculusPrint.pdf",
+    "reference": "MIT 6.827 Lecture 3, reduction",
+    "reason": "The recursive factorial fixed point unfolds to 5*4*3*2*1=120.",
+    "setup": "fact(n) := if n = 0 then 1 else n*fact(n-1)",
+    "expr": "fact(5)",
+    "exact": "120"
+  },
+  {
+    "id": "tt_type_sum_inhabitants",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, sum/product counting",
+    "reason": "A sum type with 3 left and 4 right inhabitants has 3+4=7 inhabitants.",
+    "expr": "3+4",
+    "exact": "7"
+  },
+  {
+    "id": "tt_type_function_inhabitants",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, counting sequences",
+    "reason": "Functions from a 3-element type to a 4-element type choose an output per input: 4^3=64.",
+    "expr": "4^3",
+    "exact": "64"
+  },
+  {
+    "id": "tt_type_option_inhabitants",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, sum counting",
+    "reason": "Option adds one None inhabitant to 3 Some values: 1+3=4.",
+    "expr": "1+3",
+    "exact": "4"
+  },
+  {
+    "id": "tt_type_bounded_list_bool",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, counting sequences",
+    "reason": "Bool lists of length at most 2 number 1+2+4=7 by length.",
+    "expr": "sum(i in 0..2, 2^i)",
+    "exact": "7"
+  },
+  {
+    "id": "tt_type_pair_of_options",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Rule 11.2.1 Product Rule",
+    "reason": "Option Bool has 3 inhabitants and Option of a 3-type has 4, so their pair type has 3*4=12.",
+    "expr": "(1+2)*(1+3)",
+    "exact": "12"
+  },
+  {
+    "id": "tt_type_sum_to_bool_functions",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, counting sequences",
+    "reason": "A sum of 3- and 4-types has 7 inputs; functions to Bool number 2^7=128.",
+    "expr": "2^(3+4)",
+    "exact": "128"
+  },
+  {
+    "id": "tt_type_curried_function_inhabitants",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, counting sequences",
+    "reason": "A->B->C with sizes 3,4,2 is C^(A*B)=2^12=4096 by currying.",
+    "expr": "2^(3*4)",
+    "exact": "4096"
+  },
+  {
+    "id": "tt_type_sigma_fiber_sum",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, sum counting",
+    "reason": "A dependent sum over three indices with fiber sizes 1,2,3 has 1+2+3=6 inhabitants.",
+    "expr": "sum(i in 1..3, i)",
+    "exact": "6"
+  },
+  {
+    "id": "tt_grammar_anbn_derivation_steps",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/b11cb4ffa27f6b5d19a76f8be2fd93cc_14_wrapup.pdf",
+    "reference": "MIT 6.035 Lecture 15, context-free grammars",
+    "reason": "S->aSb applied three times then S->epsilon derives a^3b^3 in 3+1=4 steps.",
+    "expr": "3+1",
+    "exact": "4"
+  },
+  {
+    "id": "tt_grammar_ambiguous_four_operands",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/b11cb4ffa27f6b5d19a76f8be2fd93cc_14_wrapup.pdf",
+    "reference": "MIT 6.035 Lecture 15, expression CFG",
+    "reason": "E->E+E|num with four operands has Catalan C3=5 parse trees.",
+    "expr": "(4*5*6)/(1*2*3)/4",
+    "exact": "5"
+  },
+  {
+    "id": "tt_grammar_ambiguous_five_operands",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/b11cb4ffa27f6b5d19a76f8be2fd93cc_14_wrapup.pdf",
+    "reference": "MIT 6.035 Lecture 15, expression CFG",
+    "reason": "E->E+E|num with five operands has Catalan C4=14 parse trees.",
+    "expr": "(5*6*7*8)/(1*2*3*4)/5",
+    "exact": "14"
+  },
+  {
+    "id": "tt_grammar_cyk_table_cells",
+    "source": "https://ocw.mit.edu/courses/6-863j-natural-language-and-the-computer-representation-of-knowledge-spring-2003/f33135520f7f58ab57a7a6c7279c366e_lecture7bw_03.pdf",
+    "reference": "MIT 6.863J Lecture 7, dynamic-programming parsing",
+    "reason": "A CYK table for a 6-symbol string has one cell per substring: 6*7/2=21.",
+    "expr": "6*7/2",
+    "exact": "21"
+  },
+  {
+    "id": "tt_grammar_cnf_derivation_steps",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/b11cb4ffa27f6b5d19a76f8be2fd93cc_14_wrapup.pdf",
+    "reference": "MIT 6.035 Lecture 15, context-free grammars",
+    "reason": "In Chomsky normal form a 5-symbol string needs 5 terminal and 4 binary productions: 2*5-1=9 steps.",
+    "expr": "2*5-1",
+    "exact": "9"
+  },
+  {
+    "id": "tt_grammar_binary_strings_length_three",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/b11cb4ffa27f6b5d19a76f8be2fd93cc_14_wrapup.pdf",
+    "reference": "MIT 6.035 Lecture 15, context-free grammars",
+    "reason": "A right-linear grammar choosing a or b at each of three positions generates 2^3=8 strings.",
+    "expr": "2^3",
+    "exact": "8"
+  },
+  {
+    "id": "tt_grammar_anbn_short_strings",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/b11cb4ffa27f6b5d19a76f8be2fd93cc_14_wrapup.pdf",
+    "reference": "MIT 6.035 Lecture 15, context-free grammars",
+    "reason": "Strings a^n b^n of length at most 8 have n=0,1,2,3,4, giving 5 strings.",
+    "expr": "4+1",
+    "exact": "5"
+  },
+  {
+    "id": "tt_grammar_pda_stack_height",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/b11cb4ffa27f6b5d19a76f8be2fd93cc_14_wrapup.pdf",
+    "reference": "MIT 6.035 Lecture 15, context-free grammars",
+    "reason": "A PDA for a^5b^5 pushes five a symbols above the bottom marker, reaching stack height 6.",
+    "expr": "5+1",
+    "exact": "6"
+  },
+  {
+    "id": "tt_grammar_dangling_else_ambiguity",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/b11cb4ffa27f6b5d19a76f8be2fd93cc_14_wrapup.pdf",
+    "reference": "MIT 6.035 Lecture 15, ambiguous grammars",
+    "reason": "The dangling-else sentence has two parse trees, so the parse-tree count exceeds one.",
+    "expr": "2 > 1",
+    "boolean": true
+  },
+  {
+    "id": "tt_automata_dfa_transition_count",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/introduction-finite-automata-regular-expressions/",
+    "reference": "MIT 18.404J, finite automata definition",
+    "reason": "A DFA with 5 states over a 2-symbol alphabet has exactly one transition per pair: 5*2=10.",
+    "expr": "5*2",
+    "exact": "10"
+  },
+  {
+    "id": "tt_automata_product_transition_count",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/introduction-finite-automata-regular-expressions/",
+    "reference": "MIT 18.404J, closure under intersection",
+    "reason": "A 12-state product DFA over a binary alphabet has 12*2=24 transitions.",
+    "expr": "3*4*2",
+    "exact": "24"
+  },
+  {
+    "id": "tt_automata_complement_accept_count",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/introduction-finite-automata-regular-expressions/",
+    "reference": "MIT 18.404J, regular-language closure",
+    "reason": "Complementing a 7-state DFA with 3 accept states leaves 7-3=4 accept states.",
+    "expr": "7-3",
+    "exact": "4"
+  },
+  {
+    "id": "tt_automata_parity_accepted_length_four",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/introduction-finite-automata-regular-expressions/",
+    "reference": "MIT 18.404J, finite automata",
+    "reason": "Exactly half of the 16 binary strings of length 4 have even parity: 8.",
+    "expr": "2^4/2",
+    "exact": "8"
+  },
+  {
+    "id": "tt_automata_symmetric_difference_accept_pairs",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/introduction-finite-automata-regular-expressions/",
+    "reference": "MIT 18.404J, closure properties",
+    "reason": "With accept counts 2 of 5 and 3 of 4, symmetric-difference accept pairs number 2*(4-3)+(5-2)*3=11.",
+    "expr": "2*(4-3)+(5-2)*3",
+    "exact": "11"
+  }
+]

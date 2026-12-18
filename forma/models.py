@@ -348,6 +348,14 @@ class Search:
             return self.unsupported("objective is not polynomial")
         if self.stop():
             return self.report(termination="limit")
+        if (
+            not m.constraints
+            and sp.Poly(goal, *m.vars).total_degree() == 2
+            and sp.hessian(goal, m.vars).is_positive_definite
+        ):
+            sol = sp.linsolve([goal.diff(x) for x in m.vars], m.vars)
+            self.trace.update(method="positive definite quadratic")
+            return self.report("optimal", tuple(next(iter(sol))))
         if len(m.vars) == 1:
             x = m.vars[0]
             domain = sp.S.Reals
@@ -376,11 +384,6 @@ class Search:
                 witness=scalar(diff),
             )
             return self.report("optimal", (best,))
-        if not m.constraints and sp.Poly(goal, *m.vars).total_degree() == 2:
-            if sp.hessian(goal, m.vars).is_positive_definite:
-                sol = sp.linsolve([goal.diff(x) for x in m.vars], m.vars)
-                self.trace.update(method="positive definite quadratic")
-                return self.report("optimal", tuple(next(iter(sol))))
         return self.unsupported("no compatible polynomial method")
 
     def pareto(self):

@@ -58,6 +58,24 @@ class CalculusTests(unittest.TestCase):
         self.assertEqual(s.submit("info(root(1/t=0,t in interval(-1,1))).kind"), "unresolved")
         self.assertEqual(s.submit("solve(cos(t)=t,t).coverage"), "unknown")
 
+    def test_numeric_endpoint_fallback_respects_domain_and_budget(self):
+        # Endpoint limits can converge, but an interior pole cannot be
+        # silently discarded. An exact evaluation also needs a budget.
+        s = Session(budget=0)
+        s.submit("symbol t: Real")
+        self.assertEqual(s.submit("info(numeric(integrate(1/sqrt(t),t,0,1))).kind"), "unresolved")
+        with self.assertRaisesRegex(FormaError, "E_DIVERGENT"):
+            self.s.submit("numeric(integrate(1/x, x, -1, 1))")
+        reversed_area = self.s.submit("numeric(integrate(1/sqrt(x), x, 1, 0))")
+        self.assertTrue(reversed_area.approximate)
+        self.assertAlmostEqual(float(reversed_area.term), -2)
+
+    def test_substitution_keeps_logarithm_domain(self):
+        self.s.submit("q := simplify(tanh(log(x)))")
+        self.assertEqual(self.s.submit("subst(q, x=3)").term, sp.Rational(4, 5))
+        with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+            self.s.submit("subst(q, x=-3)")
+
     def test_heat(self):
         s = Session(output=lambda _: None)
         s.submit((Path(__file__).parents[1] / "examples/heat.forma").read_text())

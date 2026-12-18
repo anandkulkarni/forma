@@ -1,0 +1,319 @@
+[
+  {
+    "exact": "2",
+    "expr": "6/(0+3)",
+    "id": "control_transfer_dc_gain",
+    "reason": "For G(s)=6/(s+3), the DC gain is G(0)=6/3=2.",
+    "reference": "MIT 2.004 Lecture 3, transfer functions",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "exact": "-2",
+    "expr": "simplify((-5+sqrt(25-24))/2)",
+    "id": "control_quadratic_slow_pole",
+    "reason": "The denominator s^2+5s+6 factors as (s+2)(s+3), so the slower pole from the quadratic formula is (-5+1)/2=-2.",
+    "reference": "MIT 2.004 Lecture 6, poles and zeros",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "exact": "-3",
+    "expr": "simplify((-5-sqrt(25-24))/2)",
+    "id": "control_quadratic_fast_pole",
+    "reason": "The other root of s^2+5s+6 is (-5-1)/2=-3.",
+    "reference": "MIT 2.004 Lecture 6, poles and zeros",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "exact": "-3",
+    "expr": "-6/2",
+    "id": "control_transfer_zero_location",
+    "reason": "A zero of (2s+6)/(s+1) satisfies 2s+6=0, giving s=-6/2=-3.",
+    "reference": "MIT 2.004 Lecture 6, poles and zeros",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "exact": "4/5",
+    "expr": "(8/2)/(1+8/2)",
+    "id": "control_unity_feedback_dc_gain",
+    "reason": "Plant 8/(s+2) has DC gain 4; unity feedback gives T(0)=4/(1+4)=4/5.",
+    "reference": "MIT 2.004 Lecture 11, block diagrams and feedback",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "exact": "1/5",
+    "expr": "1/(1+4)",
+    "id": "control_sensitivity_dc_value",
+    "reason": "With DC loop gain 4, sensitivity S(0)=1/(1+4)=1/5.",
+    "reference": "MIT 6.302 Recitation 14, sensitivity and loop transmission",
+    "source": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/25f253db4b7661afbece1a511666ca36_6_302rec14.pdf"
+  },
+  {
+    "exact": "1",
+    "expr": "1/(1+4)+4/(1+4)",
+    "id": "control_sensitivity_complementary_sum",
+    "reason": "At DC loop gain 4, S=1/5 and T=4/5, and S+T=1 identically.",
+    "reference": "MIT 6.302 Recitation 14, sensitivity and complementary sensitivity",
+    "source": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/25f253db4b7661afbece1a511666ca36_6_302rec14.pdf"
+  },
+  {
+    "exact": "5",
+    "expr": "10/2",
+    "id": "control_velocity_error_constant",
+    "reason": "For type-1 loop L(s)=10/(s(s+2)), Kv is the limit of sL(s) at zero, namely 10/2=5.",
+    "reference": "MIT 2.004 Lecture 16, steady-state error analysis",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "exact": "1/5",
+    "expr": "1/5",
+    "id": "control_ramp_steady_state_error",
+    "reason": "A unit ramp with Kv=5 leaves steady-state error 1/Kv=1/5.",
+    "reference": "MIT 2.004 Lecture 16, steady-state error analysis",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "exact": "1/4",
+    "expr": "1/(1+3)",
+    "id": "control_step_steady_state_error_type0",
+    "reason": "A type-0 loop with position constant Kp=3 has unit-step error 1/(1+Kp)=1/4.",
+    "reference": "MIT 2.004 Lecture 16, steady-state error analysis",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "approx": 1.729329433526774,
+    "atol": 1e-14,
+    "expr": "numeric(2*(1-exp(-2)), digits: 16)",
+    "id": "control_first_order_step_gain_two",
+    "reason": "With DC gain 2, the step response at t=2tau is 2(1-exp(-2)), rounded to 15 decimals with atol 1e-14.",
+    "reference": "MIT 2.004 Lecture 6, first-order systems",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "exact": "1/4",
+    "expr": "1/4",
+    "id": "control_first_order_time_constant",
+    "reason": "A pole at s=-4 corresponds to time constant tau=1/4.",
+    "reference": "MIT 2.004 Lecture 6, first-order systems",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "exact": "11/10",
+    "expr": "(22/10)*(1/2)",
+    "id": "control_first_order_rise_time_approx",
+    "reason": "The 10-to-90 percent rise time is about 2.2 tau; for tau=1/2 this is 11/10.",
+    "reference": "MIT 2.004 Lecture 6, first-order systems",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "exact": "5",
+    "expr": "simplify(sqrt(25))",
+    "id": "control_second_order_natural_frequency",
+    "reason": "Comparing s^2+2s+25 with s^2+2*zeta*wn*s+wn^2 gives wn=sqrt(25)=5.",
+    "reference": "MIT 2.004 Lecture 7, second-order systems",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "exact": "1/5",
+    "expr": "2/(2*5)",
+    "id": "control_second_order_damping_ratio",
+    "reason": "With wn=5, the s coefficient 2 equals 2*zeta*5, so zeta=2/10=1/5.",
+    "reference": "MIT 2.004 Lecture 7, second-order systems",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "approx": 4.898979485566356,
+    "atol": 1e-14,
+    "expr": "numeric(sqrt(24), digits: 16)",
+    "id": "control_damped_natural_frequency",
+    "reason": "For wn=5 and zeta=1/5, wd=wn*sqrt(1-zeta^2)=sqrt(24), rounded to 15 decimals with atol 1e-14.",
+    "reference": "MIT 2.004 Lecture 7, second-order systems",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "approx": 0.16303353482158,
+    "atol": 1e-14,
+    "expr": "numeric(exp(-pi/sqrt(3)), digits: 16)",
+    "id": "control_percent_overshoot_fraction",
+    "reason": "Overshoot fraction exp(-pi*zeta/sqrt(1-zeta^2)) at zeta=1/2 simplifies to exp(-pi/sqrt(3)), rounded to 15 decimals with atol 1e-14.",
+    "reference": "MIT 2.004 Lecture 7, second-order systems",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "approx": 0.725519745693687,
+    "atol": 1e-14,
+    "expr": "numeric(pi/(5*sqrt(3)/2), digits: 16)",
+    "id": "control_peak_time_second_order",
+    "reason": "Peak time pi/wd with wn=5 and zeta=1/2 gives wd=5*sqrt(3)/2, rounded to 15 decimals with atol 1e-14.",
+    "reference": "MIT 2.004 Lecture 7, second-order systems",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "exact": "8/5",
+    "expr": "4/((1/2)*5)",
+    "id": "control_settling_time_two_percent",
+    "reason": "The 2 percent settling estimate 4/(zeta*wn) with zeta=1/2 and wn=5 is 4/(5/2)=8/5.",
+    "reference": "MIT 2.004 Lecture 7, second-order systems",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "approx": 0.264241117657115,
+    "atol": 1e-14,
+    "expr": "numeric(1-2*exp(-1), digits: 16)",
+    "id": "control_critically_damped_step_value",
+    "reason": "For 1/(s+1)^2 the unit step response is 1-(1+t)exp(-t); at t=1 this is 1-2/e, rounded to 15 decimals with atol 1e-14.",
+    "reference": "MIT 2.004 Lecture 7, second-order systems",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "approx": 1.16303353482158,
+    "atol": 1e-14,
+    "expr": "numeric(1+exp(-pi/sqrt(3)), digits: 16)",
+    "id": "control_underdamped_step_peak_value",
+    "reason": "Unit final value plus overshoot exp(-pi/sqrt(3)) at zeta=1/2, rounded to 15 decimals with atol 1e-14.",
+    "reference": "MIT 2.004 Lecture 7, second-order systems",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "exact": "10",
+    "expr": "(6*11-6)/6",
+    "id": "control_routh_first_row_entry",
+    "reason": "For s^3+6s^2+11s+6 the first computed Routh entry is (6*11-1*6)/6=10.",
+    "reference": "MIT 2.004 Lecture 25, Routh-Hurwitz criterion",
+    "source": "https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/resources/lecture_25/"
+  },
+  {
+    "exact": "6",
+    "expr": "3*2",
+    "id": "control_routh_gain_stability_limit",
+    "reason": "For s^3+3s^2+2s+K the Routh condition is 3*2>K, so the limiting gain is 6.",
+    "reference": "MIT 2.004 Lecture 25, Routh-Hurwitz criterion",
+    "source": "https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/resources/lecture_25/"
+  },
+  {
+    "approx": 20.0,
+    "atol": 1e-14,
+    "expr": "numeric(20*log(10)/log(10), digits: 16)",
+    "id": "control_gain_margin_decibels",
+    "reason": "A gain margin factor of 10 is 20*log10(10)=20 dB, evaluated numerically with atol 1e-14.",
+    "reference": "MIT 16.30 Lecture 4, control design using Bode plots",
+    "source": "https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/pages/lecture-notes/"
+  },
+  {
+    "exact": "45",
+    "expr": "180-135",
+    "id": "control_phase_margin_from_crossover_phase",
+    "reason": "Phase margin is 180 degrees plus loop phase at gain crossover; phase -135 degrees gives 45 degrees.",
+    "reference": "MIT 16.30 Lecture 3, frequency response methods",
+    "source": "https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/pages/lecture-notes/"
+  },
+  {
+    "approx": 26.56505117707799,
+    "atol": 1e-14,
+    "expr": "numeric(90-atan(2)*180/pi, digits: 16)",
+    "id": "control_phase_margin_integrator_pole",
+    "reason": "An integrator plus pole at 1 has phase -90-atan(w) degrees; at crossover w=2 the margin is 90-atan(2) in degrees, rounded to 15 decimals with atol 1e-14.",
+    "reference": "MIT 16.30 Lecture 4, control design using Bode plots",
+    "source": "https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/pages/lecture-notes/"
+  },
+  {
+    "approx": -45.0,
+    "atol": 1e-14,
+    "expr": "numeric(-atan(1)*180/pi, digits: 16)",
+    "id": "control_first_order_phase_at_corner",
+    "reason": "A first-order lag 1/(s+1) at its corner w=1 has phase -atan(1), namely -45 degrees, evaluated numerically with atol 1e-14.",
+    "reference": "MIT 16.30 Lecture 3, frequency response methods",
+    "source": "https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/pages/lecture-notes/"
+  },
+  {
+    "approx": 28.64788975654116,
+    "atol": 1e-14,
+    "expr": "numeric((1/2)*180/pi, digits: 16)",
+    "id": "control_time_delay_phase_lag",
+    "reason": "Delay T=1/4 at w=2 adds phase lag wT=1/2 radian, converted to degrees and rounded to 15 decimals with atol 1e-14.",
+    "reference": "MIT 16.30 Recitation 11, time delays",
+    "source": "https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/cb4fd48f2435b6d67fb6d3c3ecf9bc86_MIT16_30F10_rec11.pdf"
+  },
+  {
+    "exact": "11",
+    "expr": "2*3+1*4+(1/2)*2",
+    "id": "control_pid_output_from_error_terms",
+    "reason": "PID output Kp*e+Ki*integral+Kd*derivative with gains 2,1,1/2 and terms 3,4,2 is 6+4+1=11.",
+    "reference": "MIT 2.004 Lecture 33, PID controller",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "exact": "-1/2",
+    "expr": "-2/4",
+    "id": "control_pi_controller_zero",
+    "reason": "PI controller Kp+Ki/s with Kp=4 and Ki=2 has zero at s=-Ki/Kp=-1/2.",
+    "reference": "MIT 2.004 Lecture 33, PID controller",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "approx": 2.23606797749979,
+    "atol": 1e-14,
+    "expr": "numeric(sqrt(2^2+1^2), digits: 16)",
+    "id": "control_pid_frequency_magnitude",
+    "reason": "At w=2, Kp=2, Ki=2, Kd=1 gives C(jw)=2+j(2-1)=2+j, whose magnitude is sqrt(5), rounded to 15 decimals with atol 1e-14.",
+    "reference": "MIT 2.004 Lecture 33, PID controller",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "approx": 26.56505117707799,
+    "atol": 1e-14,
+    "expr": "numeric(atan(1/2)*180/pi, digits: 16)",
+    "id": "control_pid_frequency_phase",
+    "reason": "The same PID value 2+j at w=2 has phase atan(1/2) in degrees, rounded to 15 decimals with atol 1e-14.",
+    "reference": "MIT 2.004 Lecture 33, PID controller",
+    "source": "https://ocw.mit.edu/courses/2-004-systems-modeling-and-control-ii-fall-2007/pages/lecture-notes/"
+  },
+  {
+    "approx": 36.86989764584402,
+    "atol": 1e-14,
+    "expr": "numeric(asin(3/5)*180/pi, digits: 16)",
+    "id": "control_lead_compensator_max_phase",
+    "reason": "A lead ratio alpha=4 has maximum phase asin((alpha-1)/(alpha+1))=asin(3/5), in degrees rounded to 15 decimals with atol 1e-14.",
+    "reference": "MIT 16.30 Lecture 4, control design using Bode plots",
+    "source": "https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/pages/lecture-notes/"
+  },
+  {
+    "exact": "-4",
+    "expr": "-1+(-3)",
+    "id": "control_state_matrix_trace_eigen_sum",
+    "reason": "Eigenvalues of A=[[-1,2],[0,-3]] sum to trace(A)=-1+(-3)=-4.",
+    "reference": "MIT 16.30 Lecture 5, introduction to state-space models",
+    "source": "https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/pages/lecture-notes/"
+  },
+  {
+    "exact": "3",
+    "expr": "(-1)*(-3)-2*0",
+    "id": "control_state_matrix_determinant_eigen_product",
+    "reason": "For A=[[-1,2],[0,-3]], determinant (-1)(-3)-2*0=3 equals the eigenvalue product.",
+    "reference": "MIT 16.30 Lecture 5, introduction to state-space models",
+    "source": "https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/pages/lecture-notes/"
+  },
+  {
+    "exact": "-1",
+    "expr": "-2+1",
+    "id": "control_state_eigenvalue_symmetric_matrix",
+    "reason": "A=[[-2,1],[1,-2]] has eigenvalues -2+1=-1 and -2-1=-3; the larger is -1.",
+    "reference": "MIT 16.30 Lecture 5, introduction to state-space models",
+    "source": "https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/pages/lecture-notes/"
+  },
+  {
+    "exact": "-2",
+    "expr": "1*(-3)-(-1)*1",
+    "id": "control_controllability_matrix_determinant",
+    "reason": "For A=diag(-1,-3) and B=[1,1], controllability matrix [B,AB]=[[1,-1],[1,-3]] has determinant -3-(-1)=-2, nonzero so the pair is controllable.",
+    "reference": "MIT 6.241J Lecture 20, reachability and observability",
+    "source": "https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/43a02bc538e449c1e5eae487139b5030_MIT6_241JS11_lec20.pdf"
+  },
+  {
+    "exact": "2",
+    "expr": "1*2-0*(-1)",
+    "id": "control_observability_matrix_determinant",
+    "reason": "For A=[[-1,2],[0,-3]] and C=[1,0], observability rows C and CA give [[1,0],[-1,2]], determinant 2, nonzero so the pair is observable.",
+    "reference": "MIT 6.241J Lecture 20, reachability and observability",
+    "source": "https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/43a02bc538e449c1e5eae487139b5030_MIT6_241JS11_lec20.pdf"
+  }
+]

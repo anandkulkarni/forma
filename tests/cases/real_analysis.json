@@ -1,0 +1,311 @@
+[
+  {
+    "id": "epsilon_delta_linear_delta_choice",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit",
+    "reference": "OpenStax Calculus Volume 1, Section 2.5, epsilon-delta definition",
+    "reason": "For f(x)=5x+1 at a=2, |f(x)-11|=5|x-2|. With epsilon=3/10, delta=epsilon/5=3/50 works.",
+    "expr": "(3/10)/5",
+    "exact": "3/50"
+  },
+  {
+    "id": "epsilon_delta_quadratic_sufficient_delta",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit",
+    "reference": "OpenStax Calculus Volume 1, Section 2.5, epsilon-delta definition",
+    "reason": "For x^2 at a=2 with |x-2|<1, |x+2|<5, so delta=min(1,epsilon/5). With epsilon=1/2 this sufficient delta is 1/10.",
+    "expr": "if 1/10 < 1 then 1/10 else 1",
+    "exact": "1/10"
+  },
+  {
+    "id": "epsilon_delta_linear_point_inside_band",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit",
+    "reference": "OpenStax Calculus Volume 1, Section 2.5, epsilon-delta definition",
+    "reason": "At x=2+1/100, |(5x+1)-11|=1/20, which is inside an epsilon=1/10 band.",
+    "expr": "abs((5*(2+1/100)+1)-11) < 1/10",
+    "boolean": true
+  },
+  {
+    "id": "continuity_fill_value_cubic_quotient",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity",
+    "reference": "OpenStax Calculus Volume 1, Section 2.4, continuity at a point",
+    "reason": "(x^3-1)/(x-1)=x^2+x+1 for x not 1, so defining the value 3 at x=1 makes it continuous there.",
+    "expr": "limit((x^3-1)/(x-1), x, 1)",
+    "exact": "3",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "jump_floor_left_limit_at_one",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity",
+    "reference": "OpenStax Calculus Volume 1, Section 2.4, jump discontinuity",
+    "reason": "Just left of 1, floor(x)=0, so the left-hand limit is 0.",
+    "expr": "limit(floor(x), x, 1, side: \"left\")",
+    "exact": "0",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "jump_floor_right_limit_at_one",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity",
+    "reference": "OpenStax Calculus Volume 1, Section 2.4, jump discontinuity",
+    "reason": "Just right of 1, floor(x)=1, so the right-hand limit is 1, differing from the left-hand limit.",
+    "expr": "limit(floor(x), x, 1, side: \"right\")",
+    "exact": "1",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "sqrt_difference_quotient_at_four",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit",
+    "reference": "OpenStax Calculus Volume 1, Section 2.5, epsilon-delta definition",
+    "reason": "Rationalizing, (sqrt(x+4)-2)/x=1/(sqrt(x+4)+2) for x not 0, giving limit 1/4 at 0.",
+    "expr": "limit((sqrt(x+4)-2)/x, x, 0)",
+    "exact": "1/4",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "uniform_power_sup_on_half_interval",
+    "source": "https://live.ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec242.pdf",
+    "reference": "MIT 18.100A Lecture 24, uniform convergence of x^n",
+    "reason": "On [0,1/2] the supremum of x^10 is attained at x=1/2 and equals (1/2)^10=1/1024, which tends to 0 with the exponent.",
+    "expr": "(1/2)^10",
+    "exact": "1/1024"
+  },
+  {
+    "id": "weierstrass_m_test_geometric_tail",
+    "source": "https://live.ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec242.pdf",
+    "reference": "MIT 18.100A Lecture 24, Theorem 3 (Weierstrass M-test)",
+    "reason": "Terms bounded by (1/2)^k have tail from k=6 summing to (1/2)^6/(1-1/2)=1/32, a uniform tail bound.",
+    "expr": "(1/2)^6/(1-1/2)",
+    "exact": "1/32"
+  },
+  {
+    "id": "weierstrass_m_partial_bound_sine_series",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/mit18_100b_s25_lec20.pdf",
+    "reference": "MIT 18.100B Lecture 20, Lemma 2 (Weierstrass M-test)",
+    "reason": "|sin(kx)|/k^2 <= 1/k^2; the first four majorants sum to 1+1/4+1/9+1/16=205/144.",
+    "expr": "sum(k in 1..4, 1/k^2)",
+    "exact": "205/144"
+  },
+  {
+    "id": "uniform_geometric_partial_negative_quarter",
+    "source": "https://live.ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec242.pdf",
+    "reference": "MIT 18.100A Lecture 24, uniform convergence",
+    "reason": "The partial sum of (-1/4)^k for k=0..4 is 1-1/4+1/16-1/64+1/256=205/256.",
+    "expr": "sum(k in 0..4, (-1/4)^k)",
+    "exact": "205/256"
+  },
+  {
+    "id": "integral_tail_bound_inverse_square",
+    "source": "https://live.ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec242.pdf",
+    "reference": "MIT 18.100A Lecture 24, Weierstrass M-test tail estimate",
+    "reason": "The integral of 1/x^2 from 10 to 100 is 9/100 and the remaining tail beyond 100 is 1/100, totalling the bound 1/10.",
+    "expr": "integrate(1/x^2, x, 10, 100) + 1/100",
+    "exact": "1/10",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "uniform_limit_integral_partial_powers",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/mit18_100b_s25_lec20.pdf",
+    "reference": "MIT 18.100B Lecture 20, uniform convergence",
+    "reason": "Integrating x^k over [0,1] gives 1/(k+1); for k=1..4 these sum to 1/2+1/3+1/4+1/5=77/60.",
+    "expr": "sum(k in 1..4, integrate(x^k, x, 0, 1))",
+    "exact": "77/60",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "uniform_rational_sequence_sup_value",
+    "source": "https://live.ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec242.pdf",
+    "reference": "MIT 18.100A Lecture 24, uniform convergence",
+    "reason": "f(x)=x/(1+9x) is increasing on [0,1], so its supremum is f(1)=1/10; in general 1/(1+n) tends to 0.",
+    "expr": "1/(1+9)",
+    "exact": "1/10"
+  },
+  {
+    "id": "weierstrass_m_tail_cosine_thirds",
+    "source": "https://live.ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec242.pdf",
+    "reference": "MIT 18.100A Lecture 24, Theorem 3 (Weierstrass M-test)",
+    "reason": "|cos(kx)|/3^k <= 1/3^k; the tail from k=5 sums to (1/243)/(1-1/3)=1/162 uniformly in x.",
+    "expr": "(1/3)^5/(1-1/3)",
+    "exact": "1/162"
+  },
+  {
+    "id": "ratio_test_ratio_at_ten",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7, convergence by comparison of tails",
+    "reason": "For a_n=n/2^n, a_11/a_10=(11/2048)/(10/1024)=11/20, consistent with the ratio limit 1/2.",
+    "expr": "(11/2^11)/(10/2^10)",
+    "exact": "11/20"
+  },
+  {
+    "id": "integral_test_tail_bound_cubic",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7, improper integral comparison",
+    "reason": "The integral of 1/x^3 from 4 to 8 is 3/128 and the tail beyond 8 is 1/128, giving the integral-test bound 1/32 from 4 onward.",
+    "expr": "integrate(1/x^3, x, 4, 8) + 1/128",
+    "exact": "1/32",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "alternating_harmonic_ten_terms",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7, alternating series error bound",
+    "reason": "Summing (-1)^(k+1)/k for k=1..10 gives the exact partial sum; the alternating error is at most the next term 1/11.",
+    "expr": "sum(k in 1..10, (-1)^(k+1)/k)",
+    "exact": "1627/2520"
+  },
+  {
+    "id": "limit_comparison_ratio_at_hundred",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7, limit comparison idea",
+    "reason": "Comparing 1/(k^2+1) with 1/k^2 at k=100 gives ratio 10000/10001, tending to 1.",
+    "expr": "100^2/(100^2+1)",
+    "exact": "10000/10001"
+  },
+  {
+    "id": "p_series_partial_five_terms",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7, p-series improper integral",
+    "reason": "The p=2 partial sum through k=5 is 1+1/4+1/9+1/16+1/25, below the convergent total.",
+    "expr": "sum(k in 1..5, 1/k^2)",
+    "exact": "5269/3600"
+  },
+  {
+    "id": "geometric_tail_after_six_terms",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7, geometric tail bound",
+    "reason": "For ratio 2/5, the tail after the k=6 term (starting k=0) is (2/5)^7/(1-2/5)=128/46875.",
+    "expr": "(2/5)^7/(1-2/5)",
+    "exact": "128/46875"
+  },
+  {
+    "id": "improper_sqrt_two_minus_x_endpoint",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7, equation 3.20",
+    "reason": "An antiderivative of 1/sqrt(2-x) is -2 sqrt(2-x); the endpoint limit gives 2 sqrt(2), so the difference simplifies to zero.",
+    "expr": "simplify(integrate(1/sqrt(2-x), x, 0, 2) - 2*sqrt(2))",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "improper_cube_root_reciprocal_unit",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7, equation 3.20",
+    "reason": "The integral of x^(-1/3) from t to 1 is (3/2)(1-t^(2/3)), tending to 3/2 as t approaches 0.",
+    "expr": "integrate(x^(-1/3), x, 0, 1)",
+    "exact": "3/2",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "improper_inverse_square_tail_total",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7, equation 3.16",
+    "reason": "The integral of 1/x^2 from 1 to 10 is 9/10 and the tail beyond 10 is 1/10, so the improper total is 1.",
+    "expr": "integrate(1/x^2, x, 1, 10) + 1/10",
+    "exact": "1",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "improper_exp_tail_total_five",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7, equation 3.16",
+    "reason": "The integral of exp(-x) from 0 to 5 is 1-exp(-5); adding the tail exp(-5) gives the improper total 1.",
+    "expr": "simplify(integrate(exp(-x), x, 0, 5) + exp(-5))",
+    "exact": "1",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "improper_x_exp_tail_total_three",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7, equation 3.16",
+    "reason": "Integration by parts gives the integral of x exp(-x) from 0 to 3 as 1-4exp(-3); adding the tail 4exp(-3) gives 1.",
+    "expr": "simplify(integrate(x*exp(-x), x, 0, 3) + 4*exp(-3))",
+    "exact": "1",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "divergent_reciprocal_partial_to_e_squared",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7, divergent improper integrals",
+    "reason": "The integral of 1/x from 1 to e^2 is log(e^2)=2, growing without bound as the endpoint increases, so the improper integral diverges.",
+    "expr": "integrate(1/x, x, 1, e^2)",
+    "exact": "2",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "improper_sqrt_shifted_endpoint",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+    "reference": "OpenStax Calculus Volume 2, Section 3.7, equation 3.20",
+    "reason": "An antiderivative of 1/sqrt(x-1) is 2 sqrt(x-1); from the singular endpoint 1 to 5 the value is 4.",
+    "expr": "integrate(1/sqrt(x-1), x, 1, 5)",
+    "exact": "4",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "lipschitz_sine_constant_one",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/mit18_100b_s25_lec20.pdf",
+    "reference": "MIT 18.100B Lecture 20, uniform convergence and derivative bounds",
+    "reason": "The derivative of sin x is cos x, whose maximum absolute value is 1 at x=0, so sin is 1-Lipschitz.",
+    "expr": "subst(diff(sin(x), x), x = 0)",
+    "exact": "1",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "lipschitz_sqrt_on_unit_interval_start",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/mit18_100b_s25_lec20.pdf",
+    "reference": "MIT 18.100B Lecture 20, derivative bounds",
+    "reason": "On [1,4], the derivative 1/(2 sqrt(x)) is largest at x=1, giving Lipschitz constant 1/2.",
+    "expr": "subst(diff(sqrt(x), x), x = 1)",
+    "exact": "1/2",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "lipschitz_quadratic_on_asymmetric_interval",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/mit18_100b_s25_lec20.pdf",
+    "reference": "MIT 18.100B Lecture 20, derivative bounds",
+    "reason": "On [-2,3], |2x| is largest at x=3, so x^2 is 6-Lipschitz there.",
+    "expr": "abs(subst(diff(x^2, x), x = 3))",
+    "exact": "6",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "lipschitz_scaled_exp_on_unit_interval",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/mit18_100b_s25_lec20.pdf",
+    "reference": "MIT 18.100B Lecture 20, derivative bounds",
+    "reason": "The derivative of exp(2x) is 2exp(2x), largest on [0,1] at x=1, giving Lipschitz constant 2e^2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(subst(diff(exp(2*x), x), x = 1), digits: 16)",
+    "approx": 14.7781121978613,
+    "atol": 1e-14,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "supremum_sequence_one_minus_reciprocal_partial",
+    "source": "https://live.ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec242.pdf",
+    "reference": "MIT 18.100A Lecture 24, supremum in uniform convergence",
+    "reason": "The increasing sequence 1-1/n has supremum 1; at n=20 the term is 19/20.",
+    "expr": "1-1/20",
+    "exact": "19/20"
+  },
+  {
+    "id": "supremum_quadratic_on_unit_interval",
+    "source": "https://live.ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec242.pdf",
+    "reference": "MIT 18.100A Lecture 24, supremum norm",
+    "reason": "x(1-x) has derivative 1-2x, zero at x=1/2, where the value 1/4 is the supremum on [0,1].",
+    "expr": "subst(x*(1-x), x = 1/2)",
+    "exact": "1/4",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "infimum_x_plus_reciprocal_positive",
+    "source": "https://live.ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec242.pdf",
+    "reference": "MIT 18.100A Lecture 24, supremum and infimum",
+    "reason": "For x>0, x+1/x >= 2 by AM-GM with equality at x=1, so the infimum is 2.",
+    "expr": "subst(x+1/x, x = 1)",
+    "exact": "2",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "supremum_sine_quarter_turn",
+    "source": "https://live.ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec242.pdf",
+    "reference": "MIT 18.100A Lecture 24, supremum norm",
+    "reason": "sin x attains its supremum 1 at x=pi/2.",
+    "expr": "sin(pi/2)",
+    "exact": "1"
+  }
+]

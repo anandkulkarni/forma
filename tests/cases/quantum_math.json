@@ -1,0 +1,308 @@
+[
+  {
+    "id": "qubit_probability_zero_three_five",
+    "source": "https://ocw.mit.edu/courses/6-845-quantum-complexity-theory-fall-2010/da078dd8c8d77f305be123cf5425ac23_MIT6_845F10_lec02.pdf",
+    "reference": "MIT 6.845 Lecture 2 (normalized states, measurement probabilities, unitary evolution)",
+    "reason": "For amplitudes 3/5 and 4/5, the zero outcome probability is |3/5|^2=9/25.",
+    "expr": "abs(3/5)^2",
+    "exact": "9/25"
+  },
+  {
+    "id": "qubit_probability_one_three_five",
+    "source": "https://ocw.mit.edu/courses/6-845-quantum-complexity-theory-fall-2010/da078dd8c8d77f305be123cf5425ac23_MIT6_845F10_lec02.pdf",
+    "reference": "MIT 6.845 Lecture 2 (normalized states, measurement probabilities, unitary evolution)",
+    "reason": "For amplitudes 3/5 and 4/5, the one outcome probability is |4/5|^2=16/25.",
+    "expr": "abs(4/5)^2",
+    "exact": "16/25"
+  },
+  {
+    "id": "qubit_normalization_three_four_five",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/fb8b6e60579e7a4e1584e44e597c7c05_MIT22_51F12_Ch4.pdf",
+    "reference": "MIT 22.51 Ch. 4, Sec. 4.1 (two-level systems and Pauli operators)",
+    "reason": "Normalization requires |alpha|^2+|beta|^2=1; (3/5)^2+(4/5)^2=9/25+16/25=1.",
+    "expr": "(3/5)^2+(4/5)^2",
+    "exact": "1"
+  },
+  {
+    "id": "bloch_probability_zero_theta_pi_third",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/fb8b6e60579e7a4e1584e44e597c7c05_MIT22_51F12_Ch4.pdf",
+    "reference": "MIT 22.51 Ch. 4, Sec. 4.1 (two-level systems and Pauli operators)",
+    "reason": "With Bloch angle pi/3, P(0)=cos^2(theta/2)=cos^2(pi/6)=3/4.",
+    "expr": "simplify(cos(pi/6)^2)",
+    "exact": "3/4"
+  },
+  {
+    "id": "bloch_probability_one_theta_pi_third",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/fb8b6e60579e7a4e1584e44e597c7c05_MIT22_51F12_Ch4.pdf",
+    "reference": "MIT 22.51 Ch. 4, Sec. 4.1 (two-level systems and Pauli operators)",
+    "reason": "With Bloch angle pi/3, P(1)=sin^2(theta/2)=sin^2(pi/6)=1/4.",
+    "expr": "simplify(sin(pi/6)^2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "pauli_x_flip_probability_one",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/fb8b6e60579e7a4e1584e44e597c7c05_MIT22_51F12_Ch4.pdf",
+    "reference": "MIT 22.51 Ch. 4, Sec. 4.1 (two-level systems and Pauli operators)",
+    "reason": "Pauli X swaps basis amplitudes, so X|0> has one-amplitude 1 and probability 1.",
+    "expr": "abs(([[0,1],[1,0]]*[1,0])[2])^2",
+    "exact": "1"
+  },
+  {
+    "id": "pauli_x_superposition_probability_zero",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/fb8b6e60579e7a4e1584e44e597c7c05_MIT22_51F12_Ch4.pdf",
+    "reference": "MIT 22.51 Ch. 4, Sec. 4.1 (two-level systems and Pauli operators)",
+    "reason": "X swaps 3/5 and 4/5, making the zero amplitude 4/5 and its probability 16/25.",
+    "expr": "abs(([[0,1],[1,0]]*[3/5,4/5])[1])^2",
+    "exact": "16/25"
+  },
+  {
+    "id": "pauli_z_phase_probability_one",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/fb8b6e60579e7a4e1584e44e597c7c05_MIT22_51F12_Ch4.pdf",
+    "reference": "MIT 22.51 Ch. 4, Sec. 4.1 (two-level systems and Pauli operators)",
+    "reason": "Z changes 4/5 to -4/5; the squared modulus remains 16/25.",
+    "expr": "abs(([[1,0],[0,-1]]*[3/5,4/5])[2])^2",
+    "exact": "16/25"
+  },
+  {
+    "id": "pauli_z_amplitude_ratio_real",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/fb8b6e60579e7a4e1584e44e597c7c05_MIT22_51F12_Ch4.pdf",
+    "reference": "MIT 22.51 Ch. 4, Sec. 4.1 (two-level systems and Pauli operators)",
+    "reason": "After Z, the amplitude ratio is (-4/5)/(3/5)=-4/3, whose real part is -4/3.",
+    "expr": "real(([[1,0],[0,-1]]*[3/5,4/5])[2]/([[1,0],[0,-1]]*[3/5,4/5])[1])",
+    "exact": "-4/3"
+  },
+  {
+    "id": "pauli_y_zero_imag_amplitude",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/fb8b6e60579e7a4e1584e44e597c7c05_MIT22_51F12_Ch4.pdf",
+    "reference": "MIT 22.51 Ch. 4, Sec. 4.1 (two-level systems and Pauli operators)",
+    "reason": "Y|0>=i|1>, so the imaginary part of the second amplitude is 1.",
+    "expr": "imag(([[0,-im],[im,0]]*[1,0])[2])",
+    "exact": "1"
+  },
+  {
+    "id": "pauli_y_one_imag_amplitude",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/fb8b6e60579e7a4e1584e44e597c7c05_MIT22_51F12_Ch4.pdf",
+    "reference": "MIT 22.51 Ch. 4, Sec. 4.1 (two-level systems and Pauli operators)",
+    "reason": "Y|1>=-i|0>, so the imaginary part of the first amplitude is -1.",
+    "expr": "imag(([[0,-im],[im,0]]*[0,1])[1])",
+    "exact": "-1"
+  },
+  {
+    "id": "hadamard_zero_probability_one",
+    "source": "https://ocw.mit.edu/courses/6-845-quantum-complexity-theory-fall-2010/da078dd8c8d77f305be123cf5425ac23_MIT6_845F10_lec02.pdf",
+    "reference": "MIT 6.845 Lecture 2 (normalized states, measurement probabilities, unitary evolution)",
+    "reason": "H|0> has one-amplitude 1/sqrt(2), whose squared modulus is 1/2.",
+    "expr": "simplify(abs(([[1/sqrt(2),1/sqrt(2)],[1/sqrt(2),-1/sqrt(2)]]*[1,0])[2])^2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "hadamard_one_probability_zero",
+    "source": "https://ocw.mit.edu/courses/6-845-quantum-complexity-theory-fall-2010/da078dd8c8d77f305be123cf5425ac23_MIT6_845F10_lec02.pdf",
+    "reference": "MIT 6.845 Lecture 2 (normalized states, measurement probabilities, unitary evolution)",
+    "reason": "H|1> has zero-amplitude 1/sqrt(2), whose squared modulus is 1/2.",
+    "expr": "simplify(abs(([[1/sqrt(2),1/sqrt(2)],[1/sqrt(2),-1/sqrt(2)]]*[0,1])[1])^2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "hadamard_twice_probability_zero",
+    "source": "https://ocw.mit.edu/courses/6-845-quantum-complexity-theory-fall-2010/da078dd8c8d77f305be123cf5425ac23_MIT6_845F10_lec02.pdf",
+    "reference": "MIT 6.845 Lecture 2 (normalized states, measurement probabilities, unitary evolution)",
+    "reason": "H is its own inverse, so H(H|0>)=|0> and the zero probability is 1.",
+    "expr": "simplify(abs(([[1/sqrt(2),1/sqrt(2)],[1/sqrt(2),-1/sqrt(2)]]*[[1/sqrt(2),1/sqrt(2)],[1/sqrt(2),-1/sqrt(2)]]*[1,0])[1])^2)",
+    "exact": "1"
+  },
+  {
+    "id": "hadamard_phase_interference_probability_one",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/fb8b6e60579e7a4e1584e44e597c7c05_MIT22_51F12_Ch4.pdf",
+    "reference": "MIT 22.51 Ch. 4, Sec. 4.1 (two-level systems and Pauli operators)",
+    "reason": "HZH=X, so starting from |0> gives |1> and one-probability 1.",
+    "expr": "simplify(abs(([[1/sqrt(2),1/sqrt(2)],[1/sqrt(2),-1/sqrt(2)]]*[[1,0],[0,-1]]*[[1/sqrt(2),1/sqrt(2)],[1/sqrt(2),-1/sqrt(2)]]*[1,0])[2])^2)",
+    "exact": "1"
+  },
+  {
+    "id": "phase_gate_s_probability_one",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/fb8b6e60579e7a4e1584e44e597c7c05_MIT22_51F12_Ch4.pdf",
+    "reference": "MIT 22.51 Ch. 4, Sec. 4.1 (two-level systems and Pauli operators)",
+    "reason": "S multiplies the one-amplitude by i, leaving |4i/5|^2=16/25.",
+    "expr": "abs(([[1,0],[0,im]]*[3/5,4/5])[2])^2",
+    "exact": "16/25"
+  },
+  {
+    "id": "phase_gate_s_imag_amplitude",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/fb8b6e60579e7a4e1584e44e597c7c05_MIT22_51F12_Ch4.pdf",
+    "reference": "MIT 22.51 Ch. 4, Sec. 4.1 (two-level systems and Pauli operators)",
+    "reason": "S sends 4/5 to 4i/5, whose imaginary part is 4/5.",
+    "expr": "imag(([[1,0],[0,im]]*[3/5,4/5])[2])",
+    "exact": "4/5"
+  },
+  {
+    "id": "phase_gate_t_plus_real_amplitude",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/fb8b6e60579e7a4e1584e44e597c7c05_MIT22_51F12_Ch4.pdf",
+    "reference": "MIT 22.51 Ch. 4, Sec. 4.1 (two-level systems and Pauli operators)",
+    "reason": "T on |+> gives one-amplitude exp(i pi/4)/sqrt(2); its real part is cos(pi/4)/sqrt(2)=1/2.",
+    "expr": "simplify(real(exp(im*pi/4)/sqrt(2)))",
+    "exact": "1/2"
+  },
+  {
+    "id": "cnot_bell_probability_eleven",
+    "source": "https://ocw.mit.edu/courses/18-435j-quantum-computation-fall-2003/4f97e39d2509d075121823e6b999455c_qc_lec12.pdf",
+    "reference": "MIT 18.435 Lecture 12, Sec. 1.1 (Bell basis)",
+    "reason": "CNOT maps (|00>+|10>)/sqrt(2) to (|00>+|11>)/sqrt(2), so P(11)=1/2.",
+    "expr": "simplify(abs(([[1,0,0,0],[0,1,0,0],[0,0,0,1],[0,0,1,0]]*[1/sqrt(2),0,1/sqrt(2),0])[4])^2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "bell_phi_plus_probability_zero_zero",
+    "source": "https://ocw.mit.edu/courses/18-435j-quantum-computation-fall-2003/4f97e39d2509d075121823e6b999455c_qc_lec12.pdf",
+    "reference": "MIT 18.435 Lecture 12, Sec. 1.1 (Bell basis)",
+    "reason": "Phi-plus has 00 amplitude 1/sqrt(2), hence probability 1/2.",
+    "expr": "simplify(abs(1/sqrt(2))^2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "bell_phi_plus_probability_zero_one",
+    "source": "https://ocw.mit.edu/courses/18-435j-quantum-computation-fall-2003/4f97e39d2509d075121823e6b999455c_qc_lec12.pdf",
+    "reference": "MIT 18.435 Lecture 12, Sec. 1.1 (Bell basis)",
+    "reason": "Phi-plus has no 01 component, so its probability is 0.",
+    "expr": "abs(0)^2",
+    "exact": "0"
+  },
+  {
+    "id": "bell_phi_minus_probability_one_one",
+    "source": "https://ocw.mit.edu/courses/18-435j-quantum-computation-fall-2003/4f97e39d2509d075121823e6b999455c_qc_lec12.pdf",
+    "reference": "MIT 18.435 Lecture 12, Sec. 1.1 (Bell basis)",
+    "reason": "Phi-minus has 11 amplitude -1/sqrt(2), whose squared modulus is 1/2.",
+    "expr": "simplify(abs(-1/sqrt(2))^2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "bell_phi_states_inner_product_real",
+    "source": "https://ocw.mit.edu/courses/18-435j-quantum-computation-fall-2003/4f97e39d2509d075121823e6b999455c_qc_lec12.pdf",
+    "reference": "MIT 18.435 Lecture 12, Sec. 1.1 (Bell basis)",
+    "reason": "The phi-plus/phi-minus inner product is 1/2-1/2=0, showing orthogonality.",
+    "expr": "simplify((1/sqrt(2))*(1/sqrt(2))+(1/sqrt(2))*(-1/sqrt(2)))",
+    "exact": "0"
+  },
+  {
+    "id": "bell_marginal_first_qubit_zero",
+    "source": "https://ocw.mit.edu/courses/18-435j-quantum-computation-fall-2003/4f97e39d2509d075121823e6b999455c_qc_lec12.pdf",
+    "reference": "MIT 18.435 Lecture 12, Sec. 1.1 (Bell basis)",
+    "reason": "For phi-plus, P(first=0)=P(00)+P(01)=1/2+0=1/2.",
+    "expr": "simplify(abs(1/sqrt(2))^2+abs(0)^2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "pauli_z_expectation_three_four_five",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/00e219fe9b8a81b64613f1428e87cb00_MIT22_51F12_Ch7.pdf",
+    "reference": "MIT 22.51 Ch. 7, Sec. 7.1 (expectation values)",
+    "reason": "For real amplitudes 3/5,4/5, <Z>=|alpha|^2-|beta|^2=9/25-16/25=-7/25.",
+    "expr": "(3/5)^2-(4/5)^2",
+    "exact": "-7/25"
+  },
+  {
+    "id": "pauli_x_expectation_three_four_five",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/00e219fe9b8a81b64613f1428e87cb00_MIT22_51F12_Ch7.pdf",
+    "reference": "MIT 22.51 Ch. 7, Sec. 7.1 (expectation values)",
+    "reason": "For a real state, <X>=2 alpha beta=2(3/5)(4/5)=24/25.",
+    "expr": "2*(3/5)*(4/5)",
+    "exact": "24/25"
+  },
+  {
+    "id": "pauli_y_expectation_plus_i_state",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/00e219fe9b8a81b64613f1428e87cb00_MIT22_51F12_Ch7.pdf",
+    "reference": "MIT 22.51 Ch. 7, Sec. 7.1 (expectation values)",
+    "reason": "For (|0>+i|1>)/sqrt(2), <Y>=-i alpha*beta+i beta*alpha=1/2+1/2=1.",
+    "expr": "simplify(real(-im*(1/sqrt(2))*(im/sqrt(2))+im*(-im/sqrt(2))*(1/sqrt(2))))",
+    "exact": "1"
+  },
+  {
+    "id": "pauli_x_expectation_plus_state",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/00e219fe9b8a81b64613f1428e87cb00_MIT22_51F12_Ch7.pdf",
+    "reference": "MIT 22.51 Ch. 7, Sec. 7.1 (expectation values)",
+    "reason": "|+> is the +1 eigenstate of X, and 2(1/sqrt(2))(1/sqrt(2))=1.",
+    "expr": "simplify(2*(1/sqrt(2))*(1/sqrt(2)))",
+    "exact": "1"
+  },
+  {
+    "id": "pauli_z_expectation_plus_state",
+    "source": "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/00e219fe9b8a81b64613f1428e87cb00_MIT22_51F12_Ch7.pdf",
+    "reference": "MIT 22.51 Ch. 7, Sec. 7.1 (expectation values)",
+    "reason": "|+> has equal zero and one probabilities, so <Z>=1/2-1/2=0.",
+    "expr": "simplify((1/sqrt(2))^2-(1/sqrt(2))^2)",
+    "exact": "0"
+  },
+  {
+    "id": "harmonic_oscillator_ground_energy_units",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 7.5 (quantum harmonic oscillator, E_n=(n+1/2)hbar omega)",
+    "reason": "In units with hbar omega=2, E_0=(0+1/2)*2=1.",
+    "expr": "(0+1/2)*2",
+    "exact": "1"
+  },
+  {
+    "id": "harmonic_oscillator_third_energy_units",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 7.5 (quantum harmonic oscillator, E_n=(n+1/2)hbar omega)",
+    "reason": "In units with hbar omega=2, E_3=(3+1/2)*2=7.",
+    "expr": "(3+1/2)*2",
+    "exact": "7"
+  },
+  {
+    "id": "harmonic_oscillator_level_spacing_units",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 7.5 (quantum harmonic oscillator, E_n=(n+1/2)hbar omega)",
+    "reason": "Adjacent levels differ by hbar omega; with hbar omega=3, E_4-E_3=3.",
+    "expr": "((4+1/2)-(3+1/2))*3",
+    "exact": "3"
+  },
+  {
+    "id": "harmonic_oscillator_transition_energy_units",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 7.5 (quantum harmonic oscillator, E_n=(n+1/2)hbar omega)",
+    "reason": "With hbar omega=5/2, E_2-E_0=2*(5/2)=5.",
+    "expr": "((2+1/2)-(0+1/2))*(5/2)",
+    "exact": "5"
+  },
+  {
+    "id": "particle_box_ground_energy_units",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 7.4, Eqs. 7.41-7.45 (particle in a box)",
+    "reason": "E_1=pi^2 hbar^2/(2mL^2); choosing hbar=m=1 and L=pi gives pi^2/(2pi^2)=1/2.",
+    "expr": "simplify(pi^2/(2*pi^2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "particle_box_second_to_ground_energy_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 7.4, Eqs. 7.41-7.45 (particle in a box)",
+    "reason": "Since E_n=n^2 E_1, E_2/E_1=2^2/1^2=4.",
+    "expr": "2^2/1^2",
+    "exact": "4"
+  },
+  {
+    "id": "particle_box_ground_left_half_probability",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 7.4, Eqs. 7.41-7.45 (particle in a box)",
+    "reason": "For L=1, integral_0^(1/2) 2 sin^2(pi x) dx=1/2 by symmetry/normalization.",
+    "setup": "symbol x: Real",
+    "expr": "integrate((sqrt(2)*sin(pi*x))^2,x,0,1/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "particle_box_ground_center_density",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 7.4, Eqs. 7.41-7.45 (particle in a box)",
+    "reason": "For L=1, ground-state density at x=1/2 is 2 sin^2(pi/2)=2.",
+    "expr": "simplify(2*sin(pi/2)^2)",
+    "exact": "2"
+  },
+  {
+    "id": "tunneling_thick_barrier_probability_approx",
+    "source": "https://openstax.org/books/college-physics-2e/pages/31-7-tunneling",
+    "reference": "OpenStax College Physics 2e, Sec. 31.7 (tunneling; exponential barrier attenuation)",
+    "reason": "In the thick-barrier estimate T approximately exp(-2 kappa a); for kappa a=2 this is exp(-4)=0.018315638888734, rounded to 15 decimals so atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-4), digits: 16)",
+    "approx": 0.018315638888734,
+    "atol": 1e-14
+  }
+]

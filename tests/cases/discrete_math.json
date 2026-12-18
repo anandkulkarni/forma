@@ -1,0 +1,298 @@
+[
+  {
+    "id": "inclusion_exclusion_two_sets_union",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Union size adds both sets and subtracts the overlap counted twice: 40+35-12=63.",
+    "expr": "40+35-12",
+    "exact": "63"
+  },
+  {
+    "id": "inclusion_exclusion_three_sets_union",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Add singles, subtract pairwise overlaps, add back triple: 20+18+15-7-6-5+2=37.",
+    "expr": "20+18+15-7-6-5+2",
+    "exact": "37"
+  },
+  {
+    "id": "arrangements_with_repetition_six_symbols",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Each of four positions has six choices with repetition, giving 6^4=1296 strings.",
+    "expr": "6^4",
+    "exact": "1296"
+  },
+  {
+    "id": "arrangements_repeated_letters_banana",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Six letters with A repeated three times and N twice: 6!/(3!2!)=60.",
+    "expr": "product(i in 1..6,i)/(product(i in 1..3,i)*product(i in 1..2,i))",
+    "exact": "60"
+  },
+  {
+    "id": "stars_bars_ten_balls_four_boxes",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Ten identical balls in four boxes is C(10+4-1,3)=C(13,3)=286.",
+    "expr": "product(i in 11..13,i)/product(i in 1..3,i)",
+    "exact": "286"
+  },
+  {
+    "id": "positive_solutions_three_variables",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Positive solutions of x+y+z=12: substitute shifted variables to get C(11,2)=55.",
+    "expr": "11*10/2",
+    "exact": "55"
+  },
+  {
+    "id": "combinations_with_repetition_five_types",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Choosing eight items from five types with repetition is C(8+5-1,4)=C(12,4)=495.",
+    "expr": "product(i in 9..12,i)/product(i in 1..4,i)",
+    "exact": "495"
+  },
+  {
+    "id": "pigeonhole_minimum_maximum_load",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Fifty items in seven boxes force some box to hold at least ceil(50/7)=8.",
+    "expr": "ceil(50/7)",
+    "exact": "8"
+  },
+  {
+    "id": "pigeonhole_fourteen_items_thirteen_boxes",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Fourteen items in thirteen boxes force a box with at least ceil(14/13)=2 items.",
+    "expr": "ceil(14/13)",
+    "exact": "2"
+  },
+  {
+    "id": "lattice_paths_six_right_four_up",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Monotone paths with six right and four up steps choose positions of up steps: C(10,4)=210.",
+    "expr": "product(i in 7..10,i)/product(i in 1..4,i)",
+    "exact": "210"
+  },
+  {
+    "id": "pascal_identity_nine_choose_four",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Pascal identity C(9,4)=C(8,3)+C(8,4)=56+70, so the difference is zero.",
+    "expr": "product(i in 6..9,i)/product(i in 1..4,i)-(product(i in 6..8,i)/product(i in 1..3,i)+product(i in 5..8,i)/product(i in 1..4,i))",
+    "exact": "0"
+  },
+  {
+    "id": "subsets_of_eight_element_set",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Each of eight elements is in or out, giving 2^8=256 subsets.",
+    "expr": "2^8",
+    "exact": "256"
+  },
+  {
+    "id": "nonempty_subsets_ten_elements",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "All 2^10 subsets minus the empty set gives 1023.",
+    "expr": "2^10-1",
+    "exact": "1023"
+  },
+  {
+    "id": "functions_three_to_five_elements",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Each of three domain elements chooses among five images: 5^3=125 functions.",
+    "expr": "5^3",
+    "exact": "125"
+  },
+  {
+    "id": "injective_functions_three_to_seven",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Injective images are chosen without repetition: 7*6*5=210.",
+    "expr": "7*6*5",
+    "exact": "210"
+  },
+  {
+    "id": "surjective_functions_four_to_three",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Inclusion-exclusion: 3^4-3*2^4+3*1^4=81-48+3=36 surjections.",
+    "expr": "3^4-3*2^4+3",
+    "exact": "36"
+  },
+  {
+    "id": "diagonals_of_octagon",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Each of eight vertices sends diagonals to five nonadjacent vertices, double counted: 8*5/2=20.",
+    "expr": "8*5/2",
+    "exact": "20"
+  },
+  {
+    "id": "complete_graph_edges_nine_vertices",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 11-13, Graphs and Trees (Sections 12.1-12.11)",
+    "reason": "Complete graph edges are unordered vertex pairs: C(9,2)=36.",
+    "expr": "9*8/2",
+    "exact": "36"
+  },
+  {
+    "id": "handshaking_lemma_edge_count",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 11-13, Graphs and Trees (Sections 12.1-12.11)",
+    "reason": "Degree sum 3+3+2+2+2+2=14 counts each edge twice, so there are 7 edges.",
+    "expr": "(3+3+2+2+2+2)/2",
+    "exact": "7"
+  },
+  {
+    "id": "tree_edges_fifteen_vertices",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 11-13, Graphs and Trees (Sections 12.1-12.11)",
+    "reason": "A tree on fifteen vertices has one fewer edge than vertices: 14.",
+    "expr": "15-1",
+    "exact": "14"
+  },
+  {
+    "id": "forest_edges_twenty_vertices_four_components",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 11-13, Graphs and Trees (Sections 12.1-12.11)",
+    "reason": "A forest with twenty vertices and four tree components has 20-4=16 edges.",
+    "expr": "20-4",
+    "exact": "16"
+  },
+  {
+    "id": "euler_formula_face_count",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 11-13, Graphs and Trees (Sections 12.1-12.11)",
+    "reason": "Euler formula V-E+F=2 with V=12 and E=20 gives F=2-12+20=10.",
+    "expr": "2-12+20",
+    "exact": "10"
+  },
+  {
+    "id": "euler_formula_edge_count",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 11-13, Graphs and Trees (Sections 12.1-12.11)",
+    "reason": "Euler formula with V=10 and F=8 gives E=V+F-2=16.",
+    "expr": "10+8-2",
+    "exact": "16"
+  },
+  {
+    "id": "complete_bipartite_edges_four_seven",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 11-13, Graphs and Trees (Sections 12.1-12.11)",
+    "reason": "Every vertex in the part of four joins all seven in the other part: 4*7=28 edges.",
+    "expr": "4*7",
+    "exact": "28"
+  },
+  {
+    "id": "tree_colorings_six_vertices_four_colors",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 11-13, Graphs and Trees (Sections 12.1-12.11)",
+    "reason": "Color the root four ways and each other tree vertex three ways avoiding its parent: 4*3^5=972.",
+    "expr": "4*3^5",
+    "exact": "972"
+  },
+  {
+    "id": "complete_graph_colorings_five_colors",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 11-13, Graphs and Trees (Sections 12.1-12.11)",
+    "reason": "K4 with five colors: successive vertices have 5,4,3,2 choices, product 120.",
+    "expr": "5*4*3*2",
+    "exact": "120"
+  },
+  {
+    "id": "odd_degree_vertices_count_example",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 11-13, Graphs and Trees (Sections 12.1-12.11)",
+    "reason": "Degrees 3,3,2,2 contain exactly two odd degrees, as the handshaking lemma requires an even count.",
+    "expr": "sum(i in 1..4, if [3,3,2,2][i]-2*floor([3,3,2,2][i]/2)=1 then 1 else 0)",
+    "exact": "2"
+  },
+  {
+    "id": "linear_recurrence_closed_form_value",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 07, Recurrences (Sections 22.1-22.5)",
+    "reason": "For a(n)=2a(n-1)+3 with a(0)=1, closed form is 4*2^n-3; at n=5 this is 125.",
+    "expr": "4*2^5-3",
+    "exact": "125"
+  },
+  {
+    "id": "tribonacci_sixth_term_sum",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 07, Recurrences (Sections 22.1-22.5)",
+    "reason": "Tribonacci terms 1,1,2,4,7,13 each sum the previous three; the sixth term shown is 13 and the six-term total is 28.",
+    "expr": "1+1+2+4+7+13",
+    "exact": "28"
+  },
+  {
+    "id": "generating_function_binomial_coefficient",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Coefficient of x^4 in (1+x)^9 is C(9,4)=126.",
+    "expr": "product(i in 6..9,i)/product(i in 1..4,i)",
+    "exact": "126"
+  },
+  {
+    "id": "generating_function_trinomial_coefficient",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Coefficient of x^2 in (1+x+x^2)^3: choose two linear factors (3 ways) or one quadratic factor (3 ways), total 6.",
+    "expr": "3+3",
+    "exact": "6"
+  },
+  {
+    "id": "catalan_number_five",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Catalan C5=C(10,5)/6=252/6=42.",
+    "expr": "product(i in 6..10,i)/product(i in 1..5,i)/6",
+    "exact": "42"
+  },
+  {
+    "id": "catalan_number_six",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Catalan C6=C(12,6)/7=924/7=132.",
+    "expr": "product(i in 7..12,i)/product(i in 1..6,i)/7",
+    "exact": "132"
+  },
+  {
+    "id": "recurrence_characteristic_roots_value",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 07, Recurrences (Sections 22.1-22.5)",
+    "reason": "Roots 3 and 2 give a(n)=3^n+2^n for matching initial data; at n=4, 81+16=97.",
+    "expr": "3^4+2^4",
+    "exact": "97"
+  },
+  {
+    "id": "subsets_containing_fixed_element",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 16-17, Counting Techniques (Sections 15.1-15.10)",
+    "reason": "Fix one of eight elements inside the subset; the other seven are free, giving 2^7=128 subsets.",
+    "expr": "2^7",
+    "exact": "128"
+  },
+  {
+    "id": "logic_implication_true_to_false",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 01, Predicates and Sets (Sections 1.0-1.7)",
+    "reason": "Implication with true antecedent and false consequent is false; written as not-p or q it evaluates false.",
+    "expr": "(not (2<3)) or (3<2)",
+    "boolean": false
+  },
+  {
+    "id": "logic_de_morgan_conjunction",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT OCW 6.1200J Lecture 01, Predicates and Sets (Sections 1.0-1.7)",
+    "reason": "De Morgan: negating a conjunction whose second part is false gives true, matching the disjunction of negations.",
+    "expr": "not ((1<2) and (4<3))",
+    "boolean": true
+  }
+]

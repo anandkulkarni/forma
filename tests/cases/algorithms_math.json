@@ -1,0 +1,311 @@
+[
+  {
+    "id": "mergesort_work_sixteen",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 3, merge sort recurrence",
+    "reason": "T(n)=2T(n/2)+n with T(1)=0 unrolls to n log2(n); at n=16 this is 16*4=64.",
+    "expr": "simplify(16*(log(16)/log(2)))",
+    "exact": "64"
+  },
+  {
+    "id": "binary_search_depth_1024",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 1, recurrences",
+    "reason": "Each comparison halves the interval; log2(1024)=10 halvings reach one element.",
+    "expr": "ceil(log(1024)/log(2))",
+    "exact": "10"
+  },
+  {
+    "id": "master_case_one_exponent",
+    "source": "https://ocw.mit.edu/courses/6-895-theory-of-parallel-systems-sma-5509-fall-2003/08fd01c65bec5dd4805a5088973f6e20_lecture2.pdf",
+    "reference": "MIT 6.895 Lecture 2, Master Theorem case 1",
+    "reason": "For T(n)=4T(n/2)+n the watershed exponent is log2(4)=2, so case 1 gives Theta(n^2).",
+    "expr": "simplify(log(4)/log(2))",
+    "exact": "2"
+  },
+  {
+    "id": "strassen_exponent_value",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 11, Karatsuba and divide and conquer",
+    "reason": "Strassen uses 7 half-size multiplications, so the exponent is log2(7), rounded to 15 decimals.",
+    "expr": "numeric(log(7)/log(2), digits: 16)",
+    "approx": 2.807354922057604,
+    "atol": 1e-14
+  },
+  {
+    "id": "karatsuba_exponent_value",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 11, Karatsuba multiplication",
+    "reason": "Karatsuba uses 3 half-size multiplications, giving exponent log2(3), rounded to 15 decimals.",
+    "expr": "numeric(log(3)/log(2), digits: 16)",
+    "approx": 1.584962500721156,
+    "atol": 1e-14
+  },
+  {
+    "id": "master_case_two_work_eight",
+    "source": "https://ocw.mit.edu/courses/6-895-theory-of-parallel-systems-sma-5509-fall-2003/08fd01c65bec5dd4805a5088973f6e20_lecture2.pdf",
+    "reference": "MIT 6.895 Lecture 2, Master Theorem case 2",
+    "reason": "T(n)=4T(n/2)+n^2 is master case 2, Theta(n^2 log n); the model value at n=8 is 64*3=192.",
+    "expr": "simplify(8^2*(log(8)/log(2)))",
+    "exact": "192"
+  },
+  {
+    "id": "recursion_tree_leaves_ternary",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 3, recursion trees",
+    "reason": "A ternary recursion of depth 5 has 3^5 leaves, as in T(n)=3T(n/3) at n=243.",
+    "expr": "3^5",
+    "exact": "243"
+  },
+  {
+    "id": "full_binary_tree_nodes_depth_four",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 3, recursion trees",
+    "reason": "Levels 0 through 4 hold 1+2+4+8+16=31 nodes.",
+    "expr": "sum(i in 0..4, 2^i)",
+    "exact": "31"
+  },
+  {
+    "id": "insertion_sort_worst_ten",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 3, insertion sort",
+    "reason": "Reverse-sorted insertion sort compares the i-th key against all i previous keys; the sum 1+...+9 is 45.",
+    "expr": "sum(i in 1..9, i)",
+    "exact": "45"
+  },
+  {
+    "id": "insertion_sort_best_twelve",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 3, insertion sort",
+    "reason": "On sorted input each of the 11 inserted keys needs one comparison.",
+    "expr": "12-1",
+    "exact": "11"
+  },
+  {
+    "id": "selection_sort_comparisons_twelve",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 3, sorting",
+    "reason": "Selection sort scans 11+10+...+1 pairs, which is 12*11/2=66 comparisons.",
+    "expr": "12*11/2",
+    "exact": "66"
+  },
+  {
+    "id": "mergesort_worst_comparisons_eight",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 3, merge sort",
+    "reason": "Worst-case merge comparisons satisfy n log2(n)-n+1; at n=8 this is 24-8+1=17.",
+    "expr": "simplify(8*(log(8)/log(2))-8+1)",
+    "exact": "17"
+  },
+  {
+    "id": "heap_height_hundred",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 4, heaps",
+    "reason": "A binary heap of 100 nodes has height floor(log2(100))=6 edges.",
+    "expr": "floor(log(100)/log(2))",
+    "exact": "6"
+  },
+  {
+    "id": "quicksort_expected_comparisons_ten",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 7, sorting lower bounds and quicksort analysis",
+    "reason": "Expected quicksort comparisons are 2(n+1)H_n-4n; at n=10 with H_10 the harmonic sum, rounded to 15 decimals.",
+    "expr": "numeric(2*11*sum(i in 1..10, 1/i)-40, digits: 16)",
+    "approx": 24.43730158730159,
+    "atol": 1e-14
+  },
+  {
+    "id": "hash_load_factor_three_quarters",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 8, hashing with chaining",
+    "reason": "Load factor alpha=n/m=75/100=3/4.",
+    "expr": "75/100",
+    "exact": "3/4"
+  },
+  {
+    "id": "hash_expected_chain_length",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 8, simple uniform hashing",
+    "reason": "Under simple uniform hashing the expected chain length is alpha=60/40=3/2.",
+    "expr": "60/40",
+    "exact": "3/2"
+  },
+  {
+    "id": "open_addressing_unsuccessful_probes",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 10, open addressing",
+    "reason": "At load 1/2 the expected unsuccessful probe count 1/(1-alpha) equals 2.",
+    "expr": "1/(1-1/2)",
+    "exact": "2"
+  },
+  {
+    "id": "open_addressing_successful_probes",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 10, open addressing",
+    "reason": "At load 1/2 successful search averages (1/alpha)ln(1/(1-alpha))=2 ln 2 probes, rounded to 15 decimals.",
+    "expr": "numeric(2*log(2), digits: 16)",
+    "approx": 1.386294361119891,
+    "atol": 1e-14
+  },
+  {
+    "id": "birthday_collision_pair_ratio",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 8, hashing",
+    "reason": "There are C(23,2)=253 pairs; dividing by 365 days gives the first-order collision estimate 253/365.",
+    "expr": "(23*22/2)/365",
+    "exact": "253/365"
+  },
+  {
+    "id": "table_doubling_copy_total",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 9, table doubling",
+    "reason": "Doubling copies 1+2+...+64=127 elements in total before reaching capacity 128.",
+    "expr": "sum(i in 0..6, 2^i)",
+    "exact": "127"
+  },
+  {
+    "id": "adjacency_matrix_entries_twelve",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 13, graph representations",
+    "reason": "A 12-vertex adjacency matrix stores 12^2=144 entries.",
+    "expr": "12^2",
+    "exact": "144"
+  },
+  {
+    "id": "adjacency_list_storage_model",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 13, graph representations",
+    "reason": "Undirected adjacency lists store 20 vertex heads plus both directions of 35 edges: 20+70=90.",
+    "expr": "20+2*35",
+    "exact": "90"
+  },
+  {
+    "id": "bfs_edge_examinations_undirected",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 13, breadth-first search",
+    "reason": "BFS scans each undirected edge from both endpoints, so 35 edges give 70 examinations.",
+    "expr": "2*35",
+    "exact": "70"
+  },
+  {
+    "id": "dfs_back_edges_count",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 14, depth-first search",
+    "reason": "A DFS tree on 15 vertices has 14 tree edges; of 40 edges the remaining 26 are non-tree edges.",
+    "expr": "40-(15-1)",
+    "exact": "26"
+  },
+  {
+    "id": "fibonacci_dp_table_entries",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 19, dynamic programming",
+    "reason": "Bottom-up Fibonacci stores F(0) through F(30), which is 31 entries.",
+    "expr": "30+1",
+    "exact": "31"
+  },
+  {
+    "id": "coin_change_table_cells",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 19, dynamic programming",
+    "reason": "A coin DP with 6 coin types and amounts 0..50 has 7*51=357 cells.",
+    "expr": "(6+1)*(50+1)",
+    "exact": "357"
+  },
+  {
+    "id": "knapsack_table_cells",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 21, knapsack",
+    "reason": "A 0/1 knapsack table for 12 items and capacity 100 has 13*101=1313 cells.",
+    "expr": "(12+1)*(100+1)",
+    "exact": "1313"
+  },
+  {
+    "id": "edit_distance_table_cells",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 21, edit distance",
+    "reason": "Edit distance between lengths 8 and 11 fills a 9 by 12 table, 108 cells.",
+    "expr": "(8+1)*(11+1)",
+    "exact": "108"
+  },
+  {
+    "id": "matrix_chain_parenthesizations",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 21, parenthesization",
+    "reason": "Parenthesizations of 6 matrices are counted by the Catalan number C5=42.",
+    "expr": "product(i in 1..5, (5+i))/product(i in 1..5, i)/6",
+    "exact": "42"
+  },
+  {
+    "id": "floyd_warshall_relaxations",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 19, shortest paths DP",
+    "reason": "Floyd-Warshall relaxes n^3 triples; for n=10 that is 1000 relaxations.",
+    "expr": "10^3",
+    "exact": "1000"
+  },
+  {
+    "id": "binary_counter_total_flips",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 9, amortized analysis",
+    "reason": "Bit i flips 16/2^i times over 16 increments; the geometric sum 16+8+4+2+1 is 31.",
+    "expr": "sum(i in 0..4, 16/2^i)",
+    "exact": "31"
+  },
+  {
+    "id": "dynamic_array_amortized_bound",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 9, table doubling",
+    "reason": "64 appends plus 127 doubling copies spread over 64 operations give 191/64 per append.",
+    "expr": "(64+127)/64",
+    "exact": "191/64"
+  },
+  {
+    "id": "multipop_stack_total_bound",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 9, amortized analysis",
+    "reason": "Each of 50 elements is pushed once and popped once, so total stack work is at most 2*50=100.",
+    "expr": "2*50",
+    "exact": "100"
+  },
+  {
+    "id": "sorting_lower_bound_five",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 7, lower bounds for sorting",
+    "reason": "A binary decision tree with 120 leaves has height at least ceil(log2(120))=7 comparisons.",
+    "expr": "ceil(log(120)/log(2))",
+    "exact": "7"
+  },
+  {
+    "id": "sorting_lower_bound_eight",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 7, lower bounds for sorting",
+    "reason": "8!=40320 orders need ceil(log2(40320))=16 comparisons since 2^15=32768.",
+    "expr": "ceil(log(product(i in 1..8, i))/log(2))",
+    "exact": "16"
+  },
+  {
+    "id": "search_lower_bound_fifteen",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 7, lower bounds for searching",
+    "reason": "Searching 15 sorted keys has 16 outcomes, needing ceil(log2(16))=4 comparisons.",
+    "expr": "ceil(log(16)/log(2))",
+    "exact": "4"
+  },
+  {
+    "id": "fair_coin_entropy_bits",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 7, information lower bounds",
+    "reason": "A fair coin has entropy -2*(1/2)log2(1/2)=1 bit.",
+    "expr": "-(1/2)*(log(1/2)/log(2))-(1/2)*(log(1/2)/log(2))",
+    "exact": "1"
+  },
+  {
+    "id": "biased_coin_entropy_bits",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 7, information lower bounds",
+    "reason": "Entropy of a 1/4-3/4 coin in bits, rounded to 15 decimals.",
+    "expr": "numeric(-(1/4)*(log(1/4)/log(2))-(3/4)*(log(3/4)/log(2)), digits: 16)",
+    "approx": 0.811278124459133,
+    "atol": 1e-14
+  }
+]

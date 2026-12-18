@@ -1,0 +1,323 @@
+[
+  {
+    "id": "dg_helix_speed_at_zero",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 222-223",
+    "reason": "For r=(3cos t,3sin t,4t), r'(0)=(0,3,4), whose norm is 5.",
+    "expr": "sqrt(0^2+3^2+4^2)",
+    "exact": "5"
+  },
+  {
+    "id": "dg_helix_curvature",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 226",
+    "reason": "A helix with radius a=3 and rise b=4 has curvature a/(a^2+b^2)=3/25.",
+    "expr": "3/(3^2+4^2)",
+    "exact": "3/25"
+  },
+  {
+    "id": "dg_helix_torsion",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 227",
+    "reason": "The same helix has torsion b/(a^2+b^2)=4/25.",
+    "expr": "4/(3^2+4^2)",
+    "exact": "4/25"
+  },
+  {
+    "id": "dg_helix_radius_of_curvature",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 226",
+    "reason": "Radius of curvature is 1/kappa=25/3 for kappa=3/25.",
+    "expr": "1/(3/25)",
+    "exact": "25/3"
+  },
+  {
+    "id": "dg_circle_curvature_radius_two",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 226",
+    "reason": "A circle of radius R=2 has constant curvature 1/R=1/2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "dg_parabola_curvature_at_vertex",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 226",
+    "reason": "For y=x^2, kappa=|y''|/(1+y'^2)^(3/2); at x=0 this is 2/1=2.",
+    "expr": "2/sqrt((1+0^2)^3)",
+    "exact": "2"
+  },
+  {
+    "id": "dg_parabola_curvature_at_one",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 226",
+    "reason": "For y=x^2 at x=1, kappa=2/(1+4)^(3/2)=2/(5sqrt5), rounded to 15 decimals.",
+    "expr": "numeric(2/sqrt(5^3), digits: 16)",
+    "approx": 0.178885438199983,
+    "atol": 1e-14
+  },
+  {
+    "id": "dg_cubic_curvature_at_origin",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 226",
+    "reason": "For y=x^3, y''(0)=0, so the curvature numerator vanishes and kappa=0 at the inflection point.",
+    "expr": "0/sqrt((1+0^2)^3)",
+    "exact": "0"
+  },
+  {
+    "id": "dg_ellipse_curvature_major_vertex",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 226",
+    "reason": "For an ellipse with semiaxes a=5,b=3, curvature at the end of the major axis is a/b^2=5/9.",
+    "expr": "5/3^2",
+    "exact": "5/9"
+  },
+  {
+    "id": "dg_ellipse_curvature_minor_vertex",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 226",
+    "reason": "At the end of the minor axis the ellipse curvature is b/a^2=3/25.",
+    "expr": "3/5^2",
+    "exact": "3/25"
+  },
+  {
+    "id": "dg_helix_unit_tangent_z",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 223",
+    "reason": "The unit tangent is r'/|r'|; its z-component is 4/5.",
+    "expr": "4/sqrt(3^2+4^2)",
+    "exact": "4/5"
+  },
+  {
+    "id": "dg_helix_principal_normal_x",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 224",
+    "reason": "At t=0 the principal normal of the helix points toward the axis, N=(-1,0,0), so its x-component is -1.",
+    "expr": "-3/3",
+    "exact": "-1"
+  },
+  {
+    "id": "dg_helix_binormal_y",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 225",
+    "reason": "B=T x N with T=(0,3/5,4/5) and N=(-1,0,0) gives B=(0,-4/5,3/5); the y-component is -4/5.",
+    "expr": "(4/5)*(-1)",
+    "exact": "-4/5"
+  },
+  {
+    "id": "dg_frenet_tangent_derivative_norm",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 228",
+    "reason": "Frenet: |dT/dt|=kappa times speed=(3/25)*5=3/5.",
+    "expr": "(3/25)*5",
+    "exact": "3/5"
+  },
+  {
+    "id": "dg_frenet_binormal_derivative_norm",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 228",
+    "reason": "Frenet: |dB/dt|=tau times speed=(4/25)*5=4/5.",
+    "expr": "(4/25)*5",
+    "exact": "4/5"
+  },
+  {
+    "id": "dg_plane_curve_torsion",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 227",
+    "reason": "On the unit circle the binormal is constant. Its dot product with the third derivative of the position is zero, so the torsion vanishes.",
+    "expr": "dot([0,0,1], [-sin(t),cos(t),0])",
+    "exact": "0",
+    "setup": "symbol t: Real"
+  },
+  {
+    "id": "dg_total_curvature_unit_circle",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 226",
+    "reason": "Total curvature of a unit circle is kappa times length=1*2pi, rounded to 15 decimals.",
+    "expr": "numeric(2*pi, digits: 16)",
+    "approx": 6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "dg_helix_arc_length_one_turn",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 222",
+    "reason": "Speed is constantly 5, so one turn over t in [0,2pi] has length 10pi, rounded to 15 decimals.",
+    "setup": "symbol t: Real",
+    "expr": "numeric(integrate(5, t, 0, 2*pi), digits: 16)",
+    "approx": 31.41592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "dg_graph_metric_e_paraboloid",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 237",
+    "reason": "For z=x^2+y^2 at (1,0), f_x=2 so E=1+f_x^2=5.",
+    "expr": "1+2^2",
+    "exact": "5"
+  },
+  {
+    "id": "dg_graph_metric_f_paraboloid",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 237",
+    "reason": "For z=x^2+y^2 at (1,1), F=f_x f_y=2*2=4.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "dg_graph_metric_determinant_paraboloid",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 237",
+    "reason": "det g=1+f_x^2+f_y^2=1+4+4=9 at (1,1) for z=x^2+y^2.",
+    "expr": "1+2^2+2^2",
+    "exact": "9"
+  },
+  {
+    "id": "dg_graph_area_element_paraboloid",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 247",
+    "reason": "The area element factor is sqrt(det g)=sqrt(9)=3 at (1,1).",
+    "expr": "sqrt(1+2^2+2^2)",
+    "exact": "3"
+  },
+  {
+    "id": "dg_sphere_gaussian_curvature_radius_three",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 241, 244",
+    "reason": "A sphere of radius R=3 has K=1/R^2=1/9.",
+    "expr": "1/3^2",
+    "exact": "1/9"
+  },
+  {
+    "id": "dg_sphere_mean_curvature_radius_three",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Lecture 13, principal curvatures",
+    "reason": "With H=(k1+k2)/2 and k1=k2=1/3 on a radius-3 sphere, H=1/3.",
+    "expr": "(1/3+1/3)/2",
+    "exact": "1/3"
+  },
+  {
+    "id": "dg_cylinder_gaussian_curvature",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 244",
+    "reason": "A cylinder has principal curvatures 1/R and 0, so K is their product, 0.",
+    "expr": "(1/4)*0",
+    "exact": "0"
+  },
+  {
+    "id": "dg_cylinder_mean_curvature_radius_four",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Lecture 13, principal curvatures",
+    "reason": "With H=(k1+k2)/2, k1=1/4 and k2=0 give H=1/8.",
+    "expr": "(1/4+0)/2",
+    "exact": "1/8"
+  },
+  {
+    "id": "dg_saddle_gaussian_curvature_origin",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 244",
+    "reason": "For z=x^2-y^2 at the origin, K=(f_xx f_yy-f_xy^2)/(1+f_x^2+f_y^2)^2=(2*(-2)-0)/1=-4.",
+    "expr": "(2*(-2)-0^2)/(1+0+0)^2",
+    "exact": "-4"
+  },
+  {
+    "id": "dg_saddle_mean_curvature_origin",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 243",
+    "reason": "For z=x^2-y^2 at the origin the mean-curvature numerator is f_xx+f_yy=2-2=0, so H=0.",
+    "expr": "(2+(-2))/2",
+    "exact": "0"
+  },
+  {
+    "id": "dg_paraboloid_gaussian_curvature_origin",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 244",
+    "reason": "For z=(x^2+y^2)/2 at the origin, f_xx=f_yy=1 and gradient vanishes, so K=1.",
+    "expr": "(1*1-0^2)/(1+0+0)^2",
+    "exact": "1"
+  },
+  {
+    "id": "dg_paraboloid_mean_curvature_origin",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 243",
+    "reason": "For z=(x^2+y^2)/2 at the origin, H=(f_xx+f_yy)/2=(1+1)/2=1 in the half-sum convention.",
+    "expr": "(1+1)/2",
+    "exact": "1"
+  },
+  {
+    "id": "dg_minimal_surface_principal_sum",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 251",
+    "reason": "A minimal surface has k1=-k2; with k1=1/2 the half-sum mean curvature is 0.",
+    "expr": "(1/2+(-1/2))/2",
+    "exact": "0"
+  },
+  {
+    "id": "dg_second_fundamental_e_paraboloid_origin",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Lecture 12, Definition 12.4",
+    "reason": "For z=(x^2+y^2)/2 at the origin the unit normal is vertical and e=<N,F_xx>=f_xx=1.",
+    "expr": "1/sqrt(1+0+0)",
+    "exact": "1"
+  },
+  {
+    "id": "dg_euler_normal_curvature_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Lecture 13, principal curvatures",
+    "reason": "Euler: k_n=k1 cos^2(theta)+k2 sin^2(theta); k1=3,k2=1,theta=pi/4 gives 3/2+1/2=2.",
+    "expr": "3*(1/2)+1*(1/2)",
+    "exact": "2"
+  },
+  {
+    "id": "dg_asymptotic_direction_tangent_saddle",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Lecture 13, principal curvatures",
+    "reason": "Asymptotic directions satisfy tan^2(theta)=-k1/k2; k1=2,k2=-8 gives tan(theta)=1/2 in the first quadrant.",
+    "expr": "sqrt(2/8)",
+    "exact": "1/2"
+  },
+  {
+    "id": "dg_great_circle_length_radius_two",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Lecture 36, Examples 36.7",
+    "reason": "Geodesics on a sphere are great circles; radius 2 gives length 4pi, rounded to 15 decimals.",
+    "expr": "numeric(4*pi, digits: 16)",
+    "approx": 12.566370614359172,
+    "atol": 1e-14
+  },
+  {
+    "id": "dg_geodesic_distance_quarter_sphere",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Lecture 36, Examples 36.7",
+    "reason": "Geodesic distance is R times central angle: 2*(pi/2)=pi, rounded to 15 decimals.",
+    "expr": "numeric(2*(pi/2), digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "dg_geodesic_speed_great_circle",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Lecture 36, Lemma 36.3",
+    "reason": "gamma(t)=cos(2t)u+sin(2t)v with orthonormal u,v has constant speed 2.",
+    "expr": "sqrt(2^2*(0^2+1^2))",
+    "exact": "2"
+  },
+  {
+    "id": "dg_geodesic_curvature_great_circle",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Lecture 36, Definition 36.2",
+    "reason": "The unit equator has radial acceleration. Its component in the tangent plane perpendicular to the velocity is zero.",
+    "expr": "simplify(dot([-cos(t),-sin(t),0], [0,0,1]))",
+    "exact": "0",
+    "setup": "symbol t: Real"
+  },
+  {
+    "id": "dg_spherical_excess_right_triangle",
+    "source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.354J Lecture 10, eq. 245",
+    "reason": "Gauss-Bonnet: a spherical triangle with three right angles has excess 3pi/2-pi=pi/2, rounded to 15 decimals.",
+    "expr": "numeric(3*(pi/2)-pi, digits: 16)",
+    "approx": 1.570796326794897,
+    "atol": 1e-14
+  }
+]

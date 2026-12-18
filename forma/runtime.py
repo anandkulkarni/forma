@@ -539,6 +539,8 @@ class Engine:
                 expr = term(v, at)
                 if name == "simplify":
                     expr = reduce_hyperbolic_logs(expr)
+                    if expr.has(sp.sin) and expr.has(sp.cos):
+                        expr = sp.trigsimp(expr, method="fu")
                 expr = fn(expr)
                 if self.assumptions:
                     expr = sp.refine(expr, sp.And(*self.assumptions))

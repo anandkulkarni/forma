@@ -1,0 +1,329 @@
+[
+  {
+    "id": "sf_gamma_half",
+    "source": "https://dlmf.nist.gov/5.4.E6",
+    "reference": "NIST DLMF 5.4.6",
+    "reason": "Gamma(1/2)=sqrt(pi); rounded to 15 decimals, atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(pi), digits: 16)",
+    "approx": 1.772453850905516,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_gamma_three_halves",
+    "source": "https://dlmf.nist.gov/5.5.E1",
+    "reference": "NIST DLMF 5.5.1 with 5.4.6",
+    "reason": "Recurrence Gamma(z+1)=z Gamma(z) at z=1/2 gives Gamma(3/2)=sqrt(pi)/2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sqrt(pi)/2, digits: 16)",
+    "approx": 0.886226925452758,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_gamma_five_halves",
+    "source": "https://dlmf.nist.gov/5.5.E1",
+    "reference": "NIST DLMF 5.5.1 with 5.4.6",
+    "reason": "Two recurrence steps from Gamma(1/2)=sqrt(pi) give Gamma(5/2)=(3/2)(1/2)sqrt(pi)=3 sqrt(pi)/4. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(3*sqrt(pi)/4, digits: 16)",
+    "approx": 1.329340388179137,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_gamma_seven_halves",
+    "source": "https://dlmf.nist.gov/5.5.E1",
+    "reference": "NIST DLMF 5.5.1 with 5.4.6",
+    "reason": "Three recurrence steps give Gamma(7/2)=(5/2)(3/2)(1/2)sqrt(pi)=15 sqrt(pi)/8. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(15*sqrt(pi)/8, digits: 16)",
+    "approx": 3.323350970447843,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_gamma_reflection_quarter",
+    "source": "https://dlmf.nist.gov/5.4.E9",
+    "reference": "NIST DLMF 5.4.9 and 5.4.10",
+    "reason": "Reflection Gamma(1/4)Gamma(3/4)=pi/sin(pi/4)=pi sqrt(2); the factors are the DLMF tabulated values, product rounded to 15 decimals.",
+    "expr": "numeric(3.625609908221908*1.225416702465178, digits: 16)",
+    "approx": 4.442882938158366,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_beta_five_two",
+    "source": "https://dlmf.nist.gov/5.12.E1",
+    "reference": "NIST DLMF 5.12.1",
+    "reason": "B(5,2)=4!1!/6!=24/720=1/30, as the integral of x^4(1-x) on [0,1].",
+    "expr": "integrate(x^4*(1-x), x, 0, 1)",
+    "exact": "1/30",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "sf_beta_three_three",
+    "source": "https://dlmf.nist.gov/5.12.E1",
+    "reference": "NIST DLMF 5.12.1",
+    "reason": "B(3,3)=2!2!/5!=4/120=1/30, as the integral of x^2(1-x)^2 on [0,1].",
+    "expr": "integrate(x^2*(1-x)^2, x, 0, 1)",
+    "exact": "1/30",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "sf_beta_six_three",
+    "source": "https://dlmf.nist.gov/5.12.E1",
+    "reference": "NIST DLMF 5.12.1",
+    "reason": "B(6,3)=5!2!/8!=240/40320=1/168, as the integral of x^5(1-x)^2 on [0,1].",
+    "expr": "integrate(x^5*(1-x)^2, x, 0, 1)",
+    "exact": "1/168",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "sf_erf_half_series",
+    "source": "https://dlmf.nist.gov/7.6.E1",
+    "reference": "NIST DLMF 7.6.1",
+    "reason": "Power series for erf at z=1/2, 26 terms; tail far below 1e-14.",
+    "expr": "numeric((2/sqrt(pi))*((1/2)+sum(n in 1..25, (-1)^n*(1/2)^(2*n+1)/(product(i in 1..n, i)*(2*n+1)))), digits: 16)",
+    "approx": 0.520499877813047,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_erf_one_series",
+    "source": "https://dlmf.nist.gov/7.6.E1",
+    "reference": "NIST DLMF 7.6.1",
+    "reason": "Power series for erf at z=1, 26 terms; tail far below 1e-14.",
+    "expr": "numeric((2/sqrt(pi))*(1+sum(n in 1..25, (-1)^n*1^(2*n+1)/(product(i in 1..n, i)*(2*n+1)))), digits: 16)",
+    "approx": 0.842700792949715,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_erf_two_series",
+    "source": "https://dlmf.nist.gov/7.6.E1",
+    "reference": "NIST DLMF 7.6.1",
+    "reason": "Power series for erf at z=2, 41 terms; tail far below 1e-14.",
+    "expr": "numeric((2/sqrt(pi))*(2+sum(n in 1..40, (-1)^n*2^(2*n+1)/(product(i in 1..n, i)*(2*n+1)))), digits: 16)",
+    "approx": 0.995322265018953,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_erfc_one_series",
+    "source": "https://dlmf.nist.gov/7.6.E1",
+    "reference": "NIST DLMF 7.6.1 and 7.2.2",
+    "reason": "erfc(1)=1-erf(1) with erf(1) from its power series, 26 terms. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1-(2/sqrt(pi))*(1+sum(n in 1..25, (-1)^n/(product(i in 1..n, i)*(2*n+1)))), digits: 16)",
+    "approx": 0.157299207050285,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_bessel_j0_one_series",
+    "source": "https://dlmf.nist.gov/10.2.E2",
+    "reference": "NIST DLMF 10.2.2",
+    "reason": "J0 series at z=1: sum (-1)^k/(4^k (k!)^2), 16 terms; tail far below 1e-14.",
+    "expr": "numeric(1+sum(k in 1..15, (-1)^k/(4^k*product(i in 1..k, i)^2)), digits: 16)",
+    "approx": 0.765197686557967,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_bessel_j1_one_series",
+    "source": "https://dlmf.nist.gov/10.2.E2",
+    "reference": "NIST DLMF 10.2.2",
+    "reason": "J1 series at z=1: (1/2) sum (-1)^k/(4^k k! (k+1)!), 16 terms. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((1/2)*(1+sum(k in 1..15, (-1)^k/(4^k*product(i in 1..k, i)*product(i in 1..k+1, i)))), digits: 16)",
+    "approx": 0.440050585744934,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_bessel_j0_two_series",
+    "source": "https://dlmf.nist.gov/10.2.E2",
+    "reference": "NIST DLMF 10.2.2",
+    "reason": "J0 series at z=2: sum (-1)^k/(k!)^2, 16 terms. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1+sum(k in 1..15, (-1)^k/product(i in 1..k, i)^2), digits: 16)",
+    "approx": 0.223890779141236,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_bessel_j2_one_series",
+    "source": "https://dlmf.nist.gov/10.2.E2",
+    "reference": "NIST DLMF 10.2.2",
+    "reason": "J2 series at z=1: (1/4) sum (-1)^k/(4^k k! (k+2)!), 16 terms. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((1/4)*((1/2)+sum(k in 1..15, (-1)^k/(4^k*product(i in 1..k, i)*product(i in 1..k+2, i)))), digits: 16)",
+    "approx": 0.1149034849319,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_bessel_i0_one_series",
+    "source": "https://dlmf.nist.gov/10.25.E2",
+    "reference": "NIST DLMF 10.25.2",
+    "reason": "Modified Bessel I0 series at z=1: sum 1/(4^k (k!)^2), 16 terms. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1+sum(k in 1..15, 1/(4^k*product(i in 1..k, i)^2)), digits: 16)",
+    "approx": 1.266065877752008,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_spherical_bessel_j0_half_pi",
+    "source": "https://dlmf.nist.gov/10.49.E3",
+    "reference": "NIST DLMF 10.49.3",
+    "reason": "Spherical j0(z)=sin(z)/z; at z=pi/2 this is 2/pi. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sin(pi/2)/(pi/2), digits: 16)",
+    "approx": 0.636619772367581,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_zeta_two_value",
+    "source": "https://dlmf.nist.gov/25.6.E1",
+    "reference": "NIST DLMF 25.6.1",
+    "reason": "zeta(2)=pi^2/6, rounded to 15 decimals.",
+    "expr": "numeric(pi^2/6, digits: 16)",
+    "approx": 1.644934066848226,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_zeta_four_value",
+    "source": "https://dlmf.nist.gov/25.6.E1",
+    "reference": "NIST DLMF 25.6.1",
+    "reason": "zeta(4)=pi^4/90, rounded to 15 decimals.",
+    "expr": "numeric(pi^4/90, digits: 16)",
+    "approx": 1.082323233711138,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_zeta_six_value",
+    "source": "https://dlmf.nist.gov/25.6.E1",
+    "reference": "NIST DLMF 25.6.1",
+    "reason": "zeta(6)=pi^6/945, rounded to 15 decimals.",
+    "expr": "numeric(pi^6/945, digits: 16)",
+    "approx": 1.017343061984449,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_digamma_half_value",
+    "source": "https://dlmf.nist.gov/5.4.E13",
+    "reference": "NIST DLMF 5.4.13",
+    "reason": "psi(1/2)=-gamma-2 ln 2 with gamma=0.577215664901533 to 15 decimals.",
+    "expr": "numeric(-0.577215664901533-2*log(2), digits: 16)",
+    "approx": -1.963510026021423,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_trigamma_half_value",
+    "source": "https://dlmf.nist.gov/5.4.E13",
+    "reference": "NIST DLMF 5.4.13",
+    "reason": "psi'(1/2)=pi^2/2, rounded to 15 decimals.",
+    "expr": "numeric(pi^2/2, digits: 16)",
+    "approx": 4.934802200544679,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_legendre_p2_half",
+    "source": "https://dlmf.nist.gov/18.5.E16",
+    "reference": "NIST DLMF 18.5.16",
+    "reason": "P2(x)=(3x^2-1)/2; at x=1/2, (3/4-1)/2=-1/8.",
+    "expr": "(3*(1/2)^2-1)/2",
+    "exact": "-1/8"
+  },
+  {
+    "id": "sf_legendre_p3_half",
+    "source": "https://dlmf.nist.gov/18.5.E16",
+    "reference": "NIST DLMF 18.5.16",
+    "reason": "P3(x)=(5x^3-3x)/2; at x=1/2, (5/8-3/2)/2=-7/16.",
+    "expr": "(5*(1/2)^3-3*(1/2))/2",
+    "exact": "-7/16"
+  },
+  {
+    "id": "sf_legendre_p4_zero",
+    "source": "https://dlmf.nist.gov/18.5.E16",
+    "reference": "NIST DLMF 18.5.16",
+    "reason": "P4(x)=(35x^4-30x^2+3)/8; at x=0 only the constant 3/8 remains.",
+    "expr": "(35*0^4-30*0^2+3)/8",
+    "exact": "3/8"
+  },
+  {
+    "id": "sf_chebyshev_t4_half",
+    "source": "https://dlmf.nist.gov/18.5.E14",
+    "reference": "NIST DLMF 18.5.14",
+    "reason": "T4(x)=8x^4-8x^2+1; at x=1/2, 8/16-8/4+1=-1/2, matching cos(4 pi/3).",
+    "expr": "8*(1/2)^4-8*(1/2)^2+1",
+    "exact": "-1/2"
+  },
+  {
+    "id": "sf_hermite_h3_one",
+    "source": "https://dlmf.nist.gov/18.5.E13",
+    "reference": "NIST DLMF 18.5.13",
+    "reason": "Hermite series gives H3(x)=8x^3-12x; at x=1, 8-12=-4.",
+    "expr": "8*1^3-12*1",
+    "exact": "-4"
+  },
+  {
+    "id": "sf_laguerre_l3_one",
+    "source": "https://dlmf.nist.gov/18.5.E12",
+    "reference": "NIST DLMF 18.5.12",
+    "reason": "Laguerre series gives L3(x)=(-x^3+9x^2-18x+6)/6; at x=1, (-1+9-18+6)/6=-2/3.",
+    "expr": "(-1^3+9*1^2-18*1+6)/6",
+    "exact": "-2/3"
+  },
+  {
+    "id": "sf_elliptic_k_half_series",
+    "source": "https://dlmf.nist.gov/19.5.E1",
+    "reference": "NIST DLMF 19.5.1",
+    "reason": "K(k) series at k^2=1/2: (pi/2) sum ((1/2)_m/m!)^2 (1/2)^m, 61 terms; (1/2)_m/m! is the product of (2i-1)/(2i). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((pi/2)*(1+sum(m in 1..60, product(i in 1..m, (2*i-1)/(2*i))^2*(1/2)^m)), digits: 16)",
+    "approx": 1.854074677301372,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_sine_integral_pi_series",
+    "source": "https://dlmf.nist.gov/6.6.E5",
+    "reference": "NIST DLMF 6.6.5",
+    "reason": "Si(z) series at z=pi, 26 terms; tail far below 1e-14.",
+    "expr": "numeric(pi+sum(n in 1..25, (-1)^n*pi^(2*n+1)/((2*n+1)*product(i in 1..2*n+1, i))), digits: 16)",
+    "approx": 1.851937051982466,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_exp_integral_ei_one_series",
+    "source": "https://dlmf.nist.gov/6.6.E1",
+    "reference": "NIST DLMF 6.6.1",
+    "reason": "Ei(1)=gamma+sum 1/(n n!) since ln 1=0, with gamma to 15 decimals, 25 terms.",
+    "expr": "numeric(0.577215664901533+sum(n in 1..25, 1/(n*product(i in 1..n, i))), digits: 16)",
+    "approx": 1.895117816355937,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_exp_integral_e1_one_series",
+    "source": "https://dlmf.nist.gov/6.6.E2",
+    "reference": "NIST DLMF 6.6.2",
+    "reason": "E1(1)=-gamma-sum (-1)^n/(n n!) since ln 1=0, with gamma to 15 decimals, 25 terms.",
+    "expr": "numeric(-0.577215664901533-sum(n in 1..25, (-1)^n/(n*product(i in 1..n, i))), digits: 16)",
+    "approx": 0.21938393439552,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_cosine_integral_ci_one_series",
+    "source": "https://dlmf.nist.gov/6.6.E6",
+    "reference": "NIST DLMF 6.6.6",
+    "reason": "Ci(1)=gamma+sum (-1)^n/(2n (2n)!) since ln 1=0, with gamma to 15 decimals, 25 terms.",
+    "expr": "numeric(0.577215664901533+sum(n in 1..25, (-1)^n/((2*n)*product(i in 1..2*n, i))), digits: 16)",
+    "approx": 0.337403922900968,
+    "atol": 1e-14
+  },
+  {
+    "id": "sf_lambert_w_e_root",
+    "source": "https://dlmf.nist.gov/4.13.E2",
+    "reference": "NIST DLMF 4.13.2",
+    "reason": "W0(e)=1 since 1*e^1=e and the principal branch is unique for positive argument; root bracketed in (0,2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(root(x*exp(x)=e, x in interval(0,2)), digits: 16)",
+    "approx": 1.0,
+    "atol": 1e-14,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "sf_pochhammer_three_halves_three",
+    "source": "https://dlmf.nist.gov/5.2",
+    "reference": "NIST DLMF 5.2(i), Pochhammer symbol",
+    "reason": "(3/2)_3=(3/2)(5/2)(7/2)=105/8.",
+    "expr": "(3/2)*(5/2)*(7/2)",
+    "exact": "105/8"
+  },
+  {
+    "id": "sf_hypergeometric_112_half_series",
+    "source": "https://dlmf.nist.gov/15.2",
+    "reference": "NIST DLMF 15.2.1",
+    "reason": "2F1(1,1;2;z)=sum z^n/(n+1); at z=1/2 this is -ln(1-1/2)/(1/2)=2 ln 2, 61 terms. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sum(n in 0..60, (1/2)^n/(n+1)), digits: 16)",
+    "approx": 1.386294361119891,
+    "atol": 1e-14
+  }
+]

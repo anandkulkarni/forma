@@ -1,0 +1,316 @@
+[
+  {
+    "id": "kepler_period_four_au",
+    "source": "https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion",
+    "reference": "OpenStax Astronomy 3.1, Kepler third law P^2=a^3",
+    "reason": "P=sqrt(4^3)=sqrt(64)=8 years.",
+    "expr": "sqrt(4^3)",
+    "exact": "8"
+  },
+  {
+    "id": "kepler_period_nine_au",
+    "source": "https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion",
+    "reference": "OpenStax Astronomy 3.1, Kepler third law",
+    "reason": "P=sqrt(9^3)=sqrt(729)=27 years.",
+    "expr": "sqrt(9^3)",
+    "exact": "27"
+  },
+  {
+    "id": "kepler_axis_eight_year_period",
+    "source": "https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion",
+    "reference": "OpenStax Astronomy 3.1, Kepler third law",
+    "reason": "a=(P^2)^(1/3)=(64)^(1/3)=4 AU.",
+    "expr": "(8^2)^(1/3)",
+    "exact": "4"
+  },
+  {
+    "id": "kepler_binary_total_mass",
+    "source": "https://openstax.org/books/astronomy/pages/3-3-newtons-universal-law-of-gravitation",
+    "reference": "OpenStax Astronomy 3.3, Newton form a^3=(M1+M2)P^2",
+    "reason": "Total mass=a^3/P^2=1000/100=10 solar masses.",
+    "expr": "10^3/10^2",
+    "exact": "10"
+  },
+  {
+    "id": "kepler_period_ratio_axis_quadruple",
+    "source": "https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion",
+    "reference": "OpenStax Astronomy 3.1, Kepler third law",
+    "reason": "Period ratio=(axis ratio)^(3/2)=4^(3/2)=8.",
+    "expr": "4^(3/2)",
+    "exact": "8"
+  },
+  {
+    "id": "orbit_perihelion_eccentric",
+    "source": "https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion",
+    "reference": "OpenStax Astronomy 3.1, elliptical orbit",
+    "reason": "Perihelion a(1-e)=10(1-3/5)=4 AU.",
+    "expr": "10*(1-3/5)",
+    "exact": "4"
+  },
+  {
+    "id": "orbit_aphelion_eccentric",
+    "source": "https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion",
+    "reference": "OpenStax Astronomy 3.1, elliptical orbit",
+    "reason": "Aphelion a(1+e)=10(1+3/5)=16 AU.",
+    "expr": "10*(1+3/5)",
+    "exact": "16"
+  },
+  {
+    "id": "magnitude_five_flux_ratio",
+    "source": "https://www.pas.rochester.edu/~dmw/astr142/Recitations/rec_02.pdf",
+    "reference": "Pogson relation, flux ratio 10^(-0.4 dm)",
+    "reason": "Five magnitudes brighter: ratio=10^(0.4*5)=10^2=100.",
+    "expr": "10^((2/5)*5)",
+    "exact": "100"
+  },
+  {
+    "id": "magnitude_ten_flux_ratio",
+    "source": "https://www.pas.rochester.edu/~dmw/astr142/Recitations/rec_02.pdf",
+    "reference": "Pogson relation",
+    "reason": "Ten magnitudes: 10^(0.4*10)=10^4=10000.",
+    "expr": "10^((2/5)*10)",
+    "exact": "10000"
+  },
+  {
+    "id": "magnitude_difference_flux_hundred",
+    "source": "https://www.pas.rochester.edu/~dmw/astr142/Recitations/rec_02.pdf",
+    "reference": "Pogson relation dm=-2.5 log10(flux ratio)",
+    "reason": "dm=-2.5*log10(100)=-2.5*2=-5.",
+    "expr": "simplify(-(5/2)*(log(100)/log(10)))",
+    "exact": "-5"
+  },
+  {
+    "id": "distance_modulus_hundred_parsecs",
+    "source": "https://www.pas.rochester.edu/~dmw/astr142/Recitations/rec_02.pdf",
+    "reference": "Distance modulus m-M=5 log10(d/10pc)",
+    "reason": "d=100pc: 5*log10(10)=5.",
+    "expr": "5*(log(100/10)/log(10))",
+    "exact": "5"
+  },
+  {
+    "id": "distance_modulus_thousand_parsecs",
+    "source": "https://www.pas.rochester.edu/~dmw/astr142/Recitations/rec_02.pdf",
+    "reference": "Distance modulus",
+    "reason": "d=1000pc: 5*log10(100)=10.",
+    "expr": "simplify(5*(log(1000/10)/log(10)))",
+    "exact": "10"
+  },
+  {
+    "id": "distance_from_modulus_ten",
+    "source": "https://www.pas.rochester.edu/~dmw/astr142/Recitations/rec_02.pdf",
+    "reference": "Distance modulus inverted",
+    "reason": "d=10^((10+5)/5)=10^3=1000 pc.",
+    "expr": "10^((10+5)/5)",
+    "exact": "1000"
+  },
+  {
+    "id": "parallax_twentieth_arcsecond_distance",
+    "source": "https://openstax.org/books/astronomy/pages/19-2-surveying-the-stars",
+    "reference": "OpenStax Astronomy 19.2, parallax distance",
+    "reason": "d=1/(1/20)=20 pc.",
+    "expr": "1/(1/20)",
+    "exact": "20"
+  },
+  {
+    "id": "parsecs_to_light_years_ten",
+    "source": "https://openstax.org/books/astronomy/pages/19-2-surveying-the-stars",
+    "reference": "OpenStax Astronomy 19.2, 1 pc=3.26 ly",
+    "reason": "10 pc = 10*3.26 = 32.6 ly = 163/5.",
+    "expr": "10*(326/100)",
+    "exact": "163/5"
+  },
+  {
+    "id": "redshift_wavelength_shift",
+    "source": "https://phys.libretexts.org/Workbench/De_Anza_-_ASTR10/16%3A_Galaxies/16.05%3A_The_Expanding_Universe",
+    "reference": "Redshift z=(observed-rest)/rest",
+    "reason": "z=(660-600)/600=1/10.",
+    "expr": "(660-600)/600",
+    "exact": "1/10"
+  },
+  {
+    "id": "redshift_recession_speed_small_z",
+    "source": "https://phys.libretexts.org/Workbench/De_Anza_-_ASTR10/16%3A_Galaxies/16.05%3A_The_Expanding_Universe",
+    "reference": "Low-z v=cz",
+    "reason": "v=300000*(1/100)=3000 km/s.",
+    "expr": "300000*(1/100)",
+    "exact": "3000"
+  },
+  {
+    "id": "hubble_law_velocity_forty_mpc",
+    "source": "https://phys.libretexts.org/Workbench/De_Anza_-_ASTR10/16%3A_Galaxies/16.05%3A_The_Expanding_Universe",
+    "reference": "Hubble law v=H0 d, H0=70",
+    "reason": "v=70*40=2800 km/s.",
+    "expr": "70*40",
+    "exact": "2800"
+  },
+  {
+    "id": "hubble_law_distance_from_velocity",
+    "source": "https://phys.libretexts.org/Workbench/De_Anza_-_ASTR10/16%3A_Galaxies/16.05%3A_The_Expanding_Universe",
+    "reference": "Hubble law inverted",
+    "reason": "d=7000/70=100 Mpc.",
+    "expr": "7000/70",
+    "exact": "100"
+  },
+  {
+    "id": "redshift_scale_factor_z_two",
+    "source": "https://phys.libretexts.org/Workbench/De_Anza_-_ASTR10/16%3A_Galaxies/16.05%3A_The_Expanding_Universe",
+    "reference": "Scale factor 1+z",
+    "reason": "1+z=1+2=3, universe one third current size at emission.",
+    "expr": "1+2",
+    "exact": "3"
+  },
+  {
+    "id": "wien_peak_six_thousand_kelvin",
+    "source": "https://openstax.org/books/astronomy-2e/pages/5-summary",
+    "reference": "OpenStax Astronomy 2e 5.2, Wien law lambda_max=3e6/T nm",
+    "reason": "3,000,000/6000=500 nm.",
+    "expr": "3000000/6000",
+    "exact": "500"
+  },
+  {
+    "id": "wien_peak_three_thousand_kelvin",
+    "source": "https://openstax.org/books/astronomy-2e/pages/5-summary",
+    "reference": "OpenStax Astronomy 2e 5.2, Wien law",
+    "reason": "3,000,000/3000=1000 nm.",
+    "expr": "3000000/3000",
+    "exact": "1000"
+  },
+  {
+    "id": "wien_temperature_from_peak",
+    "source": "https://openstax.org/books/astronomy-2e/pages/5-summary",
+    "reference": "OpenStax Astronomy 2e 5.2, Wien law inverted",
+    "reason": "T=3,000,000/750=4000 K.",
+    "expr": "3000000/750",
+    "exact": "4000"
+  },
+  {
+    "id": "stefan_flux_double_temperature",
+    "source": "https://openstax.org/books/astronomy-2e/pages/5-summary",
+    "reference": "OpenStax Astronomy 2e 5.2, Stefan-Boltzmann F=sigma T^4",
+    "reason": "Flux ratio=(2T)^4/T^4=16.",
+    "expr": "2^4",
+    "exact": "16"
+  },
+  {
+    "id": "stefan_luminosity_radius_temperature",
+    "source": "https://openstax.org/books/astronomy-2e/pages/5-summary",
+    "reference": "Stefan-Boltzmann L proportional R^2 T^4",
+    "reason": "R doubled and T doubled: 2^2*2^4=64.",
+    "expr": "2^2*2^4",
+    "exact": "64"
+  },
+  {
+    "id": "wien_cmb_peak_nanometers",
+    "source": "https://openstax.org/books/astronomy-2e/pages/5-summary",
+    "reference": "OpenStax Astronomy 2e 5.2, Wien law",
+    "reason": "T=3K approx: 3,000,000/3=1,000,000 nm.",
+    "expr": "3000000/3",
+    "exact": "1000000"
+  },
+  {
+    "id": "orbital_specific_energy_unit",
+    "source": "https://openstax.org/books/astronomy/pages/3-3-newtons-universal-law-of-gravitation",
+    "reference": "Orbital energy E=-GMm/(2a), scaled GMm=1",
+    "reason": "a=1/2: E=-1/(2*(1/2))=-1.",
+    "expr": "-1/(2*(1/2))",
+    "exact": "-1"
+  },
+  {
+    "id": "vis_viva_circular_speed_squared",
+    "source": "https://openstax.org/books/astronomy/pages/3-3-newtons-universal-law-of-gravitation",
+    "reference": "Vis-viva v^2=GM(2/r-1/a), scaled GM=1",
+    "reason": "r=a=1: v^2=2-1=1.",
+    "expr": "2/1-1/1",
+    "exact": "1"
+  },
+  {
+    "id": "escape_to_circular_speed_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/3-3-newtons-universal-law-of-gravitation",
+    "reference": "Escape speed sqrt(2) times circular",
+    "reason": "Ratio is sqrt(2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sqrt(2), digits: 16)",
+    "approx": 1.414213562373095,
+    "atol": 1e-14
+  },
+  {
+    "id": "orbital_energy_axis_double_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/3-3-newtons-universal-law-of-gravitation",
+    "reference": "E proportional -1/a",
+    "reason": "Doubling a halves |E|: ratio 1/2.",
+    "expr": "(1/2)/1",
+    "exact": "1/2"
+  },
+  {
+    "id": "tidal_force_double_distance",
+    "source": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/04%3A_Earth_Moon_and_Sky",
+    "reference": "OpenStax Astronomy 2e 4.6, tides differential gravity",
+    "reason": "Tidal force scales 1/d^3; doubling d gives 1/8.",
+    "expr": "1/2^3",
+    "exact": "1/8"
+  },
+  {
+    "id": "tidal_force_triple_distance",
+    "source": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/04%3A_Earth_Moon_and_Sky",
+    "reference": "OpenStax Astronomy 2e 4.6, tides",
+    "reason": "Tripling distance: 1/27.",
+    "expr": "1/3^3",
+    "exact": "1/27"
+  },
+  {
+    "id": "gregorian_leap_days_four_centuries",
+    "source": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/04%3A_Earth_Moon_and_Sky",
+    "reference": "OpenStax Astronomy 2e 4.4, Gregorian calendar",
+    "reason": "In 400 years: 100 divisible by 4, minus 4 centuries, plus 1 divisible by 400 = 97 leap days.",
+    "expr": "100-4+1",
+    "exact": "97"
+  },
+  {
+    "id": "gregorian_days_four_centuries",
+    "source": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/04%3A_Earth_Moon_and_Sky",
+    "reference": "OpenStax Astronomy 2e 4.4, calendar",
+    "reason": "400*365+97=146097 days.",
+    "expr": "400*365+97",
+    "exact": "146097"
+  },
+  {
+    "id": "gregorian_average_year",
+    "source": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/04%3A_Earth_Moon_and_Sky",
+    "reference": "OpenStax Astronomy 2e 4.4, calendar",
+    "reason": "146097/400 days per year.",
+    "expr": "146097/400",
+    "exact": "146097/400"
+  },
+  {
+    "id": "julian_average_year",
+    "source": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/04%3A_Earth_Moon_and_Sky",
+    "reference": "OpenStax Astronomy 2e 4.4, Julian leap rule",
+    "reason": "(3*365+366)/4=1461/4=365.25 days.",
+    "expr": "(3*365+366)/4",
+    "exact": "1461/4"
+  },
+  {
+    "id": "mercator_scale_sixty_degrees",
+    "source": "https://stempylab.com/courses/earth-science/grade11-12/gis-coordinates-projections-and-map-layers/map-projections-and-grids",
+    "reference": "Mercator scale k=sec(phi)",
+    "reason": "sec(60deg)=1/cos(pi/3)=1/(1/2)=2.",
+    "expr": "1/cos(pi/3)",
+    "exact": "2"
+  },
+  {
+    "id": "mercator_area_scale_fortyfive",
+    "source": "https://stempylab.com/courses/earth-science/grade11-12/gis-coordinates-projections-and-map-layers/map-projections-and-grids",
+    "reference": "Mercator area scale sec^2(phi)",
+    "reason": "sec^2(45deg)=(sqrt2)^2=2.",
+    "expr": "(1/cos(pi/4))^2",
+    "exact": "2"
+  },
+  {
+    "id": "mercator_y_latitude_fortyfive",
+    "source": "https://stempylab.com/courses/earth-science/grade11-12/gis-coordinates-projections-and-map-layers/map-projections-and-grids",
+    "reference": "Mercator y=ln tan(pi/4+phi/2), R=1",
+    "reason": "phi=pi/4: y=ln tan(3pi/8). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(tan(pi/4+pi/8)), digits: 16)",
+    "approx": 0.881373587019543,
+    "atol": 1e-14
+  }
+]

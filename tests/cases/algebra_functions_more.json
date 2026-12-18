@@ -1,0 +1,349 @@
+[
+  {
+    "id": "composition_quadratic_after_linear",
+    "source": "https://openstax.org/books/college-algebra/pages/3-4-composition-of-functions",
+    "reference": "OpenStax College Algebra 3.4, composition definition",
+    "reason": "Inner g(4)=2*4-3=5, then outer f(5)=25+1=26.",
+    "setup": "f(t) := t^2+1; g(t) := 2*t-3",
+    "expr": "f(g(4))",
+    "exact": "26"
+  },
+  {
+    "id": "composition_reverse_order_differs",
+    "source": "https://openstax.org/books/college-algebra/pages/3-4-composition-of-functions",
+    "reference": "OpenStax College Algebra 3.4, order of composition",
+    "reason": "Reverse order: f(2)=5, then g(5)=2*5-3=7, different from f after g.",
+    "setup": "f(t) := t^2+1; g(t) := 2*t-3",
+    "expr": "g(f(2))",
+    "exact": "7"
+  },
+  {
+    "id": "composition_triple_nested_value",
+    "source": "https://openstax.org/books/college-algebra/pages/3-4-composition-of-functions",
+    "reference": "OpenStax College Algebra 3.4, evaluating composites",
+    "reason": "g(3)=5, f(5)=25, h(25)=26 by evaluating inside out.",
+    "setup": "f(t) := t^2; g(t) := 2*t-1; h(t) := t+1",
+    "expr": "h(f(g(3)))",
+    "exact": "26"
+  },
+  {
+    "id": "composition_sqrt_of_square_plus_nine",
+    "source": "https://openstax.org/books/college-algebra/pages/3-4-composition-of-functions",
+    "reference": "OpenStax College Algebra 3.4, domain of a composite",
+    "reason": "g(4)=16+9=25 lies in the square-root domain, and sqrt(25)=5.",
+    "setup": "f(t) := sqrt(t); g(t) := t^2+9",
+    "expr": "f(g(4))",
+    "exact": "5"
+  },
+  {
+    "id": "inverse_linear_round_trip",
+    "source": "https://openstax.org/books/intermediate-algebra/pages/10-1-finding-composite-and-inverse-functions",
+    "reference": "OpenStax Intermediate Algebra 10.1, inverse functions",
+    "reason": "f(5)=8 and its inverse g(t)=(t+7)/3 gives g(8)=5, undoing f.",
+    "setup": "f(t) := 3*t-7; g(t) := (t+7)/3",
+    "expr": "g(f(5))",
+    "exact": "5"
+  },
+  {
+    "id": "inverse_rational_function_value",
+    "source": "https://openstax.org/books/intermediate-algebra/pages/10-1-finding-composite-and-inverse-functions",
+    "reference": "OpenStax Intermediate Algebra 10.1, finding an inverse",
+    "reason": "Solving y=(2x+1)/(x-3) for x gives x=(3y+1)/(y-2); at y=5 this is 16/3.",
+    "setup": "g(t) := (3*t+1)/(t-2)",
+    "expr": "g(5)",
+    "exact": "16/3"
+  },
+  {
+    "id": "inverse_cube_round_trip",
+    "source": "https://openstax.org/books/intermediate-algebra/pages/10-1-finding-composite-and-inverse-functions",
+    "reference": "OpenStax Intermediate Algebra 10.1, verifying inverses",
+    "reason": "f(2)=6 and the cube-root inverse returns (6+2)^(1/3)=2.",
+    "setup": "f(t) := t^3-2; g(t) := (t+2)^(1/3)",
+    "expr": "g(f(2))",
+    "exact": "2"
+  },
+  {
+    "id": "composition_exp_after_log",
+    "source": "https://openstax.org/books/intermediate-algebra/pages/10-1-finding-composite-and-inverse-functions",
+    "reference": "OpenStax Intermediate Algebra 10.1, composite and inverse functions",
+    "reason": "Exponential and natural logarithm are inverses on positive inputs, so exp(log(9))=9.",
+    "setup": "f(t) := exp(t); g(t) := log(t)",
+    "expr": "f(g(9))",
+    "exact": "9"
+  },
+  {
+    "id": "transform_shifted_quadratic_value",
+    "source": "https://openstax.org/books/college-algebra/pages/3-key-concepts",
+    "reference": "OpenStax College Algebra 3.5, horizontal and vertical shifts",
+    "reason": "g(t)=(t-3)^2+2 is x^2 shifted right 3 and up 2; g(5)=4+2=6.",
+    "setup": "g(t) := (t-3)^2+2",
+    "expr": "g(5)",
+    "exact": "6"
+  },
+  {
+    "id": "transform_reflected_absolute_value",
+    "source": "https://openstax.org/books/college-algebra/pages/3-key-concepts",
+    "reference": "OpenStax College Algebra 3.5/3.6, reflections and absolute value",
+    "reason": "g(t)=-abs(t-1)+4 reflects the V downward; g(4)=-3+4=1.",
+    "setup": "g(t) := -abs(t-1)+4",
+    "expr": "g(4)",
+    "exact": "1"
+  },
+  {
+    "id": "transform_horizontal_compression_sqrt",
+    "source": "https://openstax.org/books/college-algebra/pages/3-key-concepts",
+    "reference": "OpenStax College Algebra 3.5, horizontal compression",
+    "reason": "g(t)=sqrt(4t) compresses sqrt horizontally; g(9)=sqrt(36)=6.",
+    "setup": "g(t) := sqrt(4*t)",
+    "expr": "g(9)",
+    "exact": "6"
+  },
+  {
+    "id": "even_function_symmetry_difference",
+    "source": "https://openstax.org/books/college-algebra/pages/3-key-concepts",
+    "reference": "OpenStax College Algebra 3.5, even functions",
+    "reason": "f(t)=t^4-2t^2 satisfies f(-t)=f(t), so f(-3)-f(3)=63-63=0.",
+    "setup": "f(t) := t^4-2*t^2",
+    "expr": "f(-3)-f(3)",
+    "exact": "0"
+  },
+  {
+    "id": "odd_function_symmetry_sum",
+    "source": "https://openstax.org/books/college-algebra/pages/3-key-concepts",
+    "reference": "OpenStax College Algebra 3.5, odd functions",
+    "reason": "f(t)=t^3-4t satisfies f(-t)=-f(t), so f(-2)+f(2)=0.",
+    "setup": "f(t) := t^3-4*t",
+    "expr": "f(-2)+f(2)",
+    "exact": "0"
+  },
+  {
+    "id": "piecewise_left_branch_value",
+    "source": "https://openstax.org/books/college-algebra/pages/3-key-concepts",
+    "reference": "OpenStax College Algebra 3.1, piecewise functions",
+    "reason": "Input 0 is in the t<2 branch, so f(0)=3*0-1=-1.",
+    "setup": "f(t) := if t < 2 then 3*t-1 else t^2",
+    "expr": "f(0)",
+    "exact": "-1"
+  },
+  {
+    "id": "piecewise_right_branch_value",
+    "source": "https://openstax.org/books/college-algebra/pages/3-key-concepts",
+    "reference": "OpenStax College Algebra 3.1, piecewise functions",
+    "reason": "Input 3 is in the else branch, so f(3)=3^2=9.",
+    "setup": "f(t) := if t < 2 then 3*t-1 else t^2",
+    "expr": "f(3)",
+    "exact": "9"
+  },
+  {
+    "id": "piecewise_boundary_included_value",
+    "source": "https://openstax.org/books/college-algebra/pages/3-key-concepts",
+    "reference": "OpenStax College Algebra 3.1, piecewise functions",
+    "reason": "The boundary t=1 belongs to the t<=1 branch, so f(1)=2*1+1=3.",
+    "setup": "f(t) := if t <= 1 then 2*t+1 else 5-t",
+    "expr": "f(1)",
+    "exact": "3"
+  },
+  {
+    "id": "piecewise_absolute_form_value",
+    "source": "https://openstax.org/books/college-algebra/pages/3-key-concepts",
+    "reference": "OpenStax College Algebra 3.6, absolute value functions",
+    "reason": "abs(t-4)+2 is piecewise linear with vertex at t=4; at t=1 it is 3+2=5.",
+    "setup": "f(t) := abs(t-4)+2",
+    "expr": "f(1)",
+    "exact": "5"
+  },
+  {
+    "id": "piecewise_two_rate_value",
+    "source": "https://openstax.org/books/college-algebra/pages/3-key-concepts",
+    "reference": "OpenStax College Algebra 3.1, piecewise functions",
+    "reason": "Above 100 the charge is 10 plus one fifth of the excess: 10+50/5=20.",
+    "setup": "f(t) := if t <= 100 then t/10 else 10+(t-100)/5",
+    "expr": "f(150)",
+    "exact": "20"
+  },
+  {
+    "id": "rational_difference_of_squares_at_five",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/7-1-multiply-and-divide-rational-expressions",
+    "reference": "OpenStax Intermediate Algebra 7.1, rational expressions",
+    "reason": "(x^2-9)/(x-3)=x+3 for x!=3; at x=5 the value is 8.",
+    "setup": "symbol x: Real",
+    "expr": "subst((x^2-9)/(x-3), x=5)",
+    "exact": "8"
+  },
+  {
+    "id": "rational_sum_of_cubes_at_three",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/7-1-multiply-and-divide-rational-expressions",
+    "reference": "OpenStax Intermediate Algebra 7.1, rational expressions",
+    "reason": "(x^3+8)/(x+2)=x^2-2x+4 for x!=-2; at x=3 this is 9-6+4=7.",
+    "setup": "symbol x: Real",
+    "expr": "subst((x^3+8)/(x+2), x=3)",
+    "exact": "7"
+  },
+  {
+    "id": "rational_common_denominator_at_two",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/7-1-multiply-and-divide-rational-expressions",
+    "reference": "OpenStax Intermediate Algebra 7.1, rational expressions",
+    "reason": "At x=2, 1/(x-1)-1/(x+1)=1-1/3=2/3.",
+    "setup": "symbol x: Real",
+    "expr": "subst(1/(x-1)-1/(x+1), x=2)",
+    "exact": "2/3"
+  },
+  {
+    "id": "rational_complex_fraction_at_three",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/7-1-multiply-and-divide-rational-expressions",
+    "reference": "OpenStax Intermediate Algebra 7.1, rational expressions",
+    "reason": "At x=3, (1+1/x)/(1-1/x)=(4/3)/(2/3)=2.",
+    "setup": "symbol x: Real",
+    "expr": "subst((1+1/x)/(1-1/x), x=3)",
+    "exact": "2"
+  },
+  {
+    "id": "rational_cancellation_at_seven",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/7-1-multiply-and-divide-rational-expressions",
+    "reference": "OpenStax Intermediate Algebra 7.1, rational expressions",
+    "reason": "(x^2-4)/(x-2)=x+2 for x!=2; at x=7 the value is 9.",
+    "setup": "symbol x: Real",
+    "expr": "subst((x^2-4)/(x-2), x=7)",
+    "exact": "9"
+  },
+  {
+    "id": "radical_equation_square_root_root",
+    "source": "https://math.libretexts.org/Bookshelves/Algebra/Elementary_Algebra_1e_(OpenStax)/09:_Roots_and_Radicals/9.06:_Solve_Equations_with_Square_Roots",
+    "reference": "OpenStax Elementary Algebra 9.6, radical equations",
+    "reason": "Squaring sqrt(x+7)=5 gives x+7=25, so x=18, which checks.",
+    "setup": "symbol x: Real",
+    "expr": "root(sqrt(x+7)=5, x in interval(0,30))",
+    "exact": "18"
+  },
+  {
+    "id": "radical_equation_shifted_root",
+    "source": "https://math.libretexts.org/Bookshelves/Algebra/Elementary_Algebra_1e_(OpenStax)/09:_Roots_and_Radicals/9.06:_Solve_Equations_with_Square_Roots",
+    "reference": "OpenStax Elementary Algebra 9.6, radical equations",
+    "reason": "Squaring sqrt(2x-3)=3 gives 2x-3=9, so x=6, which checks.",
+    "setup": "symbol x: Real",
+    "expr": "root(sqrt(2*x-3)=3, x in interval(0,10))",
+    "exact": "6"
+  },
+  {
+    "id": "radical_extraneous_candidate_rejected",
+    "source": "https://math.libretexts.org/Bookshelves/Algebra/Elementary_Algebra_1e_(OpenStax)/09:_Roots_and_Radicals/9.06:_Solve_Equations_with_Square_Roots",
+    "reference": "OpenStax Elementary Algebra 9.6, extraneous solutions",
+    "reason": "Squaring sqrt(x+2)=x also yields x=-1, but sqrt(1)=1 is not -1, so it is extraneous.",
+    "expr": "sqrt((-1)+2) = -1",
+    "boolean": false
+  },
+  {
+    "id": "radical_cube_equation_root",
+    "source": "https://openstax.org/books/college-algebra/pages/2-6-other-types-of-equations",
+    "reference": "OpenStax College Algebra 2.6, equations in quadratic and radical form",
+    "reason": "Cubing (x-1)^(1/3)=2 gives x-1=8, so x=9.",
+    "setup": "symbol x: Real",
+    "expr": "root((x-1)^(1/3)=2, x in interval(0,20))",
+    "exact": "9"
+  },
+  {
+    "id": "radical_simplify_like_terms",
+    "source": "https://math.libretexts.org/Bookshelves/Algebra/Elementary_Algebra_1e_(OpenStax)/09:_Roots_and_Radicals/9.06:_Solve_Equations_with_Square_Roots",
+    "reference": "OpenStax Elementary Algebra 9.6, simplifying radicals",
+    "reason": "sqrt(72)=6*sqrt(2), so sqrt(72)-6*sqrt(2) simplifies to 0.",
+    "expr": "simplify(sqrt(72)-6*sqrt(2))",
+    "exact": "0"
+  },
+  {
+    "id": "linear_system_coverage_complete",
+    "source": "https://openstax.org/books/precalculus-2e/pages/9-8-solving-systems-with-cramers-rule",
+    "reference": "OpenStax Precalculus 9.8, solving linear systems",
+    "reason": "2x+y=11 and x-y=1 give x=4,y=3 uniquely, so coverage is complete.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "solve([2*x+y=11, x-y=1], [x,y]).coverage",
+    "text": "complete"
+  },
+  {
+    "id": "nonlinear_system_smaller_value",
+    "source": "https://openstax.org/books/precalculus-2e/pages/9-8-solving-systems-with-cramers-rule",
+    "reference": "OpenStax Precalculus 9.8, systems by substitution",
+    "reason": "With x+y=5 and xy=6, x satisfies x(5-x)=6 with roots 2 and 3; the smaller is 2.",
+    "setup": "symbol x: Real",
+    "expr": "root(x*(5-x)=6, x in interval(0,5/2))",
+    "exact": "2"
+  },
+  {
+    "id": "three_variable_system_coverage",
+    "source": "https://openstax.org/books/precalculus-2e/pages/9-8-solving-systems-with-cramers-rule",
+    "reference": "OpenStax Precalculus 9.8, solving linear systems",
+    "reason": "x+y+z=6, x-y=0, z=2 give x=y=2,z=2 uniquely, so coverage is complete.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "solve([x+y+z=6, x-y=0, z=2], [x,y,z]).coverage",
+    "text": "complete"
+  },
+  {
+    "id": "inconsistent_system_coverage_complete",
+    "source": "https://openstax.org/books/precalculus-2e/pages/9-8-solving-systems-with-cramers-rule",
+    "reference": "OpenStax Precalculus 9.8, inconsistent systems",
+    "reason": "x+y=2 and x+y=3 cannot both hold; the empty solution set is found completely.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "solve([x+y=2, x+y=3], [x,y]).coverage",
+    "text": "complete"
+  },
+  {
+    "id": "biquadratic_quartic_root",
+    "source": "https://openstax.org/books/college-algebra/pages/2-6-other-types-of-equations",
+    "reference": "OpenStax College Algebra 2.6, equations in quadratic form",
+    "reason": "x^4-5x^2+4=(x^2-1)(x^2-4); the root in (3/2,5/2) is 2.",
+    "setup": "symbol x: Real",
+    "expr": "root(x^4-5*x^2+4=0, x in interval(3/2,5/2))",
+    "exact": "2"
+  },
+  {
+    "id": "cubic_factored_root_three",
+    "source": "https://openstax.org/books/college-algebra/pages/2-5-quadratic-equations",
+    "reference": "OpenStax College Algebra 2.5, solving polynomial equations by factoring",
+    "reason": "x^3-6x^2+11x-6=(x-1)(x-2)(x-3); the root in (5/2,7/2) is 3.",
+    "setup": "symbol x: Real",
+    "expr": "root(x^3-6*x^2+11*x-6=0, x in interval(5/2,7/2))",
+    "exact": "3"
+  },
+  {
+    "id": "quadratic_discriminant_value",
+    "source": "https://openstax.org/books/college-algebra/pages/2-5-quadratic-equations",
+    "reference": "OpenStax College Algebra 2.5, quadratic formula",
+    "reason": "For 2x^2-7x+3 the discriminant is 49-4*2*3=25, a perfect square.",
+    "expr": "(-7)^2-4*2*3",
+    "exact": "25"
+  },
+  {
+    "id": "completing_square_vertex_value",
+    "source": "https://openstax.org/books/college-algebra/pages/2-5-quadratic-equations",
+    "reference": "OpenStax College Algebra 2.5, completing the square",
+    "reason": "x^2-6x+4=(x-3)^2-5, whose minimum value at x=3 is -5.",
+    "setup": "symbol x: Real",
+    "expr": "subst((x-3)^2-5, x=3)",
+    "exact": "-5"
+  },
+  {
+    "id": "recursive_fibonacci_tenth_term",
+    "source": "https://openstax.org/books/precalculus/pages/11-1-sequences-and-their-notations",
+    "reference": "OpenStax Precalculus 11.1, recursive sequences",
+    "reason": "With a1=a2=1 and a_n=a_(n-1)+a_(n-2), the terms reach a10=55.",
+    "setup": "f(n) := if n <= 2 then 1 else f(n-1)+f(n-2)",
+    "expr": "f(10)",
+    "exact": "55"
+  },
+  {
+    "id": "recursive_affine_fifth_term",
+    "source": "https://openstax.org/books/precalculus/pages/11-1-sequences-and-their-notations",
+    "reference": "OpenStax Precalculus 11.1, recursive sequences",
+    "reason": "Starting a1=3 with a_n=2a_(n-1)+1 gives 3,7,15,31,63, so a5=63.",
+    "setup": "f(n) := if n <= 1 then 3 else 2*f(n-1)+1",
+    "expr": "f(5)",
+    "exact": "63"
+  },
+  {
+    "id": "binomial_coefficient_nine_choose_four",
+    "source": "https://openstax.org/books/college-algebra-corequisite-support/pages/9-6-binomial-theorem",
+    "reference": "OpenStax College Algebra 9.6, binomial coefficients",
+    "reason": "C(9,4)=9*8*7*6/(4*3*2*1)=126.",
+    "expr": "product(j in 1..4, (9-j+1)/j)",
+    "exact": "126"
+  }
+]

@@ -188,8 +188,10 @@ class MoreProofTests(unittest.TestCase):
             # Even power is nonnegative.
             "theorem t(x:Real) prove x^4>=0 by squares",
             # Explicit two-step plan with order finish.
-            "theorem t(x:Real,y:Real) prove (x-1)^2+(y+2)^2>=0 by "
-            "{have a:(x-1)^2>=0 by squares; have b:(y+2)^2>=0 by squares; finish order}",
+            (
+                "theorem t(x:Real,y:Real) prove (x-1)^2+(y+2)^2>=0 by "
+                "{have a:(x-1)^2>=0 by squares; have b:(y+2)^2>=0 by squares; finish order}"
+            ),
         ]:
             with self.subTest(src=src):
                 report = self.status(src)

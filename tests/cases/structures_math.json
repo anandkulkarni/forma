@@ -1,0 +1,315 @@
+[
+  {
+    "exact": "4",
+    "expr": "12*2^3/(3*8)",
+    "id": "struct_cantilever_tip_deflection",
+    "reason": "Tip deflection is PL^3/(3EI)=12*8/(3*8)=4 in consistent units.",
+    "reference": "MIT 1.050 Problem Set 11, end-loaded cantilever table",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/fd4eff39aec922b8c07660006f40686e_pset04_11.pdf"
+  },
+  {
+    "exact": "3",
+    "expr": "12*2^2/(2*8)",
+    "id": "struct_cantilever_tip_slope",
+    "reason": "Tip slope magnitude is PL^2/(2EI)=12*4/(2*8)=3.",
+    "reference": "MIT 1.050 Problem Set 11, end-loaded cantilever table",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/fd4eff39aec922b8c07660006f40686e_pset04_11.pdf"
+  },
+  {
+    "exact": "1",
+    "expr": "6*2^4/(8*12)",
+    "id": "struct_cantilever_uniform_deflection",
+    "reason": "Tip deflection is wL^4/(8EI)=6*16/(8*12)=1.",
+    "reference": "MIT 1.050 Problem Set 11, uniformly loaded cantilever table",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/fd4eff39aec922b8c07660006f40686e_pset04_11.pdf"
+  },
+  {
+    "exact": "3",
+    "expr": "10*3^2/(2*15)",
+    "id": "struct_cantilever_moment_deflection",
+    "reason": "An end moment gives tip deflection ML^2/(2EI)=10*9/(2*15)=3.",
+    "reference": "MIT 1.050 Problem Set 11, couple-loaded cantilever table",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/fd4eff39aec922b8c07660006f40686e_pset04_11.pdf"
+  },
+  {
+    "exact": "1",
+    "expr": "48*2^3/(48*8)",
+    "id": "struct_simply_supported_center_deflection",
+    "reason": "Center deflection is PL^3/(48EI)=48*8/(48*8)=1.",
+    "reference": "MIT 1.050 Problem Set 11, point-loaded simply supported beam table",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/fd4eff39aec922b8c07660006f40686e_pset04_11.pdf"
+  },
+  {
+    "exact": "1/2",
+    "expr": "5*24*2^4/(384*10)",
+    "id": "struct_simply_supported_uniform_deflection",
+    "reason": "Maximum deflection is 5wL^4/(384EI)=5*24*16/(384*10)=1/2.",
+    "reference": "MIT 1.050 Problem Set 11, uniformly loaded simply supported beam table",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/fd4eff39aec922b8c07660006f40686e_pset04_11.pdf"
+  },
+  {
+    "exact": "1",
+    "expr": "32*2^2/(16*8)",
+    "id": "struct_simply_supported_end_slope",
+    "reason": "For a center load the end slope magnitude is PL^2/(16EI)=32*4/(16*8)=1.",
+    "reference": "MIT 1.050 Problem Set 11, point-loaded simply supported beam table",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/fd4eff39aec922b8c07660006f40686e_pset04_11.pdf"
+  },
+  {
+    "exact": "1",
+    "expr": "96*2^3/(192*4)",
+    "id": "struct_fixed_fixed_center_deflection",
+    "reason": "Integrating the moment-curvature equation with both ends clamped gives PL^3/(192EI)=96*8/(192*4)=1.",
+    "reference": "MIT 1.050 Chapter 10, deflections due to bending",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/f9a4d5764b9b0f51ffaacbdf69f7aed8_emech10_04.pdf"
+  },
+  {
+    "exact": "1",
+    "expr": "(3/16)*16*2^3/24",
+    "id": "struct_overhang_tip_deflection",
+    "reason": "The cited overhang result is (3/16)PL^3/EI; with P=16, L=2, EI=24 this is 1.",
+    "reference": "MIT 1.050 Chapter 10, Exercise 10.1",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/f9a4d5764b9b0f51ffaacbdf69f7aed8_emech10_04.pdf"
+  },
+  {
+    "exact": "9",
+    "expr": "3*24/2^3",
+    "id": "struct_cantilever_stiffness",
+    "reason": "Inverting delta=PL^3/(3EI) gives stiffness 3EI/L^3=3*24/8=9.",
+    "reference": "MIT 1.050 Problem Set 11, end-loaded cantilever table",
+    "source": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/fd4eff39aec922b8c07660006f40686e_pset04_11.pdf"
+  },
+  {
+    "exact": "50/3",
+    "expr": "10/(3/5)",
+    "id": "struct_truss_diagonal_three_four_five",
+    "reason": "Joint vertical equilibrium gives F*(3/5)=10 for a 3-4-5 diagonal, so F=50/3.",
+    "reference": "MIT 16.001 Lectures 6-7, method of joints",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec06lec07.pdf"
+  },
+  {
+    "exact": "40/3",
+    "expr": "(50/3)*(4/5)",
+    "id": "struct_truss_chord_from_diagonal",
+    "reason": "Horizontal equilibrium balances the chord against (50/3)*(4/5)=40/3.",
+    "reference": "MIT 16.001 Lectures 6-7, method of joints",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec06lec07.pdf"
+  },
+  {
+    "exact": "10",
+    "expr": "20/2",
+    "id": "struct_truss_center_load_reaction",
+    "reason": "A symmetric center load of 20 splits equally between the two supports, giving 10 each.",
+    "reference": "MIT 16.001 Lectures 6-7, determination of reactions",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec06lec07.pdf"
+  },
+  {
+    "exact": "20",
+    "expr": "(20*8/4)/2",
+    "id": "struct_truss_chord_moment_method",
+    "reason": "Midspan moment is PL/4=20*8/4=40; dividing by truss depth 2 gives chord force 20.",
+    "reference": "MIT 16.001 Lectures 6-7, method of sections",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec06lec07.pdf"
+  },
+  {
+    "approx": 16.97056274847714,
+    "atol": 1e-14,
+    "expr": "numeric(12/sin(pi/4), digits: 16)",
+    "id": "struct_truss_diagonal_forty_five",
+    "reason": "A 45-degree diagonal carrying vertical load 12 has force 12/sin(pi/4); rounded to 15 decimals, atol 1e-14 covers rounding.",
+    "reference": "MIT 16.001 Lectures 6-7, method of joints",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec06lec07.pdf"
+  },
+  {
+    "exact": "15",
+    "expr": "9/(3/5)",
+    "id": "struct_truss_section_diagonal_shear",
+    "reason": "Section vertical equilibrium gives F*(3/5)=9, hence the diagonal force is 15.",
+    "reference": "MIT 16.001 Lectures 6-7, method of sections",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec06lec07.pdf"
+  },
+  {
+    "exact": "-20",
+    "expr": "-60/3",
+    "id": "struct_truss_top_chord_compression",
+    "reason": "Moment equilibrium about the opposite joint gives chord force -M/d=-60/3=-20, negative for compression.",
+    "reference": "MIT 16.001 Lectures 6-7, method of sections",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec06lec07.pdf"
+  },
+  {
+    "exact": "13",
+    "expr": "2*8-3",
+    "id": "struct_truss_determinacy_member_count",
+    "reason": "A simple planar truss satisfies m=2j-3; for j=8 joints, m=13 members.",
+    "reference": "MIT 16.001 Lectures 6-7, truss idealizations",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec06lec07.pdf"
+  },
+  {
+    "exact": "1",
+    "expr": "20*5/100",
+    "id": "struct_truss_member_elongation",
+    "reason": "Axial elongation is FL/(EA)=20*5/100=1.",
+    "reference": "MIT 16.001 Lectures 6-7, axial member behavior",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec06lec07.pdf"
+  },
+  {
+    "exact": "20",
+    "expr": "(50+(-10))/2",
+    "id": "struct_mohr_center",
+    "reason": "For sx=50 and sy=-10, Mohr center is (50-10)/2=20.",
+    "reference": "MIT 16.001 Lectures 11-12, Mohr circle for plane stress",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec11lec12.pdf"
+  },
+  {
+    "exact": "50",
+    "expr": "sqrt(((50-(-10))/2)^2+40^2)",
+    "id": "struct_mohr_radius",
+    "reason": "Radius is sqrt(((50-(-10))/2)^2+40^2)=sqrt(30^2+40^2)=50.",
+    "reference": "MIT 16.001 Lectures 11-12, Mohr circle for plane stress",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec11lec12.pdf"
+  },
+  {
+    "exact": "70",
+    "expr": "20+50",
+    "id": "struct_principal_stress_major",
+    "reason": "Major principal stress is center plus radius, 20+50=70.",
+    "reference": "MIT 16.001 Lectures 11-12, principal stresses",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec11lec12.pdf"
+  },
+  {
+    "exact": "-30",
+    "expr": "20-50",
+    "id": "struct_principal_stress_minor",
+    "reason": "Minor principal stress is center minus radius, 20-50=-30.",
+    "reference": "MIT 16.001 Lectures 11-12, principal stresses",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec11lec12.pdf"
+  },
+  {
+    "exact": "80",
+    "expr": "simplify(50+30*cos(pi/2)+30*sin(pi/2))",
+    "id": "struct_stress_transform_forty_five_normal",
+    "reason": "With sx=80, sy=20, txy=30, theta=pi/4: sx' =50+30cos(pi/2)+30sin(pi/2)=80.",
+    "reference": "MIT 16.001 Lectures 11-12, equation (8)",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec11lec12.pdf"
+  },
+  {
+    "exact": "-30",
+    "expr": "simplify(-30*sin(pi/2)+30*cos(pi/2))",
+    "id": "struct_stress_transform_forty_five_shear",
+    "reason": "With sx=80, sy=20, txy=30, theta=pi/4: txy' =-30sin(pi/2)+30cos(pi/2)=-30.",
+    "reference": "MIT 16.001 Lectures 11-12, equation (10)",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec11lec12.pdf"
+  },
+  {
+    "approx": 90.98076211353316,
+    "atol": 5.7e-14,
+    "expr": "numeric(50+30*cos(pi/3)+30*sin(pi/3), digits: 16)",
+    "id": "struct_stress_transform_thirty_normal",
+    "reason": "At theta=pi/6, sx'=50+30cos(pi/3)+30sin(pi/3);., atol 1e-14 covers rounding. Allow four floating-point spacings at this magnitude.",
+    "reference": "MIT 16.001 Lectures 11-12, equation (8)",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec11lec12.pdf"
+  },
+  {
+    "approx": 0.392699081698724,
+    "atol": 1e-14,
+    "expr": "numeric(pi/8, digits: 16)",
+    "id": "struct_principal_angle",
+    "reason": "tan(2theta)=2*30/(80-20)=1 gives theta=pi/8; rounded to 15 decimals, atol 1e-14 covers rounding.",
+    "reference": "MIT 16.001 Lectures 11-12, principal directions",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec11lec12.pdf"
+  },
+  {
+    "approx": 86.60254037844386,
+    "atol": 5.7e-14,
+    "expr": "numeric(sqrt(90^2-90*30+30^2+3*20^2), digits: 16)",
+    "id": "struct_von_mises_plane_stress",
+    "reason": "Plane-stress von Mises stress sqrt(90^2-90*30+30^2+3*20^2)=sqrt(7500);., atol 1e-14 covers rounding. Allow four floating-point spacings at this magnitude.",
+    "reference": "MIT 16.001 Lectures 11-12, principal stresses",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec11lec12.pdf"
+  },
+  {
+    "exact": "50",
+    "expr": "(70-(-30))/2",
+    "id": "struct_max_inplane_shear",
+    "reason": "Maximum in-plane shear is half the principal difference, (70-(-30))/2=50.",
+    "reference": "MIT 16.001 Lectures 11-12, maximum in-plane shear stress",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec11lec12.pdf"
+  },
+  {
+    "approx": 39.47841760435743,
+    "atol": 1e-14,
+    "expr": "numeric(pi^2*100/5^2, digits: 16)",
+    "id": "struct_euler_pinned_pinned_load",
+    "reason": "Pcr=pi^2EI/L^2=pi^2*100/25; rounded to 15 decimals, atol 1e-14 covers rounding.",
+    "reference": "MIT 16.001 Lectures 33-35, equation (12)",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec33lec34lec35.pdf"
+  },
+  {
+    "approx": 49.34802200544679,
+    "atol": 1e-14,
+    "expr": "numeric((1/4)*pi^2*80/2^2, digits: 16)",
+    "id": "struct_euler_clamped_free_load",
+    "reason": "Clamped-free c=1/4, so Pcr=(1/4)pi^2*80/2^2; rounded to 15 decimals, atol 1e-14 covers rounding.",
+    "reference": "MIT 16.01 M12, buckling boundary-condition factors",
+    "source": "https://ocw.mit.edu/courses/16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006/3ae07fdec6c3066a886e16f3d45534cf_gm12_13notes.pdf"
+  },
+  {
+    "exact": "4",
+    "expr": "4/1",
+    "id": "struct_euler_clamped_clamped_ratio",
+    "reason": "Clamped-clamped c=4 versus pinned c=1, so the critical-load ratio is 4.",
+    "reference": "MIT 16.01 M12, buckling boundary-condition factors",
+    "source": "https://ocw.mit.edu/courses/16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006/3ae07fdec6c3066a886e16f3d45534cf_gm12_13notes.pdf"
+  },
+  {
+    "exact": "4",
+    "expr": "2^2",
+    "id": "struct_euler_midpoint_brace_ratio",
+    "reason": "A midpoint brace forces the second mode, whose load is 2^2=4 times the first-mode load.",
+    "reference": "MIT 16.001 Lectures 33-35, buckling modes",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec33lec34lec35.pdf"
+  },
+  {
+    "approx": 197.39208802178717,
+    "atol": 1e-12,
+    "expr": "numeric(pi^2*200000/100^2, digits: 16)",
+    "id": "struct_euler_critical_stress",
+    "reason": "Critical stress is pi^2E/(KL/r)^2=pi^2*200000/100^2; large magnitude, so atol 1e-12 covers decimal rounding.",
+    "reference": "MIT 16.001 Lectures 33-35, equation (12)",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec33lec34lec35.pdf"
+  },
+  {
+    "exact": "100",
+    "expr": "1*3000/30",
+    "id": "struct_column_slenderness_ratio",
+    "reason": "Slenderness KL/r with K=1, L=3000, r=30 is 100.",
+    "reference": "MIT 16.001 Lectures 33-35, column buckling",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec33lec34lec35.pdf"
+  },
+  {
+    "exact": "10",
+    "expr": "sqrt(800/8)",
+    "id": "struct_radius_of_gyration",
+    "reason": "Radius of gyration r=sqrt(I/A)=sqrt(800/8)=10.",
+    "reference": "MIT 16.001 Lectures 33-35, column buckling",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec33lec34lec35.pdf"
+  },
+  {
+    "approx": 219.32454224643016,
+    "atol": 1e-12,
+    "expr": "numeric(4*pi^2*50/3^2, digits: 16)",
+    "id": "struct_euler_second_mode_load",
+    "reason": "Second mode P=4pi^2EI/L^2=4pi^2*50/9; large magnitude, so atol 1e-12 covers decimal rounding.",
+    "reference": "MIT 16.001 Lectures 33-35, equation (12)",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec33lec34lec35.pdf"
+  },
+  {
+    "approx": 15.791367041742976,
+    "atol": 1e-14,
+    "expr": "numeric((pi^2*100/25)/(5/2), digits: 16)",
+    "id": "struct_euler_allowable_load",
+    "reason": "Dividing Pcr=pi^2*100/25 by safety factor 5/2 gives the allowable load; rounded to 15 decimals, atol 1e-14 covers rounding.",
+    "reference": "MIT 16.001 Lectures 33-35, equation (12)",
+    "source": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec33lec34lec35.pdf"
+  }
+]

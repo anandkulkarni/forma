@@ -1,0 +1,380 @@
+[
+  {
+    "id": "square_wave_b1_coefficient",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, Example 22.1",
+    "reason": "For the odd square wave b1=(2/pi) times the integral of sin(1x) over 0..pi, which equals 4/(1pi). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((2/pi)*integrate(sin(1*x), x, 0, pi), digits: 16)",
+    "approx": 1.273239544735163,
+    "atol": 1e-14
+  },
+  {
+    "id": "square_wave_b3_coefficient",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, Example 22.1",
+    "reason": "For the odd square wave b3=(2/pi) times the integral of sin(3x) over 0..pi, which equals 4/(3pi). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((2/pi)*integrate(sin(3*x), x, 0, pi), digits: 16)",
+    "approx": 0.424413181578388,
+    "atol": 1e-14
+  },
+  {
+    "id": "square_wave_b5_coefficient",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, Example 22.1",
+    "reason": "For the odd square wave b5=(2/pi) times the integral of sin(5x) over 0..pi, which equals 4/(5pi). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((2/pi)*integrate(sin(5*x), x, 0, pi), digits: 16)",
+    "approx": 0.254647908947033,
+    "atol": 1e-14
+  },
+  {
+    "id": "square_wave_b7_coefficient",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, Example 22.1",
+    "reason": "For the odd square wave b7=(2/pi) times the integral of sin(7x) over 0..pi, which equals 4/(7pi). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((2/pi)*integrate(sin(7*x), x, 0, pi), digits: 16)",
+    "approx": 0.181891363533595,
+    "atol": 1e-14
+  },
+  {
+    "id": "square_wave_b2_vanishes",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, Example 22.1",
+    "reason": "Even harmonics of the half-wave antisymmetric square wave vanish; the integral of sin(2x) over 0..pi is zero.",
+    "setup": "symbol x: Real",
+    "expr": "(2/pi)*integrate(sin(2*x), x, 0, pi)",
+    "exact": "0"
+  },
+  {
+    "id": "sawtooth_b1_coefficient",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.3.2 coefficient formula",
+    "reason": "Integration by parts gives b1=(1/pi) integral of x sin(1x) over -pi..pi = 2(-1)^(1+1)/1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(x*sin(1*x), x, -pi, pi), digits: 16)",
+    "approx": 2.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "sawtooth_b2_coefficient",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.3.2 coefficient formula",
+    "reason": "Integration by parts gives b2=(1/pi) integral of x sin(2x) over -pi..pi = 2(-1)^(2+1)/2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(x*sin(2*x), x, -pi, pi), digits: 16)",
+    "approx": -1.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "sawtooth_b3_coefficient",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.3.2 coefficient formula",
+    "reason": "Integration by parts gives b3=(1/pi) integral of x sin(3x) over -pi..pi = 2(-1)^(3+1)/3. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(x*sin(3*x), x, -pi, pi), digits: 16)",
+    "approx": 0.666666666666667,
+    "atol": 1e-14
+  },
+  {
+    "id": "sawtooth_b4_coefficient",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.3.2 coefficient formula",
+    "reason": "Integration by parts gives b4=(1/pi) integral of x sin(4x) over -pi..pi = 2(-1)^(4+1)/4. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(x*sin(4*x), x, -pi, pi), digits: 16)",
+    "approx": -0.5,
+    "atol": 1e-14
+  },
+  {
+    "id": "parabola_constant_term",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.3.2 coefficient formula",
+    "reason": "The mean of x^2 over -pi..pi is pi^2/3, the constant term a0/2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/(2*pi))*integrate(x^2, x, -pi, pi), digits: 16)",
+    "approx": 3.289868133696453,
+    "atol": 1e-14
+  },
+  {
+    "id": "parabola_a1_coefficient",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.3.2 coefficient formula",
+    "reason": "Two integrations by parts give a1=4(-1)^1/1^2 for x^2 on -pi..pi. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(x^2*cos(1*x), x, -pi, pi), digits: 16)",
+    "approx": -4.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "parabola_a2_coefficient",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.3.2 coefficient formula",
+    "reason": "Two integrations by parts give a2=4(-1)^2/2^2 for x^2 on -pi..pi. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(x^2*cos(2*x), x, -pi, pi), digits: 16)",
+    "approx": 1.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "parabola_a3_coefficient",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.3.2 coefficient formula",
+    "reason": "Two integrations by parts give a3=4(-1)^3/3^2 for x^2 on -pi..pi. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(x^2*cos(3*x), x, -pi, pi), digits: 16)",
+    "approx": -0.444444444444444,
+    "atol": 1e-14
+  },
+  {
+    "id": "triangle_constant_term",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, Example 22.2",
+    "reason": "By even symmetry the mean of |x| over -pi..pi equals (1/pi) times the integral of x over 0..pi, which is pi/2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(x, x, 0, pi), digits: 16)",
+    "approx": 1.570796326794897,
+    "atol": 1e-14
+  },
+  {
+    "id": "triangle_a1_coefficient",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, Example 22.2",
+    "reason": "For the even triangle wave a1=-4/(1^2 pi) for odd n. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((2/pi)*integrate(x*cos(1*x), x, 0, pi), digits: 16)",
+    "approx": -1.273239544735163,
+    "atol": 1e-14
+  },
+  {
+    "id": "triangle_a3_coefficient",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, Example 22.2",
+    "reason": "For the even triangle wave a3=-4/(3^2 pi) for odd n. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((2/pi)*integrate(x*cos(3*x), x, 0, pi), digits: 16)",
+    "approx": -0.141471060526129,
+    "atol": 1e-14
+  },
+  {
+    "id": "triangle_a2_vanishes",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, Example 22.2",
+    "reason": "Even cosine coefficients of the triangle wave vanish.",
+    "setup": "symbol x: Real",
+    "expr": "(2/pi)*integrate(x*cos(2*x), x, 0, pi)",
+    "exact": "0"
+  },
+  {
+    "id": "sine_harmonics_orthogonal_2_3",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.7 orthogonality",
+    "reason": "Distinct sine harmonics are orthogonal over a full period, so the integral is zero.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(2*x)*sin(3*x), x, -pi, pi)",
+    "exact": "0"
+  },
+  {
+    "id": "sine_harmonic_self_inner_product",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.7 orthogonality",
+    "reason": "The integral of sin(3x)^2 over -pi..pi equals pi, half the interval length. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(sin(3*x)^2, x, -pi, pi), digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "cosine_harmonics_orthogonal_2_5",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.7 orthogonality",
+    "reason": "Distinct cosine harmonics are orthogonal over a full period.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(cos(2*x)*cos(5*x), x, -pi, pi)",
+    "exact": "0"
+  },
+  {
+    "id": "cosine_harmonic_self_inner_product",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.7 orthogonality",
+    "reason": "The integral of cos(4x)^2 over -pi..pi equals pi. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(cos(4*x)^2, x, -pi, pi), digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "sine_cosine_same_harmonic_orthogonal",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.7 orthogonality",
+    "reason": "Sine and cosine of the same harmonic are orthogonal over a full period.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(3*x)*cos(3*x), x, -pi, pi)",
+    "exact": "0"
+  },
+  {
+    "id": "parseval_square_first_harmonic_energy",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.7; Parseval identity",
+    "reason": "First square-wave harmonic contributes b1^2=16/pi^2 to (1/pi) integral of f^2, whose total is 2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((4/pi)^2, digits: 16)",
+    "approx": 1.621138938277404,
+    "atol": 1e-14
+  },
+  {
+    "id": "parseval_square_three_harmonics_energy",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.7; Parseval identity",
+    "reason": "Odd harmonics 1,3,5 contribute (16/pi^2)(1+1/9+1/25) toward the total energy 2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sum(k in 0..2, (4/((2*k+1)*pi))^2), digits: 16)",
+    "approx": 1.86611104450599,
+    "atol": 1e-14
+  },
+  {
+    "id": "parseval_square_energy_fraction_first",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.7; Parseval identity",
+    "reason": "The first harmonic carries (16/pi^2)/2=8/pi^2 of the square wave energy, about 81 percent. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((16/pi^2)/2, digits: 16)",
+    "approx": 0.810569469138702,
+    "atol": 1e-14
+  },
+  {
+    "id": "parseval_sawtooth_partial_energy",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.7; Parseval identity",
+    "reason": "Sawtooth coefficients 2/n give partial energy sum_{n=1..4} 4/n^2 toward total 2pi^2/3. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sum(n in 1..4, 4/n^2), digits: 16)",
+    "approx": 5.694444444444445,
+    "atol": 1e-14
+  },
+  {
+    "id": "parseval_parabola_partial_energy",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.7; Parseval identity",
+    "reason": "For x^2, a0^2/2=2pi^4/9 and a1^2+a2^2=17, a partial Parseval sum toward 2pi^4/5. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(2*pi^4/9+17, digits: 16)",
+    "approx": 38.64646467422276,
+    "atol": 1e-14
+  },
+  {
+    "id": "parseval_sawtooth_total_energy",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.7; Parseval identity",
+    "reason": "(1/pi) integral of x^2 over -pi..pi equals 2pi^2/3, matching sum of squared sawtooth coefficients. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(x^2, x, -pi, pi), digits: 16)",
+    "approx": 6.579736267392906,
+    "atol": 1e-14
+  },
+  {
+    "id": "gibbs_first_term_at_quarter_period",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.6 Gibbs phenomenon",
+    "reason": "One-term square-wave sum at x=pi/2 is 4/pi, overshooting the plateau value 1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((4/pi)*sin(pi/2), digits: 16)",
+    "approx": 1.273239544735163,
+    "atol": 1e-14
+  },
+  {
+    "id": "gibbs_two_terms_at_quarter_period",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.6 Gibbs phenomenon",
+    "reason": "Two odd harmonics at x=pi/2 give (4/pi)(1-1/3)=8/(3pi), now below the plateau. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((4/pi)*(sin(pi/2)+sin(3*pi/2)/3), digits: 16)",
+    "approx": 0.848826363156775,
+    "atol": 1e-14
+  },
+  {
+    "id": "gibbs_three_terms_at_quarter_period",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.6 Gibbs phenomenon",
+    "reason": "Three odd harmonics at x=pi/2 give (4/pi)(1-1/3+1/5), oscillating around 1.",
+    "expr": "numeric((4/pi)*(1-1/3+1/5), digits: 16)",
+    "approx": 1.103474272103808,
+    "atol": 1e-14
+  },
+  {
+    "id": "sawtooth_partial_sum_at_half_pi",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, section 22.5 convergence theorem",
+    "reason": "Sawtooth partial sum 2(sin x - sin2x/2 + sin3x/3) at x=pi/2 equals 2(1-1/3)=4/3, approaching pi/2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(2*(sin(pi/2)-sin(pi)/2+sin(3*pi/2)/3), digits: 16)",
+    "approx": 1.333333333333333,
+    "atol": 1e-14
+  },
+  {
+    "id": "triangle_partial_sum_at_zero",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic22.pdf",
+    "reference": "MIT ES.1803 Topic 22, Example 22.2",
+    "reason": "Triangle series at x=0 with two odd harmonics: pi/2-(4/pi)(1+1/9), approaching 0 from above. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(pi/2-(4/pi)*(1+1/9), digits: 16)",
+    "approx": 0.156085721533605,
+    "atol": 1e-14
+  },
+  {
+    "id": "heat_mode1_decay_at_unit_time",
+    "source": "https://ocw.mit.edu/courses/18-086-mathematical-methods-for-engineers-ii-spring-2006/pages/readings/",
+    "reference": "MIT 18.086 section 5.4 heat equation, mode decay exp(-k^2 t)",
+    "reason": "Mode 1 amplitude factor at t=1 is exp(-1). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-1), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "heat_mode3_decay_at_unit_time",
+    "source": "https://ocw.mit.edu/courses/18-086-mathematical-methods-for-engineers-ii-spring-2006/pages/readings/",
+    "reference": "MIT 18.086 section 5.4 heat equation, mode decay exp(-k^2 t)",
+    "reason": "Mode 3 decays as exp(-9t), so at t=1 the factor is exp(-9), far smaller than mode 1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-9), digits: 16)",
+    "approx": 0.000123409804087,
+    "atol": 1e-14
+  },
+  {
+    "id": "heat_mode_ratio_third_to_first",
+    "source": "https://ocw.mit.edu/courses/18-086-mathematical-methods-for-engineers-ii-spring-2006/pages/readings/",
+    "reference": "MIT 18.086 section 5.4 heat equation, mode decay exp(-k^2 t)",
+    "reason": "Ratio of mode 3 to mode 1 decay factors at t=1/4 is exp(-(9-1)/4)=exp(-2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-9/4)/exp(-1/4), digits: 16)",
+    "approx": 0.135335283236613,
+    "atol": 1e-14
+  },
+  {
+    "id": "heat_mode2_half_life",
+    "source": "https://ocw.mit.edu/courses/18-086-mathematical-methods-for-engineers-ii-spring-2006/pages/readings/",
+    "reference": "MIT 18.086 section 5.4 heat equation, mode decay exp(-k^2 t)",
+    "reason": "Mode 2 half-life solves exp(-4t)=1/2, giving t=log(2)/4. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(2)/4, digits: 16)",
+    "approx": 0.173286795139986,
+    "atol": 1e-14
+  },
+  {
+    "id": "heat_two_mode_value_at_midpoint",
+    "source": "https://ocw.mit.edu/courses/18-086-mathematical-methods-for-engineers-ii-spring-2006/pages/readings/",
+    "reference": "MIT 18.086 section 5.4 heat equation, superposition of modes",
+    "reason": "u=exp(-t)sin x + (1/3)exp(-9t)sin 3x at x=pi/2,t=1: exp(-1)-(1/3)exp(-9). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-1)*sin(pi/2)+(1/3)*exp(-9)*sin(3*pi/2), digits: 16)",
+    "approx": 0.36783830457008,
+    "atol": 1e-14
+  },
+  {
+    "id": "heat_square_profile_center_early_time",
+    "source": "https://ocw.mit.edu/courses/18-086-mathematical-methods-for-engineers-ii-spring-2006/pages/readings/",
+    "reference": "MIT 18.086 section 5.4 heat equation, Fourier sine series solution",
+    "reason": "Constant initial profile on 0..pi has b_n=4/(n pi) odd; at center x=pi/2, t=1/10, two modes give (4/pi)(exp(-1/10)-(1/3)exp(-9/10)). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((4/pi)*(exp(-1/10)-(1/3)*exp(-9/10)), digits: 16)",
+    "approx": 0.979521259375695,
+    "atol": 1e-14
+  },
+  {
+    "id": "heat_energy_decay_two_modes",
+    "source": "https://ocw.mit.edu/courses/18-086-mathematical-methods-for-engineers-ii-spring-2006/pages/readings/",
+    "reference": "MIT 18.086 section 5.4 heat equation, energy dissipation",
+    "reason": "Energy proportional to sum b_n^2 exp(-2n^2 t); modes 1 and 3 with b=1,1/3 at t=1/2 give exp(-1)+(1/9)exp(-9). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-1)+(1/9)*exp(-9), digits: 16)",
+    "approx": 0.367893153371896,
+    "atol": 1e-14
+  }
+]

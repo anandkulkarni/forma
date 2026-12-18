@@ -91,6 +91,7 @@ def calculate(engine, name, args, opts, at):
     request = sp.Integral(expr, (x, a, b))
     closed = not request.free_symbols
     valid = None
+    try_exact = engine.mode != "numeric"
     if (a <= b) is sp.true or (a > b) is sp.true:
         lo, hi = (a, b) if (a <= b) is sp.true else (b, a)
         region = sp.Interval(lo, hi)
@@ -106,10 +107,14 @@ def calculate(engine, name, args, opts, at):
                             )
             if closed:
                 valid = continuous(expr, x, region, v.guards)
+                # Never sample across a domain gap. For a possible improper
+                # endpoint, try a finite symbolic integral before rounding.
+                if not try_exact and not valid and lo != hi:
+                    try_exact = continuous(expr, x, sp.Interval.open(lo, hi), v.guards)
         except NotImplementedError:
             pass
     budget = engine.session.budget
-    if engine.mode != "numeric" and effort(expr) <= budget:
+    if try_exact and effort(expr) <= budget:
         result = request.doit()
         if result.has(sp.zoo, sp.nan, sp.oo, -sp.oo):
             raise FormaError(at, "E_DIVERGENT", "Ordinary integral diverges.")

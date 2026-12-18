@@ -1,0 +1,300 @@
+[
+  {
+    "id": "lu_multiplier_two_by_two",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-5/",
+    "reference": "MIT 18.335J Lecture 13, LU factorization",
+    "reason": "For A=[[2,1],[4,3]] the elimination multiplier is a21/a11=4/2=2, stored as L21.",
+    "expr": "4/2",
+    "exact": "2"
+  },
+  {
+    "id": "lu_second_pivot_entry",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-5/",
+    "reference": "MIT 18.335J Lecture 13, LU factorization",
+    "reason": "Subtracting 2 times row 1 from row 2 gives U22=3-2*1=1.",
+    "expr": "3-2*1",
+    "exact": "1"
+  },
+  {
+    "id": "lu_product_lower_right_entry",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-5/",
+    "reference": "MIT 18.335J Lecture 13, LU factorization",
+    "reason": "L=[[1,0],[2,1]] and U=[[2,1],[0,1]] multiply back to A, whose (2,2) entry is 2*1+1*1=3.",
+    "expr": "([[1,0],[2,1]]*[[2,1],[0,1]])[2,2]",
+    "exact": "3"
+  },
+  {
+    "id": "lu_forward_substitution_second",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-5/",
+    "reference": "MIT 18.335J Lecture 13, LU factorization",
+    "reason": "Solving Ly=b for b=(3,10) gives y1=3 then y2=10-2*y1=4.",
+    "expr": "10-2*3",
+    "exact": "4"
+  },
+  {
+    "id": "lu_back_substitution_first",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-5/",
+    "reference": "MIT 18.335J Lecture 13, LU factorization",
+    "reason": "Solving Ux=y with y=(3,4) gives x2=4 then x1=(3-1*x2)/2=-1/2.",
+    "expr": "(3-1*4)/2",
+    "exact": "-1/2"
+  },
+  {
+    "id": "lu_three_by_three_third_pivot",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-5/",
+    "reference": "MIT 18.335J Lecture 13, LU factorization",
+    "reason": "For A=[[2,1,1],[4,3,3],[8,7,9]] multipliers 2,4,3 successively reduce the (3,3) entry to 9-4*1-3*1=2, the third pivot.",
+    "expr": "9-4*1-3*1",
+    "exact": "2"
+  },
+  {
+    "id": "cholesky_first_diagonal_entry",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2005/f2e0190b9613966b6d249dc85b47aa5b_lecturenotes142.pdf",
+    "reference": "MIT 10.34 notes 1.4.2, Cholesky decomposition",
+    "reason": "For SPD A=[[4,2],[2,5]], L11=sqrt(a11)=sqrt(4)=2.",
+    "expr": "sqrt(4)",
+    "exact": "2"
+  },
+  {
+    "id": "cholesky_off_diagonal_entry",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2005/f2e0190b9613966b6d249dc85b47aa5b_lecturenotes142.pdf",
+    "reference": "MIT 10.34 notes 1.4.2, Cholesky decomposition",
+    "reason": "L21=a21/L11=2/2=1.",
+    "expr": "2/sqrt(4)",
+    "exact": "1"
+  },
+  {
+    "id": "cholesky_second_diagonal_entry",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2005/f2e0190b9613966b6d249dc85b47aa5b_lecturenotes142.pdf",
+    "reference": "MIT 10.34 notes 1.4.2, Cholesky decomposition",
+    "reason": "L22=sqrt(a22-L21^2)=sqrt(5-1)=2.",
+    "expr": "sqrt(5-1^2)",
+    "exact": "2"
+  },
+  {
+    "id": "cholesky_product_off_diagonal_entry",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2005/f2e0190b9613966b6d249dc85b47aa5b_lecturenotes142.pdf",
+    "reference": "MIT 10.34 notes 1.4.2, Cholesky decomposition",
+    "reason": "With L=[[2,0],[1,2]], LL^T has (2,1) entry 1*2+2*0=2, matching A21.",
+    "expr": "([[2,0],[1,2]]*transpose([[2,0],[1,2]]))[2,1]",
+    "exact": "2"
+  },
+  {
+    "id": "cholesky_three_by_three_l32_entry",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2005/f2e0190b9613966b6d249dc85b47aa5b_lecturenotes142.pdf",
+    "reference": "MIT 10.34 notes 1.4.2, Cholesky decomposition",
+    "reason": "For A=[[9,3,6],[3,5,4],[6,4,11]], L31=2,L21=1,L22=2, so L32=(a32-L31*L21)/L22=(4-2)/2=1.",
+    "expr": "(4-2*1)/2",
+    "exact": "1"
+  },
+  {
+    "id": "cholesky_three_by_three_l33_squared",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2005/f2e0190b9613966b6d249dc85b47aa5b_lecturenotes142.pdf",
+    "reference": "MIT 10.34 notes 1.4.2, Cholesky decomposition",
+    "reason": "Continuing that factorization, L33^2=a33-L31^2-L32^2=11-4-1=6.",
+    "expr": "11-2^2-1^2",
+    "exact": "6"
+  },
+  {
+    "id": "qr_first_q_column_first_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Gram-Schmidt QR",
+    "reason": "q1=a1/||a1||=(3,4)/5, so its first entry is 3/5.",
+    "expr": "3/sqrt(3^2+4^2)",
+    "exact": "3/5"
+  },
+  {
+    "id": "qr_r12_projection_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Gram-Schmidt QR",
+    "reason": "R12=q1^T a2=(3/5)*1+(4/5)*1=7/5 for second column (1,1).",
+    "expr": "dot([3/5,4/5],[1,1])",
+    "exact": "7/5"
+  },
+  {
+    "id": "qr_residual_first_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Gram-Schmidt QR",
+    "reason": "The Gram-Schmidt residual a2-R12*q1 has first entry 1-(7/5)(3/5)=4/25 (second entry -3/25).",
+    "expr": "1-(7/5)*(3/5)",
+    "exact": "4/25"
+  },
+  {
+    "id": "qr_second_r_diagonal_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Gram-Schmidt QR",
+    "reason": "R22 is the residual norm sqrt((4/25)^2+(3/25)^2)=5/25=1/5.",
+    "expr": "sqrt((4/25)^2+(3/25)^2)",
+    "exact": "1/5"
+  },
+  {
+    "id": "qr_orthonormality_off_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Gram-Schmidt QR",
+    "reason": "q2=(4/5,-3/5) is orthogonal to q1: 12/25-12/25=0, as Q^T Q=I requires.",
+    "expr": "dot([3/5,4/5],[4/5,-3/5])",
+    "exact": "0"
+  },
+  {
+    "id": "power_iteration_first_step_first_entry",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-7/",
+    "reference": "MIT 18.335J Lectures 18-19, power method",
+    "reason": "One power step from (1,0) with A=[[2,1],[1,2]] gives (2,1); first entry 2.",
+    "expr": "([[2,1],[1,2]]*[1,0])[1]",
+    "exact": "2"
+  },
+  {
+    "id": "power_iteration_first_step_ratio",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-7/",
+    "reference": "MIT 18.335J Lectures 18-19, power method",
+    "reason": "After one step the iterate is (2,1), component ratio 1/2, moving toward the dominant eigenvector (1,1).",
+    "expr": "([[2,1],[1,2]]*[1,0])[2]/([[2,1],[1,2]]*[1,0])[1]",
+    "exact": "1/2"
+  },
+  {
+    "id": "power_iteration_second_step_ratio",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-7/",
+    "reference": "MIT 18.335J Lectures 18-19, power method",
+    "reason": "The second iterate is A(2,1)=(5,4), ratio 4/5, closer to 1 as power iteration converges to (1,1) direction.",
+    "expr": "([[2,1],[1,2]]*([[2,1],[1,2]]*[1,0]))[2]/([[2,1],[1,2]]*([[2,1],[1,2]]*[1,0]))[1]",
+    "exact": "4/5"
+  },
+  {
+    "id": "power_iteration_rayleigh_first_estimate",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-7/",
+    "reference": "MIT 18.335J Lectures 18-19, power method",
+    "reason": "Rayleigh quotient at (2,1): A(2,1)=(5,4), dot=14, norm squared=5, estimate 14/5 toward dominant eigenvalue 3.",
+    "expr": "dot([2,1],[[2,1],[1,2]]*[2,1])/dot([2,1],[2,1])",
+    "exact": "14/5"
+  },
+  {
+    "id": "power_iteration_rayleigh_second_estimate",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-7/",
+    "reference": "MIT 18.335J Lectures 18-19, power method",
+    "reason": "Rayleigh quotient at (5,4): A(5,4)=(14,13), dot=122, norm squared=41, estimate 122/41, nearer 3.",
+    "expr": "dot([5,4],[[2,1],[1,2]]*[5,4])/dot([5,4],[5,4])",
+    "exact": "122/41"
+  },
+  {
+    "id": "power_iteration_normalized_first_entry",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-7/",
+    "reference": "MIT 18.335J Lectures 18-19, power method",
+    "reason": "Normalizing first iterate (2,1) by its norm sqrt(5) gives first entry 2/sqrt(5), rounded to 15 decimals so 1e-14 covers rounding.",
+    "expr": "numeric(2/sqrt(5), digits: 16)",
+    "approx": 0.894427190999916,
+    "atol": 1e-14
+  },
+  {
+    "id": "condition_two_norm_symmetric_matrix",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/c49f43ba121c3d8ac5bb82252112b90c_MIT10_34F15_ReviewQuiz1.pdf",
+    "reference": "MIT 10.34 Quiz 1 review, condition number",
+    "reason": "[[2,1],[1,2]] is SPD with eigenvalues 3 and 1, hence singular values 3,1 and kappa_2=3.",
+    "expr": "3/1",
+    "exact": "3"
+  },
+  {
+    "id": "condition_inf_norm_symmetric_matrix",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/c49f43ba121c3d8ac5bb82252112b90c_MIT10_34F15_ReviewQuiz1.pdf",
+    "reference": "MIT 10.34 Quiz 1 review, condition number",
+    "reason": "||A||_inf=3 for A=[[2,1],[1,2]] and A^-1=(1/3)[[2,-1],[-1,2]] has inf-norm 1, so kappa_inf=3*1=3.",
+    "expr": "(2+1)*((2+1)/3)",
+    "exact": "3"
+  },
+  {
+    "id": "condition_inf_norm_triangular_matrix",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/c49f43ba121c3d8ac5bb82252112b90c_MIT10_34F15_ReviewQuiz1.pdf",
+    "reference": "MIT 10.34 Quiz 1 review, condition number",
+    "reason": "For A=[[4,1],[0,2]], ||A||_inf=5 and A^-1=[[1/4,-1/8],[0,1/2]] has inf-norm 1/2, so kappa_inf=5/2.",
+    "expr": "(4+1)*(1/2)",
+    "exact": "5/2"
+  },
+  {
+    "id": "condition_digits_lost_thousand",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/c49f43ba121c3d8ac5bb82252112b90c_MIT10_34F15_ReviewQuiz1.pdf",
+    "reference": "MIT 10.34 Quiz 1 review, condition number",
+    "reason": "kappa=1000 loses about log10(1000)=3 decimal digits; log ratio converts natural log to base 10, value 3 rounded to 15 decimals.",
+    "expr": "numeric(log(1000)/log(10), digits: 16)",
+    "approx": 3.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "condition_two_norm_scaled_identity",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/c49f43ba121c3d8ac5bb82252112b90c_MIT10_34F15_ReviewQuiz1.pdf",
+    "reference": "MIT 10.34 Quiz 1 review, condition number",
+    "reason": "7I has both singular values equal to 7, so kappa_2=7/7=1; scaling does not change conditioning.",
+    "expr": "7/7",
+    "exact": "1"
+  },
+  {
+    "id": "jacobi_first_step_x_entry",
+    "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1db629809ad5068cc7c850bc00a129e7_MIT2_29S15_Lecture9.pdf",
+    "reference": "MIT 2.29 Lecture 9, Jacobi and Gauss-Seidel",
+    "reason": "Jacobi from (0,0) for 4x+y=9, x+3y=8: x1=(9-1*0)/4=9/4.",
+    "expr": "(9-1*0)/4",
+    "exact": "9/4"
+  },
+  {
+    "id": "jacobi_first_step_y_entry",
+    "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1db629809ad5068cc7c850bc00a129e7_MIT2_29S15_Lecture9.pdf",
+    "reference": "MIT 2.29 Lecture 9, Jacobi and Gauss-Seidel",
+    "reason": "Jacobi uses only old values, so y1=(8-1*0)/3=8/3.",
+    "expr": "(8-1*0)/3",
+    "exact": "8/3"
+  },
+  {
+    "id": "jacobi_second_step_x_entry",
+    "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1db629809ad5068cc7c850bc00a129e7_MIT2_29S15_Lecture9.pdf",
+    "reference": "MIT 2.29 Lecture 9, Jacobi and Gauss-Seidel",
+    "reason": "Second Jacobi sweep: x2=(9-y1)/4=(9-8/3)/4=19/12.",
+    "expr": "(9-8/3)/4",
+    "exact": "19/12"
+  },
+  {
+    "id": "jacobi_second_step_y_entry",
+    "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1db629809ad5068cc7c850bc00a129e7_MIT2_29S15_Lecture9.pdf",
+    "reference": "MIT 2.29 Lecture 9, Jacobi and Gauss-Seidel",
+    "reason": "Second Jacobi sweep: y2=(8-x1)/3=(8-9/4)/3=23/12, using the previous x, not the new one.",
+    "expr": "(8-9/4)/3",
+    "exact": "23/12"
+  },
+  {
+    "id": "gauss_seidel_second_step_x_entry",
+    "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1db629809ad5068cc7c850bc00a129e7_MIT2_29S15_Lecture9.pdf",
+    "reference": "MIT 2.29 Lecture 9, Jacobi and Gauss-Seidel",
+    "reason": "Gauss-Seidel first sweep gives x=9/4 then y=(8-9/4)/3=23/12 immediately; second sweep x=(9-23/12)/4=85/48.",
+    "expr": "(9-23/12)/4",
+    "exact": "85/48"
+  },
+  {
+    "id": "gauss_seidel_second_step_y_entry",
+    "source": "https://ocw.mit.edu/courses/2-29-numerical-fluid-mechanics-spring-2015/1db629809ad5068cc7c850bc00a129e7_MIT2_29S15_Lecture9.pdf",
+    "reference": "MIT 2.29 Lecture 9, Jacobi and Gauss-Seidel",
+    "reason": "Gauss-Seidel second sweep uses the just-computed x=85/48: y=(8-85/48)/3=299/144, nearer the exact 23/11 than Jacobi.",
+    "expr": "(8-85/48)/3",
+    "exact": "299/144"
+  },
+  {
+    "id": "svd_largest_singular_value_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, SVD",
+    "reason": "diag(3,-2) has A^T A=diag(9,4); singular values are square roots 3 and 2, largest 3 (signs absorbed into U).",
+    "expr": "sqrt(9)",
+    "exact": "3"
+  },
+  {
+    "id": "svd_rank_one_largest_singular_value",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, SVD",
+    "reason": "Rank-one [[1,2],[2,4]] has one nonzero singular value equal to its Frobenius norm sqrt(1+4+4+16)=5.",
+    "expr": "sqrt(1+4+4+16)",
+    "exact": "5"
+  },
+  {
+    "id": "svd_symmetric_largest_singular_value",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, SVD",
+    "reason": "SPD [[2,1],[1,2]] has eigenvalues 2+1=3 and 2-1=1, which are also its singular values; largest is 3.",
+    "expr": "2+1",
+    "exact": "3"
+  }
+]

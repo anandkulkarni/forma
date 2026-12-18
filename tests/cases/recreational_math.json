@@ -1,0 +1,306 @@
+[
+  {
+    "id": "magic_constant_order_3",
+    "source": "https://en.wikipedia.org/wiki/Magic_squares",
+    "reference": "Magic constant M=n(n^2+1)/2",
+    "reason": "Entries 1..9 sum to 9(9+1)/2 shared equally by 3 rows, giving 3(9+1)/2.",
+    "expr": "3*(3^2+1)/2",
+    "exact": "15"
+  },
+  {
+    "id": "magic_constant_order_4",
+    "source": "https://en.wikipedia.org/wiki/Magic_squares",
+    "reference": "Magic constant M=n(n^2+1)/2",
+    "reason": "Entries 1..16 sum to 16(16+1)/2 shared equally by 4 rows, giving 4(16+1)/2.",
+    "expr": "4*(4^2+1)/2",
+    "exact": "34"
+  },
+  {
+    "id": "magic_constant_order_5",
+    "source": "https://en.wikipedia.org/wiki/Magic_squares",
+    "reference": "Magic constant M=n(n^2+1)/2",
+    "reason": "Entries 1..25 sum to 25(25+1)/2 shared equally by 5 rows, giving 5(25+1)/2.",
+    "expr": "5*(5^2+1)/2",
+    "exact": "65"
+  },
+  {
+    "id": "magic_constant_order_7",
+    "source": "https://en.wikipedia.org/wiki/Magic_squares",
+    "reference": "Magic constant M=n(n^2+1)/2",
+    "reason": "Entries 1..49 sum to 49(49+1)/2 shared equally by 7 rows, giving 7(49+1)/2.",
+    "expr": "7*(7^2+1)/2",
+    "exact": "175"
+  },
+  {
+    "id": "lo_shu_row_sum",
+    "source": "https://en.wikipedia.org/wiki/Magic_squares",
+    "reference": "Lo Shu 3x3 magic square",
+    "reason": "The Lo Shu top row 8,1,6 sums to the order-3 magic constant 15.",
+    "expr": "8+1+6",
+    "exact": "15"
+  },
+  {
+    "id": "durer_square_row_sum",
+    "source": "https://en.wikipedia.org/wiki/Magic_squares",
+    "reference": "Order-4 magic constant 34",
+    "reason": "Durer's top row 16,3,2,13 sums to 34, the order-4 magic constant.",
+    "expr": "16+3+2+13",
+    "exact": "34"
+  },
+  {
+    "id": "kaprekar_fixed_point_6174",
+    "source": "https://mathworld.wolfram.com/KaprekarRoutine.html",
+    "reference": "Kaprekar routine, fixed point 6174",
+    "reason": "Sorting 6174 descending and ascending gives 7641 and 1467; their difference is 6174 again.",
+    "expr": "7641-1467",
+    "exact": "6174"
+  },
+  {
+    "id": "kaprekar_fixed_point_495",
+    "source": "https://mathworld.wolfram.com/KaprekarRoutine.html",
+    "reference": "Kaprekar routine, three-digit fixed point 495",
+    "reason": "954-459=495, so 495 reproduces itself under the routine.",
+    "expr": "954-459",
+    "exact": "495"
+  },
+  {
+    "id": "kaprekar_step_from_3524",
+    "source": "https://mathworld.wolfram.com/KaprekarRoutine.html",
+    "reference": "Kaprekar routine definition",
+    "reason": "Digits of 3524 sorted descending minus ascending: 5432-2345=3087.",
+    "expr": "5432-2345",
+    "exact": "3087"
+  },
+  {
+    "id": "kaprekar_step_from_3087",
+    "source": "https://mathworld.wolfram.com/KaprekarRoutine.html",
+    "reference": "Kaprekar routine definition",
+    "reason": "Keeping the leading zero, 8730-0378=8352, the next iterate toward 6174.",
+    "expr": "8730-378",
+    "exact": "8352"
+  },
+  {
+    "id": "kaprekar_repdigit_collapses",
+    "source": "https://mathworld.wolfram.com/KaprekarRoutine.html",
+    "reference": "Kaprekar routine, degenerate case",
+    "reason": "A repdigit sorts to itself both ways, so the difference is 0.",
+    "expr": "7777-7777",
+    "exact": "0"
+  },
+  {
+    "id": "kaprekar_constant_digit_sum",
+    "source": "https://mathworld.wolfram.com/KaprekarRoutine.html",
+    "reference": "Kaprekar constant 6174",
+    "reason": "Digit sum 6+1+7+4=18, consistent with every Kaprekar output being divisible by 9.",
+    "expr": "6+1+7+4",
+    "exact": "18"
+  },
+  {
+    "id": "collatz_odd_step_from_seven",
+    "source": "https://en.wikipedia.org/wiki/Collatz_conjecture",
+    "reference": "Collatz map, odd case 3n+1",
+    "reason": "7 is odd, so the next term is 3*7+1=22.",
+    "expr": "3*7+1",
+    "exact": "22"
+  },
+  {
+    "id": "collatz_two_steps_from_seven",
+    "source": "https://en.wikipedia.org/wiki/Collatz_conjecture",
+    "reference": "Collatz map",
+    "reason": "7->22->11: odd step then halving gives (3*7+1)/2=11.",
+    "expr": "(3*7+1)/2",
+    "exact": "11"
+  },
+  {
+    "id": "collatz_from_six_reaches_one",
+    "source": "https://en.wikipedia.org/wiki/Collatz_conjecture",
+    "reference": "Collatz orbit of 6",
+    "reason": "6->3->10->5->16->8->4->2->1 in eight steps; the nested arithmetic follows that orbit to 1.",
+    "expr": "(((((6/2*3+1)/2*3+1)/2)/2)/2)/2",
+    "exact": "1"
+  },
+  {
+    "id": "collatz_from_twentyseven_two_steps",
+    "source": "https://en.wikipedia.org/wiki/Collatz_conjecture",
+    "reference": "Collatz map",
+    "reason": "27->82->41, computed as (3*27+1)/2=41.",
+    "expr": "(3*27+1)/2",
+    "exact": "41"
+  },
+  {
+    "id": "collatz_from_nineteen_peak_step",
+    "source": "https://en.wikipedia.org/wiki/Collatz_conjecture",
+    "reference": "Collatz orbit of 19",
+    "reason": "19->58->29->88, and 88 is the largest value in the orbit of 19.",
+    "expr": "(3*((3*19+1)/2)+1)",
+    "exact": "88"
+  },
+  {
+    "id": "palindromes_two_digit_count",
+    "source": "https://www.cs.ucdavis.edu/~rogaway/classes/120/spring23/ps1-solns.pdf",
+    "reference": "Problem 1: D_n=9*10^floor((n-1)/2)",
+    "reason": "Two-digit palindromes are determined by the first digit: 9 choices.",
+    "expr": "9*10^0",
+    "exact": "9"
+  },
+  {
+    "id": "palindromes_three_digit_count",
+    "source": "https://www.cs.ucdavis.edu/~rogaway/classes/120/spring23/ps1-solns.pdf",
+    "reference": "Problem 1: D_3=90",
+    "reason": "First digit 9 choices, middle digit 10 choices, last mirrors first: 90.",
+    "expr": "9*10",
+    "exact": "90"
+  },
+  {
+    "id": "palindromes_five_digit_count",
+    "source": "https://www.cs.ucdavis.edu/~rogaway/classes/120/spring23/ps1-solns.pdf",
+    "reference": "Problem 1: D_5=900",
+    "reason": "First three digits determine a five-digit palindrome: 9*10*10=900.",
+    "expr": "9*10^2",
+    "exact": "900"
+  },
+  {
+    "id": "palindromes_up_to_three_digits",
+    "source": "https://www.cs.ucdavis.edu/~rogaway/classes/120/spring23/ps1-solns.pdf",
+    "reference": "Problem 1: D_1+D_2+D_3",
+    "reason": "9+9+90=108 positive palindromes have at most three digits.",
+    "expr": "9+9+90",
+    "exact": "108"
+  },
+  {
+    "id": "even_palindrome_divisible_by_eleven",
+    "source": "https://www.cs.ucdavis.edu/~rogaway/classes/120/spring23/ps1-solns.pdf",
+    "reference": "Palindromic numbers, even length",
+    "reason": "1221=11*111, illustrating that even-length palindromes are divisible by 11.",
+    "expr": "1221/11",
+    "exact": "111"
+  },
+  {
+    "id": "reverse_add_palindrome_47",
+    "source": "https://www.cs.ucdavis.edu/~rogaway/classes/120/spring23/ps1-solns.pdf",
+    "reference": "Palindromic numbers",
+    "reason": "47 plus its reversal 74 gives the palindrome 121 in one reverse-add step.",
+    "expr": "47+74",
+    "exact": "121"
+  },
+  {
+    "id": "chessboard_grains_tenth_square",
+    "source": "https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem",
+    "reference": "Wheat and chessboard, square k holds 2^(k-1)",
+    "reason": "Square 10 holds 2^9=512 grains.",
+    "expr": "2^9",
+    "exact": "512"
+  },
+  {
+    "id": "chessboard_first_row_grains",
+    "source": "https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem",
+    "reference": "Geometric series sum 2^n-1",
+    "reason": "First row total is 1+2+...+128=2^8-1=255.",
+    "expr": "sum(i in 0..7, 2^i)",
+    "exact": "255"
+  },
+  {
+    "id": "chessboard_first_half_grains",
+    "source": "https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem",
+    "reference": "Geometric series sum 2^n-1",
+    "reason": "First 32 squares total 2^32-1=4294967295 grains.",
+    "expr": "2^32-1",
+    "exact": "4294967295"
+  },
+  {
+    "id": "chessboard_total_grains",
+    "source": "https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem",
+    "reference": "Wheat and chessboard total 2^64-1",
+    "reason": "All 64 squares total 2^64-1 grains by the geometric series formula.",
+    "expr": "2^64-1",
+    "exact": "18446744073709551615"
+  },
+  {
+    "id": "coin_weighing_two_outcomes",
+    "source": "https://math.mit.edu/~djk/18.310/Lecture-Notes/weighing.pdf",
+    "reference": "Lecture 1 Weighing, section 0.2",
+    "reason": "Two balance weighings have 3^2=9 outcome sequences.",
+    "expr": "3^2",
+    "exact": "9"
+  },
+  {
+    "id": "coin_weighing_three_outcomes",
+    "source": "https://math.mit.edu/~djk/18.310/Lecture-Notes/weighing.pdf",
+    "reference": "Lecture 1 Weighing, section 0.2",
+    "reason": "Three weighings have 3^3=27 outcome sequences.",
+    "expr": "3^3",
+    "exact": "27"
+  },
+  {
+    "id": "coin_unknown_direction_twelve",
+    "source": "https://math.mit.edu/~djk/18.310/Lecture-Notes/weighing.pdf",
+    "reference": "Lecture 1 Weighing, 12 coins in 3 weighings",
+    "reason": "With unknown direction, (3^3-3)/2=12 coins can be resolved in three weighings.",
+    "expr": "(3^3-3)/2",
+    "exact": "12"
+  },
+  {
+    "id": "coin_unknown_direction_four_weighings",
+    "source": "https://math.mit.edu/~djk/18.310/Lecture-Notes/weighing.pdf",
+    "reference": "Lecture 1 Weighing, lower bound 3^k>=2n-1",
+    "reason": "Four weighings resolve up to (3^4-3)/2=39 coins with unknown direction.",
+    "expr": "(3^4-3)/2",
+    "exact": "39"
+  },
+  {
+    "id": "hanoi_three_disks_moves",
+    "source": "https://www3.cs.stonybrook.edu/~cse547/newLec1.pdf",
+    "reference": "Tower of Hanoi, T_n=2^n-1",
+    "reason": "Three disks need 2^3-1=7 moves minimum.",
+    "expr": "2^3-1",
+    "exact": "7"
+  },
+  {
+    "id": "hanoi_recurrence_five_disks",
+    "source": "https://www3.cs.stonybrook.edu/~cse547/newLec1.pdf",
+    "reference": "Tower of Hanoi recurrence T_n=2T_(n-1)+1",
+    "reason": "From T_4=15, five disks need 2*15+1=31 moves.",
+    "expr": "2*15+1",
+    "exact": "31"
+  },
+  {
+    "id": "josephus_survivor_10",
+    "source": "https://arxiv.org/html/2403.18110v2/",
+    "reference": "Josephus closed form J(2^m+l)=2l+1",
+    "reason": "10=8+2 with 8 a power of two, so the survivor (every second eliminated) is 2*2+1.",
+    "expr": "2*2+1",
+    "exact": "5"
+  },
+  {
+    "id": "josephus_survivor_41",
+    "source": "https://arxiv.org/html/2403.18110v2/",
+    "reference": "Josephus closed form J(2^m+l)=2l+1",
+    "reason": "41=32+9 with 32 a power of two, so the survivor (every second eliminated) is 2*9+1.",
+    "expr": "2*9+1",
+    "exact": "19"
+  },
+  {
+    "id": "josephus_survivor_16",
+    "source": "https://arxiv.org/html/2403.18110v2/",
+    "reference": "Josephus closed form J(2^m+l)=2l+1",
+    "reason": "16=16+0 with 16 a power of two, so the survivor (every second eliminated) is 2*0+1.",
+    "expr": "2*0+1",
+    "exact": "1"
+  },
+  {
+    "id": "josephus_survivor_100",
+    "source": "https://arxiv.org/html/2403.18110v2/",
+    "reference": "Josephus closed form J(2^m+l)=2l+1",
+    "reason": "100=64+36 with 64 a power of two, so the survivor (every second eliminated) is 2*36+1.",
+    "expr": "2*36+1",
+    "exact": "73"
+  },
+  {
+    "id": "josephus_survivor_7",
+    "source": "https://arxiv.org/html/2403.18110v2/",
+    "reference": "Josephus closed form J(2^m+l)=2l+1",
+    "reason": "7=4+3 with 4 a power of two, so the survivor (every second eliminated) is 2*3+1.",
+    "expr": "2*3+1",
+    "exact": "7"
+  }
+]
