@@ -34,6 +34,7 @@ class Judgment:
     cell: int | None = None
     at: object = None
     declared: Type = ANY
+    symbolic: bool = False
 
 
 def prelude():
@@ -48,10 +49,11 @@ class Scope:
         self.names = {}
 
     def lookup(self, t, name):
-        if name in self.names:
-            return self.names[name]
-        if self.parent:
-            return self.parent.lookup(t, name)
+        current = self
+        while current is not None:
+            if name in current.names:
+                return current.names[name]
+            current = current.parent
         raise FormaError(t, "E_NAME", f"Unknown name {name}. Declare symbol {name} for an unknown.")
 
     def add(self, t, name, binding):
@@ -73,6 +75,8 @@ class Checker:
         self.pure = False
         self.depth = 0
         self.mode = "auto"
+        self.refined = {}
+        self.specializing = set()
 
     def program(self, nodes, outer, requested=None):
         scope = Scope(outer)
@@ -104,6 +108,13 @@ class Checker:
             else:
                 body = True
                 self.visit(n, scope)
+        # Keep refinements transactional across REPL submissions.
+        for name, binding in self.refined.values():
+            home = scope
+            while home and name not in home.names:
+                home = home.parent
+            if home and home.names[name] is binding:
+                scope.names[name] = replace(binding, type=REAL)
         return scope, exports
 
     def annotation(self, node, scope):
@@ -181,7 +192,7 @@ class Checker:
             if binding.cell is not None and binding.cell != self.depth:
                 raise FormaError(at, "E_EFFECT", "A function cannot capture a mutable cell.")
             self.guards.extend(binding.guards)
-            return binding.type
+            return REAL if id(binding) in self.refined else binding.type
         if k == "number":
             return number_type(name)
         if k == "string":
@@ -193,7 +204,8 @@ class Checker:
                 typ = self.annotation(p.args[0], s)
                 if typ != ANY and typ.name not in NUMBERS:
                     raise FormaError(p.at, "E_TYPE", "Only scalar numeric symbols are supported.")
-                s.add(p.at, p.value, Judgment(typ))
+                s.add(p.at, p.value, Judgment(typ, symbolic=True))
+                self.graph[id(p)] = s.names[p.value]
             return UNIT
         if k == "record":
             fields = dict(self.parameters(a, Scope(s)))
@@ -238,7 +250,8 @@ class Checker:
                 body = self.isolated(lambda: self.visit(a[2], inner), k != "proc")
                 expect(body, result, at)
                 if result == ANY:
-                    typ = replace(typ, args=(*typ.args[:-1], body))
+                    template = (a[2], s) if body == ANY and k != "proc" else None
+                    typ = replace(typ, args=(*typ.args[:-1], body), template=template)
                     if name:
                         s.names[name].type = typ
             return UNIT if name else typ
@@ -306,6 +319,9 @@ class Checker:
                 raise FormaError(at, "E_TYPE", f"Expected a numeric operand, got {t}.")
             return t
         if k == "compare":
+            if any(op in ("<", "<=", ">", ">=") for op in name.split()):
+                for operand in a:
+                    self.constrain_real(operand, s)
             ts = [self.visit(x, s) for x in a]
             for op, x, y in zip(name.split(), ts, ts[1:]):
                 if op in (">", "<", ">=", "<="):
@@ -322,6 +338,13 @@ class Checker:
                     self.guards.append(a[1].text.strip() + " != 0")
             if name == "^" and a[1].tag == "unary" and a[1].value == "-" and left == INT:
                 left = Type("Rat")
+            if (
+                name == "^"
+                and left.name == "Imaginary"
+                and a[1].tag == "number"
+                and a[1].value.isdigit()
+            ):
+                return REAL if int(a[1].value) % 2 == 0 else left
             return arithmetic(name, left, right, at)
         if k == "call":
             return self.call(n, s)
@@ -373,6 +396,29 @@ class Checker:
                 s.add(step.at, step.value, Judgment(PROP))
             if hint.text not in ("ring", "squares", "order", "nonnegative"):
                 raise FormaError(hint, "E_NAME", f"Unknown proof hint {hint.text}.")
+
+    def constrain_real(self, n, s):
+        if n.tag == "name":
+            binding = s.lookup(n.at, n.value)
+            if binding.symbolic and binding.type == ANY:
+                self.refined[id(binding)] = (n.value, binding)
+                # Update declarations in this graph only, never a previous submission.
+                if any(node is binding for node in self.graph.values()):
+                    binding.type = REAL
+
+    def specialize(self, t, bindings):
+        body, captured = t.template
+        if id(body) in self.specializing or len(self.specializing) >= 16:
+            return ANY
+        # Each call gets fresh parameter types and a separate graph. The closure's
+        # own graph remains generic, so calls at other types stay independent.
+        inner = Scope(captured)
+        inner.names = {k: Judgment(v) for k, v in bindings.items()}
+        checker = Checker({}, self.load)
+        checker.specializing = self.specializing | {id(body)}
+        checker.pure = True
+        checker.mode = self.mode
+        return checker.visit(body, inner)
 
     def call(self, n, s):
         callee, *args = n.args
@@ -436,14 +482,25 @@ class Checker:
             for pair in pos[1:]:
                 if pair.tag != "compare" or pair.value != "=":
                     raise FormaError(pair.at, "E_ARG", "Expected a substitution such as x = 2.")
+        if name in ("diff", "integrate", "limit"):
+            self.constrain_real(pos[1], s)
+        elif name in ("grad", "jacobian", "hessian") and pos[1].tag == "array":
+            for variable in pos[1].args:
+                self.constrain_real(variable, s)
         prev = self.mode
         if name in ("numeric", "exact"):
             if prev not in ("auto", name):
                 raise FormaError(at, "E_MODE", "Cannot mix exact and numeric contexts.")
             self.mode = name
+        old_pure = self.pure
+        if name in ("plot", "parametric", "heatmap", "surface", "contour", "ode", "pde"):
+            self.pure = True
         vals = [self.visit(x, s) for x in pos]
         opts = {k: self.visit(v, s) for k, v in kw.items()}
         self.mode = prev
+        self.pure = old_pure
+        if any(v.builtin in EFFECTS or v.name == "Procedure" for v in [*vals, *opts.values()]):
+            raise FormaError(at, "E_EFFECT", "Call an effectful operation directly in a procedure.")
         if any(v.builtin in SPECIAL for v in [*vals, *opts.values()]):
             raise FormaError(at, "E_TYPE", "Special forms cannot be passed as values.")
         if not name:
@@ -451,6 +508,8 @@ class Checker:
                 bindings = bind_args([key for key, _ in t.signature], vals, opts, at)
                 for key, typ in t.signature:
                     expect(bindings[key], typ, at)
+                if t.template and bindings and any(v != ANY for v in bindings.values()):
+                    return self.specialize(t, bindings)
                 if t.name == "Constructor":
                     fields = {k: bindings[k] if typ == ANY else typ for k, typ in t.signature}
                     return replace(
@@ -471,6 +530,31 @@ class Checker:
             "Imaginary",
         ):
             raise FormaError(at, "E_TYPE", f"{name} needs a continuous real variable.")
+        if name in (
+            "sqrt",
+            "log",
+            "exp",
+            "sin",
+            "cos",
+            "tan",
+            "sinh",
+            "cosh",
+            "tanh",
+            "asin",
+            "acos",
+            "atan",
+        ):
+            if x != ANY and unlift(x).name not in NUMBERS:
+                raise FormaError(at, "E_TYPE", f"{name} expects a scalar.")
+            result = Type("Complex") if unlift(x).name in ("Complex", "Imaginary") else REAL
+            return Type("Approx", (result,)) if x.name == "Approx" else result
+        if name in ("diff", "integrate", "limit"):
+            return Type("Complex") if x.name in ("Complex", "Imaginary") else REAL
+        if name == "grad" and vals[1].dims:
+            return array(vals[1].dims, REAL)
+        if name in ("jacobian", "hessian") and vals[1].dims:
+            rows = vals[1].dims if name == "hessian" else x.dims
+            return array((*rows, *vals[1].dims), REAL)
         if name == "exact" and x.name == "Approx":
             raise FormaError(at, "E_INEXACT", "An approximation cannot be made exact.")
         if name == "numeric":

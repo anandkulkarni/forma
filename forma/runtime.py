@@ -1,12 +1,12 @@
 """Execute elaborated programs with lexical closures and transactional submissions."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import sympy as sp
 
 from .compiler import Compiler
-from .library import REDUCTIONS, SIGNATURES, SPECIAL
+from .library import EFFECTS, REDUCTIONS, SIGNATURES, SPECIAL
 from .operators import binary, compare, fold, index, iterate, tensor
 from .syntax import FormaError
 from .types import ANY, Type, bind_args, expect
@@ -122,7 +122,7 @@ class Engine:
         self.remaining = session.limit
         self.assumptions = ()
         self.active = set()
-        self.variables = {}
+        self.pure = False
         self.samples = {}
 
     def tick(self, at):
@@ -170,13 +170,21 @@ class Engine:
             return scalar(k == "true")
         if k == "name":
             v = env[name]
+            if (
+                isinstance(v, Scalar)
+                and v.term.is_Symbol
+                and not v.domain
+                and self.graph[id(n)].type.name == "Real"
+            ):
+                return replace(v, domain="Real")
             return v.value if isinstance(v, Cell) else v
         if k == "symbol":
             for p in a:
-                env[p.value] = symbol(p.value, p.args[0].value if p.args[0] else "")
+                typ = self.graph[id(p)].type
+                env[p.value] = symbol(p.value, typ.name if typ != ANY else "")
             return None
         if k == "unknown":
-            unknown = sp.Function(name, real=bool(a[1] and a[1].value == "Real"))
+            unknown = sp.Function(name, **({"real": True} if a[1] and a[1].value == "Real" else {}))
 
             def apply_unknown(*args):
                 return scalar(unknown(*(term(v, at) for v in args)), *args, at=at)
@@ -226,6 +234,10 @@ class Engine:
         if k == "if":
             test = self.eval(a[0], env)
             choice = truth(test, at, True)
+            if choice is None and self.assumptions:
+                refined = sp.refine(test.term, sp.And(*self.assumptions))
+                if refined in (sp.true, sp.false):
+                    choice = refined is sp.true
             if choice is not None:
                 result = self.eval(a[1] if choice else a[2], env)
                 for g in getattr(test, "guards", ()):
@@ -316,10 +328,14 @@ class Engine:
         if isinstance(fn, Native):
             return fn.fn(*pos, **kw)
         if isinstance(fn, Builtin):
+            if self.pure and fn.name in EFFECTS:
+                raise FormaError(at, "E_EFFECT", "Use a procedure for I/O.")
             return self.builtin(fn.name, pos, kw, at)
         if not isinstance(fn, Closure) or fn.node.tag == "theorem":
             raise FormaError(at, "E_CALL", "Expected a function. Use * to multiply.")
         n = fn.node
+        if self.pure and n.tag == "proc":
+            raise FormaError(at, "E_EFFECT", "A pure function cannot call a procedure.")
         params = dict(fn.typ.signature)
         fields = bind_args(list(params), pos, kw, at)
         local = {**fn.env, **fields}
@@ -338,11 +354,16 @@ class Engine:
             return scalar(
                 sp.Function(n.value)(*(term(v, at) for v in fields.values())), *fields.values()
             )
+        was_active = id(fn) in self.active
         self.active.add(id(fn))
+        previous = self.pure
+        self.pure = n.tag != "proc"
         try:
             result = self.eval(n.args[-1], local)
         finally:
-            self.active.discard(id(fn))
+            self.pure = previous
+            if not was_active:
+                self.active.discard(id(fn))
         if n.args[1]:
             enforce(result, fn.typ.args[-1], at, local)
         return result
@@ -364,6 +385,8 @@ class Engine:
                 return str(typ)
             return {"type": str(typ), "obligations": judgment.guards, "effects": judgment.effects}
         if name in ("exact", "numeric"):
+            if self.mode not in ("auto", name):
+                raise FormaError(at, "E_MODE", "Cannot mix exact and numeric contexts.")
             old = self.mode, self.digits
             if "digits" in kw:
                 self.digits = integer(self.eval(kw["digits"], env), at)

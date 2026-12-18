@@ -58,3 +58,34 @@ class CheckerTests(unittest.TestCase):
             path.write_text("module Geometry; import Geometry")
             with self.assertRaisesRegex(FormaError, "E_MODULE"):
                 Compiler([folder]).compile("import Geometry")
+
+    def test_generic_calls_specialize_independently(self):
+        from forma.runtime import Session
+
+        s = Session()
+        s.submit("f(t):=t*t")
+        self.assertEqual(s.submit("typeOf(f(3))"), "Int")
+        self.assertEqual(s.submit("typeOf(f([[1,2],[3,4]]))"), "Mat[2, 2, Int]")
+        with self.assertRaisesRegex(FormaError, "E_SHAPE"):
+            s.submit("f([1,2])")
+
+    def test_effectful_higher_order_inputs(self):
+        for source in (
+            "f(t):=map(print,[t])",
+            "f(t):=compose(print,sin)(t)",
+            "symbol x: Real; plot(do {print(x);x}, x in interval(1,2))",
+        ):
+            with self.subTest(source=source), self.assertRaisesRegex(FormaError, "E_EFFECT"):
+                Compiler().compile(source)
+
+    def test_inference_survives_only_successful_submissions(self):
+        from forma.runtime import Session
+
+        s = Session()
+        s.submit("symbol x")
+        with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+            s.submit("diff(x^2,x); 1/0")
+        self.assertEqual(s.submit("typeOf(x)"), "?")
+        s.submit("diff(x^2,x)")
+        self.assertEqual(s.submit("typeOf(x)"), "Real")
+        self.assertEqual(s.submit("solve(x^2=-1,x).values").items, ())

@@ -20,6 +20,7 @@ class Type:
     fields: dict | None = field(default=None, compare=False, repr=False)
     signature: tuple | None = field(default=None, compare=False, repr=False)
     builtin: str = ""
+    template: tuple | None = field(default=None, compare=False, repr=False)
 
     def __str__(self):
         parts = (*self.dims, *self.args)
