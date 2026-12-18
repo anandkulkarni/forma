@@ -54,6 +54,7 @@ forma check examples/box.forma
 forma run examples/heat.forma
 forma run examples/supply.forma
 forma verify examples/box-bound.forma
+forma verify examples/box-bound.forma --emit-lean box.lean
 forma run -e "symbol x: Real; integrate(x^2, x, 0, 1)"
 forma repl
 ```
@@ -63,6 +64,7 @@ forma repl
 | `forma run FILE` | Compile and execute in order. Prints explicit output and a final expression if it has a value. |
 | `forma check FILE` | Parse, resolve imports, check names, types, shapes and effects without running the program. Dynamic conditions are checked during execution. |
 | `forma verify FILE` | Check top-level theorem plans and list any remaining goals. Skips script execution. |
+| `forma verify FILE --emit-lean OUT.lean` | Also export supported statements and proof plans for Lean 4 with Mathlib. Use `-` for source on standard output. Export alone provides no additional proof evidence. |
 | `forma repl` | Submit expressions and multiline blocks. Earlier closures keep captured bindings. A failed submission publishes no new bindings. Exit with `:quit` or EOF. |
 
 `python -m forma` accepts the same arguments. File commands accept `-` for UTF-8 standard input or `-e` for inline code. Add `-I DIR` for module roots. File-local modules take priority. Exit codes are 0 for success, 1 for a diagnostic or unverified theorem, 2 for incorrect command usage and 130 for interruption. A solver's infeasibility or unsupported report is a value. Inspect its fields in the program.
@@ -96,7 +98,7 @@ forma run examples/graphs.forma
 
 This is an early implementation of the Forma 0.1 draft. The Python compiler produces a source-located syntax tree and a graph of type, shape, effect and guard judgments. The runtime interprets the checked program. SymPy and mpmath provide mathematical operations. The CLI does not emit native binaries.
 
-The supported subset includes exact numbers, guarded simplification, functions, records, scoped mutation, modules, tensors, symbolic calculus, real root finding, linear systems, selected differential equations, small optimization models and plots. General PDEs, arbitrary nonlinear constrained optimization, full type inference and Lean export remain outside this release. The built-in proof checker covers a limited exact polynomial fragment. An optimizer's report and a checked proof have different meanings.
+The supported subset includes exact numbers, guarded simplification, functions, records, scoped mutation, modules, tensors, symbolic calculus, real root finding, linear systems, selected differential equations, small optimization models and plots. General PDEs, arbitrary nonlinear constrained optimization and full type inference remain outside this release. The built-in proof checker and Lean source exporter cover a limited exact polynomial fragment. An optimizer's report and a checked proof have different meanings.
 
 ## Test and extend
 

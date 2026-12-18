@@ -32,6 +32,12 @@ def parser():
             inputs.add_argument("file", nargs="?", help="UTF-8 script or - for standard input")
             inputs.add_argument("-e", "--eval", metavar="SOURCE", help="inline source")
         sub.add_argument("-I", "--module-path", action="append", default=[], metavar="DIR")
+        if name == "verify":
+            sub.add_argument(
+                "--emit-lean",
+                metavar="FILE",
+                help="export Lean 4 source to FILE (or - for stdout)",
+            )
         if name in ("run", "repl"):
             sub.add_argument(
                 "--budget", type=int, default=256, help="exact work units per request (default 256)"
@@ -104,14 +110,38 @@ def main(argv=None):
             source = args.eval
         else:
             source = Path(file).read_text(encoding="utf-8-sig")
-        result = session.submit(source, file, args.command)
+        if args.command == "verify":
+            from .proof import verify_program
+
+            program = session.submit(source, file, mode="check")
+            result = verify_program(program)
+        else:
+            result = session.submit(source, file, args.command)
         if args.command == "check":
             print(f"{file}: OK")
         elif args.command == "verify":
+            reports = sys.stderr if args.emit_lean == "-" else sys.stdout
             for label, report in result.items():
-                print(label, show(report))
+                print(label, show(report), file=reports)
             if not result:
-                print("No theorems.")
+                print("No theorems.", file=reports)
+            if args.emit_lean:
+                from .lean import translate_program
+
+                lean_text, artifacts = translate_program(program, file)
+                if args.emit_lean == "-":
+                    print(lean_text, end="")
+                else:
+                    target = Path(args.emit_lean)
+                    if args.file and args.file != "-" and target.exists() and target.samefile(file):
+                        print("E_IO: Lean output would overwrite the input file.", file=sys.stderr)
+                        return 1
+                    target.write_text(lean_text, encoding="utf-8")
+                incomplete = [a for a in artifacts.values() if a.status != "translated"]
+                for artifact in incomplete:
+                    print(f"Lean export {artifact.name}: {artifact.reason}", file=sys.stderr)
+                if incomplete:
+                    return 1
             if any(report["status"] != "verified" for report in result.values()):
                 return 1
         elif result is not None:
