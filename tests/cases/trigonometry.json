@@ -1,0 +1,46 @@
+[
+  {
+    "id": "cosine_limit_at_zero",
+    "source": "https://dlmf.nist.gov/4.17.E3",
+    "reference": "NIST DLMF 4.17.3",
+    "reason": "The numerator has leading term x^2/2, so the two-sided limit is 1/2.",
+    "setup": "symbol x: Real",
+    "expr": "limit((1-cos(x))/x^2, x, 0)",
+    "exact": "1/2"
+  },
+  {
+    "id": "sine_integral_reversed",
+    "source": "https://dlmf.nist.gov/4.26.E1",
+    "reference": "NIST DLMF 4.26.1",
+    "reason": "Evaluate -cos(x) at zero and subtract its value at pi. Reversing the bounds gives -2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(x), x, pi, 0)",
+    "exact": "-2"
+  },
+  {
+    "id": "sine_fifth_derivative",
+    "source": "https://dlmf.nist.gov/4.20.E7",
+    "reference": "NIST DLMF 4.20.7",
+    "reason": "A four-derivative cycle returns sine. One further derivative gives cosine.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(diff(sin(t), t, 5) - cos(t))",
+    "exact": "0"
+  },
+  {
+    "id": "sine_quarter_turn_half_angle",
+    "source": "https://dlmf.nist.gov/4.17.T1",
+    "reference": "NIST DLMF Table 4.17.1, row pi/4",
+    "reason": "The table gives sqrt(2)/2. The target is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "expr": "numeric(sin(pi/4), digits: 16)",
+    "approx": 0.707106781186548,
+    "atol": 1e-14
+  },
+  {
+    "id": "tangent_pole",
+    "source": "https://dlmf.nist.gov/4.17.T1",
+    "reference": "NIST DLMF Table 4.17.1, row pi/2",
+    "reason": "Cosine vanishes here. Forma rejects division by zero in the real tangent.",
+    "expr": "tan(pi/2)",
+    "error": "E_DOMAIN"
+  }
+]
