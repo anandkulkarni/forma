@@ -364,9 +364,12 @@ class Checker:
             return PROP
         if k == "binary":
             left, right = (self.visit(x, s) for x in a)
-            if name in ("/", "./") and not right.dims:
-                if a[1].tag != "number" or not float(a[1].value):
-                    self.guards.append(a[1].text.strip() + " != 0")
+            if (
+                name in ("/", "./")
+                and not right.dims
+                and (a[1].tag != "number" or not float(a[1].value))
+            ):
+                self.guards.append(a[1].text.strip() + " != 0")
             if name == "^" and a[1].tag == "unary" and a[1].value == "-" and left == INT:
                 left = Type("Rat")
             if (
@@ -545,7 +548,7 @@ class Checker:
                 raise FormaError(at, "E_ARG", f"Wrong number of arguments to {name}.")
             if "*" not in options and kw.keys() - options:
                 raise FormaError(
-                    at, "E_ARG", f"Unknown option for {name}: {sorted(kw.keys() - options)[0]}."
+                    at, "E_ARG", f"Unknown option for {name}: {min(kw.keys() - options)}."
                 )
         if name in EFFECTS or t.name == "Procedure" or name == "solve" and "seconds" in kw:
             if self.pure:
@@ -612,9 +615,8 @@ class Checker:
                     )
             return t.args[-1] if t.args else ANY
         x = vals[0] if vals else ANY
-        if name in ("sqrt", "log"):
-            if x.name not in ("Complex", "Imaginary"):
-                self.guards.append(pos[0].text.strip() + (" >= 0" if name == "sqrt" else " > 0"))
+        if name in ("sqrt", "log") and x.name not in ("Complex", "Imaginary"):
+            self.guards.append(pos[0].text.strip() + (" >= 0" if name == "sqrt" else " > 0"))
         if name in ("diff", "integrate", "limit", "root") and vals[1].name in (
             "Binary",
             "Int",

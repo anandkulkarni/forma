@@ -84,15 +84,15 @@ def relaxation(rows, c):
     equality = (*c, -one, zero)
     work = canonical([(*r[:-1], zero, r[-1]) for r in rows] + [equality, negate(equality)])
     history = []
+
+    def cost(i):
+        return sum(1 for r in work if r[i] > 0) * sum(1 for r in work if r[i] < 0)
+
     for n in range(len(c), 0, -1):
-
-        def cost(i):
-            return sum(1 for r in work if r[i] > 0) * sum(1 for r in work if r[i] < 0)
-
         i = min(range(n), key=cost)
         history.append((i, work))
         work = project(work, i)
-    lower, upper = limits(work, 0, [])
+    lower, _ = limits(work, 0, [])
     if lower is None:
         return Result("unbounded")
     values = [lower]
