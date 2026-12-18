@@ -124,7 +124,7 @@ See [Supply](../examples/supply.forma) for indexed decisions. `require` checks i
 
 Multiple objectives require `policy: lex("cost","emissions")`, `weighted(cost:1,emissions:1/10)` or `pareto(limit:20)`. Pareto results sample rotated lexicographic priorities with partial coverage. Finite scenario models use shared decisions and indexed recourse. Strict inequalities and nonlinear constraints may be unsupported. Explicit incompatible options do not silently select another method.
 
-Inspect `.termination`, `.status`, `.hasPoint`, `.objectives`, `.evidence` and `.trace`. Read `.point` only when available. Check for a missing bound or gap after a limit. Limits are checked between search nodes or iterations by the built-in methods. The numerical adapter forwards time and iteration or node limits to HiGHS. Exact solver conclusions have `solver_report` evidence. To check a mathematical claim use a separate theorem.
+Inspect `.termination`, `.status`, `.hasPoint`, `.objectives`, `.evidence` and `.trace`. Read `.point` only when available. Check for a missing bound or gap after a limit. Limits are checked between search nodes or iterations by the built-in methods. The numerical adapter forwards time and iteration or node limits to HiGHS. Default exact solver conclusions have `solver_report` evidence; requesting `guarantee: "verified"` independently checks exact rational LP duality, Farkas infeasibility, positive-definite quadratic `LDL^T` or univariate interval polynomial factor certificates (`checked_certificate`), or reports an unmet guarantee when no checked certificate is available. To check a general mathematical claim use a separate theorem.
 
 ## Graphics
 

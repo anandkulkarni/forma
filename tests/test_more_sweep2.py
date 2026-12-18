@@ -181,10 +181,15 @@ class ModelSweepTests(unittest.TestCase):
         base = "model M(){decision x; constraint c:x>=2; minimize f:x}; "
         r = Session().submit(base + 'solve(M(),guarantee:"global")')
         self.assertEqual((r["status"], tuple(r["diagnostics"])), ("optimal", ()))
-        # Solver-report evidence is not independently checked evidence.
+        # Continuous rational LP produces an independently checked dual certificate.
         r = Session().submit(base + 'solve(M(),guarantee:"verified")')
-        self.assertEqual(r["evidence"], "solver_report")
-        self.assertIn("unmet guarantee verified", r["diagnostics"])
+        self.assertEqual(r["evidence"], "checked_certificate")
+        self.assertEqual(tuple(r["diagnostics"]), ())
+        # Integer optimization without a checked certificate reports unmet guarantee honestly.
+        int_m = "model I(){decision x: Int; constraint c:x>=2; minimize f:x}; "
+        ri = Session().submit(int_m + 'solve(I(),guarantee:"verified")')
+        self.assertEqual(ri["evidence"], "solver_report")
+        self.assertIn("unmet guarantee verified", ri["diagnostics"])
 
     def test_free_decision_has_no_implicit_nonnegativity(self):
         r = Session().submit(

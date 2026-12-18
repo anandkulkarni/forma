@@ -123,3 +123,62 @@ class ModelTests(unittest.TestCase):
             ),
             "unsupported",
         )
+
+    def test_verified_certificates_lp_farkas_quadratic_and_box(self):
+        # 1. Section 10 Workshop LP optimality dual certificate (multipliers 4/3 and 1/3 -> 49/3).
+        w = Session().submit(WORKSHOP + 'solve(Workshop(10, 9), guarantee: "verified")')
+        self.assertEqual(w["status"], "optimal")
+        self.assertEqual(w["evidence"], "checked_certificate")
+        self.assertEqual(w["diagnostics"], ())
+        cert = w["trace"]["certificate"]
+        self.assertEqual(cert["kind"], "lp_duality")
+        self.assertTrue(cert["verified"])
+        nonzero = sorted(show(m) for m in cert["multipliers"] if m.term > 0)
+        self.assertEqual(nonzero, ["1/3", "4/3"])
+
+        # 2. Farkas infeasibility certificate for contradictory linear constraints.
+        inf = Session().submit(
+            "model Bad() { decision x; decision y; constraint c1: x + y <= 1; "
+            'constraint c2: x + y >= 3; minimize f: x }; solve(Bad(), guarantee: "verified")'
+        )
+        self.assertEqual(inf["status"], "infeasible")
+        self.assertEqual(inf["evidence"], "checked_certificate")
+        self.assertEqual(inf["diagnostics"], ())
+        self.assertEqual(inf["trace"]["certificate"]["kind"], "farkas_infeasibility")
+        self.assertLess(inf["trace"]["certificate"]["rhsCombination"].term, 0)
+
+        # 3. Unconstrained PD quadratic LDL^T certificate (Section 10 line Fit).
+        fit = Session().submit(FIT + 'solve(data, guarantee: "verified")')
+        self.assertEqual(fit["status"], "optimal")
+        self.assertEqual(fit["evidence"], "checked_certificate")
+        self.assertEqual(fit["diagnostics"], ())
+        self.assertEqual(fit["trace"]["certificate"]["kind"], "pd_quadratic_ldl")
+        self.assertTrue(all(p.term > 0 for p in fit["trace"]["certificate"]["pivots"]))
+
+        # 4. Section 01 Box univariate polynomial factor certificate on [0, 6].
+        box = Session().submit(
+            """
+            volume(x) := x*(12 - 2*x)^2
+            model Box() {
+                decision cut: Real
+                constraint fits: 0 <= cut <= 6
+                maximize capacity: volume(cut)
+            }
+            solve(Box(), guarantee: "verified")
+            """
+        )
+        self.assertEqual(box["status"], "optimal")
+        self.assertEqual(box["evidence"], "checked_certificate")
+        self.assertEqual(box["diagnostics"], ())
+        self.assertEqual(box["trace"]["certificate"]["kind"], "polynomial_factor_witness")
+        self.assertEqual(box["point"]["cut"].term, 2)
+        self.assertEqual(box["objectives"]["capacity"].term, 128)
+
+        # 5. Integer programs still honestly report unmet guarantee verified.
+        mip = Session().submit(
+            'model I() { decision x: Int; constraint c: 2*x >= 3; minimize f: x }; '
+            'solve(I(), guarantee: "verified")'
+        )
+        self.assertEqual(mip["status"], "optimal")
+        self.assertEqual(mip["evidence"], "solver_report")
+        self.assertIn("unmet guarantee verified", mip["diagnostics"])
