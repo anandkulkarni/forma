@@ -28,7 +28,7 @@ print(assuming x >= 0 { simplify(sqrt(x^2)) })
 print(simplify(sqrt(x^2)))
 ```
 
-A simplified quotient still requires a nonzero denominator. Replacing x by zero in `ratio` raises `E_DOMAIN`. A lexical assumption travels with the value it justifies. Contradiction detection covers simple scalar inequalities. General consistency checking, branch-sensitive static obligations and arbitrary complex branch analysis remain incomplete.
+A simplified quotient still requires a nonzero denominator. Replacing x by zero in `ratio` raises `E_DOMAIN`. A lexical assumption travels with the value it justifies. Contradiction detection covers single-variable inequalities and conjunctions of rational linear equalities, inequalities and disequalities in up to eight real variables. General nonlinear consistency checking, branch-sensitive static obligations and arbitrary complex branch analysis remain incomplete.
 
 ```forma
 symbol t: Real
@@ -79,7 +79,7 @@ print([j^2 for j in 1..3])
 print(sum(j in 1..3, v[j]^2))
 ```
 
-Indices and tensor axes start at 1. Ranges include reachable endpoints. Use `range(5,1,step: -2)` to count down. `interval(0,1)` describes a continuous domain. Arrays are rectangular. Use `seq` for variable-length members. Other operations include `set`, `mean`, `product`, `.*`, `.^`, `transpose`, `adjoint`, `linearSolve`, `reshape` and `contract`. Rank inference for empty and symbolic shapes is limited.
+Indices and tensor axes start at 1. Ranges include reachable endpoints. Use `range(5,1,step: -2)` to count down. `interval(0,1)` describes a continuous domain. Arrays are rectangular. Use `seq` for variable-length members. Other operations include `set`, `mean`, `product`, `.*`, `.^`, `transpose`, `adjoint`, `linearSolve`, `reshape` and `contract`. Static shape checks cover array literals, literal-range comprehensions, `map`, `dot`, `transpose`, `adjoint`, `linearSolve`, `reshape` and `contract`. Symbolic and dynamic dimension inference remains partial.
 
 An import such as `import Geometry as g` loads `Geometry.forma` once per session. Start that file with `module Geometry`, define the function and finish with `export volume`. Call `g.volume(2)` from the importing file. Exported names are qualified. Import cycles are rejected.
 

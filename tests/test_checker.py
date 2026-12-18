@@ -89,3 +89,77 @@ class CheckerTests(unittest.TestCase):
         s.submit("diff(x^2,x)")
         self.assertEqual(s.submit("typeOf(x)"), "Real")
         self.assertEqual(s.submit("solve(x^2=-1,x).values").items, ())
+
+    def test_static_collection_and_tensor_inference(self):
+        from forma.runtime import Session
+
+        s = Session()
+        cases = [
+            ("typeOf([j^2 for j in 1..3])", "Vec[3, Int]"),
+            ("typeOf([j for j in range(1, 5, step: 2)])", "Vec[3, Int]"),
+            ("typeOf([j for j in range(8, 1, step: -3)])", "Vec[3, Int]"),
+            ("typeOf([j for j in range(1, 8, step: -1)])", "Vec[0, Int]"),
+            (
+                "typeOf([j for j in range(1, 100000000000000000000)])",
+                "Vec[100000000000000000000, Int]",
+            ),
+            ("typeOf([j for j in seq(1, 1/2)])", "Vec[2, Rat]"),
+            ("typeOf([[i + j for j in 1..2] for i in 1..3])", "Mat[3, 2, Int]"),
+            ("typeOf([2*v for v in [1, 2, 3, 4]])", "Vec[4, Int]"),
+            ("typeOf(map(fn(t) => t + 1, [1, 2, 3]))", "Vec[3, Int]"),
+            ("typeOf(map(sin, [0, 1]))", "Vec[2, Real]"),
+            ("typeOf(map(sin, seq(0, 1)))", "Vec[2, Real]"),
+            ("typeOf(map(abs, [numeric(pi)]))", "Vec[1, Approx[Real]]"),
+            ("typeOf(map(fn(t)=>[t,t], [1,2]))", "Mat[2, 2, Int]"),
+            ("typeOf(map(transpose, [[[1,2]],[[3,4]]]))", "Tensor[2, 2, 1, Int]"),
+            ("typeOf(map(fn(row) => row[1], [[1, 2], [3, 4]]))", "Vec[2, Int]"),
+            ("typeOf(dot([1, 2], [3, 4]))", "Int"),
+            ("typeOf(dot([1/2, 2], [3, 4]))", "Rat"),
+            ("typeOf(mean(i in 1..4, i))", "Rat"),
+            ("typeOf(reshape([1, 2, 3, 4, 5, 6], [2, 3]))", "Mat[2, 3, Int]"),
+            ("typeOf(reshape([[1, 2], [3, 4]], 4))", "Vec[4, Int]"),
+            ("typeOf(contract([1, 2], [3, 4], [1], [1]))", "Int"),
+            (
+                "typeOf(contract([[1, 2, 3], [4, 5, 6]], [[1, 2], [3, 4], [5, 6]], [2], [1]))",
+                "Mat[2, 2, Int]",
+            ),
+            (
+                "typeOf(contract([[[1, 2], [3, 4]], [[5, 6], [7, 8]]], [1, 2], [3], [1]))",
+                "Mat[2, 2, Int]",
+            ),
+        ]
+        for expr, expected in cases:
+            with self.subTest(expr=expr):
+                self.assertEqual(s.submit(expr), expected)
+
+        # Static shape errors caught at compile time without executing.
+        for bad in (
+            "dot([1, 2], [1, 2, 3])",
+            "dot([[1, 2]], [[1, 2]])",
+            "transpose([1, 2, 3])",
+            "adjoint(4)",
+            "linearSolve([1, 2], [1, 2])",
+            "linearSolve([[1, 2], [3, 4]], [1, 2, 3])",
+            "reshape([1, 2, 3], [2, 2])",
+            "reshape([1, 2], [-1])",
+            "reshape([1, 2], [])",
+            "reshape(1, [2])",
+            "contract([1, 2], [1, 2, 3], [1], [1])",
+            "contract([[1, 2], [3, 4]], [[1, 2], [3, 4]], [1, 1], [1, 2])",
+            "contract([1, 2], [1, 2], [2], [1])",
+        ):
+            with self.subTest(bad=bad), self.assertRaisesRegex(FormaError, "E_SHAPE"):
+                Compiler().compile(bad)
+
+    def test_map_checks_the_function_and_collection_without_evaluation(self):
+        # §§04–05. Each ordered input supplies one element to a unary function.
+        for expr, code in (
+            ("map(fn(x,y)=>x+y,[1,2])", "E_ARG"),
+            ("map(dot,[1,2])", "E_ARG"),
+            ('map(fn(x:Real)=>x,["a","b"])', "E_TYPE"),
+            ("map(1,[1,2])", "E_CALL"),
+            ("map(sin,set(0,1))", "E_TYPE"),
+            ("[j for j in set(0,1)]", "E_TYPE"),
+        ):
+            with self.subTest(expr=expr), self.assertRaisesRegex(FormaError, code):
+                Compiler().compile(f"typeOf({expr})")

@@ -126,3 +126,44 @@ def minimize(rows, c, discrete, stop):
         todo.append([*current, (*negate(row), -cut - 1)])
         todo.append([*current, (*row, cut)])
     return best or Result("infeasible")
+
+
+def _has_solution(weak_rows, strict_rows, nvars):
+    zero, one = sp.S.Zero, sp.S.One
+    if not strict_rows:
+        if not weak_rows:
+            return True
+        try:
+            relaxation(weak_rows, (zero,) * nvars)
+            return True
+        except Infeasible:
+            return False
+    aug = [(*r[:-1], zero, r[-1]) for r in weak_rows]
+    aug.extend((*r[:-1], one, r[-1]) for r in strict_rows)
+    aug.append((*(zero,) * nvars, one, one))
+    try:
+        res = relaxation(aug, (*(zero,) * nvars, -one))
+    except Infeasible:
+        return False
+    return res.status == "optimal" and res.bound < 0
+
+
+def consistent(weak_rows, strict_rows, neqs=()):
+    """Decide exact rational feasibility of a linear system over R^n."""
+    sample = next(iter(weak_rows), None) or next(iter(strict_rows), None)
+    if sample is None:
+        if not neqs:
+            return True
+        nvars = len(neqs[0][0])
+    else:
+        nvars = len(sample) - 1
+    if not _has_solution(weak_rows, strict_rows, nvars):
+        return False
+    for coeffs, rhs in neqs:
+        lt_row = (*coeffs, rhs)
+        gt_row = (*negate(coeffs), -rhs)
+        if not _has_solution(weak_rows, [*strict_rows, lt_row], nvars) and not _has_solution(
+            weak_rows, [*strict_rows, gt_row], nvars
+        ):
+            return False
+    return True

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import sympy as sp
 
+from . import linear
 from .compiler import Compiler
 from .library import EFFECTS, REDUCTIONS, SIGNATURES, SPECIAL
 from .operators import binary, compare, fold, index, iterate, tensor
@@ -31,6 +32,82 @@ from .values import (
     truth,
     typeof,
 )
+
+
+def _assumptions_contradictory(full):
+    """Detect contradictory scalar assumptions using exact 1D and multivariate linear checks."""
+    if full is sp.false:
+        return True
+    clauses = list(sp.And.make_args(full))
+    if sp.false in clauses:
+        return True
+    syms = list(full.free_symbols)
+    # reduce_inequalities expects a conjunction of relations. Passing a
+    # disjunction as an individual relation can incorrectly return False.
+    if len(syms) == 1 and all(c.is_Relational for c in clauses):
+        try:
+            if sp.reduce_inequalities(clauses, syms) is sp.false:
+                return True
+        except (NotImplementedError, ValueError, TypeError):
+            pass
+    # Extract linear rational clauses over real/ordered symbols for multivariate check.
+    linear_clauses = []
+    lin_syms = set()
+    for clause in clauses:
+        if not isinstance(
+            clause,
+            (
+                sp.Equality,
+                sp.Unequality,
+                sp.LessThan,
+                sp.GreaterThan,
+                sp.StrictLessThan,
+                sp.StrictGreaterThan,
+            ),
+        ):
+            continue
+        diff = clause.lhs - clause.rhs
+        vs = list(diff.free_symbols)
+        if any(v.is_real is False for v in vs):
+            continue
+        const = diff.xreplace(dict.fromkeys(vs, sp.S.Zero))
+        coeffs = {v: diff.diff(v) for v in vs}
+        if not all(t.is_Rational for t in (*coeffs.values(), const)):
+            continue
+        if sp.expand(diff - const - sum(c * v for v, c in coeffs.items())) != 0:
+            continue
+        linear_clauses.append((clause, coeffs, const))
+        lin_syms.update(vs)
+    if not linear_clauses or len(lin_syms) > 8:
+        return False
+    ordered = sorted(lin_syms, key=sp.default_sort_key)
+    weak_rows, strict_rows, neqs = [], [], []
+    for clause, coeffs, const in linear_clauses:
+        vec = tuple(coeffs.get(v, sp.S.Zero) for v in ordered)
+        rhs = -const
+        if isinstance(clause, sp.Equality):
+            weak_rows.append((*vec, rhs))
+            weak_rows.append(linear.negate((*vec, rhs)))
+        elif isinstance(clause, sp.LessThan):
+            weak_rows.append((*vec, rhs))
+        elif isinstance(clause, sp.GreaterThan):
+            weak_rows.append(linear.negate((*vec, rhs)))
+        elif isinstance(clause, sp.StrictLessThan):
+            strict_rows.append((*vec, rhs))
+        elif isinstance(clause, sp.StrictGreaterThan):
+            strict_rows.append(linear.negate((*vec, rhs)))
+        elif isinstance(clause, sp.Unequality):
+            neqs.append((vec, rhs))
+    if not ordered:
+        return (
+            any(r[-1] < 0 for r in weak_rows)
+            or any(r[-1] <= 0 for r in strict_rows)
+            or any(rhs == 0 for _, rhs in neqs)
+        )
+    try:
+        return not linear.consistent(weak_rows, strict_rows, neqs)
+    except linear.Capacity:
+        return False
 
 
 def reduce_hyperbolic_logs(expr):
@@ -272,13 +349,7 @@ class Engine:
             self.assumptions = (*prev, p)
             try:
                 full = sp.And(*self.assumptions)
-                if full is sp.false or (
-                    len(full.free_symbols) == 1
-                    and sp.reduce_inequalities(
-                        list(sp.And.make_args(full)), list(full.free_symbols)
-                    )
-                    is sp.false
-                ):
+                if _assumptions_contradictory(full):
                     raise FormaError(at, "E_CONFLICT", "Contradictory assumptions.")
                 return optional_guard(self.eval(a[1], env), p, at)
             finally:
