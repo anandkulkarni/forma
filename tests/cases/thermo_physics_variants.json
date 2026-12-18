@@ -1,0 +1,614 @@
+[
+  {
+    "id": "thermo31_fahrenheit_to_celsius",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.2 Thermometers and Temperature Scales",
+    "reason": "Convert 167 degrees Fahrenheit with C=(F-32)*5/9, giving 75 degrees Celsius.",
+    "expr": "(167-32)*5/9",
+    "exact": "75"
+  },
+  {
+    "id": "thermo31_celsius_to_fahrenheit",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.2 Thermometers and Temperature Scales",
+    "reason": "Convert 35 degrees Celsius with F=9C/5+32, giving 95 degrees Fahrenheit.",
+    "expr": "9*35/5+32",
+    "exact": "95"
+  },
+  {
+    "id": "thermo31_kelvin_to_celsius",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.2 Thermometers and Temperature Scales",
+    "reason": "310.15 K minus the 273.15 K offset is 37 degrees Celsius; fractions keep the decimals exact.",
+    "expr": "6203/20-5463/20",
+    "exact": "37"
+  },
+  {
+    "id": "thermo31_fahrenheit_difference_to_kelvin",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.2 Thermometers and Temperature Scales",
+    "reason": "A temperature difference of 45 Fahrenheit degrees is 45*5/9=25 kelvin; no scale offset applies to differences.",
+    "expr": "45*5/9",
+    "exact": "25"
+  },
+  {
+    "id": "thermo31_linear_expansion_final_length",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.3 Thermal Expansion",
+    "reason": "Final length L0(1+alpha*dT) with L0=4, alpha=25/10^6 per K, and dT=80 K is 4.008 in the same length units.",
+    "expr": "4+(25/10^6)*4*80",
+    "exact": "501/125"
+  },
+  {
+    "id": "thermo31_area_expansion_change",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.3 Thermal Expansion",
+    "reason": "Area expansion uses coefficient 2*alpha: 2*(15/10^6)*2*50=0.003 square units for area 2 and dT=50 K.",
+    "expr": "2*(15/10^6)*2*50",
+    "exact": "3/1000"
+  },
+  {
+    "id": "thermo31_volume_expansion_liquid",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.3 Thermal Expansion",
+    "reason": "Volume change beta*V*dT with beta=3/10000 per K, V=5, and dT=40 K is 0.06 cubic units.",
+    "expr": "(3/10000)*5*40",
+    "exact": "3/50"
+  },
+  {
+    "id": "thermo31_constrained_thermal_stress",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.3 Thermal Expansion",
+    "reason": "Fully constrained thermal stress is Y*alpha*dT; with Y=2*10^11 Pa, alpha=12/10^6 per K, and dT=30 K it is 72,000,000 Pa.",
+    "expr": "2*10^11*(12/10^6)*30",
+    "exact": "72000000"
+  },
+  {
+    "id": "thermo31_calorimetry_mixing_temperature",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.4 Heat Transfer, Specific Heat, and Calorimetry",
+    "reason": "Equal specific heats cancel: (1*80+3*20)/(1+3)=35, the equilibrium temperature in degrees Celsius.",
+    "expr": "(1*4200*80+3*4200*20)/(4*4200)",
+    "exact": "35"
+  },
+  {
+    "id": "thermo31_specific_heat_from_heat",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.4 Heat Transfer, Specific Heat, and Calorimetry",
+    "reason": "From Q=mc*dT, c=Q/(m*dT)=9000/(2*15)=300 J/(kg*K).",
+    "expr": "9000/(2*15)",
+    "exact": "300"
+  },
+  {
+    "id": "thermo31_container_temperature_rise",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.4 Heat Transfer, Specific Heat, and Calorimetry",
+    "reason": "Combined heat capacity is 500+1500=2000 J/K, so 10000 J raises the temperature by 5 K.",
+    "expr": "10000/(500+1500)",
+    "exact": "5"
+  },
+  {
+    "id": "thermo31_heating_and_melting_ice",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.5 Phase Changes",
+    "reason": "Warming 2 kg of ice (c=2100) by 10 K takes 42000 J and melting it (Lf=334000 J/kg) takes 668000 J, totaling 710000 J.",
+    "expr": "2*2100*10+2*334000",
+    "exact": "710000"
+  },
+  {
+    "id": "thermo31_vaporized_mass_from_heat",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.5 Phase Changes",
+    "reason": "Mass vaporized is Q/Lv=4512000/2256000=2 kg.",
+    "expr": "4512000/2256000",
+    "exact": "2"
+  },
+  {
+    "id": "thermo31_conduction_series_slabs",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.6 Mechanisms of Heat Transfer",
+    "reason": "Thermal resistances d/(kA) are (1/10)/((1/2)*2)=1/10 and (1/5)/(1*2)=1/10 K/W; a 60 K difference across 1/5 K/W drives 300 W.",
+    "expr": "60/((1/10)/((1/2)*2)+(1/5)/(1*2))",
+    "exact": "300"
+  },
+  {
+    "id": "thermo31_radiation_power_ratio_emissivity",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 1.6 Mechanisms of Heat Transfer",
+    "reason": "Radiated power scales as emissivity*T^4, so the ratio is ((9/10)*600^4)/((3/10)*300^4)=3*16=48.",
+    "expr": "((9/10)*600^4)/((3/10)*300^4)",
+    "exact": "48"
+  },
+  {
+    "id": "thermo31_moles_from_mass",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.1 Molecular Model of an Ideal Gas",
+    "reason": "Moles equal mass divided by molar mass: 88/44=2 mol.",
+    "expr": "88/44",
+    "exact": "2"
+  },
+  {
+    "id": "thermo31_ideal_gas_temperature_scaled_r",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.1 Molecular Model of an Ideal Gas",
+    "reason": "With scaled R=8, T=pV/(nR)=2400*3/(2*8)=450 K.",
+    "expr": "2400*3/(2*8)",
+    "exact": "450"
+  },
+  {
+    "id": "thermo31_ideal_gas_volume_scaled_r",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.1 Molecular Model of an Ideal Gas",
+    "reason": "With scaled R=8, V=nRT/p=3*8*400/1600=6 cubic units.",
+    "expr": "3*8*400/1600",
+    "exact": "6"
+  },
+  {
+    "id": "thermo31_boyle_final_pressure",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.1 Molecular Model of an Ideal Gas",
+    "reason": "At fixed temperature pV is constant, so p2=300*2/6=100 in the same pressure units.",
+    "expr": "300*2/6",
+    "exact": "100"
+  },
+  {
+    "id": "thermo31_charles_final_volume",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.1 Molecular Model of an Ideal Gas",
+    "reason": "At fixed pressure V/T is constant, so V2=3*450/300=9/2 cubic units.",
+    "expr": "3*450/300",
+    "exact": "9/2"
+  },
+  {
+    "id": "thermo31_gay_lussac_final_pressure",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.1 Molecular Model of an Ideal Gas",
+    "reason": "At fixed volume p/T is constant, so p2=200*500/250=400 in the same pressure units.",
+    "expr": "200*500/250",
+    "exact": "400"
+  },
+  {
+    "id": "thermo31_combined_gas_final_temperature",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.1 Molecular Model of an Ideal Gas",
+    "reason": "From p1V1/T1=p2V2/T2, T2=p2V2T1/(p1V1)=150*6*200/(100*4)=450 K.",
+    "expr": "150*6*200/(100*4)",
+    "exact": "450"
+  },
+  {
+    "id": "thermo31_dalton_partial_pressure",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.2 Pressure, Temperature, and RMS Speed",
+    "reason": "Mole fraction is 3/12=1/4, so the partial pressure is one quarter of the 800 total, namely 200.",
+    "expr": "800*3/12",
+    "exact": "200"
+  },
+  {
+    "id": "thermo31_translational_ke_per_mole",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.2 Pressure, Temperature, and RMS Speed",
+    "reason": "Average translational kinetic energy per mole is (3/2)RT; with scaled R=8 and T=500 K this is 6000 J/mol.",
+    "expr": "(3/2)*8*500",
+    "exact": "6000"
+  },
+  {
+    "id": "thermo31_rms_speed_oxygen_scaled_r",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.2 Pressure, Temperature, and RMS Speed",
+    "reason": "RMS speed sqrt(3RT/M) with scaled R=8, T=300 K, and M=32/1000 kg/mol is sqrt(225000) m/s. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(3*8*300/(32/1000)), digits: 16)",
+    "approx": 474.3416490252569,
+    "atol": 1e-14
+  },
+  {
+    "id": "thermo31_most_probable_to_rms_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.4 Distribution of Molecular Speeds",
+    "reason": "Most probable speed sqrt(2RT/M) divided by RMS speed sqrt(3RT/M) is sqrt(2/3). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(2/3), digits: 16)",
+    "approx": 0.816496580927726,
+    "atol": 1e-14
+  },
+  {
+    "id": "thermo31_mean_to_rms_speed_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.4 Distribution of Molecular Speeds",
+    "reason": "Mean speed sqrt(8RT/(pi*M)) divided by RMS speed sqrt(3RT/M) is sqrt(8/(3*pi)). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(8/(3*pi)), digits: 16)",
+    "approx": 0.921317731923561,
+    "atol": 1e-14
+  },
+  {
+    "id": "thermo31_diatomic_internal_energy",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.3 Heat Capacity and Equipartition of Energy",
+    "reason": "A diatomic gas has d=5 degrees of freedom, so U=(5/2)nRT; with n=2, scaled R=8, and T=300 K, U=12000 J.",
+    "expr": "(5/2)*2*8*300",
+    "exact": "12000"
+  },
+  {
+    "id": "thermo31_polyatomic_cv_scaled_r",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.3 Heat Capacity and Equipartition of Energy",
+    "reason": "With d=6 degrees of freedom, molar Cv=(d/2)R=3R; scaled R=8 gives 24 J/(mol*K).",
+    "expr": "3*8",
+    "exact": "24"
+  },
+  {
+    "id": "thermo31_van_der_waals_pressure_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 2.1 Molecular Model of an Ideal Gas",
+    "reason": "Van der Waals pressure nRT/(V-nb)-a*n^2/V^2 with n=1, scaled R=8, T=300, V=3, b=1, and a=9 is 2400/2-1=1199.",
+    "expr": "1*8*300/(3-1*1)-9*1^2/3^2",
+    "exact": "1199"
+  },
+  {
+    "id": "thermo31_first_law_compression_heat_loss",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.3 First Law of Thermodynamics",
+    "reason": "Delta U=Q-W with Q=-100 J (heat lost) and W=-300 J (work done on the gas) gives +200 J.",
+    "expr": "-100-(-300)",
+    "exact": "200"
+  },
+  {
+    "id": "thermo31_heat_from_delta_u_and_work",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.3 First Law of Thermodynamics",
+    "reason": "Q=Delta U+W=-400+500=100 J of heat added.",
+    "expr": "-400+500",
+    "exact": "100"
+  },
+  {
+    "id": "thermo31_rectangular_cycle_work",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.2 Work, Heat, and Internal Energy",
+    "reason": "Net work is the enclosed pV area (500-200)*(4-1)=900 J for the clockwise rectangle.",
+    "expr": "(500-200)*(4-1)",
+    "exact": "900"
+  },
+  {
+    "id": "thermo31_triangular_cycle_work",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.2 Work, Heat, and Internal Energy",
+    "reason": "Net work is the triangular pV area (1/2)*4*300=600 J.",
+    "expr": "(1/2)*4*300",
+    "exact": "600"
+  },
+  {
+    "id": "thermo31_isobaric_compression_work",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.4 Thermodynamic Processes",
+    "reason": "Isobaric work p*(Vf-Vi)=250*(2-5)=-750 J; negative because the gas is compressed.",
+    "expr": "250*(2-5)",
+    "exact": "-750"
+  },
+  {
+    "id": "thermo31_isochoric_cooling_heat",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.4 Thermodynamic Processes",
+    "reason": "At constant volume Q=n*Cv*dT; n=2, Cv=20, and dT=-30 K give -1200 J.",
+    "expr": "2*20*(-30)",
+    "exact": "-1200"
+  },
+  {
+    "id": "thermo31_isothermal_compression_work",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.4 Thermodynamic Processes",
+    "reason": "Isothermal work nRT*ln(Vf/Vi) with n=2, scaled R=8, T=300 K, and volume ratio 1/4 is 4800*ln(1/4) J. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*8*300*log(1/4), digits: 16)",
+    "approx": -6654.212933375475,
+    "atol": 1e-14
+  },
+  {
+    "id": "thermo31_isothermal_expansion_heat",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.4 Thermodynamic Processes",
+    "reason": "For an isothermal ideal-gas expansion Q=W=nRT*ln(5); n=1, scaled R=8, and T=250 K give 2000*ln(5) J. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1*8*250*log(5), digits: 16)",
+    "approx": 3218.8758248682007,
+    "atol": 1e-14
+  },
+  {
+    "id": "thermo31_adiabatic_expansion_work",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.6 Adiabatic Processes for an Ideal Gas",
+    "reason": "Adiabatic work is -Delta U=-n*Cv*(Tf-Ti)=-2*20*(300-400)=4000 J.",
+    "expr": "-2*20*(300-400)",
+    "exact": "4000"
+  },
+  {
+    "id": "thermo31_adiabatic_final_temperature_ratio32",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.6 Adiabatic Processes for an Ideal Gas",
+    "reason": "For gamma=7/5, T*V^(gamma-1) is constant; expanding by volume ratio 32 multiplies T by (1/32)^(2/5)=1/4, so 800 K becomes 200 K.",
+    "expr": "simplify(800*(1/32)^(2/5))",
+    "exact": "200"
+  },
+  {
+    "id": "thermo31_adiabatic_final_pressure_ratio8",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.6 Adiabatic Processes for an Ideal Gas",
+    "reason": "For gamma=5/3, p*V^gamma is constant; compressing by volume ratio 8 multiplies p by 8^(5/3)=32, so 50 becomes 1600.",
+    "expr": "simplify(50*8^(5/3))",
+    "exact": "1600"
+  },
+  {
+    "id": "thermo31_monatomic_cp_scaled_r",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.5 Heat Capacities of an Ideal Gas",
+    "reason": "Monatomic Cv=(3/2)R and Cp=Cv+R=(5/2)R; scaled R=8 gives Cp=20 J/(mol*K).",
+    "expr": "(5/2)*8",
+    "exact": "20"
+  },
+  {
+    "id": "thermo31_diatomic_gamma",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.5 Heat Capacities of an Ideal Gas",
+    "reason": "Gamma=Cp/Cv=((7/2)R)/((5/2)R)=7/5 for a diatomic ideal gas.",
+    "expr": "(7/2)/(5/2)",
+    "exact": "7/5"
+  },
+  {
+    "id": "thermo31_isobaric_heating_diatomic",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.5 Heat Capacities of an Ideal Gas",
+    "reason": "Isobaric heat n*Cp*dT with n=3, Cp=(7/2)*8=28 (scaled R), and dT=50 K is 4200 J.",
+    "expr": "3*((7/2)*8)*50",
+    "exact": "4200"
+  },
+  {
+    "id": "thermo31_free_expansion_temperature_change",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 3.6 Adiabatic Processes for an Ideal Gas",
+    "reason": "Free expansion has Q=0 and W=0, so Delta U=0 and an ideal gas has zero temperature change.",
+    "expr": "0-0",
+    "exact": "0"
+  },
+  {
+    "id": "thermo31_engine_work_from_heats",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.2 Heat Engines",
+    "reason": "Engine work W=Qh-Qc=1500-900=600 J per cycle.",
+    "expr": "1500-900",
+    "exact": "600"
+  },
+  {
+    "id": "thermo31_engine_efficiency_from_heats",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.2 Heat Engines",
+    "reason": "Efficiency e=1-Qc/Qh=1-1400/2000=3/10.",
+    "expr": "1-1400/2000",
+    "exact": "3/10"
+  },
+  {
+    "id": "thermo31_rejected_heat_from_efficiency",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.2 Heat Engines",
+    "reason": "Qc=(1-e)Qh=(1-2/5)*2500=1500 J.",
+    "expr": "(1-2/5)*2500",
+    "exact": "1500"
+  },
+  {
+    "id": "thermo31_carnot_efficiency_750_250",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.5 The Carnot Cycle",
+    "reason": "Carnot efficiency 1-Tc/Th=1-250/750=2/3.",
+    "expr": "1-250/750",
+    "exact": "2/3"
+  },
+  {
+    "id": "thermo31_carnot_hot_temperature_needed",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.5 The Carnot Cycle",
+    "reason": "From e=1-Tc/Th, Th=Tc/(1-e)=300/(1-3/5)=750 K.",
+    "expr": "300/(1-3/5)",
+    "exact": "750"
+  },
+  {
+    "id": "thermo31_carnot_rejected_heat",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.5 The Carnot Cycle",
+    "reason": "For a Carnot engine Qc/Qh=Tc/Th, so Qc=1800*320/720=800 J.",
+    "expr": "1800*320/720",
+    "exact": "800"
+  },
+  {
+    "id": "thermo31_refrigerator_cop_actual",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.3 Refrigerators and Heat Pumps",
+    "reason": "Refrigerator COP is Qc/W=900/300=3.",
+    "expr": "900/300",
+    "exact": "3"
+  },
+  {
+    "id": "thermo31_refrigerator_work_from_cop",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.3 Refrigerators and Heat Pumps",
+    "reason": "Work input W=Qc/COP=1200/4=300 J.",
+    "expr": "1200/4",
+    "exact": "300"
+  },
+  {
+    "id": "thermo31_heat_pump_cop_actual",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.3 Refrigerators and Heat Pumps",
+    "reason": "Heat-pump COP is Qh/W=2000/500=4.",
+    "expr": "2000/500",
+    "exact": "4"
+  },
+  {
+    "id": "thermo31_heat_pump_cop_from_refrigerator",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.3 Refrigerators and Heat Pumps",
+    "reason": "For the same reservoirs COP_heat_pump=COP_refrigerator+1=7/2+1=9/2.",
+    "expr": "7/2+1",
+    "exact": "9/2"
+  },
+  {
+    "id": "thermo31_carnot_refrigerator_cop",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.5 The Carnot Cycle",
+    "reason": "Carnot refrigerator COP=Tc/(Th-Tc)=260/(325-260)=4.",
+    "expr": "260/(325-260)",
+    "exact": "4"
+  },
+  {
+    "id": "thermo31_carnot_heat_pump_cop",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.5 The Carnot Cycle",
+    "reason": "Carnot heat-pump COP=Th/(Th-Tc)=330/(330-275)=6.",
+    "expr": "330/(330-275)",
+    "exact": "6"
+  },
+  {
+    "id": "thermo31_heat_input_rate_from_power",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.2 Heat Engines",
+    "reason": "Heat input rate is output power divided by efficiency: 400/(1/4)=1600 W.",
+    "expr": "400/(1/4)",
+    "exact": "1600"
+  },
+  {
+    "id": "thermo31_carnot_maximum_work",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.5 The Carnot Cycle",
+    "reason": "Maximum work is Carnot efficiency times Qh: (1-300/700)*2100=1200 J.",
+    "expr": "(1-300/700)*2100",
+    "exact": "1200"
+  },
+  {
+    "id": "thermo31_claimed_efficiency_exceeds_carnot",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.5 The Carnot Cycle",
+    "reason": "Claimed efficiency 3/4 exceeds the Carnot limit 1-300/900=2/3, so the claim violates the second law.",
+    "expr": "(3/4)>(1-300/900)",
+    "boolean": true
+  },
+  {
+    "id": "thermo31_reservoir_entropy_gain",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.6 Entropy",
+    "reason": "Reservoir entropy change Q/T=1200/400=3 J/K.",
+    "expr": "1200/400",
+    "exact": "3"
+  },
+  {
+    "id": "thermo31_reservoir_entropy_loss",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.6 Entropy",
+    "reason": "Losing 1800 J at 600 K changes reservoir entropy by -1800/600=-3 J/K.",
+    "expr": "-1800/600",
+    "exact": "-3"
+  },
+  {
+    "id": "thermo31_conduction_entropy_universe",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.6 Entropy",
+    "reason": "Conducting 1200 J from 600 K to 300 K gives universe entropy change 1200/300-1200/600=2 J/K.",
+    "expr": "1200/300-1200/600",
+    "exact": "2"
+  },
+  {
+    "id": "thermo31_melting_entropy_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.6 Entropy",
+    "reason": "Melting entropy m*Lf/T with m=2, scaled Lf=272000 J/kg, and T=272 K is 2000 J/K.",
+    "expr": "2*272000/272",
+    "exact": "2000"
+  },
+  {
+    "id": "thermo31_vaporization_entropy_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.6 Entropy",
+    "reason": "Vaporization entropy m*Lv/T with m=1, scaled Lv=2268000 J/kg, and T=378 K is 6000 J/K.",
+    "expr": "1*2268000/378",
+    "exact": "6000"
+  },
+  {
+    "id": "thermo31_isothermal_expansion_entropy_n3",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.6 Entropy",
+    "reason": "Isothermal expansion entropy nR*ln(Vf/Vi) with n=3, scaled R=8, and volume ratio 2 is 24*ln(2) J/K. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(3*8*log(2), digits: 16)",
+    "approx": 16.635532333438686,
+    "atol": 1e-14
+  },
+  {
+    "id": "thermo31_isochoric_heating_entropy",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.6 Entropy",
+    "reason": "Constant-volume heating entropy n*Cv*ln(Tf/Ti) with n=2, Cv=20, and temperature ratio 2 is 40*ln(2) J/K. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*20*log(600/300), digits: 16)",
+    "approx": 27.725887222397812,
+    "atol": 1e-14
+  },
+  {
+    "id": "thermo31_isobaric_heating_entropy",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.6 Entropy",
+    "reason": "Constant-pressure heating entropy n*Cp*ln(Tf/Ti) with n=1, Cp=28, and temperature ratio 450/300 is 28*ln(3/2) J/K. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1*28*log(450/300), digits: 16)",
+    "approx": 11.353023027028602,
+    "atol": 1e-14
+  },
+  {
+    "id": "thermo31_reversible_adiabatic_entropy_change",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.6 Entropy",
+    "reason": "A reversible adiabatic process transfers no heat, so its entropy change is 0 J/K.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "thermo31_free_expansion_entropy",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.6 Entropy",
+    "reason": "Free-expansion entropy equals the reversible isothermal value nR*ln(Vf/Vi); n=2, scaled R=8, and volume ratio 4 give 16*ln(4) J/K. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*8*log(4), digits: 16)",
+    "approx": 22.18070977791825,
+    "atol": 1e-14
+  },
+  {
+    "id": "thermo31_mixing_entropy_two_gases",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.6 Entropy",
+    "reason": "Each of two 1-mol gases doubling its volume contributes R*ln(2); with scaled R=8 the mixing entropy is 16*ln(2) J/K. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*1*8*log(2), digits: 16)",
+    "approx": 11.090354888959125,
+    "atol": 1e-14
+  },
+  {
+    "id": "thermo31_carnot_reservoir_entropy_total",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.6 Entropy",
+    "reason": "Reservoir entropy total -Qh/Th+Qc/Tc=-1800/720+800/320=0 J/K for the reversible Carnot cycle.",
+    "expr": "-1800/720+800/320",
+    "exact": "0"
+  },
+  {
+    "id": "thermo31_irreversible_engine_entropy_universe",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.6 Entropy",
+    "reason": "Universe entropy change -2000/1000+1600/400=2 J/K, positive as required for an irreversible engine.",
+    "expr": "-2000/1000+1600/400",
+    "exact": "2"
+  },
+  {
+    "id": "thermo31_boltzmann_entropy_ratio_1024",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.7 Entropy on a Microscopic Scale",
+    "reason": "Boltzmann entropy change divided by k_B is ln(Wf/Wi)=ln(1024) when multiplicity grows by factor 1024. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(1024), digits: 16)",
+    "approx": 6.931471805599453,
+    "atol": 1e-14
+  },
+  {
+    "id": "thermo31_cooling_liquid_entropy",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Volume 2, Section 4.6 Entropy",
+    "reason": "Cooling entropy m*c*ln(Tf/Ti) with m=2, c=500, and temperatures 400 K to 300 K is 1000*ln(3/4) J/K. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*500*log(300/400), digits: 16)",
+    "approx": -287.6820724517809,
+    "atol": 1e-14
+  }
+]

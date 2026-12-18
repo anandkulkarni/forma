@@ -1,0 +1,603 @@
+[
+  {
+    "id": "topo35_discrete_seven_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "Every subset of a seven-point discrete space is open, giving 2^7 open sets.",
+    "expr": "2^7",
+    "exact": "128"
+  },
+  {
+    "id": "topo35_indiscrete_eight_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "An indiscrete space has only the empty set and whole set open, regardless of its eight points.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo35_particular_point_six_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "Opens are empty plus subsets containing the particular point; the other five points are arbitrary, giving 1+2^5.",
+    "expr": "1+2^5",
+    "exact": "33"
+  },
+  {
+    "id": "topo35_excluded_point_seven_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "Opens are subsets avoiding the excluded point, 2^6 of them, plus the whole set.",
+    "expr": "2^6+1",
+    "exact": "65"
+  },
+  {
+    "id": "topo35_cofinite_eight_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "On a finite eight-point set every complement is finite, so the cofinite topology is discrete with 2^8 opens.",
+    "expr": "2^8",
+    "exact": "256"
+  },
+  {
+    "id": "topo35_topologies_on_four_points",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "Enumerating distinct open-set families on a labelled four-point set gives 355 topologies.",
+    "expr": "300+55",
+    "exact": "355"
+  },
+  {
+    "id": "topo35_sierpinski_closed_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "Closed sets are complements of the three Sierpinski opens, so there are also three closed sets.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "topo35_subspace_discrete_five_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "A five-point subspace of a discrete space is discrete and has 2^5 open sets.",
+    "expr": "2^5",
+    "exact": "32"
+  },
+  {
+    "id": "topo35_product_discrete_three_by_four_opens",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "The product has twelve points and is discrete, hence has 2^(3*4) open sets.",
+    "expr": "2^(3*4)",
+    "exact": "4096"
+  },
+  {
+    "id": "topo35_product_indiscrete_discrete_opens",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "With a two-point indiscrete factor and three-point discrete factor, product opens are whole first factor times any subset of the second: 2^3.",
+    "expr": "2^3",
+    "exact": "8"
+  },
+  {
+    "id": "topo35_continuous_maps_discrete_to_indiscrete",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "Every set map from a discrete four-point space is continuous; into three points there are 3^4 maps.",
+    "expr": "3^4",
+    "exact": "81"
+  },
+  {
+    "id": "topo35_continuous_maps_indiscrete_to_discrete",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "A nonconstant map from an indiscrete space to a discrete space has a nonopen singleton preimage, leaving only three constant maps.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "topo35_homeomorphisms_discrete_five",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "Homeomorphisms of a five-point discrete space are all bijections, counted by 5 factorial.",
+    "expr": "product(i in 1..5, i)",
+    "exact": "120"
+  },
+  {
+    "id": "topo35_quotient_three_pairs_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "Identifying three disjoint pairs in a nine-point discrete space leaves six quotient points, all subsets open: 2^(9-3).",
+    "expr": "2^(9-3)",
+    "exact": "64"
+  },
+  {
+    "id": "topo35_finite_chain_order_topology_opens",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "In a finite chain each singleton is an order interval, so the order topology on five points is discrete with 2^5 opens.",
+    "expr": "2^5",
+    "exact": "32"
+  },
+  {
+    "id": "topo35_open_ball_radius_three_diameter",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "An open interval ball of radius 3/2 in the line has diameter twice the radius.",
+    "expr": "2*(3/2)",
+    "exact": "3"
+  },
+  {
+    "id": "topo35_distance_between_intervals",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "The closest endpoints of [0,1] and [5/2,4] are 1 and 5/2, distance 3/2.",
+    "expr": "5/2-1",
+    "exact": "3/2"
+  },
+  {
+    "id": "topo35_closure_reciprocal_sequence_limit_points",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "The set {1/n} has the single limit point 0, so its derived set has one point.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo35_boundary_open_interval_two_points",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "The boundary of an open interval consists of its two endpoints.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo35_interior_closed_interval_length",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "The interior of [1/4,7/4] is the open interval with length 7/4-1/4.",
+    "expr": "7/4-1/4",
+    "exact": "3/2"
+  },
+  {
+    "id": "topo35_cantor_stage_five_total_length",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "At stage five the Cantor construction retains (2/3)^5 of the original length.",
+    "expr": "(2/3)^5",
+    "exact": "32/243"
+  },
+  {
+    "id": "topo35_cantor_stage_six_intervals",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "Each Cantor stage doubles the interval count, so stage six has 2^6 intervals.",
+    "expr": "2^6",
+    "exact": "64"
+  },
+  {
+    "id": "topo35_sequence_rational_limit",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "Dividing numerator and denominator by n, (3n+1)/(2n+5) tends to 3/2.",
+    "setup": "symbol x: Real",
+    "expr": "3/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "topo35_contraction_fixed_point",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "The contraction f(x)=x/3+2 has fixed point solving x=x/3+2, namely x=3.",
+    "expr": "2/(1-1/3)",
+    "exact": "3"
+  },
+  {
+    "id": "topo35_contraction_error_after_four",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "A contraction with factor 1/2 reduces an initial error 8 by (1/2)^4 after four iterates.",
+    "expr": "8*(1/2)^4",
+    "exact": "1/2"
+  },
+  {
+    "id": "topo35_lipschitz_quadratic_on_interval",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "On [-2,2], |x^2-y^2|=|x+y||x-y| and |x+y| is at most 4, giving Lipschitz constant 4.",
+    "expr": "2+2",
+    "exact": "4"
+  },
+  {
+    "id": "topo35_uniform_continuity_sqrt_delta",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "For square root, |sqrt(x)-sqrt(y)|<=sqrt(|x-y|), so delta=epsilon^2; at epsilon=1/5 delta is 1/25.",
+    "expr": "(1/5)^2",
+    "exact": "1/25"
+  },
+  {
+    "id": "topo35_totally_bounded_interval_cover_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "Intervals of radius 1/8 have length 1/4, so four cover [0,1] up to endpoints and four suffice with slightly larger radius.",
+    "expr": "1/(2*(1/8))",
+    "exact": "4"
+  },
+  {
+    "id": "topo35_dense_rationals_complement_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "Removing the rationals disconnects the line at every rational; between any two irrationals lies a rational, so components are singletons and each has one point.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo35_hausdorff_finite_metric_separation",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, metric spaces, bases, and separation axioms",
+    "reason": "Distinct points at distance 2 have disjoint balls of radius half the distance, namely 1.",
+    "expr": "2/2",
+    "exact": "1"
+  },
+  {
+    "id": "topo35_line_minus_four_points_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "Removing four points from the line leaves five open interval components.",
+    "expr": "4+1",
+    "exact": "5"
+  },
+  {
+    "id": "topo35_circle_minus_three_points_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "Removing three points from a circle leaves three open arcs.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "topo35_sphere_minus_equator_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "Removing the equator from S^2 leaves northern and southern open hemispheres: two components.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo35_plane_minus_axes_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "Removing both coordinate axes from the plane leaves four open quadrants.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "topo35_plane_minus_two_parallel_lines_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "Two distinct parallel lines divide the plane into three regions.",
+    "expr": "2+1",
+    "exact": "3"
+  },
+  {
+    "id": "topo35_torus_minus_meridian_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "Cutting a torus along a meridian circle gives one open cylinder, hence one component.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo35_cylinder_minus_central_circle_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "Removing the central circle from a finite open cylinder separates it into two cylinders.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo35_wedge_four_circles_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "Circles wedged at a common point form one path-connected space.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo35_clopen_count_four_intervals",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "A disjoint union of four intervals has clopen sets formed by choosing any subcollection: 2^4.",
+    "expr": "2^4",
+    "exact": "16"
+  },
+  {
+    "id": "topo35_ivt_quintic_real_roots",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "x^5-5x has derivative roots giving local extrema of opposite signs and odd degree, hence three distinct real roots by the intermediate value theorem.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "topo35_topologists_sine_path_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "The closure of the topologist's sine curve has two path components: the graph and the vertical segment.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo35_comb_space_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "The comb space is path connected through its base segment, so it has one component.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo35_annulus_minus_radial_segment_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "Cutting an annulus along a radial segment joining its boundary circles yields one simply connected region.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo35_disk_minus_center_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "A punctured disk remains path connected around the missing center.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo35_sphere_minus_two_points_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness and path connectedness",
+    "reason": "S^2 minus two points is homeomorphic to an open cylinder and is connected.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo35_closed_ball_r4_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "A closed ball in R^4 is compact by Heine-Borel and has dimension four.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "topo35_finite_subcover_interval_quarters",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "Open intervals of length 1/4 centered at quarter points cover [0,1] with four intervals after slight enlargement.",
+    "expr": "1/(1/4)",
+    "exact": "4"
+  },
+  {
+    "id": "topo35_lebesgue_number_half_cover",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "For the cover of [0,1] by [0,3/4) and (1/4,1], sets of diameter below 1/2 lie in one member, giving Lebesgue scale 1/2.",
+    "expr": "3/4-1/4",
+    "exact": "1/2"
+  },
+  {
+    "id": "topo35_tychonoff_six_circles_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "A product of six circles is compact by Tychonoff and dimensions add to six.",
+    "expr": "sum(i in 1..6, 1)",
+    "exact": "6"
+  },
+  {
+    "id": "topo35_one_point_compactification_r3_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "The one-point compactification of R^3 is S^3, of dimension three.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "topo35_one_point_compactification_r5_sphere",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "Adding one point at infinity to R^5 gives S^5, whose dimension is five.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "topo35_extreme_value_cubic_on_interval",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "x^3-3x on [-2,2] attains maximum 2 at x=-1 and also at endpoint x=2; the maximum value is 2.",
+    "expr": "(-1)^3-3*(-1)",
+    "exact": "2"
+  },
+  {
+    "id": "topo35_extreme_value_min_sine_interval",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "On [0,2pi] sine attains minimum -1, as at 3pi/2.",
+    "expr": "-1",
+    "exact": "-1"
+  },
+  {
+    "id": "topo35_compact_hausdorff_closed_map_fibers",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "A continuous bijection from a compact space to a Hausdorff space is a homeomorphism, so each fiber has one point.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo35_quotient_compact_image_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "Collapsing a closed subset of a compact connected interval gives a compact connected quotient with one component.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo35_nested_compact_disks_intersection",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "Nested nonempty compact disks with radii tending to zero intersect in exactly one point.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo35_sequential_compact_unit_square_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "The unit square is sequentially compact by Bolzano-Weierstrass in each coordinate and has dimension two.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo35_cantor_set_measure",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "The Cantor set is compact with total removed length sum_{k>=1}2^(k-1)/3^k=1, so its measure is 1-1=0.",
+    "expr": "1-1",
+    "exact": "0"
+  },
+  {
+    "id": "topo35_uniform_continuity_compact_interval_delta",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "f(x)=2x on a compact interval is uniformly continuous with delta=epsilon/2; for epsilon=1/5, delta=1/10.",
+    "expr": "(1/5)/2",
+    "exact": "1/10"
+  },
+  {
+    "id": "topo35_tube_lemma_factor_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "For compact Y of dimension 3 and an interval factor, the tube neighborhood argument concerns a product of dimension 3+1.",
+    "expr": "3+1",
+    "exact": "4"
+  },
+  {
+    "id": "topo35_genus_four_surface_euler",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "A closed orientable genus-four surface has Euler characteristic 2-2*4.",
+    "expr": "2-2*4",
+    "exact": "-6"
+  },
+  {
+    "id": "topo35_genus_six_surface_euler",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "A closed orientable genus-six surface has Euler characteristic 2-2*6.",
+    "expr": "2-2*6",
+    "exact": "-10"
+  },
+  {
+    "id": "topo35_nonorientable_genus_five_euler",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "A connected sum of five projective planes has Euler characteristic 2-5.",
+    "expr": "2-5",
+    "exact": "-3"
+  },
+  {
+    "id": "topo35_nonorientable_genus_seven_euler",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "A connected sum of seven projective planes has Euler characteristic 2-7.",
+    "expr": "2-7",
+    "exact": "-5"
+  },
+  {
+    "id": "topo35_connected_sum_torus_genus_two_euler",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "Euler characteristic adds under connected sum minus 2: chi(T#Sigma_2)=0+(-2)-2.",
+    "expr": "0-2-2",
+    "exact": "-4"
+  },
+  {
+    "id": "topo35_pair_of_pants_boundary_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "A pair of pants is a sphere with three boundary circles removed, so it has three boundary components.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "topo35_genus_three_one_boundary_euler",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "A genus-three surface with one boundary component has Euler characteristic 2-2*3-1.",
+    "expr": "2-2*3-1",
+    "exact": "-5"
+  },
+  {
+    "id": "topo35_wedge_five_circles_pi1_rank",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "Van Kampen gives a free group on one generator per circle, rank five.",
+    "expr": "sum(i in 1..5, 1)",
+    "exact": "5"
+  },
+  {
+    "id": "topo35_genus_four_pi1_generators",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "A genus-four surface group has two generators per handle, eight in its standard presentation.",
+    "expr": "2*4",
+    "exact": "8"
+  },
+  {
+    "id": "topo35_degree_seven_circle_cover_preimage",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "The degree-seven covering z maps to z^7 has seven preimages of a generic point.",
+    "expr": "7",
+    "exact": "7"
+  },
+  {
+    "id": "topo35_degree_minus_three_circle_map_winding",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "The map z maps to z^(-3) winds clockwise three times, so its degree is -3.",
+    "expr": "-3",
+    "exact": "-3"
+  },
+  {
+    "id": "topo35_covering_lift_endpoint_winding",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "A loop of winding number four lifts to a path in R ending four units from its start.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "topo35_deck_transformations_degree_six_cover",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "The regular degree-six covering of the circle has six deck transformations, the sixth roots of unity rotations.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "topo35_lefschetz_identity_sphere",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "The identity on S^2 has Lefschetz number equal to its Euler characteristic, 2.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo35_lefschetz_identity_torus",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group, covering spaces, and surfaces",
+    "reason": "The identity on a torus has Lefschetz number equal to its Euler characteristic, 0.",
+    "expr": "1-2+1",
+    "exact": "0"
+  }
+]

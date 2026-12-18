@@ -1,0 +1,605 @@
+[
+  {
+    "id": "rel23_gamma_three_fifths",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.3, Eq. 5.5",
+    "reason": "With beta=v/c=3/5, gamma=1/sqrt(1-beta^2)=1/sqrt(16/25)=5/4.",
+    "expr": "1/sqrt(1-(3/5)^2)",
+    "exact": "5/4"
+  },
+  {
+    "id": "rel23_gamma_four_fifths",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.3, Eq. 5.5",
+    "reason": "With beta=4/5, gamma=1/sqrt(1-16/25)=5/3.",
+    "expr": "1/sqrt(1-(4/5)^2)",
+    "exact": "5/3"
+  },
+  {
+    "id": "rel23_gamma_twelve_thirteenths",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.3, Eq. 5.5",
+    "reason": "With beta=12/13, gamma=1/sqrt(1-144/169)=13/5.",
+    "expr": "1/sqrt(1-(12/13)^2)",
+    "exact": "13/5"
+  },
+  {
+    "id": "rel23_gamma_five_thirteenths",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.3, Eq. 5.5",
+    "reason": "With beta=5/13, gamma=1/sqrt(1-25/169)=13/12.",
+    "expr": "1/sqrt(1-(5/13)^2)",
+    "exact": "13/12"
+  },
+  {
+    "id": "rel23_time_dilation_proper_eight",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.3, Eq. 5.5",
+    "reason": "Proper time 8 at beta=3/5 (gamma=5/4) dilates to gamma*8=10 in the lab.",
+    "expr": "8/sqrt(1-(3/5)^2)",
+    "exact": "10"
+  },
+  {
+    "id": "rel23_time_dilation_proper_six",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.3, Eq. 5.5",
+    "reason": "Proper time 6 at beta=4/5 (gamma=5/3) dilates to gamma*6=10 in the lab.",
+    "expr": "6/sqrt(1-(4/5)^2)",
+    "exact": "10"
+  },
+  {
+    "id": "rel23_muon_lifetime_dilated",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.3, Eq. 5.5",
+    "reason": "A proper lifetime of 11/5 scaled units at beta=12/13 (gamma=13/5) is observed as (11/5)(13/5)=143/25.",
+    "expr": "(11/5)/sqrt(1-(12/13)^2)",
+    "exact": "143/25"
+  },
+  {
+    "id": "rel23_length_contraction_twenty",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-4-length-contraction",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.4, Eq. 5.10",
+    "reason": "Proper length 20 at beta=3/5 contracts by sqrt(1-beta^2)=4/5 to 16.",
+    "expr": "20*sqrt(1-(3/5)^2)",
+    "exact": "16"
+  },
+  {
+    "id": "rel23_length_contraction_thirty",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-4-length-contraction",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.4, Eq. 5.10",
+    "reason": "Proper length 30 at beta=4/5 contracts by sqrt(1-beta^2)=3/5 to 18.",
+    "expr": "30*sqrt(1-(4/5)^2)",
+    "exact": "18"
+  },
+  {
+    "id": "rel23_length_contraction_thirteen",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-4-length-contraction",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.4, Eq. 5.10",
+    "reason": "Proper length 13 at beta=12/13 contracts by sqrt(1-beta^2)=5/13 to 5.",
+    "expr": "13*sqrt(1-(12/13)^2)",
+    "exact": "5"
+  },
+  {
+    "id": "rel23_transverse_length_unchanged",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.5, Lorentz transformation",
+    "reason": "Lengths perpendicular to the boost are unchanged (y=y prime), so a transverse length of 7 stays 7.",
+    "expr": "7",
+    "exact": "7"
+  },
+  {
+    "id": "rel23_twin_trip_proper_time",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.3, Eq. 5.5",
+    "reason": "A 10 light-year trip at beta=4/5 takes 10/(4/5)=25/2 years in the Earth frame and (25/2)/(5/3)=15/2 years of ship proper time.",
+    "expr": "(10/(4/5))/(5/3)",
+    "exact": "15/2"
+  },
+  {
+    "id": "rel23_beta_from_gamma_five_fourths",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.3, Eq. 5.5",
+    "reason": "Inverting gamma=5/4 gives beta=sqrt(1-1/gamma^2)=sqrt(1-16/25)=3/5.",
+    "expr": "sqrt(1-1/(5/4)^2)",
+    "exact": "3/5"
+  },
+  {
+    "id": "rel23_gamma_sqrt3_half",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.3, Eq. 5.5",
+    "reason": "At beta=sqrt(3)/2, gamma=1/sqrt(1-3/4)=2.",
+    "expr": "1/sqrt(1-(sqrt(3)/2)^2)",
+    "exact": "2"
+  },
+  {
+    "id": "rel23_gamma_low_speed_tenth",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.3, Eq. 5.5",
+    "reason": "At beta=1/10, gamma=1/sqrt(1-1/100), only slightly above 1; value rounded to 15 decimals.",
+    "expr": "numeric(1/sqrt(1-(1/10)^2), digits: 16)",
+    "approx": 1.005037815259212,
+    "atol": 1e-14
+  },
+  {
+    "id": "rel23_lorentz_x_event",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.5, Lorentz transformation",
+    "reason": "With c=1, beta=3/5, gamma=5/4, the event x=10, t=0 has x prime=gamma(x-beta t)=25/2.",
+    "expr": "(5/4)*(10-(3/5)*0)",
+    "exact": "25/2"
+  },
+  {
+    "id": "rel23_lorentz_t_simultaneity",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.5, Lorentz transformation",
+    "reason": "With c=1, beta=3/5, gamma=5/4, the event x=10, t=0 has t prime=gamma(t-beta x)=-15/2, showing relativity of simultaneity.",
+    "expr": "(5/4)*(0-(3/5)*10)",
+    "exact": "-15/2"
+  },
+  {
+    "id": "rel23_lorentz_x_origin_clock",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.5, Lorentz transformation",
+    "reason": "With c=1, beta=3/5, gamma=5/4, the event x=0, t=10 has x prime=gamma(x-beta t)=-15/2.",
+    "expr": "(5/4)*(0-(3/5)*10)",
+    "exact": "-15/2"
+  },
+  {
+    "id": "rel23_lorentz_t_origin_clock",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.5, Lorentz transformation",
+    "reason": "With c=1, beta=3/5, gamma=5/4, the event x=0, t=10 has t prime=gamma(t-beta x)=25/2.",
+    "expr": "(5/4)*(10-(3/5)*0)",
+    "exact": "25/2"
+  },
+  {
+    "id": "rel23_lorentz_light_x",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.5, Lorentz transformation",
+    "reason": "A light signal event x=t=10 (c=1) at beta=3/5 transforms to x prime=gamma(10-6)=5.",
+    "expr": "(5/4)*(10-(3/5)*10)",
+    "exact": "5"
+  },
+  {
+    "id": "rel23_lorentz_light_t",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.5, Lorentz transformation",
+    "reason": "A light signal event x=t=10 (c=1) at beta=3/5 transforms to t prime=gamma(10-6)=5, so x prime=t prime and light speed is preserved.",
+    "expr": "(5/4)*(10-(3/5)*10)",
+    "exact": "5"
+  },
+  {
+    "id": "rel23_spacetime_interval_spacelike",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.5, Lorentz transformation",
+    "reason": "With c=1, the invariant interval (dx)^2-(dt)^2 for dx=5, dt=3 is 25-9=16.",
+    "expr": "5^2-3^2",
+    "exact": "16"
+  },
+  {
+    "id": "rel23_proper_time_interval",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.5, Lorentz transformation",
+    "reason": "With c=1, a timelike separation dt=5, dx=3 has proper time sqrt(dt^2-dx^2)=4.",
+    "expr": "sqrt(5^2-3^2)",
+    "exact": "4"
+  },
+  {
+    "id": "rel23_proper_length_interval",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.5, Lorentz transformation",
+    "reason": "With c=1, a spacelike separation dx=5, dt=3 has invariant length sqrt(dx^2-dt^2)=4.",
+    "expr": "sqrt(5^2-3^2)",
+    "exact": "4"
+  },
+  {
+    "id": "rel23_null_interval",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.5, Lorentz transformation",
+    "reason": "With c=1, a lightlike separation dx=dt=7 has interval 49-49=0.",
+    "expr": "7^2-7^2",
+    "exact": "0"
+  },
+  {
+    "id": "rel23_inverse_lorentz_x",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.5, Lorentz transformation",
+    "reason": "Inverse transform with c=1, beta=3/5, gamma=5/4: x=gamma(x prime+beta t prime)=(5/4)(8+18/5)=29/2 for x prime=8, t prime=6.",
+    "expr": "(5/4)*(8+(3/5)*6)",
+    "exact": "29/2"
+  },
+  {
+    "id": "rel23_inverse_lorentz_t",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.5, Lorentz transformation",
+    "reason": "Inverse transform with c=1, beta=3/5, gamma=5/4: t=gamma(t prime+beta x prime)=(5/4)(6+24/5)=27/2 for x prime=8, t prime=6.",
+    "expr": "(5/4)*(6+(3/5)*8)",
+    "exact": "27/2"
+  },
+  {
+    "id": "rel23_simultaneity_offset",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-2-relativity-of-simultaneity",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.2",
+    "reason": "Events simultaneous in S prime with dx prime=20 at beta=4/5 (gamma=5/3, c=1) differ in S by dt=gamma beta dx prime=80/3.",
+    "expr": "(5/3)*(4/5)*20",
+    "exact": "80/3"
+  },
+  {
+    "id": "rel23_lorentz_determinant",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.5, Lorentz transformation",
+    "reason": "The Lorentz transform has unit determinant: gamma^2(1-beta^2)=(25/16)(16/25)=1 at beta=3/5.",
+    "expr": "(5/4)^2*(1-(3/5)^2)",
+    "exact": "1"
+  },
+  {
+    "id": "rel23_event_order_reversal",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-2-relativity-of-simultaneity",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.2",
+    "reason": "For a spacelike separation dt=5, dx=10 (c=1) at beta=3/5, dt prime=gamma(dt-beta dx)=(5/4)(5-6)=-5/4, so the time order reverses.",
+    "expr": "(5/4)*(5-(3/5)*10)",
+    "exact": "-5/4"
+  },
+  {
+    "id": "rel23_velocity_add_halves",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-6-relativistic-velocity-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.6, velocity transformation",
+    "reason": "Relativistic addition (c=1) of u prime=1/2 and v=1/2 gives (1)/(1+1/4)=4/5, not 1.",
+    "expr": "(1/2+1/2)/(1+(1/2)*(1/2))",
+    "exact": "4/5"
+  },
+  {
+    "id": "rel23_velocity_add_three_fifths",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-6-relativistic-velocity-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.6, velocity transformation",
+    "reason": "Adding u prime=v=3/5 (c=1) gives (6/5)/(1+9/25)=15/17.",
+    "expr": "(3/5+3/5)/(1+(3/5)*(3/5))",
+    "exact": "15/17"
+  },
+  {
+    "id": "rel23_velocity_add_four_fifths",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-6-relativistic-velocity-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.6, velocity transformation",
+    "reason": "Adding u prime=v=4/5 (c=1) gives (8/5)/(1+16/25)=40/41.",
+    "expr": "(4/5+4/5)/(1+(4/5)*(4/5))",
+    "exact": "40/41"
+  },
+  {
+    "id": "rel23_velocity_add_light",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-6-relativistic-velocity-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.6, velocity transformation",
+    "reason": "Adding light speed u prime=1 (c=1) to v=1/2 gives (3/2)/(3/2)=1, preserving c.",
+    "expr": "(1+1/2)/(1+(1/2)*1)",
+    "exact": "1"
+  },
+  {
+    "id": "rel23_velocity_add_opposite",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-6-relativistic-velocity-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.6, velocity transformation",
+    "reason": "A particle with u prime=-1/2 in a frame moving at v=1/2 (c=1) is at rest in S: numerator 0.",
+    "expr": "(-1/2+1/2)/(1+(1/2)*(-1/2))",
+    "exact": "0"
+  },
+  {
+    "id": "rel23_velocity_add_head_on",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-6-relativistic-velocity-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.6, velocity transformation",
+    "reason": "With u prime=-3/5 and v=4/5 (c=1), u=(1/5)/(1-12/25)=5/13.",
+    "expr": "(-3/5+4/5)/(1+(4/5)*(-3/5))",
+    "exact": "5/13"
+  },
+  {
+    "id": "rel23_transverse_velocity",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-6-relativistic-velocity-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.6, velocity transformation",
+    "reason": "With ux prime=0, uy prime=3/5, v=3/5 (gamma=5/4, c=1), uy=uy prime/gamma=12/25.",
+    "expr": "(3/5)/(5/4)",
+    "exact": "12/25"
+  },
+  {
+    "id": "rel23_transverse_velocity_photon",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-6-relativistic-velocity-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.6, velocity transformation",
+    "reason": "For a photon with ux prime=3/5, uy prime=4/5 and v=3/5 (gamma=5/4, c=1), uy=(4/5)/(gamma(1+v ux prime))=8/17.",
+    "expr": "(4/5)/((5/4)*(1+(3/5)*(3/5)))",
+    "exact": "8/17"
+  },
+  {
+    "id": "rel23_aberration_longitudinal",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-6-relativistic-velocity-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.6, velocity transformation",
+    "reason": "A photon emitted transversely (ux prime=0) from a frame at v=3/5 (c=1) has ux=v=3/5 in S, the aberration of light.",
+    "expr": "(0+3/5)/(1+(3/5)*0)",
+    "exact": "3/5"
+  },
+  {
+    "id": "rel23_closing_speed_lab",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-6-relativistic-velocity-transformation",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.6, velocity transformation",
+    "reason": "Two ships approaching at 3/5 c each in the lab have a lab-frame closing rate of 6/5 c, which is not the velocity of any object.",
+    "expr": "3/5+3/5",
+    "exact": "6/5"
+  },
+  {
+    "id": "rel23_doppler_receding",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-7-doppler-effect-for-light",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.7, relativistic Doppler effect",
+    "reason": "A receding source at beta=3/5 is redshifted by sqrt((1-beta)/(1+beta))=1/2, so f=10 becomes 5.",
+    "expr": "10*sqrt((1-3/5)/(1+3/5))",
+    "exact": "5"
+  },
+  {
+    "id": "rel23_doppler_approaching",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-7-doppler-effect-for-light",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.7, relativistic Doppler effect",
+    "reason": "An approaching source at beta=3/5 is blueshifted by sqrt((1+beta)/(1-beta))=2, so f=10 becomes 20.",
+    "expr": "10*sqrt((1+3/5)/(1-3/5))",
+    "exact": "20"
+  },
+  {
+    "id": "rel23_doppler_receding_fast",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-7-doppler-effect-for-light",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.7, relativistic Doppler effect",
+    "reason": "A receding source at beta=4/5 has frequency factor sqrt((1/5)/(9/5))=1/3.",
+    "expr": "sqrt((1-4/5)/(1+4/5))",
+    "exact": "1/3"
+  },
+  {
+    "id": "rel23_redshift_z_beta",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-7-doppler-effect-for-light",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.7, relativistic Doppler effect",
+    "reason": "At beta=3/5 the wavelength ratio is sqrt((1+beta)/(1-beta))=2, so the redshift z is 2-1=1.",
+    "expr": "sqrt((1+3/5)/(1-3/5))-1",
+    "exact": "1"
+  },
+  {
+    "id": "rel23_transverse_doppler",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-7-doppler-effect-for-light",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.7, relativistic Doppler effect",
+    "reason": "Transverse Doppler shift is pure time dilation: f observed=f/gamma=10/(5/4)=8 at beta=3/5.",
+    "expr": "10/(5/4)",
+    "exact": "8"
+  },
+  {
+    "id": "rel23_momentum_beta_three_fifths",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-8-relativistic-momentum",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.8, Eq. 5.24",
+    "reason": "With m=1, c=1, beta=3/5 (gamma=5/4), p=gamma m v=3/4.",
+    "expr": "(5/4)*(3/5)",
+    "exact": "3/4"
+  },
+  {
+    "id": "rel23_momentum_beta_four_fifths",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-8-relativistic-momentum",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.8, Eq. 5.24",
+    "reason": "With m=1, c=1, beta=4/5 (gamma=5/3), p=gamma m v=4/3.",
+    "expr": "(5/3)*(4/5)",
+    "exact": "4/3"
+  },
+  {
+    "id": "rel23_momentum_beta_twelve_thirteenths",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-8-relativistic-momentum",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.8, Eq. 5.24",
+    "reason": "With m=1, c=1, beta=12/13 (gamma=13/5), p=gamma m v=12/5.",
+    "expr": "(13/5)*(12/13)",
+    "exact": "12/5"
+  },
+  {
+    "id": "rel23_total_energy_mass_two",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.9, relativistic energy",
+    "reason": "With m=2, c=1, beta=3/5 (gamma=5/4), total energy E=gamma m c^2=5/2.",
+    "expr": "(5/4)*2",
+    "exact": "5/2"
+  },
+  {
+    "id": "rel23_kinetic_energy_mass_three",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.9, relativistic energy",
+    "reason": "With m=3, c=1, beta=4/5 (gamma=5/3), kinetic energy K=(gamma-1)m c^2=2.",
+    "expr": "(5/3-1)*3",
+    "exact": "2"
+  },
+  {
+    "id": "rel23_kinetic_energy_mass_four",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.9, relativistic energy",
+    "reason": "With m=4, c=1, beta=3/5 (gamma=5/4), kinetic energy K=(gamma-1)m c^2=1.",
+    "expr": "(5/4-1)*4",
+    "exact": "1"
+  },
+  {
+    "id": "rel23_energy_momentum_invariant",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.9, relativistic energy",
+    "reason": "With m=3, c=1, beta=4/5, E=5 and p=4, so E^2-p^2 c^2=25-16=9=m^2 c^4.",
+    "expr": "5^2-4^2",
+    "exact": "9"
+  },
+  {
+    "id": "rel23_beta_from_energy_momentum",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.9, relativistic energy",
+    "reason": "With c=1, beta=p c/E; for p=4 and E=5 this is 4/5.",
+    "expr": "4/5",
+    "exact": "4/5"
+  },
+  {
+    "id": "rel23_beta_from_kinetic",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.9, relativistic energy",
+    "reason": "Kinetic energy 3/2 of the rest energy (c=1) means gamma=5/2, so beta=sqrt(1-4/25)=sqrt(21)/5; value rounded to 15 decimals.",
+    "expr": "numeric(sqrt(1-1/(5/2)^2), digits: 16)",
+    "approx": 0.916515138991168,
+    "atol": 1e-14
+  },
+  {
+    "id": "rel23_photon_energy_from_momentum",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.9, relativistic energy",
+    "reason": "For a photon E=p c; with p=7 and c=1 scaled units, E=7.",
+    "expr": "7*1",
+    "exact": "7"
+  },
+  {
+    "id": "rel23_photon_momentum_from_energy",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-8-relativistic-momentum",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.8, Eq. 5.24",
+    "reason": "For a photon p=E/c; with E=10 and c=1 scaled units, p=10.",
+    "expr": "10/1",
+    "exact": "10"
+  },
+  {
+    "id": "rel23_rest_energy_scaled_c",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.9, relativistic energy",
+    "reason": "Rest energy E=m c^2 with m=2 and scaled c=3 is 18.",
+    "expr": "2*3^2",
+    "exact": "18"
+  },
+  {
+    "id": "rel23_mass_defect_energy",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.9, relativistic energy",
+    "reason": "A mass defect of 1/100 with scaled c=10 releases (1/100)*10^2=1 unit of energy.",
+    "expr": "(1/100)*10^2",
+    "exact": "1"
+  },
+  {
+    "id": "rel23_kinetic_vs_classical_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.9, relativistic energy",
+    "reason": "At beta=3/5 (gamma=5/4, m=c=1) relativistic K=1/4 while classical (1/2)mv^2=9/50, a ratio of 25/18.",
+    "expr": "(5/4-1)/((1/2)*(3/5)^2)",
+    "exact": "25/18"
+  },
+  {
+    "id": "rel23_beta_from_momentum",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-8-relativistic-momentum",
+    "reference": "OpenStax University Physics Vol. 3, Sec. 5.8, Eq. 5.24",
+    "reason": "With m=c=1 and p=3/4, gamma=sqrt(1+p^2)=5/4 and beta=p/gamma=3/5.",
+    "expr": "(3/4)/sqrt(1+(3/4)^2)",
+    "exact": "3/5"
+  },
+  {
+    "id": "rel23_kepler_period_ratio_four",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-key-equations",
+    "reference": "OpenStax University Physics Vol. 1, Ch. 13 Key Equations",
+    "reason": "Kepler third law: semimajor axis ratio 4 gives period ratio sqrt(4^3)=8.",
+    "expr": "sqrt(4^3)",
+    "exact": "8"
+  },
+  {
+    "id": "rel23_kepler_period_ratio_nine",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-key-equations",
+    "reference": "OpenStax University Physics Vol. 1, Ch. 13 Key Equations",
+    "reason": "Kepler third law: semimajor axis ratio 9 gives period ratio sqrt(9^3)=27.",
+    "expr": "sqrt(9^3)",
+    "exact": "27"
+  },
+  {
+    "id": "rel23_orbital_speed_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-key-equations",
+    "reference": "OpenStax University Physics Vol. 1, Ch. 13 Key Equations",
+    "reason": "Circular orbital speed sqrt(GM/r) with scaled GM=100 and r=25 is 2.",
+    "expr": "sqrt(100/25)",
+    "exact": "2"
+  },
+  {
+    "id": "rel23_orbital_speed_scaling",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-key-equations",
+    "reference": "OpenStax University Physics Vol. 1, Ch. 13 Key Equations",
+    "reason": "Orbital speed scales as 1/sqrt(r), so quadrupling r halves the speed: ratio sqrt(1/4)=1/2.",
+    "expr": "sqrt(1/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "rel23_escape_speed_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-key-equations",
+    "reference": "OpenStax University Physics Vol. 1, Ch. 13 Key Equations",
+    "reason": "Escape speed sqrt(2GM/R) with scaled GM=50 and R=25 is sqrt(4)=2.",
+    "expr": "sqrt(2*50/25)",
+    "exact": "2"
+  },
+  {
+    "id": "rel23_escape_orbital_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-key-equations",
+    "reference": "OpenStax University Physics Vol. 1, Ch. 13 Key Equations",
+    "reason": "Escape speed exceeds circular orbital speed at the same radius by sqrt(2); value rounded to 15 decimals.",
+    "expr": "numeric(sqrt(2), digits: 16)",
+    "approx": 1.414213562373095,
+    "atol": 1e-14
+  },
+  {
+    "id": "rel23_circular_orbit_energy",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-key-equations",
+    "reference": "OpenStax University Physics Vol. 1, Ch. 13 Key Equations",
+    "reason": "Circular orbit energy E=-GMm/(2r) with scaled GM=100, m=2, r=25 is -4.",
+    "expr": "-100*2/(2*25)",
+    "exact": "-4"
+  },
+  {
+    "id": "rel23_gravitational_potential_energy",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-key-equations",
+    "reference": "OpenStax University Physics Vol. 1, Ch. 13 Key Equations",
+    "reason": "Gravitational potential energy U=-GMm/r with scaled GM=100, m=2, r=25 is -8.",
+    "expr": "-100*2/25",
+    "exact": "-8"
+  },
+  {
+    "id": "rel23_circular_orbit_kinetic",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-key-equations",
+    "reference": "OpenStax University Physics Vol. 1, Ch. 13 Key Equations",
+    "reason": "In a circular orbit K=GMm/(2r); with scaled GM=100, m=2, r=25 this is 4, half the magnitude of U.",
+    "expr": "100*2/(2*25)",
+    "exact": "4"
+  },
+  {
+    "id": "rel23_schwarzschild_radius_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-key-equations",
+    "reference": "OpenStax University Physics Vol. 1, Ch. 13 Key Equations",
+    "reason": "Schwarzschild radius Rs=2GM/c^2 with scaled G=1, M=9, c=3 is 2.",
+    "expr": "2*1*9/3^2",
+    "exact": "2"
+  },
+  {
+    "id": "rel23_gravitational_redshift_factor",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-summary",
+    "reference": "OpenStax University Physics Vol. 1, Sec. 13.7",
+    "reason": "Light climbing from r with Rs/r=9/25 is redshifted by factor sqrt(1-Rs/r)=4/5 in frequency.",
+    "expr": "sqrt(1-9/25)",
+    "exact": "4/5"
+  },
+  {
+    "id": "rel23_gravitational_time_dilation",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-summary",
+    "reference": "OpenStax University Physics Vol. 1, Sec. 13.7",
+    "reason": "A clock at r=169 with Rs=144 (scaled units) ticks at sqrt(1-144/169)=5/13 of the rate far away.",
+    "expr": "sqrt(1-144/169)",
+    "exact": "5/13"
+  },
+  {
+    "id": "rel23_hubble_law_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-summary",
+    "reference": "OpenStax University Physics Vol. 1, Sec. 13.7",
+    "reason": "Hubble law v=H d with scaled H=7/100 per unit distance and d=100 gives recession speed 7.",
+    "expr": "(7/100)*100",
+    "exact": "7"
+  },
+  {
+    "id": "rel23_distance_modulus",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-summary",
+    "reference": "OpenStax University Physics Vol. 1, Sec. 13.7",
+    "reason": "Distance modulus m-M=5 log10(d/10 pc); at d=1000 pc this is 5*2=10 magnitudes.",
+    "expr": "simplify(5*log(100)/log(10))",
+    "exact": "10"
+  },
+  {
+    "id": "rel23_stellar_luminosity_scaling",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-summary",
+    "reference": "OpenStax University Physics Vol. 1, Sec. 13.7",
+    "reason": "Stellar luminosity scales as R^2 T^4; doubling both radius and temperature multiplies L by 4*16=64.",
+    "expr": "2^2*2^4",
+    "exact": "64"
+  }
+]

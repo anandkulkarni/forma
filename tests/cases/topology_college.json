@@ -1,0 +1,603 @@
+[
+  {
+    "id": "topo25_discrete_four_points_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "In the discrete topology every subset is open, so a four-point set has 2^4 open sets.",
+    "expr": "2^4",
+    "exact": "16"
+  },
+  {
+    "id": "topo25_indiscrete_five_points_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "The indiscrete topology contains only the empty set and the whole five-point set, giving 1+1 open sets.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_particular_point_four_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "Opens are the empty set plus every subset containing the particular point; the other three points are arbitrary, giving 1+2^3.",
+    "expr": "1+2^3",
+    "exact": "9"
+  },
+  {
+    "id": "topo25_excluded_point_four_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "Opens are subsets avoiding the excluded point, 2^3 of them, together with the whole set, giving 2^3+1.",
+    "expr": "2^3+1",
+    "exact": "9"
+  },
+  {
+    "id": "topo25_cofinite_six_points_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "On a finite set every subset has finite complement, so the cofinite topology is discrete and a six-point set has 2^6 open sets.",
+    "expr": "2^6",
+    "exact": "64"
+  },
+  {
+    "id": "topo25_sierpinski_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "The Sierpinski space has open sets empty, {1}, and the whole two-point set: three in all.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "topo25_topologies_on_two_points",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "A two-point set admits the indiscrete, discrete, and two particular-point topologies, for a total of four.",
+    "expr": "2+2",
+    "exact": "4"
+  },
+  {
+    "id": "topo25_topologies_on_three_points",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "Enumerating topologies on a labelled three-point set by their open-set families gives 29 topologies.",
+    "expr": "30-1",
+    "exact": "29"
+  },
+  {
+    "id": "topo25_finite_t1_five_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "A finite T1 space is discrete since points are closed and finite unions of points are closed, so five points give 2^5 open sets.",
+    "expr": "2^5",
+    "exact": "32"
+  },
+  {
+    "id": "topo25_subspace_discrete_three_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "A subspace of a discrete space is discrete, so a three-point subspace has 2^3 open sets.",
+    "expr": "2^3",
+    "exact": "8"
+  },
+  {
+    "id": "topo25_product_discrete_two_by_three_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "The product of discrete spaces with 2 and 3 points is a discrete six-point space, with 2^(2*3) open sets.",
+    "expr": "2^(2*3)",
+    "exact": "64"
+  },
+  {
+    "id": "topo25_boundary_finite_three_point_set",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "A finite subset of the line has empty interior and equals its closure, so its boundary is the set itself, with three points.",
+    "expr": "sum(i in 1..3, 1)",
+    "exact": "3"
+  },
+  {
+    "id": "topo25_limit_points_reciprocal_sequence",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "The set {1/n} together with 0 has exactly one limit point, namely 0, since each 1/n is isolated.",
+    "expr": "2-1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_derived_set_finite_seven_points",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "Every point of a finite subset of the line is isolated, so the derived set of seven points has no points.",
+    "expr": "7-7",
+    "exact": "0"
+  },
+  {
+    "id": "topo25_clopen_count_unit_interval",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "The unit interval is connected, so its only clopen subsets are the empty set and itself: two in all.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_finite_union_intervals_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "A finite union of compact sets is compact; three pairwise disjoint closed intervals form three components.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "topo25_closed_subset_interval_length",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "A closed subset of the compact unit interval is compact; the interval from 1/4 to 3/4 has length 3/4-1/4.",
+    "expr": "3/4-1/4",
+    "exact": "1/2"
+  },
+  {
+    "id": "topo25_product_three_intervals_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "By Tychonoff the product of three unit intervals is compact, and its dimension is the sum of the factor dimensions.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "topo25_sphere_s2_compact_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "The unit sphere in three-space is closed and bounded, hence compact by Heine-Borel, and it is a surface of dimension two.",
+    "expr": "3-1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_torus_compact_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "The torus is a product of two compact circles, hence compact, with dimension 1+1.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_cantor_stage_four_intervals",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "The Cantor set is closed and bounded, hence compact; at stage four of its construction there are 2^4 retained intervals.",
+    "expr": "2^4",
+    "exact": "16"
+  },
+  {
+    "id": "topo25_continuous_image_max_quadratic",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "A continuous image of the compact unit interval attains its maximum; x(1-x) peaks at x=1/2 with value (1/2)(1-1/2).",
+    "expr": "(1/2)*(1-1/2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "topo25_min_subcover_two_intervals",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "The intervals (-1/10,3/5) and (2/5,11/10) cover [0,1], and neither alone does, so the smallest subcover has two sets.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_one_point_compactification_added_points",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "The one-point compactification of the real line adjoins exactly one point at infinity, giving a circle.",
+    "expr": "2-1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_nested_compact_intervals_intersection",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "The nested compact intervals [0,1/n] have nonempty intersection by compactness, and the intersection is the single point 0.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_sequential_compact_subsequence_limit",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "In the compact interval [-2,2] the sequence (-1)^n+1/n has an even subsequence converging to 1.",
+    "expr": "1+0",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_extreme_value_min_quadratic",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "On the compact interval [0,5] the function (x-2)^2+3 attains its minimum at x=2, with value 3.",
+    "expr": "(2-2)^2+3",
+    "exact": "3"
+  },
+  {
+    "id": "topo25_tychonoff_five_circles_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "A product of five circles is compact by Tychonoff and has dimension five, one from each factor.",
+    "expr": "sum(i in 1..5, 1)",
+    "exact": "5"
+  },
+  {
+    "id": "topo25_closed_arc_sphere_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "A closed arc on the circle is a closed subset of a compact Hausdorff space, hence compact, and it has one component.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_closed_disk_radius_two_area",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "The closed disk of radius 2 is compact by Heine-Borel and has area pi*2^2; the value is rounded to 15 decimals.",
+    "expr": "numeric(pi*2^2, digits: 16)",
+    "approx": 12.566370614359172,
+    "atol": 1e-14
+  },
+  {
+    "id": "topo25_components_three_disjoint_intervals",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "Three pairwise disjoint closed intervals separated by gaps form three connected components.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "topo25_path_components_topologists_sine",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "The closure of the graph of sin(1/x) is connected but has two path components: the graph and the vertical segment.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_components_finite_rational_subset",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "A three-point subspace of the rationals is discrete, so each point is its own component, giving three components.",
+    "expr": "sum(i in 1..3, 1)",
+    "exact": "3"
+  },
+  {
+    "id": "topo25_intermediate_value_cubic_zeros",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "The continuous image of the connected interval [-2,2] under x^3-x is an interval; the zeros -1, 0, and 1 are three in number.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "topo25_union_intervals_common_point_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "Two intervals sharing a common point have connected union, hence a single component.",
+    "expr": "2-1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_product_three_intervals_connected_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "A product of connected intervals is connected; the threefold product is a cube of dimension three.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "topo25_circle_minus_point_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "Removing one point from a circle leaves an open arc, which is connected, so there is one component.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_circle_minus_two_points_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "Removing two points from a circle leaves two disjoint open arcs, giving two components.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_sphere_minus_point_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "A sphere minus one point is homeomorphic to the plane by stereographic projection, hence connected with one component.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_line_minus_point_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "Removing a point from the real line leaves two disjoint open rays, giving two components.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_plane_minus_point_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "The plane minus a point is path connected, since paths can detour around the point, so it has one component.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_plane_minus_line_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "Removing a line from the plane leaves two open half-planes, giving two components.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_annulus_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "An annulus is path connected, so it has exactly one connected component.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_components_topologists_sine_closure",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "The closure of the connected graph of sin(1/x) is connected, so it forms a single component despite the vertical segment.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_clopen_count_two_intervals",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, connectedness",
+    "reason": "For two disjoint closed intervals the clopen sets are the empty set, each interval, and the union: 2^2 in all.",
+    "expr": "2^2",
+    "exact": "4"
+  },
+  {
+    "id": "topo25_interval_endpoints_circle_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "Identifying the endpoints of an interval gives a circle, a one-dimensional quotient space.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_torus_euler_characteristic",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "The square with opposite edges identified in the same direction is a torus with one vertex, two edges, and one face, so chi=1-2+1.",
+    "expr": "1-2+1",
+    "exact": "0"
+  },
+  {
+    "id": "topo25_klein_bottle_euler_characteristic",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "Reversing one edge identification gives a Klein bottle, still with one vertex, two edges, and one face, so chi=1-2+1.",
+    "expr": "1-2+1",
+    "exact": "0"
+  },
+  {
+    "id": "topo25_disk_boundary_collapsed_euler",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "Collapsing the boundary circle of a disk to a point gives a sphere with one vertex, no edges, and one face, so chi=1+1.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_projective_plane_euler_characteristic",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "The real projective plane has a cell structure with one cell in each dimension 0, 1, 2, so chi=1-1+1.",
+    "expr": "1-1+1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_mobius_band_boundary_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "The boundary of a Mobius band is a single circle wrapping twice around, hence one boundary component.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_cylinder_boundary_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "A finite cylinder has a circular boundary at each end, giving two boundary components.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_circle_antipodal_quotient_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "Identifying antipodal points of a circle gives another circle, the real projective line, of dimension one.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_collapse_subinterval_components",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "Collapsing a subinterval of an interval to a point leaves a space homeomorphic to an interval, with one component.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_finite_quotient_identify_pair_points",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "Identifying two of five discrete points merges them into one class, leaving 5-1 quotient points.",
+    "expr": "5-1",
+    "exact": "4"
+  },
+  {
+    "id": "topo25_torus_square_vertex_classes",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "In the square model of the torus all four corners are identified, forming a single vertex class.",
+    "expr": "4-3",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_genus_two_surface_euler",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "An octagon with paired edges gives a genus-two surface with one vertex, four edges, and one face, so chi=1-4+1.",
+    "expr": "1-4+1",
+    "exact": "-2"
+  },
+  {
+    "id": "topo25_genus_three_surface_euler",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "A twelve-gon with paired edges gives a genus-three surface with one vertex, six edges, and one face, so chi=1-6+1.",
+    "expr": "1-6+1",
+    "exact": "-4"
+  },
+  {
+    "id": "topo25_sphere_antipodal_quotient_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "Identifying antipodal points of the two-sphere gives the real projective plane, a surface of dimension two.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_cone_on_circle_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "The cone on a circle is a disk, obtained by collapsing one end of a cylinder, and has dimension two.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_suspension_circle_dimension",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "The suspension of a circle collapses the two ends of a cylinder to points, giving a two-sphere of dimension two.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_pi1_circle_rank",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group",
+    "reason": "The fundamental group of the circle is infinite cyclic, generated by a loop of winding number one, so its rank is one.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_pi1_torus_rank",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group",
+    "reason": "The fundamental group of the torus is Z^2, one cyclic factor from each circle, so its rank is 1+1.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_pi1_genus_two_generators",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group",
+    "reason": "A genus-two surface has fundamental group with two generators per handle, giving 2*2 generators with one relation.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "topo25_pi1_wedge_three_circles_rank",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group",
+    "reason": "By van Kampen, a wedge of three circles has free fundamental group on three generators, of rank three.",
+    "expr": "sum(i in 1..3, 1)",
+    "exact": "3"
+  },
+  {
+    "id": "topo25_pi1_sphere_s2_rank",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group",
+    "reason": "The two-sphere is simply connected, so its fundamental group is trivial and has rank zero.",
+    "expr": "1-1",
+    "exact": "0"
+  },
+  {
+    "id": "topo25_pi1_projective_plane_order",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group",
+    "reason": "The fundamental group of the real projective plane is Z/2, a group of order two.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_pi1_klein_bottle_generators",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group",
+    "reason": "The Klein bottle has fundamental group generated by two loops with the relation aba^-1=b^-1, so it has two generators.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_loop_winding_composition",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group",
+    "reason": "Concatenating a loop of winding number 3 with one of winding number -1 gives winding number 3-1.",
+    "expr": "3-1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_degree_five_circle_map_winding",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group",
+    "reason": "The map z maps to z^5 sends a once-around loop to a loop of winding number five.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "topo25_degree_three_cover_preimage_points",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group",
+    "reason": "The degree-three covering of the circle by itself has three preimage points over each point of the base.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "topo25_universal_cover_circle_deck_rank",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group",
+    "reason": "The real line is the universal cover of the circle with deck group Z, which has rank one.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_pi1_product_circle_sphere_rank",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group",
+    "reason": "The fundamental group of S1 x S2 is Z times the trivial group, so its rank is 1+0.",
+    "expr": "1+0",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_pi1_figure_eight_rank",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group",
+    "reason": "The figure eight is a wedge of two circles, so its fundamental group is free of rank two.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "topo25_pi1_disk_order",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, fundamental group",
+    "reason": "The disk is contractible, so its fundamental group is trivial, a group of order one.",
+    "expr": "1",
+    "exact": "1"
+  }
+]

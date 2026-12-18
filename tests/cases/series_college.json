@@ -1,0 +1,662 @@
+[
+  {
+    "id": "seq19_rational_limit",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "Divide numerator and denominator by n; (4-7/n)/(2+5/n) tends to 2, encoded with x=1/n.",
+    "setup": "symbol x: Real",
+    "expr": "limit((4-7*x)/(2+5*x), x, 0)",
+    "exact": "2"
+  },
+  {
+    "id": "seq19_quadratic_ratio_limit",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "Divide by n^2; (3-5/n)/(2+7/n^2) tends to 3/2, encoded with x=1/n.",
+    "setup": "symbol x: Real",
+    "expr": "limit((3-5*x)/(2+7*x^2), x, 0)",
+    "exact": "3/2"
+  },
+  {
+    "id": "seq19_sqrt_difference_limit",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "Rationalizing sqrt(n^2+5n)-n gives 5/(sqrt(1+5/n)+1), tending to 5/2.",
+    "setup": "symbol x: Real",
+    "expr": "limit((sqrt(1+5*x)-1)/x, x, 0)",
+    "exact": "5/2"
+  },
+  {
+    "id": "seq19_sine_over_n_limit",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "n sin(3/n)=3 sin(3/n)/(3/n) tends to 3 by the sine limit.",
+    "setup": "symbol x: Real",
+    "expr": "limit(sin(3*x)/x, x, 0)",
+    "exact": "3"
+  },
+  {
+    "id": "seq19_exponential_limit_three",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "(1+3/n)^n tends to e^3; approx is e^3 rounded to 15 decimals, atol 1e-14.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(limit((1+3*x)^(1/x), x, 0, side: \"right\"), digits: 16)",
+    "approx": 20.085536923187668,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_exponential_limit_negative_two",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "(1-2/n)^n tends to e^(-2); approx rounded to 15 decimals, atol 1e-14.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(limit((1-2*x)^(1/x), x, 0, side: \"right\"), digits: 16)",
+    "approx": 0.135335283236613,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_geometric_term_ratio",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "Consecutive geometric terms with ratio -2/5 satisfy a20/a19=-2/5.",
+    "expr": "(-2/5)^20/(-2/5)^19",
+    "exact": "-2/5"
+  },
+  {
+    "id": "seq19_arithmetic_thirtieth_term",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "a30=7+29*4=123 for first term 7 and difference 4.",
+    "expr": "7+29*4",
+    "exact": "123"
+  },
+  {
+    "id": "seq19_fibonacci_ratio",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "With F1=F2=1, F13=233 and F12=144, so the ratio is 233/144.",
+    "expr": "[1,1,2,3,5,8,13,21,34,55,89,144,233][13]/[1,1,2,3,5,8,13,21,34,55,89,144,233][12]",
+    "exact": "233/144"
+  },
+  {
+    "id": "seq19_recursive_closed_form",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "For a(n+1)=(a(n)+8)/3 the fixed point is 4 and errors shrink by 1/3; from a0=13, a4=4+9/81=37/9.",
+    "expr": "4+9/3^4",
+    "exact": "37/9"
+  },
+  {
+    "id": "seq19_cesaro_harmonic_average",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "The Cesaro average of 1,1/2,...,1/20 is H20/20, evaluated exactly as a fraction.",
+    "expr": "sum(i in 1..20, 1/i)/20",
+    "exact": "11167027/62078016"
+  },
+  {
+    "id": "seq19_squeeze_bound",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "|sin(50)/50|<=1/50 since |sin|<=1, so the squeeze bound at n=50 is 1/50.",
+    "expr": "1/50",
+    "exact": "1/50"
+  },
+  {
+    "id": "seq19_root_sequence_hundred",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "100^(1/100)=exp(log(100)/100); approx rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(100^(1/100), digits: 16)",
+    "approx": 1.0471285480509,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_stirling_ratio_ten",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "Stirling ratio 10!/(sqrt(20pi)(10/e)^10) evaluated independently; approx rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(product(i in 1..10, i)/(sqrt(20*pi)*(10/e)^10), digits: 16)",
+    "approx": 1.0083653591324,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_harmonic_minus_log_hundred",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.1 Sequences",
+    "reason": "H100-log(100) approaches the Euler-Mascheroni constant; value derived independently, approx rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(sum(i in 1..100, 1/i)-log(100), digits: 16)",
+    "approx": 0.582207331651529,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_ratio_test_polynomial_geometric",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.6 Ratio and Root Tests",
+    "reason": "For a(n)=n/3^n, a(n+1)/a(n)=(1+1/n)/3 tends to 1/3<1, so the series converges absolutely.",
+    "setup": "symbol x: Real",
+    "expr": "limit((1+x)/3, x, 0)",
+    "exact": "1/3"
+  },
+  {
+    "id": "seq19_ratio_test_factorial_denominator",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.6 Ratio and Root Tests",
+    "reason": "For a(n)=2^n/n!, the ratio is 2/(n+1), tending to 0.",
+    "setup": "symbol x: Real",
+    "expr": "limit(2*x/(1+x), x, 0)",
+    "exact": "0"
+  },
+  {
+    "id": "seq19_ratio_test_factorial_growth",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.6 Ratio and Root Tests",
+    "reason": "For a(n)=n!/10^n the ratio (n+1)/10 exceeds 1 from n=10 onward and grows, so terms do not tend to zero.",
+    "expr": "(20+1)/10 > 1",
+    "boolean": true
+  },
+  {
+    "id": "seq19_root_test_rational_power",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.6 Ratio and Root Tests",
+    "reason": "The nth root of ((3n+2)/(5n-1))^n is (3+2/n)/(5-1/n), tending to 3/5<1.",
+    "setup": "symbol x: Real",
+    "expr": "limit((3+2*x)/(5-x), x, 0)",
+    "exact": "3/5"
+  },
+  {
+    "id": "seq19_root_test_exponential_limit",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.6 Ratio and Root Tests",
+    "reason": "The nth root of (n/(n+1))^(n^2) is (1+1/n)^(-n), tending to 1/e; approx rounded to 15 decimals, atol 1e-14.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(limit((1/(1+x))^(1/x), x, 0, side: \"right\"), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_integral_test_tail_p_two",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.3 Divergence and Integral Tests",
+    "reason": "Integral from 4 to infinity of dx/x^2 equals 1/4, bounding the p=2 tail.",
+    "setup": "symbol x: Real, t: Real",
+    "expr": "limit(integrate(1/t^2, t, 4, 1/x), x, 0, side: \"right\")",
+    "exact": "1/4"
+  },
+  {
+    "id": "seq19_integral_test_tail_p_three",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.3 Divergence and Integral Tests",
+    "reason": "Integral from 2 to infinity of dx/x^3 equals 1/(2*2^2)=1/8.",
+    "setup": "symbol x: Real, t: Real",
+    "expr": "limit(integrate(1/t^3, t, 2, 1/x), x, 0, side: \"right\")",
+    "exact": "1/8"
+  },
+  {
+    "id": "seq19_limit_comparison_cubic",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.4 Comparison Tests",
+    "reason": "((2n+1)/n^3)/(1/n^2)=2+1/n tends to 2, so it shares convergence with the p=2 series.",
+    "setup": "symbol x: Real",
+    "expr": "limit(2+x, x, 0)",
+    "exact": "2"
+  },
+  {
+    "id": "seq19_comparison_telescoping_bound",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.4 Comparison Tests",
+    "reason": "1/(n(n+1))=1/n-1/(n+1); the first ten terms telescope to 1-1/11=10/11.",
+    "expr": "sum(n in 1..10, 1/(n*(n+1)))",
+    "exact": "10/11"
+  },
+  {
+    "id": "seq19_divergence_nth_term",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.3 Divergence and Integral Tests",
+    "reason": "3n/(n+2) tends to 3, not zero, so any series with these terms diverges.",
+    "setup": "symbol x: Real",
+    "expr": "limit(3/(1+2*x), x, 0)",
+    "exact": "3"
+  },
+  {
+    "id": "seq19_alternating_error_bound_square",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.5 Alternating Series",
+    "reason": "After 10 terms of sum (-1)^(n+1)/n^2 the alternating error is at most the next term 1/11^2=1/121.",
+    "expr": "1/11^2",
+    "exact": "1/121"
+  },
+  {
+    "id": "seq19_alternating_odd_partial_sum",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.5 Alternating Series",
+    "reason": "1-1/3+1/5-1/7=76/105 exactly.",
+    "expr": "sum(n in 1..4, (-1)^(n+1)/(2*n-1))",
+    "exact": "76/105"
+  },
+  {
+    "id": "seq19_absolute_geometric_sum",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.5 Alternating Series",
+    "reason": "Absolute values give a geometric series with ratio 3/7, summing to 1/(1-3/7)=7/4.",
+    "expr": "1/(1-abs(-3/7))",
+    "exact": "7/4"
+  },
+  {
+    "id": "seq19_alternating_harmonic_error_twenty",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.5 Alternating Series",
+    "reason": "After 20 alternating harmonic terms the error bound is the next term 1/21.",
+    "expr": "1/21",
+    "exact": "1/21"
+  },
+  {
+    "id": "seq19_raabe_test_inverse_square",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.6 Ratio and Root Tests",
+    "reason": "For a(n)=1/n^2, n(1-a(n+1)/a(n)) tends to 2>1, confirming convergence by Raabe's test.",
+    "setup": "symbol x: Real",
+    "expr": "limit((1-(1/(1+x))^2)/x, x, 0)",
+    "exact": "2"
+  },
+  {
+    "id": "seq19_geometric_partial_eight",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.2 Infinite Series",
+    "reason": "Eight terms of 5(-1/4)^(n-1) summed exactly as a fraction.",
+    "expr": "sum(n in 1..8, 5*(-1/4)^(n-1))",
+    "exact": "65535/16384"
+  },
+  {
+    "id": "seq19_arithmetico_geometric_sum",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.2 Infinite Series",
+    "reason": "Differentiating the geometric series gives sum n r^n=r/(1-r)^2; at r=1/3 this is 3/4.",
+    "expr": "(1/3)/(1-1/3)^2",
+    "exact": "3/4"
+  },
+  {
+    "id": "seq19_square_geometric_sum",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.2 Infinite Series",
+    "reason": "sum n^2 r^n=r(1+r)/(1-r)^3; at r=1/2 this equals 6.",
+    "expr": "(1/2)*(1+1/2)/(1-1/2)^3",
+    "exact": "6"
+  },
+  {
+    "id": "seq19_telescoping_log_sum",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.2 Infinite Series",
+    "reason": "sum log((n+1)/n) for n=1..9 telescopes to log(10); approx rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(simplify(sum(n in 1..9, log((n+1)/n))), digits: 16)",
+    "approx": 2.302585092994046,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_partial_fraction_sum_twelve",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.2 Infinite Series",
+    "reason": "Partial fractions 1/(n(n+3))=(1/3)(1/n-1/(n+3)); twelve terms summed exactly.",
+    "expr": "sum(n in 1..12, 1/(n*(n+3)))",
+    "exact": "2209/4095"
+  },
+  {
+    "id": "seq19_basel_partial_ten",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.3 Divergence and Integral Tests",
+    "reason": "First ten Basel terms sum exactly to the stated fraction, below pi^2/6.",
+    "expr": "sum(n in 1..10, 1/n^2)",
+    "exact": "1968329/1270080"
+  },
+  {
+    "id": "seq19_zeta_three_partial_eight",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.3 Divergence and Integral Tests",
+    "reason": "First eight terms of sum 1/n^3 evaluated independently; approx rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(sum(n in 1..8, 1/n^3), digits: 16)",
+    "approx": 1.19516024356171,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_reciprocal_factorial_partial",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.6 Ratio and Root Tests",
+    "reason": "sum 1/n! for n=0..7 summed exactly, approximating e from below.",
+    "expr": "sum(n in 0..7, 1/product(i in 1..n, i))",
+    "exact": "685/252"
+  },
+  {
+    "id": "seq19_leibniz_pi_partial",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.5 Alternating Series",
+    "reason": "4*sum (-1)^n/(2n+1) for n=0..20 approximates pi; approx rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(4*sum(n in 0..20, (-1)^n/(2*n+1)), digits: 16)",
+    "approx": 3.189184782277595,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_catalan_partial_twenty",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.5 Alternating Series",
+    "reason": "Catalan partial sum (-1)^n/(2n+1)^2 for n=0..20; approx rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(sum(n in 0..20, (-1)^n/(2*n+1)^2), digits: 16)",
+    "approx": 0.916248561092581,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_binomial_expansion_eighth_power",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a76.3 Taylor and Maclaurin Series",
+    "reason": "Binomial expansion of (1+1/3)^8 with row 1,8,28,56,70,56,28,8,1 equals (4/3)^8 exactly.",
+    "expr": "sum(n in 0..8, [1,8,28,56,70,56,28,8,1][n+1]*(1/3)^n)",
+    "exact": "65536/6561"
+  },
+  {
+    "id": "seq19_weighted_geometric_partial",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.2 Infinite Series",
+    "reason": "sum n/3^n for n=1..8 summed exactly, approaching 3/4.",
+    "expr": "sum(n in 1..8, n/3^n)",
+    "exact": "4916/6561"
+  },
+  {
+    "id": "seq19_geometric_ratio_two_fifths",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.2 Infinite Series",
+    "reason": "sum (2/5)^n from n=0 equals 1/(1-2/5)=5/3.",
+    "expr": "1/(1-2/5)",
+    "exact": "5/3"
+  },
+  {
+    "id": "seq19_geometric_tail_quarter",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.2 Infinite Series",
+    "reason": "sum 1/4^n from n=2 equals (1/16)/(1-1/4)=1/12.",
+    "expr": "(1/16)/(1-1/4)",
+    "exact": "1/12"
+  },
+  {
+    "id": "seq19_harmonic_partial_twelve",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/5-key-concepts",
+    "reference": "OpenStax Calculus Vol. 2, \u00a75.2 Infinite Series",
+    "reason": "H12 summed exactly as a fraction; the harmonic series still diverges.",
+    "expr": "sum(n in 1..12, 1/n)",
+    "exact": "86021/27720"
+  },
+  {
+    "id": "seq19_taylor_exp_two_cubic_coeff",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Vol. 2, \u00a76.3 Taylor and Maclaurin Series",
+    "reason": "exp(2x) has third derivative 8 at 0, so the x^3 coefficient is 8/6=4/3.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(exp(2*x), x, 3), x=0)/6",
+    "exact": "4/3"
+  },
+  {
+    "id": "seq19_taylor_sin_fifth_coeff",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Vol. 2, \u00a76.3 Taylor and Maclaurin Series",
+    "reason": "Sin derivatives cycle sin,cos,-sin,-cos,sin,cos; the fifth derivative at 0 is 1, giving x^5 coefficient 1/120.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sin(x), x, 5), x=0)/120",
+    "exact": "1/120"
+  },
+  {
+    "id": "seq19_taylor_cos_sixth_coeff",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Vol. 2, \u00a76.3 Taylor and Maclaurin Series",
+    "reason": "cos x sixth derivative at 0 is -1, so the x^6 coefficient is -1/720.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(cos(x), x, 6), x=0)/720",
+    "exact": "-1/720"
+  },
+  {
+    "id": "seq19_taylor_log_one_plus_quartic",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Vol. 2, \u00a76.3 Taylor and Maclaurin Series",
+    "reason": "log(1+x) fourth derivative at 0 is -6, so the x^4 coefficient is -6/24=-1/4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(log(1+x), x, 4), x=0)/24",
+    "exact": "-1/4"
+  },
+  {
+    "id": "seq19_taylor_sqrt_one_plus_cubic",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Vol. 2, \u00a76.3 Taylor and Maclaurin Series",
+    "reason": "Binomial coefficient (1/2)(-1/2)(-3/2)/6=1/16 for sqrt(1+x) x^3 term.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sqrt(1+x), x, 3), x=0)/6",
+    "exact": "1/16"
+  },
+  {
+    "id": "seq19_taylor_arctan_seventh_coeff",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Vol. 2, \u00a76.3 Taylor and Maclaurin Series",
+    "reason": "arctan x = x-x^3/3+x^5/5-x^7/7+..., so the x^7 coefficient is -1/7.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(atan(x), x, 7), x=0)/5040",
+    "exact": "-1/7"
+  },
+  {
+    "id": "seq19_taylor_geometric_two_fifth_coeff",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Vol. 2, \u00a76.3 Taylor and Maclaurin Series",
+    "reason": "1/(1-2x)=sum (2x)^n, so the x^5 coefficient is 32.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/(1-2*x), x, 5), x=0)/120",
+    "exact": "32"
+  },
+  {
+    "id": "seq19_taylor_log_at_one_value",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Vol. 2, \u00a76.3 Taylor and Maclaurin Series",
+    "reason": "Degree-3 Taylor polynomial of log x at 1 evaluated at 3/2: 1/2-1/8+1/24=5/12.",
+    "expr": "1/2-(1/2)^2/2+(1/2)^3/3",
+    "exact": "5/12"
+  },
+  {
+    "id": "seq19_taylor_sqrt_at_four_value",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37: Taylor Series",
+    "reason": "Degree-2 Taylor polynomial of sqrt x at 4 evaluated at 5: 2+1/4-1/64=143/64.",
+    "expr": "2+1/4-1/64",
+    "exact": "143/64"
+  },
+  {
+    "id": "seq19_taylor_exp_remainder_bound",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Vol. 2, \u00a76.3 Taylor's Theorem with Remainder",
+    "reason": "For exp at x=1/2 after degree 4, using M=2>e^(1/2), the remainder bound is 2(1/2)^5/120=1/1920.",
+    "expr": "2*(1/2)^5/120",
+    "exact": "1/1920"
+  },
+  {
+    "id": "seq19_taylor_sin_remainder_bound",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Vol. 2, \u00a76.3 Taylor's Theorem with Remainder",
+    "reason": "Sine derivatives are bounded by 1, so after degree 5 at x=1 the remainder bound is 1/7!=1/5040.",
+    "expr": "1/5040",
+    "exact": "1/5040"
+  },
+  {
+    "id": "seq19_power_series_radius_three",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37: Taylor Series",
+    "reason": "For sum x^n/(n 3^n) the coefficient ratio gives radius 3*(n/(n+1)) tending to 3.",
+    "setup": "symbol x: Real",
+    "expr": "limit(3/(1+x), x, 0)",
+    "exact": "3"
+  },
+  {
+    "id": "seq19_power_series_radius_zero",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37: Taylor Series",
+    "reason": "For sum n! x^n the radius is 1/(n+1) in the ratio limit, tending to 0.",
+    "setup": "symbol x: Real",
+    "expr": "limit(x/(1+x), x, 0)",
+    "exact": "0"
+  },
+  {
+    "id": "seq19_log_series_endpoint_error",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Vol. 2, \u00a76.3 Taylor and Maclaurin Series",
+    "reason": "At the endpoint x=1 the log series is alternating harmonic; after 20 terms error <=1/21<1/20.",
+    "expr": "1/21 < 1/20",
+    "boolean": true
+  },
+  {
+    "id": "seq19_binomial_cube_root_quadratic",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Vol. 2, \u00a76.3 Taylor and Maclaurin Series",
+    "reason": "(1+x)^(1/3) x^2 coefficient is (1/3)(-2/3)/2=-1/9.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((1+x)^(1/3), x, 2), x=0)/2",
+    "exact": "-1/9"
+  },
+  {
+    "id": "seq19_fourier_cubic_b1",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "For f=x^3 on (-pi,pi), b1=2(pi^2-6)=2pi^2-12; approx rounded to 15 decimals, atol 1e-14.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(x^3*sin(x), x, -pi, pi), digits: 16)",
+    "approx": 7.739208802178717,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_fourier_cubic_b2",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "For f=x^3, b2=-pi^2+3/2 from b(n)=2(-1)^(n+1)(pi^2/n-6/n^3); approx rounded to 15 decimals, atol 1e-14.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(x^3*sin(2*x), x, -pi, pi), digits: 16)",
+    "approx": -8.369604401089358,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_fourier_abs_a1",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "By evenness a1=(2/pi) integral_0^pi x cos x dx; the integral is -2, so a1=-4/pi; approx rounded to 15 decimals, atol 1e-14.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(2*simplify(integrate(x*cos(x), x, 0, pi))/pi, digits: 16)",
+    "approx": -1.273239544735163,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_fourier_abs_a3",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "By evenness a3=(2/pi) integral_0^pi x cos(3x) dx; the integral is -2/9, so a3=-4/(9pi); approx rounded to 15 decimals, atol 1e-14.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(2*simplify(integrate(x*cos(3*x), x, 0, pi))/pi, digits: 16)",
+    "approx": -0.141471060526129,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_fourier_abs_constant",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "For f=|x|, a0/2=(1/pi) integral_0^pi x dx=pi/2 by evenness; approx rounded to 15 decimals, atol 1e-14.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(simplify(integrate(x, x, 0, pi))/pi, digits: 16)",
+    "approx": 1.570796326794897,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_fourier_exp_constant",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "For f=e^x on (-pi,pi), a0/2=sinh(pi)/pi; approx rounded to 15 decimals, atol 1e-14.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/(2*pi))*integrate(exp(x), x, -pi, pi), digits: 16)",
+    "approx": 3.676077910374978,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_fourier_exp_b1",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "For f=e^x, integral e^x sin x over (-pi,pi) is sinh(pi) by the antiderivative e^x(sin x-cos x)/2, so b1=sinh(pi)/pi; approx rounded to 15 decimals, atol 1e-14.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(exp(x)*sin(x), x, -pi, pi), digits: 16)",
+    "approx": 3.676077910374977,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_fourier_cos_cubed_third",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "cos^3 x=(3cos x+cos3x)/4, so the cos3x coefficient extracted by orthogonality is 1/4.",
+    "setup": "symbol x: Real",
+    "expr": "(1/pi)*integrate(cos(x)^3*cos(3*x), x, -pi, pi)",
+    "exact": "1/4"
+  },
+  {
+    "id": "seq19_fourier_sin_squared_constant",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "sin^2 x=(1-cos2x)/2, so its constant term a0/2 is 1/2.",
+    "setup": "symbol x: Real",
+    "expr": "(1/(2*pi))*integrate(sin(x)^2, x, -pi, pi)",
+    "exact": "1/2"
+  },
+  {
+    "id": "seq19_fourier_duty_cycle_constant",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "A pulse equal to 1 on (0,pi/2) and 0 elsewhere in a 2pi period has mean (pi/2)/(2pi)=1/4.",
+    "setup": "symbol x: Real",
+    "expr": "(1/(2*pi))*integrate(1, x, 0, pi/2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "seq19_fourier_duty_cycle_b1",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "For the same pulse b1=(1/pi) integral_0^(pi/2) sin x dx=1/pi; approx rounded to 15 decimals, atol 1e-14.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(sin(x), x, 0, pi/2), digits: 16)",
+    "approx": 0.318309886183791,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_fourier_parseval_partial_parabola",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "For x^2, (a0/2)^2+(a1^2+a2^2)/2=(pi^2/3)^2+(16+1)/2 by Parseval's partial energy; approx rounded to 15 decimals, atol 1e-14.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((pi^2/3)^2+(16+1)/2, digits: 16)",
+    "approx": 19.32323233711138,
+    "atol": 1e-14
+  },
+  {
+    "id": "seq19_fourier_orthogonality_sin_cos",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "sin(4x) and cos(7x) are orthogonal on (-pi,pi), so their inner product is 0.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(4*x)*cos(7*x), x, -pi, pi)",
+    "exact": "0"
+  },
+  {
+    "id": "seq19_fourier_dirichlet_midpoint",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "At a jump from -1 to 1 the Fourier series converges to the midpoint (-1+1)/2=0.",
+    "setup": "symbol x: Real",
+    "expr": "(-1+1)/2",
+    "exact": "0"
+  },
+  {
+    "id": "seq19_fourier_fejer_average_square",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/8a51cead84275521d5dbfd4045aa2250_MIT6_003F11_hw09.pdf",
+    "reference": "MIT 6.003 Fourier Series / Parseval (Homework 9)",
+    "reason": "Square-wave partial sums at pi/2 are S1=4/pi and S3=(4/pi)(2/3); their Fejer average is 10/(3pi); approx rounded to 15 decimals, atol 1e-14.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(10/(3*pi), digits: 16)",
+    "approx": 1.061032953945969,
+    "atol": 1e-14
+  }
+]

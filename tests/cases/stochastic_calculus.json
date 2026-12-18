@@ -1,0 +1,671 @@
+[
+  {
+    "id": "stochcalc_isometry_constant_integrand",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Var(int_0^3 dW)=int_0^3 1^2 dt=3 by the Ito isometry.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1, x, 0, 3)",
+    "exact": "3"
+  },
+  {
+    "id": "stochcalc_isometry_scaled_constant",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Var(int_0^(5/4) 2 dW)=4*(5/4)=5.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(4, x, 0, 5/4)",
+    "exact": "5"
+  },
+  {
+    "id": "stochcalc_isometry_linear_integrand",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Var(int_0^2 t dW)=int_0^2 t^2 dt=8/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^2, x, 0, 2)",
+    "exact": "8/3"
+  },
+  {
+    "id": "stochcalc_isometry_quadratic_integrand",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Var(int_0^1 t^2 dW)=int_0^1 t^4 dt=1/5.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^4, x, 0, 1)",
+    "exact": "1/5"
+  },
+  {
+    "id": "stochcalc_isometry_affine_integrand",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Var(int_0^1 (1+t)dW)=int_0^1 (1+t)^2 dt=7/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate((1+x)^2, x, 0, 1)",
+    "exact": "7/3"
+  },
+  {
+    "id": "stochcalc_isometry_sine_integrand",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Var(int_0^pi sin t dW)=int_0^pi sin^2 t dt=pi/2; identity form.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(sin(x)^2, x, 0, pi)-pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "stochcalc_isometry_cosine_integrand",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Var(int_0^(pi/2) cos t dW)=int cos^2 = pi/4; identity form.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(cos(x)^2, x, 0, pi/2)-pi/4)",
+    "exact": "0"
+  },
+  {
+    "id": "stochcalc_isometry_exp_integrand",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Var(int_0^1 e^t dW)=int_0^1 e^(2t) dt=(e^2-1)/2; identity form.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(exp(2*x), x, 0, 1)-(exp(2)-1)/2)",
+    "exact": "0"
+  },
+  {
+    "id": "stochcalc_isometry_decay_integrand",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Var(int_0^(log 2) e^(-t)dW)=int_0^(log2) e^(-2t)dt=(1-1/4)/2=3/8.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(exp(-2*x), x, 0, log(2))",
+    "exact": "3/8"
+  },
+  {
+    "id": "stochcalc_isometry_simple_process",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Simple integrand 1 on [0,1], 2 on [1,3]: variance 1*1+4*2=9.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1, x, 0, 1)+integrate(4, x, 1, 3)",
+    "exact": "9"
+  },
+  {
+    "id": "stochcalc_covariance_power_integrands",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Cov(int t dW, int t^2 dW)=int_0^1 t^3 dt=1/4 by the polarized isometry.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^3, x, 0, 1)",
+    "exact": "1/4"
+  },
+  {
+    "id": "stochcalc_covariance_sine_cosine",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Cov(int_0^(pi/2) sin dW, int_0^(pi/2) cos dW)=int sin t cos t dt=1/2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(x)*cos(x), x, 0, pi/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "stochcalc_isometry_reciprocal_integrand",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Var(int_0^3 dW/sqrt(1+t))=int_0^3 dt/(1+t)=log 4; identity form.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(1/(1+x), x, 0, 3)-log(4))",
+    "exact": "0"
+  },
+  {
+    "id": "stochcalc_isometry_bump_integrand",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Var(int_0^1 t(1-t)dW)=int_0^1 t^2(1-t)^2 dt=1/30.",
+    "setup": "symbol x: Real",
+    "expr": "integrate((x*(1-x))^2, x, 0, 1)",
+    "exact": "1/30"
+  },
+  {
+    "id": "stochcalc_isometry_scaled_brownian",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec16/",
+    "reference": "MIT 15.070J Lecture 16: Definition and properties of Ito integral (graduate)",
+    "reason": "Var(3 W_2)=9*2=18, the constant-integrand isometry.",
+    "expr": "9*2",
+    "exact": "18"
+  },
+  {
+    "id": "stochcalc_brownian_second_moment",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec14/",
+    "reference": "MIT 15.070J Lecture 14: Introduction to Ito calculus (graduate)",
+    "reason": "E[W_T^2]=T=7/2 for T=7/2.",
+    "expr": "7/2",
+    "exact": "7/2"
+  },
+  {
+    "id": "stochcalc_brownian_fourth_moment",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec14/",
+    "reference": "MIT 15.070J Lecture 14: Introduction to Ito calculus (graduate)",
+    "reason": "E[W_T^4]=3T^2=12 at T=2 (Gaussian fourth moment).",
+    "expr": "3*2^2",
+    "exact": "12"
+  },
+  {
+    "id": "stochcalc_brownian_square_variance",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "Var(W_T^2)=E[W^4]-(E[W^2])^2=3T^2-T^2=2T^2=18 at T=3.",
+    "expr": "3*3^2-3^2",
+    "exact": "18"
+  },
+  {
+    "id": "stochcalc_exponential_martingale_drift_zero",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "For exp(2W_t-2t), Ito drift coefficient is (1/2)*4-2=0, so it is a local martingale.",
+    "expr": "(1/2)*2^2-2",
+    "exact": "0"
+  },
+  {
+    "id": "stochcalc_ito_square_drift",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "d(W^2)=2W dW+dt, so the drift rate is 1.",
+    "setup": "symbol x: Real",
+    "expr": "(1/2)*subst(diff(x^2, x, 2), x = 5)",
+    "exact": "1"
+  },
+  {
+    "id": "stochcalc_ito_cube_drift_at_two",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "d(W^3)=3W^2 dW+3W dt; at W=2 the drift rate is 6.",
+    "setup": "symbol x: Real",
+    "expr": "(1/2)*subst(diff(x^3, x, 2), x = 2)",
+    "exact": "6"
+  },
+  {
+    "id": "stochcalc_ito_sine_drift_at_quarter_turn",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "d(sin W)=cos W dW-(1/2)sin W dt; at W=pi/2 drift is -1/2.",
+    "setup": "symbol x: Real",
+    "expr": "(1/2)*subst(diff(sin(x), x, 2), x = pi/2)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "stochcalc_ito_cosine_drift_at_zero",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "d(cos W)=-sin W dW-(1/2)cos W dt; at W=0 drift is -1/2.",
+    "setup": "symbol x: Real",
+    "expr": "(1/2)*subst(diff(cos(x), x, 2), x = 0)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "stochcalc_ito_log_gbm_correction",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "For dS/S=mu dt+sigma dW, d(log S) has Ito correction -sigma^2/2=-1/50 at sigma=1/5.",
+    "expr": "-(1/5)^2/2",
+    "exact": "-1/50"
+  },
+  {
+    "id": "stochcalc_quadratic_variation_partition",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec8/",
+    "reference": "MIT 15.070J Lecture 8: Quadratic variation property of Brownian motion (graduate)",
+    "reason": "With n=8 equal steps on [0,3], expected sum of squared increments is 8*(3/8)=3=T.",
+    "expr": "sum(k in 1..8, 3/8)",
+    "exact": "3"
+  },
+  {
+    "id": "stochcalc_covariation_scaled_brownian",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec8/",
+    "reference": "MIT 15.070J Lecture 8: Quadratic variation property of Brownian motion (graduate)",
+    "reason": "<2W,3W>_T=6T=12 at T=2.",
+    "expr": "2*3*2",
+    "exact": "12"
+  },
+  {
+    "id": "stochcalc_exponential_martingale_mean",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "E[exp(aW_T-a^2 T/2)]=exp(a^2T/2-a^2T/2)=1 at a=3/2,T=2; identity form.",
+    "expr": "simplify(exp((3/2)^2*2/2-(3/2)^2*2/2)-1)",
+    "exact": "0"
+  },
+  {
+    "id": "stochcalc_novikov_exponent_constant",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Novikov exponent (1/2)int_0^3 theta^2 dt with theta=2 equals 6.",
+    "setup": "symbol x: Real",
+    "expr": "(1/2)*integrate(4, x, 0, 3)",
+    "exact": "6"
+  },
+  {
+    "id": "stochcalc_compensated_square_mean",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "E[W_T^2-T]=T-T=0 at T=5, the compensated quadratic martingale.",
+    "expr": "5-5",
+    "exact": "0"
+  },
+  {
+    "id": "stochcalc_stratonovich_ito_gap",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec14/",
+    "reference": "MIT 15.070J Lecture 14: Introduction to Ito calculus (graduate)",
+    "reason": "int W o dW - int W dW = T/2 = 2 at T=4, the Stratonovich correction.",
+    "expr": "4/2",
+    "exact": "2"
+  },
+  {
+    "id": "stochcalc_gbm_mean",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "GBM mean S0 exp(mu T)=100 exp(0.16).",
+    "expr": "numeric(100*exp(0.08*2), digits: 16)",
+    "approx": 117.35108709918103,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_gbm_variance",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "GBM variance S0^2 exp(2muT)(exp(sigma^2T)-1) at S0=100,mu=0.08,sigma=0.2,T=2.",
+    "expr": "numeric(100^2*exp(2*0.08*2)*(exp(0.2^2*2)-1), digits: 16)",
+    "approx": 1146.9693330531322,
+    "atol": 1e-09
+  },
+  {
+    "id": "stochcalc_gbm_median",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "GBM median S0 exp((mu-sigma^2/2)T)=100 exp(0.12).",
+    "expr": "numeric(100*exp((0.08-0.2^2/2)*2), digits: 16)",
+    "approx": 112.74968515793756,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_gbm_log_mean",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "E[log(S_T/S0)]=(mu-sigma^2/2)T=0.12.",
+    "expr": "numeric((0.08-0.2^2/2)*2, digits: 16)",
+    "approx": 0.12,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_gbm_log_variance",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Var(log S_T)=sigma^2 T=0.08.",
+    "expr": "0.2^2*2",
+    "exact": "2/25"
+  },
+  {
+    "id": "stochcalc_gbm_second_moment",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "E[S_T^2]=S0^2 exp((2mu+sigma^2)T)=10000 exp(0.4).",
+    "expr": "numeric(100^2*exp((2*0.08+0.2^2)*2), digits: 16)",
+    "approx": 14918.246976412704,
+    "atol": 1e-09
+  },
+  {
+    "id": "stochcalc_gbm_probability_above_spot",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "P(S_1>S0)=Phi((mu-sigma^2/2)/sigma)=Phi(0.3) at mu=0.08,sigma=0.2; Phi by its Taylor series.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(phi(0.3), digits: 16)",
+    "approx": 0.617911422188953,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_ou_mean",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "OU mean m+(X0-m)e^(-kappa T)=3-2e^(-2).",
+    "expr": "numeric(3-2*exp(-2), digits: 16)",
+    "approx": 2.729329433526775,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_ou_variance",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "OU variance sigma^2(1-e^(-2kappaT))/(2kappa)=0.25(1-e^(-4))/4.",
+    "expr": "numeric(0.25*(1-exp(-4))/4, digits: 16)",
+    "approx": 0.061355272569454,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_ou_stationary_variance",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "OU stationary variance sigma^2/(2kappa)=1/(2*2)=1/4 at sigma=1,kappa=2.",
+    "expr": "1/(2*2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "stochcalc_ou_stationary_autocovariance",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "Stationary OU autocovariance (sigma^2/(2kappa))e^(-kappa h)=e^(-2)/4 at sigma=1,kappa=2,h=1.",
+    "expr": "numeric(exp(-2)/4, digits: 16)",
+    "approx": 0.033833820809153,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_ou_half_life",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "OU half-life log(2)/kappa=log(2)/2 at kappa=2.",
+    "expr": "numeric(log(2)/2, digits: 16)",
+    "approx": 0.346573590279973,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_linear_sde_mean",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "dX=(1/2)X dt+2dW, X0=3: mean 3e^(1) at T=2.",
+    "expr": "numeric(3*exp(1), digits: 16)",
+    "approx": 8.154845485377136,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_linear_sde_variance",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "Variance int_0^2 (2e^((2-s)/2))^2 ds=4(e^2-1).",
+    "expr": "numeric(4*(exp(2)-1), digits: 16)",
+    "approx": 25.5562243957226,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_brownian_bridge_variance",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec7/",
+    "reference": "MIT 15.070J Lecture 7: Reflection principle, distribution of the maximum, Brownian motion with drift (graduate)",
+    "reason": "Brownian bridge variance t(T-t)/T=1*3/4=3/4 at t=1,T=4.",
+    "expr": "1*(4-1)/4",
+    "exact": "3/4"
+  },
+  {
+    "id": "stochcalc_brownian_bridge_mean",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec7/",
+    "reference": "MIT 15.070J Lecture 7: Reflection principle, distribution of the maximum, Brownian motion with drift (graduate)",
+    "reason": "Bridge from 0 to b=8 over T=4 has mean (t/T)b=2 at t=1.",
+    "expr": "(1/4)*8",
+    "exact": "2"
+  },
+  {
+    "id": "stochcalc_cir_mean",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "CIR mean theta+(X0-theta)e^(-kappaT)=0.04+0.05e^(-2).",
+    "expr": "numeric(0.04+0.05*exp(-2), digits: 16)",
+    "approx": 0.046766764161831,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_cir_variance",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec17/",
+    "reference": "MIT 15.070J Lecture 17: Ito process, Ito formula (graduate)",
+    "reason": "CIR variance X0(sigma^2/kappa)(e^(-kappaT)-e^(-2kappaT))+theta(sigma^2/(2kappa))(1-e^(-kappaT))^2 at kappa=2,theta=0.04,sigma=0.3,X0=0.09,T=1.",
+    "expr": "numeric(0.09*(0.09/2)*(exp(-2)-exp(-4))+0.04*(0.09/4)*(1-exp(-2))^2, digits: 16)",
+    "approx": 0.001146810124783,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_reflection_principle_maximum",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec7/",
+    "reference": "MIT 15.070J Lecture 7: Reflection principle, distribution of the maximum, Brownian motion with drift (graduate)",
+    "reason": "P(max_{t<=1} W_t>=1)=2(1-Phi(1)) by reflection; Phi by Taylor series.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(2*(1-phi(1)), digits: 16)",
+    "approx": 0.317310507862914,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_first_passage_laplace",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec7/",
+    "reference": "MIT 15.070J Lecture 7: Reflection principle, distribution of the maximum, Brownian motion with drift (graduate)",
+    "reason": "E[exp(-lambda tau_a)]=exp(-a sqrt(2lambda))=exp(-2) at a=1,lambda=2.",
+    "expr": "numeric(exp(-sqrt(4)), digits: 16)",
+    "approx": 0.135335283236613,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_bs_d1",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "d1=[log(S/K)+(r+sigma^2/2)T]/(sigma sqrt T) at S=100,K=110,r=0.05,sigma=0.2,T=1.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))\nd1 := (log(100/110)+(0.05+0.2^2/2)*1)/(0.2*sqrt(1))\nd2 := d1-0.2*sqrt(1)",
+    "expr": "numeric(d1, digits: 16)",
+    "approx": -0.126550899021624,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_bs_d2",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "d2=d1-sigma sqrt T with the same parameters.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))\nd1 := (log(100/110)+(0.05+0.2^2/2)*1)/(0.2*sqrt(1))\nd2 := d1-0.2*sqrt(1)",
+    "expr": "numeric(d2, digits: 16)",
+    "approx": -0.326550899021624,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_bs_call_price",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Call=S Phi(d1)-K e^(-rT) Phi(d2); Phi by Taylor series.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))\nd1 := (log(100/110)+(0.05+0.2^2/2)*1)/(0.2*sqrt(1))\nd2 := d1-0.2*sqrt(1)",
+    "expr": "numeric(100*phi(d1)-110*exp(-0.05)*phi(d2), digits: 16)",
+    "approx": 6.040088129724236,
+    "atol": 1e-10
+  },
+  {
+    "id": "stochcalc_bs_put_price",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Put=K e^(-rT) Phi(-d2)-S Phi(-d1); Phi by Taylor series.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))\nd1 := (log(100/110)+(0.05+0.2^2/2)*1)/(0.2*sqrt(1))\nd2 := d1-0.2*sqrt(1)",
+    "expr": "numeric(110*exp(-0.05)*phi(-d2)-100*phi(-d1), digits: 16)",
+    "approx": 10.675324824802777,
+    "atol": 1e-10
+  },
+  {
+    "id": "stochcalc_bs_put_call_parity_gap",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Call-put-(S-K e^(-rT))=0 by put-call parity.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))\nd1 := (log(100/110)+(0.05+0.2^2/2)*1)/(0.2*sqrt(1))\nd2 := d1-0.2*sqrt(1)",
+    "expr": "numeric((100*phi(d1)-110*exp(-0.05)*phi(d2))-(110*exp(-0.05)*phi(-d2)-100*phi(-d1))-(100-110*exp(-0.05)), digits: 16)",
+    "approx": 0.0,
+    "atol": 1e-10
+  },
+  {
+    "id": "stochcalc_bs_delta_call",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Call delta=Phi(d1); Phi by Taylor series.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))\nd1 := (log(100/110)+(0.05+0.2^2/2)*1)/(0.2*sqrt(1))\nd2 := d1-0.2*sqrt(1)",
+    "expr": "numeric(phi(d1), digits: 16)",
+    "approx": 0.449647930637176,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_bs_delta_put",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Put delta=Phi(d1)-1; Phi by Taylor series.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))\nd1 := (log(100/110)+(0.05+0.2^2/2)*1)/(0.2*sqrt(1))\nd2 := d1-0.2*sqrt(1)",
+    "expr": "numeric(phi(d1)-1, digits: 16)",
+    "approx": -0.550352069362824,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_bs_gamma",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Gamma=phi(d1)/(S sigma sqrt T) with phi the normal density.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))\nd1 := (log(100/110)+(0.05+0.2^2/2)*1)/(0.2*sqrt(1))\nd2 := d1-0.2*sqrt(1)",
+    "expr": "numeric(exp(-d1^2/2)/sqrt(2*pi)/(100*0.2), digits: 16)",
+    "approx": 0.01978802401941,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_bs_vega",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Vega=S phi(d1) sqrt T per unit volatility.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))\nd1 := (log(100/110)+(0.05+0.2^2/2)*1)/(0.2*sqrt(1))\nd2 := d1-0.2*sqrt(1)",
+    "expr": "numeric(100*exp(-d1^2/2)/sqrt(2*pi), digits: 16)",
+    "approx": 39.57604803881933,
+    "atol": 1e-10
+  },
+  {
+    "id": "stochcalc_bs_theta_call",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Call theta=-S phi(d1)sigma/(2 sqrt T)-rK e^(-rT)Phi(d2) per year.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))\nd1 := (log(100/110)+(0.05+0.2^2/2)*1)/(0.2*sqrt(1))\nd2 := d1-0.2*sqrt(1)",
+    "expr": "numeric(-100*exp(-d1^2/2)/sqrt(2*pi)*0.2/2-0.05*110*exp(-0.05)*phi(d2), digits: 16)",
+    "approx": -5.903840050581602,
+    "atol": 1e-10
+  },
+  {
+    "id": "stochcalc_bs_rho_call",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Call rho=K T e^(-rT) Phi(d2) per unit rate.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))\nd1 := (log(100/110)+(0.05+0.2^2/2)*1)/(0.2*sqrt(1))\nd2 := d1-0.2*sqrt(1)",
+    "expr": "numeric(110*exp(-0.05)*phi(d2), digits: 16)",
+    "approx": 38.92470493399337,
+    "atol": 1e-10
+  },
+  {
+    "id": "stochcalc_bs_digital_call",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Cash-or-nothing call=e^(-rT)Phi(d2).",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))\nd1 := (log(100/110)+(0.05+0.2^2/2)*1)/(0.2*sqrt(1))\nd2 := d1-0.2*sqrt(1)",
+    "expr": "numeric(exp(-0.05)*phi(d2), digits: 16)",
+    "approx": 0.353860953945394,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_bs_asset_or_nothing_call",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Asset-or-nothing call=S Phi(d1).",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))\nd1 := (log(100/110)+(0.05+0.2^2/2)*1)/(0.2*sqrt(1))\nd2 := d1-0.2*sqrt(1)",
+    "expr": "numeric(100*phi(d1), digits: 16)",
+    "approx": 44.9647930637176,
+    "atol": 1e-10
+  },
+  {
+    "id": "stochcalc_bs_forward_price",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Forward S e^(rT)=100 e^0.05.",
+    "expr": "numeric(100*exp(0.05), digits: 16)",
+    "approx": 105.1271096376024,
+    "atol": 1e-10
+  },
+  {
+    "id": "stochcalc_bs_risk_neutral_exercise_probability",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Risk-neutral exercise probability Phi(d2); Phi by Taylor series.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))\nd1 := (log(100/110)+(0.05+0.2^2/2)*1)/(0.2*sqrt(1))\nd2 := d1-0.2*sqrt(1)",
+    "expr": "numeric(phi(d2), digits: 16)",
+    "approx": 0.37200379301884,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_girsanov_market_price_of_risk",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Theta=(mu-r)/sigma=(0.11-0.05)/0.2=3/10.",
+    "expr": "(0.11-0.05)/0.2",
+    "exact": "3/10"
+  },
+  {
+    "id": "stochcalc_girsanov_risk_neutral_drift",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Under Q the GBM drift is mu-theta sigma=0.11-0.3*0.2=0.05=r.",
+    "expr": "0.11-0.3*0.2",
+    "exact": "1/20"
+  },
+  {
+    "id": "stochcalc_girsanov_density_mean",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "E_P[Z_T]=1 for Z=exp(-theta W_T-theta^2T/2), theta=0.3,T=2, by the Gaussian mgf; identity form.",
+    "expr": "simplify(exp(0.3^2*2/2-0.3^2*2/2)-1)",
+    "exact": "0"
+  },
+  {
+    "id": "stochcalc_girsanov_density_variance",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Var_P(Z_T)=exp(theta^2T)-1=exp(0.18)-1.",
+    "expr": "numeric(exp(0.18)-1, digits: 16)",
+    "approx": 0.19721736312181,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_girsanov_shifted_brownian_mean",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "E_Q[W_T]=-theta T=-0.6 since W_t+theta t is Q-Brownian.",
+    "expr": "-0.3*2",
+    "exact": "-3/5"
+  },
+  {
+    "id": "stochcalc_girsanov_density_weighted_moment",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "E_P[Z_T W_T]=-theta T=-0.6, matching E_Q[W_T].",
+    "expr": "-0.3*2",
+    "exact": "-3/5"
+  },
+  {
+    "id": "stochcalc_girsanov_kl_divergence",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "KL(Q||P)=theta^2 T/2=0.09 at theta=0.3,T=2.",
+    "expr": "0.3^2*2/2",
+    "exact": "9/100"
+  },
+  {
+    "id": "stochcalc_girsanov_likelihood_ratio_value",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Z_T=exp(-theta w-theta^2T/2)=exp(-0.3*1-0.09) at w=1,theta=0.3,T=2.",
+    "expr": "numeric(exp(-0.3-0.09), digits: 16)",
+    "approx": 0.677056874498165,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_girsanov_novikov_value",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "Novikov quantity exp((1/2)theta^2T)=exp(0.09) at theta=0.3,T=2.",
+    "expr": "numeric(exp(0.09), digits: 16)",
+    "approx": 1.09417428370521,
+    "atol": 1e-12
+  },
+  {
+    "id": "stochcalc_girsanov_discounted_stock_mean",
+    "source": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/resources/mit15_070jf13_lec19/",
+    "reference": "MIT 15.070J Lecture 19: Applications of Ito calculus to financial economics (graduate)",
+    "reason": "E_Q[e^(-rT)S_T]=S0=100: e^(-0.1)*100*e^(0.1) at r=0.05,T=2; identity form.",
+    "expr": "simplify(exp(-0.05*2)*100*exp(0.05*2)-100)",
+    "exact": "0"
+  }
+]
