@@ -1,0 +1,145 @@
+# Forma 0.1 CLI guide
+
+## Source
+
+Use UTF-8 `.forma` files. Names are case sensitive and normalized to NFC. Use `#` for comments. Newlines and semicolons separate statements. Parentheses and brackets allow a formula to span lines. Inside braces, newlines still separate statements.
+
+```forma
+offset := 1/3
+f(t) := t^2 + offset
+symbol x: Real
+print(f(2), diff(f(x), x))
+```
+
+- `:=` introduces a binding. `=` constructs an equation or tests equality. `<-` updates a local cell. Write `x < -1` with a space to compare.
+- Use `2*x` for multiplication and `2^3^2` for a right-associated power. The sign in `-2^2` applies after exponentiation.
+- Numbers, including finite decimal and scientific literals, start exact. `pi`, `e` and `im` are built in. Real square roots require nonnegative inputs. Select complex arithmetic explicitly with `sqrt(complex(-1))`.
+- Declare unknowns with `symbol`. Use `Int`, `Rat`, `Real`, `Imaginary`, `Complex` or `Binary` when the domain matters. Real calculus can constrain an unannotated symbol. A domain-sensitive equation may require an annotation.
+- Functions close over previous bindings. A parameter can specialize independently at each call. `typeOf(expr)` and `check(expr)` inspect code without running it. An unresolved static type is shown as `?`. The checker is conservative and some shape, type and domain failures surface only when executed.
+
+## Conditions and evidence
+
+```forma
+symbol x: Real
+ratio := simplify(x/x)
+print(ratio, conditions(ratio))
+print(subst(ratio, x = 4))
+print(assuming x >= 0 { simplify(sqrt(x^2)) })
+print(simplify(sqrt(x^2)))
+```
+
+A simplified quotient still requires a nonzero denominator. Replacing x by zero in `ratio` raises `E_DOMAIN`. A lexical assumption travels with the value it justifies. Contradiction detection covers simple scalar inequalities. General consistency checking, branch-sensitive static obligations and arbitrary complex branch analysis remain incomplete.
+
+```forma
+symbol t: Real
+answer := root(t + sin(t) = 1, t in interval(0, 1))
+print(answer, info(answer))
+print(numeric(pi, digits: 30))
+```
+
+`exact(...)` forbids numerical fallback. `numeric(...)` requests a target precision in significant decimal digits, default 16. Rounded values print with ≈. For approximate comparisons use `near(a, b, atol: 1e-10, rtol: 1e-10)`. A residual or numerical error estimate is not a rigorous bound.
+
+The default `--budget 256` gates exact attempts for scalar equations and definite integrals. One unit covers the request and one additional unit covers each operation counted by SymPy in the residual or integrand. The cost estimate controls admission to the symbolic routine. It cannot interrupt an individual backend call. To exercise fallback, run the following command.
+
+```sh
+forma run --budget 0 -e "symbol x: Real; info(root(cos(x)=x, x in interval(0,1)))"
+```
+
+`--steps` defaults to 1,000,000 evaluator visits per submission. It also counts numerical root iterations, ODE steps and model index expansion. Recursive programs are additionally subject to Python's recursion depth.
+
+## Programs and collections
+
+```forma
+record Sample {
+    time: Real
+    value
+}
+
+sumSquares(n: Int) := do {
+    var total := 0
+    for i in 1..n {
+        total <- total + i^2
+    }
+    total
+}
+
+proc report(n: Int) {
+    print(Sample(0, sumSquares(n)))
+}
+report(4)
+```
+
+Use `if condition then a else b`, `while condition { ... }`, `fn(t) => t+1`, `map` and `compose`. Ordinary functions are pure. Put output in a procedure or at top level. A symbolic predicate can describe a scalar piecewise value. A loop or effect needs a decided condition.
+
+```forma
+A := [[1,2,3], [4,5,6]]
+v := [1,2,3]
+print(A*v, A[2,3], dot(v,v), v ./ 6)
+print([j^2 for j in 1..3])
+print(sum(j in 1..3, v[j]^2))
+```
+
+Indices and tensor axes start at 1. Ranges include reachable endpoints. Use `range(5,1,step: -2)` to count down. `interval(0,1)` describes a continuous domain. Arrays are rectangular. Use `seq` for variable-length members. Other operations include `set`, `mean`, `product`, `.*`, `.^`, `transpose`, `adjoint`, `linearSolve`, `reshape` and `contract`. Rank inference for empty and symbolic shapes is limited.
+
+An import such as `import Geometry as g` loads `Geometry.forma` once per session. Start that file with `module Geometry`, define the function and finish with `export volume`. Call `g.volume(2)` from the importing file. Exported names are qualified. Import cycles are rejected.
+
+## Calculus and equations
+
+```forma
+symbol x: Real, y: Real
+f(x,y) := x^2*y + sin(y)
+print(grad(f(x,y), [x,y]))
+print(hessian(f(x,y), [x,y]))
+print(jacobian([x*y, x+y], [x,y]))
+print(integrate(x^2, x, 1, 0))
+print(limit(sin(x)/x, x, 0))
+print(solve([x+y=5, x-y=1], [x,y]).values)
+```
+
+`diff(expr, x, n)` uses symbolic differentiation. `integrate(expr, x)` displays an additive constant convention. Use four arguments for oriented definite integrals. The numerical integration path is restricted to closed, continuous expressions. Detection of improper integrals and derivative singularities is incomplete. Check conditions around poles, kinks and branch cuts.
+
+`solve` targets all solutions and exposes `.coverage`. The system adapter handles linear equations. `root` seeks one scalar and can use bisection on a continuous bracket. An unresolved search cannot establish absence of roots.
+
+```forma
+symbol t: Real
+unknown y(t: Real): Real
+decay := ode(diff(y(t),t) = -2*y(t), y, t in interval(0,4), [y(0)=3])
+a := solve(decay)
+b := numeric(solve(decay, method: "rk4", step: 1/100))
+print(a.solution(1), b.solution(1))
+```
+
+The ODE adapter supports selected explicit, scalar, first-order initial-value problems. RK4 shortens the last step at the endpoint and uses linear interpolation. The PDE adapter supports a single spatial heat eigenmode with zero endpoint data and diffusivity independent of position. It checks the symbolic residual and supplied data. General systems, meshes, automatic differentiation and certified numerical error bounds remain future work.
+
+## Optimization
+
+See [Supply](../examples/supply.forma) for indexed decisions. `require` checks input when constructing a model. `constraint` restricts feasible decisions. Real decisions are free unless constrained. Declare integer and binary decisions explicitly.
+
+| Route | Supported problem and evidence |
+| --- | --- |
+| Default exact linear solver | Small rational LPs with closed constraints. Fourier–Motzkin projection plus branch and bound for integer variables. Pair expansion is capped at 25,000 per projection. |
+| Default polynomial solver | A univariate polynomial on a compact interval, or an unconstrained positive definite quadratic. |
+| `method: "highs"` or `backend: "scipy"` | Optional numerical LP and mixed-integer solver. Binary64 arithmetic. Integer coordinates are checked before rounding and constraints are rechecked in the original model. Default validation tolerances are absolute 1e-7 and relative 1e-9. |
+| `method: "adam"` or `"gradient_descent"` | Unconstrained differentiable objective with continuous scalar decisions. Symbolic gradients, optional `point(...)` start, `rate`, `steps`, `batch` and `seed`. The report gives a candidate and full-objective evaluation. |
+
+Multiple objectives require `policy: lex("cost","emissions")`, `weighted(cost:1,emissions:1/10)` or `pareto(limit:20)`. Pareto results sample rotated lexicographic priorities with partial coverage. Finite scenario models use shared decisions and indexed recourse. Strict inequalities and nonlinear constraints may be unsupported. Explicit incompatible options do not silently select another method.
+
+Inspect `.termination`, `.status`, `.hasPoint`, `.objectives`, `.evidence` and `.trace`. Read `.point` only when available. Check for a missing bound or gap after a limit. Limits are checked between search nodes or iterations by the built-in methods. The numerical adapter forwards time and iteration or node limits to HiGHS. Exact solver conclusions have `solver_report` evidence. To check a mathematical claim use a separate theorem.
+
+## Graphics
+
+```forma
+symbol x: Real
+curve := plot([sin(x), cos(x)], x in interval(0, 2*pi))
+save(curve + labels(title: "Two waves"), "waves.svg")
+```
+
+There is no GUI dependency. The optional renderer handles formula plots, parametric paths, heatmaps, contours, surfaces and layered table plots. Use `line()`, `points()`, `facet("run")`, `labels(...)` and `scale(y: "log")`. Sampling splits paths at known domain exclusions. Some discontinuities or symbolic domains cannot be isolated. A chart has no proof status.
+
+## Verification
+
+`forma verify` checks declarations in the input file without executing top-level effects. `verify(theoremName)` returns a report during normal evaluation. See [the box plans](../examples/box-bound.forma).
+
+The local checker translates a restricted, explicitly typed ordered polynomial fragment. It unfolds supported pure functions and normalizes monomials with rational coefficients. The `ring` hint checks identities, `order` checks linear consequences over repeated monomials by exact elimination, `squares` handles even powers and `nonnegative` composes known nonnegative expressions. Accepted powers are positive integers up to 64. There are expansion limits.
+
+A missing plan stays open. A variable denominator leaves a nonzero obligation. Unsupported statements stay unsupported and invalid proof steps fail. Verification trusts the translation, ordered-field rules, arithmetic and projection implementation. The digest identifies the translated input sources, checker version and outcome. This release has no Lean backend or external certificate export.

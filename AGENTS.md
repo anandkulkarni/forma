@@ -15,7 +15,7 @@ Read [the worked guide](docs/adding-tests.md) first. The simplest contribution i
 - `forma/syntax.py` handles tokenization and parsing.
 - `compiler.py`, `checker.py`, `types.py` and `library.py` handle imports, scope, typing and signatures.
 - `runtime.py`, `values.py` and `operators.py` implement execution and guarded values.
-- `calculus.py`, `differential.py`, `models.py`, `linear.py`, `training.py`, `graphics.py` and `proof.py` implement mathematical capabilities.
+- `calculus.py`, `differential.py`, `models.py`, `linear.py`, `highs.py`, `training.py`, `graphics.py` and `proof.py` implement mathematical capabilities.
 - `forma/cli.py` defines commands. `examples/` contains small standalone scripts.
 
 This repository is public. Keep private documents, local paths, credentials, personal details, transcripts and generated output out of commits. Review staged files and author metadata. Only publish changes when requested.

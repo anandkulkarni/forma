@@ -1,0 +1,89 @@
+# Forma
+
+Forma is a command-line language for applied mathematics. Define a function once, differentiate it, solve an equation, draw a curve and optimize a model with the same expression.
+
+```forma
+volume(x) := x*(12 - 2*x)^2
+symbol x: Real
+slope := factor(diff(volume(x), x))
+critical := solve(slope = 0, x in interval(0, 6))
+print(slope, critical.values)
+```
+
+```text
+12*(x - 6)*(x - 2) set(2, 6)
+```
+
+The [complete box example](examples/box.forma) checks the stationary points and interval endpoints. It finds a cut of 2 and volume of 128. The [box proof](examples/box-bound.forma) checks the upper bound, feasibility and attainment separately.
+
+## Install
+
+Use Python 3.11 or later from a checkout of this repository. The optional `plots` extra enables file rendering. The optional `solvers` extra enables SciPy/HiGHS. The core installation, `python -m pip install -e .`, includes symbolic math, exact optimization and the proof checker.
+
+**Windows PowerShell**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[plots,solvers]"
+forma run examples/box.forma
+```
+
+If activation is unavailable, use `.\.venv\Scripts\python.exe -m pip install -e ".[plots,solvers]"` and `.\.venv\Scripts\forma.exe run examples/box.forma`.
+
+**Linux and macOS**
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[plots,solvers]"
+forma run examples/box.forma
+```
+
+## Use the CLI
+
+```sh
+forma --help
+forma check examples/box.forma
+forma run examples/heat.forma
+forma run examples/supply.forma
+forma verify examples/box-bound.forma
+forma run -e "symbol x: Real; integrate(x^2, x, 0, 1)"
+forma repl
+```
+
+| Command | Behavior |
+| --- | --- |
+| `forma run FILE` | Compile and execute in order. Prints explicit output and a final expression if it has a value. |
+| `forma check FILE` | Parse, resolve imports, check names, types, shapes and effects without running the program. Dynamic conditions are checked during execution. |
+| `forma verify FILE` | Check top-level theorem plans and list any remaining goals. Skips script execution. |
+| `forma repl` | Submit expressions and multiline blocks. Earlier closures keep captured bindings. A failed submission publishes no new bindings. Exit with `:quit` or EOF. |
+
+`python -m forma` accepts the same arguments. File commands accept `-` for UTF-8 standard input or `-e` for inline code. Add `-I DIR` for module roots. File-local modules take priority. Exit codes are 0 for success, 1 for a diagnostic or unverified theorem, 2 for incorrect command usage and 130 for interruption. A solver's infeasibility or unsupported report is a value. Inspect its fields in the program.
+
+`display(fig)` writes a fresh `forma-N.svg` and prints the path and a text summary. To choose the directory, run `forma run examples/box.forma --output-dir figures`. Use `save(fig, "plot.png")` to specify a path directly. Scripts can load modules, print and write figures. Run trusted code only.
+
+## What to try
+
+- [Box](examples/box.forma) combines exact algebra, a plot, polynomial optimization and a factored gap.
+- [Heat](examples/heat.forma) checks the PDE residual and computes a numerical crossing near 0.510973429388569.
+- [Supply](examples/supply.forma) chooses production lines. Its exact cost is 75/2. Add `method: "highs"` to `solve` to compare a numerical result.
+- [Box bound](examples/box-bound.forma) has three proofs. Remove a hypothesis to see how `verify` handles missing evidence.
+- [Language guide](docs/language.md) covers syntax, solvers, evidence, budgets and limitations.
+
+## Implementation status
+
+This is an early implementation of the Forma 0.1 draft. The Python compiler produces a source-located syntax tree and a graph of type, shape, effect and guard judgments. The runtime interprets the checked program. SymPy and mpmath provide mathematical operations. The CLI does not emit native binaries.
+
+The supported subset includes exact numbers, guarded simplification, functions, records, scoped mutation, modules, tensors, symbolic calculus, real root finding, linear systems, selected differential equations, small optimization models and plots. General PDEs, arbitrary nonlinear constrained optimization, full type inference and Lean export remain outside this release. The built-in proof checker covers a limited exact polynomial fragment. An optimizer's report and a checked proof have different meanings.
+
+## Test and extend
+
+```sh
+python -m unittest discover -v
+python -m unittest tests.test_examples -v
+```
+
+CI runs on Windows and Linux with Python 3.11 and 3.13. Optional adapter tests are skipped when their dependencies are absent. No test fetches its reference online.
+
+**Adding tests with an AI assistant?** Start with [AGENTS.md](AGENTS.md) and [the worked guide](docs/adding-tests.md). The guide includes a ready-to-copy task, source selection, a translation table, independent checks and exact commands. Add an object to [the JSON cases](tests/cases/trigonometry.json) to create a separately runnable unit test.
