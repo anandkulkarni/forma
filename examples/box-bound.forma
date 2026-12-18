@@ -1,0 +1,12 @@
+volume(x) := x*(12 - 2*x)^2
+
+theorem boxBound(x: Real) given 0 <= x <= 6 prove volume(x) <= 128 by {
+    have identity: 128 - volume(x) = 4*(x - 2)^2*(8 - x) by ring
+    have gap: 8 - x >= 0 by order
+    have square: (x - 2)^2 >= 0 by squares
+    have product: 4*(x - 2)^2*(8 - x) >= 0 by nonnegative
+    finish order
+}
+
+theorem feasible() prove 0 <= 2 <= 6 by order
+theorem attained() prove volume(2) = 128 by ring
