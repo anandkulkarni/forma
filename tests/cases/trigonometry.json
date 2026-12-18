@@ -42,5 +42,13 @@
     "reason": "Cosine vanishes here. Forma rejects division by zero in the real tangent.",
     "expr": "tan(pi/2)",
     "error": "E_DOMAIN"
+  },
+  {
+    "id": "arcsine_reflection_at_half",
+    "source": "https://dlmf.nist.gov/4.23.E10",
+    "reference": "NIST DLMF 4.23.10",
+    "reason": "The principal arcsine is odd, so arcsin(-1/2) is the negative of arcsin(1/2) and their sum is zero.",
+    "expr": "simplify(asin(-1/2) + asin(1/2))",
+    "exact": "0"
   }
 ]
