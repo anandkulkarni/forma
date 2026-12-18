@@ -423,11 +423,13 @@ class Engine:
                 if name == "product"
                 else fold("+", values, scalar(0), at)
             )
+            if name == "sum" and values:
+                self.samples[id(result)] = ("sum", result, values)
             if name == "mean":
                 if not values:
                     raise FormaError(at, "E_DOMAIN", "The mean of an empty range is undefined.")
                 result = binary("/", result, scalar(len(values)), at)
-                self.samples[id(result)] = (result, values)
+                self.samples[id(result)] = ("mean", result, values)
             return result
         if name == "subst":
             value = self.eval(first, env)

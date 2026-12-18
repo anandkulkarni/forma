@@ -62,7 +62,8 @@ def instantiate(engine, n, env):
                         raise FormaError(m.at, "E_TYPE", "An objective must be real.")
                     problem.objectives[name] = (1 if k == "minimize" else -1, value.term)
                     if id(value) in engine.samples:
-                        problem.losses[name] = [v.term for v in engine.samples[id(value)][1]]
+                        sample_kind, _, sample_values = engine.samples[id(value)]
+                        problem.losses[name] = (sample_kind, [v.term for v in sample_values])
         if k == "decision":
             local[name] = Family(entries) if indices else entries[()]
             problem.groups[name] = (bool(indices), entries)
@@ -178,7 +179,15 @@ class Search:
         self.model, self.engine, self.options, self.at = model, engine, options, at
         self.method = options.get("method", "auto")
         self.limit = integer(
-            options.get("steps", 2000 if self.method in ("adam", "gradient_descent") else 10000), at
+            options.get(
+                "steps",
+                2000
+                if self.method in ("adam", "gradient_descent")
+                else 1000
+                if self.method == "bfgs"
+                else 10000,
+            ),
+            at,
         )
         self.seconds = float(term(options["seconds"], at)) if "seconds" in options else None
         if self.limit <= 0 or self.seconds is not None and self.seconds <= 0:
@@ -199,7 +208,9 @@ class Search:
             "seconds": self.seconds,
             "mode": engine.mode,
             "options": options,
-            "kind": "approximate" if self.method in ("adam", "gradient_descent") else "exact",
+            "kind": "approximate"
+            if self.method in ("adam", "gradient_descent", "bfgs")
+            else "exact",
             "discrete": tuple(
                 name
                 for name, (_, entries) in model.groups.items()
@@ -277,7 +288,7 @@ class Search:
             return solve(self, goals or [])
         if goals is None:
             return self.pareto()
-        if self.method in ("adam", "gradient_descent"):
+        if self.method in ("adam", "gradient_descent", "bfgs"):
             if self.engine.mode == "exact":
                 raise FormaError(
                     self.at, "E_MODE", "An iterative numerical method conflicts with exact."
@@ -286,26 +297,50 @@ class Search:
                 return self.unsupported(
                     "gradient methods require one unconstrained continuous objective"
                 )
-            from .training import train
+            from .training import bfgs, train
 
-            return train(self, goals[0])
+            return bfgs(self, goals[0]) if self.method == "bfgs" else train(self, goals[0])
         if self.method not in ("auto", "exact", "linear", "polynomial"):
             return self.unsupported("unknown method")
-        if opts.keys() - {"method", "backend", "steps", "seconds", "policy", "guarantee"}:
+        can_smooth_auto = (
+            self.method == "auto"
+            and self.engine.mode != "exact"
+            and not self.discrete
+            and not m.constraints
+            and len(goals) == 1
+            and "policy" not in opts
+            and not (opts.keys() - {"method", "backend", "steps", "seconds", "start", "atol", "rtol", "guarantee"})
+        )
+        exact_controls_ok = not (
+            opts.keys() - {"method", "backend", "steps", "seconds", "policy", "guarantee"}
+        )
+        if not exact_controls_ok and not can_smooth_auto:
             return self.unsupported("incompatible controls for exact optimization")
-        if any(c.has(sp.Float) for c in [*goals, *m.constraints]):
+        has_float = any(c.has(sp.Float) for c in [*goals, *m.constraints])
+        if has_float and not can_smooth_auto:
             return self.unsupported("exact optimization needs exact data")
         if any(c is sp.false for c in m.constraints):
             return self.report("infeasible")
         if not m.vars:
             return self.report("optimal" if m.objectives else "feasible", ())
+        if (not exact_controls_ok or has_float) and can_smooth_auto:
+            from .training import bfgs
+
+            return bfgs(self, goals[0], fallback_reason="numerical controls or approximate data")
         nonlinear = any(
             not g.is_polynomial(*m.vars) or sp.Poly(g, *m.vars).total_degree() > 1 for g in goals
         )
         if nonlinear or self.method == "polynomial":
             if self.method == "linear" or len(goals) != 1 or self.discrete:
                 return self.unsupported("unsupported objective class")
-            return self.polynomial(goals[0])
+            result = self.polynomial(goals[0])
+            if result["termination"] == "unsupported" and can_smooth_auto:
+                from .training import bfgs
+
+                smooth_result = bfgs(self, goals[0], fallback_reason="smooth nonlinear objective")
+                if smooth_result["termination"] != "unsupported":
+                    return smooth_result
+            return result
         try:
             return self.linear(goals)
         except linear.Infeasible:

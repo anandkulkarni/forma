@@ -1,4 +1,4 @@
-"""Deterministic mini-batch training for unconstrained real decisions."""
+"""Deterministic gradient, Adam and BFGS methods for unconstrained real decisions."""
 
 import math
 import random
@@ -6,7 +6,64 @@ import random
 import sympy as sp
 
 from .syntax import FormaError
-from .values import integer, scalar, term
+from .values import Family, integer, scalar, shape, term
+
+NONSMOOTH = (sp.Abs, sp.Piecewise, sp.floor, sp.ceiling, sp.sign, sp.Max, sp.Min, sp.Mod)
+
+
+def _is_smooth(expr):
+    return not expr.has(*NONSMOOTH)
+
+
+def _parse_start(m, start, at):
+    if start is None:
+        return [0.0] * len(m.vars)
+    if not (
+        isinstance(start, dict)
+        and start.get("policy") == "point"
+        and start["options"].keys() == m.groups.keys()
+    ):
+        raise FormaError(at, "E_ARG", "Supply a point with one starting value per decision.")
+    by_var = {}
+    for name, (indexed, entries) in m.groups.items():
+        supplied = start["options"][name]
+        if not indexed:
+            if isinstance(supplied, (tuple, Family)):
+                raise FormaError(at, "E_ARG", f"Expected a scalar starting value for {name}.")
+            by_var[entries[()].term] = float(term(supplied, at))
+            continue
+        if isinstance(supplied, Family):
+            if supplied.entries.keys() != entries.keys():
+                raise FormaError(at, "E_ARG", f"Starting keys for {name} do not match.")
+            for k, v in entries.items():
+                by_var[v.term] = float(term(supplied.entries[k], at))
+            continue
+        if not isinstance(supplied, tuple):
+            raise FormaError(at, "E_ARG", f"Supply an array starting value for indexed {name}.")
+        dims = shape(supplied)
+        expected_keys = _grid_keys(dims)
+        if list(entries) != expected_keys:
+            raise FormaError(
+                at, "E_ARG", f"Starting shape {dims} for {name} does not match its index domain."
+            )
+        for k, v in entries.items():
+            cur = supplied
+            for idx in k:
+                cur = cur[int(idx.term) - 1]
+            by_var[v.term] = float(term(cur, at))
+    xs = [by_var[v] for v in m.vars]
+    if not all(map(math.isfinite, xs)):
+        raise FormaError(at, "E_ARG", "A starting point must be finite.")
+    return xs
+
+
+def _grid_keys(dims, prefix=()):
+    if not dims:
+        return [prefix]
+    out = []
+    for i in range(1, dims[0] + 1):
+        out.extend(_grid_keys(dims[1:], (*prefix, scalar(i))))
+    return out
 
 
 def train(search, goal):
@@ -25,11 +82,15 @@ def train(search, goal):
         "guarantee",
     }:
         return search.unsupported("incompatible training controls")
-    if any(indexed for indexed, _ in m.groups.values()) or goal.has(sp.Abs, sp.Piecewise):
-        return search.unsupported("training needs smooth objectives and scalar decisions")
+    if not _is_smooth(goal):
+        return search.unsupported("training needs smooth objectives")
     key = next(iter(m.objectives))
     sign = m.objectives[key][0]
-    terms = [sign * f for f in m.losses[key]] if key in m.losses else [goal]
+    if key in m.losses:
+        loss_kind, raw_terms = m.losses[key]
+        terms = [sign * f for f in raw_terms]
+    else:
+        loss_kind, terms = "mean", [goal]
     count = len(terms)
     batch = integer(opts.get("batch", count), at)
     seed = integer(opts.get("seed", 0), at)
@@ -41,19 +102,7 @@ def train(search, goal):
         raise FormaError(
             at, "E_ARG", "Check batch size, positive learning rate and nonnegative tolerances."
         )
-    start = opts.get("start")
-    if start is None:
-        xs = [0.0] * len(m.vars)
-    elif (
-        isinstance(start, dict)
-        and start.get("policy") == "point"
-        and start["options"].keys() == m.groups.keys()
-    ):
-        xs = [float(term(start["options"][k], at)) for k in m.groups]
-    else:
-        raise FormaError(at, "E_ARG", "Supply a point with one starting value per decision.")
-    if not all(map(math.isfinite, xs)):
-        raise FormaError(at, "E_ARG", "A starting point must be finite.")
+    xs = _parse_start(m, opts.get("start"), at)
     gradients = [
         sp.lambdify(m.vars, [f.diff(x) for x in m.vars], "math", dummify=True) for f in terms
     ]
@@ -62,10 +111,12 @@ def train(search, goal):
     first = [0.0] * len(xs)
     second = first.copy()
     adam = search.method == "adam"
+    scale = float(count) if loss_kind == "sum" else 1.0
     search.trace.update(
         seed=seed,
         generator="Python MT19937",
         batch=batch,
+        lossKind=loss_kind,
         rate=rate,
         precision="binary64",
         atol=atol,
@@ -79,7 +130,8 @@ def train(search, goal):
 
     def gradient(indices):
         rows = [gradients[i](*xs) for i in indices]
-        return [math.fsum(col) / len(rows) for col in zip(*rows)]
+        factor = scale / len(rows)
+        return [math.fsum(col) * factor for col in zip(*rows)]
 
     def result(status, termination, reason=None):
         return search.report(status, tuple(sp.Float(v) for v in xs), termination, reason)
@@ -107,3 +159,117 @@ def train(search, goal):
             search.trace["gradientNorm"] = norm
             if norm <= atol + rtol * max(1, max(map(abs, xs))):
                 return result("stationary", "completed")
+
+
+def bfgs(search, goal, fallback_reason=None):
+    """Quasi-Newton BFGS with Armijo backtracking line search and symbolic gradients."""
+    m, at, opts = search.model, search.at, search.options
+    if opts.keys() - {"method", "backend", "steps", "seconds", "start", "atol", "rtol", "guarantee"}:
+        return search.unsupported("incompatible BFGS controls")
+    if not _is_smooth(goal):
+        return search.unsupported("BFGS needs a smooth unconstrained objective")
+    atol, rtol = (
+        float(term(opts.get(k, scalar(sp.Rational("1e-10"))), at)) for k in ("atol", "rtol")
+    )
+    if not math.isfinite(atol) or not math.isfinite(rtol) or min(atol, rtol) < 0:
+        raise FormaError(at, "E_ARG", "Use finite nonnegative tolerances.")
+    xs = _parse_start(m, opts.get("start"), at)
+    n = len(xs)
+    f_eval = sp.lambdify(m.vars, goal, "math", dummify=True)
+    g_eval = sp.lambdify(m.vars, [goal.diff(x) for x in m.vars], "math", dummify=True)
+
+    def eval_fg(pt):
+        try:
+            fv = float(f_eval(*pt))
+            gv = [float(v) for v in g_eval(*pt)]
+        except (ValueError, OverflowError, ZeroDivisionError, TypeError):
+            return None, None
+        if not math.isfinite(fv) or not all(math.isfinite(v) for v in gv):
+            return None, None
+        return fv, gv
+
+    search.trace.update(
+        method="bfgs",
+        kind="approximate",
+        precision="binary64",
+        atol=atol,
+        rtol=rtol,
+        derivative="symbolic",
+        lineSearch="Armijo backtracking",
+        stopping="full gradient infinity norm <= atol + rtol * max(1, norm(point))",
+    )
+    if fallback_reason:
+        search.trace["reason"] = fallback_reason
+
+    f_cur, g_cur = eval_fg(xs)
+    if f_cur is None:
+        return search.unsupported("objective or gradient is not finite at the starting point")
+
+    def result(status, termination, reason=None):
+        return search.report(status, tuple(sp.Float(v) for v in xs), termination, reason)
+
+    def identity():
+        return [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+
+    inv_h = identity()
+    c1 = 1e-4
+
+    while True:
+        norm = max(map(abs, g_cur))
+        search.trace["gradientNorm"] = norm
+        if norm <= atol + rtol * max(1.0, max(map(abs, xs))):
+            return result("stationary", "completed")
+        if search.stop():
+            return result("feasible", "limit", "iteration or elapsed time limit")
+
+        direction = [-math.fsum(inv_h[i][j] * g_cur[j] for j in range(n)) for i in range(n)]
+        slope = math.fsum(g_cur[i] * direction[i] for i in range(n))
+        used_steepest = False
+        if not math.isfinite(slope) or slope >= 0.0:
+            inv_h = identity()
+            direction = [-v for v in g_cur]
+            slope = math.fsum(g_cur[i] * direction[i] for i in range(n))
+            used_steepest = True
+
+        # Armijo backtracking with one steepest-descent reset fallback.
+        accepted = False
+        for attempt in range(2):
+            alpha = 1.0
+            for _ in range(50):
+                cand = [xs[i] + alpha * direction[i] for i in range(n)]
+                f_new, g_new = eval_fg(cand)
+                if f_new is not None and f_new <= f_cur + c1 * alpha * slope:
+                    accepted = True
+                    break
+                alpha *= 0.5
+            if accepted or used_steepest or attempt == 1:
+                break
+            inv_h = identity()
+            direction = [-v for v in g_cur]
+            slope = math.fsum(g_cur[i] * direction[i] for i in range(n))
+            used_steepest = True
+
+        if not accepted:
+            return result("feasible", "failed", "line search failed to find a descent step")
+
+        s = [cand[i] - xs[i] for i in range(n)]
+        y = [g_new[i] - g_cur[i] for i in range(n)]
+        sy = math.fsum(a * b for a, b in zip(s, y))
+        s_norm = math.sqrt(math.fsum(a * a for a in s))
+        y_norm = math.sqrt(math.fsum(b * b for b in y))
+        if sy > 1e-12 * s_norm * y_norm:
+            rho = 1.0 / sy
+            # H_new = (I - rho s y^T) H (I - rho y s^T) + rho s s^T
+            hy = [math.fsum(inv_h[i][j] * y[j] for j in range(n)) for i in range(n)]
+            yhy = math.fsum(y[i] * hy[i] for i in range(n))
+            coef = rho * (1.0 + rho * yhy)
+            next_h = [[0.0] * n for _ in range(n)]
+            for i in range(n):
+                for j in range(n):
+                    next_h[i][j] = (
+                        inv_h[i][j]
+                        - rho * (s[i] * hy[j] + hy[i] * s[j])
+                        + coef * s[i] * s[j]
+                    )
+            inv_h = next_h
+        xs, f_cur, g_cur = cand, f_new, g_new
