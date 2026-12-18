@@ -1,0 +1,261 @@
+[
+  {
+    "id": "am_gm_two_eight",
+    "source": "https://fiveable.me/lists/common-mathematical-inequalities",
+    "reference": "AM-GM inequality",
+    "reason": "Arithmetic mean of 2 and 8 is 5, geometric mean is sqrt(16)=4, and 5>=4.",
+    "expr": "(2+8)/2>=sqrt(2*8)",
+    "boolean": true
+  },
+  {
+    "id": "am_gm_three_values",
+    "source": "https://fiveable.me/lists/common-mathematical-inequalities",
+    "reference": "AM-GM for three nonnegative values",
+    "reason": "Mean of 1,8,27 is 12; cube root of product 216 is 6; 12>=6.",
+    "expr": "(1+8+27)/3>=(1*8*27)^(1/3)",
+    "boolean": true
+  },
+  {
+    "id": "hm_gm_two_eight",
+    "source": "https://fiveable.me/lists/common-mathematical-inequalities",
+    "reference": "HM <= GM <= AM",
+    "reason": "Harmonic mean of 2 and 8 is 2/(1/2+1/8)=16/5=3.2, below geometric mean 4.",
+    "expr": "2/(1/2+1/8)<=sqrt(2*8)",
+    "boolean": true
+  },
+  {
+    "id": "triangle_inequality_opposite_signs",
+    "source": "https://fiveable.me/lists/common-mathematical-inequalities",
+    "reference": "Triangle inequality",
+    "reason": "|3+(-7)|=4 while |3|+|-7|=10, so the inequality holds strictly.",
+    "expr": "abs(3+(-7))<=abs(3)+abs(-7)",
+    "boolean": true
+  },
+  {
+    "id": "reverse_triangle_inequality",
+    "source": "https://fiveable.me/lists/common-mathematical-inequalities",
+    "reference": "Reverse triangle inequality",
+    "reason": "||5|-|2||=3 and |5-2|=3, so the reverse form holds with equality.",
+    "expr": "abs(abs(5)-abs(2))<=abs(5-2)",
+    "boolean": true
+  },
+  {
+    "id": "abs_equation_right_root",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/2-7-solve-absolute-value-inequalities",
+    "reference": "OpenStax Intermediate Algebra 2e 2.7, absolute value equations",
+    "reason": "|x-2|=3 gives x=5 or x=-1; the interval (4,6) contains 5.",
+    "expr": "root(abs(x-2)=3,x in interval(4,6))",
+    "setup": "symbol x: Real",
+    "exact": "5"
+  },
+  {
+    "id": "abs_equation_left_root",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/2-7-solve-absolute-value-inequalities",
+    "reference": "OpenStax Intermediate Algebra 2e 2.7, absolute value equations",
+    "reason": "|x-2|=3 gives x=5 or x=-1; the interval (-2,0) contains -1.",
+    "expr": "root(abs(x-2)=3,x in interval(-2,0))",
+    "setup": "symbol x: Real",
+    "exact": "-1"
+  },
+  {
+    "id": "abs_equation_scaled_root",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/2-7-solve-absolute-value-inequalities",
+    "reference": "OpenStax Intermediate Algebra 2e 2.7, absolute value equations",
+    "reason": "|2x-6|=4 gives 2x-6=4 so x=5 in (4,6) (other branch x=1).",
+    "expr": "root(abs(2*x-6)=4,x in interval(4,6))",
+    "setup": "symbol x: Real",
+    "exact": "5"
+  },
+  {
+    "id": "abs_equation_shifted_negative_root",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/2-7-solve-absolute-value-inequalities",
+    "reference": "OpenStax Intermediate Algebra 2e 2.7, absolute value equations",
+    "reason": "|x+3|=1 gives x=-2 or x=-4; interval (-5,-3) contains -4.",
+    "expr": "root(abs(x+3)=1,x in interval(-5,-3))",
+    "setup": "symbol x: Real",
+    "exact": "-4"
+  },
+  {
+    "id": "abs_inequality_boundary_included",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/2-7-solve-absolute-value-inequalities",
+    "reference": "OpenStax 2.7, |u|<=a boundary",
+    "reason": "|7-3|=4, so the non-strict inequality with bound 4 includes the boundary.",
+    "expr": "abs(7-3)<=4",
+    "boolean": true
+  },
+  {
+    "id": "abs_inequality_outside_interval",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/2-7-solve-absolute-value-inequalities",
+    "reference": "OpenStax 2.7, |u|>a",
+    "reason": "|-2-3|=5>4, outside the interval where the distance is at most 4.",
+    "expr": "abs(-2-3)>4",
+    "boolean": true
+  },
+  {
+    "id": "abs_inequality_strict_boundary_excluded",
+    "source": "https://openstax.org/books/intermediate-algebra-2e/pages/2-7-solve-absolute-value-inequalities",
+    "reference": "OpenStax 2.7, |u|<a boundary",
+    "reason": "|1/2-3/2|=1, which is not strictly less than 1.",
+    "expr": "abs(1/2-3/2)<1",
+    "boolean": false
+  },
+  {
+    "id": "log_equation_e_squared_root",
+    "source": "https://openstax.org/books/precalculus/pages/4-6-exponential-and-logarithmic-equations",
+    "reference": "OpenStax Precalculus 4.6, definition of logarithm",
+    "reason": "log(x)=2 means x=e^2=7.389056098930650 to 15 decimals.",
+    "expr": "numeric(root(log(x)=2,x in interval(7,8)),digits: 16)",
+    "setup": "symbol x: Real",
+    "approx": 7.38905609893065,
+    "atol": 1e-14
+  },
+  {
+    "id": "log_exp_inverse_value",
+    "source": "https://openstax.org/books/precalculus/pages/4-6-exponential-and-logarithmic-equations",
+    "reference": "OpenStax Precalculus 4.6, inverse properties",
+    "reason": "Natural log undoes exp: log(exp(5))=5.",
+    "expr": "simplify(log(exp(5)))",
+    "setup": "symbol x: Real",
+    "exact": "5"
+  },
+  {
+    "id": "log_shifted_equation_root",
+    "source": "https://openstax.org/books/precalculus/pages/4-6-exponential-and-logarithmic-equations",
+    "reference": "OpenStax Precalculus 4.6, definition of logarithm",
+    "reason": "log(x-1)=0 means x-1=1, so x=2.",
+    "expr": "root(log(x-1)=0,x in interval(1,3))",
+    "setup": "symbol x: Real",
+    "exact": "2"
+  },
+  {
+    "id": "log_product_equation_root",
+    "source": "https://openstax.org/books/precalculus/pages/4-6-exponential-and-logarithmic-equations",
+    "reference": "OpenStax Precalculus 4.6, one-to-one property",
+    "reason": "log(x)+log(2)=log(2x); equating with log(10) gives 2x=10, x=5.",
+    "expr": "root(log(x)+log(2)=log(10),x in interval(4,6))",
+    "setup": "symbol x: Real",
+    "exact": "5"
+  },
+  {
+    "id": "exp_equation_log_eight_root",
+    "source": "https://openstax.org/books/precalculus/pages/4-6-exponential-and-logarithmic-equations",
+    "reference": "OpenStax Precalculus 4.6, solving with logarithms",
+    "reason": "exp(x)=8 gives x=log(8)=2.079441541679836 to 15 decimals.",
+    "expr": "numeric(root(exp(x)=8,x in interval(2,3)),digits: 16)",
+    "setup": "symbol x: Real",
+    "approx": 2.079441541679836,
+    "atol": 1e-14
+  },
+  {
+    "id": "power_two_equation_root",
+    "source": "https://openstax.org/books/precalculus/pages/4-6-exponential-and-logarithmic-equations",
+    "reference": "OpenStax Precalculus 4.6, like bases",
+    "reason": "32=2^5, so 2^x=32 gives x=5.",
+    "expr": "root(2^x=32,x in interval(4,6))",
+    "setup": "symbol x: Real",
+    "exact": "5"
+  },
+  {
+    "id": "power_three_shifted_root",
+    "source": "https://openstax.org/books/precalculus/pages/4-6-exponential-and-logarithmic-equations",
+    "reference": "OpenStax Precalculus 4.6, like bases",
+    "reason": "9=3^2, so x-1=2 and x=3.",
+    "expr": "root(3^(x-1)=9,x in interval(2,4))",
+    "setup": "symbol x: Real",
+    "exact": "3"
+  },
+  {
+    "id": "exp_equal_exponents_root",
+    "source": "https://openstax.org/books/precalculus/pages/4-6-exponential-and-logarithmic-equations",
+    "reference": "OpenStax Precalculus 4.6, one-to-one property",
+    "reason": "exp(2x)=exp(6) implies 2x=6, so x=3.",
+    "expr": "root(exp(2*x)=exp(6),x in interval(2,4))",
+    "setup": "symbol x: Real",
+    "exact": "3"
+  },
+  {
+    "id": "sqrt_equation_root",
+    "source": "https://math.libretexts.org/Bookshelves/Algebra/Elementary_Algebra_1e_(OpenStax)/09:_Roots_and_Radicals/9.06:_Solve_Equations_with_Square_Roots",
+    "reference": "OpenStax Elementary Algebra 9.6, radical equations",
+    "reason": "sqrt(x+2)=3 squares to x+2=9, x=7, which checks.",
+    "expr": "root(sqrt(x+2)=3,x in interval(6,8))",
+    "setup": "symbol x: Real",
+    "exact": "7"
+  },
+  {
+    "id": "sqrt_equation_linear_rhs_root",
+    "source": "https://math.libretexts.org/Bookshelves/Algebra/Elementary_Algebra_1e_(OpenStax)/09:_Roots_and_Radicals/9.06:_Solve_Equations_with_Square_Roots",
+    "reference": "OpenStax Elementary Algebra 9.6, checking solutions",
+    "reason": "sqrt(x)=x-2 squares to x^2-5x+4=0; x=4 checks (2=2), x=1 is extraneous.",
+    "expr": "root(sqrt(x)=x-2,x in interval(3,5))",
+    "setup": "symbol x: Real",
+    "exact": "4"
+  },
+  {
+    "id": "sqrt_extraneous_candidate_rejected",
+    "source": "https://math.libretexts.org/Bookshelves/Algebra/Elementary_Algebra_1e_(OpenStax)/09:_Roots_and_Radicals/9.06:_Solve_Equations_with_Square_Roots",
+    "reference": "OpenStax Elementary Algebra 9.6, extraneous solutions",
+    "reason": "Candidate x=1 for sqrt(x)=x-2 gives 1=-1, false; squaring introduced it.",
+    "expr": "sqrt(1)=1-2",
+    "boolean": false
+  },
+  {
+    "id": "quadratic_sign_left_of_roots",
+    "source": "https://math.libretexts.org/Courses/Cosumnes_River_College/Math_372%3A_College_Algebra_for_Calculus_(3e)/03%3A_Polynomial_Functions/3.02%3A_Quadratic_Equations_and_Inequalities",
+    "reference": "Quadratic inequalities, sign chart",
+    "reason": "Roots are 2 and 3; at x=0 value is 6>0.",
+    "expr": "subst(x^2-5*x+6,x=0)>0",
+    "boolean": true,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "quadratic_sign_between_roots",
+    "source": "https://math.libretexts.org/Courses/Cosumnes_River_College/Math_372%3A_College_Algebra_for_Calculus_(3e)/03%3A_Polynomial_Functions/3.02%3A_Quadratic_Equations_and_Inequalities",
+    "reference": "Quadratic inequalities, sign chart",
+    "reason": "Between roots 2 and 3 sign is negative; at 5/2 value is -1/4.",
+    "expr": "subst(x^2-5*x+6,x=5/2)<0",
+    "boolean": true,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "quadratic_sign_right_of_roots",
+    "source": "https://math.libretexts.org/Courses/Cosumnes_River_College/Math_372%3A_College_Algebra_for_Calculus_(3e)/03%3A_Polynomial_Functions/3.02%3A_Quadratic_Equations_and_Inequalities",
+    "reference": "Quadratic inequalities, sign chart",
+    "reason": "Right of roots 2,3 value at 5 is 6>0.",
+    "expr": "subst(x^2-5*x+6,x=5)>0",
+    "boolean": true,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "cauchy_schwarz_dot_bound",
+    "source": "https://fiveable.me/lists/common-mathematical-inequalities",
+    "reference": "Cauchy-Schwarz inequality",
+    "reason": "dot([1,2,3],[4,5,6])=32, squared 1024; (1+4+9)(16+25+36)=14*77=1078, so bound holds.",
+    "expr": "dot([1,2,3],[4,5,6])^2<=(1+4+9)*(16+25+36)",
+    "boolean": true
+  },
+  {
+    "id": "cauchy_schwarz_parallel_equality",
+    "source": "https://fiveable.me/lists/common-mathematical-inequalities",
+    "reference": "Cauchy-Schwarz equality case",
+    "reason": "Parallel vectors (2,4) and (1,2): dot=10, squared 100; (4+16)(1+4)=100, equality.",
+    "expr": "dot([2,4],[1,2])^2<=(4+16)*(1+4)",
+    "boolean": true
+  },
+  {
+    "id": "bernoulli_quarter_power_four",
+    "source": "https://fiveable.me/lists/common-mathematical-inequalities",
+    "reference": "Bernoulli inequality",
+    "reason": "(1+1/4)^4=625/256=2.44140625 >= 1+4*(1/4)=2.",
+    "expr": "(1+1/4)^4>=1+4*(1/4)",
+    "boolean": true
+  },
+  {
+    "id": "bernoulli_negative_fraction",
+    "source": "https://fiveable.me/lists/common-mathematical-inequalities",
+    "reference": "Bernoulli inequality, x>=-1",
+    "reason": "(1-1/2)^3=1/8 >= 1+3*(-1/2)=-1/2.",
+    "expr": "(1-1/2)^3>=1+3*(-1/2)",
+    "boolean": true
+  }
+]

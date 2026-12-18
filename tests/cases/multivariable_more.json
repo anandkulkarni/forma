@@ -1,0 +1,274 @@
+[
+  {
+    "id": "partial_x_polynomial_at_point",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "Holding y fixed, f=x^3*y^2-4*x*y+7*y has f_x=3*x^2*y^2-4*y. At (2,3) this is 108-12=96.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(x^3*y^2-4*x*y+7*y, x), x=2, y=3)",
+    "exact": "96"
+  },
+  {
+    "id": "partial_y_polynomial_at_point",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "Holding x fixed, f=x^3*y^2-4*x*y+7*y has f_y=2*x^3*y-4*x+7. At (2,3) this is 48-8+7=47.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(x^3*y^2-4*x*y+7*y, y), x=2, y=3)",
+    "exact": "47"
+  },
+  {
+    "id": "partial_x_logarithm_at_point",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "For f=log(x^2+y^2), the chain rule gives f_x=2*x/(x^2+y^2). At (3,4) this is 6/25.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(log(x^2+y^2), x), x=3, y=4)",
+    "exact": "6/25"
+  },
+  {
+    "id": "partial_z_three_variables_at_point",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, functions of more than two variables",
+    "reason": "For f=x*y*z+z^3, holding x and y fixed gives f_z=x*y+3*z^2. At (2,3,1) this is 6+3=9.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "subst(diff(x*y*z+z^3, z), x=2, y=3, z=1)",
+    "exact": "9"
+  },
+  {
+    "id": "tangent_plane_saddle_value",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations",
+    "reference": "OpenStax Calculus Volume 3, Section 4.4, equation 4.25",
+    "reason": "For f=x*y at (2,3), f=6 and the partials are 3 and 2. The linear approximation at (5/2,5/2) is 6+3/2-1=13/2.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "6 + subst(diff(x*y, x), x=2, y=3)*(1/2) + subst(diff(x*y, y), x=2, y=3)*(-1/2)",
+    "exact": "13/2"
+  },
+  {
+    "id": "second_partial_xx_at_point",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, higher-order partial derivatives",
+    "reason": "For f=x^4*y-x*y^3, f_x=4*x^3*y-y^3 and f_xx=12*x^2*y. At (2,3) this is 144.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(diff(x^4*y-x*y^3, x), x), x=2, y=3)",
+    "exact": "144"
+  },
+  {
+    "id": "mixed_partial_difference_polynomial",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, Clairaut's theorem",
+    "reason": "For f=x^3*y^2 both mixed partials equal 6*x^2*y, so their difference simplifies to zero.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(diff(diff(x^3*y^2, x), y) - diff(diff(x^3*y^2, y), x))",
+    "exact": "0"
+  },
+  {
+    "id": "mixed_partial_difference_exponential_sine",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, Clairaut's theorem",
+    "reason": "The mixed partials of exp(x)*sin(y)+x^2*y^3 are continuous and equal by Clairaut's theorem, so the difference is zero.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(diff(diff(exp(x)*sin(y)+x^2*y^3, x), y) - diff(diff(exp(x)*sin(y)+x^2*y^3, y), x))",
+    "exact": "0"
+  },
+  {
+    "id": "mixed_partial_value_at_point",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, higher-order partial derivatives",
+    "reason": "For f=x^2*sin(y), f_x=2*x*sin(y) and the mixed partial f_xy=2*x*cos(y). At (3,0) this is 6.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(diff(x^2*sin(y), x), y), x=3, y=0)",
+    "exact": "6"
+  },
+  {
+    "id": "directional_derivative_three_four_direction",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
+    "reference": "OpenStax Calculus Volume 3, Section 4.6, Theorem 4.12",
+    "reason": "For f=x^2+3*y^2 the gradient at (1,1) is (2,6). Dotting with the unit vector (3/5,4/5) gives 6/5+24/5=6.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(dot(grad(x^2+3*y^2, [x,y]), [3/5, 4/5]), x=1, y=1)",
+    "exact": "6"
+  },
+  {
+    "id": "directional_derivative_diagonal_unit",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
+    "reference": "OpenStax Calculus Volume 3, Section 4.6, directional derivatives",
+    "reason": "For f=x*y the gradient at (2,3) is (3,2). Dotting with (1/sqrt(2),1/sqrt(2)) gives 5/sqrt(2), rounded to 15 decimals so 1e-14 covers rounding.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "numeric(subst(dot(grad(x*y, [x,y]), [1/sqrt(2), 1/sqrt(2)]), x=2, y=3), digits: 16)",
+    "approx": 3.535533905932738,
+    "atol": 1e-14
+  },
+  {
+    "id": "directional_derivative_along_level_curve",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
+    "reference": "OpenStax Calculus Volume 3, Section 4.6, gradients and level curves",
+    "reason": "For f=x^2+y^2 the gradient at (3,4) is (6,8), perpendicular to the level curve. The unit tangent (-4/5,3/5) therefore gives directional derivative 0.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(dot(grad(x^2+y^2, [x,y]), [-4/5, 3/5]), x=3, y=4)",
+    "exact": "0"
+  },
+  {
+    "id": "gradient_norm_squared_at_point",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
+    "reference": "OpenStax Calculus Volume 3, Section 4.6, the gradient",
+    "reason": "For f=2*x^2+y^2 the gradient at (1,2) is (4,4). Its squared norm is 16+16=32.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(dot(grad(2*x^2+y^2, [x,y]), grad(2*x^2+y^2, [x,y])), x=1, y=2)",
+    "exact": "32"
+  },
+  {
+    "id": "directional_derivative_three_dimensions",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
+    "reference": "OpenStax Calculus Volume 3, Section 4.6, gradients in three dimensions",
+    "reason": "For f=x^2+y^2+z^2 the gradient at (1,2,2) is (2,4,4). Dotting with the unit vector (2/3,1/3,2/3) gives 4/3+4/3+8/3=16/3.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "subst(dot(grad(x^2+y^2+z^2, [x,y,z]), [2/3, 1/3, 2/3]), x=1, y=2, z=2)",
+    "exact": "16/3"
+  },
+  {
+    "id": "double_integral_rectangle_product",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, iterated integrals",
+    "reason": "Integrating x*y over y from 0 to 2 gives 2*x; integrating that over x from 0 to 1 gives 1.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "integrate(integrate(x*y, y, 0, 2), x, 0, 1)",
+    "exact": "1"
+  },
+  {
+    "id": "double_integral_rectangle_sum",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, iterated integrals",
+    "reason": "Integrating x^2+y over y from 0 to 1 gives x^2+1/2; integrating over x from 0 to 2 gives 8/3+1=11/3.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "integrate(integrate(x^2+y, y, 0, 1), x, 0, 2)",
+    "exact": "11/3"
+  },
+  {
+    "id": "double_integral_fubini_order_difference",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, changing the order of integration",
+    "reason": "x^2*y is continuous on the rectangle, so both iterated orders give the same value and their difference is zero.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "integrate(integrate(x^2*y, y, 0, 2), x, 0, 1) - integrate(integrate(x^2*y, x, 0, 1), y, 0, 2)",
+    "exact": "0"
+  },
+  {
+    "id": "double_integral_triangle_linear",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, Type I regions",
+    "reason": "Over the triangle 0<=y<=x, 0<=x<=2, the inner integral of x+y is 3*x^2/2. Integrating over x gives 4.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "integrate(integrate(x+y, y, 0, x), x, 0, 2)",
+    "exact": "4"
+  },
+  {
+    "id": "double_integral_triangle_area",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, area of a plane region",
+    "reason": "The region 0<=x<=3, 0<=y<=3-x is a right triangle with legs 3 and 3, so the integral of 1 is its area 9/2.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "integrate(integrate(1, y, 0, 3-x), x, 0, 3)",
+    "exact": "9/2"
+  },
+  {
+    "id": "double_integral_separable_exponential_cosine",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, iterated integrals",
+    "reason": "The integrand separates: the x-integral of exp(x) from 0 to 1 is e-1 and the y-integral of cos(y) from 0 to pi/2 is 1, giving e-1, rounded to 15 decimals so 1e-14 covers rounding.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "numeric(integrate(integrate(exp(x)*cos(y), y, 0, pi/2), x, 0, 1), digits: 16)",
+    "approx": 1.718281828459045,
+    "atol": 1e-14
+  },
+  {
+    "id": "double_integral_average_value_rectangle",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, average value",
+    "reason": "The integral of x+y over the 2-by-2 square is 8 and the area is 4, so the average value is 2.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "integrate(integrate(x+y, y, 0, 2), x, 0, 2)/4",
+    "exact": "2"
+  },
+  {
+    "id": "triple_integral_box_product",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 5.4, Theorem 5.9 (Fubini)",
+    "reason": "The integrand separates over the box: the x, y, z integrals are 1/2, 2, and 9/2, whose product is 9/2.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "integrate(integrate(integrate(x*y*z, z, 0, 3), y, 0, 2), x, 0, 1)",
+    "exact": "9/2"
+  },
+  {
+    "id": "triple_integral_unit_cube_sum",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 5.4, iterated triple integrals",
+    "reason": "By symmetry each of x, y, z integrates to 1/2 over the unit cube, so x+y+z integrates to 3/2.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "integrate(integrate(integrate(x+y+z, z, 0, 1), y, 0, 1), x, 0, 1)",
+    "exact": "3/2"
+  },
+  {
+    "id": "triple_integral_tetrahedron_volume",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals",
+    "reference": "OpenStax Calculus Volume 3, Section 5.4, triple integrals over general regions",
+    "reason": "The region x,y,z>=0 with x+y+z<=1 is a tetrahedron with unit legs, so the integral of 1 is its volume 1/6.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "integrate(integrate(integrate(1, z, 0, 1-x-y), y, 0, 1-x), x, 0, 1)",
+    "exact": "1/6"
+  },
+  {
+    "id": "hessian_determinant_local_minimum_form",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+    "reference": "OpenStax Calculus Volume 3, Section 4.7, second derivative test",
+    "reason": "For f=x^2+3*y^2+x*y the Hessian is [[2,1],[1,6]], so D=f_xx*f_yy-f_xy^2=12-1=11, positive with f_xx>0 as at a local minimum.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "hessian(x^2+3*y^2+x*y, [x,y])[1,1]*hessian(x^2+3*y^2+x*y, [x,y])[2,2] - hessian(x^2+3*y^2+x*y, [x,y])[1,2]^2",
+    "exact": "11"
+  },
+  {
+    "id": "hessian_determinant_saddle_form",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+    "reference": "OpenStax Calculus Volume 3, Section 4.7, second derivative test",
+    "reason": "For f=x^2-y^2+3*x*y the Hessian is [[2,3],[3,-2]], so D=-4-9=-13, negative as at a saddle point.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "hessian(x^2-y^2+3*x*y, [x,y])[1,1]*hessian(x^2-y^2+3*x*y, [x,y])[2,2] - hessian(x^2-y^2+3*x*y, [x,y])[1,2]^2",
+    "exact": "-13"
+  },
+  {
+    "id": "hessian_determinant_at_critical_point",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+    "reference": "OpenStax Calculus Volume 3, Section 4.7, second derivative test",
+    "reason": "For f=x^3+y^3-3*x*y at (1,1), f_xx=6, f_yy=6, and f_xy=-3, so D=36-9=27.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(hessian(x^3+y^3-3*x*y, [x,y])[1,1]*hessian(x^3+y^3-3*x*y, [x,y])[2,2] - hessian(x^3+y^3-3*x*y, [x,y])[1,2]^2, x=1, y=1)",
+    "exact": "27"
+  },
+  {
+    "id": "chain_rule_one_parameter_value",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule",
+    "reference": "OpenStax Calculus Volume 3, Section 4.5, Theorem 4.8 (equation 4.29)",
+    "reason": "With z=x^2*y, x=t^2, y=2*t at t=1: z_x=4, dx/dt=2, z_y=1, dy/dt=2, so dz/dt=4*2+1*2=10.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(x^2*y, x), x=1, y=2)*2 + subst(diff(x^2*y, y), x=1, y=2)*2",
+    "exact": "10"
+  },
+  {
+    "id": "chain_rule_two_parameters_partial_u",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule",
+    "reference": "OpenStax Calculus Volume 3, Section 4.5, chain rule for two independent variables",
+    "reason": "With z=x*y, x=u+v, y=u-v at u=3, v=1 (so x=4, y=2): dz/du=z_x*1+z_y*1=2+4=6.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(x*y, x), x=4, y=2)*1 + subst(diff(x*y, y), x=4, y=2)*1",
+    "exact": "6"
+  },
+  {
+    "id": "tangent_plane_value_near_point",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations",
+    "reference": "OpenStax Calculus Volume 3, Section 4.4, equation 4.24",
+    "reason": "For f=x^2+y^2 at (1,2), f=5 and the partials are 2 and 4. The tangent plane at (11/10,19/10) is 5+2/10-4/10=24/5.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "5 + subst(diff(x^2+y^2, x), x=1, y=2)*(1/10) + subst(diff(x^2+y^2, y), x=1, y=2)*(-1/10)",
+    "exact": "24/5"
+  }
+]
