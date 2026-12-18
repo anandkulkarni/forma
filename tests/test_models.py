@@ -79,6 +79,71 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(show(p["objectives"]), "{cost: 42, emissions: 43}")
         self.assertEqual(s.submit("solve(Supply(11),policy:pareto(limit:2)).coverage"), "partial")
 
+    def test_pareto_discovers_interior_and_unsupported_points(self):
+        # Bi-objective LP with three extreme Pareto vertices: (0, 4), (4/3, 4/3), (4, 0).
+        lp = """
+        model Corner() {
+            decision x
+            decision y
+            constraint nonneg: x >= 0 and y >= 0
+            constraint c1: x + 2*y >= 4
+            constraint c2: 2*x + y >= 4
+            minimize a: x
+            minimize b: y
+        }
+        """
+        r = Session().submit(lp + "solve(Corner(), policy: pareto(limit: 10))")
+        self.assertEqual(r["coverage"], "partial")
+        self.assertEqual(r["nondominance"], "solver_report")
+        pts = {(p["objectives"]["a"].term, p["objectives"]["b"].term) for p in r["points"]}
+        self.assertEqual(len(pts), 3)
+        self.assertIn((0, 4), pts)
+        self.assertIn((4, 0), pts)
+        self.assertTrue(any(a * 3 == 4 and b * 3 == 4 for a, b in pts))
+        # Cap respects limit: 2.
+        capped = Session().submit(lp + "solve(Corner(), policy: pareto(limit: 2))")
+        self.assertEqual(len(capped["points"]), 2)
+
+        # Discrete MILP with an unsupported interior Pareto point (6, 6) above the chord (0,10)-(10,0).
+        milp = """
+        model Pick() {
+            decision x: Binary
+            decision y: Binary
+            decision z: Binary
+            constraint one: x + y + z = 1
+            minimize cost: 6*y + 10*z
+            minimize risk: 10*x + 6*y
+        }
+        """
+        m_res = Session().submit(milp + "solve(Pick(), policy: pareto(limit: 10))")
+        m_pts = {(p["objectives"]["cost"].term, p["objectives"]["risk"].term) for p in m_res["points"]}
+        self.assertEqual(m_pts, {(0, 10), (6, 6), (10, 0)})
+        self.assertEqual(m_res["nondominance"], "solver_report")
+
+        # Three-objective LP with an interior vertex (1, 1, 1) plus extremes.
+        tri = """
+        model Tri() {
+            decision x
+            decision y
+            decision z
+            constraint box: x >= 0 and y >= 0 and z >= 0
+            constraint c1: x + y + z >= 3
+            constraint c2: x + y >= 2
+            constraint c3: y + z >= 2
+            constraint c4: x + z >= 2
+            minimize f1: x
+            minimize f2: y
+            minimize f3: z
+        }
+        """
+        t_res = Session().submit(tri + "solve(Tri(), policy: pareto(limit: 10))")
+        t_pts = {
+            (p["objectives"]["f1"].term, p["objectives"]["f2"].term, p["objectives"]["f3"].term)
+            for p in t_res["points"]
+        }
+        self.assertIn((1, 1, 1), t_pts)
+        self.assertGreaterEqual(len(t_pts), 4)
+
     def test_continuous_and_integer(self):
         for suffix, profit in [("", "49/3"), (":Int", "16")]:
             model = WORKSHOP.replace("decision a", "decision a" + suffix).replace(

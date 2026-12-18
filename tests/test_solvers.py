@@ -50,3 +50,148 @@ class SolverTests(unittest.TestCase):
         self.assertTrue(all(v.approximate for v in r["point"]["q"]))
         self.assertAlmostEqual(float(r["objectives"]["cost"].term), 37.5)
         self.assertEqual(r["trace"]["boundDirection"], "lower")
+
+    @unittest.skipUnless(find_spec("scipy"), "requires the solvers extra")
+    def test_highs_multiobjective_policies(self):
+        ext = SUPPLY.replace("}", "minimize emissions: sum(i in lines,[1,3,5][i]*q[i])\n}")
+        s = Session()
+        s.submit(ext)
+        # Lexicographic policy via HiGHS matches exact Supply(11) tie-break: [3, 0, 8].
+        lex = s.submit('solve(Supply(11), policy: lex("cost", "emissions"), method: "highs")')
+        self.assertEqual(lex["termination"], "completed")
+        self.assertEqual(lex["status"], "optimal")
+        self.assertEqual(lex["trace"]["backend"], "scipy")
+        self.assertEqual(lex["trace"]["policy"], "lex")
+        self.assertAlmostEqual(float(lex["objectives"]["cost"].term), 42.0, places=6)
+        self.assertAlmostEqual(float(lex["objectives"]["emissions"].term), 43.0, places=6)
+        qs = [float(v.term) for v in lex["point"]["q"]]
+        self.assertAlmostEqual(qs[0], 3.0, places=6)
+        self.assertAlmostEqual(qs[1], 0.0, places=6)
+        self.assertAlmostEqual(qs[2], 8.0, places=6)
+        self.assertEqual(len(lex["trace"]["priorities"]), 2)
+        self.assertEqual(lex["trace"]["priorities"][0]["objective"], "cost")
+        self.assertEqual(lex["trace"]["priorities"][1]["objective"], "emissions")
+        self.assertEqual(lex["trace"]["priorities"][0]["degradationAllowance"].term, 0)
+        self.assertFalse(lex["trace"]["conditional"])
+
+        # Weighted policy via HiGHS matches exact solver on original named objectives.
+        exact_w = s.submit("solve(Supply(11), policy: weighted(cost: 1, emissions: 1/10))")
+        highs_w = s.submit(
+            'solve(Supply(11), policy: weighted(cost: 1, emissions: 1/10), method: "highs")'
+        )
+        self.assertEqual(highs_w["status"], "optimal")
+        self.assertEqual(highs_w["trace"]["policy"], "weighted")
+        self.assertAlmostEqual(
+            float(highs_w["objectives"]["cost"].term)
+            + 0.1 * float(highs_w["objectives"]["emissions"].term),
+            float(exact_w["objectives"]["cost"].term)
+            + 0.1 * float(exact_w["objectives"]["emissions"].term),
+            places=6,
+        )
+        self.assertIsNotNone(highs_w["bound"])
+        self.assertAlmostEqual(float(highs_w["gap"].term), 0.0, places=6)
+
+        # Pareto policy via HiGHS on both a 3-vertex LP and an unsupported discrete MILP.
+        lp = """
+        model Corner() {
+            decision x
+            decision y
+            constraint nonneg: x >= 0 and y >= 0
+            constraint c1: x + 2*y >= 4
+            constraint c2: 2*x + y >= 4
+            minimize a: x
+            minimize b: y
+        }
+        """
+        par_lp = Session().submit(lp + 'solve(Corner(), policy: pareto(limit: 10), method: "highs")')
+        self.assertEqual(par_lp["termination"], "completed")
+        self.assertEqual(par_lp["coverage"], "partial")
+        self.assertEqual(par_lp["nondominance"], "among_returned")
+        self.assertEqual(par_lp["trace"]["backend"], "scipy")
+        self.assertEqual(len(par_lp["points"]), 3)
+        self.assertTrue(
+            any(
+                math.isclose(float(p["objectives"]["a"].term), 4 / 3, rel_tol=1e-6)
+                and math.isclose(float(p["objectives"]["b"].term), 4 / 3, rel_tol=1e-6)
+                for p in par_lp["points"]
+            )
+        )
+
+        milp = """
+        model Pick() {
+            decision x: Binary
+            decision y: Binary
+            decision z: Binary
+            constraint one: x + y + z = 1
+            minimize cost: 6*y + 10*z
+            minimize risk: 10*x + 6*y
+        }
+        """
+        par_milp = Session().submit(
+            milp + 'solve(Pick(), policy: pareto(limit: 10), backend: "scipy")'
+        )
+        m_pts = {
+            (round(float(p["objectives"]["cost"].term)), round(float(p["objectives"]["risk"].term)))
+            for p in par_milp["points"]
+        }
+        self.assertEqual(m_pts, {(0, 10), (6, 6), (10, 0)})
+
+        # Exact mode still forbids HiGHS even with policies.
+        with self.assertRaisesRegex(FormaError, "E_MODE"):
+            s.submit('exact(solve(Supply(11), policy: lex("cost", "emissions"), method: "highs"))')
+        with self.assertRaisesRegex(FormaError, "E_MODE"):
+            s.submit('exact(solve(Supply(11), policy: pareto(limit: 4), method: "highs"))')
+
+        # Mixed-direction lex preserves original signs and bound directions.
+        mixed = """
+        model Mix() {
+            decision x
+            decision y
+            constraint c: x >= 0 and y >= 0 and x + y <= 4 and x <= 3
+            maximize gain: x + y
+            minimize risk: x
+        }
+        """
+        mix_r = Session().submit(mixed + 'solve(Mix(), policy: lex("gain", "risk"), method: "highs")')
+        self.assertEqual(mix_r["status"], "optimal")
+        self.assertAlmostEqual(float(mix_r["objectives"]["gain"].term), 4.0, places=6)
+        self.assertAlmostEqual(float(mix_r["objectives"]["risk"].term), 0.0, places=6)
+        self.assertEqual(mix_r["trace"]["priorities"][0]["boundDirection"], "upper")
+        self.assertEqual(mix_r["trace"]["priorities"][1]["boundDirection"], "lower")
+
+    @unittest.skipUnless(find_spec("scipy"), "requires the solvers extra")
+    def test_lex_never_relaxes_an_integer_optimum_at_large_scale(self):
+        # Forma specification §10, lexicographic preservation. The first
+        # objective fixes the unique optimum at the lower endpoint.
+        r = Session().submit(
+            "model M(){decision x:Int; constraint c:1000000000000<=x<=1000000000020;"
+            'minimize a:x; maximize b:x}; solve(M(),method:"highs",policy:lex("a","b"))'
+        )
+        self.assertEqual(r["status"], "optimal")
+        self.assertEqual(r["point"]["x"].term, 10**12)
+        self.assertEqual(r["objectives"]["b"].term, 10**12)
+
+    def test_pareto_limit_retains_the_incumbent_and_partial_coverage(self):
+        # §§10–11. Two exact priorities use two searches. Additional
+        # directions must respect the original budget.
+        model = "model M(){decision x; constraint c:0<=x<=2; maximize a:x; minimize b:x};"
+        for steps in (1, 2):
+            with self.subTest(steps=steps):
+                r = Session().submit(model + f"solve(M(),policy:pareto(),steps:{steps})")
+                self.assertEqual(r["termination"], "limit")
+                self.assertEqual(r["coverage"], "partial")
+                self.assertEqual(r["trace"]["steps"], steps)
+                self.assertEqual(len(r["points"]), 1)
+                self.assertEqual(r["points"][0]["point"]["x"].term, 2)
+
+    def test_mixed_directions_preserve_bounds_and_original_values(self):
+        # §§10–11. The weighted objective is -2*(x+1)+x, minimized at 2.
+        s = Session()
+        s.submit("model M(){decision x; constraint c:0<=x<=2; maximize a:x+1; minimize b:x}")
+        r = s.submit("solve(M(),policy:weighted(a:2,b:1))")
+        self.assertEqual(r["bound"].term, -4)
+        self.assertEqual(r["objectives"]["a"].term, 3)
+        self.assertEqual(r["gap"].term, 0)
+        p, q = s.submit('solve(M(),policy:lex("a","b"))')["trace"]["priorities"]
+        self.assertEqual((p["boundDirection"], p["bound"].term), ("upper", 3))
+        self.assertEqual((q["boundDirection"], q["bound"].term), ("lower", 2))
