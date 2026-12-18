@@ -1,0 +1,186 @@
+[
+  {
+    "exact": "1",
+    "expr": "limit(abs(x-3)/(x-3), x, 3, side: \"right\")",
+    "id": "abs_quotient_right_limit",
+    "reason": "For x greater than 3, abs(x-3) equals x-3, so the quotient is identically 1 on the right side.",
+    "reference": "OpenStax Calculus Volume 1, Section 2.2, one-sided limits, equation 2.7",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function"
+  },
+  {
+    "exact": "-1",
+    "expr": "limit(abs(x-3)/(x-3), x, 3, side: \"left\")",
+    "id": "abs_quotient_left_limit",
+    "reason": "For x less than 3, abs(x-3) equals 3-x, so the quotient is identically -1 on the left side.",
+    "reference": "OpenStax Calculus Volume 1, Section 2.2, one-sided limits, equation 2.6",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function"
+  },
+  {
+    "exact": "12",
+    "expr": "limit((x^3-8)/(x-2), x, 2)",
+    "id": "removable_cubic_limit",
+    "reason": "Factor x^3-8 as (x-2)(x^2+2*x+4). Away from x=2 the quotient is x^2+2*x+4, which approaches 4+4+4=12.",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, limit laws",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+  },
+  {
+    "exact": "1/4",
+    "expr": "limit((sqrt(x)-2)/(x-4), x, 4)",
+    "id": "sqrt_difference_quotient_limit",
+    "reason": "Rationalizing gives (sqrt(x)-2)/(x-4) = 1/(sqrt(x)+2) for x near 4 with x not equal to 4, and this approaches 1/4.",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, limit laws",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+  },
+  {
+    "exact": "1",
+    "expr": "limit(tan(x)/x, x, 0)",
+    "id": "tangent_over_angle_limit",
+    "reason": "Write tan(x)/x as (sin(x)/x)*(1/cos(x)). The first factor approaches 1 and the second approaches 1, so the product approaches 1.",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, squeeze theorem and trigonometric limits",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+  },
+  {
+    "exact": "1",
+    "expr": "limit(log(1+x)/x, x, 0)",
+    "id": "log_difference_quotient_limit",
+    "reason": "This quotient is the difference quotient for log at 1. The derivative of log there is 1/1=1.",
+    "reference": "NIST DLMF 4.7.1",
+    "setup": "symbol x: Real",
+    "source": "https://dlmf.nist.gov/4.7.E1"
+  },
+  {
+    "exact": "2",
+    "expr": "limit((exp(2*x)-1)/x, x, 0)",
+    "id": "scaled_exponential_difference_quotient",
+    "reason": "This is the difference quotient at 0 for exp(2*x), whose derivative is 2*exp(2*x) and therefore equals 2 at 0.",
+    "reference": "NIST DLMF 4.7.8",
+    "setup": "symbol x: Real",
+    "source": "https://dlmf.nist.gov/4.7.E8"
+  },
+  {
+    "exact": "0",
+    "expr": "limit(exp(-1/x), x, 0, side: \"right\")",
+    "id": "flat_exponential_right_limit",
+    "reason": "As x approaches 0 from the right, -1/x decreases without bound, and the exponential of a quantity decreasing without bound approaches 0.",
+    "reference": "NIST DLMF 4.2, exponential function properties",
+    "setup": "symbol x: Real",
+    "source": "https://dlmf.nist.gov/4.2"
+  },
+  {
+    "exact": "0",
+    "expr": "limit(x^2*sin(1/x), x, 0)",
+    "id": "squeeze_oscillation_limit",
+    "reason": "Since -1 <= sin(1/x) <= 1, the expression lies between -x^2 and x^2 near 0. Both bounds approach 0, so the squeeze theorem gives 0.",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, squeeze theorem",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws"
+  },
+  {
+    "exact": "1/6",
+    "expr": "limit((sqrt(9+h)-3)/h, h, 0)",
+    "id": "derivative_definition_sqrt_at_nine",
+    "reason": "The quotient is the limit definition of the derivative of sqrt at 9. The power rule gives 1/(2*sqrt(9))=1/6.",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, power rule",
+    "setup": "symbol h: Real",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+  },
+  {
+    "approx": 2.223244275483933,
+    "atol": 1e-14,
+    "expr": "numeric(subst(diff(x^2*sin(x), x), x = 1), digits: 16)",
+    "id": "product_rule_polynomial_sine_at_one",
+    "reason": "The product rule gives 2*x*sin(x)+x^2*cos(x). At x=1 this is 2*sin(1)+cos(1), rounded to 15 decimals, so 1e-14 covers rounding.",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, Theorem 3.5 (product rule)",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+  },
+  {
+    "exact": "3/5",
+    "expr": "subst(diff((x^2+1)/(x+3), x), x = 2)",
+    "id": "quotient_rule_at_two",
+    "reason": "The quotient rule gives (2*x*(x+3)-(x^2+1))/(x+3)^2. At x=2 the numerator is 20-5=15 and the denominator is 25, giving 3/5.",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, Theorem 3.6 (quotient rule)",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+  },
+  {
+    "approx": 1.620906917604419,
+    "atol": 1e-14,
+    "expr": "numeric(subst(diff(sin(x^3), x), x = 1), digits: 16)",
+    "id": "chain_rule_sine_cubic_at_one",
+    "reason": "The chain rule gives cos(x^3)*3*x^2. At x=1 this is 3*cos(1), rounded to 15 decimals, so 1e-14 covers rounding.",
+    "reference": "OpenStax Calculus Volume 1, Section 3.6, chain rule",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+  },
+  {
+    "exact": "3/4",
+    "expr": "subst(diff(sqrt(x^2+7), x), x = 3)",
+    "id": "chain_rule_sqrt_quadratic_at_three",
+    "reason": "The chain rule gives x/sqrt(x^2+7). At x=3 this is 3/sqrt(16)=3/4.",
+    "reference": "OpenStax Calculus Volume 1, Section 3.6, chain rule with the power rule",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+  },
+  {
+    "approx": 1.154700538379252,
+    "atol": 1e-14,
+    "expr": "numeric(subst(diff(asin(x), x), x = 1/2), digits: 16)",
+    "id": "arcsin_derivative_at_half",
+    "reason": "The derivative of arcsin is 1/sqrt(1-x^2). At x=1/2 this is 2/sqrt(3), rounded to 15 decimals, so 1e-14 covers rounding.",
+    "reference": "NIST DLMF 4.24.7",
+    "setup": "symbol x: Real",
+    "source": "https://dlmf.nist.gov/4.24.E2"
+  },
+  {
+    "approx": -1.154700538379252,
+    "atol": 1e-14,
+    "expr": "numeric(subst(diff(acos(x), x), x = 1/2), digits: 16)",
+    "id": "arccos_derivative_at_half",
+    "reason": "The derivative of arccos is -1/sqrt(1-x^2). At x=1/2 this is -2/sqrt(3), rounded to 15 decimals, so 1e-14 covers rounding.",
+    "reference": "NIST DLMF 4.24.8",
+    "setup": "symbol x: Real",
+    "source": "https://dlmf.nist.gov/4.24.E2"
+  },
+  {
+    "exact": "1/5",
+    "expr": "subst(diff(atan(x), x), x = 2)",
+    "id": "arctan_derivative_at_two",
+    "reason": "The derivative of arctan is 1/(1+x^2). At x=2 this is 1/5.",
+    "reference": "NIST DLMF 4.24.9",
+    "setup": "symbol x: Real",
+    "source": "https://dlmf.nist.gov/4.24.E2"
+  },
+  {
+    "exact": "1",
+    "expr": "subst(diff(tanh(x), x), x = 0)",
+    "id": "tanh_derivative_at_zero",
+    "reason": "The derivative of tanh is sech^2, and sech(0)=1, so the derivative at 0 is 1.",
+    "reference": "NIST DLMF 4.34.3",
+    "setup": "symbol x: Real",
+    "source": "https://dlmf.nist.gov/4.34"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(diff(sinh(x), x, 2) - sinh(x))",
+    "id": "sinh_second_derivative_identity",
+    "reason": "Differentiating sinh gives cosh, and differentiating cosh gives sinh again, so the second derivative minus sinh simplifies to zero.",
+    "reference": "NIST DLMF 4.34.1 and 4.34.2",
+    "setup": "symbol x: Real",
+    "source": "https://dlmf.nist.gov/4.34"
+  },
+  {
+    "exact": "240",
+    "expr": "subst(diff(x^5-3*x^2, x, 4), x = 2)",
+    "id": "fourth_derivative_polynomial_at_two",
+    "reason": "Repeated use of the power rule turns x^5 into 5*4*3*2*x=120*x after four derivatives, while -3*x^2 vanishes. At x=2 the value is 240.",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, power rule",
+    "setup": "symbol x: Real",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+  }
+]
