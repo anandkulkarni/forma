@@ -50,12 +50,13 @@ def _piecewise_kinks(expr, result, x, order):
                             candidates.add(pt)
     guards = []
     checks = [expr.diff(x, k) for k in range(order)] + [result]
+    eps = sp.Dummy("eps", positive=True)
     for pt in sorted(candidates, key=sp.default_sort_key):
         kink = False
         for fn in checks:
             try:
-                left = sp.limit(fn, x, pt, dir="-")
-                right = sp.limit(fn, x, pt, dir="+")
+                left = sp.limit(fn.subs(x, pt - eps), eps, 0, dir="+")
+                right = sp.limit(fn.subs(x, pt + eps), eps, 0, dir="+")
             except (NotImplementedError, ValueError, TypeError):
                 kink = True
                 break
