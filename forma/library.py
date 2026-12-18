@@ -33,7 +33,8 @@ register(
     "typeOf check info exact conditions simplify expand factor transpose adjoint verify display"
 )
 register("numeric", 1, 1, "digits")
-register("map compose sum mean product dot linearSolve interval grad jacobian hessian root", 2, 2)
+register("map compose sum mean product dot linearSolve interval grad jacobian hessian", 2, 2)
+register("root", 2, 2, "method backend atol rtol steps")
 register("near", 2, 2, "atol rtol")
 register("range", 2, 2, "step")
 register("reshape", 2, None)
