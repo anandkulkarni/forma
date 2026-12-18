@@ -139,7 +139,9 @@ curve := plot([sin(x), cos(x)], x in interval(0, 2*pi))
 save(curve + labels(title: "Two waves"), "waves.svg")
 ```
 
-There is no GUI dependency. The optional renderer handles formula plots, parametric paths, heatmaps, contours, surfaces and layered table plots. Use `line()`, `points()`, `facet("run")`, `labels(...)` and `scale(y: "log")`. Sampling splits paths at known domain exclusions. Some discontinuities or symbolic domains cannot be isolated. A chart has no proof status.
+The optional renderer works without a GUI. Formula plots and parametric paths accept a constant color such as `color: "crimson"`. For a single table column, use `plot(readings, x: "temp") + histogram(bins: 20)`. Other table geometries include `line()`, `points()`, `bars()` and `band(...)`. Add `facet("run")`, `labels(...)`, `scale(y: "log")` or a theme such as `theme("minimal")`, `theme("classic")` or `theme("paper")`.
+
+Heatmaps, contours and surfaces mask excluded samples and count them in `gaps`. Curves split at known exclusions and intervals where adaptive refinement runs out of steps. A finite grid can miss features between samples. Some periodic discontinuities or symbolic domains cannot be isolated. A chart has no proof status.
 
 ## Verification
 

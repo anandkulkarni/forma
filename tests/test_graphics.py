@@ -45,3 +45,94 @@ class GraphicsTests(unittest.TestCase):
                 path = Path(folder, "chart." + ext)
                 s.submit(f'save(chart,"{path.as_posix()}")')
                 self.assertTrue(path.read_bytes().startswith(signature))
+
+    def test_refinement_gap_disclosure(self):
+        # High-frequency oscillation exhausts adaptive refinement budget and reports gaps > 0.
+        s = Session()
+        fig = s.submit("symbol x: Real; plot(sin(5000*x), x in interval(0, 1))")
+        x, domain = fig.domains[0]
+        paths, gaps = segments(fig.data, x.term, domain, None)
+        self.assertGreater(gaps, 0)
+        self.assertEqual(len(paths), gaps + 1)
+
+    def test_histogram_bins(self):
+        with self.assertRaisesRegex(FormaError, "E_TYPE"):
+            Session().submit("histogram(bins:3/2)")
+        with self.assertRaisesRegex(FormaError, "E_ARG"):
+            Session().submit("histogram(bins:0)")
+
+    @unittest.skipUnless(find_spec("matplotlib"), "requires the plots extra")
+    def test_field_guards_keep_small_nonzero_values(self):
+        with TemporaryDirectory() as folder:
+            out = []
+            s = Session(output_dir=folder, output=out.append)
+            s.submit("symbol x: Real, y: Real")
+            for formula, gaps in (
+                ("(x/10^16)/(x/10^16)", 0),
+                ("(x-1/3)/(x-1/3)", 101),
+            ):
+                with self.subTest(formula=formula):
+                    s.submit(
+                        f"display(heatmap({formula}, x in interval(1/5,1), y in interval(0,1)))"
+                    )
+                    self.assertTrue(out[-1].endswith(f"gaps {gaps}"))
+            s.submit("display(surface(1/(x-y), x in interval(0,1), y in interval(0,1)))")
+            self.assertTrue(out[-1].endswith("gaps 101"))
+
+    @unittest.skipUnless(find_spec("matplotlib"), "requires the plots extra")
+    def test_single_var_histogram_guarded_fields_and_themes(self):
+        with TemporaryDirectory() as folder:
+            out = []
+            s = Session(output_dir=folder, output=out.append)
+            # Single-variable table histogram without y mapping.
+            s.submit(
+                'tbl := table(v: [1, 2, 2, 3, 3, 3, 4], g: ["A", "A", "B", "A", "B", "B", "A"]); '
+                'h := plot(tbl, x: "v", color: col("g")) + histogram(bins: 4) + theme("minimal"); '
+                "display(h)"
+            )
+            self.assertTrue(any("v / count" in line for line in out))
+            # Missing y with non-histogram geometry raises E_ARG at render time.
+            with self.assertRaisesRegex(FormaError, "E_ARG"):
+                s.submit('display(plot(tbl, x: "v") + points())')
+
+            # Guarded 2D field plots mask excluded regions and disclose omitted samples in gaps.
+            out.clear()
+            s.submit(
+                "symbol x: Real, y: Real; "
+                "f := heatmap(sqrt(1 - x^2 - y^2), x in interval(-1, 1), y in interval(-1, 1)); "
+                "display(f)"
+            )
+            self.assertEqual(len(out), 1)
+            self.assertNotIn("gaps 0", out[0])
+
+            # The origin is the only pole in this square.
+            out.clear()
+            s.submit(
+                "c := contour(1/(x^2 + y^2), x in interval(-1, 1), y in interval(-1, 1)) "
+                '+ theme("classic"); display(c)'
+            )
+            self.assertTrue(out[-1].endswith("gaps 1"))
+
+            # Constant color on formula plot; col(...) on formula plot rejected.
+            s.submit(
+                'save(plot(sin(x), x in interval(0, 1), color: "crimson"), "'
+                + Path(folder, "red.svg").as_posix()
+                + '")'
+            )
+            self.assertIn("#dc143c", Path(folder, "red.svg").read_text(encoding="utf8"))
+            s.submit(
+                'save(parametric([cos(x),sin(x)], x in interval(0,2*pi),color:"crimson"), "'
+                + Path(folder, "circle.svg").as_posix()
+                + '")'
+            )
+            self.assertIn("#dc143c", Path(folder, "circle.svg").read_text(encoding="utf8"))
+            with self.assertRaisesRegex(FormaError, "E_TYPE"):
+                s.submit('plot(sin(x), x in interval(0, 1), color: col("g"))')
+
+            # Completely invalid 2D field domain raises E_DOMAIN.
+            with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+                s.submit(
+                    'save(heatmap(log(-1 - x^2 - y^2), x in interval(0, 1), y in interval(0, 1)), "'
+                    + Path(folder, "empty.svg").as_posix()
+                    + '")'
+                )

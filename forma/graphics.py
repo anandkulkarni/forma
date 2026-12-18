@@ -9,6 +9,8 @@ import sympy as sp
 from .syntax import FormaError
 from .values import Scalar, fmt, integer, show, term
 
+THEMES = ("paper", "minimal", "classic")
+
 
 @dataclass(frozen=True)
 class Table:
@@ -50,8 +52,8 @@ class Figure:
             v not in ("linear", "log") for v in layer.options.values()
         ):
             raise FormaError(at, "E_UNSUPPORTED", "Available scales are linear and log.")
-        if layer.name == "theme" and layer.arg != "paper":
-            raise FormaError(at, "E_UNSUPPORTED", "Only the paper theme is available.")
+        if layer.name == "theme" and layer.arg not in THEMES:
+            raise FormaError(at, "E_UNSUPPORTED", f"Available themes are {', '.join(THEMES)}.")
         return replace(self, layers=(*self.layers, layer))
 
     def column(self, name, at):
@@ -64,17 +66,24 @@ def plot(engine, name, pos, kw, at, env):
     data = engine.eval(pos[0], env)
     opts = {k: engine.eval(v, env) for k, v in kw.items()}
     if isinstance(data, Table):
-        if name != "plot" or len(pos) != 1 or not {"x", "y"} <= opts.keys():
-            raise FormaError(at, "E_ARG", "A table plot needs x and y mappings.")
+        if name != "plot" or len(pos) != 1 or "x" not in opts:
+            raise FormaError(
+                at, "E_ARG", "A table plot needs x and y mappings (or x for histogram)."
+            )
         fig = Figure("table", data, (), opts)
-        for key in ("x", "y"):
-            fig.column(opts[key], at)
+        fig.column(opts["x"], at)
+        if "y" in opts:
+            fig.column(opts["y"], at)
         color = opts.get("color")
         if isinstance(color, Layer) and color.name == "col":
             fig.column(color.arg, at)
+        elif "color" in opts and not isinstance(color, str):
+            raise FormaError(at, "E_TYPE", "Use a color string or a column mapping.")
         return fig
-    if len(pos) < 2 or kw:
+    if len(pos) < 2 or (opts.keys() - {"color"}):
         raise FormaError(at, "E_ARG", "Supply a variable and interval for a formula plot.")
+    if "color" in opts and not isinstance(opts["color"], str):
+        raise FormaError(at, "E_TYPE", "Formula plot color must be a constant color string.")
     domains = tuple(engine.domain(p, env) for p in pos[1:])
     series = data if isinstance(data, tuple) else (data,)
     if name == "parametric" and len(series) != 2 or len(domains) == 2 and len(series) != 1:
@@ -85,6 +94,8 @@ def plot(engine, name, pos, kw, at, env):
 
 
 def graphic(engine, name, args, kw, at):
+    if name == "histogram" and integer(kw.get("bins", 10), at) < 1:
+        raise FormaError(at, "E_ARG", "A histogram needs a positive number of bins.")
     if name == "table":
         if (
             not kw
@@ -161,12 +172,17 @@ def segments(values, x, interval, at, parametric=False):
         elif (
             pa
             and pb
-            and depth < 6
             and any(abs((l + r) / 2 - m) > 0.001 * max(1, abs(m)) for l, r, m in zip(pa, pb, pm))
         ):
-            yield from interior(a, mid, pa, pm, depth + 1)
-            yield pm
-            yield from interior(mid, b, pm, pb, depth + 1)
+            # A vertical tangent at a valid endpoint (e.g. sqrt at 0)
+            # needs extra bisections only along the edge of the interval.
+            if depth < 6 or (depth < 12 and (a == low or b == high)):
+                yield from interior(a, mid, pa, pm, depth + 1)
+                yield pm
+                yield from interior(mid, b, pm, pb, depth + 1)
+            else:
+                # Let the path builder count the unresolved interval and break the line.
+                yield None
 
     for chunk in chunks:
         if chunk is sp.EmptySet:
@@ -203,6 +219,76 @@ def segments(values, x, interval, at, parametric=False):
     return paths, gaps
 
 
+def _guard_mask(guard, x_sym, y_sym, xs, ys, np, at):
+    """Evaluate a 2D scalar guard expression to a boolean numpy mask over (xs, ys)."""
+    if guard is sp.true:
+        return np.ones(xs.shape, dtype=bool)
+    if guard is sp.false:
+        return np.zeros(xs.shape, dtype=bool)
+    if isinstance(guard, sp.And):
+        mask = np.ones(xs.shape, dtype=bool)
+        for arg in guard.args:
+            mask &= _guard_mask(arg, x_sym, y_sym, xs, ys, np, at)
+        return mask
+    if isinstance(guard, sp.Or):
+        mask = np.zeros(xs.shape, dtype=bool)
+        for arg in guard.args:
+            mask |= _guard_mask(arg, x_sym, y_sym, xs, ys, np, at)
+        return mask
+    if isinstance(guard, sp.Not):
+        return ~_guard_mask(guard.args[0], x_sym, y_sym, xs, ys, np, at)
+    if isinstance(
+        guard,
+        (
+            sp.Equality,
+            sp.Unequality,
+            sp.GreaterThan,
+            sp.StrictGreaterThan,
+            sp.LessThan,
+            sp.StrictLessThan,
+        ),
+    ):
+        lhs_f = sp.lambdify((x_sym, y_sym), guard.lhs, "numpy", dummify=True)
+        rhs_f = sp.lambdify((x_sym, y_sym), guard.rhs, "numpy", dummify=True)
+        with np.errstate(all="ignore"):
+            left = np.broadcast_to(np.asarray(lhs_f(xs, ys)), xs.shape)
+            right = np.broadcast_to(np.asarray(rhs_f(xs, ys)), xs.shape)
+            finite = np.isfinite(left) & np.isfinite(right)
+            finite &= np.isreal(left) & np.isreal(right)
+            left, right = np.real(left), np.real(right)
+            if isinstance(guard, sp.Unequality):
+                return finite & (left != right)
+            if isinstance(guard, sp.Equality):
+                return finite & (left == right)
+            if isinstance(guard, sp.GreaterThan):
+                return finite & (left >= right)
+            if isinstance(guard, sp.StrictGreaterThan):
+                return finite & (left > right)
+            if isinstance(guard, sp.LessThan):
+                return finite & (left <= right)
+            if isinstance(guard, sp.StrictLessThan):
+                return finite & (left < right)
+    raise FormaError(at, "E_UNSUPPORTED", "Cannot evaluate 2D field guard condition.")
+
+
+def _field_axis(symbol, domain, guards, np):
+    """Include the origin and explicit one-variable exclusions even between grid points."""
+    lo, hi = float(domain.lo), float(domain.hi)
+    axis = np.linspace(lo, hi, 101)
+    extra = [0.0] if lo < 0 < hi else []
+    for guard in guards:
+        if isinstance(guard, sp.Unequality) and guard.free_symbols == {symbol}:
+            try:
+                holes = sp.solveset(
+                    guard.lhs - guard.rhs, symbol, sp.Interval(domain.lo, domain.hi)
+                )
+            except NotImplementedError:
+                continue
+            if isinstance(holes, sp.FiniteSet):
+                extra.extend(float(v) for v in holes)
+    return np.unique(np.append(axis, extra)) if extra else axis
+
+
 PALETTE = ("#006c73", "#b14a21", "#6843a3", "#194d93", "#a52b5f")
 
 
@@ -226,7 +312,8 @@ def draw(ax, x, y, geoms, label, color, at, fig=None, indices=None):
         elif layer.name == "bars":
             ax.bar(x, y, color=color, label=label)
         elif layer.name == "histogram":
-            ax.hist(y, bins=int(opts.get("bins", 10)), color=color, label=label)
+            values = x if y is None else y
+            ax.hist(values, bins=int(opts.get("bins", 10)), color=color, label=label, alpha=0.85)
         elif layer.name == "band":
             bands = [
                 [float(term(fig.column(opts[k], at)[i], at)) for i in indices]
@@ -236,12 +323,31 @@ def draw(ax, x, y, geoms, label, color, at, fig=None, indices=None):
         label = None
 
 
-def render(fig, path, size, at):
-    from matplotlib.figure import Figure as Canvas
-    from matplotlib.backends.backend_agg import FigureCanvasAgg
-    import matplotlib as mpl
+def _style_axes(ax, theme):
+    ax.set_axisbelow(True)
+    if theme == "minimal":
+        ax.grid(True, color="#e6ecef", linewidth=0.6)
+        ax.spines[["top", "right", "bottom", "left"]].set_visible(False)
+        ax.tick_params(colors="#334b59", length=0)
+    elif theme == "classic":
+        ax.grid(True, color="#cfd8dc", linewidth=0.6, linestyle="--")
+        for spine in ax.spines.values():
+            spine.set_visible(True)
+            spine.set_color("#263238")
+        ax.tick_params(colors="#263238")
+    else:
+        ax.grid(True, color="#dde6ea", linewidth=0.75)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.spines[["bottom", "left"]].set_color("#81949d")
+        ax.tick_params(colors="#334b59")
 
-    labels, scale, facet = {}, {}, None
+
+def render(fig, path, size, at):
+    import matplotlib as mpl
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure as Canvas
+
+    labels, scale, facet, theme = {}, {}, None, "paper"
     for layer in fig.layers:
         if layer.name == "labels":
             labels.update(layer.options)
@@ -249,6 +355,8 @@ def render(fig, path, size, at):
             scale.update(layer.options)
         if layer.name == "facet":
             facet = layer.arg
+        if layer.name == "theme":
+            theme = layer.arg
     groups = [None] if not facet else list(dict.fromkeys(fig.column(facet, at)))
     if not groups:
         raise FormaError(at, "E_DOMAIN", "There are no observations to facet.")
@@ -267,8 +375,13 @@ def render(fig, path, size, at):
             ax.set_title(f"{facet} = {show(group)}", loc="left", weight="bold")
         geoms = geometries(fig)
         if fig.kind == "table":
-            xlabel, ylabel = fig.options["x"], fig.options["y"]
-            xs, ys = fig.column(xlabel, at), fig.column(ylabel, at)
+            xlabel = fig.options["x"]
+            has_y = "y" in fig.options
+            if not has_y and (not geoms or any(g.name != "histogram" for g in geoms)):
+                raise FormaError(at, "E_ARG", "A table plot needs x and y mappings.")
+            ylabel = fig.options["y"] if has_y else "count"
+            xs = fig.column(xlabel, at)
+            ys = fig.column(ylabel, at) if has_y else None
             colors = fig.options.get("color")
             mapping = isinstance(colors, Layer)
             keys = fig.column(colors.arg, at) if mapping else [None] * len(xs)
@@ -280,14 +393,18 @@ def render(fig, path, size, at):
                 ]
                 if not ids:
                     continue
-                label = show(key) if mapping else ylabel
+                label = show(key) if mapping else (ylabel if has_y else xlabel)
                 series.append(label)
                 color = PALETTE[i % len(PALETTE)] if mapping or not colors else colors
-                coords = [
-                    [float(term(v[k], at)) if isinstance(v[k], Scalar) else v[k] for k in ids]
-                    for v in (xs, ys)
+                x_vals = [
+                    float(term(xs[k], at)) if isinstance(xs[k], Scalar) else xs[k] for k in ids
                 ]
-                draw(ax, *coords, geoms or [Layer("points", {})], label, color, at, fig, ids)
+                y_vals = (
+                    [float(term(ys[k], at)) if isinstance(ys[k], Scalar) else ys[k] for k in ids]
+                    if has_y
+                    else None
+                )
+                draw(ax, x_vals, y_vals, geoms or [Layer("points", {})], label, color, at, fig, ids)
             if mapping and colors.arg != facet:
                 ax.legend(frameon=False)
         elif len(fig.domains) == 2:
@@ -295,39 +412,68 @@ def render(fig, path, size, at):
 
             (x, ix), (y, iy) = fig.domains
             xlabel, ylabel = show(x), show(y)
-            if fig.data[0].guards or fig.data[0].term.free_symbols - {x.term, y.term}:
-                raise FormaError(at, "E_UNSUPPORTED", "Field plot needs a total, closed formula.")
-            xs, ys = np.meshgrid(*[np.linspace(float(d.lo), float(d.hi), 100) for d in (ix, iy)])
-            f = sp.lambdify((x.term, y.term), fig.data[0].term, "numpy", dummify=True)
-            z = np.broadcast_to(f(xs, ys), xs.shape)
+            datum = fig.data[0]
+            if datum.term.free_symbols - {x.term, y.term}:
+                raise FormaError(at, "E_ARG", "Supply values for the other plot parameters.")
+            for guard in datum.guards:
+                if guard.free_symbols - {x.term, y.term}:
+                    raise FormaError(at, "E_ARG", "Unresolved plot condition.")
+            xs, ys = np.meshgrid(
+                _field_axis(x.term, ix, datum.guards, np),
+                _field_axis(y.term, iy, datum.guards, np),
+            )
+            valid = np.ones(xs.shape, dtype=bool)
+            for guard in datum.guards:
+                valid &= _guard_mask(guard, x.term, y.term, xs, ys, np, at)
+            f = sp.lambdify((x.term, y.term), datum.term, "numpy", dummify=True)
+            with np.errstate(all="ignore"):
+                raw = np.broadcast_to(np.asarray(f(xs, ys)), xs.shape)
+                if np.iscomplexobj(raw):
+                    valid &= np.isreal(raw)
+                    z = np.real(raw).astype(float, copy=True)
+                else:
+                    z = raw.astype(float, copy=True)
+            valid &= np.isfinite(z)
+            omitted = int(z.size - np.count_nonzero(valid))
+            if omitted == z.size:
+                raise FormaError(at, "E_DOMAIN", "No valid samples in the plotted field.")
+            gaps += omitted
+            z = np.where(valid, z, np.nan)
             draw_field = {
                 "heatmap": ax.pcolormesh,
                 "contour": ax.contour,
                 "surface": getattr(ax, "plot_surface", None),
             }
-            field = draw_field[fig.kind](xs, ys, z, cmap="viridis")
+            payload = z if fig.kind == "surface" else np.ma.masked_invalid(z)
+            field = draw_field[fig.kind](xs, ys, payload, cmap="viridis")
             canvas.colorbar(field, ax=ax, shrink=0.8)
-            series.append(show(fig.data[0]))
+            series.append(show(datum))
         else:
             x, domain = fig.domains[0]
             param = fig.kind == "parametric"
             xlabel, ylabel = ("x", "y") if param else (show(x), "f(" + show(x) + ")")
+            fixed_color = fig.options.get("color")
+            any_paths = False
             for i, values in enumerate([fig.data] if param else [(v,) for v in fig.data]):
                 paths, omitted = segments(values, x.term, domain, at, param)
                 gaps += omitted
                 label = ", ".join(fmt(v.term) for v in values)
                 series.append(label)
+                color = fixed_color or PALETTE[i % len(PALETTE)]
                 for path_data in paths:
+                    if len(path_data) < 2 and all(g.name == "line" for g in geoms):
+                        continue
+                    any_paths = True
                     draw(
                         ax,
                         *zip(*path_data),
                         geoms or [Layer("line", {})],
                         label,
-                        PALETTE[i % len(PALETTE)],
+                        color,
                         at,
                     )
                     label = None
-            if paths:
+            if any_paths:
                 ax.legend(frameon=False)
         xlabel, ylabel = labels.get("x", xlabel), labels.get("y", ylabel)
         ax.set_xlabel(xlabel)
@@ -336,11 +482,7 @@ def render(fig, path, size, at):
             if kind == "log" and getattr(ax.dataLim, axis + "min") <= 0:
                 raise FormaError(at, "E_DOMAIN", "A logarithmic scale requires positive values.")
             getattr(ax, "set_" + axis + "scale")(kind)
-        ax.set_axisbelow(True)
-        ax.grid(True, color="#dde6ea", linewidth=0.75)
-        ax.spines[["top", "right"]].set_visible(False)
-        ax.spines[["bottom", "left"]].set_color("#81949d")
-        ax.tick_params(colors="#334b59")
+        _style_axes(ax, theme)
     summary = f"{xlabel} / {ylabel}, series {', '.join(series)}, gaps {gaps}"
     with mpl.rc_context({"svg.fonttype": "none", "svg.hashsalt": "forma", "text.usetex": False}):
         canvas.savefig(path, metadata={"Title": title or summary})
