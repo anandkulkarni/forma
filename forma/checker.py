@@ -33,6 +33,7 @@ class Judgment:
     effects: tuple = ()
     cell: int | None = None
     at: object = None
+    declared: Type = ANY
 
 
 def prelude():
@@ -161,6 +162,8 @@ class Checker:
         self.graph[id(n)] = Judgment(
             result, tuple(dict.fromkeys(self.guards[g:])), tuple(dict.fromkeys(self.effects[e:]))
         )
+        if n.tag in ("def", "proc", "model", "record", "theorem", "var"):
+            self.graph[id(n)].declared = s.names[n.value].type
         return result
 
     def isolated(self, fn, pure=True):
