@@ -91,3 +91,62 @@ class CalculusTests(unittest.TestCase):
         ]:
             self.assertTrue(s.env[k].approximate)
             self.assertAlmostEqual(float(s.env[k].term), v, delta=1e-12)
+
+    def test_root_brent_subbracketing_and_controls(self):
+        s = Session()
+        s.submit("symbol t: Real")
+        # Brent converges rapidly to cos(t) = t on [0, 1] with fewer iterations than bisection.
+        brent = s.submit('root(cos(t) = t, t in interval(0, 1), method: "brent")')
+        bis = s.submit('root(cos(t) = t, t in interval(0, 1), method: "bisection")')
+        self.assertAlmostEqual(float(brent.term), 0.739085133215161, places=13)
+        self.assertEqual(brent.trace["method"], "brent")
+        self.assertLess(brent.trace["iterations"], bis.trace["iterations"])
+
+        # Sub-bracket scanning finds roots when outer endpoints share the same sign.
+        r_same = s.submit('root(cos(4*t) = 0, t in interval(0, 2), method: "brent")')
+        self.assertTrue(r_same.approximate)
+        self.assertLess(abs(float(sp.cos(4 * r_same.term))), 1e-12)
+        r_even = s.submit('root(t^2 - 1/2 = 0, t in interval(-1, 1), method: "bisection")')
+        self.assertAlmostEqual(abs(float(r_even.term)), 2**-0.5, places=12)
+
+        # Custom tolerances and step limits are respected.
+        r_tol = s.submit(
+            'root(t + sin(t) = 1, t in interval(0, 1), method: "brent", atol: 1e-8, rtol: 1e-8)'
+        )
+        self.assertAlmostEqual(float(r_tol.term), 0.510973429, places=7)
+        limited = s.submit(
+            'root(cos(t) = t, t in interval(0, 1), method: "bisection", steps: 2)'
+        )
+        self.assertEqual(limited.trace["kind"], "unresolved")
+        self.assertEqual(limited.trace["reason"], "iteration limit")
+
+        # Continuity check still blocks poles under Brent.
+        pole = s.submit('root(1/t = 0, t in interval(-1, 1), method: "brent")')
+        self.assertEqual(pole.trace["kind"], "unresolved")
+
+        # Validation and exact-mode enforcement.
+        with self.assertRaisesRegex(FormaError, "E_MODE"):
+            s.submit('exact(root(cos(t) = t, t in interval(0, 1), method: "brent"))')
+        with self.assertRaisesRegex(FormaError, "E_ARG"):
+            s.submit('root(cos(t) = t, t in interval(0, 1), method: "brent", atol: -1)')
+        with self.assertRaisesRegex(FormaError, "E_ARG"):
+            s.submit('root(cos(t) = t, t in interval(0, 1), method: "brent", steps: 0)')
+        with self.assertRaisesRegex(FormaError, "E_UNSUPPORTED"):
+            s.submit('root(cos(t) = t, t in interval(0, 1), method: "secant")')
+
+    def test_piecewise_derivative_kink_guards(self):
+        # Kink at x = 0 in piecewise |x| adds guard x != 0.
+        self.s.submit("kink := diff(if x >= 0 then x else -x, x)")
+        self.assertEqual(self.s.submit("subst(kink, x = 2)").term, 1)
+        self.assertEqual(self.s.submit("subst(kink, x = -2)").term, -1)
+        with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+            self.s.submit("subst(kink, x = 0)")
+
+        # Smooth C^1 splice x^2 / -x^2 has no first-derivative kink at 0,
+        # but its second derivative jumps (-2 vs 2) so diff(..., x, 2) guards x != 0.
+        self.s.submit("smooth := if x >= 0 then x^2 else -x^2")
+        self.s.submit("d1 := diff(smooth, x); d2 := diff(smooth, x, 2)")
+        self.assertEqual(self.s.submit("subst(d1, x = 0)").term, 0)
+        self.assertEqual(self.s.submit("subst(d2, x = 1)").term, 2)
+        with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+            self.s.submit("subst(d2, x = 0)")

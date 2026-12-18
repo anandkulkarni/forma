@@ -96,9 +96,9 @@ print(limit(sin(x)/x, x, 0))
 print(solve([x+y=5, x-y=1], [x,y]).values)
 ```
 
-`diff(expr, x, n)` uses symbolic differentiation. `integrate(expr, x)` displays an additive constant convention. Use four arguments for oriented definite integrals. Numerical quadrature requires a closed expression continuous on the entire interval. For an endpoint singularity with a continuous interior, a numerical request can instead evaluate a finite symbolic integral within the exact budget and round it. Detection of improper integrals and derivative singularities is incomplete. Check conditions around poles, kinks and branch cuts.
+`diff(expr, x, n)` uses symbolic differentiation and guards `abs` and `Piecewise` derivative kinks where one-sided limits disagree. `integrate(expr, x)` displays an additive constant convention. Use four arguments for oriented definite integrals. Numerical quadrature requires a closed expression continuous on the entire interval. For an endpoint singularity with a continuous interior, a numerical request can instead evaluate a finite symbolic integral within the exact budget and round it. Detection of improper integrals and general derivative singularities is incomplete. Check conditions around poles, kinks and branch cuts.
 
-`solve` targets all solutions and exposes `.coverage`. The system adapter handles linear equations. `root` seeks one scalar and can use bisection on a continuous bracket. An unresolved search cannot establish absence of roots.
+`solve` targets all solutions and exposes `.coverage`. The system adapter handles linear equations. `root` seeks one scalar and supports `method: "bisection"` and `"brent"` with `atol`, `rtol` and `steps` controls, plus continuous sub-bracket scanning when outer endpoints share a sign. An unresolved search cannot establish absence of roots.
 
 ```forma
 symbol t: Real

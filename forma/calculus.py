@@ -29,6 +29,44 @@ def trace(engine, expr, method, **extra):
     }
 
 
+def _piecewise_kinks(expr, result, x, order):
+    """Find boundary points of Piecewise atoms where expr or its derivatives jump."""
+    candidates = set()
+    for pw in expr.atoms(sp.Piecewise):
+        if not pw.has(x):
+            continue
+        for _, cond in pw.args:
+            for rel in cond.atoms(sp.core.relational.Relational):
+                if x not in rel.free_symbols:
+                    continue
+                diff = rel.lhs - rel.rhs
+                try:
+                    sols = sp.solveset(diff, x, domain=sp.S.Reals)
+                except (NotImplementedError, ValueError):
+                    continue
+                if isinstance(sols, sp.FiniteSet):
+                    for pt in sols:
+                        if not pt.free_symbols:
+                            candidates.add(pt)
+    guards = []
+    checks = [expr.diff(x, k) for k in range(order)] + [result]
+    for pt in sorted(candidates, key=sp.default_sort_key):
+        kink = False
+        for fn in checks:
+            try:
+                left = sp.limit(fn, x, pt, dir="-")
+                right = sp.limit(fn, x, pt, dir="+")
+            except (NotImplementedError, ValueError, TypeError):
+                kink = True
+                break
+            if sp.simplify(left - right) != 0:
+                kink = True
+                break
+        if kink:
+            guards.append(sp.Ne(x, pt))
+    return guards
+
+
 def derivative(v, x, order, at):
     if order < 0:
         raise FormaError(at, "E_DOMAIN", "Derivative order must be nonnegative.")
@@ -40,6 +78,8 @@ def derivative(v, x, order, at):
         if node.has(x):
             guards.append(sp.Ne(node.args[0], 0))
     result = expr.diff(x, order)
+    if expr.has(sp.Piecewise):
+        guards.extend(_piecewise_kinks(expr, result, x, order))
     den = result.as_numer_denom()[1]
     if den.has(x):
         guards.append(sp.Ne(den, 0))
@@ -195,8 +235,26 @@ def report(values, coverage="complete", reason=None):
 
 
 def equations(engine, name, v, arg, options, at):
-    if options and any(k not in ("backend", "method") or o != "auto" for k, o in options.items()):
-        raise FormaError(at, "E_UNSUPPORTED", "Unsupported equation solver options.")
+    if name == "solve":
+        if options and any(
+            k not in ("backend", "method") or o != "auto" for k, o in options.items()
+        ):
+            raise FormaError(at, "E_UNSUPPORTED", "Unsupported equation solver options.")
+    else:
+        allowed = {"method", "backend", "atol", "rtol", "steps"}
+        if options.keys() - allowed:
+            raise FormaError(at, "E_UNSUPPORTED", "Unsupported root solver options.")
+        method = options.get("method", "auto")
+        backend = options.get("backend", "auto")
+        if method not in ("auto", "bisection", "brent") or backend not in ("auto", "mpmath"):
+            raise FormaError(at, "E_UNSUPPORTED", "Unsupported root solver method or backend.")
+        explicit_numeric = (
+            method != "auto"
+            or backend != "auto"
+            or any(k in options for k in ("atol", "rtol", "steps"))
+        )
+        if explicit_numeric and engine.mode == "exact":
+            raise FormaError(at, "E_MODE", "A numerical root method conflicts with exact.")
     if isinstance(v, tuple):
         if name != "solve" or not isinstance(arg, tuple) or not arg:
             raise FormaError(at, "E_ARG", "Supply equations and a vector of distinct variables.")
@@ -248,8 +306,18 @@ def equations(engine, name, v, arg, options, at):
         if name == "solve":
             return report([], "unknown", "unresolved parameters")
         return pending(engine, x, expr, v, "unresolved parameters")
-    reason = "exact budget exhausted"
-    if engine.session.budget >= effort(expr) and not (engine.mode == "numeric" and name == "root"):
+    method = options.get("method", "auto")
+    explicit_numeric = name == "root" and (
+        method != "auto"
+        or options.get("backend", "auto") != "auto"
+        or any(k in options for k in ("atol", "rtol", "steps"))
+    )
+    reason = "requested" if explicit_numeric else "exact budget exhausted"
+    if (
+        not explicit_numeric
+        and engine.session.budget >= effort(expr)
+        and not (engine.mode == "numeric" and name == "root")
+    ):
         solutions = sp.solveset(expr, x, domain=domain)
         if isinstance(solutions, sp.FiniteSet) or solutions is sp.EmptySet:
             values = []
@@ -273,7 +341,7 @@ def equations(engine, name, v, arg, options, at):
         return pending(engine, x, expr, v, reason)
     if not continuous(expr, x, region, v.guards):
         return pending(engine, x, expr, v, "continuity or domain not established")
-    return bisect(engine, x, expr, v, interval, at, reason)
+    return bracket_root(engine, x, expr, v, interval, options, at, reason)
 
 
 def pending(engine, x, expr, v, reason):
@@ -284,46 +352,159 @@ def pending(engine, x, expr, v, reason):
     )
 
 
-def bisect(engine, x, expr, v, interval, at, reason):
+def _find_bracket(engine, fn, lo, hi, at):
+    """Locate a sign-changing sub-bracket (or exact zero) on an already-verified continuous interval."""
+    fa, fb = fn(lo), fn(hi)
+    if not (mp.isfinite(fa) and mp.isfinite(fb)):
+        return None
+    if fa == 0:
+        return (lo, lo, fa, fa)
+    if fb == 0:
+        return (hi, hi, fb, fb)
+    if fa * fb < 0:
+        return (lo, hi, fa, fb)
+    if lo == hi:
+        return None
+    for slices in (32, 128):
+        prev_x, prev_f = lo, fa
+        for i in range(1, slices + 1):
+            engine.tick(at)
+            cur_x = lo + (hi - lo) * mp.mpf(i) / mp.mpf(slices)
+            cur_f = fn(cur_x)
+            if not mp.isfinite(cur_f):
+                return None
+            if cur_f == 0:
+                return (cur_x, cur_x, cur_f, cur_f)
+            if prev_f * cur_f < 0:
+                return (prev_x, cur_x, prev_f, cur_f)
+            prev_x, prev_f = cur_x, cur_f
+    return None
+
+
+def bracket_root(engine, x, expr, v, interval, options, at, reason):
     digits = engine.digits
+    method = options.get("method", "auto")
+    use_brent = method == "brent"
+    chosen = "brent" if use_brent else "bisection"
+    default_steps = 8 * digits + 256
+    max_steps = integer(options.get("steps", default_steps), at)
+    if max_steps <= 0:
+        raise FormaError(at, "E_ARG", "Root iteration limit must be positive.")
+    has_tol = "atol" in options or "rtol" in options
     fn = sp.lambdify(x, expr, "mpmath", dummify=True)
     with mp.workdps(digits + 14):
-        a, b = [mp.mpf(str(t.evalf(digits + 14))) for t in (interval.lo, interval.hi)]
-        fa, fb = fn(a), fn(b)
-        if not (mp.isfinite(fa) and mp.isfinite(fb)) or fa * fb > 0:
-            return pending(engine, x, expr, v, "no sign-changing bracket")
-        tol = mp.power(10, -digits - 2)
-        for _ in range(8 * digits + 256):
-            engine.tick(at)
-            mid = (a + b) / 2
-            if fa == 0 or fb == 0:
-                mid = a if fa == 0 else b
-                a = b = mid
-                break
-            fm = fn(mid)
-            if not mp.isfinite(fm):
-                return pending(engine, x, expr, v, "nonfinite sample")
-            if fm == 0 or (b - a) / 2 <= tol * (1 + abs(mid)):
-                break
-            if fa * fm < 0:
-                b, fb = mid, fm
-            else:
-                a, fa = mid, fm
+        if has_tol:
+            atol_raw = term(options.get("atol", scalar(sp.Rational("1e-10"))), at)
+            rtol_raw = term(options.get("rtol", scalar(sp.Rational("1e-10"))), at)
+            atol = mp.mpf(str(atol_raw.evalf(digits + 14)))
+            rtol = mp.mpf(str(rtol_raw.evalf(digits + 14)))
+            if atol < 0 or rtol < 0 or not (mp.isfinite(atol) and mp.isfinite(rtol)):
+                raise FormaError(at, "E_ARG", "Root tolerances must be finite and nonnegative.")
         else:
-            return pending(engine, x, expr, v, "iteration limit")
-        value = sp.Float(str(mid), digits)
+            default_tol = mp.power(10, -digits - 2)
+            atol = default_tol
+            rtol = default_tol
+
+        lo, hi = [mp.mpf(str(t.evalf(digits + 14))) for t in (interval.lo, interval.hi)]
+        found = _find_bracket(engine, fn, lo, hi, at)
+        if found is None:
+            return pending(engine, x, expr, v, "no sign-changing bracket")
+        a, b, fa, fb = found
+        iterations = 0
+        if a == b:
+            root_val = a
+        elif use_brent:
+            # Van Wijngaarden-Dekker-Brent maintaining a verified sign-changing bracket.
+            c, fc = a, fa
+            d = e = b - a
+            root_val = None
+            for step in range(1, max_steps + 1):
+                engine.tick(at)
+                iterations = step
+                if (fb > 0 and fc > 0) or (fb < 0 and fc < 0):
+                    c, fc = a, fa
+                    d = e = b - a
+                if abs(fc) < abs(fb):
+                    a, b, c = b, c, b
+                    fa, fb, fc = fb, fc, fb
+                tol = atol + rtol * abs(b)
+                xm = (c - b) / 2
+                if fb == 0 or abs(xm) <= tol:
+                    root_val = b
+                    break
+                if abs(e) >= tol and abs(fa) > abs(fb):
+                    s = fb / fa
+                    if a == c:
+                        p = 2 * xm * s
+                        q = 1 - s
+                    else:
+                        q_ratio = fa / fc
+                        r_ratio = fb / fc
+                        p = s * (2 * xm * q_ratio * (q_ratio - r_ratio) - (b - a) * (r_ratio - 1))
+                        q = (q_ratio - 1) * (r_ratio - 1) * (s - 1)
+                    if p > 0:
+                        q = -q
+                    p = abs(p)
+                    if 2 * p < min(3 * xm * q - abs(tol * q), abs(e * q)):
+                        e = d
+                        d = p / q
+                    else:
+                        d = xm
+                        e = d
+                else:
+                    d = xm
+                    e = d
+                a, fa = b, fb
+                b = b + d if abs(d) > tol else b + (tol if xm > 0 else -tol)
+                fb = fn(b)
+                if not mp.isfinite(fb):
+                    return pending(engine, x, expr, v, "nonfinite sample")
+            if root_val is None:
+                return pending(engine, x, expr, v, "iteration limit")
+            a, b = (b, c) if b <= c else (c, b)
+        else:
+            root_val = None
+            for step in range(1, max_steps + 1):
+                engine.tick(at)
+                iterations = step
+                mid = (a + b) / 2
+                if fa == 0 or fb == 0:
+                    mid = a if fa == 0 else b
+                    a = b = mid
+                    root_val = mid
+                    break
+                fm = fn(mid)
+                if not mp.isfinite(fm):
+                    return pending(engine, x, expr, v, "nonfinite sample")
+                if fm == 0 or (b - a) / 2 <= atol + rtol * abs(mid):
+                    root_val = mid
+                    break
+                if fa * fm < 0:
+                    b, fb = mid, fm
+                else:
+                    a, fa = mid, fm
+            if root_val is None:
+                return pending(engine, x, expr, v, "iteration limit")
+        value = sp.Float(str(root_val), digits)
         residual_value = abs(fn(mp.mpf(str(value))))
         record = trace(
             engine,
             expr,
-            "bisection",
+            chosen,
             kind="approximate",
             precision=digits,
-            reason=reason if engine.mode == "auto" else "requested",
+            reason=reason if engine.mode == "auto" and method == "auto" else "requested",
             domain=interval,
             bracket=(str(a), str(b)),
-            stopping="half width <= tolerance * (1 + abs(midpoint)) or zero sample",
-            tolerance=str(tol),
+            iterations=iterations,
+            stopping="half width <= atol + rtol * abs(estimate) or zero sample",
+            atol=str(atol),
+            rtol=str(rtol),
+            tolerance=str(atol),
             error={"kind": "observed residual", "value": str(residual_value)},
         )
         return scalar(value, trace=record, at=at)
+
+
+def bisect(engine, x, expr, v, interval, at, reason):
+    return bracket_root(engine, x, expr, v, interval, {}, at, reason)
