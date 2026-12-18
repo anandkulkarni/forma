@@ -328,3 +328,124 @@ class ModelTests(unittest.TestCase):
             ),
             "unsupported",
         )
+
+    def test_verified_certificates_lp_farkas_quadratic_and_box(self):
+        # 1. Section 10 Workshop LP optimality dual certificate (multipliers 4/3 and 1/3 -> 49/3).
+        w = Session().submit(WORKSHOP + 'solve(Workshop(10, 9), guarantee: "verified")')
+        self.assertEqual(w["status"], "optimal")
+        self.assertEqual(w["evidence"], "checked_certificate")
+        self.assertEqual(w["diagnostics"], ())
+        cert = w["trace"]["certificate"]
+        self.assertEqual(cert["kind"], "lp_duality")
+        self.assertTrue(cert["verified"])
+        nonzero = sorted(show(m) for m in cert["multipliers"] if m.term > 0)
+        self.assertEqual(nonzero, ["1/3", "4/3"])
+
+        # 2. Farkas infeasibility certificate for contradictory linear constraints.
+        inf = Session().submit(
+            "model Bad() { decision x; decision y; constraint c1: x + y <= 1; "
+            'constraint c2: x + y >= 3; minimize f: x }; solve(Bad(), guarantee: "verified")'
+        )
+        self.assertEqual(inf["status"], "infeasible")
+        self.assertEqual(inf["evidence"], "checked_certificate")
+        self.assertEqual(inf["diagnostics"], ())
+        self.assertEqual(inf["trace"]["certificate"]["kind"], "farkas_infeasibility")
+        self.assertLess(inf["trace"]["certificate"]["rhsCombination"].term, 0)
+
+        # 3. Unconstrained PD quadratic LDL^T certificate (Section 10 line Fit).
+        fit = Session().submit(FIT + 'solve(data, guarantee: "verified")')
+        self.assertEqual(fit["status"], "optimal")
+        self.assertEqual(fit["evidence"], "checked_certificate")
+        self.assertEqual(fit["diagnostics"], ())
+        self.assertEqual(fit["trace"]["certificate"]["kind"], "pd_quadratic_ldl")
+        self.assertTrue(all(p.term > 0 for p in fit["trace"]["certificate"]["pivots"]))
+
+        # 4. Section 01 Box univariate polynomial factor certificate on [0, 6].
+        box = Session().submit(
+            """
+            volume(x) := x*(12 - 2*x)^2
+            model Box() {
+                decision cut: Real
+                constraint fits: 0 <= cut <= 6
+                maximize capacity: volume(cut)
+            }
+            solve(Box(), guarantee: "verified")
+            """
+        )
+        self.assertEqual(box["status"], "optimal")
+        self.assertEqual(box["evidence"], "checked_certificate")
+        self.assertEqual(box["diagnostics"], ())
+        self.assertEqual(box["trace"]["certificate"]["kind"], "polynomial_factor_witness")
+        self.assertEqual(box["point"]["cut"].term, 2)
+        self.assertEqual(box["objectives"]["capacity"].term, 128)
+
+        # 5. Integer programs still honestly report unmet guarantee verified.
+        mip = Session().submit(
+            "model I() { decision x: Int; constraint c: 2*x >= 3; minimize f: x }; "
+            'solve(I(), guarantee: "verified")'
+        )
+        self.assertEqual(mip["status"], "optimal")
+        self.assertEqual(mip["evidence"], "solver_report")
+        self.assertIn("unmet guarantee verified", mip["diagnostics"])
+
+    def test_certificate_verifiers_reject_invalid_evidence(self):
+        from forma.certificate import verify_lp_infeasible, verify_lp_optimal
+
+        # Minimize x subject to -x <= -1. Only y=1 can certify the bound 1.
+        self.assertIsNotNone(verify_lp_optimal([(-1, -1)], [1], 0, [1], [1]))
+        for rows, point, dual in (
+            ([(-1, -1)], [0], [1]),  # infeasible
+            ([(-1, -1)], [2], [1]),  # feasible but strictly worse
+            ([(-1, -1)], [1], [-1]),  # invalid multiplier
+            ([(-1, -1)], [1.0], [1]),
+            ([(-1.0, -1)], [1], [1]),
+            ([(-1, 2, -1)], [1], [1]),
+            ([(1,)], [1], [1]),
+        ):
+            with self.subTest(rows=rows, point=point, dual=dual):
+                self.assertIsNone(verify_lp_optimal(rows, [1], 0, point, dual))
+        # x <= 0 and -x <= -1 sum to 0 <= -1.
+        rows = [(1, 0), (-1, -1)]
+        self.assertIsNotNone(verify_lp_infeasible(rows, [1, 1]))
+        self.assertIsNone(verify_lp_infeasible(rows, [1, 2]))
+        self.assertIsNone(verify_lp_infeasible(rows, [1.0, 1]))
+        self.assertIsNone(verify_lp_infeasible([(1, 0), (-1, 0, -1)], [1, 1]))
+
+    def test_polynomial_certificates_require_a_global_bound(self):
+        import sympy as sp
+
+        from forma.certificate import certify_pd_quadratic, certify_univariate_interval
+
+        x, y = sp.symbols("x y", real=True)
+        self.assertIsNone(certify_pd_quadratic(x**2 - y**2, [x, y], [0, 0]))
+        self.assertIsNone(certify_pd_quadratic(x**2 + y**2, [x, y], [0, 1]))
+        self.assertIsNone(certify_pd_quadratic(x**2 + y**2, [x, y], [0]))
+        # A gap positive at both endpoints can be negative in the interior.
+        self.assertIsNone(certify_univariate_interval(x**2 * (x**2 - 2), x, -2, 2, 0))
+        self.assertIsNone(certify_univariate_interval(x**2, x, 1, 2, 0))
+        r = Session().submit(
+            "model M() {decision x; constraint c:0<=x<=2;minimize f:sqrt(2)*x^2}; "
+            'solve(M(),guarantee:"verified")'
+        )
+        self.assertEqual(r["evidence"], "solver_report")
+        self.assertIn("unmet guarantee verified", r["diagnostics"])
+
+    def test_rounded_certificate_and_multiobjective_scope(self):
+        # A16. At two digits the rounded candidate fails the equality 3*x=1.
+        s = Session()
+        s.submit("model M() {decision x; constraint c:3*x=1; minimize f:x}")
+        s.submit('r:=solve(M(),guarantee:"verified")')
+        self.assertEqual(s.submit("r.evidence"), "checked_certificate")
+        rounded = s.submit("numeric(r, digits:2)")
+        self.assertFalse(rounded["hasPoint"])
+        self.assertEqual(rounded["evidence"], "candidate")
+        self.assertIn("unmet guarantee verified", rounded["diagnostics"])
+        self.assertEqual(show(rounded["trace"]["exactPoint"]["x"]), "1/3")
+
+        s.submit("model T(){decision x; constraint c:0<=x<=1; minimize f:-x; maximize g:2*x}")
+        weighted = s.submit('solve(T(),policy:weighted(f:1,g:2),guarantee:"verified")')
+        self.assertEqual(weighted["evidence"], "checked_certificate")
+        self.assertEqual(weighted["bound"].term, -5)
+        self.assertEqual(weighted["trace"]["certificate"]["minimizedBound"].term, -5)
+        frontier = s.submit('solve(T(),policy:pareto(limit:3),guarantee:"verified")')
+        self.assertIn("unmet guarantee verified", frontier["diagnostics"])

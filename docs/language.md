@@ -129,7 +129,9 @@ Multiple objectives require `policy: lex("cost","emissions")`, `weighted(cost:1,
 
 Lexicographic solves lock each achieved priority with zero intentional degradation. HiGHS checks the original model and previous priorities after integer rounding. Inspect `.trace.priorities` for the individual bounds and gaps. Pareto probes share the request's step and time limits. A numerical frontier only claims nondominance among the returned points under the validation tolerances.
 
-Inspect `.termination`, `.status`, `.hasPoint`, `.objectives`, `.evidence` and `.trace`. Read `.point` only when available. Check for a missing bound or gap after a limit. Limits are checked between search nodes or iterations by the built-in methods. The numerical adapter forwards time and iteration or node limits to HiGHS. Exact solver conclusions have `solver_report` evidence. To check a mathematical claim use a separate theorem.
+Inspect `.termination`, `.status`, `.hasPoint`, `.objectives`, `.evidence` and `.trace`. Read `.point` only when available. Check for a missing bound or gap after a limit. Limits are checked between search nodes or iterations by the built-in methods. The numerical adapter forwards time and iteration or node limits to HiGHS.
+
+Default exact solver conclusions have `solver_report` evidence. With `guarantee: "verified"`, Forma checks exact rational certificates for continuous LP duality or Farkas infeasibility, unconstrained positive-definite quadratics and supported polynomial bounds on closed rational intervals. Look for `checked_certificate` and inspect `.trace.certificate`. A weighted certificate covers the combined objective. An unavailable certificate or partial Pareto search leaves the guarantee unmet. If `numeric` changes a certified point, the trace retains `exactPoint`, `exactCertificate` and `roundedCandidate`. The rounded candidate requires a fresh feasibility check. Use a separate theorem for a general mathematical claim.
 
 ## Graphics
 

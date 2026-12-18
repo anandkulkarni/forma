@@ -238,7 +238,14 @@ class Search:
         self.steps += 1
         return False
 
-    def report(self, status="unknown", point=None, termination="completed", reason=None):
+    def report(
+        self,
+        status="unknown",
+        point=None,
+        termination="completed",
+        reason=None,
+        certificate=None,
+    ):
         m = self.model
         values, objectives, bound, gap = None, {}, None, None
         if point is not None:
@@ -254,11 +261,25 @@ class Search:
                 gap = scalar(0)
                 sign = next(iter(m.objectives.values()))[0]
                 self.trace["boundDirection"] = "lower" if sign == 1 else "upper"
-        evidence = (
-            "solver_report" if status in ("infeasible", "optimal", "unbounded") else "candidate"
-        )
+        if certificate is not None and certificate.get("verified"):
+            evidence = "checked_certificate"
+            self.trace["certificate"] = certificate
+        else:
+            evidence = (
+                "solver_report" if status in ("infeasible", "optimal", "unbounded") else "candidate"
+            )
         guarantee = self.options.get("guarantee")
-        if guarantee and (guarantee != "global" or evidence != "solver_report"):
+        unmet = (
+            (
+                guarantee == "global"
+                and evidence not in ("solver_report", "checked_certificate", "checked_proof")
+            )
+            or (
+                guarantee == "verified" and evidence not in ("checked_certificate", "checked_proof")
+            )
+            or (bool(guarantee) and guarantee not in ("global", "verified"))
+        )
+        if unmet:
             reason = f"unmet guarantee {guarantee}" + (f", {reason}" if reason else "")
         return {
             "status": status,
@@ -379,6 +400,8 @@ class Search:
         rows = rows_for(m.constraints, m.vars)
         incumbent = None
         policy = self.options.get("policy", {})
+        verify_requested = self.options.get("guarantee") == "verified"
+        cert = None
         for index, goal in enumerate(goals):
             c, offset = coefficients(goal, m.vars)
             result = linear.minimize(rows, c, self.discrete, self.stop)
@@ -390,8 +413,21 @@ class Search:
             if result.status == "unsupported":
                 return self.unsupported("unbounded integer relaxation")
             if result.status != "optimal":
-                return self.report(result.status)
+                if (
+                    verify_requested
+                    and result.status == "infeasible"
+                    and not self.discrete
+                    and len(goals) == 1
+                ):
+                    from .certificate import certify_lp_infeasible
+
+                    cert = certify_lp_infeasible(rows)
+                return self.report(result.status, certificate=cert)
             incumbent = result.point
+            if verify_requested and not self.discrete and len(goals) == 1 and m.objectives:
+                from .certificate import certify_lp_optimal
+
+                cert = certify_lp_optimal(rows, c, offset, incumbent)
             fixed = (*c, result.bound)
             rows.extend([fixed, linear.negate(fixed)])
             priority = {"minimized": scalar(result.bound + offset), "gap": scalar(0)}
@@ -409,7 +445,7 @@ class Search:
                     conditional=False,
                 )
             self.trace["priorities"].append(priority)
-        report = self.report("optimal" if m.objectives else "feasible", incumbent)
+        report = self.report("optimal" if m.objectives else "feasible", incumbent, certificate=cert)
         if policy.get("policy") == "weighted" and report["hasPoint"]:
             report.update(bound=self.trace["priorities"][0]["minimized"], gap=scalar(0))
             report["trace"]["boundDirection"] = "lower"
@@ -419,6 +455,7 @@ class Search:
         m = self.model
         if not goal.is_polynomial(*m.vars):
             return self.unsupported("objective is not polynomial")
+        verify_requested = self.options.get("guarantee") == "verified"
         if (
             not m.constraints
             and sp.Poly(goal, *m.vars).total_degree() == 2
@@ -427,8 +464,14 @@ class Search:
             if self.stop():
                 return self.report(termination="limit")
             sol = sp.linsolve([goal.diff(x) for x in m.vars], m.vars)
+            point = tuple(next(iter(sol)))
+            cert = None
+            if verify_requested:
+                from .certificate import certify_pd_quadratic
+
+                cert = certify_pd_quadratic(goal, m.vars, point)
             self.trace.update(method="positive definite quadratic")
-            return self.report("optimal", tuple(next(iter(sol))))
+            return self.report("optimal", point, certificate=cert)
         if len(m.vars) == 1:
             x = m.vars[0]
             domain = sp.S.Reals
@@ -453,12 +496,24 @@ class Search:
             candidates = list(dict.fromkeys([domain.start, domain.end, *roots]))
             best = min(candidates, key=lambda v: goal.subs(x, v))
             diff = sp.factor(goal - goal.subs(x, best))
+            cert = None
+            if verify_requested:
+                from .certificate import certify_univariate_interval
+
+                # Independently recover both rational endpoints from the original
+                # affine inequalities before certifying a bound on that interval.
+                try:
+                    endpoints = linear.limits(rows_for(m.constraints, m.vars), 0, [])
+                except (linear.Capacity, linear.Infeasible):
+                    endpoints = None
+                if endpoints == (domain.start, domain.end):
+                    cert = certify_univariate_interval(goal, x, *endpoints, best)
             self.trace.update(
                 method="endpoints and stationary points",
                 candidates=tuple(map(scalar, candidates)),
                 witness=scalar(diff),
             )
-            return self.report("optimal", (best,))
+            return self.report("optimal", (best,), certificate=cert)
         return self.unsupported("no compatible polynomial method")
 
     def pareto(self):
@@ -686,6 +741,8 @@ class Search:
 
         pool.sort(key=lambda e: e[1])
         pool = pool[:limit]
+        if self.options.get("guarantee") == "verified":
+            diagnostics = "unmet guarantee verified, Pareto coverage is partial"
         nondom = "solver_report" if pool and all(e[3] for e in pool) else "among_returned"
         backend = (
             pool[0][0]["trace"].get("backend", "forma")

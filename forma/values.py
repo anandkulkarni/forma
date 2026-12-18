@@ -257,6 +257,17 @@ def info(x):
     }
 
 
+def _same_rationals(exact, approx):
+    """Check whether output rounding preserved every certified coordinate exactly."""
+    if isinstance(exact, Family):
+        return _same_rationals(exact.entries, approx.entries)
+    if isinstance(exact, dict):
+        return all(_same_rationals(value, approx[key]) for key, value in exact.items())
+    if isinstance(exact, tuple):
+        return all(_same_rationals(a, b) for a, b in zip(exact, approx))
+    return exact.term == sp.Rational(approx.term)
+
+
 def rounded(x, digits, at):
     if isinstance(x, tuple):
         return tuple(rounded(i, digits, at) for i in x)
@@ -268,6 +279,31 @@ def rounded(x, digits, at):
         point = x["point"]
         if point is not None:
             point = {k: v if k in discrete else rounded(v, digits, at) for k, v in point.items()}
+            if x.get("evidence") == "checked_certificate" and not _same_rationals(
+                x["point"], point
+            ):
+                # A rounded incumbent may violate even a simple equality such as 3*x=1.
+                trace = dict(trace)
+                trace.update(
+                    exactCertificate=trace.pop("certificate"),
+                    exactPoint=x["point"],
+                    roundedCandidate=point,
+                    kind="approximate",
+                    mode="numeric",
+                    precision=digits,
+                )
+                return {
+                    **x,
+                    "trace": trace,
+                    "status": "unknown",
+                    "hasPoint": False,
+                    "point": None,
+                    "objectives": {},
+                    "bound": None,
+                    "gap": None,
+                    "evidence": "candidate",
+                    "diagnostics": "unmet guarantee verified, rounded candidate requires a fresh feasibility check",
+                }
         return {
             **x,
             "point": point,
