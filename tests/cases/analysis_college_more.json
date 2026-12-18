@@ -1,0 +1,614 @@
+[
+  {
+    "id": "ra23_metric_euclidean_distance_345",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 1, metric examples",
+    "reason": "The Euclidean distance from (1,2) to (4,6) is sqrt(3^2+4^2)=5.",
+    "expr": "sqrt((4-1)^2+(6-2)^2)",
+    "exact": "5"
+  },
+  {
+    "id": "ra23_metric_taxicab_distance",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 1, metric examples",
+    "reason": "The taxicab distance from (1,2) to (4,6) is |3|+|4|=7.",
+    "expr": "abs(4-1)+abs(6-2)",
+    "exact": "7"
+  },
+  {
+    "id": "ra23_metric_sup_distance",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 1, metric examples",
+    "reason": "The supremum metric takes the larger coordinate difference, max(3,4)=4.",
+    "expr": "if abs(4-1)>abs(6-2) then abs(4-1) else abs(6-2)",
+    "exact": "4"
+  },
+  {
+    "id": "ra23_metric_discrete_distinct_points",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 1, metric examples",
+    "reason": "In the discrete metric, distinct points 3 and 5 are at distance 1.",
+    "expr": "if 3=5 then 0 else 1",
+    "exact": "1"
+  },
+  {
+    "id": "ra23_metric_truncated_distance",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 2, general theory of metric spaces",
+    "reason": "Truncating the usual metric at 1 sends distance 7/2 to min(1,7/2)=1.",
+    "expr": "if abs(7/2-0)<1 then abs(7/2-0) else 1",
+    "exact": "1"
+  },
+  {
+    "id": "ra23_metric_scaled_distance",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 2, general theory of metric spaces",
+    "reason": "Scaling a metric by 3 gives distance 3|5/2-2|=3/2 between 2 and 5/2.",
+    "expr": "3*abs(5/2-2)",
+    "exact": "3/2"
+  },
+  {
+    "id": "ra23_metric_open_ball_interval_length",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 2, open sets in metric spaces",
+    "reason": "The open ball of radius 3/4 about 2 in R is an interval of length 2(3/4)=3/2.",
+    "expr": "2*(3/4)",
+    "exact": "3/2"
+  },
+  {
+    "id": "ra23_metric_closed_ball_endpoint",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 2, closed sets in metric spaces",
+    "reason": "The point 7/2 lies in the closed ball of radius 3/2 about 2 because |7/2-2|=3/2.",
+    "expr": "abs(7/2-2) <= 3/2",
+    "boolean": true
+  },
+  {
+    "id": "ra23_metric_triangle_equality_collinear",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 1, definition of a metric",
+    "reason": "For collinear points 0,2,5, d(0,2)+d(2,5)-d(0,5)=2+3-5=0, so the triangle inequality is an equality.",
+    "expr": "abs(2-0)+abs(5-2)-abs(5-0)",
+    "exact": "0"
+  },
+  {
+    "id": "ra23_metric_reverse_triangle_bound",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 2, convergence in metric spaces",
+    "reason": "The reverse triangle inequality gives |5-2|=3<=|5-(-2)|=7.",
+    "expr": "abs(5-2) <= abs(5-(-2))",
+    "boolean": true
+  },
+  {
+    "id": "ra23_metric_sequence_reciprocal_distance",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 2, convergence in metric spaces",
+    "reason": "The twelfth term 1/12 is at distance 1/12 from its limit 0.",
+    "expr": "abs(1/12-0)",
+    "exact": "1/12"
+  },
+  {
+    "id": "ra23_metric_cauchy_geometric_difference",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 2, Cauchy sequences",
+    "reason": "For x_n=1-2^-n, |x_8-x_5|=1/32-1/256=7/256, illustrating the Cauchy tail shrinking.",
+    "expr": "abs((1-(1/2)^8)-(1-(1/2)^5))",
+    "exact": "7/256"
+  },
+  {
+    "id": "ra23_metric_complete_geometric_partial_sum",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 5, complete metric spaces",
+    "reason": "The partial sum 1/2+1/4+1/8+1/16=15/16 approaches the completeness limit 1.",
+    "expr": "sum(k in 1..4, (1/2)^k)",
+    "exact": "15/16"
+  },
+  {
+    "id": "ra23_metric_contraction_second_iterate",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 5, complete metric spaces",
+    "reason": "Iterating the contraction x/3+2 from 0 gives 2 and then 8/3, toward fixed point 3.",
+    "expr": "(0/3+2)/3+2",
+    "exact": "8/3"
+  },
+  {
+    "id": "ra23_metric_contraction_error_bound",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 5, complete metric spaces",
+    "reason": "A contraction factor 1/3 reduces an initial error 3 after four steps to at most 3(1/3)^4=1/27.",
+    "expr": "3*(1/3)^4",
+    "exact": "1/27"
+  },
+  {
+    "id": "ra23_metric_lipschitz_affine_ratio",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 2, continuity in metric spaces",
+    "reason": "For f(x)=2x+1, |f(4)-f(1)|/|4-1|=6/3=2, its Lipschitz constant.",
+    "expr": "abs((2*4+1)-(2*1+1))/abs(4-1)",
+    "exact": "2"
+  },
+  {
+    "id": "ra23_metric_isometry_reflection",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 2, general theory of metric spaces",
+    "reason": "Reflection x to -x preserves the distance between -2 and 3: |2-(-3)|=5.",
+    "expr": "abs(2-(-3))",
+    "exact": "5"
+  },
+  {
+    "id": "ra23_metric_equivalent_norm_bound",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 3, norms in R^n",
+    "reason": "For (3,4), the taxicab norm 7 is at most sqrt(2) times the Euclidean norm 5, an equivalence-of-norms bound.",
+    "expr": "7 <= 5*sqrt(2)",
+    "boolean": true
+  },
+  {
+    "id": "ra23_metric_product_max_distance",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 1, metric examples",
+    "reason": "With the maximum product metric, (1,-1) to (4,3) has distance max(3,4)=4.",
+    "expr": "if abs(4-1)>abs(3-(-1)) then abs(4-1) else abs(3-(-1))",
+    "exact": "4"
+  },
+  {
+    "id": "ra23_compact_finite_set_diameter",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 3, compact sets in R^n",
+    "reason": "A finite set is compact; {-2,0,5} has diameter 5-(-2)=7.",
+    "expr": "5-(-2)",
+    "exact": "7"
+  },
+  {
+    "id": "ra23_compact_closed_interval_diameter",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 3, Heine-Borel theorem",
+    "reason": "The compact interval [-3,4] has diameter 4-(-3)=7.",
+    "expr": "4-(-3)",
+    "exact": "7"
+  },
+  {
+    "id": "ra23_compact_bounded_point_norm",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 3, Heine-Borel theorem",
+    "reason": "The point (3,4) has norm 5, so it lies in the closed unit ball scaled by 5.",
+    "expr": "sqrt(3^2+4^2)",
+    "exact": "5"
+  },
+  {
+    "id": "ra23_compact_cover_overlap_width",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 4, compact metric spaces",
+    "reason": "Intervals (-1/10,3/5) and (2/5,11/10) cover [0,1] with overlap width 3/5-2/5=1/5.",
+    "expr": "3/5-2/5",
+    "exact": "1/5"
+  },
+  {
+    "id": "ra23_compact_finite_subcover_count",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 4, compact metric spaces",
+    "reason": "Four balls of radius 1/4 centered at 1/8,3/8,5/8,7/8 cover [0,1], a finite subcover of size 4.",
+    "expr": "sum(k in 1..4, 1)",
+    "exact": "4"
+  },
+  {
+    "id": "ra23_compact_sequential_reciprocal_term",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 4, sequential compactness",
+    "reason": "The sequence 1/n in [0,1] has twentieth term 1/20 and converges to a point of the compact interval.",
+    "expr": "1/20",
+    "exact": "1/20"
+  },
+  {
+    "id": "ra23_compact_bolzano_weierstrass_sine_term",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 3, Bolzano-Weierstrass theorem",
+    "reason": "sin(n pi/2) is bounded; at n=5 it equals 1, the value of a constant convergent subsequence.",
+    "expr": "sin(5*pi/2)",
+    "exact": "1"
+  },
+  {
+    "id": "ra23_compact_extreme_value_maximum",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 3, compact sets in R^n",
+    "reason": "On compact [0,2], x(2-x) attains its maximum 1 at x=1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(x*(2-x), x=1)",
+    "exact": "1"
+  },
+  {
+    "id": "ra23_compact_extreme_value_minimum",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 3, compact sets in R^n",
+    "reason": "On compact [0,5], (x-2)^2+3 attains its minimum 3 at x=2.",
+    "setup": "symbol x: Real",
+    "expr": "subst((x-2)^2+3, x=2)",
+    "exact": "3"
+  },
+  {
+    "id": "ra23_compact_ivt_sign_product",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 3, compact sets in R^n",
+    "reason": "For f(x)=x^2-2, f(1)f(2)=(-1)(2)=-2<0, so the intermediate value theorem gives a root in [1,2].",
+    "expr": "(1^2-2)*(2^2-2)",
+    "exact": "-2"
+  },
+  {
+    "id": "ra23_compact_uniform_continuity_sqrt_delta",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 4, compact metric spaces",
+    "reason": "Since |sqrt(x)-sqrt(y)|<=sqrt(|x-y|), epsilon=1/5 on compact [0,1] is met by delta=(1/5)^2=1/25.",
+    "expr": "(1/5)^2",
+    "exact": "1/25"
+  },
+  {
+    "id": "ra23_compact_total_bounded_net_interval",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 4, total boundedness",
+    "reason": "Splitting [0,3] into subintervals of length 1/2 uses 3/(1/2)=6 pieces, a finite epsilon-net scale.",
+    "expr": "3/(1/2)",
+    "exact": "6"
+  },
+  {
+    "id": "ra23_compact_total_bounded_net_square",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 4, total boundedness",
+    "reason": "A 4 by 4 grid splits the unit square into 16 small squares, showing total boundedness at that scale.",
+    "expr": "4*4",
+    "exact": "16"
+  },
+  {
+    "id": "ra23_compact_continuous_image_length",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 4, compact metric spaces",
+    "reason": "The continuous image of compact [-2,1] under x^2 is [0,4], of length 4.",
+    "expr": "4-0",
+    "exact": "4"
+  },
+  {
+    "id": "ra23_compact_disjoint_distance",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 4, compact metric spaces",
+    "reason": "Disjoint compact intervals [0,1] and [3,5] are at positive distance 3-1=2.",
+    "expr": "3-1",
+    "exact": "2"
+  },
+  {
+    "id": "ra23_compact_nearest_point_distance",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 4, compact metric spaces",
+    "reason": "The nearest point of compact [0,2] to 5 is 2, at distance 3.",
+    "expr": "5-2",
+    "exact": "3"
+  },
+  {
+    "id": "ra23_compact_nested_interval_length",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 4, compact metric spaces",
+    "reason": "Nested intervals of length (1/2)^n have sixth length 1/64, shrinking to one point.",
+    "expr": "(1/2)^6",
+    "exact": "1/64"
+  },
+  {
+    "id": "ra23_compact_cantor_stage_length",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 3, compact sets in R^n",
+    "reason": "At stage 3 the Cantor construction has 8 intervals of total length (2/3)^3=8/27.",
+    "expr": "(2/3)^3",
+    "exact": "8/27"
+  },
+  {
+    "id": "ra23_compact_nested_closed_endpoint",
+    "source": "https://ocw.mit.edu/courses/18-s190-introduction-to-metric-spaces-january-iap-2023/pages/lecture-notes/",
+    "reference": "MIT 18.S190 Lecture 4, compact metric spaces",
+    "reason": "The nested compact intervals [0,1+1/n] have tenth right endpoint 11/10 and intersection [0,1].",
+    "expr": "1+1/10",
+    "exact": "11/10"
+  },
+  {
+    "id": "ra23_uniform_sup_linear_scaling",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 23, pointwise and uniform convergence",
+    "reason": "f_n(x)=x/n on [0,3] has sup norm 3/n; at n=6 this is 1/2.",
+    "expr": "3/6",
+    "exact": "1/2"
+  },
+  {
+    "id": "ra23_uniform_sup_power_short_interval",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 23, pointwise and uniform convergence",
+    "reason": "On [0,2/3], sup x^3=(2/3)^3=8/27, and sup x^n tends to 0 uniformly.",
+    "expr": "(2/3)^3",
+    "exact": "8/27"
+  },
+  {
+    "id": "ra23_uniform_power_witness_three_quarters",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 23, pointwise and uniform convergence",
+    "reason": "At x=(3/4)^(1/5), x^5=3/4, witnessing that x^n does not converge uniformly to 0 on [0,1].",
+    "expr": "simplify(((3/4)^(1/5))^5)",
+    "exact": "3/4"
+  },
+  {
+    "id": "ra23_uniform_exp_sup_away_from_zero",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 23, pointwise and uniform convergence",
+    "reason": "On [1,2], sup exp(-4x)=exp(-4)=0.018315638888734 to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-4), digits: 16)",
+    "approx": 0.018315638888734,
+    "atol": 1e-14
+  },
+  {
+    "id": "ra23_uniform_mtest_cosine_fourths_tail",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 24, Weierstrass M-test",
+    "reason": "|cos(kx)|/4^k<=1/4^k; the tail from k=4 is (1/256)/(1-1/4)=1/192.",
+    "expr": "(1/4)^4/(1-1/4)",
+    "exact": "1/192"
+  },
+  {
+    "id": "ra23_uniform_mtest_sine_cubes_tail",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 24, Weierstrass M-test",
+    "reason": "|sin(kx)|/k^3<=1/k^3 and the integral bound int_5^infty dx/x^3=1/50 controls the tail from k=6.",
+    "expr": "1/(2*5^2)",
+    "exact": "1/50"
+  },
+  {
+    "id": "ra23_uniform_bernstein_quadratic_five",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 25, uniform approximation",
+    "reason": "Bernstein B_5(x^2)=x^2+x(1-x)/5; at x=1/2 this is 1/4+1/20=3/10.",
+    "expr": "(1/2)^2+(1/2)*(1/2)/5",
+    "exact": "3/10"
+  },
+  {
+    "id": "ra23_uniform_cauchy_geometric_partial_gap",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 23, uniform Cauchy criterion",
+    "reason": "At x=1/2, geometric partial sums differ from S_5 to S_8 by 1/64+1/128+1/256=7/256.",
+    "expr": "sum(k in 6..8, (1/2)^k)",
+    "exact": "7/256"
+  },
+  {
+    "id": "ra23_uniform_termwise_integral_sine_partial",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 24, interchanging limits and integrals",
+    "reason": "Integrating the sine partial sum x-x^3/6 over [0,1] termwise gives 1/2-1/24=11/24.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x-x^3/6, x, 0, 1)",
+    "exact": "11/24"
+  },
+  {
+    "id": "ra23_uniform_derivative_sine_scaling_at_zero",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 24, interchanging limits and derivatives",
+    "reason": "f_n(x)=sin(nx)/n tends uniformly to 0, yet f_9'(0)=1, so derivatives need not converge to the limit derivative without uniform derivative convergence.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sin(9*x)/9, x), x=0)",
+    "exact": "1"
+  },
+  {
+    "id": "ra23_uniform_derivative_sup_quadratic_scaling",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 24, interchanging limits and derivatives",
+    "reason": "For f_n(x)=x^2/n on [0,2], sup |f_n'|=4/n; at n=8 this is 1/2, tending to 0 uniformly.",
+    "expr": "4/8",
+    "exact": "1/2"
+  },
+  {
+    "id": "ra23_uniform_dini_endpoint_three_quarters",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 23, pointwise and uniform convergence",
+    "reason": "x^n decreases to 0 on compact [0,3/4], so Dini applies; the endpoint gap at n=2 is 9/16.",
+    "expr": "(3/4)^2",
+    "exact": "9/16"
+  },
+  {
+    "id": "ra23_uniform_equicontinuity_square_delta",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 24, uniform convergence",
+    "reason": "x^2 is 4-Lipschitz on [0,2], so epsilon=1/5 is met by delta=(1/5)/4=1/20 in the equicontinuity estimate.",
+    "expr": "(1/5)/4",
+    "exact": "1/20"
+  },
+  {
+    "id": "ra23_uniform_limit_continuity_quarter_split",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 24, uniform convergence",
+    "reason": "A four-part epsilon split with epsilon=2/5 assigns (2/5)/4=1/10 to each part.",
+    "expr": "(2/5)/4",
+    "exact": "1/10"
+  },
+  {
+    "id": "ra23_uniform_power_series_tail_quarter",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 25, power series",
+    "reason": "On [-1/4,1/4], sum (2x)^k has tail from k=5 bounded by (1/2)^5/(1-1/2)=1/16 uniformly.",
+    "expr": "(1/2)^5/(1-1/2)",
+    "exact": "1/16"
+  },
+  {
+    "id": "ra23_uniform_spike_area_twelve",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 23, pointwise and uniform convergence",
+    "reason": "A triangular spike of height 12 and base 1/6 has area 1, so pointwise convergence alone does not force integrals to vanish.",
+    "expr": "((1/6)*12)/2",
+    "exact": "1"
+  },
+  {
+    "id": "ra23_uniform_moving_bump_area",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 23, pointwise and uniform convergence",
+    "reason": "A bump of height 8 on an interval of width 1/8 has integral 1 while converging pointwise to 0.",
+    "expr": "8*(1/8)",
+    "exact": "1"
+  },
+  {
+    "id": "ra23_uniform_power_integral_limit_witness",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 24, interchanging limits and integrals",
+    "reason": "int_0^1 9x^9 dx=9/10; in general n/(n+1) tends to 1 although nx^n tends pointwise to 0 on [0,1).",
+    "setup": "symbol x: Real",
+    "expr": "integrate(9*x^9, x, 0, 1)",
+    "exact": "9/10"
+  },
+  {
+    "id": "ra23_uniform_product_bounded_sup_gap",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 23, pointwise and uniform convergence",
+    "reason": "f_n(x)=1+x/n differs from 1 by at most 2/n on [0,2]; at n=4 the sup gap is 1/2.",
+    "expr": "2/4",
+    "exact": "1/2"
+  },
+  {
+    "id": "ra23_riemann_lower_sum_square_four_panels",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec212.pdf",
+    "reference": "MIT 18.100A Lecture 21, Riemann integral of a continuous function",
+    "reason": "Lower sum for x^2 on [0,1] with 4 panels: (1/4)(0+1/16+4/16+9/16)=7/32.",
+    "expr": "(1/4)*sum(k in 0..3, (k/4)^2)",
+    "exact": "7/32"
+  },
+  {
+    "id": "ra23_riemann_upper_sum_square_four_panels",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec212.pdf",
+    "reference": "MIT 18.100A Lecture 21, Riemann integral of a continuous function",
+    "reason": "Upper sum for x^2 on [0,1] with 4 panels: (1/4)(1/16+4/16+9/16+1)=15/32.",
+    "expr": "(1/4)*sum(k in 1..4, (k/4)^2)",
+    "exact": "15/32"
+  },
+  {
+    "id": "ra23_riemann_darboux_gap_square_four",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec212.pdf",
+    "reference": "MIT 18.100A Lecture 21, Riemann integral of a continuous function",
+    "reason": "The four-panel Darboux gap for x^2 is 15/32-7/32=1/4.",
+    "expr": "15/32-7/32",
+    "exact": "1/4"
+  },
+  {
+    "id": "ra23_riemann_midpoint_sum_square_four",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec212.pdf",
+    "reference": "MIT 18.100A Lecture 21, tagged partitions",
+    "reason": "Midpoint sum for x^2 with 4 panels is (1/4)(1+9+25+49)/64=21/64.",
+    "expr": "(1/4)*sum(k in 0..3, ((2*k+1)/8)^2)",
+    "exact": "21/64"
+  },
+  {
+    "id": "ra23_riemann_trapezoid_square_four",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec212.pdf",
+    "reference": "MIT 18.100A Lecture 21, tagged partitions",
+    "reason": "The trapezoid sum is the average of lower and upper sums: (7/32+15/32)/2=11/32.",
+    "expr": "(7/32+15/32)/2",
+    "exact": "11/32"
+  },
+  {
+    "id": "ra23_riemann_left_sum_cube_two_panels",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec212.pdf",
+    "reference": "MIT 18.100A Lecture 21, tagged partitions",
+    "reason": "Left sum for x^3 on [0,2] with 2 panels of width 1 is 0+1=1.",
+    "expr": "0^3+1^3",
+    "exact": "1"
+  },
+  {
+    "id": "ra23_riemann_right_sum_cube_two_panels",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec212.pdf",
+    "reference": "MIT 18.100A Lecture 21, tagged partitions",
+    "reason": "Right sum for x^3 on [0,2] with 2 panels of width 1 is 1+8=9.",
+    "expr": "1^3+2^3",
+    "exact": "9"
+  },
+  {
+    "id": "ra23_riemann_tagged_nonuniform_partition",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec212.pdf",
+    "reference": "MIT 18.100A Lecture 21, tagged partitions",
+    "reason": "For f(x)=x, partition 0,1/4,1 with tags 1/8,1/2 gives (1/8)(1/4)+(1/2)(3/4)=13/32.",
+    "expr": "(1/8)*(1/4)+(1/2)*(3/4)",
+    "exact": "13/32"
+  },
+  {
+    "id": "ra23_riemann_partition_mesh",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec212.pdf",
+    "reference": "MIT 18.100A Lecture 21, tagged partitions",
+    "reason": "The partition 0,1/3,1/2,1 has subinterval lengths 1/3,1/6,1/2, so its mesh is 1/2.",
+    "expr": "if 1/3>1/2 then 1/3 else 1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "ra23_riemann_oscillation_square_interval",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec212.pdf",
+    "reference": "MIT 18.100A Lecture 21, modulus of continuity",
+    "reason": "x^2 oscillates by 2^2-1^2=3 on [1,2], the quantity controlling Darboux sums there.",
+    "expr": "2^2-1^2",
+    "exact": "3"
+  },
+  {
+    "id": "ra23_riemann_darboux_gap_cube_four",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec212.pdf",
+    "reference": "MIT 18.100A Lecture 21, Riemann integral of a continuous function",
+    "reason": "For monotone x^3 on [0,1], the four-panel Darboux gap is (1/4)(1-0)=1/4.",
+    "expr": "(1/4)*(1^3-0^3)",
+    "exact": "1/4"
+  },
+  {
+    "id": "ra23_riemann_step_three_pieces",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec212.pdf",
+    "reference": "MIT 18.100A Lecture 21, Riemann integral of a continuous function",
+    "reason": "A step function equal to 1,3,2 on consecutive thirds of [0,3] integrates to 1+3+2=6.",
+    "expr": "1*1+3*1+2*1",
+    "exact": "6"
+  },
+  {
+    "id": "ra23_riemann_ftc_negative_sine",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 22, fundamental theorem of calculus",
+    "reason": "int_0^(pi/2) -sin(x) dx=[cos(x)]_0^(pi/2)=-1 by the fundamental theorem.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(-sin(x), x, 0, pi/2)",
+    "exact": "-1"
+  },
+  {
+    "id": "ra23_riemann_integral_exp_unit_residual",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 22, fundamental theorem of calculus",
+    "reason": "int_0^1 e^x dx=e-1, so subtracting e-1 gives 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(exp(x), x, 0, 1)-(e-1))",
+    "exact": "0"
+  },
+  {
+    "id": "ra23_riemann_integral_reciprocal_to_e",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 22, fundamental theorem of calculus",
+    "reason": "int_1^e dx/x=log(e)-log(1)=1, so subtracting 1 gives 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(1/x, x, 1, e)-1)",
+    "exact": "0"
+  },
+  {
+    "id": "ra23_riemann_substitution_gaussian_factor",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 22, fundamental theorem of calculus",
+    "reason": "Substituting u=x^2, int_0^1 2x e^(x^2) dx=int_0^1 e^u du=e-1, so the residual is 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(2*x*exp(x^2), x, 0, 1)-(e-1))",
+    "exact": "0"
+  },
+  {
+    "id": "ra23_riemann_parts_log_shift",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 22, fundamental theorem of calculus",
+    "reason": "Integration by parts gives int_0^1 log(1+x) dx=2log(2)-1, so the residual is 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(log(1+x), x, 0, 1)-(2*log(2)-1))",
+    "exact": "0"
+  },
+  {
+    "id": "ra23_riemann_average_sqrt_interval",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_lec_full.pdf",
+    "reference": "MIT 18.100A Lecture 22, fundamental theorem of calculus",
+    "reason": "The average of sqrt(x) on [0,4] is (1/4)(2/3)4^(3/2)=4/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sqrt(x), x, 0, 4)/4",
+    "exact": "4/3"
+  }
+]

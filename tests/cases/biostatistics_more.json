@@ -1,0 +1,613 @@
+[
+  {
+    "id": "biostat2_standardized_ate",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "Standardization over strata with weights 3/5,2/5 and risk differences 1/10,1/5 gives 3/50+2/25=7/50.",
+    "expr": "(3/5)*(1/10)+(2/5)*(1/5)",
+    "exact": "7/50"
+  },
+  {
+    "id": "biostat2_att_strata",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "ATT weights strata by treated distribution 3/4,1/4: (3/4)(1/10)+(1/4)(1/5)=1/8.",
+    "expr": "(3/4)*(1/10)+(1/4)*(1/5)",
+    "exact": "1/8"
+  },
+  {
+    "id": "biostat2_hajek_ipw_mean",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "Hajek IPW treated mean: (8/(4/5)+6/(3/5))/(10/(4/5)+10/(3/5))=(10+10)/(25/2+50/3)=120/175=24/35.",
+    "expr": "(8/(4/5)+6/(3/5))/(10/(4/5)+10/(3/5))",
+    "exact": "24/35"
+  },
+  {
+    "id": "biostat2_stabilized_weight",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "Stabilized treated weight P(A=1)/e= (2/5)/(4/5)=1/2.",
+    "expr": "(2/5)/(4/5)",
+    "exact": "1/2"
+  },
+  {
+    "id": "biostat2_overlap_weight_treated",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "Overlap weight for a treated unit is 1-e=1-7/10=3/10.",
+    "expr": "1-7/10",
+    "exact": "3/10"
+  },
+  {
+    "id": "biostat2_aipw_treated_pseudo",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "AIPW treated pseudo-outcome mu1+(Y-mu1)/e with mu1=3/10,Y=1,e=1/2 gives 3/10+7/5=17/10.",
+    "expr": "3/10+(1-3/10)/(1/2)",
+    "exact": "17/10"
+  },
+  {
+    "id": "biostat2_aipw_control_pseudo",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "AIPW control pseudo-outcome mu0-(Y-mu0)/(1-e) with mu0=1/5,Y=1,e=1/2 gives 1/5-8/5=-7/5.",
+    "expr": "1/5-(1-1/5)/(1-1/2)",
+    "exact": "-7/5"
+  },
+  {
+    "id": "biostat2_propensity_odds",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "Propensity odds e/(1-e) at e=4/5 equals 4.",
+    "expr": "(4/5)/(1-4/5)",
+    "exact": "4"
+  },
+  {
+    "id": "biostat2_standardized_mean_difference",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "SMD=(12-10)/sqrt((16+9)/2)=2/sqrt(25/2).",
+    "expr": "numeric(2/sqrt(25/2), digits: 16)",
+    "approx": 0.565685424949238,
+    "atol": 1e-14
+  },
+  {
+    "id": "biostat2_variance_ratio_balance",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "Variance ratio for balance is 16/9.",
+    "expr": "16/9",
+    "exact": "16/9"
+  },
+  {
+    "id": "biostat2_proportion_mediated",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "Natural indirect effect (3/10)*2=3/5 and total effect 1, so proportion mediated is 3/5.",
+    "expr": "((3/10)*2)/1",
+    "exact": "3/5"
+  },
+  {
+    "id": "biostat2_controlled_direct_effect",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "Controlled direct effect at fixed mediator: risk difference 7/20-1/5=3/20.",
+    "expr": "7/20-1/5",
+    "exact": "3/20"
+  },
+  {
+    "id": "biostat2_iv_wald_estimand",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "Wald IV estimand: reduced-form effect 3/25 divided by first stage 3/5 equals 1/5.",
+    "expr": "(3/25)/(3/5)",
+    "exact": "1/5"
+  },
+  {
+    "id": "biostat2_complier_proportion",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "Complier proportion is treated take-up minus control take-up: 7/10-1/10=3/5.",
+    "expr": "7/10-1/10",
+    "exact": "3/5"
+  },
+  {
+    "id": "biostat2_e_value_rr2",
+    "source": "https://old.ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-s897-machine-learning-for-healthcare-spring-2019/lecture-videos/lecture-14-causal-inference-part-1/gRkUhg9Wb-I.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 14, causal inference (graduate)",
+    "reason": "E-value for RR=2 is 2+sqrt(2*(2-1))=2+sqrt(2).",
+    "expr": "numeric(2+sqrt(2), digits: 16)",
+    "approx": 3.414213562373095,
+    "atol": 1e-14
+  },
+  {
+    "id": "biostat2_unstructured_cov_params",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "Unstructured covariance for 6 occasions has 6*7/2=21 parameters.",
+    "expr": "6*7/2",
+    "exact": "21"
+  },
+  {
+    "id": "biostat2_toeplitz_cov_params",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "Homogeneous Toeplitz covariance for 6 occasions has one parameter per lag 0..5, i.e. 6.",
+    "expr": "5+1",
+    "exact": "6"
+  },
+  {
+    "id": "biostat2_ar1_covariance_lag3",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "AR(1) covariance sigma^2 rho^3 with sigma^2=9,rho=1/2 gives 9/8.",
+    "expr": "9*(1/2)^3",
+    "exact": "9/8"
+  },
+  {
+    "id": "biostat2_compound_symmetry_cov",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "Compound-symmetry covariance rho*sigma^2=(2/5)*25=10.",
+    "expr": "(2/5)*25",
+    "exact": "10"
+  },
+  {
+    "id": "biostat2_random_slope_intercept_corr",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "Random intercept-slope correlation 3/sqrt(4*9)=3/6=1/2.",
+    "expr": "3/sqrt(4*9)",
+    "exact": "1/2"
+  },
+  {
+    "id": "biostat2_glmm_marginal_attenuation",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "Logistic GLMM marginal coefficient approx beta/sqrt(1+c^2 sigma_b^2), c=16sqrt(3)/(15pi), beta=2, sigma_b^2=3.",
+    "expr": "numeric(2/sqrt(1+(16*sqrt(3)/(15*pi))^2*3), digits: 16)",
+    "approx": 1.401128944354769,
+    "atol": 1e-14
+  },
+  {
+    "id": "biostat2_gee_qic",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "QIC=-2Q+2tr(Omega V) with Q=-50 and trace 3 gives 100+6=106.",
+    "expr": "-2*(-50)+2*3",
+    "exact": "106"
+  },
+  {
+    "id": "biostat2_sandwich_variance_scalar",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "Scalar sandwich variance bread*meat*bread=(1/4)*8*(1/4)=1/2.",
+    "expr": "(1/4)*8*(1/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "biostat2_dropout_ipw_weight",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "Cumulative retention (9/10)(4/5)(3/4)=27/50, so dropout IPW weight is 50/27.",
+    "expr": "1/((9/10)*(4/5)*(3/4))",
+    "exact": "50/27"
+  },
+  {
+    "id": "biostat2_pattern_mixture_mean",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "Pattern-mixture mean: (7/10)*10+(3/10)*(10-2)=7+12/5=47/5.",
+    "expr": "(7/10)*10+(3/10)*(10-2)",
+    "exact": "47/5"
+  },
+  {
+    "id": "biostat2_shared_parameter_hazard",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "Shared-parameter hazard multiplier exp(alpha*b)=exp((1/2)*2)=e.",
+    "expr": "numeric(exp((1/2)*2), digits: 16)",
+    "approx": 2.718281828459045,
+    "atol": 1e-14
+  },
+  {
+    "id": "biostat2_latent_class_posterior",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "Posterior class probability (3/10)(4/5)/((3/10)(4/5)+(7/10)(1/5))=(12/50)/(19/50)=12/19.",
+    "expr": "((3/10)*(4/5))/((3/10)*(4/5)+(7/10)*(1/5))",
+    "exact": "12/19"
+  },
+  {
+    "id": "biostat2_growth_mixture_entropy",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "Relative entropy for posteriors 9/10,1/10 is 1+( (9/10)log(9/10)+(1/10)log(1/10) )/log(2).",
+    "expr": "numeric(1+((9/10)*log(9/10)+(1/10)*log(1/10))/log(2), digits: 16)",
+    "approx": 0.531004406410719,
+    "atol": 1e-14
+  },
+  {
+    "id": "biostat2_three_level_variance_partition",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "School-level variance partition 2/(2+3+5)=1/5.",
+    "expr": "2/(2+3+5)",
+    "exact": "1/5"
+  },
+  {
+    "id": "biostat2_fractional_polynomial_value",
+    "source": "https://content.sph.harvard.edu/fitzmaur/ala2e/bio226-bw-slides-2007.pdf",
+    "reference": "Harvard BIO 226 Applied Longitudinal Analysis slides (graduate)",
+    "reason": "Fractional-polynomial term 2*x^(-1)+3*sqrt(x) at x=4 equals 1/2+6=13/2.",
+    "expr": "2*(4^(-1))+3*sqrt(4)",
+    "exact": "13/2"
+  },
+  {
+    "id": "biostat2_cure_model_survival",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "Mixture cure survival pi+(1-pi)S_u=(1/4)+(3/4)(2/5)=11/20.",
+    "expr": "1/4+(3/4)*(2/5)",
+    "exact": "11/20"
+  },
+  {
+    "id": "biostat2_gamma_frailty_marginal_survival",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "Gamma-frailty marginal survival (1+theta*Lambda)^(-1/theta) with theta=1/2,Lambda=2 gives 2^(-2)=1/4.",
+    "expr": "(1+(1/2)*2)^(-2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "biostat2_frailty_posterior_mean",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "Gamma frailty posterior mean (shape+events)/(rate+cumhaz)=(2+1)/(4+2)=1/2.",
+    "expr": "(2+1)/(4+2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "biostat2_mean_cumulative_function",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "Nelson-Aalen mean cumulative function increment sum d/Y=2/20+3/15=3/10.",
+    "expr": "2/20+3/15",
+    "exact": "3/10"
+  },
+  {
+    "id": "biostat2_multistate_two_step_death",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "Two-step death probability: 1/20+(1/5)(3/10)+(3/4)(1/20)=59/400.",
+    "expr": "1/20+(1/5)*(3/10)+(3/4)*(1/20)",
+    "exact": "59/400"
+  },
+  {
+    "id": "biostat2_aalen_additive_cumhaz",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "Aalen additive cumulative hazard integral of beta(t)=1/10+t/20 over [0,2] is 1/5+1/10=3/10; encoded as the integral.",
+    "expr": "integrate(1/10+t/20, t, 0, 2)",
+    "exact": "3/10",
+    "setup": "symbol t: Real"
+  },
+  {
+    "id": "biostat2_aft_median_ratio",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "AFT median ratio exp(beta) with beta=log(1/2) equals 1/2.",
+    "expr": "simplify(exp(log(1/2)))",
+    "exact": "1/2"
+  },
+  {
+    "id": "biostat2_proportional_odds_survival",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "Proportional-odds survival: baseline odds S/(1-S)=3 scaled by 1/2 gives odds 3/2, hence S=(3/2)/(5/2)=3/5.",
+    "expr": "(3/2)/(1+3/2)",
+    "exact": "3/5"
+  },
+  {
+    "id": "biostat2_subdistribution_hazard",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "Fine-Gray subdistribution hazard f1/(1-F1)=(3/50)/(4/5)=3/40.",
+    "expr": "(3/50)/(4/5)",
+    "exact": "3/40"
+  },
+  {
+    "id": "biostat2_cause_specific_cif_increment",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "CIF increment S(t-)*dLambda1=(4/5)(1/20)=1/25.",
+    "expr": "(4/5)*(1/20)",
+    "exact": "1/25"
+  },
+  {
+    "id": "biostat2_left_truncation_conditional_survival",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "Left-truncated conditional survival S(5)/S(2)=(3/5)/(4/5)=3/4.",
+    "expr": "(3/5)/(4/5)",
+    "exact": "3/4"
+  },
+  {
+    "id": "biostat2_interval_censoring_likelihood",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "Interval-censoring contribution S(L)-S(R)=7/10-9/20=1/4.",
+    "expr": "7/10-9/20",
+    "exact": "1/4"
+  },
+  {
+    "id": "biostat2_ipcw_weight",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "Censoring survival (9/10)(4/5)=18/25, so IPCW weight is 25/18.",
+    "expr": "1/((9/10)*(4/5))",
+    "exact": "25/18"
+  },
+  {
+    "id": "biostat2_landmark_dynamic_prediction",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "Landmark dynamic prediction S(8)/S(3)=(9/20)/(3/4)=3/5.",
+    "expr": "(9/20)/(3/4)",
+    "exact": "3/5"
+  },
+  {
+    "id": "biostat2_years_life_lost",
+    "source": "https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/bb90798d8fcd4ffb786a5016a8da2d11_MIT6_S897S19_lec6note.pdf",
+    "reference": "MIT 6.S897/HST.956 Lecture 6, Sec. 1 survival modeling (graduate)",
+    "reason": "Years life lost to horizon 10 with RMST 15/2 is 10-15/2=5/2.",
+    "expr": "10-15/2",
+    "exact": "5/2"
+  },
+  {
+    "id": "biostat2_meta_fixed_effect_pooled",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "Inverse-variance pooled estimate with weights 1,1/4 and estimates 1,2: (1+1/2)/(5/4)=6/5.",
+    "expr": "(1*1+(1/4)*2)/(1+1/4)",
+    "exact": "6/5"
+  },
+  {
+    "id": "biostat2_dersimonian_laird_tau2",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "DL tau^2=max(0,(Q-df)/(sum w - sum w^2/sum w)); Q=5,df=1,w=(1,1) gives 4/1=4.",
+    "expr": "(5-1)/(2-(1+1)/2)",
+    "exact": "4"
+  },
+  {
+    "id": "biostat2_i_squared",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "I^2=(Q-df)/Q with Q=5,df=1 equals 4/5.",
+    "expr": "(5-1)/5",
+    "exact": "4/5"
+  },
+  {
+    "id": "biostat2_prediction_interval_halfwidth",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "Prediction-interval half-width 1.96*sqrt(tau^2+se^2)=1.96*sqrt(3+1)=3.92=98/25.",
+    "expr": "(196/100)*sqrt(3+1)",
+    "exact": "98/25"
+  },
+  {
+    "id": "biostat2_diagnostic_odds_ratio",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "Diagnostic odds ratio (sens/(1-sens))/((1-spec)/spec) with sens=9/10,spec=4/5 gives 9/(1/4)=36.",
+    "expr": "((9/10)/(1/10))/((1/5)/(4/5))",
+    "exact": "36"
+  },
+  {
+    "id": "biostat2_auc_mann_whitney_ties",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "AUC with ties: (wins+ties/2)/pairs=(70+10/2)/100=3/4.",
+    "expr": "(70+10/2)/100",
+    "exact": "3/4"
+  },
+  {
+    "id": "biostat2_decision_curve_net_benefit",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "Net benefit TP/n-(FP/n)*pt/(1-pt) with TP/n=2/25,FP/n=1/10,pt=1/5 gives 2/25-1/40=11/200.",
+    "expr": "2/25-(1/10)*((1/5)/(4/5))",
+    "exact": "11/200"
+  },
+  {
+    "id": "biostat2_brier_score_two",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "Brier score mean of (1-4/5)^2 and (0-1/5)^2 equals 1/25.",
+    "expr": "((1-4/5)^2+(0-1/5)^2)/2",
+    "exact": "1/25"
+  },
+  {
+    "id": "biostat2_hardy_weinberg_heterozygosity",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "Heterozygosity 2pq with p=3/10,q=7/10 equals 21/50.",
+    "expr": "2*(3/10)*(7/10)",
+    "exact": "21/50"
+  },
+  {
+    "id": "biostat2_genomic_inflation_lambda",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "Genomic inflation median chi-square 0.91 divided by null median 0.455 equals 2.",
+    "expr": "(91/100)/(455/1000)",
+    "exact": "2"
+  },
+  {
+    "id": "biostat2_polygenic_score_variance",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "PGS variance sum beta^2*2p(1-p): (1/4)(1/2)+(1/9)(3/8)=1/8+1/24=1/6.",
+    "expr": "(1/4)*(1/2)+(1/9)*(3/8)",
+    "exact": "1/6"
+  },
+  {
+    "id": "biostat2_ld_r_squared",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "LD r^2=D^2/(p1(1-p1)p2(1-p2)) with D=3/50 and denominator 36/2500 gives 1/4.",
+    "expr": "(3/50)^2/(36/2500)",
+    "exact": "1/4"
+  },
+  {
+    "id": "biostat2_bym_spatial_fraction",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "BYM structured variance fraction 3/(3+1)=3/4.",
+    "expr": "3/(3+1)",
+    "exact": "3/4"
+  },
+  {
+    "id": "biostat2_effective_reproduction_number",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "Effective reproduction number R0*S/N=3*(3/5)=9/5.",
+    "expr": "3*(3/5)",
+    "exact": "9/5"
+  },
+  {
+    "id": "biostat2_chapman_capture_recapture",
+    "source": "https://intranet.hsph.harvard.edu/biostatistics/wp-content/uploads/sites/59/2025/03/BIO-SM_handbook.pdf",
+    "reference": "Harvard Biostatistics SM Handbook 2024-2025, Sec. 2.10 graduate core (BST 210/223/226) and electives",
+    "reason": "Chapman estimator ((99+1)(79+1)/(19+1))-1=400-1=399.",
+    "expr": "((99+1)*(79+1)/(19+1))-1",
+    "exact": "399"
+  },
+  {
+    "id": "biostat2_obf_alpha_spending_quarter",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "Lan-DeMets O'Brien-Fleming spending at t=1/4, alpha=1/20: 2-2Phi(1.96/sqrt(1/4))=2-2Phi(3.92); numeric quadrature tolerance stated.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(2-2*(1/2+integrate(exp(-x^2/2), x, 0, 392/100)/sqrt(2*pi)), digits: 16)",
+    "approx": 8.8548968624e-05,
+    "atol": 1e-06
+  },
+  {
+    "id": "biostat2_conditional_power_current_trend",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "Conditional power under current trend Phi((Z/sqrt(t)-1.96)/sqrt(1-t)) with Z=3/2,t=1/2; numeric quadrature tolerance stated.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(1/2+integrate(exp(-x^2/2), x, 0, ((3/2)/sqrt(1/2)-196/100)/sqrt(1-1/2))/sqrt(2*pi), digits: 16)",
+    "approx": 0.590231848861008,
+    "atol": 1e-06
+  },
+  {
+    "id": "biostat2_normal_normal_posterior_mean",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "Normal-normal posterior mean with prior mean 0 var 4 and data mean 10 var 1: (0/4+10/1)/(1/4+1)=8.",
+    "expr": "(0/4+10/1)/(1/4+1)",
+    "exact": "8"
+  },
+  {
+    "id": "biostat2_normal_normal_posterior_variance",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "Posterior variance 1/(1/4+1)=4/5.",
+    "expr": "1/(1/4+1)",
+    "exact": "4/5"
+  },
+  {
+    "id": "biostat2_beta_binomial_predictive",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "Beta(8,2) predictive P(at least one success in 2)=1-(2/10)(3/11)=52/55.",
+    "expr": "1-(2/10)*(3/11)",
+    "exact": "52/55"
+  },
+  {
+    "id": "biostat2_response_adaptive_randomization",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "Response-adaptive allocation sqrt(p1)/(sqrt(p1)+sqrt(p2)) with p1=16/25,p2=9/25 gives (4/5)/(7/5)=4/7.",
+    "expr": "sqrt(16/25)/(sqrt(16/25)+sqrt(9/25))",
+    "exact": "4/7"
+  },
+  {
+    "id": "biostat2_boin_escalation_boundary",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "BOIN escalation boundary log((1-phi1)/(1-phi))/log(phi(1-phi1)/(phi1(1-phi))) with phi=3/10,phi1=9/50.",
+    "expr": "numeric(log((1-9/50)/(1-3/10))/log(((3/10)*(1-9/50))/((9/50)*(1-3/10))), digits: 16)",
+    "approx": 0.236490685236468,
+    "atol": 1e-14
+  },
+  {
+    "id": "biostat2_win_odds",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "Win odds (wins+ties/2)/(losses+ties/2)=(120+10)/(80+10)=13/9.",
+    "expr": "(120+20/2)/(80+20/2)",
+    "exact": "13/9"
+  },
+  {
+    "id": "biostat2_covariate_adjustment_variance_factor",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "ANCOVA variance factor 1-rho^2 with rho=3/5 equals 16/25.",
+    "expr": "1-(3/5)^2",
+    "exact": "16/25"
+  },
+  {
+    "id": "biostat2_shared_control_allocation_ratio",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "Optimal shared-control allocation ratio sqrt(k) for k=4 experimental arms equals 2.",
+    "expr": "sqrt(4)",
+    "exact": "2"
+  },
+  {
+    "id": "biostat2_smart_regime_mean",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "SMART regime mean by weighted replication: (1/2)(4/5)+(1/2)(2/5)=3/5 with equal first-stage weights.",
+    "expr": "(1/2)*(4/5)+(1/2)*(2/5)",
+    "exact": "3/5"
+  },
+  {
+    "id": "biostat2_composite_estimand_risk",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "Composite estimand risk: death 1/10 plus hospitalization among survivors (9/10)(1/5)=7/25.",
+    "expr": "1/10+(9/10)*(1/5)",
+    "exact": "7/25"
+  },
+  {
+    "id": "biostat2_group_sequential_inflation_n",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "Inflated sample size 200*(21/20)=210 under group-sequential inflation factor 21/20.",
+    "expr": "200*(21/20)",
+    "exact": "210"
+  },
+  {
+    "id": "biostat2_futility_beta_spending",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "Beta spending at information fraction 1/2 with total beta 1/5 under linear spending gives (1/2)(1/5)=1/10.",
+    "expr": "(1/2)*(1/5)",
+    "exact": "1/10"
+  },
+  {
+    "id": "biostat2_cluster_crossover_period_effect",
+    "source": "https://live.ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/11b4116aa55b4e0288141bd40a39104f_MIT18_650F16_Parametric_HT.pdf",
+    "reference": "MIT 18.650 Lecture 5, parametric hypothesis testing and clinical trials (graduate)",
+    "reason": "Cluster-crossover period effect estimated by half the sum of sequence differences: (3+1)/2=2.",
+    "expr": "(3+1)/2",
+    "exact": "2"
+  }
+]

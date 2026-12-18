@@ -1,0 +1,628 @@
+[
+  {
+    "id": "che22_tr_biot_number",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: conduction and convection resistances",
+    "reason": "Bi=hL/k with h=50, L=1/10, k=5 (scaled units) gives 5/5.",
+    "expr": "50*(1/10)/5",
+    "exact": "1"
+  },
+  {
+    "id": "che22_tr_fourier_number",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: transient conduction",
+    "reason": "Fo=alpha*t/L^2 with alpha=1/10000, t=100, L=1/10 gives (1/100)/(1/100).",
+    "expr": "(1/10000)*100/(1/10)^2",
+    "exact": "1"
+  },
+  {
+    "id": "che22_tr_series_thermal_resistance",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: composite walls",
+    "reason": "Series resistances 1/2 and 1/3 (scaled) add.",
+    "expr": "1/2+1/3",
+    "exact": "5/6"
+  },
+  {
+    "id": "che22_tr_overall_heat_transfer",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: overall heat transfer coefficient",
+    "reason": "1/U=1/10+1/15=1/6 for film coefficients 10 and 15 (scaled), so U=6.",
+    "expr": "1/(1/10+1/15)",
+    "exact": "6"
+  },
+  {
+    "id": "che22_tr_cylindrical_conduction",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: conduction in cylindrical coordinates",
+    "reason": "Heat rate per length 2*pi*k*dT/ln(r2/r1) with k=3, dT=10, r2/r1=e, so the logarithm is 1 and the rate is 60*pi. Approx rounded to 15 decimals; atol 1e-12 covers rounding.",
+    "expr": "numeric(2*pi*3*10/log(exp(1)), digits: 16)",
+    "approx": 188.49555921538757,
+    "atol": 1e-12
+  },
+  {
+    "id": "che22_tr_spherical_conduction",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: conduction in spherical coordinates",
+    "reason": "Q=4*pi*k*r1*r2*dT/(r2-r1) with k=1, r1=1, r2=2, dT=10 gives 80*pi. Approx rounded to 15 decimals; atol 1e-12 covers rounding.",
+    "expr": "numeric(4*pi*1*1*2*10/(2-1), digits: 16)",
+    "approx": 251.32741228718345,
+    "atol": 1e-12
+  },
+  {
+    "id": "che22_tr_fin_efficiency",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: extended surfaces",
+    "reason": "Straight-fin efficiency tanh(mL)/(mL) at mL=1 is tanh(1). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(tanh(1)/1, digits: 16)",
+    "approx": 0.761594155955765,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_tr_fin_parameter",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: extended surfaces",
+    "reason": "m=sqrt(hP/(kA))=sqrt(10*2/(5*1))=sqrt(4) in scaled units.",
+    "expr": "sqrt(10*2/(5*1))",
+    "exact": "2"
+  },
+  {
+    "id": "che22_tr_lumped_time_constant",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: lumped capacitance",
+    "reason": "tau=rho*V*c/(hA)=1000*(1/100)*4000/(50*1) seconds in scaled units.",
+    "expr": "1000*(1/100)*4000/(50*1)",
+    "exact": "800"
+  },
+  {
+    "id": "che22_tr_lumped_temperature_ratio",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: lumped capacitance",
+    "reason": "The lumped temperature excess decays as exp(-t/tau); at t=tau the ratio is exp(-1). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-1), digits: 16)",
+    "approx": 0.367879441171442,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_tr_dittus_boelter_nusselt",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: turbulent internal convection",
+    "reason": "Nu=0.023*Re^(4/5)*Pr^(2/5) at Re=100000, Pr=7 (heating exponent 2/5). Approx rounded to 15 decimals; atol 1e-12 covers rounding.",
+    "expr": "numeric(0.023*100000^(4/5)*7^(2/5), digits: 16)",
+    "approx": 500.9184776310397,
+    "atol": 1e-12
+  },
+  {
+    "id": "che22_tr_reynolds_number",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: dimensionless groups",
+    "reason": "Re=rho*v*D/mu=1000*2*(1/10)/(1/1000) in scaled units.",
+    "expr": "1000*2*(1/10)/(1/1000)",
+    "exact": "200000"
+  },
+  {
+    "id": "che22_tr_prandtl_number",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: dimensionless groups",
+    "reason": "Pr=nu/alpha=(7/1000000)/(1/1000000)=7, typical of water.",
+    "expr": "(7/1000000)/(1/1000000)",
+    "exact": "7"
+  },
+  {
+    "id": "che22_tr_schmidt_number",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: mass transfer dimensionless groups",
+    "reason": "Sc=nu/D=(1/1000000)/(1/1000000000)=1000, typical of a liquid.",
+    "expr": "(1/1000000)/(1/1000000000)",
+    "exact": "1000"
+  },
+  {
+    "id": "che22_tr_film_mass_transfer_coefficient",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: film theory",
+    "reason": "Film coefficient kc=D/delta=(1/1000000000)/(1/10000) in scaled units.",
+    "expr": "(1/1000000000)/(1/10000)",
+    "exact": "1/100000"
+  },
+  {
+    "id": "che22_tr_fick_flux",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: Fickian diffusion",
+    "reason": "Molar flux D*dC/L=(2/100000)*100/(1/100)=1/5 in scaled units.",
+    "expr": "(2/100000)*100/(1/100)",
+    "exact": "1/5"
+  },
+  {
+    "id": "che22_tr_stagnant_film_flux",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: diffusion through a stagnant film",
+    "reason": "Stagnant-film flux prefactor 2 (scaled) times ln((P-pA2)/(P-pA1)) with pressure ratio e gives 2. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*log(exp(1)), digits: 16)",
+    "approx": 2.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_tr_diffusion_penetration_depth",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: transient diffusion",
+    "reason": "Penetration depth sqrt(4*D*t) with D=1/10000, t=2500 gives sqrt(1).",
+    "expr": "sqrt(4*(1/10000)*2500)",
+    "exact": "1"
+  },
+  {
+    "id": "che22_tr_peclet_number",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: advection versus diffusion",
+    "reason": "Pe=vL/alpha=2*(1/2)/(1/1000)=1000 in scaled units.",
+    "expr": "2*(1/2)/(1/1000)",
+    "exact": "1000"
+  },
+  {
+    "id": "che22_tr_lmtd",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: heat exchangers",
+    "reason": "Log-mean temperature difference (80-20)/ln(80/20)=60/ln(4) for terminal differences 80 and 20. Approx rounded to 15 decimals; atol 1e-12 covers rounding.",
+    "expr": "numeric((80-20)/log(80/20), digits: 16)",
+    "approx": 43.2808512266689,
+    "atol": 1e-12
+  },
+  {
+    "id": "che22_tr_ntu_effectiveness",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: heat exchanger effectiveness-NTU",
+    "reason": "For a phase-change exchanger (Cr=0) effectiveness is 1-exp(-NTU); at NTU=1 this is 1-exp(-1). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1-exp(-1), digits: 16)",
+    "approx": 0.632120558828558,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_tr_radiation_temperature_ratio",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: radiative heat transfer",
+    "reason": "Blackbody emissive power scales as T^4, so doubling T from 300 to 600 multiplies it by 2^4.",
+    "expr": "(600/300)^4",
+    "exact": "16"
+  },
+  {
+    "id": "che22_tr_h_from_nusselt",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: convective coefficient from Nusselt number",
+    "reason": "h=Nu*k/D=100*(3/100)/(1/10)=30 in scaled units.",
+    "expr": "100*(3/100)/(1/10)",
+    "exact": "30"
+  },
+  {
+    "id": "che22_tr_boundary_layer_thickness",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: laminar boundary layer",
+    "reason": "Blasius delta/x=5/sqrt(Re_x); at Re_x=250000, sqrt is 500, giving 5/500.",
+    "expr": "5/sqrt(250000)",
+    "exact": "1/100"
+  },
+  {
+    "id": "che22_tr_chilton_colburn_j",
+    "source": "https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 2.57 Nano-to-Macro Transport Processes (graduate), lecture notes: heat-mass transfer analogy",
+    "reason": "Chilton-Colburn j=St*Pr^(2/3) with St=1/100, Pr=8 gives (1/100)*4=1/25. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((1/100)*8^(2/3), digits: 16)",
+    "approx": 0.04,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_rx_cstr_first_order_conversion",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 5: CSTR",
+    "reason": "First-order CSTR conversion X=Da/(1+Da); at Da=3 this is 3/4.",
+    "expr": "3/(1+3)",
+    "exact": "3/4"
+  },
+  {
+    "id": "che22_rx_cstr_damkohler_for_conversion",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 5: CSTR",
+    "reason": "Inverting X=Da/(1+Da) at X=9/10 gives Da=X/(1-X)=9.",
+    "expr": "(9/10)/(1-9/10)",
+    "exact": "9"
+  },
+  {
+    "id": "che22_rx_pfr_first_order_conversion",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 8: plug flow reactor",
+    "reason": "First-order PFR conversion X=1-exp(-k*tau); at k*tau=2 this is 1-exp(-2). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1-exp(-2), digits: 16)",
+    "approx": 0.864664716763387,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_rx_cstr_pfr_volume_ratio",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 9: reactor size comparisons",
+    "reason": "For first-order X=9/10, V_CSTR/V_PFR=[X/(1-X)]/[-ln(1-X)]=9/ln(10). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(9/log(10), digits: 16)",
+    "approx": 3.908650337129266,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_rx_batch_half_life",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 7: batch reactor",
+    "reason": "First-order half-life ln(2)/k with k=1/2 (scaled) is 2*ln(2). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(2)/(1/2), digits: 16)",
+    "approx": 1.386294361119891,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_rx_batch_second_order_concentration",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 7: batch reactor",
+    "reason": "Second-order batch: 1/C=1/C0+k*t=1/2+(1/2)*3=2, so C=1/2 in scaled units.",
+    "expr": "1/(1/2+(1/2)*3)",
+    "exact": "1/2"
+  },
+  {
+    "id": "che22_rx_cstr_second_order_group",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 5: CSTR",
+    "reason": "Second-order CSTR group tau*k*C0=X/(1-X)^2; at X=1/2 this equals 2.",
+    "expr": "(1/2)/(1-1/2)^2",
+    "exact": "2"
+  },
+  {
+    "id": "che22_rx_tanks_in_series_conversion",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 10: tanks in series model",
+    "reason": "Three equal CSTRs with total Da=3: X=1-(1+Da/3)^(-3)=1-1/8.",
+    "expr": "1-(1+3/3)^(-3)",
+    "exact": "7/8"
+  },
+  {
+    "id": "che22_rx_cstr_rtd_value",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 10: residence time distribution",
+    "reason": "CSTR RTD E(t)=(1/tau)exp(-t/tau); at t=tau=2 (scaled) this is exp(-1)/2. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((1/2)*exp(-1), digits: 16)",
+    "approx": 0.183939720585721,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_rx_rtd_variance_tanks",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 10: residence time distribution",
+    "reason": "Tanks-in-series RTD variance ratio sigma^2/tau^2=1/n; for n=4 it is 1/4.",
+    "expr": "1/4",
+    "exact": "1/4"
+  },
+  {
+    "id": "che22_rx_mean_residence_time",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 5: CSTR",
+    "reason": "Mean residence time tau=V/v=10/(1/2)=20 in scaled units.",
+    "expr": "10/(1/2)",
+    "exact": "20"
+  },
+  {
+    "id": "che22_rx_parallel_selectivity",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 6: selectivity vs conversion",
+    "reason": "Parallel first-order paths with k1=3, k2=1 give desired-product selectivity k1/(k1+k2)=3/4.",
+    "expr": "3/(3+1)",
+    "exact": "3/4"
+  },
+  {
+    "id": "che22_rx_series_optimum_time",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 6: selectivity vs conversion",
+    "reason": "For A->B->C with k1=1, k2=2 (scaled), B peaks at t=ln(k2/k1)/(k2-k1)=ln(2). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(2/1)/(2-1), digits: 16)",
+    "approx": 0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_rx_series_max_yield",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 6: selectivity vs conversion",
+    "reason": "Maximum intermediate yield (k1/k2)^(k2/(k2-k1)) with k1=1, k2=2 is (1/2)^2.",
+    "expr": "(1/2)^(2/(2-1))",
+    "exact": "1/4"
+  },
+  {
+    "id": "che22_rx_arrhenius_ratio",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 2: Arrhenius equation",
+    "reason": "k2/k1=exp(-(Ea/R)(1/T2-1/T1)) with Ea/R=3000 K, T1=300, T2=375: exponent is 3000/1500=2, so ratio is exp(2). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-3000*(1/375-1/300)), digits: 16)",
+    "approx": 7.38905609893065,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_rx_equilibrium_conversion",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 11: equilibrium limitations",
+    "reason": "For A<->B with K=9, equilibrium conversion X=K/(1+K)=9/10.",
+    "expr": "9/(1+9)",
+    "exact": "9/10"
+  },
+  {
+    "id": "che22_rx_reversible_cstr_conversion",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 11: equilibrium limitations",
+    "reason": "Reversible first-order CSTR: X=Da/(1+Da*(1+1/K)); Da=2, K=1 gives 2/5.",
+    "expr": "2/(1+2*(1+1/1))",
+    "exact": "2/5"
+  },
+  {
+    "id": "che22_rx_adiabatic_temperature_rise",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 11: nonisothermal reactors",
+    "reason": "Adiabatic rise (-dH)*C0*X/(rho*Cp)=100*2*(1/2)/4=25 in scaled units.",
+    "expr": "100*2*(1/2)/4",
+    "exact": "25"
+  },
+  {
+    "id": "che22_rx_thiele_modulus",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 20: reaction and diffusion in porous catalysts",
+    "reason": "Slab Thiele modulus L*sqrt(k/De)=(1/100)*sqrt(100/(1/10000))=(1/100)*1000.",
+    "expr": "(1/100)*sqrt(100/(1/10000))",
+    "exact": "10"
+  },
+  {
+    "id": "che22_rx_slab_effectiveness",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 20: effectiveness factor",
+    "reason": "Slab effectiveness eta=tanh(phi)/phi at phi=2. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(tanh(2)/2, digits: 16)",
+    "approx": 0.482013790037908,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_rx_sphere_effectiveness",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 20: effectiveness factor",
+    "reason": "Sphere effectiveness (3/phi)*(1/tanh(phi)-1/phi) at phi=3. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((3/3)*(1/tanh(3)-1/3), digits: 16)",
+    "approx": 0.671636489980356,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_rx_langmuir_coverage",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 16: adsorption isotherms",
+    "reason": "Langmuir coverage theta=K*P/(1+K*P); at K*P=4 this is 4/5.",
+    "expr": "4/(1+4)",
+    "exact": "4/5"
+  },
+  {
+    "id": "che22_rx_michaelis_menten_fraction",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 3: enzyme kinetics",
+    "reason": "Michaelis-Menten v/Vmax=S/(Km+S); at S=Km/3 this is (1/3)/(4/3)=1/4.",
+    "expr": "(1/3)/(1+1/3)",
+    "exact": "1/4"
+  },
+  {
+    "id": "che22_rx_chemostat_washout",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 13: chemostats",
+    "reason": "Washout dilution rate mu_max*S0/(Ks+S0)=(1/2)*9/(1+9)=9/20 in scaled units.",
+    "expr": "(1/2)*9/(1+9)",
+    "exact": "9/20"
+  },
+  {
+    "id": "che22_rx_levenspiel_integral",
+    "source": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/lecture-notes/",
+    "reference": "MIT 10.37 Chemical and Biological Reaction Engineering, Lecture 8: plug flow reactor",
+    "reason": "PFR Levenspiel integral of dX/(1-X) from X=0 to 1/2 (first-order, scaled) equals ln(2). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(1/(1-x), x, 0, 1/2), digits: 16)",
+    "approx": 0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_th_gibbs_phase_rule",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 12: phase rule",
+    "reason": "Gibbs phase rule F=C-P+2 with C=2 components and P=3 phases gives 1 degree of freedom.",
+    "expr": "2-3+2",
+    "exact": "1"
+  },
+  {
+    "id": "che22_th_fugacity_coefficient",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 17: fugacity and fugacity coefficients",
+    "reason": "Fugacity coefficient phi=f/P=9/10 for f=9, P=10 in scaled units.",
+    "expr": "9/10",
+    "exact": "9/10"
+  },
+  {
+    "id": "che22_th_activity",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 18: activity and activity coefficients",
+    "reason": "Activity a=gamma*x=(5/4)*(2/5)=1/2.",
+    "expr": "(5/4)*(2/5)",
+    "exact": "1/2"
+  },
+  {
+    "id": "che22_th_raoult_vapor_fraction",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 38: VLE phase equilibria",
+    "reason": "Raoult: y=x*Psat/P=(1/3)*(3/2)/1=1/2 in scaled units.",
+    "expr": "(1/3)*(3/2)/1",
+    "exact": "1/2"
+  },
+  {
+    "id": "che22_th_relative_volatility",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 38: VLE phase equilibria",
+    "reason": "Relative volatility (y1/x1)/(y2/x2)=((3/4)/(1/2))/((1/4)/(1/2))=3.",
+    "expr": "((3/4)/(1/2))/((1/4)/(1/2))",
+    "exact": "3"
+  },
+  {
+    "id": "che22_th_henry_law_solubility",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 42: gas-liquid solubility",
+    "reason": "Henry law x=p/H=(1/10)/5=1/50 in scaled units.",
+    "expr": "(1/10)/5",
+    "exact": "1/50"
+  },
+  {
+    "id": "che22_th_van_der_waals_pressure",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 15: equations of state",
+    "reason": "van der Waals P=RT/(V-b)-a/V^2 with scaled RT=24, V=2, b=1/2, a=6 gives 16-3/2.",
+    "expr": "24/(2-1/2)-6/2^2",
+    "exact": "29/2"
+  },
+  {
+    "id": "che22_th_compressibility_factor",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 15: real fluid properties",
+    "reason": "Z=PV/(RT) with scaled PV=9 and RT=10 gives 9/10.",
+    "expr": "9/10",
+    "exact": "9/10"
+  },
+  {
+    "id": "che22_th_virial_compressibility",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 29: virial equation of state",
+    "reason": "Truncated virial Z=1+B/V with B=-1/10, V=1 (scaled) gives 9/10.",
+    "expr": "1+(-1/10)/1",
+    "exact": "9/10"
+  },
+  {
+    "id": "che22_th_residual_gibbs",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 16: departure functions",
+    "reason": "Residual Gibbs energy RT*ln(phi) with scaled RT=10 and phi=exp(-1) equals -10.",
+    "expr": "simplify(10*log(exp(-1)))",
+    "exact": "-10"
+  },
+  {
+    "id": "che22_th_mixing_entropy",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 17: mixing functions",
+    "reason": "Ideal equimolar binary mixing entropy per mole divided by R is -(1/2 ln(1/2)+1/2 ln(1/2))=ln(2). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-((1/2)*log(1/2)+(1/2)*log(1/2)), digits: 16)",
+    "approx": 0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_th_mixing_gibbs",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 17: mixing functions",
+    "reason": "Ideal equimolar binary Gibbs energy of mixing divided by RT is -ln(2). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((1/2)*log(1/2)+(1/2)*log(1/2), digits: 16)",
+    "approx": -0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_th_margules_activity_coefficient",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 18: excess Gibbs energy models",
+    "reason": "One-parameter Margules ln(gamma1)=A*x2^2 with A=2, x2=1/2 gives ln(gamma1)=1/2, so gamma1=exp(1/2). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(2*(1/2)^2), digits: 16)",
+    "approx": 1.648721270700128,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_th_margules_derivative_identity",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 18: Gibbs-Duhem consistency",
+    "reason": "Derivative of Margules ln(gamma1)=2*(1-x)^2 with respect to x1 is -4*(1-x); the residual simplifies to zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(diff(2*(1-x)^2, x)-(-4*(1-x)))",
+    "exact": "0"
+  },
+  {
+    "id": "che22_th_clapeyron_slope",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 41: phase equilibria P-T relationships",
+    "reason": "Clapeyron slope dP/dT=dH/(T*dV)=9000/(300*(3/10))=100 in scaled units.",
+    "expr": "9000/(300*(3/10))",
+    "exact": "100"
+  },
+  {
+    "id": "che22_th_clausius_clapeyron_ratio",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 41: phase equilibria P-T relationships",
+    "reason": "ln(P2/P1)=-(dHvap/R)(1/T2-1/T1) with dHvap/R=3000 K, T1=300, T2=375 gives exponent 2, so P2/P1=exp(2). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-3000*(1/375-1/300)), digits: 16)",
+    "approx": 7.38905609893065,
+    "atol": 1e-14
+  },
+  {
+    "id": "che22_th_vant_hoff_slope",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 46: equilibrium constants",
+    "reason": "van't Hoff dlnK/dT=dH/(R*T^2); with scaled dH/R=90000 and T=300 this is 90000/90000=1.",
+    "expr": "90000/300^2",
+    "exact": "1"
+  },
+  {
+    "id": "che22_th_equilibrium_constant_from_gibbs",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 45: chemical equilibrium",
+    "reason": "K=exp(-dG/(RT)); when -dG/(RT)=ln(10), K=10.",
+    "expr": "simplify(exp(log(10)))",
+    "exact": "10"
+  },
+  {
+    "id": "che22_th_chemical_potential_shift",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 17: standard states",
+    "reason": "mu-mu0=RT*ln(a) with scaled RT=5 and activity a=exp(2) equals 10.",
+    "expr": "simplify(5*log(exp(2)))",
+    "exact": "10"
+  },
+  {
+    "id": "che22_th_partial_molar_volume_identity",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 17: partial molar properties",
+    "reason": "For total volume V=3*n1^2*n2 (scaled model), partial molar volume of 1 is dV/dn1=6*n1*n2; residual simplifies to zero.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(diff(3*x^2*y, x)-6*x*y)",
+    "exact": "0"
+  },
+  {
+    "id": "che22_th_euler_homogeneity_gibbs",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 8: Gibbs fundamental equation",
+    "reason": "Euler relation G=sum n_i*mu_i: 2*3+3*(-1)=3 in scaled units.",
+    "expr": "2*3+3*(-1)",
+    "exact": "3"
+  },
+  {
+    "id": "che22_th_excess_gibbs_margules",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 18: excess properties",
+    "reason": "Margules excess Gibbs GE/(RT)=A*x1*x2 with A=2, x1=x2=1/2 gives 1/2.",
+    "expr": "2*(1/2)*(1/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "che22_th_spinodal_curvature",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 44: phase stability and spinodal decomposition",
+    "reason": "Regular-solution curvature 1/(x(1-x))-2A at x=1/2, A=3 is 4-6=-2, inside the spinodal.",
+    "expr": "1/((1/2)*(1-1/2))-2*3",
+    "exact": "-2"
+  },
+  {
+    "id": "che22_th_regular_solution_critical_a",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 44: critical points",
+    "reason": "Critical point at x=1/2 needs curvature 4-2A=0, so A=4/2=2.",
+    "expr": "4/2",
+    "exact": "2"
+  },
+  {
+    "id": "che22_th_minimum_work_separation",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/pages/calendar/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), Session 38: minimum work of separation",
+    "reason": "Minimum work to separate an equimolar ideal binary mixture is RT*ln(2) per mole of feed; scaled RT=10 gives 10*ln(2). Approx rounded to 15 decimals; atol 1e-12 covers rounding.",
+    "expr": "numeric(10*log(2), digits: 16)",
+    "approx": 6.931471805599453,
+    "atol": 1e-12
+  }
+]

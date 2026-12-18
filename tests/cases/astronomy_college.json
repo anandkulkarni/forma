@@ -1,0 +1,609 @@
+[
+  {
+    "id": "astro25_kepler_period_four_au",
+    "source": "https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion",
+    "reference": "OpenStax Astronomy 3.1, Kepler's third law",
+    "reason": "In years and AU, P^2=a^3; for a=4, P=sqrt(64)=8 years.",
+    "expr": "sqrt(4^3)",
+    "exact": "8"
+  },
+  {
+    "id": "astro25_kepler_axis_period_27",
+    "source": "https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion",
+    "reference": "OpenStax Astronomy 3.1, Kepler's third law",
+    "reason": "In years and AU, a=(P^2)^(1/3); for P=27 years, a=9 AU. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric((27^2)^(1/3), digits: 16)",
+    "approx": 9.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro25_orbit_eccentricity_apsides",
+    "source": "https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion",
+    "reference": "OpenStax Astronomy 3.1, ellipse eccentricity",
+    "reason": "With perihelion 4 and aphelion 6, e=(6-4)/(6+4)=1/5.",
+    "expr": "(6-4)/(6+4)",
+    "exact": "1/5"
+  },
+  {
+    "id": "astro25_perihelion_distance",
+    "source": "https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion",
+    "reference": "OpenStax Astronomy 3.1, Kepler's first law",
+    "reason": "Perihelion is a(1-e)=10(1-1/5)=8 in the same length units.",
+    "expr": "10*(1-1/5)",
+    "exact": "8"
+  },
+  {
+    "id": "astro25_aphelion_distance",
+    "source": "https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion",
+    "reference": "OpenStax Astronomy 3.1, Kepler's first law",
+    "reason": "Aphelion is a(1+e)=10(1+1/5)=12 in the same length units.",
+    "expr": "10*(1+1/5)",
+    "exact": "12"
+  },
+  {
+    "id": "astro25_semiminor_axis",
+    "source": "https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion",
+    "reference": "OpenStax Astronomy 3.1, ellipse geometry",
+    "reason": "b=a sqrt(1-e^2)=5 sqrt(1-9/25)=5(4/5)=4.",
+    "expr": "5*sqrt(1-(3/5)^2)",
+    "exact": "4"
+  },
+  {
+    "id": "astro25_vis_viva_scaled",
+    "source": "https://openstax.org/books/astronomy/pages/3-3-newtons-universal-law-of-gravitation",
+    "reference": "OpenStax Astronomy 3.3, orbital motion",
+    "reason": "In scaled units GM=1, vis-viva gives v^2=2/r-1/a=2-1/2=3/2 at r=1, a=2.",
+    "expr": "2/1-1/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "astro25_circular_speed_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/3-3-newtons-universal-law-of-gravitation",
+    "reference": "OpenStax Astronomy 3.3, Newton's gravitation",
+    "reason": "Circular speed scales as 1/sqrt(r), so quadrupling r halves the speed.",
+    "expr": "sqrt(1/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "astro25_escape_to_circular_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/3-3-newtons-universal-law-of-gravitation",
+    "reference": "OpenStax Astronomy 3.3, escape velocity",
+    "reason": "Escape speed is sqrt(2) times circular-orbit speed at the same radius. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(sqrt(2), digits: 16)",
+    "approx": 1.414213562373095,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro25_gravity_distance_tripled",
+    "source": "https://openstax.org/books/astronomy/pages/3-3-newtons-universal-law-of-gravitation",
+    "reference": "OpenStax Astronomy 3.3, inverse-square gravitation",
+    "reason": "Gravitational force scales as 1/R^2, so tripling separation gives 1/9 the force.",
+    "expr": "1/3^2",
+    "exact": "1/9"
+  },
+  {
+    "id": "astro25_surface_gravity_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/3-3-newtons-universal-law-of-gravitation",
+    "reference": "OpenStax Astronomy 3.3, Newton's gravitation",
+    "reason": "Surface gravity scales as M/R^2; doubling both M and R gives 2/4=1/2.",
+    "expr": "2/2^2",
+    "exact": "1/2"
+  },
+  {
+    "id": "astro25_binary_total_mass",
+    "source": "https://openstax.org/books/astronomy/pages/3-3-newtons-universal-law-of-gravitation",
+    "reference": "OpenStax Astronomy 3.3, Newton form of Kepler's third law",
+    "reason": "In AU, years, and solar masses, M1+M2=a^3/P^2=1000/100=10.",
+    "expr": "10^3/10^2",
+    "exact": "10"
+  },
+  {
+    "id": "astro25_binary_mass_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/3-3-newtons-universal-law-of-gravitation",
+    "reference": "OpenStax Astronomy 3.3, center of mass",
+    "reason": "Distances from the center of mass obey M1/M2=a2/a1; with a1=2 and a2=3 the ratio is 3/2.",
+    "expr": "3/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "astro25_synodic_period",
+    "source": "https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion",
+    "reference": "OpenStax Astronomy 3.1, orbital periods",
+    "reason": "For periods 1 and 2 years, 1/S=1/1-1/2=1/2, so the synodic period S is 2 years.",
+    "expr": "1/(1/1-1/2)",
+    "exact": "2"
+  },
+  {
+    "id": "astro25_apsidal_speed_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion",
+    "reference": "OpenStax Astronomy 3.1, Kepler's second law",
+    "reason": "Equal areas imply perihelion-to-aphelion speed ratio equals aphelion-to-perihelion distance ratio, 6/4=3/2.",
+    "expr": "6/4",
+    "exact": "3/2"
+  },
+  {
+    "id": "astro25_frequency_wavelength_halved",
+    "source": "https://openstax.org/books/astronomy/pages/5-summary",
+    "reference": "OpenStax Astronomy 5.1, c=lambda f",
+    "reason": "At fixed c, halving wavelength doubles frequency.",
+    "expr": "1/(1/2)",
+    "exact": "2"
+  },
+  {
+    "id": "astro25_photon_energy_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/5-summary",
+    "reference": "OpenStax Astronomy 5.4, E=hf",
+    "reason": "Photon energy is inversely proportional to wavelength, so 400 nm photons carry twice the energy of 800 nm photons.",
+    "expr": "800/400",
+    "exact": "2"
+  },
+  {
+    "id": "astro25_wien_peak_6000k",
+    "source": "https://openstax.org/books/astronomy/pages/5-summary",
+    "reference": "OpenStax Astronomy 5.2, Wien's law",
+    "reason": "Wien's law lambda_max=(3x10^6 nm K)/T gives 3000000/6000=500 nm at 6000 K.",
+    "expr": "3000000/6000",
+    "exact": "500"
+  },
+  {
+    "id": "astro25_wien_temperature_1000nm",
+    "source": "https://openstax.org/books/astronomy/pages/5-summary",
+    "reference": "OpenStax Astronomy 5.2, Wien's law",
+    "reason": "Inverting Wien's law, T=(3x10^6)/1000=3000 K for a 1000 nm peak.",
+    "expr": "3000000/1000",
+    "exact": "3000"
+  },
+  {
+    "id": "astro25_stefan_flux_doubled_temp",
+    "source": "https://openstax.org/books/astronomy/pages/5-summary",
+    "reference": "OpenStax Astronomy 5.2, Stefan-Boltzmann law",
+    "reason": "Surface flux scales as T^4, so doubling temperature multiplies flux by 16.",
+    "expr": "2^4",
+    "exact": "16"
+  },
+  {
+    "id": "astro25_luminosity_radius_temp_doubled",
+    "source": "https://openstax.org/books/astronomy/pages/5-summary",
+    "reference": "OpenStax Astronomy 5.2, Stefan-Boltzmann law",
+    "reason": "Luminosity scales as R^2 T^4; doubling both R and T gives 4*16=64.",
+    "expr": "2^2*2^4",
+    "exact": "64"
+  },
+  {
+    "id": "astro25_radius_from_luminosity",
+    "source": "https://openstax.org/books/astronomy/pages/17-summary",
+    "reference": "OpenStax Astronomy 17.1, luminosity",
+    "reason": "At fixed temperature L scales as R^2, so 100 times the luminosity means 10 times the radius.",
+    "expr": "sqrt(100)",
+    "exact": "10"
+  },
+  {
+    "id": "astro25_temp_radius_doubled_fixed_lum",
+    "source": "https://openstax.org/books/astronomy/pages/17-summary",
+    "reference": "OpenStax Astronomy 17.1, luminosity and temperature",
+    "reason": "At fixed luminosity T scales as R^(-1/2); doubling R multiplies T by 1/sqrt(2). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(1/sqrt(2), digits: 16)",
+    "approx": 0.707106781186548,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro25_flux_distance_fivefold",
+    "source": "https://openstax.org/books/astronomy/pages/5-summary",
+    "reference": "OpenStax Astronomy 5.1, inverse-square law",
+    "reason": "Apparent brightness scales as 1/d^2, so five times the distance gives 1/25 the flux.",
+    "expr": "1/5^2",
+    "exact": "1/25"
+  },
+  {
+    "id": "astro25_doppler_redshift_line",
+    "source": "https://openstax.org/books/astronomy/pages/5-summary",
+    "reference": "OpenStax Astronomy 5.6, Doppler effect",
+    "reason": "A line shifted by 6 nm from 600 nm has z=6/600=1/100.",
+    "expr": "6/600",
+    "exact": "1/100"
+  },
+  {
+    "id": "astro25_doppler_radial_velocity",
+    "source": "https://openstax.org/books/astronomy/pages/5-summary",
+    "reference": "OpenStax Astronomy 5.6, Doppler effect",
+    "reason": "For z=1/100 and c=300000 km/s, the nonrelativistic radial velocity is z c=3000 km/s.",
+    "expr": "(1/100)*300000",
+    "exact": "3000"
+  },
+  {
+    "id": "astro25_telescope_area_ratio",
+    "source": "https://openstax.org/books/astronomy-2e/pages/6-summary",
+    "reference": "OpenStax Astronomy 2e 6.1, light-gathering power",
+    "reason": "Collecting area scales as aperture diameter squared; 8 m versus 2 m gives (8/2)^2=16.",
+    "expr": "(8/2)^2",
+    "exact": "16"
+  },
+  {
+    "id": "astro25_resolution_aperture_doubled",
+    "source": "https://openstax.org/books/astronomy-2e/pages/6-summary",
+    "reference": "OpenStax Astronomy 2e 6.1, resolution",
+    "reason": "Diffraction resolution angle scales as lambda/D, so doubling D halves the angle.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "astro25_binary_linear_separation",
+    "source": "https://openstax.org/books/astronomy/pages/19-2-surveying-the-stars",
+    "reference": "OpenStax Astronomy 19.2, parsec definition",
+    "reason": "By the parsec definition, 1 arcsecond at 10 pc corresponds to 10 AU.",
+    "expr": "1*10",
+    "exact": "10"
+  },
+  {
+    "id": "astro25_telescope_magnification",
+    "source": "https://openstax.org/books/astronomy-2e/pages/6-summary",
+    "reference": "OpenStax Astronomy 2e 6.1, telescopes",
+    "reason": "Magnification is objective focal length over eyepiece focal length, 1000/25=40.",
+    "expr": "1000/25",
+    "exact": "40"
+  },
+  {
+    "id": "astro25_magnitude_five_flux_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/17-summary",
+    "reference": "OpenStax Astronomy 17.1, magnitude scale",
+    "reason": "Five magnitudes correspond to a flux ratio of exactly 100.",
+    "expr": "10^2",
+    "exact": "100"
+  },
+  {
+    "id": "astro25_magnitude_two_half_flux_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/17-summary",
+    "reference": "OpenStax Astronomy 17.1, magnitude scale",
+    "reason": "A 2.5 magnitude difference is half of five magnitudes, hence a flux ratio of 10.",
+    "expr": "10^(5/2*2/5)",
+    "exact": "10"
+  },
+  {
+    "id": "astro25_bright_star_flux_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/17-summary",
+    "reference": "OpenStax Astronomy 17.1, magnitude scale",
+    "reason": "A magnitude 1 star is five magnitudes brighter than a magnitude 6 star, hence 100 times the flux.",
+    "expr": "100^((6-1)/5)",
+    "exact": "100"
+  },
+  {
+    "id": "astro25_absolute_magnitude_100pc",
+    "source": "https://openstax.org/books/astronomy/pages/17-summary",
+    "reference": "OpenStax Astronomy 17.1, absolute magnitude",
+    "reason": "M=m-5 log10(d/10)=10-5 log10(10)=5 at d=100 pc.",
+    "expr": "simplify(10-5*log(100/10)/log(10))",
+    "exact": "5"
+  },
+  {
+    "id": "astro25_apparent_magnitude_1000pc",
+    "source": "https://openstax.org/books/astronomy/pages/17-summary",
+    "reference": "OpenStax Astronomy 17.1, absolute magnitude",
+    "reason": "m=M+5 log10(d/10)=0+5 log10(100)=10 at d=1000 pc.",
+    "expr": "simplify(0+5*log(1000/10)/log(10))",
+    "exact": "10"
+  },
+  {
+    "id": "astro25_distance_modulus_10pc",
+    "source": "https://openstax.org/books/astronomy/pages/17-summary",
+    "reference": "OpenStax Astronomy 17.1, absolute magnitude",
+    "reason": "At the defining distance 10 pc, the distance modulus 5 log10(10/10) is zero.",
+    "expr": "simplify(5*log(10/10)/log(10))",
+    "exact": "0"
+  },
+  {
+    "id": "astro25_distance_from_modulus_ten",
+    "source": "https://openstax.org/books/astronomy/pages/19-summary",
+    "reference": "OpenStax Astronomy 19.4, H-R diagram distances",
+    "reason": "Distance modulus 10 means d=10*10^(10/5)=1000 pc.",
+    "expr": "10*10^(10/5)",
+    "exact": "1000"
+  },
+  {
+    "id": "astro25_luminosity_absolute_mag_diff",
+    "source": "https://openstax.org/books/astronomy/pages/17-summary",
+    "reference": "OpenStax Astronomy 17.1, magnitudes and luminosity",
+    "reason": "Five magnitudes in absolute magnitude likewise mean 100 times the luminosity.",
+    "expr": "100^(5/5)",
+    "exact": "100"
+  },
+  {
+    "id": "astro25_mass_luminosity_two_solar",
+    "source": "https://openstax.org/books/astronomy/pages/18-summary",
+    "reference": "OpenStax Astronomy 18.2, mass-luminosity relation",
+    "reason": "The main-sequence relation L/Lsun=(M/Msun)^3.5 gives 2^(7/2) for two solar masses. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(2^(7/2), digits: 16)",
+    "approx": 11.313708498984761,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro25_lifetime_two_solar",
+    "source": "https://openstax.org/books/astronomy/pages/18-summary",
+    "reference": "OpenStax Astronomy 18.4, H-R diagram and stellar lifetimes",
+    "reason": "Main-sequence lifetime scales roughly as M/L, hence M^(-5/2); at two solar masses the factor is 2^(-5/2). Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(2^(-5/2), digits: 16)",
+    "approx": 0.176776695296637,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro25_radius_lum_temp_scaling",
+    "source": "https://openstax.org/books/astronomy/pages/18-summary",
+    "reference": "OpenStax Astronomy 18.3, diameters of stars",
+    "reason": "R scales as sqrt(L)/T^2 in solar units; sqrt(16)/2^2=1.",
+    "expr": "sqrt(16)/2^2",
+    "exact": "1"
+  },
+  {
+    "id": "astro25_red_giant_luminosity",
+    "source": "https://openstax.org/books/astronomy/pages/18-summary",
+    "reference": "OpenStax Astronomy 18.4, giants on the H-R diagram",
+    "reason": "A star with 100 times the Sun's radius and half its temperature has L ratio 100^2*(1/2)^4=625.",
+    "expr": "100^2*(1/2)^4",
+    "exact": "625"
+  },
+  {
+    "id": "astro25_white_dwarf_luminosity",
+    "source": "https://openstax.org/books/astronomy/pages/18-summary",
+    "reference": "OpenStax Astronomy 18.4, white dwarfs on the H-R diagram",
+    "reason": "A star with 1/100 the Sun's radius and twice its temperature has L ratio (1/100)^2*2^4=1/625.",
+    "expr": "(1/100)^2*2^4",
+    "exact": "1/625"
+  },
+  {
+    "id": "astro25_color_index_bv",
+    "source": "https://openstax.org/books/astronomy/pages/17-summary",
+    "reference": "OpenStax Astronomy 17.2, colors of stars",
+    "reason": "The B-V color index is B minus V, here 6-11/2=1/2.",
+    "expr": "6-11/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "astro25_wien_temp_ratio_peaks",
+    "source": "https://openstax.org/books/astronomy/pages/17-summary",
+    "reference": "OpenStax Astronomy 17.2, color and temperature",
+    "reason": "Temperature is inverse to peak wavelength, so a 300 nm peak is twice as hot as a 600 nm peak.",
+    "expr": "600/300",
+    "exact": "2"
+  },
+  {
+    "id": "astro25_parallax_half_arcsec",
+    "source": "https://openstax.org/books/astronomy/pages/19-2-surveying-the-stars",
+    "reference": "OpenStax Astronomy 19.2, parallax",
+    "reason": "Distance in parsecs is 1/p with p in arcseconds; p=1/2 gives 2 pc.",
+    "expr": "1/(1/2)",
+    "exact": "2"
+  },
+  {
+    "id": "astro25_parallax_twentieth_arcsec",
+    "source": "https://openstax.org/books/astronomy/pages/19-2-surveying-the-stars",
+    "reference": "OpenStax Astronomy 19.2, parallax",
+    "reason": "Distance in parsecs is 1/p; p=5/100 arcsecond gives 20 pc.",
+    "expr": "1/(5/100)",
+    "exact": "20"
+  },
+  {
+    "id": "astro25_parallax_at_25pc",
+    "source": "https://openstax.org/books/astronomy/pages/19-2-surveying-the-stars",
+    "reference": "OpenStax Astronomy 19.2, parallax",
+    "reason": "Parallax p=1/d arcseconds at d=25 pc is 1/25 arcsecond.",
+    "expr": "1/25",
+    "exact": "1/25"
+  },
+  {
+    "id": "astro25_parsecs_to_light_years",
+    "source": "https://openstax.org/books/astronomy/pages/19-summary",
+    "reference": "OpenStax Astronomy 19.2, parsec and light-year",
+    "reason": "Using 1 pc=3.26 light-years, 10 pc is 32.6 light-years, exactly 163/5.",
+    "expr": "10*326/100",
+    "exact": "163/5"
+  },
+  {
+    "id": "astro25_light_years_to_parsecs",
+    "source": "https://openstax.org/books/astronomy/pages/19-summary",
+    "reference": "OpenStax Astronomy 19.2, parsec and light-year",
+    "reason": "Dividing 32.6 light-years by 3.26 light-years per parsec gives 10 pc.",
+    "expr": "(326/10)/(326/100)",
+    "exact": "10"
+  },
+  {
+    "id": "astro25_cepheid_distance",
+    "source": "https://openstax.org/books/astronomy/pages/19-summary",
+    "reference": "OpenStax Astronomy 19.3, Cepheid period-luminosity relation",
+    "reason": "A Cepheid with M=-4 and m=11 has modulus 15, so d=10*10^(15/5)=10000 pc.",
+    "expr": "10*10^((11-(-4))/5)",
+    "exact": "10000"
+  },
+  {
+    "id": "astro25_rr_lyrae_distance",
+    "source": "https://openstax.org/books/astronomy/pages/19-summary",
+    "reference": "OpenStax Astronomy 19.3, RR Lyrae standard bulbs",
+    "reason": "An RR Lyrae star with M=0 and m=10 has modulus 10, so d=1000 pc.",
+    "expr": "10*10^((10-0)/5)",
+    "exact": "1000"
+  },
+  {
+    "id": "astro25_spectroscopic_parallax_distance",
+    "source": "https://openstax.org/books/astronomy/pages/19-summary",
+    "reference": "OpenStax Astronomy 19.4, spectroscopic parallax",
+    "reason": "With M=5 from the H-R diagram and m=10, modulus 5 gives d=10*10^1=100 pc.",
+    "expr": "10*10^((10-5)/5)",
+    "exact": "100"
+  },
+  {
+    "id": "astro25_transverse_speed_distance_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/17-summary",
+    "reference": "OpenStax Astronomy 17.4, proper motion",
+    "reason": "Transverse speed is proportional to proper motion times distance; at fixed proper motion, doubling distance doubles speed.",
+    "expr": "2/1",
+    "exact": "2"
+  },
+  {
+    "id": "astro25_tangential_velocity",
+    "source": "https://openstax.org/books/astronomy/pages/17-summary",
+    "reference": "OpenStax Astronomy 17.4, proper motion",
+    "reason": "Tangential velocity is 4.74 mu d km/s with mu in arcsec/yr and d in pc; 4.74*(1/2)*10=23.7=237/10.",
+    "expr": "474/100*(1/2)*10",
+    "exact": "237/10"
+  },
+  {
+    "id": "astro25_binary_mass_from_orbit",
+    "source": "https://openstax.org/books/astronomy/pages/18-summary",
+    "reference": "OpenStax Astronomy 18.2, measuring stellar masses",
+    "reason": "Kepler's law in solar units gives total mass a^3/P^2=64/16=4 solar masses for a=4 AU, P=4 yr.",
+    "expr": "4^3/4^2",
+    "exact": "4"
+  },
+  {
+    "id": "astro25_eclipsing_binary_radius_fraction",
+    "source": "https://openstax.org/books/astronomy/pages/18-summary",
+    "reference": "OpenStax Astronomy 18.3, diameters from eclipses",
+    "reason": "For a central eclipse, (R1+R2)/a is about pi times the eclipse-duration fraction; a fraction 1/10 gives pi/10. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(pi/10, digits: 16)",
+    "approx": 0.314159265358979,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro25_transit_depth",
+    "source": "https://openstax.org/books/astronomy/pages/19-summary",
+    "reference": "OpenStax Astronomy 19.3, variable-star brightness changes",
+    "reason": "Transit depth is the area ratio (Rp/Rs)^2; a radius ratio 1/10 gives depth 1/100.",
+    "expr": "(1/10)^2",
+    "exact": "1/100"
+  },
+  {
+    "id": "astro25_habitable_zone_scaling",
+    "source": "https://openstax.org/books/astronomy/pages/17-summary",
+    "reference": "OpenStax Astronomy 17.1, luminosity and flux",
+    "reason": "Equal-flux distance scales as sqrt(L); a star 100 times as luminous has its Earth-like flux distance at 10 AU.",
+    "expr": "sqrt(100)",
+    "exact": "10"
+  },
+  {
+    "id": "astro25_stellar_angular_diameter",
+    "source": "https://openstax.org/books/astronomy/pages/19-2-surveying-the-stars",
+    "reference": "OpenStax Astronomy 19.2, angular size and parsec",
+    "reason": "Angular diameter in arcseconds is diameter in AU divided by distance in pc; 2 AU at 10 pc subtends 1/5 arcsecond.",
+    "expr": "2/10",
+    "exact": "1/5"
+  },
+  {
+    "id": "astro25_hubble_velocity_100mpc",
+    "source": "https://openstax.org/books/astronomy/pages/26-5-the-expanding-universe",
+    "reference": "OpenStax Astronomy 26.5, Hubble's law",
+    "reason": "Hubble's law v=H0 d with H0=70 km/s/Mpc and d=100 Mpc gives 7000 km/s.",
+    "expr": "70*100",
+    "exact": "7000"
+  },
+  {
+    "id": "astro25_hubble_distance",
+    "source": "https://openstax.org/books/astronomy/pages/26-5-the-expanding-universe",
+    "reference": "OpenStax Astronomy 26.5, Hubble's law and distances",
+    "reason": "Distance is v/H0=14000/70=200 Mpc for H0=70 km/s/Mpc.",
+    "expr": "14000/70",
+    "exact": "200"
+  },
+  {
+    "id": "astro25_hubble_time_scaled",
+    "source": "https://openstax.org/books/astronomy/pages/29-1-the-age-of-the-universe",
+    "reference": "OpenStax Astronomy 29.1, Hubble time",
+    "reason": "Hubble time is 1/H0; with H0=1/14 per billion years it is 14 billion years.",
+    "expr": "1/(1/14)",
+    "exact": "14"
+  },
+  {
+    "id": "astro25_galaxy_redshift",
+    "source": "https://openstax.org/books/astronomy/pages/28-3-the-distribution-of-galaxies-in-space",
+    "reference": "OpenStax Astronomy 28.3, redshift definition",
+    "reason": "Redshift z=lambda_obs/lambda_emit-1=660/600-1=1/10.",
+    "expr": "660/600-1",
+    "exact": "1/10"
+  },
+  {
+    "id": "astro25_scale_factor_z3",
+    "source": "https://openstax.org/books/astronomy/pages/29-1-the-age-of-the-universe",
+    "reference": "OpenStax Astronomy 29.2, expanding universe scale factor",
+    "reason": "Scale factor a=1/(1+z); at z=3 the universe was 1/4 its present size.",
+    "expr": "1/(1+3)",
+    "exact": "1/4"
+  },
+  {
+    "id": "astro25_cmb_temperature_z3",
+    "source": "https://openstax.org/books/astronomy/pages/29-1-the-age-of-the-universe",
+    "reference": "OpenStax Astronomy 29.4, cosmic microwave background",
+    "reason": "CMB temperature scales as 1+z; from 2.73 K today, at z=3 it was 2.73*4=273/25 K.",
+    "expr": "273/100*(1+3)",
+    "exact": "273/25"
+  },
+  {
+    "id": "astro25_cmb_wien_peak_nm",
+    "source": "https://openstax.org/books/astronomy/pages/5-summary",
+    "reference": "OpenStax Astronomy 5.2, Wien's law applied to the CMB",
+    "reason": "Wien's law with T=3 K gives peak wavelength 3000000/3=1000000 nm, about 1 mm.",
+    "expr": "3000000/3",
+    "exact": "1000000"
+  },
+  {
+    "id": "astro25_critical_density_hubble_scaling",
+    "source": "https://openstax.org/books/astronomy/pages/29-1-the-age-of-the-universe",
+    "reference": "OpenStax Astronomy 29.2, critical density",
+    "reason": "Critical density scales as H0^2, so doubling H0 quadruples it.",
+    "expr": "2^2",
+    "exact": "4"
+  },
+  {
+    "id": "astro25_flat_universe_density_sum",
+    "source": "https://openstax.org/books/astronomy/pages/29-1-the-age-of-the-universe",
+    "reference": "OpenStax Astronomy 29.4, contents of the universe",
+    "reason": "Matter fraction 3/10 plus dark-energy fraction 7/10 totals 1, the critical-density value.",
+    "expr": "3/10+7/10",
+    "exact": "1"
+  },
+  {
+    "id": "astro25_galaxy_rotation_mass_scaled",
+    "source": "https://openstax.org/books/astronomy/pages/26-5-the-expanding-universe",
+    "reference": "OpenStax Astronomy 26.5, galaxies and gravity",
+    "reason": "In scaled units G=1, enclosed mass M=v^2 r; v=2 and r=9 give 36.",
+    "expr": "2^2*9",
+    "exact": "36"
+  },
+  {
+    "id": "astro25_flat_rotation_curve_mass_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/26-5-the-expanding-universe",
+    "reference": "OpenStax Astronomy 26.5, galaxy rotation and dark matter",
+    "reason": "At constant rotation speed, enclosed mass M=v^2 r/G grows in proportion to r, so doubling r doubles M.",
+    "expr": "2/1",
+    "exact": "2"
+  },
+  {
+    "id": "astro25_schwarzschild_radius_ten_solar",
+    "source": "https://openstax.org/books/astronomy/pages/27-summary",
+    "reference": "OpenStax Astronomy 27.2, supermassive black holes",
+    "reason": "Schwarzschild radius is about 3 km per solar mass, so ten solar masses give about 30 km.",
+    "expr": "3*10",
+    "exact": "30"
+  },
+  {
+    "id": "astro25_escape_speed_four_radii",
+    "source": "https://openstax.org/books/astronomy/pages/27-summary",
+    "reference": "OpenStax Astronomy 27.2, black-hole event horizon",
+    "reason": "Escape speed scales as sqrt(Rs/r) times c; at r=4 Rs it is c/2, a ratio of 1/2.",
+    "expr": "sqrt(1/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "astro25_eddington_scaling_ten_solar",
+    "source": "https://openstax.org/books/astronomy/pages/27-summary",
+    "reference": "OpenStax Astronomy 27.2, accretion onto black holes",
+    "reason": "Eddington luminosity is proportional to mass, so a ten-solar-mass object has ten times the solar-mass Eddington value.",
+    "expr": "10/1",
+    "exact": "10"
+  },
+  {
+    "id": "astro25_recombination_age_fraction",
+    "source": "https://openstax.org/books/astronomy/pages/29-1-the-age-of-the-universe",
+    "reference": "OpenStax Astronomy 29.4, cosmic microwave background epoch",
+    "reason": "Recombination at 380000 years over an age of 13.8 billion years is the fraction 19/690000. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(19/690000, digits: 16)",
+    "approx": 2.7536231884e-05,
+    "atol": 1e-14
+  }
+]

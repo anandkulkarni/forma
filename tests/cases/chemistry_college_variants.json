@@ -1,0 +1,605 @@
+[
+  {
+    "id": "chem37_sp_p_character",
+    "source": "https://openstax.org/books/chemistry/pages/8-summary",
+    "reference": "OpenStax Chemistry Ch. 8 summary, hybridization",
+    "reason": "An sp hybrid set combines one s and one p orbital, so the p-character fraction is 1/(1+1)=1/2.",
+    "expr": "1/(1+1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "chem37_sp2_p_character",
+    "source": "https://openstax.org/books/chemistry/pages/8-summary",
+    "reference": "OpenStax Chemistry Ch. 8 summary, hybridization",
+    "reason": "An sp2 hybrid set combines one s and two p orbitals, so the p-character fraction is 2/(1+2)=2/3.",
+    "expr": "2/(1+2)",
+    "exact": "2/3"
+  },
+  {
+    "id": "chem37_sp3_p_character",
+    "source": "https://openstax.org/books/chemistry/pages/8-summary",
+    "reference": "OpenStax Chemistry Ch. 8 summary, hybridization",
+    "reason": "An sp3 hybrid set combines one s and three p orbitals, so the p-character fraction is 3/(1+3)=3/4.",
+    "expr": "3/(1+3)",
+    "exact": "3/4"
+  },
+  {
+    "id": "chem37_sp3d_p_character",
+    "source": "https://openstax.org/books/chemistry/pages/8-summary",
+    "reference": "OpenStax Chemistry Ch. 8 summary, hybridization",
+    "reason": "Five electron-density regions give sp3d hybridization; three of its five orbitals are p orbitals, a fraction 3/5.",
+    "expr": "3/5",
+    "exact": "3/5"
+  },
+  {
+    "id": "chem37_sp3d2_d_character",
+    "source": "https://openstax.org/books/chemistry/pages/8-summary",
+    "reference": "OpenStax Chemistry Ch. 8 summary, hybridization",
+    "reason": "Six electron-density regions give sp3d2 hybridization; two of its six orbitals are d orbitals, a fraction 2/6=1/3.",
+    "expr": "2/6",
+    "exact": "1/3"
+  },
+  {
+    "id": "chem37_double_bond_pi_count",
+    "source": "https://openstax.org/books/chemistry/pages/8-summary",
+    "reference": "OpenStax Chemistry Ch. 8 summary, multiple bonds",
+    "reason": "A double bond contains one sigma bond and the remainder pi bonds, so it has 2-1=1 pi bond.",
+    "expr": "2-1",
+    "exact": "1"
+  },
+  {
+    "id": "chem37_triple_bond_pi_count",
+    "source": "https://openstax.org/books/chemistry/pages/8-summary",
+    "reference": "OpenStax Chemistry Ch. 8 summary, multiple bonds",
+    "reason": "A triple bond contains one sigma bond and the remainder pi bonds, so it has 3-1=2 pi bonds.",
+    "expr": "3-1",
+    "exact": "2"
+  },
+  {
+    "id": "chem37_ethene_sigma_pi_ratio",
+    "source": "https://openstax.org/books/chemistry/pages/8-summary",
+    "reference": "OpenStax Chemistry Ch. 8 summary, multiple bonds",
+    "reason": "Ethene has five sigma bonds (one C-C and four C-H) and one pi bond, giving a sigma-to-pi ratio of 5.",
+    "expr": "(1+4)/1",
+    "exact": "5"
+  },
+  {
+    "id": "chem37_acetylene_sigma_minus_pi",
+    "source": "https://openstax.org/books/chemistry/pages/8-summary",
+    "reference": "OpenStax Chemistry Ch. 8 summary, multiple bonds",
+    "reason": "Acetylene has three sigma bonds (one C-C and two C-H) and two pi bonds, a difference of 1.",
+    "expr": "(1+2)-2",
+    "exact": "1"
+  },
+  {
+    "id": "chem37_benzene_sigma_pi_ratio",
+    "source": "https://openstax.org/books/chemistry/pages/8-summary",
+    "reference": "OpenStax Chemistry Ch. 8 summary, multiple bonds",
+    "reason": "A Kekule benzene ring has twelve sigma bonds (six C-C and six C-H) and three pi bonds, a ratio of 4.",
+    "expr": "(6+6)/3",
+    "exact": "4"
+  },
+  {
+    "id": "chem37_h2_bond_order",
+    "source": "https://openstax.org/books/chemistry/pages/8-4-molecular-orbital-theory",
+    "reference": "OpenStax Chemistry 8.4, molecular orbital theory",
+    "reason": "Bond order is half the excess of bonding over antibonding electrons; H2 has two bonding and no antibonding electrons, so (2-0)/2=1.",
+    "expr": "(2-0)/2",
+    "exact": "1"
+  },
+  {
+    "id": "chem37_he2_bond_order",
+    "source": "https://openstax.org/books/chemistry/pages/8-4-molecular-orbital-theory",
+    "reference": "OpenStax Chemistry 8.4, molecular orbital theory",
+    "reason": "Hypothetical He2 would have two bonding and two antibonding electrons, so its bond order is (2-2)/2=0.",
+    "expr": "(2-2)/2",
+    "exact": "0"
+  },
+  {
+    "id": "chem37_o2_bond_order",
+    "source": "https://openstax.org/books/chemistry/pages/8-4-molecular-orbital-theory",
+    "reference": "OpenStax Chemistry 8.4, molecular orbital theory",
+    "reason": "Valence MO filling of O2 gives eight bonding and four antibonding electrons, so the bond order is (8-4)/2=2.",
+    "expr": "(8-4)/2",
+    "exact": "2"
+  },
+  {
+    "id": "chem37_o2_plus_bond_order",
+    "source": "https://openstax.org/books/chemistry/pages/8-4-molecular-orbital-theory",
+    "reference": "OpenStax Chemistry 8.4, molecular orbital theory",
+    "reason": "Removing one antibonding electron from O2 leaves eight bonding and three antibonding electrons, so O2+ has bond order (8-3)/2=5/2.",
+    "expr": "(8-3)/2",
+    "exact": "5/2"
+  },
+  {
+    "id": "chem37_no_bond_order",
+    "source": "https://openstax.org/books/chemistry/pages/8-4-molecular-orbital-theory",
+    "reference": "OpenStax Chemistry 8.4, molecular orbital theory",
+    "reason": "NO has eight valence bonding and three antibonding electrons in the MO scheme, giving bond order (8-3)/2=5/2.",
+    "expr": "(8-3)/2",
+    "exact": "5/2"
+  },
+  {
+    "id": "chem37_dispersion_distance_scaling",
+    "source": "https://openstax.org/books/chemistry/pages/10-summary",
+    "reference": "OpenStax Chemistry Ch. 10 summary, intermolecular forces",
+    "reason": "London dispersion attraction falls approximately as 1/r^6, so doubling the separation weakens it by a factor 2^6=64.",
+    "expr": "2^6",
+    "exact": "64"
+  },
+  {
+    "id": "chem37_clausius_clapeyron_log_ratio",
+    "source": "https://openstax.org/books/chemistry/pages/10-3-phase-transitions",
+    "reference": "OpenStax Chemistry 10.3, phase transitions",
+    "reason": "With deltaHvap/R=3000 K, ln(P2/P1)=-3000(1/375-1/300)=2 for warming from 300 K to 375 K.",
+    "expr": "-3000*(1/375-1/300)",
+    "exact": "2"
+  },
+  {
+    "id": "chem37_heat_of_fusion_total",
+    "source": "https://openstax.org/books/chemistry/pages/10-3-phase-transitions",
+    "reference": "OpenStax Chemistry 10.3, phase transitions",
+    "reason": "Melting 50 g of a substance with given heat of fusion 334 J/g requires q=50*334=16700 J.",
+    "expr": "50*334",
+    "exact": "16700"
+  },
+  {
+    "id": "chem37_liquid_heating_heat",
+    "source": "https://openstax.org/books/chemistry/pages/10-3-phase-transitions",
+    "reference": "OpenStax Chemistry 10.3, phase transitions",
+    "reason": "Heating 200 g with given specific heat 4.18 J/(g K) by 15 K requires 200*4.18*15=12540 J.",
+    "expr": "200*(418/100)*15",
+    "exact": "12540"
+  },
+  {
+    "id": "chem37_melt_and_warm_total",
+    "source": "https://openstax.org/books/chemistry/pages/10-3-phase-transitions",
+    "reference": "OpenStax Chemistry 10.3, phase transitions",
+    "reason": "Melting 100 g (334 J/g) then warming it 10 K (4.18 J/(g K)) requires 100*334+100*4.18*10=37580 J.",
+    "expr": "100*334+100*(418/100)*10",
+    "exact": "37580"
+  },
+  {
+    "id": "chem37_condensation_heat_magnitude",
+    "source": "https://openstax.org/books/chemistry/pages/10-3-phase-transitions",
+    "reference": "OpenStax Chemistry 10.3, phase transitions",
+    "reason": "Condensing 2 mol with given molar heat of vaporization 40.7 kJ/mol releases 2*40.7=81.4 kJ in magnitude.",
+    "expr": "2*(407/10)",
+    "exact": "407/5"
+  },
+  {
+    "id": "chem37_sublimation_enthalpy_sum",
+    "source": "https://openstax.org/books/chemistry/pages/10-3-phase-transitions",
+    "reference": "OpenStax Chemistry 10.3, phase transitions",
+    "reason": "Sublimation enthalpy is fusion plus vaporization enthalpy; given values 6 and 45 kJ/mol sum to 51 kJ/mol.",
+    "expr": "6+45",
+    "exact": "51"
+  },
+  {
+    "id": "chem37_gibbs_triple_point_freedom",
+    "source": "https://openstax.org/books/chemistry/pages/10-summary",
+    "reference": "OpenStax Chemistry Ch. 10 summary, phase diagrams",
+    "reason": "The Gibbs phase rule F=C-P+2 for one component at a triple point (three phases) gives 1-3+2=0 degrees of freedom.",
+    "expr": "1-3+2",
+    "exact": "0"
+  },
+  {
+    "id": "chem37_gibbs_two_phase_freedom",
+    "source": "https://openstax.org/books/chemistry/pages/10-summary",
+    "reference": "OpenStax Chemistry Ch. 10 summary, phase diagrams",
+    "reason": "For one component with two phases coexisting, F=1-2+2=1 degree of freedom remains.",
+    "expr": "1-2+2",
+    "exact": "1"
+  },
+  {
+    "id": "chem37_simple_cubic_packing",
+    "source": "https://openstax.org/books/chemistry/pages/10-6-lattice-structures-in-crystalline-solids",
+    "reference": "OpenStax Chemistry 10.6, lattice structures",
+    "reason": "For a simple cubic cell of edge 1 with touching atoms r=1/2, the packed fraction is (4/3)pi(1/2)^3=pi/6, so the difference from pi/6 is zero.",
+    "expr": "simplify((4/3)*pi*(1/2)^3-pi/6)",
+    "exact": "0"
+  },
+  {
+    "id": "chem37_bcc_packing",
+    "source": "https://openstax.org/books/chemistry/pages/10-6-lattice-structures-in-crystalline-solids",
+    "reference": "OpenStax Chemistry 10.6, lattice structures",
+    "reason": "For a BCC cell of edge 1, touching along the body diagonal gives r=sqrt(3)/4 and two atoms; their volume is sqrt(3)pi/8, so the difference is zero.",
+    "expr": "simplify(2*(4/3)*pi*(sqrt(3)/4)^3-sqrt(3)*pi/8)",
+    "exact": "0"
+  },
+  {
+    "id": "chem37_fcc_packing",
+    "source": "https://openstax.org/books/chemistry/pages/10-6-lattice-structures-in-crystalline-solids",
+    "reference": "OpenStax Chemistry 10.6, lattice structures",
+    "reason": "For an FCC cell of edge 1, touching along a face diagonal gives r=sqrt(2)/4 and four atoms; their volume is pi/(3sqrt(2)), so the difference is zero.",
+    "expr": "simplify(4*(4/3)*pi*(sqrt(2)/4)^3-pi/(3*sqrt(2)))",
+    "exact": "0"
+  },
+  {
+    "id": "chem37_fcc_bcc_coordination_ratio",
+    "source": "https://openstax.org/books/chemistry/pages/10-6-lattice-structures-in-crystalline-solids",
+    "reference": "OpenStax Chemistry 10.6, lattice structures",
+    "reason": "FCC coordination number 12 divided by BCC coordination number 8 gives 3/2.",
+    "expr": "12/8",
+    "exact": "3/2"
+  },
+  {
+    "id": "chem37_bcc_atoms_per_cell",
+    "source": "https://openstax.org/books/chemistry/pages/10-6-lattice-structures-in-crystalline-solids",
+    "reference": "OpenStax Chemistry 10.6, lattice structures",
+    "reason": "A BCC cell has eight corners shared by eight cells plus one center atom: 8/8+1=2 atoms.",
+    "expr": "8/8+1",
+    "exact": "2"
+  },
+  {
+    "id": "chem37_fcc_atoms_per_cell",
+    "source": "https://openstax.org/books/chemistry/pages/10-6-lattice-structures-in-crystalline-solids",
+    "reference": "OpenStax Chemistry 10.6, lattice structures",
+    "reason": "An FCC cell has eight corners shared by eight cells plus six face atoms shared by two: 8/8+6/2=4 atoms.",
+    "expr": "8/8+6/2",
+    "exact": "4"
+  },
+  {
+    "id": "chem37_tris_en_coordination_number",
+    "source": "https://openstax.org/books/chemistry/pages/19-2-coordination-chemistry-of-transition-metals",
+    "reference": "OpenStax Chemistry 19.2, coordination chemistry",
+    "reason": "Ethylenediamine is bidentate, so three en ligands supply 3*2=6 donor atoms.",
+    "expr": "3*2",
+    "exact": "6"
+  },
+  {
+    "id": "chem37_edta_coordination_number",
+    "source": "https://openstax.org/books/chemistry/pages/19-2-coordination-chemistry-of-transition-metals",
+    "reference": "OpenStax Chemistry 19.2, coordination chemistry",
+    "reason": "EDTA is hexadentate, so one EDTA ligand supplies six donor atoms to a metal center.",
+    "expr": "1*6",
+    "exact": "6"
+  },
+  {
+    "id": "chem37_mixed_ligand_coordination",
+    "source": "https://openstax.org/books/chemistry/pages/19-2-coordination-chemistry-of-transition-metals",
+    "reference": "OpenStax Chemistry 19.2, coordination chemistry",
+    "reason": "Two monodentate ammines plus two bidentate en ligands give coordination number 2+2*2=6.",
+    "expr": "2+2*2",
+    "exact": "6"
+  },
+  {
+    "id": "chem37_hexaamminecobalt_oxidation",
+    "source": "https://openstax.org/books/chemistry/pages/19-2-coordination-chemistry-of-transition-metals",
+    "reference": "OpenStax Chemistry 19.2, coordination chemistry",
+    "reason": "In [Co(NH3)6]3+ the ammine ligands are neutral, so cobalt's oxidation state equals the ion charge, +3.",
+    "expr": "3-6*0",
+    "exact": "3"
+  },
+  {
+    "id": "chem37_hexacyanoferrate_oxidation",
+    "source": "https://openstax.org/books/chemistry/pages/19-2-coordination-chemistry-of-transition-metals",
+    "reference": "OpenStax Chemistry 19.2, coordination chemistry",
+    "reason": "In [Fe(CN)6]4-, six cyanides contribute -6, so iron is -4-(-6)=+2.",
+    "expr": "-4-6*(-1)",
+    "exact": "2"
+  },
+  {
+    "id": "chem37_tetrachlorocuprate_oxidation",
+    "source": "https://openstax.org/books/chemistry/pages/19-2-coordination-chemistry-of-transition-metals",
+    "reference": "OpenStax Chemistry 19.2, coordination chemistry",
+    "reason": "In [CuCl4]2-, four chlorides contribute -4, so copper is -2-(-4)=+2.",
+    "expr": "-2-4*(-1)",
+    "exact": "2"
+  },
+  {
+    "id": "chem37_iron2_d_electrons",
+    "source": "https://openstax.org/books/chemistry/pages/19-2-coordination-chemistry-of-transition-metals",
+    "reference": "OpenStax Chemistry 19.2, coordination chemistry",
+    "reason": "Iron is group 8; Fe2+ therefore has 8-2=6 d electrons in the usual transition-metal count.",
+    "expr": "8-2",
+    "exact": "6"
+  },
+  {
+    "id": "chem37_cobalt3_d_electrons",
+    "source": "https://openstax.org/books/chemistry/pages/19-2-coordination-chemistry-of-transition-metals",
+    "reference": "OpenStax Chemistry 19.2, coordination chemistry",
+    "reason": "Cobalt is group 9; Co3+ therefore has 9-3=6 d electrons.",
+    "expr": "9-3",
+    "exact": "6"
+  },
+  {
+    "id": "chem37_low_spin_d6_cfse",
+    "source": "https://openstax.org/books/chemistry/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds",
+    "reference": "OpenStax Chemistry 19.3, crystal field theory",
+    "reason": "Low-spin octahedral d6 is t2g^6; at -2/5 delta_o per t2g electron the CFSE is -12/5 delta_o.",
+    "expr": "-(2/5)*6",
+    "exact": "-12/5"
+  },
+  {
+    "id": "chem37_high_spin_d6_cfse",
+    "source": "https://openstax.org/books/chemistry/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds",
+    "reference": "OpenStax Chemistry 19.3, crystal field theory",
+    "reason": "High-spin octahedral d6 is t2g^4 eg^2; CFSE=4(-2/5)+2(3/5)=-2/5 delta_o.",
+    "expr": "4*(-(2/5))+2*(3/5)",
+    "exact": "-2/5"
+  },
+  {
+    "id": "chem37_low_spin_d5_cfse",
+    "source": "https://openstax.org/books/chemistry/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds",
+    "reference": "OpenStax Chemistry 19.3, crystal field theory",
+    "reason": "Low-spin octahedral d5 is t2g^5, so CFSE=5(-2/5)=-2 delta_o.",
+    "expr": "5*(-(2/5))",
+    "exact": "-2"
+  },
+  {
+    "id": "chem37_high_spin_d5_cfse",
+    "source": "https://openstax.org/books/chemistry/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds",
+    "reference": "OpenStax Chemistry 19.3, crystal field theory",
+    "reason": "High-spin octahedral d5 is t2g^3 eg^2, so CFSE=3(-2/5)+2(3/5)=0.",
+    "expr": "3*(-(2/5))+2*(3/5)",
+    "exact": "0"
+  },
+  {
+    "id": "chem37_tetrahedral_splitting_ratio",
+    "source": "https://openstax.org/books/chemistry/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds",
+    "reference": "OpenStax Chemistry 19.3, crystal field theory",
+    "reason": "For comparable ligands and metal, tetrahedral splitting is 4/9 of octahedral splitting.",
+    "expr": "4/9",
+    "exact": "4/9"
+  },
+  {
+    "id": "chem37_spin_only_moment_four_unpaired",
+    "source": "https://openstax.org/books/chemistry/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds",
+    "reference": "OpenStax Chemistry 19.3, magnetic properties",
+    "reason": "The spin-only moment sqrt(n(n+2)) Bohr magnetons for n=4 unpaired electrons is sqrt(24), about 4.898979485566356.",
+    "expr": "numeric(sqrt(4*(4+2)),digits:16)",
+    "approx": 4.898979485566356,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem37_spin_only_moment_one_unpaired",
+    "source": "https://openstax.org/books/chemistry/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds",
+    "reference": "OpenStax Chemistry 19.3, magnetic properties",
+    "reason": "The spin-only moment sqrt(n(n+2)) Bohr magnetons for n=1 unpaired electron is sqrt(3), about 1.732050807568877.",
+    "expr": "numeric(sqrt(1*(1+2)),digits:16)",
+    "approx": 1.732050807568877,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem37_dodecane_hydrogens",
+    "source": "https://openstax.org/books/chemistry/pages/20-1-hydrocarbons",
+    "reference": "OpenStax Chemistry 20.1, hydrocarbons",
+    "reason": "A noncyclic alkane CnH2n+2 with n=12 has 2*12+2=26 hydrogens.",
+    "expr": "2*12+2",
+    "exact": "26"
+  },
+  {
+    "id": "chem37_nonene_hydrogens",
+    "source": "https://openstax.org/books/chemistry/pages/20-1-hydrocarbons",
+    "reference": "OpenStax Chemistry 20.1, hydrocarbons",
+    "reason": "An acyclic alkene with one double bond is CnH2n; for n=9 that is 18 hydrogens.",
+    "expr": "2*9",
+    "exact": "18"
+  },
+  {
+    "id": "chem37_octyne_hydrogens",
+    "source": "https://openstax.org/books/chemistry/pages/20-1-hydrocarbons",
+    "reference": "OpenStax Chemistry 20.1, hydrocarbons",
+    "reason": "An acyclic alkyne with one triple bond is CnH2n-2; for n=8 that is 14 hydrogens.",
+    "expr": "2*8-2",
+    "exact": "14"
+  },
+  {
+    "id": "chem37_benzene_unsaturation",
+    "source": "https://openstax.org/books/chemistry/pages/20-1-hydrocarbons",
+    "reference": "OpenStax Chemistry 20.1, hydrocarbons",
+    "reason": "Degrees of unsaturation for C6H6 are (2*6+2-6)/2=4: one ring plus three pi bonds.",
+    "expr": "(2*6+2-6)/2",
+    "exact": "4"
+  },
+  {
+    "id": "chem37_amine_formula_unsaturation",
+    "source": "https://openstax.org/books/chemistry/pages/20-4-amines-and-amides",
+    "reference": "OpenStax Chemistry 20.4, amines and amides",
+    "reason": "For C6H13N, nitrogen adds one to the hydrogen capacity: (2*6+2+1-13)/2=1 degree of unsaturation.",
+    "expr": "(2*6+2+1-13)/2",
+    "exact": "1"
+  },
+  {
+    "id": "chem37_chloroalkane_unsaturation",
+    "source": "https://openstax.org/books/chemistry/pages/20-1-hydrocarbons",
+    "reference": "OpenStax Chemistry 20.1, hydrocarbons",
+    "reason": "A halogen counts as hydrogen in unsaturation counting, so C4H9Cl gives (2*4+2-9-1)/2=0.",
+    "expr": "(2*4+2-9-1)/2",
+    "exact": "0"
+  },
+  {
+    "id": "chem37_methane_combustion_oxygen",
+    "source": "https://openstax.org/books/chemistry/pages/20-1-hydrocarbons",
+    "reference": "OpenStax Chemistry 20.1, hydrocarbons",
+    "reason": "Methane combustion CH4+2O2->CO2+2H2O needs two O2 per CH4, so 5 mol CH4 needs 10 mol O2.",
+    "expr": "5*2",
+    "exact": "10"
+  },
+  {
+    "id": "chem37_alkane_boiling_point_rise",
+    "source": "https://openstax.org/books/chemistry/pages/20-1-hydrocarbons",
+    "reference": "OpenStax Chemistry 20.1, Table 20.1",
+    "reason": "Table 20.1 gives boiling points 68.7 C for hexane and 98.4 C for heptane, a rise of 29.7 C.",
+    "expr": "(984/10)-(687/10)",
+    "exact": "297/10"
+  },
+  {
+    "id": "chem37_carbon_oxidation_span",
+    "source": "https://openstax.org/books/chemistry/pages/20-3-aldehydes-ketones-carboxylic-acids-and-esters",
+    "reference": "OpenStax Chemistry 20.3, Example 20.10",
+    "reason": "Carbon's oxidation number rises from -4 in CH4 to +4 in CO2, a span of 8.",
+    "expr": "4-(-4)",
+    "exact": "8"
+  },
+  {
+    "id": "chem37_methanol_to_formaldehyde_oxidation",
+    "source": "https://openstax.org/books/chemistry/pages/20-3-aldehydes-ketones-carboxylic-acids-and-esters",
+    "reference": "OpenStax Chemistry 20.3, Example 20.10",
+    "reason": "Carbon's oxidation number rises from -2 in methanol to 0 in formaldehyde, an increase of 2.",
+    "expr": "0-(-2)",
+    "exact": "2"
+  },
+  {
+    "id": "chem37_ethyl_acetate_carbons",
+    "source": "https://openstax.org/books/chemistry/pages/20-3-aldehydes-ketones-carboxylic-acids-and-esters",
+    "reference": "OpenStax Chemistry 20.3, carboxylic acids and esters",
+    "reason": "Ethyl acetate forms from acetic acid (two carbons) and ethanol (two carbons) with water eliminated, retaining 2+2=4 carbons.",
+    "expr": "2+2",
+    "exact": "4"
+  },
+  {
+    "id": "chem37_ether_from_ethanol_stoichiometry",
+    "source": "https://openstax.org/books/chemistry/pages/20-2-alcohols-and-ethers",
+    "reference": "OpenStax Chemistry 20.2, alcohols and ethers",
+    "reason": "Diethyl ether forms by eliminating water from two ethanol molecules, so two ethanols are consumed per ether formed.",
+    "expr": "2/1",
+    "exact": "2"
+  },
+  {
+    "id": "chem37_glycerol_hydroxyl_per_carbon",
+    "source": "https://openstax.org/books/chemistry/pages/20-2-alcohols-and-ethers",
+    "reference": "OpenStax Chemistry 20.2, alcohols and ethers",
+    "reason": "1,2,3-Propanetriol has three hydroxyl groups on three carbons, a ratio of one hydroxyl per carbon.",
+    "expr": "3/3",
+    "exact": "1"
+  },
+  {
+    "id": "chem37_decapeptide_bonds",
+    "source": "https://openstax.org/books/chemistry/pages/20-4-amines-and-amides",
+    "reference": "OpenStax Chemistry 20.4, amines and amides",
+    "reason": "Linking ten amino acids in one chain forms one peptide bond between each adjacent pair: 10-1=9 bonds (and nine waters eliminated).",
+    "expr": "10-1",
+    "exact": "9"
+  },
+  {
+    "id": "chem37_amine_protonation_charge",
+    "source": "https://openstax.org/books/chemistry/pages/20-4-amines-and-amides",
+    "reference": "OpenStax Chemistry 20.4, amines and amides",
+    "reason": "A neutral tertiary amine R3N accepting H+ becomes R3NH+; charge balance gives 0+1=+1.",
+    "expr": "0+1",
+    "exact": "1"
+  },
+  {
+    "id": "chem37_uranium238_neutrons",
+    "source": "https://openstax.org/books/chemistry/pages/21-1-nuclear-structure-and-stability",
+    "reference": "OpenStax Chemistry 21.1, nuclear structure and stability",
+    "reason": "Uranium-238 has Z=92 protons, so its neutron number is 238-92=146.",
+    "expr": "238-92",
+    "exact": "146"
+  },
+  {
+    "id": "chem37_calcium40_neutron_proton_ratio",
+    "source": "https://openstax.org/books/chemistry/pages/21-1-nuclear-structure-and-stability",
+    "reference": "OpenStax Chemistry 21.1, nuclear structure and stability",
+    "reason": "Calcium-40 has 20 protons and 40-20=20 neutrons, an N/Z ratio of 1.",
+    "expr": "(40-20)/20",
+    "exact": "1"
+  },
+  {
+    "id": "chem37_alpha_decay_mass_number",
+    "source": "https://openstax.org/books/chemistry/pages/21-2-nuclear-equations",
+    "reference": "OpenStax Chemistry 21.2, nuclear equations",
+    "reason": "Alpha emission removes a helium-4 nucleus, so U-238 becomes a daughter with A=238-4=234.",
+    "expr": "238-4",
+    "exact": "234"
+  },
+  {
+    "id": "chem37_alpha_decay_atomic_number",
+    "source": "https://openstax.org/books/chemistry/pages/21-2-nuclear-equations",
+    "reference": "OpenStax Chemistry 21.2, nuclear equations",
+    "reason": "Alpha emission lowers atomic number by two, so uranium (Z=92) gives Z=90, thorium.",
+    "expr": "92-2",
+    "exact": "90"
+  },
+  {
+    "id": "chem37_beta_minus_carbon14",
+    "source": "https://openstax.org/books/chemistry/pages/21-2-nuclear-equations",
+    "reference": "OpenStax Chemistry 21.2, nuclear equations",
+    "reason": "Beta-minus decay converts a neutron to a proton, raising Z by one: carbon-14 (Z=6) becomes nitrogen-14 (Z=7).",
+    "expr": "6+1",
+    "exact": "7"
+  },
+  {
+    "id": "chem37_positron_fluorine18",
+    "source": "https://openstax.org/books/chemistry/pages/21-2-nuclear-equations",
+    "reference": "OpenStax Chemistry 21.2, nuclear equations",
+    "reason": "Positron emission lowers Z by one: fluorine-18 (Z=9) becomes oxygen-18 (Z=8).",
+    "expr": "9-1",
+    "exact": "8"
+  },
+  {
+    "id": "chem37_electron_capture_beryllium7",
+    "source": "https://openstax.org/books/chemistry/pages/21-2-nuclear-equations",
+    "reference": "OpenStax Chemistry 21.2, nuclear equations",
+    "reason": "Electron capture lowers Z by one: beryllium-7 (Z=4) becomes lithium-7 (Z=3).",
+    "expr": "4-1",
+    "exact": "3"
+  },
+  {
+    "id": "chem37_three_half_lives_remaining",
+    "source": "https://openstax.org/books/chemistry/pages/21-3-radioactive-decay",
+    "reference": "OpenStax Chemistry 21.3, radioactive decay",
+    "reason": "After three half-lives the remaining fraction is (1/2)^3=1/8.",
+    "expr": "(1/2)^3",
+    "exact": "1/8"
+  },
+  {
+    "id": "chem37_decay_constant_ten_units",
+    "source": "https://openstax.org/books/chemistry/pages/21-3-radioactive-decay",
+    "reference": "OpenStax Chemistry 21.3, radioactive decay",
+    "reason": "The decay constant lambda=ln2/t1/2; for a half-life of 10 time units lambda=ln2/10, about 0.06931471805599453 per unit.",
+    "expr": "numeric(log(2)/10,digits:16)",
+    "approx": 0.06931471805599453,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem37_activity_lambda_n",
+    "source": "https://openstax.org/books/chemistry/pages/21-3-radioactive-decay",
+    "reference": "OpenStax Chemistry 21.3, radioactive decay",
+    "reason": "Activity A=lambda N; with lambda=1/100 per second and N=5000 nuclei, A=50 decays per second.",
+    "expr": "(1/100)*5000",
+    "exact": "50"
+  },
+  {
+    "id": "chem37_binding_energy_mass_defect",
+    "source": "https://openstax.org/books/chemistry/pages/21-1-nuclear-structure-and-stability",
+    "reference": "OpenStax Chemistry 21.1, nuclear structure and stability",
+    "reason": "A mass defect of 0.1 u corresponds to 0.1*931.5=93.15 MeV of binding energy using 931.5 MeV per atomic mass unit.",
+    "expr": "(1/10)*(1863/2)",
+    "exact": "1863/20"
+  },
+  {
+    "id": "chem37_binding_energy_per_nucleon",
+    "source": "https://openstax.org/books/chemistry/pages/21-1-nuclear-structure-and-stability",
+    "reference": "OpenStax Chemistry 21.1, nuclear structure and stability",
+    "reason": "A nucleus with total binding energy 492 MeV and 56 nucleons has 492/56=123/14 MeV per nucleon.",
+    "expr": "492/56",
+    "exact": "123/14"
+  },
+  {
+    "id": "chem37_fission_mass_balance",
+    "source": "https://openstax.org/books/chemistry/pages/21-4-transmutation-and-nuclear-energy",
+    "reference": "OpenStax Chemistry 21.4, transmutation and nuclear energy",
+    "reason": "For U-235 plus a neutron giving Ba-141, Kr-92, and three neutrons, mass numbers balance: 236-(141+92+3)=0.",
+    "expr": "(235+1)-(141+92+3)",
+    "exact": "0"
+  },
+  {
+    "id": "chem37_fusion_mass_balance",
+    "source": "https://openstax.org/books/chemistry/pages/21-4-transmutation-and-nuclear-energy",
+    "reference": "OpenStax Chemistry 21.4, transmutation and nuclear energy",
+    "reason": "Deuterium-tritium fusion to He-4 plus a neutron conserves mass number: (2+3)-(4+1)=0.",
+    "expr": "(2+3)-(4+1)",
+    "exact": "0"
+  },
+  {
+    "id": "chem37_transmutation_mass_balance",
+    "source": "https://openstax.org/books/chemistry/pages/21-4-transmutation-and-nuclear-energy",
+    "reference": "OpenStax Chemistry 21.4, transmutation and nuclear energy",
+    "reason": "N-14 plus an alpha particle giving O-17 plus a proton conserves mass number: (14+4)-(17+1)=0.",
+    "expr": "(14+4)-(17+1)",
+    "exact": "0"
+  }
+]

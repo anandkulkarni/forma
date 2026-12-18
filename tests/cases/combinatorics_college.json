@@ -1,0 +1,622 @@
+[
+  {
+    "id": "c19_count_choose_twelve_five",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.5",
+    "reason": "Choose 5 of 12: 12!/(5!7!).",
+    "expr": "product(i in 8..12,i)/product(i in 1..5,i)",
+    "exact": "792"
+  },
+  {
+    "id": "c19_count_permutations_eleven_four",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.3",
+    "reason": "Ordered choices without repetition: 11*10*9*8.",
+    "expr": "11*10*9*8",
+    "exact": "7920"
+  },
+  {
+    "id": "c19_count_circular_reflection_ten",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.4",
+    "reason": "Fix rotation and identify reflection: (10-1)!/2.",
+    "expr": "product(i in 1..9,i)/2",
+    "exact": "181440"
+  },
+  {
+    "id": "c19_count_multinomial_twelve_345",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.6.1",
+    "reason": "Split 12 labeled positions into groups of 3, 4, and 5: 12!/(3!4!5!).",
+    "expr": "product(i in 1..12,i)/(product(i in 1..3,i)*product(i in 1..4,i)*product(i in 1..5,i))",
+    "exact": "27720"
+  },
+  {
+    "id": "c19_count_positive_stars_bars_eighteen_six",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.6",
+    "reason": "Give each of 6 boxes one of 18 balls, then distribute 12 freely: C(17,5).",
+    "expr": "product(i in 13..17,i)/product(i in 1..5,i)",
+    "exact": "6188"
+  },
+  {
+    "id": "c19_count_lattice_through_point",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.2.1",
+    "reason": "Paths through (3,2) to (8,6): C(5,3)C(9,4).",
+    "expr": "(product(i in 4..5,i)/product(i in 1..2,i))*(product(i in 6..9,i)/product(i in 1..4,i))",
+    "exact": "1260"
+  },
+  {
+    "id": "c19_count_binary_five_nonadjacent_ones",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.1.1",
+    "reason": "Place 5 ones in 8 gaps around 7 zeros in a length-12 string: C(8,5).",
+    "expr": "product(i in 6..8,i)/product(i in 1..3,i)",
+    "exact": "56"
+  },
+  {
+    "id": "c19_count_subsets_fourteen_large",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.2.3",
+    "reason": "Subsets of 14 with size at least 12: C(14,12)+C(14,13)+C(14,14).",
+    "expr": "(product(i in 13..14,i)/product(i in 1..2,i))+14+1",
+    "exact": "106"
+  },
+  {
+    "id": "c19_count_committee_exactly_three_women",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.2.1",
+    "reason": "Choose 3 of 7 women and 2 of 9 men for a five-person committee.",
+    "expr": "(product(i in 5..7,i)/product(i in 1..3,i))*(product(i in 8..9,i)/product(i in 1..2,i))",
+    "exact": "1260"
+  },
+  {
+    "id": "c19_count_poker_full_house",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.2.1",
+    "reason": "Full house: 13 ranks for the triple, C(4,3) suits, 12 ranks for the pair, C(4,2) suits.",
+    "expr": "13*(product(i in 4..4,i)/product(i in 1..1,i))*12*(product(i in 3..4,i)/product(i in 1..2,i))",
+    "exact": "3744"
+  },
+  {
+    "id": "c19_count_poker_two_pair",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.2.1",
+    "reason": "Two pair: choose 2 pair ranks, suits for both pairs, then a fifth card from 44.",
+    "expr": "(product(i in 12..13,i)/product(i in 1..2,i))*(product(i in 3..4,i)/product(i in 1..2,i))^2*44",
+    "exact": "123552"
+  },
+  {
+    "id": "c19_count_exactly_three_fixed_nine",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.8",
+    "reason": "Choose the 3 fixed points of a permutation of 9 and derange the other 6 (265 ways).",
+    "expr": "(product(i in 7..9,i)/product(i in 1..3,i))*265",
+    "exact": "22260"
+  },
+  {
+    "id": "c19_count_relative_order_three_nine",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.4",
+    "reason": "Among 9! permutations, the 3 specified people have 6 equally likely relative orders.",
+    "expr": "product(i in 1..9,i)/6",
+    "exact": "60480"
+  },
+  {
+    "id": "c19_count_statistics_word_arrangements",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.6.2",
+    "reason": "STATISTICS has letter counts 3,3,2,1,1, so arrangements number 10!/(3!3!2!).",
+    "expr": "product(i in 1..10,i)/(product(i in 1..3,i)*product(i in 1..3,i)*product(i in 1..2,i))",
+    "exact": "50400"
+  },
+  {
+    "id": "c19_count_binary_necklaces_eight_rotations",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.1",
+    "reason": "Burnside for 8 rotations: (2^8+2^4+2*2^2+4*2)/8.",
+    "expr": "(2^8+2^4+2*2^2+4*2)/8",
+    "exact": "36"
+  },
+  {
+    "id": "c19_count_domino_tilings_two_by_ten",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.2.3",
+    "reason": "Tilings of a 2-by-10 board satisfy the Fibonacci recurrence; the last two counts are 55 and 34.",
+    "expr": "55+34",
+    "exact": "89"
+  },
+  {
+    "id": "c19_count_compositions_twelve_parts_one_three",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.2.3",
+    "reason": "Compositions of 12 with parts 1 and 3 split by first part into counts for 11 and 9, namely 41 and 19.",
+    "expr": "41+19",
+    "exact": "60"
+  },
+  {
+    "id": "c19_count_circular_adjacent_pair_eight",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.4",
+    "reason": "Treat the specified pair as one block among 7 objects around a circle, with 2 internal orders: 2*6!.",
+    "expr": "2*product(i in 1..6,i)",
+    "exact": "1440"
+  },
+  {
+    "id": "c19_count_ballot_paths_nine_four",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.1.1",
+    "reason": "Reflection principle for paths to (9,4) staying weakly below the diagonal gives (6/10)C(13,4).",
+    "expr": "(6/10)*(product(i in 10..13,i)/product(i in 1..4,i))",
+    "exact": "429"
+  },
+  {
+    "id": "c19_count_subsets_meeting_three_groups",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.2.1",
+    "reason": "Choose a nonempty subset from each of three disjoint 4-element groups: (2^4-1)^3.",
+    "expr": "(2^4-1)^3",
+    "exact": "3375"
+  },
+  {
+    "id": "c19_gf_binomial_thirteen_coeff_six",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Coefficient of x^6 in (1+x)^13 is C(13,6).",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((1+x)^13,x,6),x=0)/720",
+    "exact": "1716"
+  },
+  {
+    "id": "c19_gf_scaled_binomial_coeff_four",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Coefficient is C(9,4)2^4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((1+2*x)^9,x,4),x=0)/24",
+    "exact": "2016"
+  },
+  {
+    "id": "c19_gf_signed_binomial_coeff_three",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Coefficient is C(8,3)3^5(-1)^3.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((3-x)^8,x,3),x=0)/6",
+    "exact": "-13608"
+  },
+  {
+    "id": "c19_gf_inverse_fifth_power_coeff_seven",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Generalized binomial coefficient C(7+5-1,4).",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/(1-x)^5,x,7),x=0)/5040",
+    "exact": "330"
+  },
+  {
+    "id": "c19_gf_geometric_cube_coeff_five",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Coefficient is C(7,2)2^5.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/(1-2*x)^3,x,5),x=0)/120",
+    "exact": "672"
+  },
+  {
+    "id": "c19_gf_shifted_inverse_coeff_nine",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "The x^3 shift leaves coefficient C(6+3,3) from (1-x)^-4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^3/(1-x)^4,x,9),x=0)/362880",
+    "exact": "84"
+  },
+  {
+    "id": "c19_gf_trinomial_fifth_coeff_five",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Solutions of a+2b=5 with a+b<=5 contribute 1+20+30.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((1+x+x^2)^5,x,5),x=0)/120",
+    "exact": "51"
+  },
+  {
+    "id": "c19_gf_even_trinomial_coeff_six",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Writing y=x^2, coefficient of y^3 in (1+y+y^2)^4 is 4+12.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((1+x^2+x^4)^4,x,6),x=0)/720",
+    "exact": "16"
+  },
+  {
+    "id": "c19_gf_coin_one_three_coeff_ten",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "The number of 3-coins can be 0,1,2, or 3, with ones filling the rest.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/((1-x)*(1-x^3)),x,10),x=0)/3628800",
+    "exact": "4"
+  },
+  {
+    "id": "c19_gf_coin_two_three_coeff_twelve",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Solutions of 2a+3b=12 have b=0,2,4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/((1-x^2)*(1-x^3)),x,12),x=0)/479001600",
+    "exact": "3"
+  },
+  {
+    "id": "c19_gf_exp_three_coeff_four",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Exponential series coefficient is 3^4/4!.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(exp(3*x),x,4),x=0)/24",
+    "exact": "27/8"
+  },
+  {
+    "id": "c19_gf_exp_negative_half_coeff_five",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Exponential series coefficient is (-1/2)^5/5!.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(exp(-x/2),x,5),x=0)/120",
+    "exact": "-1/3840"
+  },
+  {
+    "id": "c19_gf_log_one_plus_coeff_six",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Logarithm series has coefficient (-1)^5/6 at x^6.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(log(1+x),x,6),x=0)/720",
+    "exact": "-1/6"
+  },
+  {
+    "id": "c19_gf_negative_log_coeff_seven",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "The series -log(1-x)=x+x^2/2+... has x^7 coefficient 1/7.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(-log(1-x),x,7),x=0)/5040",
+    "exact": "1/7"
+  },
+  {
+    "id": "c19_gf_sqrt_one_plus_coeff_three",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Generalized binomial coefficient (1/2 choose 3) equals 1/16.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sqrt(1+x),x,3),x=0)/6",
+    "exact": "1/16"
+  },
+  {
+    "id": "c19_gf_inverse_sqrt_coeff_five",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Coefficient is the central-binomial value C(10,5).",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/sqrt(1-4*x),x,5),x=0)/120",
+    "exact": "252"
+  },
+  {
+    "id": "c19_gf_fibonacci_coeff_ten",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "The Fibonacci generating function has tenth coefficient F_10=55.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x/(1-x-x^2),x,10),x=0)/3628800",
+    "exact": "55"
+  },
+  {
+    "id": "c19_gf_catalan_coeff_five",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "The rationalized Catalan generating function 2/(1+sqrt(1-4x)) has fifth coefficient C_5=42.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(2/(1+sqrt(1-4*x)),x,5),x=0)/120",
+    "exact": "42"
+  },
+  {
+    "id": "c19_gf_distinct_parts_coeff_seven",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Distinct-part partitions of 7 are 7, 6+1, 5+2, 4+3, and 4+2+1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((1+x)*(1+x^2)*(1+x^3)*(1+x^4)*(1+x^5)*(1+x^6)*(1+x^7),x,7),x=0)/5040",
+    "exact": "5"
+  },
+  {
+    "id": "c19_gf_bounded_three_vars_coeff_eight",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Inclusion-exclusion for three variables at most 4 summing to 8: C(10,2)-3C(5,2).",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((1-x^5)^3/(1-x)^3,x,8),x=0)/40320",
+    "exact": "15"
+  },
+  {
+    "id": "c19_rec_affine_tripling_six",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/7e1b1cb9913252ffa049fe3bd15e944e_ps8sol.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "For a_n=3a_(n-1)+2 with a_0=1, closed form 2*3^n-1 gives a_6.",
+    "expr": "2*3^6-1",
+    "exact": "1457"
+  },
+  {
+    "id": "c19_rec_forced_power_three_five",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/7e1b1cb9913252ffa049fe3bd15e944e_ps8sol.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "For a_n=2a_(n-1)+3^n with a_0=0, summing the forcing gives 3(3^5-2^5).",
+    "expr": "3*(3^5-2^5)",
+    "exact": "633"
+  },
+  {
+    "id": "c19_rec_roots_three_two_seven",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/eaa1fa455d91bdef5bc3e0679c31e2ab_cp11w.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "Roots 3 and 2 with a_0=0,a_1=1 give a_n=3^n-2^n, hence a_7.",
+    "expr": "3^7-2^7",
+    "exact": "2059"
+  },
+  {
+    "id": "c19_rec_lucas_eight",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/eaa1fa455d91bdef5bc3e0679c31e2ab_cp11w.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "Fibonacci recurrence from 2,3 gives Lucas values; the eighth term is 89.",
+    "expr": "47+42",
+    "exact": "89"
+  },
+  {
+    "id": "c19_rec_tribonacci_ten",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/7e1b1cb9913252ffa049fe3bd15e944e_ps8sol.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "Tribonacci recurrence from 0,0,1 reaches 44,81,149 at terms 7,8,9, so term 10 is their sum.",
+    "expr": "44+81+149",
+    "exact": "274"
+  },
+  {
+    "id": "c19_rec_hanoi_twelve",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/7e1b1cb9913252ffa049fe3bd15e944e_ps8sol.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "Hanoi recurrence H_n=2H_(n-1)+1 gives H_12=2^12-1.",
+    "expr": "2^12-1",
+    "exact": "4095"
+  },
+  {
+    "id": "c19_rec_derangements_eight",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/7e1b1cb9913252ffa049fe3bd15e944e_ps8sol.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "Derangement recurrence D_8=7(D_7+D_6)=7(1854+265).",
+    "expr": "7*(1854+265)",
+    "exact": "14833"
+  },
+  {
+    "id": "c19_rec_catalan_seven_convolution",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Catalan convolution for C_7 pairs C_0..C_6 with C_6..C_0.",
+    "expr": "132+42+28+25+28+42+132",
+    "exact": "429"
+  },
+  {
+    "id": "c19_rec_stirling2_nine_four",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.8",
+    "reason": "Stirling recurrence/inclusion-exclusion gives S(9,4)=(4^9-4*3^9+6*2^9-4)/24.",
+    "expr": "(4^9-4*3^9+6*2^9-4)/24",
+    "exact": "7770"
+  },
+  {
+    "id": "c19_rec_bell_nine",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Chapter 11, Cardinality Rules \u00a711.6.1",
+    "reason": "Bell recurrence from B_8=4140 and earlier Bell numbers gives B_9=21147.",
+    "expr": "1+8+28*2+56*5+70*15+56*52+28*203+8*877+4140",
+    "exact": "21147"
+  },
+  {
+    "id": "c19_rec_pell_eight",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/7e1b1cb9913252ffa049fe3bd15e944e_ps8sol.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "Pell recurrence a_n=2a_(n-1)+a_(n-2) from 0,1 gives a_7=169 and a_6=70, so a_8=2*169+70.",
+    "expr": "2*169+70",
+    "exact": "408"
+  },
+  {
+    "id": "c19_rec_binary_no_consecutive_ones_twelve",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/7e1b1cb9913252ffa049fe3bd15e944e_ps8sol.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "Binary strings with no consecutive ones satisfy a_n=a_(n-1)+a_(n-2); length 12 gives F_14=377.",
+    "expr": "233+144",
+    "exact": "377"
+  },
+  {
+    "id": "c19_rec_ternary_no_equal_adjacent_eight",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/7e1b1cb9913252ffa049fe3bd15e944e_ps8sol.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "First symbol has 3 choices and each later symbol 2 choices avoiding its predecessor: 3*2^7.",
+    "expr": "3*2^7",
+    "exact": "384"
+  },
+  {
+    "id": "c19_rec_roots_four_negative_one_seven",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/eaa1fa455d91bdef5bc3e0679c31e2ab_cp11w.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "With roots 4 and -1 and a_0=0,a_1=5, closed form a_n=4^n-(-1)^n gives a_7.",
+    "expr": "4^7+1",
+    "exact": "16385"
+  },
+  {
+    "id": "c19_rec_divide_conquer_sixtyfour",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/7e1b1cb9913252ffa049fe3bd15e944e_ps8sol.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "T(n)=2T(n/2)+n with T(1)=0 has six levels contributing 64 each at n=64.",
+    "expr": "64*6",
+    "exact": "384"
+  },
+  {
+    "id": "c19_rec_divide_conquer_quadratic_twentyseven",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/7e1b1cb9913252ffa049fe3bd15e944e_ps8sol.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "T(n)=3T(n/3)+n^2 with T(1)=1: level sums 729+243+81 plus 27 leaves.",
+    "expr": "729+243+81+27",
+    "exact": "1080"
+  },
+  {
+    "id": "c19_rec_arithmetic_forcing_ten",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/7e1b1cb9913252ffa049fe3bd15e944e_ps8sol.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "a_n=a_(n-1)+2n with a_0=3 gives 3+2(1+...+10).",
+    "expr": "3+2*(10*11/2)",
+    "exact": "113"
+  },
+  {
+    "id": "c19_rec_involutions_ten",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/7e1b1cb9913252ffa049fe3bd15e944e_ps8sol.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "Involution recurrence a_n=a_(n-1)+(n-1)a_(n-2) gives a_10=2620+9*764.",
+    "expr": "2620+9*764",
+    "exact": "9496"
+  },
+  {
+    "id": "c19_rec_motzkin_eight",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Motzkin recurrence M_8=M_7+sum_{k=0}^6 M_k M_(6-k), with convolution terms 51,21,18,16,18,21,51.",
+    "expr": "127+51+21+18+16+18+21+51",
+    "exact": "323"
+  },
+  {
+    "id": "c19_rec_josephus_twenty",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/7e1b1cb9913252ffa049fe3bd15e944e_ps8sol.pdf",
+    "reference": "MIT 6.042J Problem Set 8 / In-Class Problems Week 11, recurrences and generating functions",
+    "reason": "Josephus recurrence gives J(20)=2(20-16)+1.",
+    "expr": "2*(20-16)+1",
+    "exact": "9"
+  },
+  {
+    "id": "c19_ie_union_four_sets",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "Four-set union: singles 50, pairs 18, triples 4, quadruple 1, so 50-18+4-1.",
+    "expr": "50-18+4-1",
+    "exact": "35"
+  },
+  {
+    "id": "c19_ie_divisible_four_six_nine_500",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "Count multiples of 4, 6, or 9 up to 500 using floors and pairwise/triple lcms.",
+    "expr": "floor(500/4)+floor(500/6)+floor(500/9)-floor(500/12)-floor(500/36)-floor(500/18)+floor(500/36)",
+    "exact": "195"
+  },
+  {
+    "id": "c19_ie_coprime_to_thirty_1000",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "Exclude multiples of 2,3,5 up to 1000 by inclusion-exclusion.",
+    "expr": "1000-floor(1000/2)-floor(1000/3)-floor(1000/5)+floor(1000/6)+floor(1000/10)+floor(1000/15)-floor(1000/30)",
+    "exact": "266"
+  },
+  {
+    "id": "c19_ie_surjections_eight_to_five",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "Surjections from 8 to 5: sum_{j=0}^5 (-1)^j C(5,j)(5-j)^8.",
+    "expr": "5^8-5*4^8+(product(i in 4..5,i)/product(i in 1..2,i))*3^8-(product(i in 4..5,i)/product(i in 1..2,i))*2^8+5",
+    "exact": "126000"
+  },
+  {
+    "id": "c19_ie_bounded_compositions_twenty_four_vars",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "Four nonnegative variables sum to 20, each at most 7: C(23,3)-4C(15,3)+6C(7,3).",
+    "expr": "(product(i in 21..23,i)/product(i in 1..3,i))-4*(product(i in 13..15,i)/product(i in 1..3,i))+6*(product(i in 5..7,i)/product(i in 1..3,i))",
+    "exact": "161"
+  },
+  {
+    "id": "c19_ie_strings_using_all_four_symbols",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "Length-10 strings over 4 symbols using every symbol: 4^10-4*3^10+6*2^10-4.",
+    "expr": "4^10-4*3^10+6*2^10-4",
+    "exact": "818520"
+  },
+  {
+    "id": "c19_ie_at_least_one_fixed_point_eight",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "Permutations of 8 with a fixed point total 8! minus D_8=14833.",
+    "expr": "product(i in 1..8,i)-14833",
+    "exact": "25487"
+  },
+  {
+    "id": "c19_ie_passwords_at_least_one_digit",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "Length-6 strings over 36 symbols with at least one of 10 digits: 36^6-26^6.",
+    "expr": "36^6-26^6",
+    "exact": "1867866560"
+  },
+  {
+    "id": "c19_ie_lattice_paths_avoiding_point",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "Paths to (8,6) total C(14,6); subtract those through (3,2), counted by C(5,3)C(9,4).",
+    "expr": "(product(i in 9..14,i)/product(i in 1..6,i))-(product(i in 4..5,i)/product(i in 1..2,i))*(product(i in 6..9,i)/product(i in 1..4,i))",
+    "exact": "1743"
+  },
+  {
+    "id": "c19_ie_committee_avoiding_two_pairs",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "Choose 5 from 12 avoiding two disjoint forbidden pairs both being selected, by inclusion-exclusion.",
+    "expr": "(product(i in 8..12,i)/product(i in 1..5,i))-2*(product(i in 8..10,i)/product(i in 1..3,i))+(product(i in 8..8,i)/product(i in 1..1,i))",
+    "exact": "560"
+  },
+  {
+    "id": "c19_ie_exactly_two_properties",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "With property counts giving S1=40,S2=18,S3=4, exactly two properties count S2-3S3.",
+    "expr": "18-3*4",
+    "exact": "6"
+  },
+  {
+    "id": "c19_ie_derangements_nine_inclusion",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "Derangements of 9 by inclusion-exclusion: 9!(1-1+1/2!-...-1/9!).",
+    "expr": "362880-362880+181440-60480+15120-3024+504-72+9-1",
+    "exact": "133496"
+  },
+  {
+    "id": "c19_ie_numbers_containing_three_digits",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "Four-digit strings over digits 0-9 containing all three specified digits: total minus those missing at least one, by inclusion-exclusion.",
+    "expr": "10^4-3*9^4+3*8^4-7^4",
+    "exact": "204"
+  },
+  {
+    "id": "c19_ie_permutations_no_adjacent_specified_pair",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "Permutations of 10 where a specified pair is not adjacent: 10!-2*9!.",
+    "expr": "product(i in 1..10,i)-2*product(i in 1..9,i)",
+    "exact": "2903040"
+  },
+  {
+    "id": "c19_ie_subsets_avoiding_three_elements",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec02-04.pdf",
+    "reference": "MIT 18.200 Lectures 2-4, Inclusion-Exclusion Formula",
+    "reason": "Subsets of a 13-element set containing none of three specified elements: 2^10 by inclusion-exclusion.",
+    "expr": "2^13-3*2^12+3*2^11-2^10",
+    "exact": "1024"
+  }
+]

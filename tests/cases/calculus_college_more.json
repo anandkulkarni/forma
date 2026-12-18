@@ -1,0 +1,673 @@
+[
+  {
+    "id": "calc23_parts_x_exp",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.1, integration by parts",
+    "reason": "Parts gives e^x(x-1); evaluating 0 to 1 gives 0-(-1)=1, so the residual is 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(x*exp(x),x,0,1)-1)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_parts_log",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.1, integration by parts",
+    "reason": "An antiderivative of log x is x log x-x; from 1 to e this is 0-(-1)=1.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(log(x),x,1,e)-1)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_parts_x_cos",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.1, definite integration by parts",
+    "reason": "Parts gives x sin x+cos x; from 0 to pi/2 this is pi/2-1.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(x*cos(x),x,0,pi/2)-(pi/2-1))",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_parts_x2_exp",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.1, repeated integration by parts",
+    "reason": "Repeated parts gives e^x(x^2-2x+2); from 0 to 1 this is e-2.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(x^2*exp(x),x,0,1)-(e-2))",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_parts_atan",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.1, integration by parts",
+    "reason": "Parts gives x atan x-(1/2)log(1+x^2); from 0 to 1 this is pi/4-(log 2)/2.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(atan(x),x,0,1)-(pi/4-log(2)/2))",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_trig_sin_cubed",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2, trigonometric integrals",
+    "reason": "Write sin^3 x=(1-cos^2 x)sin x and substitute u=cos x; the value is 2/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(x)^3,x,0,pi/2)",
+    "exact": "2/3"
+  },
+  {
+    "id": "calc23_trig_cos_fourth",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2, trigonometric integrals",
+    "reason": "Power reduction gives average 3/8 over a quarter period, hence 3pi/16.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(cos(x)^4,x,0,pi/2)-3*pi/16)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_trig_tan_squared",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2, trigonometric integrals",
+    "reason": "Use tan^2 x=1/cos^2 x-1, with antiderivative tan x-x; from 0 to pi/4 this is 1-pi/4.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(tan(x)^2,x,0,pi/4)-(1-pi/4))",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_trig_sin_cos_cubed",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2, trigonometric integrals",
+    "reason": "Substitute u=cos x; the integral becomes the integral of u^3 from 0 to 1, namely 1/4.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(x)*cos(x)^3,x,0,pi/2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "calc23_trig_sin_squared_period",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.2, trigonometric integrals",
+    "reason": "Power reduction sin^2 x=(1-cos 2x)/2 integrates over 0 to pi to pi/2.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(sin(x)^2,x,0,pi)-pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_trigsub_arcsine",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.3, trigonometric substitution",
+    "reason": "With x=sin theta the integral is theta from 0 to pi/6, so it equals pi/6.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(1/sqrt(1-x^2),x,0,1/2)-pi/6)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_trigsub_arctan",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.3, trigonometric substitution",
+    "reason": "With x=tan theta the integral is theta from 0 to pi/4, so it equals pi/4.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(1/(1+x^2),x,0,1)-pi/4)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_trigsub_secant_form",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.3, trigonometric substitution",
+    "reason": "With x=sec theta the integral reduces to theta from 0 to pi/3, so it equals pi/3.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(1/(x*sqrt(x^2-1)),x,1,2)-pi/3)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_trigsub_semicircle",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.3, trigonometric substitution",
+    "reason": "The integrand is the upper unit semicircle; from 0 to 1 its area is one quarter of pi.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(sqrt(1-x^2),x,0,1)-pi/4)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_trigsub_scaled_arctan",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.3, trigonometric substitution",
+    "reason": "Factor 9 and substitute x=3 tan theta; the value is (1/3)(pi/4)=pi/12.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(1/(x^2+9),x,0,3)-pi/12)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_partial_distinct_linear",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.4, partial fractions",
+    "reason": "Decompose as 1/(x+1)-1/(x+2); the logarithms give log 2-log(3/2)=log(4/3).",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(1/(x^2+3*x+2),x,0,1)-log(4/3))",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_partial_linear_numerator",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.4, partial fractions",
+    "reason": "Decompose as 1/(x+1)+1/(x+2); the logarithms give log 2+log(3/2)=log 3.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate((2*x+3)/(x^2+3*x+2),x,0,1)-log(3))",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_partial_repeated_linear",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.4, partial fractions",
+    "reason": "The repeated-factor term has antiderivative -1/(x+1); from 0 to 1 the value is 1/2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1/(x+1)^2,x,0,1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "calc23_partial_irreducible_quadratic",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.4, partial fractions",
+    "reason": "Substitute u=x^2+1; half the logarithmic change is (log 2)/2.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(x/(x^2+1),x,0,1)-log(2)/2)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_partial_long_division",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 3.4, partial fractions after long division",
+    "reason": "Divide first: (x^2+1)/(x+1)=x-1+2/(x+1), whose integral from 0 to 1 is -1/2+2 log 2.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate((x^2+1)/(x+1),x,0,1)-(-1/2+2*log(2)))",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_app_area_line_parabola",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.1, areas between curves",
+    "reason": "Integrate x-x^2 from 0 to 1: 1/2-1/3=1/6.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x-x^2,x,0,1)",
+    "exact": "1/6"
+  },
+  {
+    "id": "calc23_app_area_crossing_parabolas",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.1, areas between curves",
+    "reason": "The difference 2-x-x^2=(2-x)(x+3) is nonnegative from -3 to 2 and integrates to 5/6.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(2-x-x^2,x,-3,2)",
+    "exact": "5/6"
+  },
+  {
+    "id": "calc23_app_area_sin_cos",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.1, areas between curves",
+    "reason": "Cosine exceeds sine on [0,pi/4]; integrating cos x-sin x gives sqrt(2)-1.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(cos(x)-sin(x),x,0,pi/4)-(sqrt(2)-1))",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_app_volume_disk_sqrt",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.2, volumes by slicing",
+    "reason": "Disk radius sqrt(x) gives pi times the integral of x from 0 to 4, namely 8pi.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(pi*integrate(x,x,0,4)-8*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_app_volume_washer",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.2, volumes by slicing",
+    "reason": "Washer radii x and x^2 give pi times the integral of x^2-x^4 from 0 to 1, namely 2pi/15.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(pi*integrate(x^2-x^4,x,0,1)-2*pi/15)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_app_volume_shell",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.3, cylindrical shells",
+    "reason": "Shells about the y-axis give 2pi times the integral of x(1-x^2) from 0 to 1, namely pi/2.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(2*pi*integrate(x*(1-x^2),x,0,1)-pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_app_volume_triangular_slices",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.2, volumes by slicing",
+    "reason": "Equilateral triangular slices of side sqrt(1-x^2) have area sqrt(3)(1-x^2)/4; integrating -1 to 1 gives sqrt(3)/3.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(sqrt(3)*(1-x^2)/4,x,-1,1)-sqrt(3)/3)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_app_arc_length_power",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.4, arc length",
+    "reason": "For y=(2/3)x^(3/2), sqrt(1+y'^2)=sqrt(1+x); integrating 0 to 3 gives 14/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sqrt(1+x),x,0,3)",
+    "exact": "14/3"
+  },
+  {
+    "id": "calc23_app_arc_length_line",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.4, arc length",
+    "reason": "A line of slope 3/4 over horizontal run 4 has length 4*sqrt(1+9/16)=5.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sqrt(1+(3/4)^2),x,0,4)",
+    "exact": "5"
+  },
+  {
+    "id": "calc23_app_surface_cone_line",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.4, surface area",
+    "reason": "Revolving y=x on [0,1] gives 2pi sqrt(2) times the integral of x, namely pi sqrt(2).",
+    "setup": "symbol x: Real",
+    "expr": "simplify(2*pi*integrate(x*sqrt(2),x,0,1)-pi*sqrt(2))",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_app_surface_steep_cone",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.4, surface area",
+    "reason": "Revolving y=2x on [0,3] gives 2pi sqrt(5) times the integral of 2x, namely 18pi sqrt(5).",
+    "setup": "symbol x: Real",
+    "expr": "simplify(2*pi*integrate(2*x*sqrt(5),x,0,3)-18*pi*sqrt(5))",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_app_work_spring",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.5, physical applications",
+    "reason": "Work is the integral of force 6x from 0 to 2, which is 12.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(6*x,x,0,2)",
+    "exact": "12"
+  },
+  {
+    "id": "calc23_app_work_variable_force",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.5, physical applications",
+    "reason": "Integrating x^2+1 from 0 to 3 gives 9+3=12.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^2+1,x,0,3)",
+    "exact": "12"
+  },
+  {
+    "id": "calc23_app_hydrostatic_linear",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.5, physical applications",
+    "reason": "With scaled weight density 3 and depth 2-y, integrating 3(2-y) from y=0 to 2 gives 6.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(3*(2-x),x,0,2)",
+    "exact": "6"
+  },
+  {
+    "id": "calc23_app_centroid_x_parabola",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.6, moments and centers of mass",
+    "reason": "For the region under x^2 on [0,1], x-bar is (1/4)/(1/3)=3/4.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x*x^2,x,0,1)/integrate(x^2,x,0,1)",
+    "exact": "3/4"
+  },
+  {
+    "id": "calc23_app_centroid_y_parabola",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.6, moments and centers of mass",
+    "reason": "For the region under x^2 on [0,1], y-bar is (1/10)/(1/3)=3/10.",
+    "setup": "symbol x: Real",
+    "expr": "(integrate(x^4,x,0,1)/2)/integrate(x^2,x,0,1)",
+    "exact": "3/10"
+  },
+  {
+    "id": "calc23_app_average_sine",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.5, physical applications and average value",
+    "reason": "The average of sin x on [0,pi] is its integral 2 divided by pi.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(sin(x),x,0,pi)/pi-2/pi)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_app_average_exp",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.5, physical applications and average value",
+    "reason": "The average of e^x on [0,1] is e-1 because the interval length is 1.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(exp(x),x,0,1)-(e-1))",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_app_mass_density",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.6, moments and centers of mass",
+    "reason": "Mass is the integral of density 2x+1 from 0 to 2, namely 4+2=6.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(2*x+1,x,0,2)",
+    "exact": "6"
+  },
+  {
+    "id": "calc23_app_center_mass_rod",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-key-concepts",
+    "reference": "OpenStax Calculus Volume 2, Section 2.6, moments and centers of mass",
+    "reason": "For density x^2 on [0,3], the center is (81/4)/9=9/4.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x*x^2,x,0,3)/integrate(x^2,x,0,3)",
+    "exact": "9/4"
+  },
+  {
+    "id": "calc23_param_slope_cubic",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.2, derivatives of parametric equations",
+    "reason": "For x=t^2 and y=t^3, dy/dx=3t^2/(2t)=3t/2, which is 3 at t=2.",
+    "setup": "symbol t: Real",
+    "expr": "subst(diff(t^3,t)/diff(t^2,t),t=2)",
+    "exact": "3"
+  },
+  {
+    "id": "calc23_param_second_derivative_cubic",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.2, second-order parametric derivatives",
+    "reason": "Differentiate dy/dx=3t/2 with respect to t and divide by dx/dt=2t; at t=2 this is 3/8.",
+    "setup": "symbol t: Real",
+    "expr": "subst(diff(3*t/2,t)/diff(t^2,t),t=2)",
+    "exact": "3/8"
+  },
+  {
+    "id": "calc23_param_speed_circle",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.2, arc length of a parametric curve",
+    "reason": "For radius 3 circular motion the speed is sqrt(9sin^2 t+9cos^2 t)=3.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(sqrt((-3*sin(t))^2+(3*cos(t))^2)-3)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_param_arc_circle",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.2, arc length of a parametric curve",
+    "reason": "Constant speed 3 over parameter interval length 2pi gives circumference 6pi.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate(3,t,0,2*pi)-6*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_param_arc_line",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.2, arc length of a parametric curve",
+    "reason": "For x=3t and y=4t the speed is 5; over 0 to 2 the length is 10.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(sqrt(3^2+4^2),t,0,2)",
+    "exact": "10"
+  },
+  {
+    "id": "calc23_param_arc_cycloid",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.2, arc length of a parametric curve",
+    "reason": "One cycloid arch has speed 2 sin(t/2) on [0,2pi], whose integral is 8.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate(2*sin(t/2),t,0,2*pi)-8)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_param_area_ellipse",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.2, area under a parametric curve",
+    "reason": "For x=2cos t and y=3sin t, -y x'(t)=6sin^2 t integrates over a period to 6pi.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(-integrate(3*sin(t)*(-2*sin(t)),t,0,2*pi)-6*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_param_area_power_curve",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.2, area under a parametric curve",
+    "reason": "For x=t^2 and y=t, area is the integral of y x'(t)=2t^2 from 0 to 2, namely 16/3.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(t*2*t,t,0,2)",
+    "exact": "16/3"
+  },
+  {
+    "id": "calc23_param_surface_sphere",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.2, parametric surface area",
+    "reason": "Revolving the upper semicircle x=2cos t, y=2sin t gives 2pi times the integral of 4sin t from 0 to pi, namely 16pi.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(2*pi*integrate(2*sin(t)*2,t,0,pi)-16*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_param_slope_ellipse",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.2, derivatives of parametric equations",
+    "reason": "For x=2cos t and y=3sin t, dy/dx=-3cot t/2, which is -3/2 at t=pi/4.",
+    "setup": "symbol t: Real",
+    "expr": "subst(diff(3*sin(t),t)/diff(2*cos(t),t),t=pi/4)",
+    "exact": "-3/2"
+  },
+  {
+    "id": "calc23_param_horizontal_tangent_ellipse",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.2, tangents to parametric curves",
+    "reason": "For x=2cos t and y=3sin t, y'(t)=3cos t vanishes at t=pi/2 while x'(t) does not, giving a horizontal tangent.",
+    "setup": "symbol t: Real",
+    "expr": "subst(diff(3*sin(t),t),t=pi/2) = 0",
+    "boolean": true
+  },
+  {
+    "id": "calc23_param_vertical_tangent_ellipse",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.2, tangents to parametric curves",
+    "reason": "For x=2cos t and y=3sin t, x'(t)=-2sin t vanishes at t=pi while y'(t) does not, giving a vertical tangent.",
+    "setup": "symbol t: Real",
+    "expr": "subst(diff(2*cos(t),t),t=pi) = 0",
+    "boolean": true
+  },
+  {
+    "id": "calc23_param_ellipse_invariant",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.1, parametric equations",
+    "reason": "For x=2cos t and y=3sin t, (x/2)^2+(y/3)^2=cos^2 t+sin^2 t=1.",
+    "setup": "symbol t: Real",
+    "expr": "simplify((2*cos(t)/2)^2+(3*sin(t)/3)^2-1)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_param_curvature_circle",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.2, calculus of parametric curves",
+    "reason": "For a circle of radius 2 the curvature formula gives 4/8=1/2 at t=0.",
+    "setup": "symbol t: Real",
+    "expr": "subst((diff(2*cos(t),t)*diff(2*sin(t),t,2)-diff(2*sin(t),t)*diff(2*cos(t),t,2))/((diff(2*cos(t),t))^2+(diff(2*sin(t),t))^2)^(3/2),t=0)",
+    "exact": "1/2"
+  },
+  {
+    "id": "calc23_param_area_cycloid",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves",
+    "reference": "OpenStax Calculus Volume 2, Section 7.2, area under a parametric curve",
+    "reason": "For one cycloid arch, y x'(t)=(1-cos t)^2 integrates from 0 to 2pi to 3pi.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate((1-cos(t))^2,t,0,2*pi)-3*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_polar_convert_x",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, polar coordinates in parametric form",
+    "reason": "x=r cos theta=4cos(pi/3)=2.",
+    "setup": "symbol t: Real",
+    "expr": "4*cos(pi/3)",
+    "exact": "2"
+  },
+  {
+    "id": "calc23_polar_convert_y",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, polar coordinates in parametric form",
+    "reason": "y=r sin theta=4sin(pi/3)=2sqrt(3).",
+    "setup": "symbol t: Real",
+    "expr": "simplify(4*sin(pi/3)-2*sqrt(3))",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_polar_radius_squared_point",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, polar coordinates in parametric form",
+    "reason": "For Cartesian point (3,4), r^2=3^2+4^2=25.",
+    "setup": "symbol t: Real",
+    "expr": "3^2+4^2",
+    "exact": "25"
+  },
+  {
+    "id": "calc23_polar_area_circle",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, Theorem 7.6 polar area",
+    "reason": "For r=3, half the integral of 9 over 0 to 2pi is 9pi.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate(9,t,0,2*pi)/2-9*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_polar_area_cardioid",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, Theorem 7.6 polar area",
+    "reason": "Half the integral of (1+cos t)^2 over a period is 3pi/2.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate((1+cos(t))^2,t,0,2*pi)/2-3*pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_polar_area_rose_petal",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, Example 7.16 polar area",
+    "reason": "One petal of r=3sin(2t) uses 0 to pi/2; half the integral of 9sin^2(2t) is 9pi/8.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate((3*sin(2*t))^2,t,0,pi/2)/2-9*pi/8)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_polar_area_circle_cosine",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, Theorem 7.6 polar area",
+    "reason": "r=2cos t traces a circle of radius 1; half the integral of 4cos^2 t from -pi/2 to pi/2 is pi.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate((2*cos(t))^2,t,-pi/2,pi/2)/2-pi)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_polar_area_between_circles_sector",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, area between polar curves",
+    "reason": "Between r=2 and r=1 for angles 0 to pi/2, half the integral of 4-1 is 3pi/4.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate(2^2-1^2,t,0,pi/2)/2-3*pi/4)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_polar_arc_circle_quarter",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, Theorem 7.7 polar arc length",
+    "reason": "For r=4 the polar speed is 4; over a quarter turn the length is 2pi.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate(4,t,0,pi/2)-2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_polar_arc_cardioid_half",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, Theorem 7.7 polar arc length",
+    "reason": "For r=2+2cos t the speed on [0,pi] is 4cos(t/2), whose integral is 8.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate(4*cos(t/2),t,0,pi)-8)",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_polar_arc_log_spiral",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, Theorem 7.7 polar arc length",
+    "reason": "For r=e^t, sqrt(r^2+r'^2)=sqrt(2)e^t; integrating 0 to 1 gives sqrt(2)(e-1).",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate(sqrt(2)*exp(t),t,0,1)-sqrt(2)*(e-1))",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_polar_slope_circle",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, polar slope from parametric form",
+    "reason": "For r=2cos t at t=pi/3, dy/dt=-1 and dx/dt=-sqrt(3), so dy/dx=1/sqrt(3).",
+    "setup": "symbol t: Real",
+    "expr": "simplify(subst((diff(2*cos(t),t)*sin(t)+2*cos(t)*cos(t))/(diff(2*cos(t),t)*cos(t)-2*cos(t)*sin(t)),t=pi/3)-1/sqrt(3))",
+    "exact": "0"
+  },
+  {
+    "id": "calc23_polar_intersection_cardioid_circle",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, area between polar curves",
+    "reason": "r=1+cos t meets r=1 when cos t=0, for example at t=pi/2.",
+    "setup": "symbol t: Real",
+    "expr": "1+cos(pi/2) = 1",
+    "boolean": true
+  },
+  {
+    "id": "calc23_polar_area_lemniscate_loop",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, Theorem 7.6 polar area",
+    "reason": "For r^2=cos(2t), one loop uses -pi/4 to pi/4; half the integral of cos(2t) is 1/2.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(cos(2*t),t,-pi/4,pi/4)/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "calc23_polar_conic_radius_quarter_turn",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates",
+    "reference": "OpenStax Calculus Volume 2, Section 7.4, polar curves",
+    "reason": "For r=2/(1+cos t), at t=pi/2 the denominator is 1, so r=2.",
+    "setup": "symbol t: Real",
+    "expr": "2/(1+cos(pi/2))",
+    "exact": "2"
+  },
+  {
+    "id": "calc23_numeric_midpoint_quadratic",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration",
+    "reference": "OpenStax Calculus Volume 2, Section 3.6, midpoint rule",
+    "reason": "With n=2 on [0,2], midpoints 1/2 and 3/2 give 1/4+9/4=5/2.",
+    "expr": "(1/2)^2+(3/2)^2",
+    "exact": "5/2"
+  },
+  {
+    "id": "calc23_numeric_trapezoid_quadratic",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration",
+    "reference": "OpenStax Calculus Volume 2, Section 3.6, trapezoidal rule",
+    "reason": "With n=2 on [0,2], the trapezoid rule for x^2 is (1/2)(0+2*1+4)=3.",
+    "expr": "(0+2*1^2+2^2)/2",
+    "exact": "3"
+  },
+  {
+    "id": "calc23_numeric_simpson_cubic",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration",
+    "reference": "OpenStax Calculus Volume 2, Section 3.6, Simpson rule",
+    "reason": "Simpson with n=2 on [0,2] for x^3 gives (1/3)(0+4*1+8)=4, exact for a cubic.",
+    "expr": "(0+4*1^3+2^3)/3",
+    "exact": "4"
+  },
+  {
+    "id": "calc23_numeric_simpson_exp",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration",
+    "reference": "OpenStax Calculus Volume 2, Section 3.6, Simpson rule",
+    "reason": "Simpson with n=4 on [0,1] for e^x is (1/12)(1+4e^(1/4)+2e^(1/2)+4e^(3/4)+e); the stated decimal is that value to 15 places, so atol 1e-14 is appropriate.",
+    "expr": "numeric((1+4*exp(1/4)+2*exp(1/2)+4*exp(3/4)+exp(1))/12,digits:16)",
+    "approx": 1.718318841921747,
+    "atol": 1e-14
+  },
+  {
+    "id": "calc23_numeric_trapezoid_error_bound",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration",
+    "reference": "OpenStax Calculus Volume 2, Section 3.6, trapezoidal error bound",
+    "reason": "For x^2 on [0,1] with n=2 and max |f''|=2, the bound is 2/(12*2^2)=1/24.",
+    "expr": "2/(12*2^2)",
+    "exact": "1/24"
+  }
+]

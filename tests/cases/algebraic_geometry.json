@@ -1,0 +1,322 @@
+[
+  {
+    "id": "alggeom_conic_circle_discriminant",
+    "source": "https://ocw.mit.edu/ans7870/textbooks/Strang/Edited/Calculus/3.5-3.8.pdf",
+    "reference": "MIT Strang Calculus section 3.5, general conic equation",
+    "reason": "For Ax^2+Bxy+Cy^2 with A=1, B=0, C=1, B^2-4AC=0^2-4(1)(1)=-4, the ellipse type sign.",
+    "expr": "0^2-4*1*1",
+    "exact": "-4"
+  },
+  {
+    "id": "alggeom_conic_axis_ellipse_discriminant",
+    "source": "https://ocw.mit.edu/ans7870/textbooks/Strang/Edited/Calculus/3.5-3.8.pdf",
+    "reference": "MIT Strang Calculus section 3.5, general conic equation",
+    "reason": "For Ax^2+Bxy+Cy^2 with A=4, B=0, C=9, B^2-4AC=0^2-4(4)(9)=-144, the ellipse type sign.",
+    "expr": "0^2-4*4*9",
+    "exact": "-144"
+  },
+  {
+    "id": "alggeom_conic_rotated_ellipse_discriminant",
+    "source": "https://ocw.mit.edu/ans7870/textbooks/Strang/Edited/Calculus/3.5-3.8.pdf",
+    "reference": "MIT Strang Calculus section 3.5, general conic equation",
+    "reason": "For Ax^2+Bxy+Cy^2 with A=2, B=2, C=3, B^2-4AC=2^2-4(2)(3)=-20, the ellipse type sign.",
+    "expr": "2^2-4*2*3",
+    "exact": "-20"
+  },
+  {
+    "id": "alggeom_conic_parabola_discriminant",
+    "source": "https://ocw.mit.edu/ans7870/textbooks/Strang/Edited/Calculus/3.5-3.8.pdf",
+    "reference": "MIT Strang Calculus section 3.5, general conic equation",
+    "reason": "For Ax^2+Bxy+Cy^2 with A=1, B=2, C=1, B^2-4AC=2^2-4(1)(1)=0, the parabola type sign.",
+    "expr": "2^2-4*1*1",
+    "exact": "0"
+  },
+  {
+    "id": "alggeom_conic_rotated_parabola_discriminant",
+    "source": "https://ocw.mit.edu/ans7870/textbooks/Strang/Edited/Calculus/3.5-3.8.pdf",
+    "reference": "MIT Strang Calculus section 3.5, general conic equation",
+    "reason": "For Ax^2+Bxy+Cy^2 with A=4, B=-4, C=1, B^2-4AC=-4^2-4(4)(1)=0, the parabola type sign.",
+    "expr": "(-4)^2-4*4*1",
+    "exact": "0"
+  },
+  {
+    "id": "alggeom_conic_hyperbola_discriminant",
+    "source": "https://ocw.mit.edu/ans7870/textbooks/Strang/Edited/Calculus/3.5-3.8.pdf",
+    "reference": "MIT Strang Calculus section 3.5, general conic equation",
+    "reason": "For Ax^2+Bxy+Cy^2 with A=1, B=0, C=-1, B^2-4AC=0^2-4(1)(-1)=4, the hyperbola type sign.",
+    "expr": "0^2-4*1*-1",
+    "exact": "4"
+  },
+  {
+    "id": "alggeom_conic_rectangular_hyperbola_discriminant",
+    "source": "https://ocw.mit.edu/ans7870/textbooks/Strang/Edited/Calculus/3.5-3.8.pdf",
+    "reference": "MIT Strang Calculus section 3.5, general conic equation",
+    "reason": "For Ax^2+Bxy+Cy^2 with A=0, B=1, C=0, B^2-4AC=1^2-4(0)(0)=1, the hyperbola type (xy term only) sign.",
+    "expr": "1^2-4*0*0",
+    "exact": "1"
+  },
+  {
+    "id": "alggeom_conic_rotated_hyperbola_discriminant",
+    "source": "https://ocw.mit.edu/ans7870/textbooks/Strang/Edited/Calculus/3.5-3.8.pdf",
+    "reference": "MIT Strang Calculus section 3.5, general conic equation",
+    "reason": "For Ax^2+Bxy+Cy^2 with A=2, B=5, C=-3, B^2-4AC=5^2-4(2)(-3)=49, the hyperbola type sign.",
+    "expr": "5^2-4*2*-3",
+    "exact": "49"
+  },
+  {
+    "id": "alggeom_elliptic_point_on_x3_minus_x",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec02.pdf",
+    "reference": "MIT 18.783 Lecture 2, section 2.1 Weierstrass form",
+    "reason": "On y^2=x^3-x, the point (1,0) satisfies 0^2=1^3-1=0.",
+    "expr": "0^2 = 1^3-1",
+    "boolean": true
+  },
+  {
+    "id": "alggeom_elliptic_point_on_x3_plus_one",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec02.pdf",
+    "reference": "MIT 18.783 Lecture 2, section 2.1 Weierstrass form",
+    "reason": "On y^2=x^3+1, the point (2,3) satisfies 3^2=2^3+1=9.",
+    "expr": "3^2 = 2^3+1",
+    "boolean": true
+  },
+  {
+    "id": "alggeom_elliptic_point_on_x3_minus_two",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec02.pdf",
+    "reference": "MIT 18.783 Lecture 2, section 2.1 Weierstrass form",
+    "reason": "On y^2=x^3-2, the point (3,5) satisfies 5^2=3^3-2=25.",
+    "expr": "5^2 = 3^3-2",
+    "boolean": true
+  },
+  {
+    "id": "alggeom_elliptic_point_off_curve",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec02.pdf",
+    "reference": "MIT 18.783 Lecture 2, section 2.1 Weierstrass form",
+    "reason": "The point (2,2) is not on y^2=x^3+1 because 2^2=4 while 2^3+1=9, so the equality of the two sides fails; 9-4=5.",
+    "expr": "2^3+1-2^2 = 5",
+    "boolean": true
+  },
+  {
+    "id": "alggeom_elliptic_discriminant_a_minus_one",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec_s_15.pdf",
+    "reference": "MIT 18.783 Lecture 15, discriminant of y^2=x^3+Ax+B",
+    "reason": "Delta=-16(4A^3+27B^2) with A=-1, B=0 gives -16(4(-1)^3+27(0)^2)=64. Nonzero discriminant means the curve is nonsingular.",
+    "expr": "-16*(4*(-1)^3+27*0^2)",
+    "exact": "64"
+  },
+  {
+    "id": "alggeom_elliptic_discriminant_a_zero",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec_s_15.pdf",
+    "reference": "MIT 18.783 Lecture 15, discriminant of y^2=x^3+Ax+B",
+    "reason": "Delta=-16(4A^3+27B^2) with A=0, B=1 gives -16(4(0)^3+27(1)^2)=-432. Nonzero discriminant means the curve is nonsingular.",
+    "expr": "-16*(4*(0)^3+27*1^2)",
+    "exact": "-432"
+  },
+  {
+    "id": "alggeom_elliptic_discriminant_a_one_b_one",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec_s_15.pdf",
+    "reference": "MIT 18.783 Lecture 15, discriminant of y^2=x^3+Ax+B",
+    "reason": "Delta=-16(4A^3+27B^2) with A=1, B=1 gives -16(4(1)^3+27(1)^2)=-496. Nonzero discriminant means the curve is nonsingular.",
+    "expr": "-16*(4*(1)^3+27*1^2)",
+    "exact": "-496"
+  },
+  {
+    "id": "alggeom_elliptic_discriminant_singular",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec_s_15.pdf",
+    "reference": "MIT 18.783 Lecture 15, discriminant of y^2=x^3+Ax+B",
+    "reason": "Delta=-16(4A^3+27B^2) with A=-3, B=2 gives -16(4(-3)^3+27(2)^2)=0. Zero discriminant means the cubic has a repeated root, so this Weierstrass curve is singular.",
+    "expr": "-16*(4*(-3)^3+27*2^2)",
+    "exact": "0"
+  },
+  {
+    "id": "alggeom_j_invariant_b_zero",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/6b139f926bbbe94db322ea23300b0246_MIT18_783S21_notes13.pdf",
+    "reference": "MIT 18.783 Lecture 13, Definition 13.11 (j-invariant)",
+    "reason": "j=1728*4A^3/(4A^3+27B^2) with A=-1, B=0: numerator -6912, denominator -4, giving 1728.",
+    "expr": "1728*4*(-1)^3/(4*(-1)^3+27*0^2)",
+    "exact": "1728"
+  },
+  {
+    "id": "alggeom_j_invariant_a_zero",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/6b139f926bbbe94db322ea23300b0246_MIT18_783S21_notes13.pdf",
+    "reference": "MIT 18.783 Lecture 13, Definition 13.11 (j-invariant)",
+    "reason": "j=1728*4A^3/(4A^3+27B^2) with A=0, B=1: numerator 0, denominator 27, giving 0.",
+    "expr": "1728*4*(0)^3/(4*(0)^3+27*1^2)",
+    "exact": "0"
+  },
+  {
+    "id": "alggeom_j_invariant_a_one_b_one",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/6b139f926bbbe94db322ea23300b0246_MIT18_783S21_notes13.pdf",
+    "reference": "MIT 18.783 Lecture 13, Definition 13.11 (j-invariant)",
+    "reason": "j=1728*4A^3/(4A^3+27B^2) with A=1, B=1: numerator 6912, denominator 31, giving 6912/31.",
+    "expr": "1728*4*(1)^3/(4*(1)^3+27*1^2)",
+    "exact": "6912/31"
+  },
+  {
+    "id": "alggeom_j_invariant_a_minus_one_b_one",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/6b139f926bbbe94db322ea23300b0246_MIT18_783S21_notes13.pdf",
+    "reference": "MIT 18.783 Lecture 13, Definition 13.11 (j-invariant)",
+    "reason": "j=1728*4A^3/(4A^3+27B^2) with A=-1, B=1: numerator -6912, denominator 23, giving -6912/23.",
+    "expr": "1728*4*(-1)^3/(4*(-1)^3+27*1^2)",
+    "exact": "-6912/23"
+  },
+  {
+    "id": "alggeom_elliptic_double_x_coordinate",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec_s_08.pdf",
+    "reference": "MIT 18.783 Lecture 8, group law formulas",
+    "reason": "Doubling (2,3) on y^2=x^3+1: tangent slope m=(3*2^2+0)/(2*3)=2, so x-coordinate m^2-2-2=0.",
+    "expr": "((3*2^2)/(2*3))^2-2-2",
+    "exact": "0"
+  },
+  {
+    "id": "alggeom_elliptic_double_y_coordinate",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec_s_08.pdf",
+    "reference": "MIT 18.783 Lecture 8, group law formulas",
+    "reason": "Doubling (2,3) on y^2=x^3+1 with slope 2 and new x=0 gives y=2(2-0)-3=1, so 2P=(0,1).",
+    "expr": "2*(2-0)-3",
+    "exact": "1"
+  },
+  {
+    "id": "alggeom_elliptic_add_distinct_x",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec_s_08.pdf",
+    "reference": "MIT 18.783 Lecture 8, group law formulas",
+    "reason": "Adding (0,1) and (2,3) on y^2=x^3+1: chord slope m=(3-1)/(2-0)=1, so x-coordinate 1-0-2=-1.",
+    "expr": "((3-1)/(2-0))^2-0-2",
+    "exact": "-1"
+  },
+  {
+    "id": "alggeom_elliptic_double_slope_rational",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec_s_08.pdf",
+    "reference": "MIT 18.783 Lecture 8, group law formulas",
+    "reason": "Doubling (3,5) on y^2=x^3-2: tangent slope m=(3*3^2+0)/(2*5)=27/10.",
+    "expr": "(3*3^2)/(2*5)",
+    "exact": "27/10"
+  },
+  {
+    "id": "alggeom_elliptic_double_x_rational",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec_s_08.pdf",
+    "reference": "MIT 18.783 Lecture 8, group law formulas",
+    "reason": "With slope 27/10 doubling (3,5), the new x-coordinate is (27/10)^2-3-3=729/100-6=129/100.",
+    "expr": "(27/10)^2-3-3",
+    "exact": "129/100"
+  },
+  {
+    "id": "alggeom_bezout_two_conics",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.725 Algebraic Geometry, Lecture 16 (Bezout's Theorem)",
+    "reason": "Two plane curves of degrees 2 and 2 with no common component meet in 2*2=4 points counted with multiplicity over an algebraically closed field.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "alggeom_bezout_line_cubic",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.725 Algebraic Geometry, Lecture 16 (Bezout's Theorem)",
+    "reason": "Two plane curves of degrees 1 and 3 with no common component meet in 1*3=3 points counted with multiplicity over an algebraically closed field.",
+    "expr": "1*3",
+    "exact": "3"
+  },
+  {
+    "id": "alggeom_bezout_conic_cubic",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.725 Algebraic Geometry, Lecture 16 (Bezout's Theorem)",
+    "reason": "Two plane curves of degrees 2 and 3 with no common component meet in 2*3=6 points counted with multiplicity over an algebraically closed field.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "alggeom_bezout_two_cubics",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.725 Algebraic Geometry, Lecture 16 (Bezout's Theorem)",
+    "reason": "Two plane curves of degrees 3 and 3 with no common component meet in 3*3=9 points counted with multiplicity over an algebraically closed field.",
+    "expr": "3*3",
+    "exact": "9"
+  },
+  {
+    "id": "alggeom_bezout_quartic_quintic",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.725 Algebraic Geometry, Lecture 16 (Bezout's Theorem)",
+    "reason": "Two plane curves of degrees 4 and 5 with no common component meet in 4*5=20 points counted with multiplicity over an algebraically closed field.",
+    "expr": "4*5",
+    "exact": "20"
+  },
+  {
+    "id": "alggeom_bezout_quintic_septic",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.725 Algebraic Geometry, Lecture 16 (Bezout's Theorem)",
+    "reason": "Two plane curves of degrees 5 and 7 with no common component meet in 5*7=35 points counted with multiplicity over an algebraically closed field.",
+    "expr": "5*7",
+    "exact": "35"
+  },
+  {
+    "id": "alggeom_genus_smooth_degree_2",
+    "source": "https://math.mit.edu/~poonen/papers/elliptic.pdf",
+    "reference": "Poonen, Elliptic Curves (MIT), section 4.3(C) genus formula",
+    "reason": "A smooth plane curve of degree 2 has genus (2-1)(2-2)/2=0.",
+    "expr": "(2-1)*(2-2)/2",
+    "exact": "0"
+  },
+  {
+    "id": "alggeom_genus_smooth_degree_3",
+    "source": "https://math.mit.edu/~poonen/papers/elliptic.pdf",
+    "reference": "Poonen, Elliptic Curves (MIT), section 4.3(C) genus formula",
+    "reason": "A smooth plane curve of degree 3 has genus (3-1)(3-2)/2=1.",
+    "expr": "(3-1)*(3-2)/2",
+    "exact": "1"
+  },
+  {
+    "id": "alggeom_genus_smooth_degree_4",
+    "source": "https://math.mit.edu/~poonen/papers/elliptic.pdf",
+    "reference": "Poonen, Elliptic Curves (MIT), section 4.3(C) genus formula",
+    "reason": "A smooth plane curve of degree 4 has genus (4-1)(4-2)/2=3.",
+    "expr": "(4-1)*(4-2)/2",
+    "exact": "3"
+  },
+  {
+    "id": "alggeom_genus_smooth_degree_5",
+    "source": "https://math.mit.edu/~poonen/papers/elliptic.pdf",
+    "reference": "Poonen, Elliptic Curves (MIT), section 4.3(C) genus formula",
+    "reason": "A smooth plane curve of degree 5 has genus (5-1)(5-2)/2=6.",
+    "expr": "(5-1)*(5-2)/2",
+    "exact": "6"
+  },
+  {
+    "id": "alggeom_genus_smooth_degree_6",
+    "source": "https://math.mit.edu/~poonen/papers/elliptic.pdf",
+    "reference": "Poonen, Elliptic Curves (MIT), section 4.3(C) genus formula",
+    "reason": "A smooth plane curve of degree 6 has genus (6-1)(6-2)/2=10.",
+    "expr": "(6-1)*(6-2)/2",
+    "exact": "10"
+  },
+  {
+    "id": "alggeom_genus_smooth_degree_10",
+    "source": "https://math.mit.edu/~poonen/papers/elliptic.pdf",
+    "reference": "Poonen, Elliptic Curves (MIT), section 4.3(C) genus formula",
+    "reason": "A smooth plane curve of degree 10 has genus (10-1)(10-2)/2=36.",
+    "expr": "(10-1)*(10-2)/2",
+    "exact": "36"
+  },
+  {
+    "id": "alggeom_genus_nodal_cubic",
+    "source": "https://math.mit.edu/~poonen/papers/elliptic.pdf",
+    "reference": "Poonen, Elliptic Curves (MIT), section 4.3(C) genus formula",
+    "reason": "A nodal cubic has arithmetic genus (3-1)(3-2)/2=1 minus delta=1 for the node, so geometric genus 0.",
+    "expr": "(3-1)*(3-2)/2-1",
+    "exact": "0"
+  },
+  {
+    "id": "alggeom_genus_quartic_one_node",
+    "source": "https://math.mit.edu/~poonen/papers/elliptic.pdf",
+    "reference": "Poonen, Elliptic Curves (MIT), section 4.3(C) genus formula",
+    "reason": "A quartic with one node has genus (4-1)(4-2)/2-1=3-1=2.",
+    "expr": "(4-1)*(4-2)/2-1",
+    "exact": "2"
+  },
+  {
+    "id": "alggeom_genus_quintic_two_nodes",
+    "source": "https://math.mit.edu/~poonen/papers/elliptic.pdf",
+    "reference": "Poonen, Elliptic Curves (MIT), section 4.3(C) genus formula",
+    "reason": "A quintic with two nodes has genus (5-1)(5-2)/2-2=6-2=4.",
+    "expr": "(5-1)*(5-2)/2-2",
+    "exact": "4"
+  }
+]

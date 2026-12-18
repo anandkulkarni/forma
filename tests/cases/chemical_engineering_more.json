@@ -1,0 +1,618 @@
+[
+  {
+    "id": "che38_tr_debye_length_scaled",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Scaled Debye length sqrt(eps*T/(2*n)) with eps*T=18 and n=4 gives sqrt(18/8)=3/2.",
+    "expr": "sqrt(18/(2*4))",
+    "exact": "3/2"
+  },
+  {
+    "id": "che38_tr_gouy_chapman_capacitance",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Diffuse-layer capacitance scales as cosh(z*phi/2); at scaled potential 2 the factor is cosh(1).",
+    "expr": "numeric(cosh(1), digits: 16)",
+    "approx": 1.543080634815244,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_tr_surface_charge_grahame",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Grahame relation: scaled surface charge is sinh(phi/2); at phi=2 this is sinh(1).",
+    "expr": "numeric(sinh(1), digits: 16)",
+    "approx": 1.175201193643801,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_tr_electroosmotic_slip",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Helmholtz-Smoluchowski slip magnitude eps*|zeta|*E/mu with scaled values 2*3*5/6=5.",
+    "expr": "2*3*5/6",
+    "exact": "5"
+  },
+  {
+    "id": "che38_tr_dukhin_number",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Dukhin number is surface conductance over bulk conductance times radius: (3/10)/(1/5)=3/2 in scaled units.",
+    "expr": "(3/10)/(1/5)",
+    "exact": "3/2"
+  },
+  {
+    "id": "che38_tr_limiting_current_binary",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Binary-electrolyte limiting current density 2*D*c/L with scaled D=3,c=4,L=6 gives 4.",
+    "expr": "2*3*4/6",
+    "exact": "4"
+  },
+  {
+    "id": "che38_tr_sand_time",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Sand time pi*D*(c/(2*i))^2 with scaled D=1,c=4,i=1 gives pi*4=4*pi.",
+    "expr": "numeric(pi*1*(4/(2*1))^2, digits: 16)",
+    "approx": 12.566370614359172,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_tr_transference_number",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Cation transference number D+/(D+ + D-) with diffusivities 3 and 1 is 3/4.",
+    "expr": "3/(3+1)",
+    "exact": "3/4"
+  },
+  {
+    "id": "che38_tr_ambipolar_diffusivity",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Ambipolar salt diffusivity 2*D+*D-/(D+ + D-) with values 3 and 1 is 6/4=3/2.",
+    "expr": "2*3*1/(3+1)",
+    "exact": "3/2"
+  },
+  {
+    "id": "che38_tr_concentration_polarization",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Surface concentration fraction 1-i/i_lim at i/i_lim=3/4 is 1/4.",
+    "expr": "1-3/4",
+    "exact": "1/4"
+  },
+  {
+    "id": "che38_tr_butler_volmer_symmetric",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Symmetric Butler-Volmer current scaled by 2*i0 is sinh(eta/2); at eta=2 this is sinh(1).",
+    "expr": "numeric(sinh(2/2), digits: 16)",
+    "approx": 1.175201193643801,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_tr_tafel_slope_scaled",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Scaled Tafel slope ln(10)/alpha with alpha=1/2 is 2*ln(10).",
+    "expr": "numeric(log(10)/(1/2), digits: 16)",
+    "approx": 4.605170185988092,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_tr_capillary_number",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Capillary number mu*U/gamma with scaled values (1/10)*2/(1/5)=1.",
+    "expr": "(1/10)*2/(1/5)",
+    "exact": "1"
+  },
+  {
+    "id": "che38_tr_bond_number",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Bond number drho*g*L^2/gamma with scaled values 2*10*(1/10)^2/(1/5)=1.",
+    "expr": "2*10*(1/10)^2/(1/5)",
+    "exact": "1"
+  },
+  {
+    "id": "che38_tr_ohnesorge_number",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Ohnesorge number mu/sqrt(rho*gamma*L) with scaled mu=1/5 and denominator sqrt(4*(1/5)*(1/5))=2/5 gives 1/2.",
+    "expr": "(1/5)/sqrt(4*(1/5)*(1/5))",
+    "exact": "1/2"
+  },
+  {
+    "id": "che38_tr_marangoni_number",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Marangoni number dgamma*L/(mu*alpha) with scaled values 3*(1/10)/((1/10)*(1/100))=300.",
+    "expr": "3*(1/10)/((1/10)*(1/100))",
+    "exact": "300"
+  },
+  {
+    "id": "che38_tr_rayleigh_number_scaled",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Rayleigh number g*beta*dT*L^3/(nu*alpha); scaled numerator 10*(1/100)*5*1=1/2 and denominator (1/100)*(1/100)=1/10000, ratio 5000.",
+    "expr": "10*(1/100)*5*1/((1/100)*(1/100))",
+    "exact": "5000"
+  },
+  {
+    "id": "che38_tr_taylor_dispersion",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Taylor-Aris effective diffusivity D+U^2*a^2/(48*D) with D=1/48,U=2,a=1 gives 1/48+4=193/48.",
+    "expr": "1/48+2^2*1^2/(48*(1/48))",
+    "exact": "193/48"
+  },
+  {
+    "id": "che38_tr_graetz_number",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Graetz number (D/L)*Re*Pr with D/L=1/10, Re=100, Pr=7 gives 70.",
+    "expr": "(1/10)*100*7",
+    "exact": "70"
+  },
+  {
+    "id": "che38_tr_brinkman_screening_length",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Brinkman screening length sqrt(permeability); scaled permeability 1/10000 gives 1/100.",
+    "expr": "sqrt(1/10000)",
+    "exact": "1/100"
+  },
+  {
+    "id": "che38_tr_darcy_velocity",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Darcy velocity k*dP/(mu*L) with scaled k=1/100,dP=20,mu=1/10,L=2 gives (1/5)/(1/5)=1.",
+    "expr": "(1/100)*20/((1/10)*2)",
+    "exact": "1"
+  },
+  {
+    "id": "che38_tr_womersley_number",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Womersley number R*sqrt(omega/nu) with R=1/10, omega=100, nu=1/100 gives (1/10)*100=10.",
+    "expr": "(1/10)*sqrt(100/(1/100))",
+    "exact": "10"
+  },
+  {
+    "id": "che38_tr_stokes_number",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Stokes number tau_p*U/L with scaled tau_p=1/100,U=5,L=1/2 gives 1/10.",
+    "expr": "(1/100)*5/(1/2)",
+    "exact": "1/10"
+  },
+  {
+    "id": "che38_tr_weissenberg_number",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Weissenberg number lambda*shear rate with lambda=1/5 and shear rate 10 gives 2.",
+    "expr": "(1/5)*10",
+    "exact": "2"
+  },
+  {
+    "id": "che38_tr_entrance_length_laminar",
+    "source": "https://learn.mit.edu/programs/program-v1:MITxT+10.50x",
+    "reference": "MIT 10.50 Analysis of Transport Phenomena, Electrochemical Transport / Fluid Mechanics modules",
+    "reason": "Laminar entrance length ratio L/D=0.05*Re; at Re=1000 this is 50.",
+    "expr": "(5/100)*1000",
+    "exact": "50"
+  },
+  {
+    "id": "che38_th_two_level_partition",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Two-level canonical partition function 1+exp(-beta*eps) at beta*eps=ln(3) is 1+1/3=4/3.",
+    "expr": "numeric(1+exp(-log(3)), digits: 16)",
+    "approx": 1.333333333333333,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_th_two_level_mean_energy",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Mean energy fraction eps/(exp(beta*eps)+1) with eps=4 and exp(beta*eps)=3 is 1.",
+    "expr": "4/(3+1)",
+    "exact": "1"
+  },
+  {
+    "id": "che38_th_bose_occupancy_scaled",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Bose occupancy 1/(exp(x)-1) at exp(x)=3 is 1/2.",
+    "expr": "1/(3-1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "che38_th_canonical_helmholtz_scaled",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Scaled Helmholtz energy -ln(Q) for Q=4 is -ln(4).",
+    "expr": "numeric(-log(4), digits: 16)",
+    "approx": -1.386294361119891,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_th_configurational_entropy",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Configurational entropy per site -(x ln x+(1-x)ln(1-x)) at x=1/4.",
+    "expr": "numeric(-((1/4)*log(1/4)+(3/4)*log(3/4)), digits: 16)",
+    "approx": 0.562335144618808,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_th_vdw_critical_compressibility",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "van der Waals critical compressibility Pc*Vc/(R*Tc)=3/8.",
+    "expr": "3/8",
+    "exact": "3/8"
+  },
+  {
+    "id": "che38_th_peng_robinson_alpha",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Peng-Robinson alpha=[1+kappa*(1-sqrt(Tr))]^2 with kappa=1/2 and Tr=1/4 gives (1+(1/2)*(1/2))^2=25/16.",
+    "expr": "(1+(1/2)*(1-sqrt(1/4)))^2",
+    "exact": "25/16"
+  },
+  {
+    "id": "che38_th_pitzer_b0",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Pitzer B0=0.083-0.422/Tr^1.6 at Tr=1 gives 0.083-0.422=-0.339.",
+    "expr": "numeric(83/1000-422/1000, digits: 16)",
+    "approx": -0.339,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_th_pitzer_b1",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Pitzer B1=0.139-0.172/Tr^4.2 at Tr=1 gives -0.033.",
+    "expr": "numeric(139/1000-172/1000, digits: 16)",
+    "approx": -0.033,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_th_nrtl_activity",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Binary NRTL ln gamma1 at x1=x2=1/2, tau12=tau21=1, alpha=0 reduces to (1/2)^2*(1+1)=1/2, so gamma1=exp(1/2).",
+    "expr": "numeric(exp(1/2), digits: 16)",
+    "approx": 1.648721270700128,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_th_flory_huggins_critical_chi",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Flory-Huggins critical chi=(1/2)*(1+1/sqrt(N))^2 for N=4 gives (1/2)*(3/2)^2=9/8.",
+    "expr": "(1/2)*(1+1/sqrt(4))^2",
+    "exact": "9/8"
+  },
+  {
+    "id": "che38_th_flory_huggins_critical_phi",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Critical polymer volume fraction 1/(1+sqrt(N)) for N=9 is 1/4.",
+    "expr": "1/(1+sqrt(9))",
+    "exact": "1/4"
+  },
+  {
+    "id": "che38_th_osmotic_virial",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Scaled osmotic pressure c+A2*c^2 with c=1/2,A2=2 gives 1/2+1/2=1.",
+    "expr": "1/2+2*(1/2)^2",
+    "exact": "1"
+  },
+  {
+    "id": "che38_th_donnan_ratio",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Donnan ratio for fixed charge ratio giving sqrt(1+ (3/4)^2 ) form: sqrt(25/16)=5/4 in scaled units.",
+    "expr": "sqrt(1+(3/4)^2)",
+    "exact": "5/4"
+  },
+  {
+    "id": "che38_th_membrane_selectivity",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Ideal membrane selectivity is permeance ratio 12/3=4.",
+    "expr": "12/3",
+    "exact": "4"
+  },
+  {
+    "id": "che38_th_stage_cut",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Stage cut permeate/feed with flows 3 and 12 is 1/4.",
+    "expr": "3/12",
+    "exact": "1/4"
+  },
+  {
+    "id": "che38_th_kremser_absorption",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Kremser fraction absorbed for absorption factor A=2 and N=3 stages: (A^(N+1)-A)/(A^(N+1)-1)=(16-2)/15=14/15.",
+    "expr": "(2^4-2)/(2^4-1)",
+    "exact": "14/15"
+  },
+  {
+    "id": "che38_th_fenske_min_stages",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Fenske minimum stages ln(separation factor)/ln(alpha) with separation factor 81 and alpha=3 gives ln81/ln3=4.",
+    "expr": "numeric(log(81)/log(3), digits: 16)",
+    "approx": 4.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_th_murphree_efficiency",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Murphree vapor efficiency (y_n-y_{n+1})/(y*_n-y_{n+1}) with values 3/5,1/5,4/5 gives (2/5)/(3/5)=2/3.",
+    "expr": "(3/5-1/5)/(4/5-1/5)",
+    "exact": "2/3"
+  },
+  {
+    "id": "che38_th_absorption_ntu",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Absorption NTU ln((y_in-m*x)/(y_out-m*x))/(1-1/A) scaled with ratio e^2 and A infinite gives 2.",
+    "expr": "numeric(log(exp(2)), digits: 16)",
+    "approx": 2.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_th_extraction_factor",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Extraction factor E=K*S/F with K=3,S=2,F=4 gives 3/2.",
+    "expr": "3*2/4",
+    "exact": "3/2"
+  },
+  {
+    "id": "che38_th_mccabe_rectifying_slope",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Rectifying-line slope R/(R+1) at reflux ratio R=3 is 3/4.",
+    "expr": "3/(3+1)",
+    "exact": "3/4"
+  },
+  {
+    "id": "che38_th_min_reflux_binary",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Binary minimum reflux from pinch: (1/(alpha-1))*(xD/xF - alpha*(1-xD)/(1-xF)) with alpha=3,xD=9/10,xF=1/2 gives (1/2)*(9/5-3/5)=3/5.",
+    "expr": "(1/(3-1))*((9/10)/(1/2)-3*(1-9/10)/(1-1/2))",
+    "exact": "3/5"
+  },
+  {
+    "id": "che38_th_gibbs_duhem_slope",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Gibbs-Duhem: x1 dln gamma1 + x2 dln gamma2=0; with x1=1/4 and dln gamma1=3, dln gamma2=-(1/4*3)/(3/4)=-1.",
+    "expr": "-((1/4)*3)/(3/4)",
+    "exact": "-1"
+  },
+  {
+    "id": "che38_th_azeotrope_condition",
+    "source": "https://ocw.mit.edu/courses/10-40-chemical-engineering-thermodynamics-fall-2003/resources/readings/",
+    "reference": "MIT 10.40 Chemical Engineering Thermodynamics (graduate), readings",
+    "reason": "Azeotrope condition gamma1*P1sat=gamma2*P2sat scaled: (5/4)*4=5.",
+    "expr": "(5/4)*4",
+    "exact": "5"
+  },
+  {
+    "id": "che38_num_newton_step",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Newton step for f=x^2-2 at x=3/2: x-f/f' = 3/2-(1/4)/3=17/12.",
+    "expr": "3/2-((3/2)^2-2)/(2*(3/2))",
+    "exact": "17/12"
+  },
+  {
+    "id": "che38_num_jacobian_condition_diag",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Condition number of diag(10,1/10) is max/min singular value 10/(1/10)=100.",
+    "expr": "10/(1/10)",
+    "exact": "100"
+  },
+  {
+    "id": "che38_num_lu_pivot_multiplier",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Gaussian elimination multiplier a21/a11 with entries 6 and 3 is 2.",
+    "expr": "6/3",
+    "exact": "2"
+  },
+  {
+    "id": "che38_num_gauss_seidel_factor",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Gauss-Seidel convergence factor for model problem scaled as (1/2)^2=1/4.",
+    "expr": "(1/2)^2",
+    "exact": "1/4"
+  },
+  {
+    "id": "che38_num_sor_optimal_omega",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Optimal SOR omega=2/(1+sqrt(1-rho_J^2)) with rho_J=0 gives 1.",
+    "expr": "numeric(2/(1+sqrt(1-0)), digits: 16)",
+    "approx": 1.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_num_cg_alpha",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Conjugate-gradient alpha=(r.r)/(p.Ap) with scaled numerator 9 and denominator 12 is 3/4.",
+    "expr": "9/12",
+    "exact": "3/4"
+  },
+  {
+    "id": "che38_num_broyden_rank_one",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Broyden update scalar: B + (y-B*s)*s/(s*s) with B=1,y=3,s=1 gives 3.",
+    "expr": "1+(3-1*1)*1/(1*1)",
+    "exact": "3"
+  },
+  {
+    "id": "che38_num_continuation_tangent_norm",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Pseudo-arclength tangent normalization sqrt(3^2+4^2)=5.",
+    "expr": "sqrt(3^2+4^2)",
+    "exact": "5"
+  },
+  {
+    "id": "che38_num_dae_consistent_init",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Index-1 DAE algebraic constraint y=x^2 at x=3 gives consistent y=9.",
+    "expr": "3^2",
+    "exact": "9"
+  },
+  {
+    "id": "che38_num_bdf2_coefficient_sum",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "BDF2 coefficients (3,-4,1)/2 sum to (3-4+1)/2=0 for constant solution.",
+    "expr": "(3-4+1)/2",
+    "exact": "0"
+  },
+  {
+    "id": "che38_num_rosenbrock_step",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Scalar Rosenbrock step k=(f)/(1-h*J) scaled f=3,h=1/2,J=-2 gives 3/2.",
+    "expr": "3/(1-(1/2)*(-2))",
+    "exact": "3/2"
+  },
+  {
+    "id": "che38_num_rk4_stability_at_minus2",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "RK4 stability polynomial 1+z+z^2/2+z^3/6+z^4/24 at z=-2 equals 1/3.",
+    "expr": "1-2+(-2)^2/2+(-2)^3/6+(-2)^4/24",
+    "exact": "1/3"
+  },
+  {
+    "id": "che38_num_collocation_node",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Two-point Gauss-Legendre node magnitude 1/sqrt(3).",
+    "expr": "numeric(1/sqrt(3), digits: 16)",
+    "approx": 0.577350269189626,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_num_central_diff_truncation_coeff",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Central-difference leading truncation coefficient h^2/6 with h=1/2 gives 1/24.",
+    "expr": "(1/2)^2/6",
+    "exact": "1/24"
+  },
+  {
+    "id": "che38_num_upwind_cfl",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Upwind CFL number u*dt/dx with u=2,dt=1/10,dx=1/2 gives 2/5.",
+    "expr": "2*(1/10)/(1/2)",
+    "exact": "2/5"
+  },
+  {
+    "id": "che38_num_diffusion_stability",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Explicit diffusion stability requires r=D*dt/dx^2<=1/2; scaled r=1/4 satisfies it.",
+    "expr": "1/4 <= 1/2",
+    "boolean": true
+  },
+  {
+    "id": "che38_num_crank_nicolson_amplification",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Crank-Nicolson amplification (1-2r)/(1+2r) at r=1/2 is 0.",
+    "expr": "(1-2*(1/2))/(1+2*(1/2))",
+    "exact": "0"
+  },
+  {
+    "id": "che38_num_spectral_derivative_mode",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Fourier spectral derivative of mode k=3 multiplies amplitude by 3 in magnitude (scaled real form).",
+    "expr": "3*1",
+    "exact": "3"
+  },
+  {
+    "id": "che38_num_chebyshev_node",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "First Chebyshev-Gauss node for N=4 is cos(pi/8).",
+    "expr": "numeric(cos(pi/8), digits: 16)",
+    "approx": 0.923879532511287,
+    "atol": 1e-14
+  },
+  {
+    "id": "che38_num_gauss_quadrature_weight_sum",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Gauss-Legendre weights on [-1,1] sum to interval length 2; two weights are each 1.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "che38_num_kkt_multiplier",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "KKT stationarity 2*x+lambda=0 at x=3 gives lambda=-6, magnitude 6.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "che38_num_parameter_sensitivity",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Sensitivity dx/dp=-F_p/F_x with F_p=6,F_x=3 gives -2, magnitude 2.",
+    "expr": "6/3",
+    "exact": "2"
+  },
+  {
+    "id": "che38_num_fisher_information_mean",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Fisher information for normal mean with sigma=1/2 and n=4 is n/sigma^2=16.",
+    "expr": "4/(1/2)^2",
+    "exact": "16"
+  },
+  {
+    "id": "che38_num_monte_carlo_standard_error",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Monte Carlo standard error sigma/sqrt(N) with sigma=2,N=10000 is 1/50.",
+    "expr": "2/sqrt(10000)",
+    "exact": "1/50"
+  },
+  {
+    "id": "che38_num_gillespie_mean_wait",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 10.34 Numerical Methods Applied to Chemical Engineering (graduate), lecture notes",
+    "reason": "Gillespie mean waiting time 1/a0 with total propensity a0=4 is 1/4.",
+    "expr": "1/4",
+    "exact": "1/4"
+  }
+]

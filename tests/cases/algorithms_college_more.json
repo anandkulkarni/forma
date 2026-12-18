@@ -1,0 +1,604 @@
+[
+  {
+    "exact": "3",
+    "expr": "simplify(log(8)/log(2))",
+    "id": "alg25_dc_master_exponent_eight_two",
+    "reason": "For a=8 and b=2, the critical exponent is log_2(8)=3.",
+    "reference": "MIT 6.006 Lecture 8, Master Theorem",
+    "source": "https://courses.csail.mit.edu/6.006/fall09/lecture_notes/lecture08.pdf"
+  },
+  {
+    "exact": "192",
+    "expr": "32*5+32",
+    "id": "alg25_dc_recurrence_linear_combine_32",
+    "reason": "T(1)=1 and T(n)=2T(n/2)+n gives T(32)=32*5+32=192 by summing five combine levels and the leaves.",
+    "reference": "MIT 6.006 Lecture 8, merge-sort recurrence",
+    "source": "https://courses.csail.mit.edu/6.006/fall09/lecture_notes/lecture08.pdf"
+  },
+  {
+    "exact": "10",
+    "expr": "9+1",
+    "id": "alg25_dc_binary_search_probes_1000",
+    "reason": "Searching 1000 sorted items has 1001 outcomes including absence; 2^9<1001<=2^10, so the worst-case probe count is 9+1.",
+    "reference": "MIT 6.046J Lecture 2, divide and conquer",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-2-notes/"
+  },
+  {
+    "exact": "89",
+    "expr": "24*5-32+1",
+    "id": "alg25_dc_merge_worst_comparisons_24",
+    "reason": "The worst-case merge-sort comparison count n*ceil(log_2 n)-2^ceil(log_2 n)+1 at n=24 is 24*5-32+1.",
+    "reference": "MIT 6.006 Lecture 8, merge sort",
+    "source": "https://courses.csail.mit.edu/6.006/fall09/lecture_notes/lecture08.pdf"
+  },
+  {
+    "exact": "6",
+    "expr": "1+2+3",
+    "id": "alg25_dc_cross_inversions_merge",
+    "reason": "Merging [2,5,9] with [1,4,8], the left entries contribute 1, 2, and 3 cross inversions respectively.",
+    "reference": "MIT 6.006 Lecture 8, merge step",
+    "source": "https://courses.csail.mit.edu/6.006/fall09/lecture_notes/lecture08.pdf"
+  },
+  {
+    "exact": "2840",
+    "expr": "(12+34)*(56+78)-12*56-34*78",
+    "id": "alg25_dc_karatsuba_cross_term",
+    "reason": "Splitting 1234 and 5678 as 12,34 and 56,78, the cross term is (12+34)(56+78)-12*56-34*78.",
+    "reference": "MIT 6.006 Lecture 12, Karatsuba multiplication",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/d16678659cb7c98d611f12e7c1f7298d_MIT6_006F11_lec12.pdf"
+  },
+  {
+    "exact": "81",
+    "expr": "3^4",
+    "id": "alg25_dc_karatsuba_leaf_products_16_digits",
+    "reason": "Recursing from 16 digits to 1 digit has four levels of three-way branching, hence 3^4 leaf products.",
+    "reference": "MIT 6.006 Lecture 12, Karatsuba recurrence",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/d16678659cb7c98d611f12e7c1f7298d_MIT6_006F11_lec12.pdf"
+  },
+  {
+    "approx": 1.584962500721156,
+    "atol": 1e-14,
+    "expr": "numeric(log(3)/log(2), digits: 16)",
+    "id": "alg25_dc_karatsuba_exponent",
+    "reason": "The recurrence T(d)=3T(d/2)+Theta(d) has critical exponent log_2(3), rounded to 15 decimals.",
+    "reference": "MIT 6.006 Lecture 12, Karatsuba exponent",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/d16678659cb7c98d611f12e7c1f7298d_MIT6_006F11_lec12.pdf"
+  },
+  {
+    "exact": "343",
+    "expr": "7^3",
+    "id": "alg25_dc_strassen_leaf_products_8",
+    "reason": "Strassen recursion on 8 by 8 matrices branches seven ways for three levels, giving 7^3 scalar leaf products.",
+    "reference": "MIT 6.046J Recitation 1, Strassen algorithm",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/pages/recitation-notes/"
+  },
+  {
+    "approx": 2.807354922057604,
+    "atol": 1e-14,
+    "expr": "numeric(log(7)/log(2), digits: 16)",
+    "id": "alg25_dc_strassen_exponent",
+    "reason": "The recurrence T(n)=7T(n/2)+Theta(n^2) has critical exponent log_2(7), rounded to 15 decimals.",
+    "reference": "MIT 6.046J Recitation 1, Strassen recurrence",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/pages/recitation-notes/"
+  },
+  {
+    "exact": "192",
+    "expr": "(64/2)*6",
+    "id": "alg25_dc_fft_butterflies_64",
+    "reason": "A length-64 FFT has six stages with 32 butterflies per stage.",
+    "reference": "MIT 6.046J Lecture 3, FFT",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-3-notes/"
+  },
+  {
+    "exact": "3",
+    "expr": "2*(-2)+(-1)*5+3*4",
+    "id": "alg25_dc_convolution_coefficient_fft",
+    "reason": "For coefficient lists [2,-1,3] and [4,5,-2], the x^2 convolution coefficient is 2*(-2)+(-1)*5+3*4.",
+    "reference": "MIT 6.046J Lecture 3, polynomial multiplication by FFT",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-3-notes/"
+  },
+  {
+    "exact": "25",
+    "expr": "125/5",
+    "id": "alg25_dc_median_of_medians_groups_125",
+    "reason": "Median-of-medians groups 125 elements into groups of five, producing 125/5 group medians.",
+    "reference": "MIT 6.046J Lecture 2, median finding",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-2-notes/"
+  },
+  {
+    "exact": "30",
+    "expr": "3*(20/2)",
+    "id": "alg25_dc_median_pivot_guarantee_100",
+    "reason": "With 100 elements there are 20 groups; at least 10 group medians are at most the pivot, and each such group contributes 3 elements at most its median.",
+    "reference": "MIT 6.046J Lecture 2, median finding",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-2-notes/"
+  },
+  {
+    "exact": "11",
+    "expr": "((5+4+abs(5-4))/2)+((6+3+abs(6-3))/2)",
+    "id": "alg25_dc_max_subarray_crossing",
+    "reason": "For left half [2,-1,4] the best suffix sum is 5, and for right half [3,-2,5] the best prefix sum is 6; the crossing maximum is their sum, encoded with abs maxima.",
+    "reference": "MIT 6.046J Lecture 2, divide and conquer",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-2-notes/"
+  },
+  {
+    "exact": "4",
+    "expr": "1+1+1+1",
+    "id": "alg25_greedy_interval_scheduling_count",
+    "reason": "Earliest-finish greedy on [0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8] selects the four intervals finishing at 2,4,6,8.",
+    "reference": "MIT 6.046J Lecture 1, interval scheduling",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf"
+  },
+  {
+    "exact": "3",
+    "expr": "(3+2+abs(3-2))/2",
+    "id": "alg25_greedy_interval_partitioning_rooms",
+    "reason": "Intervals [0,5],[1,3],[2,6],[4,7] have three simultaneously active at time 2 and fit in three rooms, so the room count is max(3,2) encoded with abs.",
+    "reference": "MIT 6.046J Lecture 1, interval scheduling",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf"
+  },
+  {
+    "exact": "25",
+    "expr": "10+12+(1/4)*12",
+    "id": "alg25_greedy_fractional_knapsack_value",
+    "reason": "Items (weight,value) (2,10),(3,12),(4,12) have densities 5,4,3; capacity 6 takes the first two and one quarter of the third.",
+    "reference": "MIT 6.046J Problem Set 9 solutions, fractional knapsack",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff14ef9418b742bf99cfa9f52c6accd7_MIT6_046JS15_pset9sols.pdf"
+  },
+  {
+    "exact": "1/4",
+    "expr": "(6-2-3)/4",
+    "id": "alg25_greedy_fractional_knapsack_marginal_fraction",
+    "reason": "After taking weights 2 and 3 into capacity 6, one unit remains for the weight-4 marginal item.",
+    "reference": "MIT 6.046J Problem Set 9 solutions, fractional knapsack",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff14ef9418b742bf99cfa9f52c6accd7_MIT6_046JS15_pset9sols.pdf"
+  },
+  {
+    "exact": "224",
+    "expr": "14+25+30+55+100",
+    "id": "alg25_greedy_huffman_merge_cost",
+    "reason": "Frequencies 5,9,12,13,16,45 merge with costs 14,25,30,55,100, whose sum is the weighted external path cost.",
+    "reference": "MIT 6.046J Problem Set 9 solutions, Huffman coding",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/9b4862538f0699992463d667a1724b13_MIT6_046JS12_ps9_sol.pdf"
+  },
+  {
+    "exact": "15/8",
+    "expr": "(1/2)*1+(1/4)*2+(1/8)*3+(1/16)*4+(1/16)*4",
+    "id": "alg25_greedy_huffman_expected_length",
+    "reason": "Probabilities 1/2,1/4,1/8,1/16,1/16 receive Huffman lengths 1,2,3,4,4, giving the displayed expectation.",
+    "reference": "MIT 6.046J Problem Set 9 solutions, Huffman coding",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/9b4862538f0699992463d667a1724b13_MIT6_046JS12_ps9_sol.pdf"
+  },
+  {
+    "exact": "1",
+    "expr": "1/2+1/4+1/8+1/16+1/16",
+    "id": "alg25_greedy_huffman_kraft_sum",
+    "reason": "Codeword lengths 1,2,3,4,4 satisfy Kraft equality: 1/2+1/4+1/8+1/16+1/16=1.",
+    "reference": "MIT 6.046J Problem Set 9 solutions, Huffman coding",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/9b4862538f0699992463d667a1724b13_MIT6_046JS12_ps9_sol.pdf"
+  },
+  {
+    "exact": "11",
+    "expr": "1+2+3+5",
+    "id": "alg25_greedy_kruskal_mst_weight",
+    "reason": "On vertices A,B,C,D,E with edges AB=1,BC=2,CD=3,DE=5,AC=4,BD=6,CE=7,AE=10, Kruskal accepts weights 1,2,3,5.",
+    "reference": "MIT 6.046J Lecture 12, greedy algorithms and MST",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-12-greedy-algorithms-minimum-spanning-tree/"
+  },
+  {
+    "exact": "4",
+    "expr": "(((7+4-abs(7-4))/2+9-abs((7+4-abs(7-4))/2-9))/2+6-abs(((7+4-abs(7-4))/2+9-abs((7+4-abs(7-4))/2-9))/2-6))/2",
+    "id": "alg25_greedy_prim_cut_edge",
+    "reason": "The minimum crossing edge among weights 7,4,9,6 is 4; nested minima are encoded by (a+b-abs(a-b))/2.",
+    "reference": "MIT 6.046J Lecture 12, Prim and the cut property",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-12-greedy-algorithms-minimum-spanning-tree/"
+  },
+  {
+    "exact": "7",
+    "expr": "((10+(3+4)-abs(10-(3+4)))/2+(2+9)-abs(((10+(3+4)-abs(10-(3+4)))/2)-(2+9)))/2",
+    "id": "alg25_greedy_dijkstra_distance",
+    "reason": "With nonnegative weights, candidate distances 10, 3+4, and 2+9 relax to the minimum 7, encoded with abs minima.",
+    "reference": "MIT 6.006 Lecture 13, Dijkstra algorithm",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d819e7f4568aced8d5b59e03db6c7b67_MIT6_006S20_lec13.pdf"
+  },
+  {
+    "exact": "2",
+    "expr": "12-10",
+    "id": "alg25_greedy_weighted_interval_weight_gap",
+    "reason": "Greedy by largest weight picks one interval of weight 10, while two compatible intervals have total weight 12, a gap of 2.",
+    "reference": "MIT 6.046J Lecture 1, weighted interval scheduling",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf"
+  },
+  {
+    "exact": "6",
+    "expr": "floor(87/25)+floor(12/10)+floor(2/5)+2",
+    "id": "alg25_greedy_coin_canonical_87",
+    "reason": "Greedy change for 87 with denominations 25,10,5,1 uses floor(87/25)+floor(12/10)+floor(2/5)+2 coins.",
+    "reference": "MIT 6.046J Recitation 6, greedy algorithms",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/pages/recitation-notes/"
+  },
+  {
+    "exact": "1",
+    "expr": "3-2",
+    "id": "alg25_greedy_coin_failure_gap",
+    "reason": "For denominations 1,3,4 and amount 6, greedy uses 4+1+1 (3 coins) while 3+3 uses 2, so the gap is 1.",
+    "reference": "MIT 6.046J Recitation 6, greedy algorithms",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/pages/recitation-notes/"
+  },
+  {
+    "exact": "40",
+    "expr": "20+15+5",
+    "id": "alg25_greedy_job_deadline_profit",
+    "reason": "Unit jobs (deadline,profit) (1,20),(2,15),(2,10),(3,5) schedule profits 20,15,5 in slots 1,2,3 by decreasing-profit greedy.",
+    "reference": "MIT 6.046J Recitation 6, greedy algorithms",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/pages/recitation-notes/"
+  },
+  {
+    "exact": "3",
+    "expr": "1+1+1",
+    "id": "alg25_greedy_interval_stabbing_points",
+    "reason": "Points 3,6,9 hit [1,3],[2,5],[4,6],[5,8],[7,9], and the three pairwise disjoint intervals [1,3],[4,6],[7,9] force at least three points.",
+    "reference": "MIT 6.046J Lecture 1, interval scheduling",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf"
+  },
+  {
+    "exact": "18",
+    "expr": "20-2",
+    "id": "alg25_dp_fibonacci_additions_20",
+    "reason": "Bottom-up Fibonacci with F1=F2=1 performs one addition for each k=3 through 20, totaling 20-2 additions.",
+    "reference": "MIT 6.006 Lecture 21, dynamic programming",
+    "source": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/3484e876d81aba07911a1109f5b5e81e_MIT6_006F11_lec21.pdf"
+  },
+  {
+    "exact": "15",
+    "expr": "(12+(5+10)+abs(12-(5+10)))/2",
+    "id": "alg25_dp_weighted_interval_optimum",
+    "reason": "Jobs [0,2]:4,[1,3]:5,[2,5]:6,[3,6]:7,[5,8]:5 have DP optima 4,5,10,12,15; the last step is max(12,5+10), encoded with abs.",
+    "reference": "MIT 6.046J Lecture 1, weighted interval scheduling DP",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf"
+  },
+  {
+    "exact": "10",
+    "expr": "(10+9+abs(10-9))/2",
+    "id": "alg25_dp_rod_cutting_revenue_4",
+    "reason": "Prices for lengths 1,2,3,4 are 1,5,8,9; length 4 options are 9,1+8,5+5,8+1, so the optimum is max(10,9) encoded with abs.",
+    "reference": "MIT 6.006 Lecture 21, dynamic programming",
+    "source": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/3484e876d81aba07911a1109f5b5e81e_MIT6_006F11_lec21.pdf"
+  },
+  {
+    "exact": "2",
+    "expr": "(2+3-abs(2-3))/2",
+    "id": "alg25_dp_coin_minimum_six",
+    "reason": "For denominations 1,3,4, DP candidates for amount 6 include six 1-coins and 1+opt(3)=2 or 1+opt(2)=3; the minimum is 2, encoded with abs.",
+    "reference": "MIT 6.006 Lecture 21, knapsack-style DP",
+    "source": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/3484e876d81aba07911a1109f5b5e81e_MIT6_006F11_lec21.pdf"
+  },
+  {
+    "exact": "4",
+    "expr": "1+1+1+1",
+    "id": "alg25_dp_coin_ways_five",
+    "reason": "Unordered ways to make 5 from 1,2,5 are 5; 2+2+1; 2+1+1+1; and five 1s, totaling four.",
+    "reference": "MIT 6.006 Lecture 21, dynamic programming",
+    "source": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/3484e876d81aba07911a1109f5b5e81e_MIT6_006F11_lec21.pdf"
+  },
+  {
+    "exact": "7",
+    "expr": "((3+4)+5+abs((3+4)-5))/2",
+    "id": "alg25_dp_knapsack_optimum_capacity_five",
+    "reason": "Items (weight,value) (2,3),(3,4),(4,5) with capacity 5: the best pair has value 3+4=7, beating the best single value 5.",
+    "reference": "MIT 6.006 Lecture 21, knapsack DP",
+    "source": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/3484e876d81aba07911a1109f5b5e81e_MIT6_006F11_lec21.pdf"
+  },
+  {
+    "exact": "2",
+    "expr": "1+1",
+    "id": "alg25_dp_subset_sum_count_six",
+    "reason": "Subsets of [1,2,3,4] summing to 6 are {2,4} and {1,2,3}, so the DP count is two.",
+    "reference": "MIT 6.006 Lecture 21, knapsack DP",
+    "source": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/3484e876d81aba07911a1109f5b5e81e_MIT6_006F11_lec21.pdf"
+  },
+  {
+    "exact": "4",
+    "expr": "sum(i in 1..4, 1)",
+    "id": "alg25_dp_lcs_length",
+    "reason": "ABCBDAB and BDCABA share BCBA of length 4, and the LCS DP table has no common subsequence of length 5.",
+    "reference": "MIT 6.046J Lecture 10, dynamic programming",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/pages/lecture-notes/"
+  },
+  {
+    "exact": "6",
+    "expr": "sum(i in 1..6, 1)",
+    "id": "alg25_dp_edit_distance_algorithm_altruistic",
+    "reason": "The edit-distance DP for algorithm versus altruistic, with unit insertion, deletion, and substitution, ends at distance 6.",
+    "reference": "MIT 6.006 Lecture 21, edit distance DP",
+    "source": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/3484e876d81aba07911a1109f5b5e81e_MIT6_006F11_lec21.pdf"
+  },
+  {
+    "exact": "330",
+    "expr": "(330+960-abs(330-960))/2",
+    "id": "alg25_dp_matrix_chain_cost",
+    "reason": "Dimensions 5,10,3,12 give split costs 5*10*3+5*3*12=330 and 10*3*12+5*10*12=960; the minimum is encoded with abs.",
+    "reference": "MIT 6.006 Lecture 21, parenthesization DP",
+    "source": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/3484e876d81aba07911a1109f5b5e81e_MIT6_006F11_lec21.pdf"
+  },
+  {
+    "exact": "4",
+    "expr": "sum(i in 1..4, 1)",
+    "id": "alg25_dp_lis_length",
+    "reason": "For [3,1,4,1,5,9,2,6], DP lengths ending at each entry peak at 4, attained by 1,4,5,9.",
+    "reference": "MIT 6.006 Recitation 20, longest increasing subsequence",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/fb6597f22766777080a7b380d08f801c_MIT6_006F11_rec20.pdf"
+  },
+  {
+    "exact": "5",
+    "expr": "sum(i in 1..5, 1)",
+    "id": "alg25_dp_lps_banana",
+    "reason": "banana contains the palindromic subsequence anana of length 5, and the interval DP gives no length-6 palindromic subsequence.",
+    "reference": "MIT 6.046J Lecture 10, longest palindromic subsequence",
+    "source": "https://ocw.mit.edu:443/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/6144f2dfbe515abfbeb32f99a6907af7_MIT6_046JS15_lec10.pdf"
+  },
+  {
+    "exact": "7",
+    "expr": "((10+(3+4)-abs(10-(3+4)))/2+(2+9)-abs(((10+(3+4)-abs(10-(3+4)))/2)-(2+9)))/2",
+    "id": "alg25_dp_bellman_ford_two_edges",
+    "reason": "At most two edges, candidate distances are direct 10, 3+4 via one vertex, and 2+9 via another; the DP minimum is 7, encoded with abs.",
+    "reference": "MIT 6.006 Lecture 17, Bellman-Ford as DP",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/665523227a175e9e9ce26ea8d3e5b51c_MIT6_006S20_lec17.pdf"
+  },
+  {
+    "exact": "9",
+    "expr": "(12+(5+4)-abs(12-(5+4)))/2",
+    "id": "alg25_dp_floyd_warshall_update",
+    "reason": "Allowing one new intermediate vertex improves a path from 12 to 5+4=9; the recurrence takes the minimum, encoded with abs.",
+    "reference": "MIT 6.006 Lecture 17, Floyd-Warshall DP",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/665523227a175e9e9ce26ea8d3e5b51c_MIT6_006S20_lec17.pdf"
+  },
+  {
+    "exact": "17/10",
+    "expr": "(((23/10+17/10-abs(23/10-17/10))/2)+17/10-abs(((23/10+17/10-abs(23/10-17/10))/2)-17/10))/2",
+    "id": "alg25_dp_optimal_bst_expected_cost",
+    "reason": "Key probabilities 1/5,3/10,1/2 give root-choice expected costs 23/10,17/10,17/10; the DP minimum is encoded with abs.",
+    "reference": "MIT 6.046J Lecture 10, optimal binary search tree",
+    "source": "https://ocw.mit.edu:443/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/6144f2dfbe515abfbeb32f99a6907af7_MIT6_046JS15_lec10.pdf"
+  },
+  {
+    "exact": "127",
+    "expr": "sum(i in 0..6, 2^i)",
+    "id": "alg25_amortized_dynamic_array_copies_100",
+    "reason": "Starting at capacity 1 and doubling, inserting 100 items copies 1+2+4+8+16+32+64 elements.",
+    "reference": "MIT 6.046J Lecture 5, table doubling",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "227",
+    "expr": "100+127",
+    "id": "alg25_amortized_dynamic_array_total_cost_100",
+    "reason": "One hundred insertions cost 100 writes plus 127 copied elements under table doubling.",
+    "reference": "MIT 6.046J Lecture 5, aggregate analysis",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "227/100",
+    "expr": "227/100",
+    "id": "alg25_amortized_dynamic_array_average_100",
+    "reason": "Total cost 227 over 100 insertions gives average cost 227/100 per insertion.",
+    "reference": "MIT 6.046J Lecture 5, aggregate analysis",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "12",
+    "expr": "2*70-128",
+    "id": "alg25_amortized_table_potential_70_128",
+    "reason": "With potential Phi=2n-capacity, n=70 and capacity 128 give Phi=140-128.",
+    "reference": "MIT 6.046J Lecture 5, potential method",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "2",
+    "expr": "2*65-128",
+    "id": "alg25_amortized_table_potential_after_resize",
+    "reason": "Just after resizing to capacity 128 with n=65, Phi=2n-capacity equals 130-128.",
+    "reference": "MIT 6.046J Lecture 5, potential method",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "3",
+    "expr": "65+(2-64)",
+    "id": "alg25_amortized_resize_insertion_potential",
+    "reason": "The resizing insertion has actual cost 65 (64 copies plus one write); potential falls from 64 to 2, so amortized cost is 65+(2-64).",
+    "reference": "MIT 6.046J Lecture 5, potential method",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "73",
+    "expr": "3*100-227",
+    "id": "alg25_amortized_accounting_balance_100",
+    "reason": "Charging 3 per insertion for 100 insertions collects 300 against actual cost 227, leaving credit balance 73.",
+    "reference": "MIT 6.046J Lecture 5, accounting method",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "31",
+    "expr": "16+8+4+2+1",
+    "id": "alg25_amortized_binary_counter_flips_16",
+    "reason": "Incrementing from 0 to 16 flips bit positions 16,8,4,2,1 times respectively.",
+    "reference": "MIT 6.046J Lecture 5, binary counter",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "31/16",
+    "expr": "31/16",
+    "id": "alg25_amortized_binary_counter_average_16",
+    "reason": "Thirty-one bit flips over sixteen increments give average 31/16 flips per increment.",
+    "reference": "MIT 6.046J Lecture 5, binary counter",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "3",
+    "expr": "1+1+0+1",
+    "id": "alg25_amortized_binary_counter_potential_13",
+    "reason": "With potential equal to the number of 1 bits, 13=1101_2 has potential 1+1+0+1.",
+    "reference": "MIT 6.046J Lecture 5, binary counter potential",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "2",
+    "expr": "4+(1-3)",
+    "id": "alg25_amortized_binary_counter_increment_0111",
+    "reason": "Incrementing 0111 to 1000 flips 4 bits while potential falls from 3 to 1, so amortized cost is 4+(1-3).",
+    "reference": "MIT 6.046J Lecture 5, binary counter potential",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "4",
+    "expr": "(40+80+40)/40",
+    "id": "alg25_amortized_two_stack_queue_per_element",
+    "reason": "Forty elements each undergo enqueue push, transfer pop and push, and dequeue pop: (40+80+40)/40 stack operations per element.",
+    "reference": "MIT 6.046J Lecture 5, amortized analysis",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "140",
+    "expr": "2*(50+20)",
+    "id": "alg25_amortized_multipop_total_charge",
+    "reason": "Push 50, multipop 30, push 20, multipop 40 has actual cost 140; charging 2 per push and 0 per multipop also totals 2*(50+20).",
+    "reference": "MIT 6.046J Lecture 5, stack multipop potential",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "1/2",
+    "expr": "32/64",
+    "id": "alg25_amortized_table_shrink_load",
+    "reason": "Shrinking capacity 128 to 64 when n falls to 32 restores load factor 32/64.",
+    "reference": "MIT 6.046J Lecture 5, table resizing",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "121",
+    "expr": "sum(i in 0..4, 3^i)",
+    "id": "alg25_amortized_growth_factor_three_copies",
+    "reason": "Growing by factor 3 from capacity 1, inserting 100 items copies 1+3+9+27+81 elements.",
+    "reference": "MIT 6.046J Lecture 5, table growth",
+    "source": "https://live.ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/13e2c7d165259712327af0af312a068e_MIT6_046JS15_lec05.pdf"
+  },
+  {
+    "exact": "2/7",
+    "expr": "2/(9-3+1)",
+    "id": "alg25_random_quicksort_pair_probability",
+    "reason": "Elements of ranks 3 and 9 are compared exactly when the first pivot among ranks 3 through 9 is an endpoint, probability 2/7.",
+    "reference": "MIT 6.046J Lecture 6, randomized quicksort",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/cb55cb123a557eed0738a1187a452c24_MIT6_046JS15_lec06.pdf"
+  },
+  {
+    "exact": "103/10",
+    "expr": "2*7*sum(i in 1..6, 1/i)-24",
+    "id": "alg25_random_quicksort_expected_comparisons_6",
+    "reason": "Expected comparisons 2(n+1)H_n-4n at n=6 use H_6=sum_{i=1}^6 1/i.",
+    "reference": "MIT 6.046J Lecture 6, randomized quicksort analysis",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/cb55cb123a557eed0738a1187a452c24_MIT6_046JS15_lec06.pdf"
+  },
+  {
+    "exact": "11/20",
+    "expr": "11/20",
+    "id": "alg25_random_good_pivot_probability_20",
+    "reason": "For n=20, pivot ranks 6 through 16 leave both sides at most 15, so 11 of 20 ranks are good.",
+    "reference": "MIT 6.046J Lecture 6, paranoid quicksort",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/cb55cb123a557eed0738a1187a452c24_MIT6_046JS15_lec06.pdf"
+  },
+  {
+    "exact": "20/11",
+    "expr": "1/(11/20)",
+    "id": "alg25_random_expected_trials_good_pivot",
+    "reason": "Independent pivot trials with success probability 11/20 have geometric mean 1/(11/20).",
+    "reference": "MIT 6.046J Lecture 6, paranoid quicksort",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/cb55cb123a557eed0738a1187a452c24_MIT6_046JS15_lec06.pdf"
+  },
+  {
+    "exact": "1/1024",
+    "expr": "(1/2)^10",
+    "id": "alg25_random_freivalds_error_ten_trials",
+    "reason": "Each Freivalds trial errs with probability at most 1/2, so ten independent trials err with probability at most (1/2)^10.",
+    "reference": "MIT 6.046J Lecture 6, Freivalds algorithm",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/cb55cb123a557eed0738a1187a452c24_MIT6_046JS15_lec06.pdf"
+  },
+  {
+    "exact": "2700",
+    "expr": "3*30^2",
+    "id": "alg25_random_freivalds_multiplications_30",
+    "reason": "One trial on 30 by 30 matrices uses three matrix-vector products, each with 30^2 multiplications.",
+    "reference": "MIT 6.046J Lecture 6, Freivalds algorithm",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/cb55cb123a557eed0738a1187a452c24_MIT6_046JS15_lec06.pdf"
+  },
+  {
+    "exact": "1/64",
+    "expr": "1/64",
+    "id": "alg25_random_universal_hash_collision_bound_64",
+    "reason": "A universal family into 64 slots bounds any fixed pair collision probability by 1/64.",
+    "reference": "MIT 6.046J Lecture 8, universal hashing",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf"
+  },
+  {
+    "exact": "4",
+    "expr": "64/16",
+    "id": "alg25_random_hash_expected_colliding_others",
+    "reason": "With 65 keys and 16 slots, linearity of expectation bounds expected other keys colliding with a fixed key by 64/16.",
+    "reference": "MIT 6.046J Lecture 8, universal hashing",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf"
+  },
+  {
+    "exact": "4",
+    "expr": "1+96/32",
+    "id": "alg25_random_hash_chain_length_bound",
+    "reason": "Load factor alpha=96/32=3 gives expected chain-length bound 1+alpha for a searched key.",
+    "reference": "MIT 6.046J Lecture 8, chaining with universal hashing",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf"
+  },
+  {
+    "exact": "38",
+    "expr": "2^2+3^2+5^2",
+    "id": "alg25_random_perfect_hashing_second_level_space",
+    "reason": "First-level bucket loads 2,3,5 allocate quadratic second-level tables totaling 2^2+3^2+5^2 slots.",
+    "reference": "MIT 6.046J Lecture 8, perfect hashing",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf"
+  },
+  {
+    "exact": "200",
+    "expr": "4*50",
+    "id": "alg25_random_selection_comparison_bound_50",
+    "reason": "The randomized selection analysis bounds expected comparisons by 4n, which at n=50 is 200.",
+    "reference": "MIT 18.310 Chapter 12, randomized median finding",
+    "source": "https://old.ocw.mit.edu/courses/mathematics/18-310-principles-of-discrete-applied-mathematics-fall-2013/lecture-notes/MIT18_310F13_Ch12.pdf"
+  },
+  {
+    "exact": "2",
+    "expr": "1/(1-1/2)",
+    "id": "alg25_random_skip_list_expected_levels",
+    "reason": "With promotion probability 1/2, expected occupied levels per element are sum_{i>=0}(1/2)^i=1/(1-1/2).",
+    "reference": "MIT 6.046J Lecture 7, skip lists",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-7-randomization-skip-lists/"
+  },
+  {
+    "exact": "1/16",
+    "expr": "(1/2)^4",
+    "id": "alg25_random_skip_list_height_at_least_five",
+    "reason": "Starting at level 1 with promotion probability 1/2, reaching level 5 requires four promotions, probability (1/2)^4.",
+    "reference": "MIT 6.046J Lecture 7, skip lists",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-7-randomization-skip-lists/"
+  },
+  {
+    "exact": "5/101",
+    "expr": "5/101",
+    "id": "alg25_random_polynomial_identity_error_bound",
+    "reason": "A nonzero univariate degree-5 polynomial over a 101-element field has at most 5 roots, so random evaluation hits a root with probability at most 5/101.",
+    "reference": "MIT 18.404J Lecture 24, probabilistic computation",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/ae0db7c1390dd06b3680649a1d4b3606_7J1HD9rqEB4.pdf"
+  },
+  {
+    "exact": "3486784401/1000000000",
+    "expr": "10*(9/10)^10",
+    "id": "alg25_random_hash_expected_empty_slots",
+    "reason": "Ten independent uniform insertions into ten slots leave a fixed slot empty with probability (9/10)^10; linearity gives 10*(9/10)^10 expected empty slots.",
+    "reference": "MIT 6.046J Lecture 8, hashing",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf"
+  }
+]

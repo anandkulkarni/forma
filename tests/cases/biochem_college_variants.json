@@ -1,0 +1,606 @@
+[
+  {
+    "id": "bc39_peptide_bonds_47_residues",
+    "source": "https://openstax.org/books/biology/pages/3-4-proteins",
+    "reference": "OpenStax Biology 3.4, peptide bonds",
+    "reason": "A linear chain of 47 residues has one fewer peptide bond than residues: 47-1=46.",
+    "expr": "47-1",
+    "exact": "46"
+  },
+  {
+    "id": "bc39_peptide_condensation_water_mass",
+    "source": "https://openstax.org/books/biology/pages/3-4-proteins",
+    "reference": "OpenStax Biology 3.4, dehydration reaction",
+    "reason": "Joining 26 amino acids forms 25 peptide bonds and releases 25 waters; at 18 Da per water the mass loss is 450 Da.",
+    "expr": "25*18",
+    "exact": "450"
+  },
+  {
+    "id": "bc39_peptide_mass_average_residue",
+    "source": "https://openstax.org/books/biology/pages/3-4-proteins",
+    "reference": "OpenStax Biology 3.4, polypeptide size",
+    "reason": "With a stated average residue mass of 110 Da, 83 residues plus terminal water (18 Da) give 83*110+18=9148 Da.",
+    "expr": "83*110+18",
+    "exact": "9148"
+  },
+  {
+    "id": "bc39_alpha_helix_turns_54_residues",
+    "source": "https://openstax.org/books/biology/pages/3-4-proteins",
+    "reference": "OpenStax Biology 3.4, alpha helix 3.6 residues per turn",
+    "reason": "An alpha helix has 3.6 residues per turn, so 54 residues span 54/3.6=15 turns.",
+    "expr": "54/(36/10)",
+    "exact": "15"
+  },
+  {
+    "id": "bc39_alpha_helix_i_i4_hydrogen_bonds",
+    "source": "https://openstax.org/books/biology/pages/3-4-proteins",
+    "reference": "OpenStax Biology 3.4, helix hydrogen bonding i to i+4",
+    "reason": "In an idealized 28-residue helix, carbonyls 1 through 24 can hydrogen-bond to the residue four places later, giving 24 such bonds.",
+    "expr": "28-4",
+    "exact": "24"
+  },
+  {
+    "id": "bc39_disulfide_pairings_ten_cysteines",
+    "source": "https://openstax.org/books/biology/pages/3-4-proteins",
+    "reference": "OpenStax Biology 3.4, cysteine disulfide bonds",
+    "reason": "The number of perfect pairings of 10 cysteines is 9*7*5*3*1=945.",
+    "expr": "9*7*5*3*1",
+    "exact": "945"
+  },
+  {
+    "id": "bc39_hexapeptide_sequence_space",
+    "source": "https://openstax.org/books/organic-chemistry/pages/26-summary",
+    "reference": "OpenStax Organic Chemistry Ch. 26 Summary, twenty amino acids",
+    "reason": "With 20 standard amino acids at each of 6 positions, there are 20^6=64000000 possible hexapeptide sequences.",
+    "expr": "20^6",
+    "exact": "64000000"
+  },
+  {
+    "id": "bc39_edman_cycles_remaining_residues",
+    "source": "https://openstax.org/books/organic-chemistry/pages/26-summary",
+    "reference": "OpenStax Organic Chemistry Ch. 26 Summary, Edman degradation",
+    "reason": "Edman degradation removes one N-terminal residue per cycle, so 17 cycles on a 41-residue peptide leave 24 residues.",
+    "expr": "41-17",
+    "exact": "24"
+  },
+  {
+    "id": "bc39_isoelectric_point_neutral_amino_acid",
+    "source": "https://openstax.org/books/organic-chemistry/pages/26-summary",
+    "reference": "OpenStax Organic Chemistry 26.2, isoelectric points",
+    "reason": "For a neutral amino acid with pKa values 2.3 and 9.7, pI is their average, (2.3+9.7)/2=6.",
+    "expr": "(23/10+97/10)/2",
+    "exact": "6"
+  },
+  {
+    "id": "bc39_isoelectric_point_acidic_amino_acid",
+    "source": "https://openstax.org/books/organic-chemistry/pages/26-summary",
+    "reference": "OpenStax Organic Chemistry 26.2, isoelectric points",
+    "reason": "For an acidic amino acid with pKa values 2.1, 3.9, and 9.5, pI averages the two lowest: (2.1+3.9)/2=3.",
+    "expr": "(21/10+39/10)/2",
+    "exact": "3"
+  },
+  {
+    "id": "bc39_histidine_deprotonated_fraction",
+    "source": "https://openstax.org/books/chemistry/pages/14-6-buffers",
+    "reference": "OpenStax Chemistry 14.6, Henderson-Hasselbalch equation",
+    "reason": "For a side chain of pKa 6.0 at pH 7.0, base/acid=10, so the deprotonated fraction is 10/(10+1)=10/11.",
+    "expr": "10/(10+1)",
+    "exact": "10/11"
+  },
+  {
+    "id": "bc39_lysine_protonated_fraction",
+    "source": "https://openstax.org/books/chemistry/pages/14-6-buffers",
+    "reference": "OpenStax Chemistry 14.6, Henderson-Hasselbalch equation",
+    "reason": "For a side chain of pKa 10.5 at pH 8.5, deprotonated/protonated=1/100, so the protonated fraction is 100/101.",
+    "expr": "100/(100+1)",
+    "exact": "100/101"
+  },
+  {
+    "id": "bc39_ligand_occupancy_three_kd",
+    "source": "https://openstax.org/books/biology/pages/3-4-proteins",
+    "reference": "OpenStax Biology 3.4, protein binding sites",
+    "reason": "Fractional occupancy is [L]/(Kd+[L]); at [L]=18 nM and Kd=6 nM this is 18/24=3/4.",
+    "expr": "18/(6+18)",
+    "exact": "3/4"
+  },
+  {
+    "id": "bc39_scatchard_slope_kd_eight",
+    "source": "https://openstax.org/books/biology/pages/3-4-proteins",
+    "reference": "OpenStax Biology 3.4, protein binding sites",
+    "reason": "A Scatchard plot of bound/free versus bound has slope -1/Kd; with Kd=8 nM the slope is -1/8 per nM.",
+    "expr": "-1/8",
+    "exact": "-1/8"
+  },
+  {
+    "id": "bc39_folded_fraction_equilibrium_19",
+    "source": "https://openstax.org/books/biology/pages/3-4-proteins",
+    "reference": "OpenStax Biology 3.4, protein shape and denaturation",
+    "reason": "If Kfold=[folded]/[unfolded]=19, the folded fraction is 19/(19+1)=19/20.",
+    "expr": "19/(19+1)",
+    "exact": "19/20"
+  },
+  {
+    "id": "bc39_aldohexose_stereoisomers",
+    "source": "https://openstax.org/books/organic-chemistry/pages/25-summary",
+    "reference": "OpenStax Organic Chemistry Ch. 25 Summary, carbohydrate stereochemistry",
+    "reason": "An open-chain aldohexose has four chirality centers, giving 2^4=16 stereoisomers.",
+    "expr": "(2^2)^2",
+    "exact": "16"
+  },
+  {
+    "id": "bc39_ketohexose_stereoisomers",
+    "source": "https://openstax.org/books/organic-chemistry/pages/25-summary",
+    "reference": "OpenStax Organic Chemistry Ch. 25 Summary, carbohydrate stereochemistry",
+    "reason": "An open-chain ketohexose has three chirality centers, giving 2^3=8 stereoisomers.",
+    "expr": "2^(1+2)",
+    "exact": "8"
+  },
+  {
+    "id": "bc39_disaccharide_molar_mass",
+    "source": "https://openstax.org/books/biology/pages/3-2-carbohydrates",
+    "reference": "OpenStax Biology 3.2, disaccharides",
+    "reason": "Two hexoses of 180 Da joined with loss of one 18 Da water give a disaccharide mass of 2*180-18=342 Da.",
+    "expr": "2*180-18",
+    "exact": "342"
+  },
+  {
+    "id": "bc39_polysaccharide_degree_polymerization",
+    "source": "https://openstax.org/books/biology/pages/3-2-carbohydrates",
+    "reference": "OpenStax Biology 3.2, polysaccharides",
+    "reason": "Using 162 Da per anhydroglucose residue, a 162000 Da glucan has degree of polymerization 162000/162=1000.",
+    "expr": "162000/162",
+    "exact": "1000"
+  },
+  {
+    "id": "bc39_glycogen_branch_linkage_fraction",
+    "source": "https://openstax.org/books/biology/pages/3-2-carbohydrates",
+    "reference": "OpenStax Biology 3.2, glycogen branching",
+    "reason": "In a stated model with two alpha-1,6 branch linkages per 26 linkages, the branch-linkage fraction is 2/26=1/13.",
+    "expr": "2/26",
+    "exact": "1/13"
+  },
+  {
+    "id": "bc39_branched_glucan_nonreducing_ends",
+    "source": "https://openstax.org/books/biology/pages/3-2-carbohydrates",
+    "reference": "OpenStax Biology 3.2, branched polysaccharides",
+    "reason": "A branched glucan tree with 17 branch points has 17+1=18 nonreducing ends and one reducing end.",
+    "expr": "(34/2)+1",
+    "exact": "18"
+  },
+  {
+    "id": "bc39_stearate_hydrogen_count",
+    "source": "https://openstax.org/books/biology/pages/3-3-lipids",
+    "reference": "OpenStax Biology 3.3, saturated fatty acids",
+    "reason": "A saturated straight-chain fatty acid Cn has formula CnH2nO2, so stearic acid (C18) has 36 hydrogens.",
+    "expr": "2*18",
+    "exact": "36"
+  },
+  {
+    "id": "bc39_oleate_hydrogen_count",
+    "source": "https://openstax.org/books/biology/pages/3-3-lipids",
+    "reference": "OpenStax Biology 3.3, unsaturated fatty acids",
+    "reason": "One carbon-carbon double bond removes two hydrogens from the saturated C18 count: 36-2=34.",
+    "expr": "2*18-2",
+    "exact": "34"
+  },
+  {
+    "id": "bc39_arachidonate_double_bond_equivalents",
+    "source": "https://openstax.org/books/biology/pages/3-3-lipids",
+    "reference": "OpenStax Biology 3.3, polyunsaturated fatty acids",
+    "reason": "Arachidonic acid, C20H32O2, has double-bond equivalents (2*20+2-32)/2=5: one carbonyl and four carbon-carbon double bonds.",
+    "expr": "(2*20+2-32)/2",
+    "exact": "5"
+  },
+  {
+    "id": "bc39_triacylglycerol_carbon_count",
+    "source": "https://openstax.org/books/biology/pages/3-3-lipids",
+    "reference": "OpenStax Biology 3.3, triacylglycerols",
+    "reason": "Glycerol contributes 3 carbons and fatty acids of 16, 18, and 18 carbons contribute 52, for 55 carbons total.",
+    "expr": "3+16+18+18",
+    "exact": "55"
+  },
+  {
+    "id": "bc39_triacylglycerol_ester_bonds_eleven_mol",
+    "source": "https://openstax.org/books/biology/pages/3-3-lipids",
+    "reference": "OpenStax Biology 3.3, triacylglycerol ester bonds",
+    "reason": "Each triacylglycerol has three ester bonds, so 11 mol contain 33 mol of ester bonds.",
+    "expr": "11*3",
+    "exact": "33"
+  },
+  {
+    "id": "bc39_phospholipid_tail_carbon_count",
+    "source": "https://openstax.org/books/biology/pages/3-3-lipids",
+    "reference": "OpenStax Biology 3.3, phospholipids",
+    "reason": "A phospholipid with 16-carbon and 18-carbon fatty-acid tails has 34 tail carbons.",
+    "expr": "16+18",
+    "exact": "34"
+  },
+  {
+    "id": "bc39_bilayer_patch_lipid_count",
+    "source": "https://openstax.org/books/biology/pages/3-3-lipids",
+    "reference": "OpenStax Biology 3.3, phospholipid bilayer",
+    "reason": "A 1400 nm^2 patch with 0.7 nm^2 per lipid needs 2000 lipids per leaflet and 4000 in both leaflets.",
+    "expr": "2*1400/(7/10)",
+    "exact": "4000"
+  },
+  {
+    "id": "bc39_cholesterol_mole_fraction_four_to_ten",
+    "source": "https://openstax.org/books/biology/pages/3-3-lipids",
+    "reference": "OpenStax Biology 3.3, cholesterol in membranes",
+    "reason": "A cholesterol-to-phospholipid ratio of 4:10 gives cholesterol mole fraction 4/(4+10)=2/7.",
+    "expr": "4/(4+10)",
+    "exact": "2/7"
+  },
+  {
+    "id": "bc39_partition_coefficient_log10_thousand",
+    "source": "https://openstax.org/books/biology/pages/3-3-lipids",
+    "reference": "OpenStax Biology 3.3, hydrophobic lipids",
+    "reason": "An octanol-water partition ratio of 1000 has log10 P = log(1000)/log(10)=3.",
+    "expr": "simplify(log(1000)/log(10))",
+    "exact": "3"
+  },
+  {
+    "id": "bc39_dna_contour_length_2500_bp",
+    "source": "https://openstax.org/books/biology/pages/3-5-nucleic-acids",
+    "reference": "OpenStax Biology 3.5, DNA base-pair spacing 0.34 nm",
+    "reason": "At 0.34 nm per base pair, 2500 bp span 2500*0.34=850 nm.",
+    "expr": "2500*34/100",
+    "exact": "850"
+  },
+  {
+    "id": "bc39_dna_helical_turns_1050_bp",
+    "source": "https://openstax.org/books/biology/pages/3-5-nucleic-acids",
+    "reference": "OpenStax Biology 3.5, DNA double helix",
+    "reason": "Using 10.5 bp per B-DNA turn, 1050 bp make 100 turns.",
+    "expr": "1050/(21/2)",
+    "exact": "100"
+  },
+  {
+    "id": "bc39_linking_number_twist_writhe",
+    "source": "https://openstax.org/books/organic-chemistry/pages/28-summary",
+    "reference": "OpenStax Organic Chemistry Ch. 28 Summary, DNA double helix",
+    "reason": "Linking number is Lk=Tw+Wr; Tw=95 and Wr=-6 give Lk=89.",
+    "expr": "95-6",
+    "exact": "89"
+  },
+  {
+    "id": "bc39_superhelical_density_minus_five",
+    "source": "https://openstax.org/books/organic-chemistry/pages/28-summary",
+    "reference": "OpenStax Organic Chemistry Ch. 28 Summary, DNA double helix",
+    "reason": "Superhelical density is (Lk-Lk0)/Lk0; Lk=95 with relaxed Lk0=100 gives -5/100=-1/20.",
+    "expr": "(95-100)/100",
+    "exact": "-1/20"
+  },
+  {
+    "id": "bc39_gc_fraction_360_of_800",
+    "source": "https://openstax.org/books/biology/pages/3-5-nucleic-acids",
+    "reference": "OpenStax Biology 3.5, DNA base pairing",
+    "reason": "A DNA segment with 360 G-C pairs among 800 bp has GC fraction 360/800=9/20.",
+    "expr": "360/800",
+    "exact": "9/20"
+  },
+  {
+    "id": "bc39_at_hydrogen_bond_fraction",
+    "source": "https://openstax.org/books/biology/pages/3-5-nucleic-acids",
+    "reference": "OpenStax Biology 3.5, A-T and G-C hydrogen bonds",
+    "reason": "With 400 A-T pairs (2 bonds each) and 600 G-C pairs (3 each), the A-T share of base-pair hydrogen bonds is 800/2600=4/13.",
+    "expr": "(2*400)/(2*400+3*600)",
+    "exact": "4/13"
+  },
+  {
+    "id": "bc39_primer_tm_wallace_rule",
+    "source": "https://openstax.org/books/organic-chemistry/pages/28-summary",
+    "reference": "OpenStax Organic Chemistry Ch. 28 Summary, DNA sequencing and PCR",
+    "reason": "The Wallace rule gives Tm=2*(A+T)+4*(G+C); for 8 A/T and 12 G/C bases, Tm=64 degrees C.",
+    "expr": "2*8+4*12",
+    "exact": "64"
+  },
+  {
+    "id": "bc39_dsdna_mass_3000_bp",
+    "source": "https://openstax.org/books/biology/pages/3-5-nucleic-acids",
+    "reference": "OpenStax Biology 3.5, DNA structure",
+    "reason": "Using the stated average 660 Da per base pair, 3000 bp DNA has mass 1980000 Da.",
+    "expr": "3000*660",
+    "exact": "1980000"
+  },
+  {
+    "id": "bc39_rna_phosphodiester_bonds_76_nt",
+    "source": "https://openstax.org/books/biology/pages/3-5-nucleic-acids",
+    "reference": "OpenStax Biology 3.5, phosphodiester linkage",
+    "reason": "A linear 76-nucleotide RNA has 75 internucleotide phosphodiester bonds.",
+    "expr": "76-1",
+    "exact": "75"
+  },
+  {
+    "id": "bc39_rna_backbone_charge_120_nt",
+    "source": "https://openstax.org/books/biology/pages/3-5-nucleic-acids",
+    "reference": "OpenStax Biology 3.5, phosphate backbone",
+    "reason": "Ignoring terminal phosphates, a linear 120-nt RNA has 119 ionized phosphodiesters at neutral pH, for charge -119.",
+    "expr": "-(120-1)",
+    "exact": "-119"
+  },
+  {
+    "id": "bc39_dsdna_concentration_a260",
+    "source": "https://openstax.org/books/organic-chemistry/pages/28-summary",
+    "reference": "OpenStax Organic Chemistry Ch. 28 Summary, nucleic acids",
+    "reason": "Using 50 micrograms/mL per A260 unit for dsDNA, A260=0.85 corresponds to 42.5 micrograms/mL.",
+    "expr": "(85/100)*50",
+    "exact": "85/2"
+  },
+  {
+    "id": "bc39_sequencing_coverage_threefold",
+    "source": "https://openstax.org/books/organic-chemistry/pages/28-summary",
+    "reference": "OpenStax Organic Chemistry Ch. 28 Summary, DNA sequencing",
+    "reason": "Coverage is read bases over genome size: 40000 reads of 150 bp over a 2000000 bp genome give 3-fold coverage.",
+    "expr": "40000*150/2000000",
+    "exact": "3"
+  },
+  {
+    "id": "bc39_lander_waterman_uncovered_coverage_7_2",
+    "source": "https://openstax.org/books/organic-chemistry/pages/28-summary",
+    "reference": "OpenStax Organic Chemistry Ch. 28 Summary, DNA sequencing",
+    "reason": "Under random shotgun sampling at 7/2-fold coverage, the uncovered fraction is exp(-7/2). Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-7/2), digits: 16)",
+    "approx": 0.030197383422319,
+    "atol": 1e-14
+  },
+  {
+    "id": "bc39_qpcr_fold_change_efficiency_19",
+    "source": "https://openstax.org/books/organic-chemistry/pages/28-summary",
+    "reference": "OpenStax Organic Chemistry Ch. 28 Summary, PCR amplification",
+    "reason": "With per-cycle factor 1.9 and delta-delta-Ct=-3, fold change is (19/10)^3=6859/1000.",
+    "expr": "(19/10)^3",
+    "exact": "6859/1000"
+  },
+  {
+    "id": "bc39_pcr_efficiency_standard_curve_slope",
+    "source": "https://openstax.org/books/organic-chemistry/pages/28-summary",
+    "reference": "OpenStax Organic Chemistry Ch. 28 Summary, PCR amplification",
+    "reason": "Efficiency from a standard-curve slope of -3.32 is 10^(1/3.32)-1. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(10^(100/332)-1, digits: 16)",
+    "approx": 1.000805254556206,
+    "atol": 1e-14
+  },
+  {
+    "id": "bc39_atp_hydrolysis_actual_free_energy",
+    "source": "https://openstax.org/books/chemistry/pages/16-4-free-energy",
+    "reference": "OpenStax Chemistry 16.4, eq. 16.69 free energy and Q",
+    "reason": "With standard transformed free energy -30.5 kJ/mol, stated RT=2.5 kJ/mol, and Q=exp(-2), delta G=-30.5+2.5*log(Q)=-35.5 kJ/mol. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(-61/2+(5/2)*log(exp(-2)), digits: 16)",
+    "approx": -35.5,
+    "atol": 1e-14
+  },
+  {
+    "id": "bc39_phosphoryl_transfer_net_free_energy",
+    "source": "https://openstax.org/books/chemistry/pages/16-4-free-energy",
+    "reference": "OpenStax Chemistry 16.4, free-energy coupling",
+    "reason": "A donor hydrolysis of -43 kJ/mol coupled to ATP synthesis costing +30.5 kJ/mol nets -12.5 kJ/mol.",
+    "expr": "-43+61/2",
+    "exact": "-25/2"
+  },
+  {
+    "id": "bc39_redox_potential_difference",
+    "source": "https://openstax.org/books/chemistry/pages/17-4-the-nernst-equation",
+    "reference": "OpenStax Chemistry 17.4, reduction potentials",
+    "reason": "Delta E is acceptor minus donor potential: 0.82-(-0.32)=1.14 V.",
+    "expr": "82/100-(-32/100)",
+    "exact": "57/50"
+  },
+  {
+    "id": "bc39_redox_free_energy_scaled_faraday",
+    "source": "https://openstax.org/books/chemistry/pages/17-4-the-nernst-equation",
+    "reference": "OpenStax Chemistry 17.4, delta G=-nFE",
+    "reason": "With n=2, stated F=96.5 kJ/(V mol), and delta E=0.5 V, delta G=-2*96.5*0.5=-96.5 kJ/mol.",
+    "expr": "-2*(193/2)*(1/2)",
+    "exact": "-193/2"
+  },
+  {
+    "id": "bc39_nernst_slope_two_electrons_mv",
+    "source": "https://openstax.org/books/chemistry/pages/17-4-the-nernst-equation",
+    "reference": "OpenStax Chemistry 17.4, Nernst equation at 298 K",
+    "reason": "At 25 C the decade slope is 59.16/n mV; for n=2 this is 29.58 mV.",
+    "expr": "(5916/100)/2",
+    "exact": "1479/50"
+  },
+  {
+    "id": "bc39_proton_motive_ph_component_mv",
+    "source": "https://openstax.org/books/biology/pages/7-4-oxidative-phosphorylation",
+    "reference": "OpenStax Biology 7.4, proton gradient and chemiosmosis",
+    "reason": "A delta pH of 1.5 contributes 1.5*59.16=88.74 mV to proton-motive force at 25 C, using the stated coefficient.",
+    "expr": "(3/2)*(5916/100)",
+    "exact": "4437/50"
+  },
+  {
+    "id": "bc39_atp_synthase_protons_per_atp",
+    "source": "https://openstax.org/books/biology/pages/7-4-oxidative-phosphorylation",
+    "reference": "OpenStax Biology 7.4, ATP synthase",
+    "reason": "A 10-subunit c-ring making 3 ATP per rotation uses 10/3 protons per ATP, ignoring transport costs.",
+    "expr": "10/3",
+    "exact": "10/3"
+  },
+  {
+    "id": "bc39_po_ratio_ten_protons_c10_ring",
+    "source": "https://openstax.org/books/biology/pages/7-4-oxidative-phosphorylation",
+    "reference": "OpenStax Biology 7.4, ATP yield and protons pumped",
+    "reason": "In a stated model pumping 10 protons per NADH with a 10-subunit c-ring cost of 10/3 protons per ATP, the P/O ratio is 10/(10/3)=3, ignoring transport.",
+    "expr": "10/(10/3)",
+    "exact": "3"
+  },
+  {
+    "id": "bc39_respiratory_control_ratio",
+    "source": "https://openstax.org/books/biology/pages/7-4-oxidative-phosphorylation",
+    "reference": "OpenStax Biology 7.4, regulation of respiration",
+    "reason": "Respiratory control ratio is state-3 over state-4 rate; 210/35=6.",
+    "expr": "210/35",
+    "exact": "6"
+  },
+  {
+    "id": "bc39_activation_barrier_lowering_rate_factor",
+    "source": "https://openstax.org/books/microbiology/pages/7-summary",
+    "reference": "OpenStax Microbiology Ch. 7 Summary, enzymes as catalysts",
+    "reason": "Lowering the activation barrier by RT*log(1000) multiplies rate by exp(log(1000))=1000. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(log(1000)), digits: 16)",
+    "approx": 1000.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "bc39_catalytic_efficiency_scaled_km",
+    "source": "https://openstax.org/books/microbiology/pages/7-summary",
+    "reference": "OpenStax Microbiology Ch. 7 Summary, enzymes",
+    "reason": "Catalytic efficiency kcat/Km with kcat=750 per s and Km=25 micromolar is 30 per micromolar per s, i.e. 3.0e7 per M per s.",
+    "expr": "750/25",
+    "exact": "30"
+  },
+  {
+    "id": "bc39_enzyme_specificity_ratio",
+    "source": "https://openstax.org/books/microbiology/pages/7-summary",
+    "reference": "OpenStax Microbiology Ch. 7 Summary, enzyme specificity",
+    "reason": "Specificity constants of 56 and 7 in common scaled units give a substrate preference ratio of 8.",
+    "expr": "56/7",
+    "exact": "8"
+  },
+  {
+    "id": "bc39_kinetic_isotope_effect",
+    "source": "https://openstax.org/books/microbiology/pages/7-summary",
+    "reference": "OpenStax Microbiology Ch. 7 Summary, enzyme catalysis",
+    "reason": "A kinetic isotope effect kH/kD with rates 7.2 and 1.2 in common units is 6.",
+    "expr": "(72/10)/(12/10)",
+    "exact": "6"
+  },
+  {
+    "id": "bc39_burst_amplitude_active_dimer",
+    "source": "https://openstax.org/books/microbiology/pages/7-summary",
+    "reference": "OpenStax Microbiology Ch. 7 Summary, enzyme active sites",
+    "reason": "A pre-steady-state burst of 4.5 micromolar product from a dimer with two active sites implies 2.25 micromolar active dimer.",
+    "expr": "(9/2)/2",
+    "exact": "9/4"
+  },
+  {
+    "id": "bc39_hill_coefficient_from_binding_odds",
+    "source": "https://openstax.org/books/biology/pages/3-4-proteins",
+    "reference": "OpenStax Biology 3.4, protein binding and shape",
+    "reason": "If binding odds rise 100-fold when ligand rises 10-fold, the Hill coefficient is log(100)/log(10)=2.",
+    "expr": "simplify(log(100)/log(10))",
+    "exact": "2"
+  },
+  {
+    "id": "bc39_gluconeogenesis_ntp_cost",
+    "source": "https://openstax.org/books/microbiology/pages/8-4-fermentation",
+    "reference": "OpenStax Microbiology 8.4, fermentation and glycolysis energetics",
+    "reason": "Gluconeogenesis from two pyruvate uses 4 ATP and 2 GTP per glucose, so three glucoses cost 3*(4+2)=18 nucleoside triphosphates, excluding NADH.",
+    "expr": "3*(4+2)",
+    "exact": "18"
+  },
+  {
+    "id": "bc39_glycogen_synthesis_cost_nine_glucose",
+    "source": "https://openstax.org/books/biology/pages/3-2-carbohydrates",
+    "reference": "OpenStax Biology 3.2, glycogen storage",
+    "reason": "Adding one glucose to glycogen costs one ATP and one UTP, so nine glucoses cost 9*(1+1)=18 high-energy phosphates.",
+    "expr": "9*(1+1)",
+    "exact": "18"
+  },
+  {
+    "id": "bc39_glycogen_to_lactate_net_atp",
+    "source": "https://openstax.org/books/microbiology/pages/8-4-fermentation",
+    "reference": "OpenStax Microbiology 8.4, fermentation ATP yield",
+    "reason": "Six glycogen glucose units bypass hexokinase; each nets 4 payoff ATP minus 1 invested, for 6*(4-1)=18 ATP to lactate.",
+    "expr": "6*(4-1)",
+    "exact": "18"
+  },
+  {
+    "id": "bc39_pentose_phosphate_nadph_eleven_g6p",
+    "source": "https://openstax.org/books/microbiology/pages/7-summary",
+    "reference": "OpenStax Microbiology Ch. 7 Summary, carbohydrate metabolism",
+    "reason": "The oxidative pentose phosphate branch yields 2 NADPH per glucose-6-phosphate, so 11 G6P yield 22 NADPH.",
+    "expr": "11*(4/2)",
+    "exact": "22"
+  },
+  {
+    "id": "bc39_pentose_phosphate_co2_thirteen_g6p",
+    "source": "https://openstax.org/books/microbiology/pages/7-summary",
+    "reference": "OpenStax Microbiology Ch. 7 Summary, carbohydrate metabolism",
+    "reason": "Oxidative decarboxylation releases one CO2 per glucose-6-phosphate, so 13 G6P release 13 CO2.",
+    "expr": "26/2",
+    "exact": "13"
+  },
+  {
+    "id": "bc39_stearate_beta_oxidation_cycles",
+    "source": "https://openstax.org/books/biology/pages/3-3-lipids",
+    "reference": "OpenStax Biology 3.3, fatty acids as fuel",
+    "reason": "An even C18 fatty acid needs 18/2-1=8 beta-oxidation cycles.",
+    "expr": "18/2-1",
+    "exact": "8"
+  },
+  {
+    "id": "bc39_lignocerate_acetyl_coa_yield",
+    "source": "https://openstax.org/books/biology/pages/3-3-lipids",
+    "reference": "OpenStax Biology 3.3, fatty acids as fuel",
+    "reason": "Complete beta-oxidation of C24 lignocerate yields 24/2=12 acetyl-CoA.",
+    "expr": "24*(1/2)",
+    "exact": "12"
+  },
+  {
+    "id": "bc39_beta_oxidation_reduced_carriers",
+    "source": "https://openstax.org/books/biology/pages/3-3-lipids",
+    "reference": "OpenStax Biology 3.3, fatty acids as fuel",
+    "reason": "Eight beta-oxidation cycles each produce one NADH and one FADH2, totaling 16 reduced carriers.",
+    "expr": "8*(1+1)",
+    "exact": "16"
+  },
+  {
+    "id": "bc39_palmitate_activation_cost_nine",
+    "source": "https://openstax.org/books/biology/pages/3-3-lipids",
+    "reference": "OpenStax Biology 3.3, fatty-acid activation",
+    "reason": "Activation converts ATP to AMP, costing two ATP equivalents per palmitate; nine palmitates cost 18 equivalents.",
+    "expr": "9*(4/2)",
+    "exact": "18"
+  },
+  {
+    "id": "bc39_urea_cycle_high_energy_bonds_seven",
+    "source": "https://openstax.org/books/microbiology/pages/7-summary",
+    "reference": "OpenStax Microbiology Ch. 7 Summary, protein metabolism",
+    "reason": "One urea costs four high-energy phosphate bonds (three ATP, one cleaved to AMP), so seven ureas cost 28.",
+    "expr": "7*4",
+    "exact": "28"
+  },
+  {
+    "id": "bc39_urea_nitrogen_atoms_fourteen",
+    "source": "https://openstax.org/books/microbiology/pages/7-summary",
+    "reference": "OpenStax Microbiology Ch. 7 Summary, nitrogen metabolism",
+    "reason": "Each urea carries two nitrogen atoms, so 14 ureas dispose of 28 nitrogen atoms.",
+    "expr": "14*2",
+    "exact": "28"
+  },
+  {
+    "id": "bc39_acetoacetate_acetyl_coa_requirement",
+    "source": "https://openstax.org/books/biology/pages/3-3-lipids",
+    "reference": "OpenStax Biology 3.3, lipid metabolism",
+    "reason": "Acetoacetate is built from two acetyl-CoA, so 11 acetoacetate require 22 acetyl-CoA.",
+    "expr": "11*(6/3)",
+    "exact": "22"
+  },
+  {
+    "id": "bc39_alanine_to_glucose_carbon_balance",
+    "source": "https://openstax.org/books/microbiology/pages/7-summary",
+    "reference": "OpenStax Microbiology Ch. 7 Summary, amino-acid carbon skeletons",
+    "reason": "Eighteen 3-carbon alanines contain 54 carbons, enough for 18*3/6=9 six-carbon glucoses on carbon count.",
+    "expr": "18*3/6",
+    "exact": "9"
+  },
+  {
+    "id": "bc39_translation_high_energy_phosphate_cost",
+    "source": "https://openstax.org/books/biology/pages/3-4-proteins",
+    "reference": "OpenStax Biology 3.4, protein synthesis",
+    "reason": "At a stated four high-energy phosphates per amino acid incorporated, a 125-residue protein costs 500, ignoring initiation and termination.",
+    "expr": "125*4",
+    "exact": "500"
+  },
+  {
+    "id": "bc39_translation_time_450_residues",
+    "source": "https://openstax.org/books/biology/pages/3-5-nucleic-acids",
+    "reference": "OpenStax Biology 3.5, translation",
+    "reason": "At 15 amino acids per second, translating 450 residues takes 450/15=30 seconds.",
+    "expr": "450/15",
+    "exact": "30"
+  }
+]
