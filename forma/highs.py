@@ -1,6 +1,7 @@
 """Optional numerical adapter. Recheck rounded points against the Forma model."""
 
 from math import isfinite
+from time import monotonic
 
 import sympy as sp
 
@@ -10,28 +11,70 @@ from .syntax import FormaError
 from .values import scalar, term
 
 
+def _solve_step(A_rows, b_rows, cost, m, search, controls, gap, np, Bounds, LinearConstraint, linprog, milp):
+    A = np.array(A_rows, dtype=float) if A_rows else None
+    b = np.array(b_rows, dtype=float) if b_rows else None
+    c = np.array(cost, dtype=float)
+    if search.discrete:
+        result = milp(
+            c,
+            integrality=[int(d != "Real") for d in m.domains],
+            bounds=Bounds(-np.inf, np.inf),
+            constraints=LinearConstraint(A, -np.inf, b) if A_rows else None,
+            options={**controls, "mip_rel_gap": gap, "node_limit": search.limit},
+        )
+        steps = int(result.mip_node_count or 0)
+    else:
+        result = linprog(
+            c,
+            A_ub=A,
+            b_ub=b,
+            bounds=(None, None),
+            method="highs",
+            options={**controls, "maxiter": search.limit},
+        )
+        steps = int(result.nit or 0)
+    return result, steps
+
+
+def _extract_point(values, domains, atol):
+    point = []
+    for value, d in zip(values, domains):
+        if not isfinite(value):
+            return None, "nonfinite iterate"
+        if d == "Real":
+            point.append(sp.Float(float(value)))
+        elif abs(value - round(value)) > min(0.49, atol):
+            return None, "integrality check failed"
+        else:
+            point.append(sp.Integer(round(value)))
+    return tuple(point), None
+
+
 def solve(search, goals):
     m, options, at = search.model, search.options, search.at
     if search.engine.mode == "exact":
         raise FormaError(at, "E_MODE", "HiGHS uses floating-point arithmetic.")
+    policy = options.get("policy")
+    policy_kind = policy["policy"] if isinstance(policy, dict) else None
     if (
         search.method not in ("auto", "highs", "linear")
-        or len(goals) != 1
-        or "policy" in options
+        or not goals
         or not m.vars
         or options.keys()
-        - {"method", "backend", "steps", "seconds", "atol", "rtol", "gap", "guarantee"}
+        - {"method", "backend", "steps", "seconds", "atol", "rtol", "gap", "guarantee", "policy"}
+        or policy_kind not in (None, "lex", "weighted")
     ):
-        return search.unsupported("HiGHS requires one linear objective or a feasibility problem")
+        return search.unsupported("HiGHS requires linear objectives or a feasibility problem")
     try:
-        import scipy
         import numpy as np
+        import scipy
         from scipy.optimize import Bounds, LinearConstraint, linprog, milp
     except ImportError:
         return search.unsupported("install the solvers extra to use SciPy")
     try:
         rows = rows_for(m.constraints, m.vars)
-        c, offset = coefficients(goals[0], m.vars)
+        goal_specs = [coefficients(goal, m.vars) for goal in goals]
     except linear.Capacity:
         return search.unsupported("requires rational linear expressions and closed constraints")
     except linear.Infeasible:
@@ -56,29 +99,125 @@ def solve(search, goals):
         requestedRelativeGap=gap,
         solverTolerances="HiGHS defaults",
     )
-    controls = {"time_limit": search.seconds} if search.seconds else {}
-    A = np.array([r[:-1] for r in rows], dtype=float) if rows else None
-    b = np.array([r[-1] for r in rows], dtype=float) if rows else None
-    cost = np.array(c, dtype=float)
-    if search.discrete:
-        result = milp(
-            cost,
-            integrality=[int(d != "Real") for d in m.domains],
-            bounds=Bounds(-np.inf, np.inf),
-            constraints=LinearConstraint(A, -np.inf, b) if rows else None,
-            options={**controls, "mip_rel_gap": gap, "node_limit": search.limit},
+    if policy_kind:
+        search.trace["policy"] = policy_kind
+    A_rows = [[float(v) for v in r[:-1]] for r in rows]
+    b_rows = [float(r[-1]) for r in rows]
+
+    def remaining_controls():
+        if search.seconds is None:
+            return {}
+        left = search.seconds - (monotonic() - search.started)
+        if left <= 0:
+            return None
+        return {"time_limit": left}
+
+    if policy_kind == "lex":
+        order = policy["args"]
+        priorities = []
+        incumbent = None
+        conditional = False
+        termination = "completed"
+        detail = None
+        total_steps = 0
+        for name, (c, offset) in zip(order, goal_specs):
+            controls = remaining_controls()
+            if controls is None:
+                termination, detail = "limit", "elapsed time limit"
+                break
+            result, steps = _solve_step(
+                A_rows, b_rows, c, m, search, controls, gap, np, Bounds, LinearConstraint, linprog, milp
+            )
+            total_steps += steps
+            search.trace["solverStatus"] = int(result.status)
+            if result.status == 2:
+                if incumbent is None:
+                    search.steps = total_steps
+                    return search.report("infeasible")
+                termination = "failed"
+                detail = f"priority {name} infeasible under locking tolerance"
+                break
+            if result.status == 3:
+                search.steps = total_steps
+                return search.report("unbounded")
+            if result.status not in (0, 1) or result.x is None:
+                termination = "limit" if result.status == 1 else "failed"
+                detail = result.message
+                break
+            point, error = _extract_point(result.x, m.domains, atol)
+            if error is not None:
+                termination, detail = "failed", error
+                break
+            sub = m.validate(point, search.trace)
+            if sub is None:
+                termination, detail = "failed", "point failed validation in the original model"
+                break
+            incumbent = point
+            step_optimal = result.status == 0 and (not search.discrete or result.mip_gap == 0)
+            sign, orig_expr = m.objectives[name]
+            orig_val = orig_expr.xreplace(sub)
+            achieved = sum(float(ci) * float(vi) for ci, vi in zip(c, point))
+            dual = result.mip_dual_bound if search.discrete else result.fun if step_optimal else None
+            orig_bound = None
+            step_gap = None
+            if dual is not None and isfinite(dual):
+                orig_bound = float(sign) * (float(dual) + float(offset))
+                absolute = sign * (float(orig_val) - orig_bound)
+                if absolute < -(atol + rtol * abs(float(orig_val))):
+                    termination, detail = "failed", "inconsistent objective bound"
+                    break
+                step_gap = max(0.0, absolute) / max(1.0, abs(float(orig_val)))
+            degradation = min(
+                0.1 * (atol + rtol * max(1.0, abs(achieved))),
+                1e-11 * max(1.0, abs(achieved)),
+            )
+            priorities.append(
+                {
+                    "objective": name,
+                    "status": "optimal" if step_optimal and not conditional else "feasible",
+                    "value": scalar(orig_val),
+                    "bound": scalar(sp.Float(orig_bound)) if orig_bound is not None else None,
+                    "gap": scalar(sp.Float(step_gap)) if step_gap is not None else None,
+                    "boundDirection": "lower" if sign == 1 else "upper",
+                    "degradationAllowance": scalar(sp.Float(degradation)),
+                    "conditional": conditional,
+                }
+            )
+            if not step_optimal:
+                conditional = True
+                if result.status == 1:
+                    termination, detail = "limit", result.message
+                    break
+            A_rows.append([float(ci) for ci in c])
+            b_rows.append(achieved + degradation)
+        search.steps = total_steps
+        search.trace["priorities"] = tuple(priorities)
+        search.trace["conditional"] = conditional
+        if incumbent is None:
+            return search.report("unknown", None, termination, detail)
+        solved_all = (
+            termination == "completed" and len(priorities) == len(order) and not conditional
         )
-        search.steps = int(result.mip_node_count or 0)
-    else:
-        result = linprog(
-            cost,
-            A_ub=A,
-            b_ub=b,
-            bounds=(None, None),
-            method="highs",
-            options={**controls, "maxiter": search.limit},
-        )
-        search.steps = int(result.nit or 0)
+        output = search.report("optimal" if solved_all else "feasible", incumbent, termination, detail)
+        if output["hasPoint"] and len(order) == 1 and priorities:
+            entry = priorities[0]
+            output["bound"] = entry["bound"]
+            output["gap"] = entry["gap"]
+            if entry["bound"] is not None:
+                output["trace"].update(
+                    boundDirection=entry["boundDirection"],
+                    gapConvention="relative under solver tolerances",
+                )
+        return output
+
+    c, offset = goal_specs[0]
+    controls = remaining_controls()
+    if controls is None:
+        return search.report(termination="limit", reason="elapsed time limit")
+    result, steps = _solve_step(
+        A_rows, b_rows, c, m, search, controls, gap, np, Bounds, LinearConstraint, linprog, milp
+    )
+    search.steps = steps
     search.trace["solverStatus"] = int(result.status)
     if result.status in (2, 3):
         return search.report("infeasible" if result.status == 2 else "unbounded")
@@ -86,28 +225,35 @@ def solve(search, goals):
         return search.report(
             termination="limit" if result.status == 1 else "failed", reason=result.message
         )
-    point = []
-    for value, d in zip(result.x, m.domains):
-        if not isfinite(value):
-            return search.report(termination="failed", reason="nonfinite iterate")
-        if d == "Real":
-            point.append(sp.Float(float(value)))
-        elif abs(value - round(value)) > min(0.49, atol):
-            return search.report(termination="failed", reason="integrality check failed")
-        else:
-            point.append(sp.Integer(round(value)))
+    point, error = _extract_point(result.x, m.domains, atol)
+    if error is not None:
+        return search.report(termination="failed", reason=error)
     # Preserve exact discrete keys. Recompute original objectives after this conversion.
     optimal = result.status == 0 and m.objectives and (not search.discrete or result.mip_gap == 0)
     output = search.report(
         "optimal" if optimal else "feasible",
-        tuple(point),
+        point,
         "limit" if result.status == 1 else "completed",
     )
     if not output["hasPoint"] or not m.objectives:
         return output
+    dual = result.mip_dual_bound if search.discrete else result.fun if optimal else None
+    if policy_kind == "weighted":
+        if dual is not None and isfinite(dual):
+            objective = sum(float(ci) * float(vi) for ci, vi in zip(c, point)) + float(offset)
+            bound = float(dual) + float(offset)
+            absolute = objective - bound
+            if absolute < -(atol + rtol * abs(objective)):
+                return search.report(termination="failed", reason="inconsistent objective bound")
+            output["bound"] = scalar(sp.Float(bound))
+            output["gap"] = scalar(sp.Float(max(0, absolute) / max(1, abs(objective))))
+            output["trace"].update(
+                boundDirection="lower",
+                gapConvention="relative under solver tolerances",
+            )
+        return output
     sign = next(iter(m.objectives.values()))[0]
     objective = next(iter(output["objectives"].values())).term
-    dual = result.mip_dual_bound if search.discrete else result.fun if optimal else None
     if dual is not None and isfinite(dual):
         bound = float(sign) * (float(dual) + float(offset))
         absolute = sign * (float(objective) - bound)

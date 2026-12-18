@@ -1,6 +1,8 @@
 """Finite optimization model construction, selection and evidence reports."""
 
+from collections import deque
 from dataclasses import dataclass, field
+from fractions import Fraction
 from hashlib import sha256
 from time import monotonic
 
@@ -271,12 +273,6 @@ class Search:
             for expr in (*m.constraints, *(f for _, f in m.objectives.values()))
         ):
             return self.unsupported("unresolved model parameters")
-        if backend == "scipy" or self.method == "highs":
-            from .highs import solve
-
-            return solve(self, goals or [])
-        if goals is None:
-            return self.pareto()
         if self.method in ("adam", "gradient_descent"):
             if self.engine.mode == "exact":
                 raise FormaError(
@@ -289,6 +285,12 @@ class Search:
             from .training import train
 
             return train(self, goals[0])
+        if goals is None:
+            return self.pareto()
+        if backend == "scipy" or self.method == "highs":
+            from .highs import solve
+
+            return solve(self, goals)
         if self.method not in ("auto", "exact", "linear", "polynomial"):
             return self.unsupported("unknown method")
         if opts.keys() - {"method", "backend", "steps", "seconds", "policy", "guarantee"}:
@@ -389,19 +391,249 @@ class Search:
     def pareto(self):
         m = self.model
         keys = tuple(m.objectives)
-        candidates = []
         limit = integer(self.options["policy"]["options"].get("limit", 20), self.at)
+        if not keys:
+            sub_opts = {k: v for k, v in self.options.items() if k != "policy"}
+            result = m.solve(self.engine, sub_opts, self.at)
+            if not result["hasPoint"]:
+                return result
+            return {
+                "points": (result,),
+                "coverage": "partial",
+                "nondominance": "solver_report" if result["status"] == "optimal" else "among_returned",
+                "termination": result["termination"],
+                "trace": {
+                    "method": "feasibility",
+                    "backend": result["trace"].get("backend", "forma"),
+                    "limit": limit,
+                    "evaluated": 1,
+                },
+            }
+
+        atol = float(term(self.options.get("atol", scalar(sp.Rational("1e-7"))), self.at))
+        rtol = float(term(self.options.get("rtol", scalar(sp.Rational("1e-9"))), self.at))
+
+        def signed_vec(report):
+            return tuple(
+                m.objectives[k][0] * report["objectives"][k].term for k in keys
+            )
+
+        def is_approx(report):
+            return any(v.approximate for v in report["objectives"].values())
+
+        def tol_for(x, y):
+            return atol + rtol * max(1.0, abs(float(x)), abs(float(y)))
+
+        def same_vec(va, vb, approx):
+            if not approx:
+                return va == vb
+            return all(abs(float(x) - float(y)) <= tol_for(x, y) for x, y in zip(va, vb))
+
+        def dominates(va, vb, approx):
+            if not approx:
+                return all(x <= y for x, y in zip(va, vb)) and any(
+                    x < y for x, y in zip(va, vb)
+                )
+            return all(float(x) <= float(y) + tol_for(x, y) for x, y in zip(va, vb)) and any(
+                float(x) < float(y) - tol_for(x, y) for x, y in zip(va, vb)
+            )
+
+        def to_positive_rational(value):
+            if value.is_Rational and value > 0:
+                return value
+            f = float(value)
+            if f <= 0:
+                return None
+            q = Fraction(f).limit_denominator(10**6)
+            return sp.Rational(q.numerator, q.denominator) if q > 0 else None
+
+        pool = []
+        evaluated = 0
+        termination = "completed"
+
+        def record(result, proven_global):
+            v = signed_vec(result)
+            approx = is_approx(result)
+            for _, ev, e_approx, _ in pool:
+                use_approx = approx or e_approx
+                if same_vec(ev, v, use_approx) or dominates(ev, v, use_approx):
+                    return False
+            pool[:] = [
+                entry
+                for entry in pool
+                if not dominates(v, entry[1], approx or entry[2])
+            ]
+            pool.append((result, v, approx, proven_global))
+            return True
+
+        # Phase 1: rotated lexicographic extremes.
         for j in range(min(len(keys), limit)):
             policy = {"policy": "lex", "args": keys[j:] + keys[:j], "options": {}}
+            evaluated += 1
             result = m.solve(self.engine, {**self.options, "policy": policy}, self.at)
             if result["status"] != "optimal":
+                if j == 0 or not result["hasPoint"]:
+                    return result
+                record(result, False)
+                if result["termination"] == "limit":
+                    termination = "limit"
+                    break
                 return result
-            if not any(r["objectives"] == result["objectives"] for r in candidates):
-                candidates.append(result)
+            record(result, True)
+
+        method_label = "rotated lexicographic priorities"
+        # Phase 2A: bi-objective dichotomic search for supported Pareto vertices.
+        if len(keys) == 2 and len(pool) >= 2 and len(pool) < limit and termination == "completed":
+            method_label = "dichotomic scalarization"
+            pool.sort(key=lambda e: float(e[1][0]))
+            queue = deque([(pool[i][1], pool[i + 1][1]) for i in range(len(pool) - 1)])
+            seen_chords = set()
+            while queue and len(pool) < limit:
+                va, vb = queue.popleft()
+                key_pair = (round(float(va[0]), 9), round(float(vb[0]), 9))
+                if key_pair in seen_chords:
+                    continue
+                seen_chords.add(key_pair)
+                if self.stop():
+                    termination = "limit"
+                    break
+                w0 = to_positive_rational(va[1] - vb[1])
+                w1 = to_positive_rational(vb[0] - va[0])
+                if w0 is None or w1 is None:
+                    continue
+                policy = {
+                    "policy": "weighted",
+                    "args": (),
+                    "options": {keys[0]: scalar(w0), keys[1]: scalar(w1)},
+                }
+                evaluated += 1
+                result = m.solve(self.engine, {**self.options, "policy": policy}, self.at)
+                if result["termination"] == "limit":
+                    if result["hasPoint"]:
+                        record(result, False)
+                    termination = "limit"
+                    break
+                if result["status"] != "optimal":
+                    continue
+                vc = signed_vec(result)
+                approx = is_approx(result) or any(e[2] for e in pool)
+                chord = w0 * va[0] + w1 * va[1]
+                val = w0 * vc[0] + w1 * vc[1]
+                improved = (
+                    float(val) < float(chord) - tol_for(val, chord) * (float(w0) + float(w1))
+                    if approx
+                    else val < chord
+                )
+                if improved and record(result, True) and len(pool) < limit:
+                    queue.append((va, vc))
+                    queue.append((vc, vb))
+
+            # Phase 2B: epsilon-constraint probing for unsupported discrete Pareto points.
+            if self.discrete and len(pool) < limit and termination == "completed":
+                method_label = "dichotomic and epsilon-constraint search"
+                pool.sort(key=lambda e: float(e[1][0]))
+                gaps = deque(
+                    [(pool[i][1], pool[i + 1][1][1], pool[i + 1][1], 0) for i in range(len(pool) - 1)]
+                )
+                probes = 0
+                max_probes = max(6, 4 * limit)
+                s1, f1 = m.objectives[keys[1]]
+                signed_f1 = s1 * f1
+                lex_policy = {"policy": "lex", "args": keys, "options": {}}
+                while gaps and len(pool) < limit and probes < max_probes:
+                    va, lo_f1, vb, depth = gaps.popleft()
+                    if self.stop():
+                        termination = "limit"
+                        break
+                    span = va[1] - lo_f1
+                    if float(span) <= tol_for(va[1], lo_f1):
+                        continue
+                    mid_raw = (va[1] + lo_f1) / 2
+                    if mid_raw.is_Rational:
+                        mid = mid_raw
+                    else:
+                        q = Fraction(float(mid_raw)).limit_denominator(10**6)
+                        mid = sp.Rational(q.numerator, q.denominator)
+                    if not (float(lo_f1) < float(mid) < float(va[1])):
+                        continue
+                    sub_model = Model(
+                        m.label,
+                        m.vars,
+                        m.domains,
+                        m.groups,
+                        m.objectives,
+                        [*m.constraints, signed_f1 <= mid],
+                        m.losses,
+                    )
+                    probes += 1
+                    evaluated += 1
+                    result = sub_model.solve(
+                        self.engine, {**self.options, "policy": lex_policy}, self.at
+                    )
+                    if result["termination"] == "limit":
+                        if result["hasPoint"]:
+                            record(result, False)
+                        termination = "limit"
+                        break
+                    if result["status"] != "optimal":
+                        continue
+                    vc = signed_vec(result)
+                    approx = is_approx(result) or any(e[2] for e in pool)
+                    if record(result, True):
+                        if len(pool) < limit:
+                            gaps.append((va, vc[1], vc, 0))
+                            gaps.append((vc, lo_f1, vb, 0))
+                    elif same_vec(vc, vb, approx) and depth + 1 < 6:
+                        gaps.append((va, mid, vb, depth + 1))
+
+        # Phase 2C: positive simplex weights for >= 3 objectives.
+        elif len(keys) >= 3 and len(pool) < limit and termination == "completed":
+            method_label = "lexicographic and weighted scalarization"
+            n = len(keys)
+            weight_vectors = [(1,) * n]
+            for i in range(n):
+                weight_vectors.append(tuple(3 if j == i else 1 for j in range(n)))
+            for i in range(n):
+                for j in range(i + 1, n):
+                    weight_vectors.append(tuple(2 if k in (i, j) else 1 for k in range(n)))
+            for weights in weight_vectors:
+                if len(pool) >= limit:
+                    break
+                if self.stop():
+                    termination = "limit"
+                    break
+                policy = {
+                    "policy": "weighted",
+                    "args": (),
+                    "options": {k: scalar(w) for k, w in zip(keys, weights)},
+                }
+                evaluated += 1
+                result = m.solve(self.engine, {**self.options, "policy": policy}, self.at)
+                if result["termination"] == "limit":
+                    if result["hasPoint"]:
+                        record(result, False)
+                    termination = "limit"
+                    break
+                if result["status"] == "optimal":
+                    record(result, True)
+
+        pool.sort(key=lambda e: tuple(float(x) for x in e[1]))
+        pool = pool[:limit]
+        nondom = "solver_report" if all(e[3] for e in pool) else "among_returned"
+        backend = (
+            pool[0][0]["trace"].get("backend", "forma")
+            if pool
+            else self.options.get("backend", "forma")
+        )
         return {
-            "points": tuple(candidates),
+            "points": tuple(e[0] for e in pool),
             "coverage": "partial",
-            "nondominance": "solver_report",
-            "termination": "completed",
-            "trace": {"method": "rotated lexicographic priorities"},
+            "nondominance": nondom,
+            "termination": termination,
+            "trace": {
+                "method": method_label,
+                "backend": backend,
+                "limit": limit,
+                "evaluated": evaluated,
+            },
         }
