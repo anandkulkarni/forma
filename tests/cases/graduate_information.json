@@ -1,0 +1,553 @@
+[
+  {
+    "id": "ginfo_rd_bernoulli_half_d_quarter",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Bernoulli/Hamming R(D)=h(p)-h(D)",
+    "reason": "Fair Bernoulli source, Hamming distortion D=1/4: R=1-h(1/4) bits. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1-(-((1/4)*log(1/4)+(1-(1/4))*log(1-(1/4)))/log(2)), digits: 16)",
+    "approx": 0.188721875540867,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_rd_bernoulli_half_d_tenth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Bernoulli/Hamming R(D)=h(p)-h(D)",
+    "reason": "Fair Bernoulli source, D=1/10: R=1-h(1/10). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1-(-((1/10)*log(1/10)+(1-(1/10))*log(1-(1/10)))/log(2)), digits: 16)",
+    "approx": 0.531004406410719,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_rd_bernoulli_quarter_d_tenth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Bernoulli/Hamming R(D)=h(p)-h(D)",
+    "reason": "Bernoulli(1/4), D=1/10<1/4: R=h(1/4)-h(1/10). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((-((1/4)*log(1/4)+(1-(1/4))*log(1-(1/4)))/log(2))-(-((1/10)*log(1/10)+(1-(1/10))*log(1-(1/10)))/log(2)), digits: 16)",
+    "approx": 0.342282530869852,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_rd_bernoulli_tenth_d_twentieth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Bernoulli/Hamming R(D)=h(p)-h(D)",
+    "reason": "Bernoulli(1/10), D=1/20: R=h(1/10)-h(1/20). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((-((1/10)*log(1/10)+(1-(1/10))*log(1-(1/10)))/log(2))-(-((1/20)*log(1/20)+(1-(1/20))*log(1-(1/20)))/log(2)), digits: 16)",
+    "approx": 0.182598636473325,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_rd_bernoulli_two_fifths_d_fifth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Bernoulli/Hamming R(D)=h(p)-h(D)",
+    "reason": "Bernoulli(2/5), D=1/5: R=h(2/5)-h(1/5). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((-((2/5)*log(2/5)+(1-(2/5))*log(1-(2/5)))/log(2))-(-((1/5)*log(1/5)+(1-(1/5))*log(1-(1/5)))/log(2)), digits: 16)",
+    "approx": 0.249022499567306,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_rd_bernoulli_zero_rate_boundary",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Bernoulli/Hamming R(D)=h(p)-h(D)",
+    "reason": "Bernoulli(1/4) at D=1/4=min(p,1-p): R=h(1/4)-h(1/4)=0, constant reconstruction suffices.",
+    "expr": "simplify((-((1/4)*log(1/4)+(1-(1/4))*log(1-(1/4)))/log(2))-(-((1/4)*log(1/4)+(1-(1/4))*log(1-(1/4)))/log(2)))",
+    "exact": "0"
+  },
+  {
+    "id": "ginfo_rd_test_channel_reproduction_prob",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Bernoulli/Hamming R(D)=h(p)-h(D)",
+    "reason": "Optimal backward test channel is BSC(D); reproduction bias r=(p-D)/(1-2D)=(2/5-1/10)/(4/5)=3/8.",
+    "expr": "(2/5-1/10)/(1-2/10)",
+    "exact": "3/8"
+  },
+  {
+    "id": "ginfo_rd_gaussian_var4_d1",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Gaussian R(D)=(1/2)log2(sigma^2/D), D<sigma^2",
+    "reason": "sigma^2=4,D=1: (1/2)log2(4)=1 bit.",
+    "expr": "simplify(log(4)/(2*log(2)))",
+    "exact": "1"
+  },
+  {
+    "id": "ginfo_rd_gaussian_var9_d1",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Gaussian R(D)=(1/2)log2(sigma^2/D), D<sigma^2",
+    "reason": "sigma^2=9,D=1: (1/2)log2(9)=log2(3). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(9)/(2*log(2)), digits: 16)",
+    "approx": 1.584962500721156,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_rd_gaussian_var8_d2",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Gaussian R(D)=(1/2)log2(sigma^2/D), D<sigma^2",
+    "reason": "sigma^2=8,D=2: (1/2)log2(4)=1 bit.",
+    "expr": "simplify(log(8/2)/(2*log(2)))",
+    "exact": "1"
+  },
+  {
+    "id": "ginfo_rd_gaussian_var16_d1",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Gaussian R(D)=(1/2)log2(sigma^2/D), D<sigma^2",
+    "reason": "sigma^2=16,D=1: (1/2)log2(16)=2 bits.",
+    "expr": "simplify(log(16)/(2*log(2)))",
+    "exact": "2"
+  },
+  {
+    "id": "ginfo_rd_gaussian_distortion_at_rate2",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Gaussian R(D)=(1/2)log2(sigma^2/D), D<sigma^2",
+    "reason": "Inverting R(D): D=sigma^2 2^(-2R)=4*2^(-4)=1/4 at R=2.",
+    "expr": "4*2^(-4)",
+    "exact": "1/4"
+  },
+  {
+    "id": "ginfo_rd_gaussian_distortion_var9_rate1",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Gaussian R(D)=(1/2)log2(sigma^2/D), D<sigma^2",
+    "reason": "D=9*2^(-2)=9/4 at R=1.",
+    "expr": "9*2^(-2)",
+    "exact": "9/4"
+  },
+  {
+    "id": "ginfo_rd_gaussian_slope_d1",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Gaussian R(D)=(1/2)log2(sigma^2/D), D<sigma^2",
+    "reason": "dR/dD=-1/(2 D ln2); at D=1 this is -1/(2 ln2) bits per unit distortion. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-1/(2*log(2)), digits: 16)",
+    "approx": -0.721347520444482,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_rd_gaussian_slope_d4",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Gaussian R(D)=(1/2)log2(sigma^2/D), D<sigma^2",
+    "reason": "dR/dD=-1/(2 D ln2); at D=4 this is -1/(8 ln2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-1/(8*log(2)), digits: 16)",
+    "approx": -0.18033688011112,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_rd_reverse_waterfill_theta1_rate",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, reverse water-filling for parallel Gaussian sources",
+    "reason": "Variances 4 and 1, water level theta=1: R=(1/2)[log2(4/1)+log2(1/1)]=1.",
+    "expr": "simplify((log(4)+log(1))/(2*log(2)))",
+    "exact": "1"
+  },
+  {
+    "id": "ginfo_rd_reverse_waterfill_theta2_rate",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, reverse water-filling for parallel Gaussian sources",
+    "reason": "Variances 4 and 1, theta=2: only first component coded, R=(1/2)log2(4/2)=1/2.",
+    "expr": "simplify(log(2)/(2*log(2)))",
+    "exact": "1/2"
+  },
+  {
+    "id": "ginfo_rd_reverse_waterfill_theta_half_rate",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, reverse water-filling for parallel Gaussian sources",
+    "reason": "Variances 4 and 1, theta=1/2: R=(1/2)[log2(8)+log2(2)]=2.",
+    "expr": "simplify((log(8)+log(2))/(2*log(2)))",
+    "exact": "2"
+  },
+  {
+    "id": "ginfo_rd_uniform_four_d_half",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, uniform source Hamming R(D)=log2(m)-h(D)-D log2(m-1)",
+    "reason": "m=4,D=1/2: R=2-h(1/2)-(1/2)log2(3)=1-(1/2)log2(3). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(4)/log(2)-(-((1/2)*log(1/2)+(1-(1/2))*log(1-(1/2)))/log(2))-(1/2)*log(3)/log(2), digits: 16)",
+    "approx": 0.207518749639422,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_rd_uniform_eight_d_quarter",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, uniform source Hamming R(D)=log2(m)-h(D)-D log2(m-1)",
+    "reason": "m=8,D=1/4: R=3-h(1/4)-(1/4)log2(7). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(8)/log(2)-(-((1/4)*log(1/4)+(1-(1/4))*log(1-(1/4)))/log(2))-(1/4)*log(7)/log(2), digits: 16)",
+    "approx": 1.486883145026466,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_rd_uniform_quantizer_distortion",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 23.1, scalar quantization",
+    "reason": "Uniform scalar quantizer step Delta=2 has high-rate distortion Delta^2/12=1/3.",
+    "expr": "2^2/12",
+    "exact": "1/3"
+  },
+  {
+    "id": "ginfo_rd_bernoulli_slope_d_tenth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, Evaluating R(D): Bernoulli/Hamming R(D)=h(p)-h(D)",
+    "reason": "For fair Bernoulli R(D)=1-h(D), slope -h'(D)=-log2((1-D)/D); at D=1/10, -log2(9). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-log(9)/log(2), digits: 16)",
+    "approx": -3.169925001442312,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_gaussian_mac_r1_max",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/c16904aa3e70007b0d643d17856ecaa1_MIT6_441S10_lec20.pdf",
+    "reference": "MIT 6.441 Lecture 20, Gaussian MAC capacity region (Section 14.3)",
+    "reason": "P1=3,N=1: R1<= (1/2)log2(1+3)=1 when user 2 silent.",
+    "expr": "simplify(log(1+3)/(2*log(2)))",
+    "exact": "1"
+  },
+  {
+    "id": "ginfo_net_gaussian_mac_r2_max",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/c16904aa3e70007b0d643d17856ecaa1_MIT6_441S10_lec20.pdf",
+    "reference": "MIT 6.441 Lecture 20, Gaussian MAC capacity region (Section 14.3)",
+    "reason": "P2=8,N=1: R2<=(1/2)log2(9)=log2(3). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(1+8)/(2*log(2)), digits: 16)",
+    "approx": 1.584962500721156,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_gaussian_mac_sum_max",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/c16904aa3e70007b0d643d17856ecaa1_MIT6_441S10_lec20.pdf",
+    "reference": "MIT 6.441 Lecture 20, Gaussian MAC capacity region (Section 14.3)",
+    "reason": "P1=3,P2=8,N=1: sum rate <=(1/2)log2(1+11)=(1/2)log2(12). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(12)/(2*log(2)), digits: 16)",
+    "approx": 1.792481250360578,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_gaussian_mac_corner_r1",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/c16904aa3e70007b0d643d17856ecaa1_MIT6_441S10_lec20.pdf",
+    "reference": "MIT 6.441 Lecture 20, Gaussian MAC capacity region (Section 14.3)",
+    "reason": "Successive decoding corner: R1=(1/2)log2(1+P1/(P2+N))=(1/2)log2(4/3) decoding user 1 first. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(4/3)/(2*log(2)), digits: 16)",
+    "approx": 0.207518749639422,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_gaussian_mac_symmetric_sum",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/c16904aa3e70007b0d643d17856ecaa1_MIT6_441S10_lec20.pdf",
+    "reference": "MIT 6.441 Lecture 20, Gaussian MAC capacity region (Section 14.3)",
+    "reason": "P1=P2=3,N=1: sum capacity (1/2)log2(7). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(7)/(2*log(2)), digits: 16)",
+    "approx": 1.403677461028802,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_gaussian_mac_symmetric_each",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/c16904aa3e70007b0d643d17856ecaa1_MIT6_441S10_lec20.pdf",
+    "reference": "MIT 6.441 Lecture 20, Gaussian MAC capacity region (Section 14.3)",
+    "reason": "Symmetric point splits sum capacity: each rate (1/4)log2(7). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(7)/(4*log(2)), digits: 16)",
+    "approx": 0.701838730514401,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_binary_adder_mac_sum",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/c16904aa3e70007b0d643d17856ecaa1_MIT6_441S10_lec20.pdf",
+    "reference": "MIT 6.441 Lecture 20, deterministic binary adder MAC",
+    "reason": "Y=X1+X2, fair inputs: H(Y) for probs (1/4,1/2,1/4) is 3/2, the sum capacity. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-(1/4*log(1/4)+1/2*log(1/2)+1/4*log(1/4))/log(2), digits: 16)",
+    "approx": 1.5,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_gaussian_bc_strong_rate",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/25a6f68fbf02116707e29afc40a07abe_MIT6_441S10_lec21.pdf",
+    "reference": "MIT 6.441 Lecture 21, degraded Gaussian broadcast channel (Section 14.6)",
+    "reason": "P=15,N1=1,alpha=1/2 to strong user: R1=(1/2)log2(1+alpha P/N1)=(1/2)log2(17/2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(17/2)/(2*log(2)), digits: 16)",
+    "approx": 1.54373142062517,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_gaussian_bc_weak_rate",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/25a6f68fbf02116707e29afc40a07abe_MIT6_441S10_lec21.pdf",
+    "reference": "MIT 6.441 Lecture 21, degraded Gaussian broadcast channel (Section 14.6)",
+    "reason": "P=15,N2=4,alpha=1/2: R2=(1/2)log2(1+(1-alpha)P/(alpha P+N2))=(1/2)log2(1+15/23). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(1+15/23)/(2*log(2)), digits: 16)",
+    "approx": 0.362182778693286,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_gaussian_bc_weak_only",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/25a6f68fbf02116707e29afc40a07abe_MIT6_441S10_lec21.pdf",
+    "reference": "MIT 6.441 Lecture 21, degraded Gaussian broadcast channel (Section 14.6)",
+    "reason": "All power to weak user alpha=0,P=15,N2=4: R2=(1/2)log2(1+15/4) is not integer; instead P=12 gives (1/2)log2(4)=1.",
+    "expr": "simplify(log(1+12/4)/(2*log(2)))",
+    "exact": "1"
+  },
+  {
+    "id": "ginfo_net_bec_bc_weak_rate",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/25a6f68fbf02116707e29afc40a07abe_MIT6_441S10_lec21.pdf",
+    "reference": "MIT 6.441 Lecture 21, degraded broadcast channel",
+    "reason": "Degraded BECs eps1=1/10,eps2=2/5, superposition alpha=1/2: R2=(1-eps2)(1-alpha)=3/10. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((1-2/5)*(1-1/2), digits: 16)",
+    "approx": 0.3,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_bec_bc_strong_rate",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/25a6f68fbf02116707e29afc40a07abe_MIT6_441S10_lec21.pdf",
+    "reference": "MIT 6.441 Lecture 21, degraded broadcast channel",
+    "reason": "Degraded BECs eps1=1/10, alpha=1/2: R1=(1-eps1)alpha=9/20. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((1-1/10)*(1/2), digits: 16)",
+    "approx": 0.45,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_slepian_wolf_conditional",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Lecture Notes Ch. 1 / network Slepian-Wolf region R1>=H(X|Y), R1+R2>=H(X,Y)",
+    "reason": "Joint (3/8,1/8,1/8,3/8): X given Y is Bern(1/4), so H(X|Y)=h(1/4). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((-((1/4)*log(1/4)+(1-(1/4))*log(1-(1/4)))/log(2)), digits: 16)",
+    "approx": 0.811278124459133,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_slepian_wolf_joint",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Lecture Notes Ch. 1 / network Slepian-Wolf region R1>=H(X|Y), R1+R2>=H(X,Y)",
+    "reason": "Joint (3/8,1/8,1/8,3/8): H(X,Y)=1+h(1/4) by chain rule H(Y)+H(X|Y). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1+(-((1/4)*log(1/4)+(1-(1/4))*log(1-(1/4)))/log(2)), digits: 16)",
+    "approx": 1.811278124459133,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_slepian_wolf_corner_sum_check",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Lecture Notes Ch. 1 / network Slepian-Wolf region R1>=H(X|Y), R1+R2>=H(X,Y)",
+    "reason": "Corner (H(X|Y),H(Y)) sum equals joint entropy: h(1/4)+1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((-((1/4)*log(1/4)+(1-(1/4))*log(1-(1/4)))/log(2))+1, digits: 16)",
+    "approx": 1.811278124459133,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_wyner_ziv_bernoulli",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25, lossy source coding with side information",
+    "reason": "Bernoulli(1/2) source, side info through BSC(1/10), D=0: Wyner-Ziv rate h(1/10) (conditional entropy). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((-((1/10)*log(1/10)+(1-(1/10))*log(1-(1/10)))/log(2)), digits: 16)",
+    "approx": 0.468995593589281,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_relay_df_bound",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/c16904aa3e70007b0d643d17856ecaa1_MIT6_441S10_lec20.pdf",
+    "reference": "MIT 6.441 Lecture 20, network information theory / decode-forward",
+    "reason": "DF rate min{(1/2)log2(1+3),(1/2)log2(1+8)}=1; evaluated as the smaller term. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(4)/(2*log(2)), digits: 16)",
+    "approx": 1.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_interference_tin_rate",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/c16904aa3e70007b0d643d17856ecaa1_MIT6_441S10_lec20.pdf",
+    "reference": "MIT 6.441 Lecture 20, network information theory / treating interference as noise",
+    "reason": "SINR=P/(1+I)=3/(1+1)=3/2: TIN rate (1/2)log2(5/2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(5/2)/(2*log(2)), digits: 16)",
+    "approx": 0.660964047443681,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_mac_common_message_sum",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/c16904aa3e70007b0d643d17856ecaa1_MIT6_441S10_lec20.pdf",
+    "reference": "MIT 6.441 Lecture 20, Gaussian MAC capacity region (Section 14.3)",
+    "reason": "Gaussian MAC P1=P2=8,N=1 sum capacity (1/2)log2(17). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(17)/(2*log(2)), digits: 16)",
+    "approx": 2.04373142062517,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_net_bc_sum_alpha_half",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/25a6f68fbf02116707e29afc40a07abe_MIT6_441S10_lec21.pdf",
+    "reference": "MIT 6.441 Lecture 21, degraded Gaussian broadcast channel (Section 14.6)",
+    "reason": "BC rates above sum: (1/2)log2(17/2)+(1/2)log2(38/23). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((log(17/2)+log(38/23))/(2*log(2)), digits: 16)",
+    "approx": 1.905914199318456,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_typ_self_information_quarter",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, AEP and typical set",
+    "reason": "Sequence length 100 with 25 ones from Bern(1/4): per-symbol self-information equals h(1/4). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-(25*log(1/4)+75*log(3/4))/(100*log(2)), digits: 16)",
+    "approx": 0.811278124459133,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_typ_sequence_probability_exponent",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, AEP and typical set",
+    "reason": "Typical Bern(1/4) sequence n=100: -log2 p(x^n)=100 h(1/4). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-100*((-((1/4)*log(1/4)+(1-(1/4))*log(1-(1/4)))/log(2)))*(-1), digits: 16)",
+    "approx": 81.12781244591328,
+    "atol": 1e-12
+  },
+  {
+    "id": "ginfo_typ_size_upper_bound",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, AEP and typical set",
+    "reason": "|A_eps|<=2^(n(H+eps)); H=1/2,n=100,eps=1/10 gives exponent 60, value 2^60.",
+    "expr": "2^(100*(1/2+1/10))",
+    "exact": "1152921504606846976"
+  },
+  {
+    "id": "ginfo_typ_probability_lower_bound_value",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, AEP and typical set",
+    "reason": "Each typical sequence p>=2^(-n(H+eps)); H=1/2,n=10,eps=1/10: 2^(-6)=1/64. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(2^(-6), digits: 16)",
+    "approx": 0.015625,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_typ_probability_upper_bound_value",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, AEP and typical set",
+    "reason": "Each typical sequence p<=2^(-n(H-eps)); H=1/2,n=10,eps=1/10: 2^(-4)=1/16. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(2^(-4), digits: 16)",
+    "approx": 0.0625,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_typ_varentropy_bernoulli_quarter",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, AEP and typical set",
+    "reason": "Varentropy of Bern(1/4): p(1-p)[log2((1-p)/p)]^2=(3/16)(log2 3)^2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((3/16)*(log(3)/log(2))^2, digits: 16)",
+    "approx": 0.471019899129799,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_typ_chebyshev_bound",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, AEP and typical set",
+    "reason": "Chebyshev for self-information mean: Var/(n eps^2) with varentropy (3/16)(log2 3)^2,n=100,eps=1/10. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(((3/16)*(log(3)/log(2))^2)/(100*(1/10)^2), digits: 16)",
+    "approx": 0.471019899129799,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_typ_joint_typical_exponent",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, AEP and typical set",
+    "reason": "Jointly typical pairs count exponent n I(X;Y); I=1-h(1/4),n=100: exponent 100(1-h(1/4)). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(100*(1-(-((1/4)*log(1/4)+(1-(1/4))*log(1-(1/4)))/log(2))), digits: 16)",
+    "approx": 18.872187554086718,
+    "atol": 1e-12
+  },
+  {
+    "id": "ginfo_typ_packing_lemma_count",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, AEP and typical set",
+    "reason": "Packing: about 2^(n I) codewords, I=1/2,n=20 gives 2^10=1024. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(2^(20*(1/2)), digits: 16)",
+    "approx": 1024.0,
+    "atol": 1e-12
+  },
+  {
+    "id": "ginfo_typ_covering_lemma_count",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, AEP and typical set",
+    "reason": "Covering needs about 2^(n I) codewords; I=h(1/4),n=10 exponent 10 h(1/4), count 2^(10 h(1/4)). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(2^(10*((-((1/4)*log(1/4)+(1-(1/4))*log(1-(1/4)))/log(2)))), digits: 16)",
+    "approx": 276.8155628101422,
+    "atol": 1e-12
+  },
+  {
+    "id": "ginfo_typ_type_class_size_10_3",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, method of types / type classes",
+    "reason": "Type class with counts (7,3), n=10: multinomial 10!/(7!3!)=120.",
+    "expr": "3628800/(5040*6)",
+    "exact": "120"
+  },
+  {
+    "id": "ginfo_typ_type_class_probability",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, method of types",
+    "reason": "P(type (7,3)) under Bern(1/4): 120*(1/4)^3*(3/4)^7. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(120*(1/4)^3*(3/4)^7, digits: 16)",
+    "approx": 0.250282287597656,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_typ_number_types_binary_10",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, method of types",
+    "reason": "Number of binary types at n=10 is n+1=11.",
+    "expr": "10+1",
+    "exact": "11"
+  },
+  {
+    "id": "ginfo_typ_chernoff_information",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, Chernoff information",
+    "reason": "Chernoff info Bern(1/4) vs Bern(3/4) at lambda=1/2: -log2(2 sqrt(3)/4). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-log(2*sqrt(3)/4)/log(2), digits: 16)",
+    "approx": 0.207518749639422,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_typ_error_exponent_bsc",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, random coding error exponent",
+    "reason": "Gallager E0(1)=1-log2(1+sqrt(4p(1-p))) for BSC p=1/10 (bits). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1-log(1+sqrt(4*(1/10)*(9/10)))/log(2), digits: 16)",
+    "approx": 0.321928094887362,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_typ_fano_bound",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Lecture Notes Ch. 1, Fano inequality",
+    "reason": "Fano: H(X|Y)<=h(Pe)+Pe log2(|X|-1); Pe=1/10,|X|=4 gives h(1/10)+(1/10)log2(3). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((-((1/10)*log(1/10)+(1-(1/10))*log(1-(1/10)))/log(2))+(1/10)*log(3)/log(2), digits: 16)",
+    "approx": 0.627491843661397,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_typ_data_processing_gap",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Lecture Notes Ch. 1, data processing inequality",
+    "reason": "X-Y-Z with BSC(1/10) then BSC(1/10): I(X;Z)=1-h(0.18), gap to I(X;Y)=1-h(1/10) is h(0.18)-h(1/10). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((-((18/100)*log(18/100)+(1-(18/100))*log(1-(18/100)))/log(2))-(-((1/10)*log(1/10)+(1-(1/10))*log(1-(1/10)))/log(2)), digits: 16)",
+    "approx": 0.211081452138999,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_typ_mrs_gerber_output_entropy",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf",
+    "reference": "MIT 6.441 Lecture Notes Ch. 1, Mrs. Gerber lemma",
+    "reason": "Mrs. Gerber: X Bern(1/4) through BSC(1/10) gives output Bern(1/4*9/10+3/4*1/10)=Bern(3/10), entropy h(3/10). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((-((3/10)*log(3/10)+(1-(3/10))*log(1-(3/10)))/log(2)), digits: 16)",
+    "approx": 0.881290899230693,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo_typ_conditional_typical_count",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, AEP and typical set",
+    "reason": "Conditional typical set size exponent n H(X|Y); H(X|Y)=h(1/4),n=100. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(100*(-((1/4)*log(1/4)+(1-(1/4))*log(1-(1/4)))/log(2)), digits: 16)",
+    "approx": 81.12781244591328,
+    "atol": 1e-12
+  },
+  {
+    "id": "ginfo_typ_aep_compression_rate",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, AEP and typical set",
+    "reason": "AEP compression: n(H+eps)+1 bits, H=h(1/4),n=100,eps=1/100 gives 100 h(1/4)+2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(100*((-((1/4)*log(1/4)+(1-(1/4))*log(1-(1/4)))/log(2)))+2, digits: 16)",
+    "approx": 83.12781244591328,
+    "atol": 1e-12
+  },
+  {
+    "id": "ginfo_typ_strong_typical_frequency_deviation",
+    "source": "https://web.mit.edu/6.441/spring05/lectures/6441Lecture3.pdf",
+    "reference": "MIT 6.441 Lecture 3, AEP and typical set",
+    "reason": "Strong typicality: count 27 ones in n=100 vs expected 25, frequency deviation 27/100-1/4=1/50. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(27/100-1/4, digits: 16)",
+    "approx": 0.02,
+    "atol": 1e-14
+  }
+]

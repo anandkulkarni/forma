@@ -1,0 +1,480 @@
+[
+  {
+    "id": "mlt4_hedge_regret_bound_n32_t5000",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 15 (Prediction with Expert Advice)",
+    "reason": "Hedge with losses in [0,1] has regret at most log(N)/eta+eta*T/8; optimizing eta gives sqrt(T*log(N)/2) for N=32,T=5000..; tolerance covers rounding. Allow four floating-point spacings at this magnitude.",
+    "expr": "numeric(sqrt(5000*log(32)/2), digits: 16)",
+    "approx": 93.08243527647585,
+    "atol": 5.7e-14
+  },
+  {
+    "id": "mlt4_hedge_optimal_eta_n32_t5000",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 15 (Prediction with Expert Advice)",
+    "reason": "Minimizing log(N)/eta+eta*T/8 over eta gives eta=sqrt(8*log(N)/T) for N=32,T=5000. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(sqrt(8*log(32)/5000), digits: 16)",
+    "approx": 0.074465948221181,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt4_multiplicative_weights_probability",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 15 (Prediction with Expert Advice)",
+    "reason": "Weights (2,1,1), losses (0,1,1), eta=log(2): updated weights are (2,1/2,1/2), so the first expert has probability 2/3.",
+    "expr": "2/(2+1/2+1/2)",
+    "exact": "2/3"
+  },
+  {
+    "id": "mlt4_multiplicative_weights_normalizer",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 15 (Prediction with Expert Advice)",
+    "reason": "The same update has unnormalized total weight 2+1/2+1/2=3.",
+    "expr": "2+1/2+1/2",
+    "exact": "3"
+  },
+  {
+    "id": "mlt4_ogd_regret_bound_d3_g2",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lectures 11-14 (gradient, projected and stochastic gradient descent)",
+    "reason": "Online gradient descent with diameter D=3, gradient bound G=2, T=10000 and eta=D/(G*sqrt(T)) has regret bound D*G*sqrt(T)=600.",
+    "expr": "3*2*100",
+    "exact": "600"
+  },
+  {
+    "id": "mlt4_ogd_step_size_d3_g2",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lectures 11-14 (gradient, projected and stochastic gradient descent)",
+    "reason": "The tuned online-gradient step is D/(G*sqrt(T))=3/(2*100)=3/200.",
+    "expr": "3/(2*100)",
+    "exact": "3/200"
+  },
+  {
+    "id": "mlt4_perceptron_mistake_bound_r5",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 2 (Binary Classification)",
+    "reason": "The perceptron mistake bound is (R/gamma)^2; R=5 and margin gamma=1/2 give 100.",
+    "expr": "(5/(1/2))^2",
+    "exact": "100"
+  },
+  {
+    "id": "mlt4_perceptron_update_norm_sq",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 2 (Binary Classification)",
+    "reason": "w=(1,2), x=(3,-1), label -1 is a mistake since the score is 1; the update w-x=(-2,3) has squared norm 13.",
+    "expr": "(-2)^2+3^2",
+    "exact": "13"
+  },
+  {
+    "id": "mlt4_adaboost_alpha_eps_fifth",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 9 (Boosting)",
+    "reason": "AdaBoost sets alpha=(1/2)*log((1-eps)/eps); eps=1/5 gives (1/2)*log(4)=log(2). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric((1/2)*log((1-1/5)/(1/5)), digits: 16)",
+    "approx": 0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt4_adaboost_normalizer_eps_fifth",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 9 (Boosting)",
+    "reason": "The AdaBoost normalization factor is 2*sqrt(eps*(1-eps)); eps=1/5 gives 2*sqrt(4/25)=4/5.",
+    "expr": "2*sqrt((1/5)*(4/5))",
+    "exact": "4/5"
+  },
+  {
+    "id": "mlt4_adaboost_training_error_bound",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 9 (Boosting)",
+    "reason": "With edge gamma=1/10 each round, training error is at most exp(-2*T*gamma^2); T=200 gives exp(-4). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(exp(-2*200*(1/10)^2), digits: 16)",
+    "approx": 0.018315638888734,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt4_adaboost_rounds_for_error",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 9 (Boosting)",
+    "reason": "Solving exp(-2*T*(1/10)^2)=1/100 gives T=log(100)/(2*(1/10)^2), about 230.26 rounds..; tolerance covers rounding. Allow four floating-point spacings at this magnitude.",
+    "expr": "numeric(log(100)/(2*(1/10)^2), digits: 16)",
+    "approx": 230.25850929940458,
+    "atol": 1.1e-13
+  },
+  {
+    "id": "mlt4_weak_learner_edge_eps_two_fifths",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 9 (Boosting)",
+    "reason": "A weak learner with weighted error 2/5 has edge gamma=1/2-2/5=1/10.",
+    "expr": "1/2-2/5",
+    "exact": "1/10"
+  },
+  {
+    "id": "mlt4_ucb_bonus_t1000_n25",
+    "source": "https://web.stanford.edu/class/cs234/CS234Spr2024/slides/lecture11post.pdf",
+    "reference": "Stanford CS234 Reinforcement Learning, Lecture 11 (Fast Reinforcement Learning: Bandits), UCB1 slides",
+    "reason": "UCB1 adds sqrt(2*log(t)/N(a)); t=1000 and N(a)=25 give the bonus. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(sqrt(2*log(1000)/25), digits: 16)",
+    "approx": 0.743384437769968,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt4_ucb_index_mean_three_fifths",
+    "source": "https://web.stanford.edu/class/cs234/CS234Spr2024/slides/lecture11post.pdf",
+    "reference": "Stanford CS234 Reinforcement Learning, Lecture 11 (Fast Reinforcement Learning: Bandits), UCB1 slides",
+    "reason": "An empirical mean of 3/5 plus the UCB1 bonus sqrt(2*log(1000)/25) gives the index. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(3/5+sqrt(2*log(1000)/25), digits: 16)",
+    "approx": 1.343384437769968,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt4_ucb_regret_coefficient_gaps",
+    "source": "https://web.stanford.edu/class/cs234/CS234Spr2024/slides/lecture11post.pdf",
+    "reference": "Stanford CS234 Reinforcement Learning, Lecture 11 (Fast Reinforcement Learning: Bandits), UCB1 slides",
+    "reason": "The UCB1 regret bound has leading term 8*log(t)*sum(1/Delta_a); gaps 1/10 and 1/5 give coefficient 8*(10+5)=120.",
+    "expr": "8*(10+5)",
+    "exact": "120"
+  },
+  {
+    "id": "mlt4_ucb_regret_leading_term_t10000",
+    "source": "https://web.stanford.edu/class/cs234/CS234Spr2024/slides/lecture11post.pdf",
+    "reference": "Stanford CS234 Reinforcement Learning, Lecture 11 (Fast Reinforcement Learning: Bandits), UCB1 slides",
+    "reason": "With leading coefficient 120, the leading regret term at t=10000 is 120*log(10000). Rounded to 15 decimals; tolerance 1e-12 covers rounding at this magnitude.",
+    "expr": "numeric(120*log(10000), digits: 16)",
+    "approx": 1105.2408446371421,
+    "atol": 1e-12
+  },
+  {
+    "id": "mlt4_epsilon_greedy_expected_regret",
+    "source": "https://web.stanford.edu/class/cs234/CS234Spr2024/slides/lecture11post.pdf",
+    "reference": "Stanford CS234 Reinforcement Learning, Lecture 11 (Fast Reinforcement Learning: Bandits), UCB1 slides",
+    "reason": "Epsilon=1/10 exploration over four arms with gaps 0,1/10,1/5,3/10 has mean gap 3/20, so expected per-step regret is (1/10)*(3/20)=3/200.",
+    "expr": "(1/10)*(3/20)",
+    "exact": "3/200"
+  },
+  {
+    "id": "mlt4_epsilon_greedy_optimal_probability",
+    "source": "https://web.stanford.edu/class/cs234/CS234Spr2024/slides/lecture11post.pdf",
+    "reference": "Stanford CS234 Reinforcement Learning, Lecture 11 (Fast Reinforcement Learning: Bandits), UCB1 slides",
+    "reason": "With epsilon=1/5 and K=5 arms, the optimal arm is chosen with probability (1-epsilon)+epsilon/K=4/5+1/25=21/25.",
+    "expr": "4/5+1/25",
+    "exact": "21/25"
+  },
+  {
+    "id": "mlt4_thompson_beta_posterior_mean",
+    "source": "https://web.stanford.edu/class/cs234/CS234Spr2024/slides/lecture11post.pdf",
+    "reference": "Stanford CS234 Reinforcement Learning, Lecture 11 (Fast Reinforcement Learning: Bandits), UCB1 slides",
+    "reason": "A Beta(2,3) prior with 7 successes and 3 failures gives Beta(9,6), whose mean is 9/15=3/5.",
+    "expr": "9/(9+6)",
+    "exact": "3/5"
+  },
+  {
+    "id": "mlt4_thompson_beta_posterior_variance",
+    "source": "https://web.stanford.edu/class/cs234/CS234Spr2024/slides/lecture11post.pdf",
+    "reference": "Stanford CS234 Reinforcement Learning, Lecture 11 (Fast Reinforcement Learning: Bandits), UCB1 slides",
+    "reason": "Beta(9,6) variance is 9*6/((9+6)^2*(9+6+1))=54/3600=3/200.",
+    "expr": "9*6/((9+6)^2*(9+6+1))",
+    "exact": "3/200"
+  },
+  {
+    "id": "mlt4_exp3_selection_probability",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 20 (Adversarial Bandits)",
+    "reason": "EXP3 mixes uniform exploration gamma/K with (1-gamma)*p; gamma=1/10,K=5,p=1/2 gives 1/50+9/20=47/100.",
+    "expr": "1/50+9/20",
+    "exact": "47/100"
+  },
+  {
+    "id": "mlt4_exp3_importance_weighted_estimate",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 20 (Adversarial Bandits)",
+    "reason": "The EXP3 importance-weighted loss estimate divides observed loss 4/5 by selection probability 2/5, giving 2.",
+    "expr": "(4/5)/(2/5)",
+    "exact": "2"
+  },
+  {
+    "id": "mlt4_gmm_responsibility_two_components",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lectures 16-17 (Mixture of Gaussians and EM)",
+    "reason": "Responsibility is pi1*f1/(pi1*f1+pi2*f2) with pi=(3/10,7/10) and densities (2,1): (3/5)/(3/5+7/10)=6/13.",
+    "expr": "(3/5)/((3/5)+(7/10))",
+    "exact": "6/13"
+  },
+  {
+    "id": "mlt4_em_mean_update_weighted",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lectures 16-17 (Mixture of Gaussians and EM)",
+    "reason": "Responsibilities (1/2,1) at points (2,4) give weighted mean (1+4)/(3/2)=10/3.",
+    "expr": "(1+4)/(3/2)",
+    "exact": "10/3"
+  },
+  {
+    "id": "mlt4_em_variance_update_weighted",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lectures 16-17 (Mixture of Gaussians and EM)",
+    "reason": "Points -1 and 3 with unit responsibilities and mean 1 have squared deviations 4 and 4, so the M-step variance is 4.",
+    "expr": "(4+4)/2",
+    "exact": "4"
+  },
+  {
+    "id": "mlt4_elbo_kl_gap",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lecture 20 (Variational Inference and VAE)",
+    "reason": "Log evidence minus ELBO equals the posterior KL gap; -2-(-5/2)=1/2 nat.",
+    "expr": "-2-(-5/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "mlt4_elbo_reconstruction_minus_kl",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lecture 20 (Variational Inference and VAE)",
+    "reason": "ELBO is expected log-likelihood minus KL; -3-1/2=-7/2.",
+    "expr": "-3-1/2",
+    "exact": "-7/2"
+  },
+  {
+    "id": "mlt4_vae_reparameterization_value",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lecture 20 (Variational Inference and VAE)",
+    "reason": "The reparameterization z=mu+sigma*eps with mu=1,sigma=2,eps=-1/2 gives z=0.",
+    "expr": "1+2*(-1/2)",
+    "exact": "0"
+  },
+  {
+    "id": "mlt4_vae_kl_gaussian_sigma_half",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lecture 20 (Variational Inference and VAE)",
+    "reason": "KL(N(0,sigma^2)||N(0,1))=(1/2)*(sigma^2-1-log(sigma^2)); sigma=1/2 gives the value. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric((1/2)*((1/2)^2-1-log((1/2)^2)), digits: 16)",
+    "approx": 0.318147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt4_bayesian_regression_posterior_variance",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lecture 12 (Regularization and Bayesian Interpretation)",
+    "reason": "Posterior precision is prior precision plus X^T X/sigma^2: 2+18/9=4, so posterior variance is 1/4.",
+    "expr": "1/(2+18/9)",
+    "exact": "1/4"
+  },
+  {
+    "id": "mlt4_bayesian_regression_predictive_variance",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lecture 12 (Regularization and Bayesian Interpretation)",
+    "reason": "Predictive variance is noise variance plus x^2 times posterior variance: 9+4*(1/4)=10.",
+    "expr": "9+4*(1/4)",
+    "exact": "10"
+  },
+  {
+    "id": "mlt4_aic_value_k5",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lecture 12 (Regularization and Bayesian Interpretation)",
+    "reason": "AIC=2k-2*loglik; k=5 and loglik=-20 give 10+40=50.",
+    "expr": "2*5-2*(-20)",
+    "exact": "50"
+  },
+  {
+    "id": "mlt4_bic_penalty_k5_n100",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lecture 12 (Regularization and Bayesian Interpretation)",
+    "reason": "The BIC penalty term is k*log(n); k=5,n=100 gives 5*log(100). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(5*log(100), digits: 16)",
+    "approx": 23.02585092994046,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt4_factor_analysis_covariance_entry",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lectures 17-18 (Factor Analysis, PCA, ICA)",
+    "reason": "Factor analysis covariance is W*W^T+Psi; a loading of 3 and noise variance 5 give diagonal entry 9+5=14.",
+    "expr": "3^2+5",
+    "exact": "14"
+  },
+  {
+    "id": "mlt4_factor_analysis_posterior_mean",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lectures 17-18 (Factor Analysis, PCA, ICA)",
+    "reason": "For scalar loading W=2, noise variance 4 and x=6, posterior variance is 1/(1+W^2/Psi)=1/2 and posterior mean is (1/2)*W*x/Psi=3/2.",
+    "expr": "(1/2)*2*6/4",
+    "exact": "3/2"
+  },
+  {
+    "id": "mlt4_pca_variance_explained_top_two",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lectures 17-18 (Factor Analysis, PCA, ICA)",
+    "reason": "Eigenvalues 9,4,1: the top two explain (9+4)/(9+4+1)=13/14 of variance.",
+    "expr": "(9+4)/(9+4+1)",
+    "exact": "13/14"
+  },
+  {
+    "id": "mlt4_pca_reconstruction_error_discarded",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lectures 17-18 (Factor Analysis, PCA, ICA)",
+    "reason": "Keeping eigenvalues 9 and 4 of total 14 leaves reconstruction error equal to the discarded eigenvalue 1.",
+    "expr": "14-(9+4)",
+    "exact": "1"
+  },
+  {
+    "id": "mlt4_ica_excess_kurtosis",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lectures 17-18 (Factor Analysis, PCA, ICA)",
+    "reason": "Excess kurtosis is E[x^4]-3*(E[x^2])^2; moments 10 and 2 give 10-12=-2.",
+    "expr": "10-3*2^2",
+    "exact": "-2"
+  },
+  {
+    "id": "mlt4_kmeans_objective_three_points",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lecture 16 (K-means clustering)",
+    "reason": "Points 0,2,4 with centroid 2 have squared distances 4,0,4, so the k-means objective is 8.",
+    "expr": "4+0+4",
+    "exact": "8"
+  },
+  {
+    "id": "mlt4_gda_posterior_log_odds_one",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lectures 6-7 (Exponential Family, GLM, GDA, Naive Bayes)",
+    "reason": "Equal priors, unit variance, means 0 and 2, x=3/2 give log odds 1, so the posterior is 1/(1+exp(-1)). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(1/(1+exp(-1)), digits: 16)",
+    "approx": 0.731058578630005,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt4_naive_bayes_laplace_smoothing",
+    "source": "https://cs229.stanford.edu/summer2023/syllabus.html",
+    "reference": "Stanford CS229 Machine Learning, Lectures 6-7 (Exponential Family, GLM, GDA, Naive Bayes)",
+    "reason": "Laplace smoothing gives (count+1)/(total+vocab)=(3+1)/(20+10)=2/15.",
+    "expr": "(3+1)/(20+10)",
+    "exact": "2/15"
+  },
+  {
+    "id": "mlt4_barron_squared_error_scale",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lectures 1-2 (Barron's Theorem and Depth Separations)",
+    "reason": "Barron's bound gives squared L2 error at most (2*C)^2/m; C=3,m=36 gives 36/36=1.",
+    "expr": "(2*3)^2/36",
+    "exact": "1"
+  },
+  {
+    "id": "mlt4_barron_units_needed",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lectures 1-2 (Barron's Theorem and Depth Separations)",
+    "reason": "To reach squared error (1/2)^2 with C=3, Barron's bound needs m at least (2*3)^2/(1/2)^2=144 units.",
+    "expr": "(2*3)^2/(1/2)^2",
+    "exact": "144"
+  },
+  {
+    "id": "mlt4_shallow_relu_linear_regions",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lectures 1-2 (Barron's Theorem and Depth Separations)",
+    "reason": "A one-hidden-layer ReLU network with 20 units on a line has at most 20+1=21 linear regions.",
+    "expr": "20+1",
+    "exact": "21"
+  },
+  {
+    "id": "mlt4_ntk_recursion_step",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lecture 3 (Neural Tangent Kernels and Least Squares)",
+    "reason": "The NTK recursion Theta_next=Theta*dotSigma+Sigma with Theta=2,dotSigma=1/2,Sigma=3 gives 1+3=4.",
+    "expr": "2*(1/2)+3",
+    "exact": "4"
+  },
+  {
+    "id": "mlt4_ntk_gradient_flow_decay",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lecture 3 (Neural Tangent Kernels and Least Squares)",
+    "reason": "In the NTK regime a residual mode with eigenvalue 2 decays as exp(-2*t); at t=3 this is exp(-6). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(exp(-2*3), digits: 16)",
+    "approx": 0.002478752176666,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt4_ntk_kernel_ridge_alpha",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lecture 3 (Neural Tangent Kernels and Least Squares)",
+    "reason": "Scalar kernel ridge alpha=y/(K+lambda)=10/(4+1)=2.",
+    "expr": "10/(4+1)",
+    "exact": "2"
+  },
+  {
+    "id": "mlt4_mlp_parameter_count",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lecture 3 (Neural Tangent Kernels and Least Squares)",
+    "reason": "An MLP with input 10, hidden width 20 and one output has 10*20+20+20+1=241 parameters.",
+    "expr": "10*20+20+20+1",
+    "exact": "241"
+  },
+  {
+    "id": "mlt4_network_lipschitz_product",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lecture 4 (Implicit Regularization and Mirror Descent)",
+    "reason": "Layer Lipschitz constants 2,3,1/2 compose to an overall Lipschitz bound 2*3*(1/2)=3.",
+    "expr": "2*3*(1/2)",
+    "exact": "3"
+  },
+  {
+    "id": "mlt4_interpolation_threshold_ratio",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lecture 7 (Double Descent and Proper vs. Improper Learning)",
+    "reason": "With p=200 parameters and n=100 samples, the overparameterization ratio p/n is 2.",
+    "expr": "200/100",
+    "exact": "2"
+  },
+  {
+    "id": "mlt4_ridgeless_variance_underparameterized",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lecture 7 (Double Descent and Proper vs. Improper Learning)",
+    "reason": "For isotropic ridgeless regression with p<n-1, variance is sigma^2*p/(n-p-1); sigma^2=2,p=20,n=41 gives 40/20=2.",
+    "expr": "2*20/(41-20-1)",
+    "exact": "2"
+  },
+  {
+    "id": "mlt4_dp_gaussian_mechanism_sigma",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lecture 6 (Stability, Regularization and Privacy)",
+    "reason": "The Gaussian mechanism uses sigma=sqrt(2*log(1.25/delta))*sensitivity/epsilon; delta=1/100,sensitivity=1,epsilon=1/2 give the value. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(sqrt(2*log(125))*1/(1/2), digits: 16)",
+    "approx": 6.215022920184479,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt4_gan_optimal_discriminator",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lecture 12 (GANs, Equilibria and Compressed Sensing)",
+    "reason": "The optimal discriminator is p_data/(p_data+p_g); densities 3/5 and 3/10 give (3/5)/(9/10)=2/3.",
+    "expr": "(3/5)/((3/5)+(3/10))",
+    "exact": "2/3"
+  },
+  {
+    "id": "mlt4_compressed_sensing_measurement_scale",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lecture 12 (GANs, Equilibria and Compressed Sensing)",
+    "reason": "Compressed sensing needs on the order of s*log(d/s) measurements; s=5,d=100 gives the scale 5*log(20). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(5*log(100/5), digits: 16)",
+    "approx": 14.978661367769954,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt4_matrix_completion_degrees_of_freedom",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lecture 12 (GANs, Equilibria and Compressed Sensing)",
+    "reason": "A rank-r m-by-n matrix has r*(m+n-r) degrees of freedom; r=2,m=10,n=12 gives 2*20=40.",
+    "expr": "2*(10+12-2)",
+    "exact": "40"
+  },
+  {
+    "id": "mlt4_adversarial_robustness_radius",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lecture 11 (Adversarial Examples and Data Poisoning)",
+    "reason": "A margin of 3/5 with Lipschitz constant 3 certifies robustness radius (3/5)/3=1/5.",
+    "expr": "(3/5)/3",
+    "exact": "1/5"
+  },
+  {
+    "id": "mlt4_training_compute_six_nd_scaled",
+    "source": "https://people.csail.mit.edu/moitra/408c.html",
+    "reference": "MIT 18.408 Theoretical Foundations for Deep Learning, Lecture 5 (Generalization Bounds and PAC Learnability)",
+    "reason": "Training compute is about 6*N*D; with N=2 and D=40 in scaled units this is 480.",
+    "expr": "6*2*40",
+    "exact": "480"
+  }
+]

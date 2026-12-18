@@ -1,0 +1,185 @@
+[
+  {
+    "id": "opalg_cstar_identity_norm_sq",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 16",
+    "reason": "For A=E12 scaled by 2, A*A=4E22; the C* identity gives ||A||^2=4, read from the (2,2) entry.",
+    "setup": "A := [[0,2],[0,0]]",
+    "expr": "(adjoint(A)*A)[2,2]",
+    "exact": "4"
+  },
+  {
+    "id": "opalg_cstar_selfadjoint_norm_sq",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 17-18",
+    "reason": "diag(3,-5) is self-adjoint with spectrum {3,-5}; norm squared is 25, the largest diagonal entry of A*A.",
+    "setup": "A := [[3,0],[0,-5]]",
+    "expr": "(A*A)[2,2]",
+    "exact": "25"
+  },
+  {
+    "id": "opalg_cstar_spectral_polynomial",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 17",
+    "reason": "A=diag(2,3) satisfies its spectral polynomial (A-2I)(A-3I)=0; the (1,1) entry is 0.",
+    "setup": "A := [[2,0],[0,3]]; I := [[1,0],[0,1]]",
+    "expr": "((A-2*I)*(A-3*I))[1,1]",
+    "exact": "0"
+  },
+  {
+    "id": "opalg_cstar_functional_calculus",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 19",
+    "reason": "Continuous functional calculus: f(t)=t^2+1 applied to diag(2,-1) gives diag(5,2); first entry 5.",
+    "setup": "A := [[2,0],[0,-1]]; I := [[1,0],[0,1]]",
+    "expr": "(A*A+I)[1,1]",
+    "exact": "5"
+  },
+  {
+    "id": "opalg_cstar_projection_rank",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 20",
+    "reason": "p=diag(1,0) is a projection (p=p*=p^2) of rank equal to its trace, 1.",
+    "setup": "P := [[1,0],[0,0]]",
+    "expr": "P[1,1]+P[2,2]",
+    "exact": "1"
+  },
+  {
+    "id": "opalg_cstar_unitary_entry",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 16",
+    "reason": "U=diag(im,-1) is unitary, so U*U=I and the (1,1) entry is 1.",
+    "setup": "U := [[im,0],[0,-1]]",
+    "expr": "real((adjoint(U)*U)[1,1])",
+    "exact": "1"
+  },
+  {
+    "id": "opalg_cstar_partial_isometry",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 16",
+    "reason": "The matrix unit E12 is a partial isometry with initial projection E12*E12=E22; its (2,2) entry is 1.",
+    "setup": "E := [[0,1],[0,0]]",
+    "expr": "(adjoint(E)*E)[2,2]",
+    "exact": "1"
+  },
+  {
+    "id": "opalg_cstar_matrix_units_product",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 16",
+    "reason": "Matrix units multiply as E12 E23=E13 in M3; the (1,3) entry of the product is 1.",
+    "setup": "E := [[0,1,0],[0,0,0],[0,0,0]]; F := [[0,0,0],[0,0,1],[0,0,0]]",
+    "expr": "(E*F)[1,3]",
+    "exact": "1"
+  },
+  {
+    "id": "opalg_cstar_vector_state",
+    "source": "https://math.mit.edu/~rstan/transparencies/free.pdf",
+    "reference": "MIT free probability notes (Stanley): states on a C*-algebra",
+    "reason": "The vector state at e1 evaluates A=[[2,1],[1,3]] at its (1,1) entry, 2.",
+    "setup": "A := [[2,1],[1,3]]",
+    "expr": "A[1,1]",
+    "exact": "2"
+  },
+  {
+    "id": "opalg_cstar_normalized_trace",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 23",
+    "reason": "The normalized trace on M2 is (1/2)Tr; for diag entries 2 and 3 it equals 5/2.",
+    "setup": "A := [[2,1],[1,3]]",
+    "expr": "(A[1,1]+A[2,2])/2",
+    "exact": "5/2"
+  },
+  {
+    "id": "opalg_cstar_trace_property",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 23",
+    "reason": "Trace property: Tr(AB)-Tr(BA)=0 for A=[[1,2],[0,1]], B=[[0,1],[3,0]] (both traces are 6).",
+    "setup": "A := [[1,2],[0,1]]; B := [[0,1],[3,0]]",
+    "expr": "(A*B)[1,1]+(A*B)[2,2]-((B*A)[1,1]+(B*A)[2,2])",
+    "exact": "0"
+  },
+  {
+    "id": "opalg_cstar_uhf_stage_dim",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 16",
+    "reason": "The UHF algebra 2^infinity has stage M_{2^4}=M16 at level 4, of dimension 16^2=256.",
+    "expr": "(2^4)^2",
+    "exact": "256"
+  },
+  {
+    "id": "opalg_cstar_rotation_phase_modulus",
+    "source": "https://math.mit.edu/classes/18.238/lec090408.pdf",
+    "reference": "MIT 18.238 Lecture 22: C*-algebras from relations",
+    "reason": "In an irrational rotation algebra VU=exp(2 pi im theta)UV with theta=sqrt(2)-1; the commutation phase has modulus 1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(abs(exp(2*pi*im*(sqrt(2)-1))), digits: 16)",
+    "approx": 1.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg_cstar_group_algebra_s3_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/pages/syllabus/",
+    "reference": "MIT 18.706 Noncommutative Algebra, central simple algebras",
+    "reason": "C*[S3] decomposes as C+C+M2, dimensions 1^2+1^2+2^2=6=|S3|.",
+    "expr": "1^2+1^2+2^2",
+    "exact": "6"
+  },
+  {
+    "id": "opalg_vn_commutant_tensor_factor",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 16",
+    "reason": "The commutant of M2 tensor I3 inside M6 is I2 tensor M3, of dimension (6/2)^2=9.",
+    "expr": "(6/2)^2",
+    "exact": "9"
+  },
+  {
+    "id": "opalg_vn_jones_index_n4",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 16",
+    "reason": "Jones index discrete series 4cos^2(pi/n) at n=4 equals 4*(1/2)=2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(4*cos(pi/4)^2, digits: 16)",
+    "approx": 2.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg_vn_jones_index_n5",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 16",
+    "reason": "Jones index at n=5 is 4cos^2(pi/5)=(3+sqrt(5))/2, about 2.618033988749895. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(4*cos(pi/5)^2, digits: 16)",
+    "approx": 2.618033988749895,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg_vn_tensor_trace_scaling",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 23",
+    "reason": "In R tensor M3, a trace-1/2 projection tensored with a minimal projection has trace (1/2)(1/3)=1/6.",
+    "expr": "(1/2)*(1/3)",
+    "exact": "1/6"
+  },
+  {
+    "id": "opalg_vn_modular_ratio",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+    "reference": "MIT 18.102 Functional Analysis notes, Ch. 3 (B(H), spectrum, spectral theorem, trace ideals) Sec. 23",
+    "reason": "For weights (2/3,1/3) the modular operator has eigenvalue ratio (1/3)/(2/3)=1/2, the type III_{1/2} parameter.",
+    "expr": "(1/3)/(2/3)",
+    "exact": "1/2"
+  },
+  {
+    "id": "opalg_k0_rotation_trace_value",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/final-paper/",
+    "reference": "MIT 18.904 Seminar in Topology: K-theory and Bott periodicity (period 2)",
+    "reason": "The trace on K0 of the rotation algebra hits theta=sqrt(2)-1, about 0.414213562373095. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sqrt(2)-1, digits: 16)",
+    "approx": 0.414213562373095,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg_k_bott_periodicity_degree",
+    "source": "https://ocw.mit.edu/courses/18-904-seminar-in-topology-spring-2011/pages/final-paper/",
+    "reference": "MIT 18.904 Seminar in Topology: K-theory and Bott periodicity (period 2)",
+    "reason": "Bott periodicity has period 2: degree 8 reduces to 8-2*floor(8/2)=0, so K8(C)=K0(C).",
+    "expr": "8-2*floor(8/2)",
+    "exact": "0"
+  }
+]

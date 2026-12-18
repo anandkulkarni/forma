@@ -1,0 +1,572 @@
+[
+  {
+    "id": "ra31_seq_rational_limit_reciprocal",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 8",
+    "reason": "With x=1/n the sequence (5n+3)/(2n-1) becomes (5+3x)/(2-x), whose limit at 0 is 5/2.",
+    "setup": "symbol x: Real",
+    "expr": "limit((5+3*x)/(2-x), x, 0)",
+    "exact": "5/2"
+  },
+  {
+    "id": "ra31_seq_squeeze_sine_triple",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 8",
+    "reason": "Substituting u=3x in sin(u)/u gives limit 1.",
+    "setup": "symbol x: Real",
+    "expr": "limit(sin(3*x)/(3*x), x, 0)",
+    "exact": "1"
+  },
+  {
+    "id": "ra31_seq_cesaro_mean_first_twelve",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 7",
+    "reason": "The first twelve integers sum to 78, and 78/12=13/2.",
+    "expr": "sum(k in 1..12, k)/12",
+    "exact": "13/2"
+  },
+  {
+    "id": "ra31_seq_contraction_third_iterate",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 10",
+    "reason": "Iterating t/3+2 from 0 gives 2, then 8/3, then 26/9.",
+    "expr": "((0/3+2)/3+2)/3+2",
+    "exact": "26/9"
+  },
+  {
+    "id": "ra31_seq_cauchy_geometric_tail_fourths",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 10",
+    "reason": "The tail from the fifth power of 1/4 is (1/4)^5/(1-1/4)=1/768.",
+    "expr": "(1/4)^5/(1-1/4)",
+    "exact": "1/768"
+  },
+  {
+    "id": "ra31_seq_limsup_even_power_sign",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 9",
+    "reason": "The even subsequence of (-1)^n is constantly 1, so the limsup is 1; the twelfth term witnesses it.",
+    "expr": "(-1)^12",
+    "exact": "1"
+  },
+  {
+    "id": "ra31_seq_factorial_ratio_growth",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 12",
+    "reason": "The ratio of successive terms n!/3^n at n=8 versus n=7 is 8/3.",
+    "expr": "(40320/6561)/(5040/2187)",
+    "exact": "8/3"
+  },
+  {
+    "id": "ra31_seq_root_test_geometric_tenth_root",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 12",
+    "reason": "The tenth root of (3/5)^10 is 3/5.",
+    "expr": "simplify(((3/5)^10)^(1/10))",
+    "exact": "3/5"
+  },
+  {
+    "id": "ra31_seq_epsilon_n_choice_reciprocal",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 7",
+    "reason": "For epsilon=1/200, every n>200 works; at n=201, 1/201<1/200.",
+    "expr": "1/201 < 1/200",
+    "boolean": true
+  },
+  {
+    "id": "ra31_series_telescoping_twelve_terms",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 10",
+    "reason": "The telescoping sum through 12 is 1-1/13=12/13.",
+    "expr": "sum(k in 1..12, 1/(k*(k+1)))",
+    "exact": "12/13"
+  },
+  {
+    "id": "ra31_series_geometric_negative_ratio_partial",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 10",
+    "reason": "Summing (-3/7)^k for k=0..5 by the finite geometric formula.",
+    "expr": "sum(k in 0..5, (-3/7)^k)",
+    "exact": "11692/16807"
+  },
+  {
+    "id": "ra31_series_alternating_error_next_term",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 12",
+    "reason": "After twelve alternating harmonic terms the error is at most the next term 1/13.",
+    "expr": "1/13",
+    "exact": "1/13"
+  },
+  {
+    "id": "ra31_series_log_power_at_third",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 25",
+    "reason": "The log power series at 1/3 sums to -log(1-1/3)=-log(2/3). Rounded to 15 decimals; 1e-14 covers rounding.",
+    "expr": "numeric(-log(1-1/3), digits: 16)",
+    "approx": 0.405465108108164,
+    "atol": 1e-14
+  },
+  {
+    "id": "ra31_cont_ivt_sign_change_cubic",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 16",
+    "reason": "x^3-3x-1 is -1 at 0 and 1 at 2, so the sign product is negative and a root lies between.",
+    "expr": "(0^3-3*0-1)*(2^3-3*2-1) < 0",
+    "boolean": true
+  },
+  {
+    "id": "ra31_cont_evt_quadratic_maximum_value",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 16",
+    "reason": "-(x-3)^2+7 attains its maximum 7 at x=3.",
+    "setup": "symbol x: Real",
+    "expr": "subst(-(x-3)^2+7, x=3)",
+    "exact": "7"
+  },
+  {
+    "id": "ra31_cont_uniform_sqrt_delta_choice",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 17",
+    "reason": "For sqrt, delta=epsilon^2 works; with epsilon=1/6 this is 1/36.",
+    "expr": "(1/6)^2",
+    "exact": "1/36"
+  },
+  {
+    "id": "ra31_cont_lipschitz_cube_interval",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 17",
+    "reason": "On [0,2] the derivative 3x^2 is at most 12, and |8-1|<=12|2-1|.",
+    "expr": "abs(2^3-1^3) <= 12*abs(2-1)",
+    "boolean": true
+  },
+  {
+    "id": "ra31_cont_composition_sin_sqrt_square",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 15",
+    "reason": "sqrt(pi/2)^2=pi/2 and sin(pi/2)=1.",
+    "expr": "simplify(sin(sqrt(pi/2)^2))",
+    "exact": "1"
+  },
+  {
+    "id": "ra31_cont_removable_factor_limit",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 14",
+    "reason": "(x^2-4)/(x-2)=x+2 away from 2, so the limit at 2 is 4.",
+    "setup": "symbol x: Real",
+    "expr": "limit((x^2-4)/(x-2), x, 2)",
+    "exact": "4"
+  },
+  {
+    "id": "ra31_cont_floor_right_limit_at_three",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 14",
+    "reason": "Just right of 3 the floor is 3.",
+    "setup": "symbol x: Real",
+    "expr": "limit(floor(x), x, 3, side: \"right\")",
+    "exact": "3"
+  },
+  {
+    "id": "ra31_cont_thomae_values_differ",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 15",
+    "reason": "Thomae's function is 1/2 at 1/2 and 0 at irrationals, a difference of 1/2.",
+    "expr": "1/2-0",
+    "exact": "1/2"
+  },
+  {
+    "id": "ra31_cont_epsilon_delta_min_choice",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 13",
+    "reason": "Taking delta=min(1/20,1/2) gives 1/20.",
+    "expr": "if 1/20 < 1/2 then 1/20 else 1/2",
+    "exact": "1/20"
+  },
+  {
+    "id": "ra31_cont_bisection_midpoint_sign_value",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 16",
+    "reason": "At the bisection midpoint 5/3, x^2-3=25/9-3=-2/9, so the root of x^2=3 lies to the right.",
+    "expr": "(5/3)^2-3",
+    "exact": "-2/9"
+  },
+  {
+    "id": "ra31_cont_reciprocal_lipschitz_interval",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 17",
+    "reason": "On [2,4], |1/x'|<=1/4, and |1/2-1/4|<=1/4*|2-4|.",
+    "expr": "abs(1/2-1/4) <= (1/4)*abs(2-4)",
+    "boolean": true
+  },
+  {
+    "id": "ra31_cont_modulus_sine_delta",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 15",
+    "reason": "Since |sin u-sin v|<=|u-v|, delta=epsilon=1/30 works.",
+    "expr": "1/30",
+    "exact": "1/30"
+  },
+  {
+    "id": "ra31_compact_closed_interval_diameter",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/pages/lecture-notes/",
+    "reference": "MIT 18.100B Lecture 13",
+    "reason": "The diameter of [-5,4] is 4-(-5)=9.",
+    "expr": "4-(-5)",
+    "exact": "9"
+  },
+  {
+    "id": "ra31_compact_nested_interval_length",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/pages/lecture-notes/",
+    "reference": "MIT 18.100B Lecture 14",
+    "reason": "Nested intervals shrinking by a factor 1/3 five times have length (1/3)^5=1/243.",
+    "expr": "(1/3)^5",
+    "exact": "1/243"
+  },
+  {
+    "id": "ra31_compact_cantor_stage_length",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/pages/lecture-notes/",
+    "reference": "MIT 18.100B Lecture 13",
+    "reason": "After four Cantor stages the total remaining length is (2/3)^4=16/81.",
+    "expr": "(2/3)^4",
+    "exact": "16/81"
+  },
+  {
+    "id": "ra31_diff_rolle_quadratic_derivative_at_three",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 19",
+    "reason": "The derivative of x^2-6x is 2x-6, vanishing at x=3.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^2-6*x, x), x=3)",
+    "exact": "0"
+  },
+  {
+    "id": "ra31_diff_taylor_remainder_exp_bound",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 20",
+    "reason": "The degree-4 Taylor remainder for exp at 1 is bounded by e/5!=e/120. Rounded to 15 decimals; 1e-14 covers rounding.",
+    "expr": "numeric(exp(1)/120, digits: 16)",
+    "approx": 0.022652348570492,
+    "atol": 1e-14
+  },
+  {
+    "id": "ra31_diff_chain_sin_double_at_one",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 19",
+    "reason": "The chain rule gives 2cos(2x), which at x=1 is 2cos(2). Rounded to 15 decimals; 1e-14 covers rounding.",
+    "expr": "numeric(subst(diff(sin(2*x), x), x=1), digits: 16)",
+    "approx": -0.832293673094285,
+    "atol": 1e-14,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "ra31_diff_quotient_rule_at_two",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 19",
+    "reason": "For (x^2+2)/(x+4) at x=2 the quotient rule gives (4*6-6)/36=1/2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((x^2+2)/(x+4), x), x=2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "ra31_diff_taylor_coefficient_fifth_term",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 20",
+    "reason": "The fifth derivative of x^5+2x at 0 is 120, so the x^5 Taylor coefficient is 120/120=1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^5+2*x, x, 5), x=0)/120",
+    "exact": "1"
+  },
+  {
+    "id": "ra31_diff_darboux_derivative_sign_change",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 19",
+    "reason": "Derivative values -3 and 5 have negative product, so Darboux's property forces a zero between.",
+    "expr": "(-3)*5 < 0",
+    "boolean": true
+  },
+  {
+    "id": "ra31_diff_mvt_inequality_cosine_gap",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 19",
+    "reason": "By the mean value theorem |cos7-cos4|<=|7-4|=3.",
+    "expr": "abs(cos(7)-cos(4)) <= 3",
+    "boolean": true
+  },
+  {
+    "id": "ra31_diff_ftc_derivative_of_integral_exp_square_at_two",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 22",
+    "reason": "Differentiating the integral of exp(t^2) gives exp(x^2), which at x=2 is e^4; the residual is 0.",
+    "setup": "symbol x: Real\nsymbol t: Real",
+    "expr": "simplify(subst(diff(integrate(exp(t^2), t, 0, x), x), x=2)-e^4)",
+    "exact": "0"
+  },
+  {
+    "id": "ra31_diff_newton_step_sqrt_three",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/pages/lecture-notes/",
+    "reference": "MIT 18.100B Lecture 16",
+    "reason": "One Newton step for sqrt(3) from 2 is (2+3/2)/2=7/4.",
+    "expr": "(2+3/2)/2",
+    "exact": "7/4"
+  },
+  {
+    "id": "ra31_diff_second_derivative_test_value",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 20",
+    "reason": "For x^4-2x^2 the second derivative 12x^2-4 equals 8 at x=1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^4-2*x^2, x, 2), x=1)",
+    "exact": "8"
+  },
+  {
+    "id": "ra31_diff_taylor_exp_partial_six",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 20",
+    "reason": "The exp Taylor partial sum through degree 6 at 1 is 1+1+1/2+1/6+1/24+1/120+1/720.",
+    "expr": "1+1+1/2+1/6+1/24+1/120+1/720",
+    "exact": "1957/720"
+  },
+  {
+    "id": "ra31_riemann_lower_sum_square_three_panels",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 20",
+    "reason": "Three-panel lower sum for x^2 on [0,1]: (1/3)(0+1/9+4/9)=5/27.",
+    "expr": "(1/3)*sum(k in 0..2, (k/3)^2)",
+    "exact": "5/27"
+  },
+  {
+    "id": "ra31_riemann_upper_sum_square_three_panels",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 20",
+    "reason": "Three-panel upper sum for x^2 on [0,1]: (1/3)(1/9+4/9+1)=14/27.",
+    "expr": "(1/3)*sum(k in 1..3, (k/3)^2)",
+    "exact": "14/27"
+  },
+  {
+    "id": "ra31_riemann_darboux_gap_square_three",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/pages/lecture-notes/",
+    "reference": "MIT 18.100B Lecture 18",
+    "reason": "The upper-minus-lower gap is 14/27-5/27=1/3.",
+    "expr": "14/27-5/27",
+    "exact": "1/3"
+  },
+  {
+    "id": "ra31_riemann_midpoint_sum_square_three",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 20",
+    "reason": "Midpoints 1/6,1/2,5/6 give (1/3)(1/36+1/4+25/36)=35/108.",
+    "expr": "(1/3)*sum(k in 0..2, ((2*k+1)/6)^2)",
+    "exact": "35/108"
+  },
+  {
+    "id": "ra31_riemann_trapezoid_square_three",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 20",
+    "reason": "The trapezoid sum averages lower and upper sums: (5/27+14/27)/2=19/54.",
+    "expr": "(5/27+14/27)/2",
+    "exact": "19/54"
+  },
+  {
+    "id": "ra31_riemann_integral_fifth_power_unit",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 22",
+    "reason": "The integral of x^5 over [0,1] is 1/6.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^5, x, 0, 1)",
+    "exact": "1/6"
+  },
+  {
+    "id": "ra31_riemann_additivity_abs_shifted_two",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 22",
+    "reason": "|x-2| on [0,4] forms two triangles of area 2 each, total 4.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(abs(x-2), x, 0, 4)",
+    "exact": "4"
+  },
+  {
+    "id": "ra31_riemann_parts_linear_exp_unit",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 22",
+    "reason": "Integration by parts gives [(x-1)e^x] from 0 to 1, which is 1; the residual is 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(x*exp(x), x, 0, 1)-1)",
+    "exact": "0"
+  },
+  {
+    "id": "ra31_riemann_change_variable_sqrt_shift_four",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 22",
+    "reason": "Substituting u=x+4, the integral of sqrt(u) from 4 to 9 is (2/3)(27-8)=38/3; residual 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(sqrt(x+4), x, 0, 5)-38/3)",
+    "exact": "0"
+  },
+  {
+    "id": "ra31_riemann_arctan_integral_sqrt_three",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 22",
+    "reason": "The integral of 1/(1+x^2) to sqrt(3) is arctan(sqrt(3))=pi/3; residual 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(1/(1+x^2), x, 0, sqrt(3))-pi/3)",
+    "exact": "0"
+  },
+  {
+    "id": "ra31_riemann_step_function_integral_thirds",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/pages/lecture-notes/",
+    "reference": "MIT 18.100B Lecture 18",
+    "reason": "A step function 3 on one third and 7 on two thirds integrates to 1+14/3=17/3.",
+    "expr": "3*(1/3)+7*(2/3)",
+    "exact": "17/3"
+  },
+  {
+    "id": "ra31_riemann_mean_value_average_cube",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 21",
+    "reason": "The average of x^3 on [0,2] is (16/4)/2=2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^3, x, 0, 2)/2",
+    "exact": "2"
+  },
+  {
+    "id": "ra31_riemann_integral_sine_full_half_period",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 22",
+    "reason": "The integral of sin over [0,pi] is 2; residual 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(sin(x), x, 0, pi)-2)",
+    "exact": "0"
+  },
+  {
+    "id": "ra31_riemann_integral_reciprocal_to_e_squared",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 22",
+    "reason": "The integral of 1/x from 1 to e^2 is log(e^2)=2; residual 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(1/x, x, 1, e^2)-2)",
+    "exact": "0"
+  },
+  {
+    "id": "ra31_riemann_substitution_exp_cube_factor",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 22",
+    "reason": "Substituting u=x^3 turns 3x^2 exp(x^3) into exp(u), integrating to e-1; residual 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(3*x^2*exp(x^3), x, 0, 1)-(e-1))",
+    "exact": "0"
+  },
+  {
+    "id": "ra31_uniform_sup_power_fifth_half_interval",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 23",
+    "reason": "On [0,1/2] the supremum of x^5 is (1/2)^5=1/32.",
+    "expr": "(1/2)^5",
+    "exact": "1/32"
+  },
+  {
+    "id": "ra31_uniform_power_nonuniform_witness_sixth",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/mit18_100b_s25_lec20.pdf",
+    "reference": "MIT 18.100B Lecture 20",
+    "reason": "At x=(1/2)^(1/6), x^6=1/2, witnessing non-uniform convergence of x^n on [0,1].",
+    "expr": "simplify(((1/2)^(1/6))^6)",
+    "exact": "1/2"
+  },
+  {
+    "id": "ra31_uniform_mtest_cosine_tail_fifths",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 24",
+    "reason": "The M-test tail from the sixth power of 1/5 is (1/5)^6/(1-1/5)=1/12500.",
+    "expr": "(1/5)^6/(1-1/5)",
+    "exact": "1/12500"
+  },
+  {
+    "id": "ra31_uniform_integral_interchange_exp_partial_four",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/mit18_100b_s25_lec21.pdf",
+    "reference": "MIT 18.100B Lecture 21",
+    "reason": "Termwise integration of the exp partial sum through degree 4 over [0,1].",
+    "setup": "symbol x: Real",
+    "expr": "sum(k in 0..4, integrate(x^k/(if k=0 then 1 else if k=1 then 1 else if k=2 then 2 else if k=3 then 6 else 24), x, 0, 1))",
+    "exact": "103/60"
+  },
+  {
+    "id": "ra31_uniform_derivative_interchange_sine_scaling",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/mit18_100b_s25_lec21.pdf",
+    "reference": "MIT 18.100B Lecture 21",
+    "reason": "The derivative of sin(11x)/11 is cos(11x), equal to 1 at 0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sin(11*x)/11, x), x=0)",
+    "exact": "1"
+  },
+  {
+    "id": "ra31_uniform_power_series_tail_eighth",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 25",
+    "reason": "On |x|<=1/2 the geometric tail from the eighth power is (1/2)^8/(1-1/2)=1/128.",
+    "expr": "(1/2)^8/(1-1/2)",
+    "exact": "1/128"
+  },
+  {
+    "id": "ra31_uniform_bernstein_quadratic_at_half_six",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 25",
+    "reason": "The Bernstein quadratic for x^2 with n=6 at 1/2 is 1/4+(1/4)/6=7/24.",
+    "expr": "(1/2)^2+(1/2)*(1/2)/6",
+    "exact": "7/24"
+  },
+  {
+    "id": "ra31_uniform_cauchy_sup_reciprocal_scaling",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 23",
+    "reason": "A sup-norm Cauchy gap scaled as 5/20 equals 1/4.",
+    "expr": "5/20",
+    "exact": "1/4"
+  },
+  {
+    "id": "ra31_uniform_spike_integral_not_vanishing",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 23",
+    "reason": "A triangular spike of base 1/8 and height 16 has area ((1/8)*16)/2=1 despite pointwise decay.",
+    "expr": "((1/8)*16)/2",
+    "exact": "1"
+  },
+  {
+    "id": "ra31_uniform_dini_endpoint_two_fifths",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 24",
+    "reason": "The endpoint gap (2/5)^3=8/125 in a Dini-type monotone example.",
+    "expr": "(2/5)^3",
+    "exact": "8/125"
+  },
+  {
+    "id": "ra31_uniform_limit_continuity_modulus_split",
+    "source": "https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/mit18_100b_s25_lec21.pdf",
+    "reference": "MIT 18.100B Lecture 21",
+    "reason": "Splitting epsilon=3/11 into three parts gives (3/11)/3=1/11 per part.",
+    "expr": "(3/11)/3",
+    "exact": "1/11"
+  },
+  {
+    "id": "ra31_uniform_mtest_sine_squares_tail_bound",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 24",
+    "reason": "The tail sum of 1/k^2 beyond k=6 is at most the integral bound 1/(2*6^2)=1/72.",
+    "expr": "1/(2*6^2)",
+    "exact": "1/72"
+  },
+  {
+    "id": "ra31_uniform_abel_alternating_partial_six",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 25",
+    "reason": "The alternating harmonic partial sum through six terms is 37/60, approaching log 2 at the endpoint.",
+    "expr": "1-1/2+1/3-1/4+1/5-1/6",
+    "exact": "37/60"
+  },
+  {
+    "id": "ra31_uniform_exp_sup_away_from_zero",
+    "source": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/",
+    "reference": "MIT 18.100A Lecture 23",
+    "reason": "On x<=-5 the supremum of exp(x) is exp(-5). Rounded to 15 decimals; 1e-14 covers rounding.",
+    "expr": "numeric(exp(-5), digits: 16)",
+    "approx": 0.006737946999085,
+    "atol": 1e-14
+  }
+]

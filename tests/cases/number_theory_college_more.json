@@ -1,0 +1,556 @@
+[
+  {
+    "id": "nt31_trial_division_bound_2027",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (primality)",
+    "reason": "45^2=2025<2027<46^2, so trial division through 45 suffices.",
+    "expr": "floor(sqrt(2027))",
+    "exact": "45"
+  },
+  {
+    "id": "nt31_prime_count_61_to_80",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (primality)",
+    "reason": "Primes in [61,80] are 61,67,71,73,79: five, counted by divisor count.",
+    "expr": "sum(i in 61..80, if sum(d in 1..i, if i-d*floor(i/d)=0 then 1 else 0)=2 then 1 else 0)",
+    "exact": "5"
+  },
+  {
+    "id": "nt31_fermat_pseudoprime_base3_341",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (primality)",
+    "reason": "341=11*31 is composite, yet 3^340 is 1 mod 341, a base-3 Fermat pseudoprime.",
+    "expr": "(3^340)-341*floor((3^340)/341)",
+    "exact": "56"
+  },
+  {
+    "id": "nt31_carmichael_561_base2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (primality)",
+    "reason": "561=3*11*17 is Carmichael, so 2^560 is 1 mod 561.",
+    "expr": "(2^560)-561*floor((2^560)/561)",
+    "exact": "1"
+  },
+  {
+    "id": "nt31_miller_rabin_witness_341",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (primality)",
+    "reason": "340=4*85 and 2^85 mod 341 is 32, neither 1 nor 340, exposing 341 as composite.",
+    "expr": "(2^85)-341*floor((2^85)/341)",
+    "exact": "32"
+  },
+  {
+    "id": "nt31_rsa_modulus_61_53",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (RSA)",
+    "reason": "RSA modulus n=pq=61*53.",
+    "expr": "61*53",
+    "exact": "3233"
+  },
+  {
+    "id": "nt31_rsa_totient_61_53",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (RSA)",
+    "reason": "phi(n)=(61-1)(53-1)=60*52.",
+    "expr": "60*52",
+    "exact": "3120"
+  },
+  {
+    "id": "nt31_rsa_private_exponent_check",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (RSA)",
+    "reason": "17*2753=46801=15*3120+1, so 2753 inverts 17 mod 3120.",
+    "expr": "(17*2753)-3120*floor((17*2753)/3120)",
+    "exact": "1"
+  },
+  {
+    "id": "nt31_rsa_encrypt_65",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (RSA)",
+    "reason": "65^17 mod 3233 is the standard RSA ciphertext 2790.",
+    "expr": "(65^17)-3233*floor((65^17)/3233)",
+    "exact": "2790"
+  },
+  {
+    "id": "nt31_rsa_small_encrypt_9",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (RSA)",
+    "reason": "With p=11,q=13,e=7: 9^7 mod 143.",
+    "expr": "(9^7)-143*floor((9^7)/143)",
+    "exact": "48"
+  },
+  {
+    "id": "nt31_rsa_small_decrypt_check",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (RSA)",
+    "reason": "d=103 inverts 7 mod 120; decrypting the ciphertext 48 returns 9 mod 143.",
+    "expr": "(48^103)-143*floor((48^103)/143)",
+    "exact": "9"
+  },
+  {
+    "id": "nt31_hensel_sqrt2_mod49_roots",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (Hensel's lemma)",
+    "reason": "Roots of x^2=2 mod 49 lift 3,4 mod 7 to 10 and 39; their sum is 49.",
+    "expr": "sum(x in 0..48, if x^2-49*floor(x^2/49)=2 then x else 0)",
+    "exact": "49"
+  },
+  {
+    "id": "nt31_hensel_sqrt_minus1_mod25_roots",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (Hensel's lemma)",
+    "reason": "Roots of x^2=-1 mod 25 lift 2,3 mod 5 to 7 and 18; sum 25.",
+    "expr": "sum(x in 0..24, if x^2-25*floor(x^2/25)=24 then x else 0)",
+    "exact": "25"
+  },
+  {
+    "id": "nt31_hensel_derivative_inverse",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (Hensel's lemma)",
+    "reason": "Lifting sqrt(2) from mod 7 needs inverse of 2*3=6 mod 7, which is 6 since 36=1 mod 7.",
+    "expr": "(6*6)-7*floor((6*6)/7)",
+    "exact": "1"
+  },
+  {
+    "id": "nt31_difference_of_squares_factor_9991",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 6 (factoring)",
+    "reason": "100^2-9991=9=3^2, so 9991=(100-3)(100+3)=97*103.",
+    "expr": "100^2-9991",
+    "exact": "9"
+  },
+  {
+    "id": "nt31_primitive_roots_mod43",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 7 (primitive roots)",
+    "reason": "Count is phi(phi(43))=phi(42)=12.",
+    "expr": "42*(1-1/2)*(1-1/3)*(1-1/7)",
+    "exact": "12"
+  },
+  {
+    "id": "nt31_primitive_roots_mod27",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 8 (primitive roots prime powers)",
+    "reason": "Count is phi(phi(27))=phi(18)=6.",
+    "expr": "18*(1-1/2)*(1-1/3)",
+    "exact": "6"
+  },
+  {
+    "id": "nt31_primitive_roots_mod58",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 8 (primitive roots prime powers)",
+    "reason": "58=2*29 has primitive roots; count phi(phi(58))=phi(28)=12.",
+    "expr": "28*(1-1/2)*(1-1/7)",
+    "exact": "12"
+  },
+  {
+    "id": "nt31_solutions_x_cubed_1_mod43",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 7 (order)",
+    "reason": "x^3=1 mod 43 has gcd(3,42)=3 solutions.",
+    "expr": "sum(x in 1..42, if x^3-43*floor(x^3/43)=1 then 1 else 0)",
+    "exact": "3"
+  },
+  {
+    "id": "nt31_solutions_x_sixth_1_mod43",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 7 (order)",
+    "reason": "x^6=1 mod 43 has gcd(6,42)=6 solutions.",
+    "expr": "sum(x in 1..42, if x^6-43*floor(x^6/43)=1 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "nt31_solutions_x_seventh_1_mod43",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 7 (order)",
+    "reason": "x^7=1 mod 43 has gcd(7,42)=7 solutions.",
+    "expr": "sum(x in 1..42, if x^7-43*floor(x^7/43)=1 then 1 else 0)",
+    "exact": "7"
+  },
+  {
+    "id": "nt31_discrete_log_3_base17",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 8 (index calculus)",
+    "reason": "3^4=81=13 mod 17, and 3 is primitive mod 17, so log_3(13)=4.",
+    "expr": "sum(x in 0..15, if 3^x-17*floor(3^x/17)=13 then x else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "nt31_index_of_5_base3_mod17",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 8 (index calculus)",
+    "reason": "3^5=243=5 mod 17, so the index of 5 base 3 is 5.",
+    "expr": "sum(x in 0..15, if 3^x-17*floor(3^x/17)=5 then x else 0)",
+    "exact": "5"
+  },
+  {
+    "id": "nt31_order_2_mod15_check",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 7 (order)",
+    "reason": "2^4=16=1 mod 15 while 2^2=4, so order of 2 mod 15 is 4.",
+    "expr": "(2^4)-15*floor((2^4)/15)",
+    "exact": "1"
+  },
+  {
+    "id": "nt31_order_2_mod21_check",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 7 (order)",
+    "reason": "2^6=64=1 mod 21 while 2^3=8 and 2^2=4, so order is 6.",
+    "expr": "(2^6)-21*floor((2^6)/21)",
+    "exact": "1"
+  },
+  {
+    "id": "nt31_order_10_mod27_check",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 7 (order)",
+    "reason": "10^3=1000=1 mod 27 (999=27*37) and 10 is not 1, so order is 3.",
+    "expr": "(10^3)-27*floor((10^3)/27)",
+    "exact": "1"
+  },
+  {
+    "id": "nt31_units_mod8_all_square_one",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 8 (primitive roots prime powers)",
+    "reason": "Every odd residue squares to 1 mod 8, so (Z/8)^x has exponent 2 and no primitive root.",
+    "expr": "sum(x in 1..7, if (x-2*floor(x/2)=1) and (x^2-8*floor(x^2/8)=1) then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "nt31_carmichael_lambda_100",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 8 (primitive roots prime powers)",
+    "reason": "lambda(100)=lcm(lambda(4),lambda(25))=lcm(2,20)=20; check 3^20=1 mod 100.",
+    "expr": "(3^20)-100*floor((3^20)/100)",
+    "exact": "1"
+  },
+  {
+    "id": "nt31_legendre_2_mod17",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 10 (quadratic reciprocity)",
+    "reason": "17 is 1 mod 8, so (2/17)=1; Euler criterion 2^8 mod 17 confirms.",
+    "expr": "(2^8)-17*floor((2^8)/17)",
+    "exact": "1"
+  },
+  {
+    "id": "nt31_legendre_2_mod19",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 10 (quadratic reciprocity)",
+    "reason": "19 is 3 mod 8, so (2/19)=-1; Euler criterion gives 18.",
+    "expr": "(2^9)-19*floor((2^9)/19)",
+    "exact": "18"
+  },
+  {
+    "id": "nt31_legendre_minus1_mod29",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 10 (quadratic reciprocity)",
+    "reason": "29 is 1 mod 4, so (-1/29)=1; (-1)^14=1.",
+    "expr": "((-1)^14)-29*floor(((-1)^14)/29)",
+    "exact": "1"
+  },
+  {
+    "id": "nt31_legendre_3_mod43",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 10 (quadratic reciprocity)",
+    "reason": "Reciprocity: (3/43)=-(43/3)=-(1/3)=-1; Euler criterion gives 42.",
+    "expr": "(3^21)-43*floor((3^21)/43)",
+    "exact": "42"
+  },
+  {
+    "id": "nt31_legendre_5_mod43",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 10 (quadratic reciprocity)",
+    "reason": "(5/43)=(43/5)=(3/5)=-1; Euler criterion gives 42.",
+    "expr": "(5^21)-43*floor((5^21)/43)",
+    "exact": "42"
+  },
+  {
+    "id": "nt31_legendre_7_mod29",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 10 (quadratic reciprocity)",
+    "reason": "(7/29)=(29/7)=(1/7)=1 by reciprocity (29 is 1 mod 4); indeed 6^2=36=7 mod 29. Euler criterion gives 1.",
+    "expr": "(7^14)-29*floor((7^14)/29)",
+    "exact": "1"
+  },
+  {
+    "id": "nt31_quadratic_residue_count_mod43",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 10 (quadratic residues)",
+    "reason": "Half of nonzero residues are squares: (43-1)/2=21.",
+    "expr": "(43-1)/2",
+    "exact": "21"
+  },
+  {
+    "id": "nt31_sqrt_5_mod41_roots_sum",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 12 (Tonelli's algorithm)",
+    "reason": "13^2=169=5 mod 41, roots 13 and 28 sum to 41.",
+    "expr": "sum(x in 0..40, if x^2-41*floor(x^2/41)=5 then x else 0)",
+    "exact": "41"
+  },
+  {
+    "id": "nt31_sqrt_3_mod13_roots_sum",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 12 (square roots)",
+    "reason": "4^2=16=3 mod 13, roots 4 and 9 sum to 13.",
+    "expr": "sum(x in 0..12, if x^2-13*floor(x^2/13)=3 then x else 0)",
+    "exact": "13"
+  },
+  {
+    "id": "nt31_nonresidue_solutions_mod29",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 10 (quadratic residues)",
+    "reason": "2 is a nonresidue mod 29 (29 is 5 mod 8), so x^2=2 has no solutions.",
+    "expr": "sum(x in 0..28, if x^2-29*floor(x^2/29)=2 then 1 else 0)",
+    "exact": "0"
+  },
+  {
+    "id": "nt31_solutions_x2_1_mod35",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 11 (Jacobi symbol)",
+    "reason": "CRT: 2 roots mod 5 times 2 roots mod 7 gives 4 roots of x^2=1 mod 35.",
+    "expr": "sum(x in 0..34, if x^2-35*floor(x^2/35)=1 then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "nt31_solutions_x2_4_mod35",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 11 (Jacobi symbol)",
+    "reason": "CRT gives 2*2=4 roots of x^2=4 mod 35.",
+    "expr": "sum(x in 0..34, if x^2-35*floor(x^2/35)=4 then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "nt31_jacobi_1001_9907",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 11 (Jacobi symbol)",
+    "reason": "9907 is prime and 1001=7*11*13; reciprocity gives (7/9907)=-1, (11/9907)=1, (13/9907)=1, product -1.",
+    "expr": "(-1)*1*1",
+    "exact": "-1"
+  },
+  {
+    "id": "nt31_consecutive_qr_pairs_mod29",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 12 (consecutive pairs of squares)",
+    "reason": "Count a in 1..27 with a,a+1 both residues mod 29 via Euler criterion a^14=1.",
+    "expr": "sum(a in 1..27, if (a^14-29*floor(a^14/29)=1) and ((a+1)^14-29*floor((a+1)^14/29)=1) then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "nt31_cyclotomic_phi6_at2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 13 (cyclotomic polynomials)",
+    "reason": "Phi_6(x)=x^2-x+1, at x=2 gives 3.",
+    "expr": "2^2-2+1",
+    "exact": "3"
+  },
+  {
+    "id": "nt31_cyclotomic_phi12_at2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 13 (cyclotomic polynomials)",
+    "reason": "Phi_12(x)=x^4-x^2+1, at x=2 gives 13.",
+    "expr": "2^4-2^2+1",
+    "exact": "13"
+  },
+  {
+    "id": "nt31_cyclotomic_phi8_at3",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 13 (cyclotomic polynomials)",
+    "reason": "Phi_8(x)=x^4+1, at x=3 gives 82.",
+    "expr": "3^4+1",
+    "exact": "82"
+  },
+  {
+    "id": "nt31_cyclotomic_phi9_at2",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 13 (cyclotomic polynomials)",
+    "reason": "Phi_9(x)=x^6+x^3+1, at x=2 gives 73.",
+    "expr": "2^6+2^3+1",
+    "exact": "73"
+  },
+  {
+    "id": "nt31_cyclotomic_phi27_at1",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 13 (cyclotomic polynomials)",
+    "reason": "Phi_27(x)=x^18+x^9+1, so Phi_27(1)=3.",
+    "expr": "1^18+1^9+1",
+    "exact": "3"
+  },
+  {
+    "id": "nt31_mobius_210",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 15 (Mobius inversion)",
+    "reason": "210=2*3*5*7 has 4 prime factors, mu=(-1)^4=1.",
+    "expr": "(-1)^4",
+    "exact": "1"
+  },
+  {
+    "id": "nt31_mobius_2310",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 15 (Mobius inversion)",
+    "reason": "2310=2*3*5*7*11 has 5 prime factors, mu=-1.",
+    "expr": "(-1)^5",
+    "exact": "-1"
+  },
+  {
+    "id": "nt31_mobius_72",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 15 (Mobius inversion)",
+    "reason": "72 is divisible by 4=2^2 (remainder 0 shown), so mu(72)=0.",
+    "expr": "72-4*floor(72/4)",
+    "exact": "0"
+  },
+  {
+    "id": "nt31_mobius_divisor_sum_30",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 15 (Mobius inversion)",
+    "reason": "Sum of mu(d) over d|30 is 0 for 30>1: 1-1-1-1+1+1+1-1.",
+    "expr": "1-1-1-1+1+1+1-1",
+    "exact": "0"
+  },
+  {
+    "id": "nt31_phi_divisor_sum_36",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 14 (arithmetic functions)",
+    "reason": "Sum of phi(d) over d|36 equals 36.",
+    "expr": "1+1+2+2+2+6+4+6+12",
+    "exact": "36"
+  },
+  {
+    "id": "nt31_sigma_72",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 14 (arithmetic functions)",
+    "reason": "72=2^3*3^2, sigma=(1+2+4+8)(1+3+9)=15*13.",
+    "expr": "(1+2+4+8)*(1+3+9)",
+    "exact": "195"
+  },
+  {
+    "id": "nt31_sigma2_12",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 14 (arithmetic functions)",
+    "reason": "Sum of squares of divisors of 12: 1+4+9+16+36+144.",
+    "expr": "1+4+9+16+36+144",
+    "exact": "210"
+  },
+  {
+    "id": "nt31_pell_sqrt2_convergent_41_29",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 23 (Brahmagupta-Pell equation)",
+    "reason": "41^2-2*29^2=-1, a negative Pell solution from CF of sqrt2.",
+    "expr": "41^2-2*29^2",
+    "exact": "-1"
+  },
+  {
+    "id": "nt31_pell_sqrt3_solution_26_15",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 23 (Brahmagupta-Pell equation)",
+    "reason": "26^2-3*15^2=676-675=1.",
+    "expr": "26^2-3*15^2",
+    "exact": "1"
+  },
+  {
+    "id": "nt31_pell_sqrt7_fundamental",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 23 (Brahmagupta-Pell equation)",
+    "reason": "Fundamental solution of x^2-7y^2=1 is x=8,y=3.",
+    "expr": "8^2-7*3^2",
+    "exact": "1"
+  },
+  {
+    "id": "nt31_pell_sqrt13_fundamental",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 23 (Brahmagupta-Pell equation)",
+    "reason": "Fundamental solution of x^2-13y^2=1 is x=649,y=180.",
+    "expr": "649^2-13*180^2",
+    "exact": "1"
+  },
+  {
+    "id": "nt31_cf_pi_convergent_355_113",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 20 (continued fractions)",
+    "reason": "355/113 approximates pi; difference shown numerically.",
+    "expr": "numeric(355/113-pi, digits: 16)",
+    "approx": 2.66764189e-07,
+    "atol": 1e-14
+  },
+  {
+    "id": "nt31_cf_e_convergent_19_7",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 20 (continued fractions)",
+    "reason": "19/7 is a convergent of e=[2;1,2,1,1,4,...]; difference shown. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(19/7-e, digits: 16)",
+    "approx": -0.003996114173331,
+    "atol": 1e-14
+  },
+  {
+    "id": "nt31_cf_sqrt5_convergent_38_17",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 22 (periodic continued fractions)",
+    "reason": "sqrt5=[2;4 repeating], convergent 38/17 satisfies 38^2-5*17^2=-1.",
+    "expr": "38^2-5*17^2",
+    "exact": "-1"
+  },
+  {
+    "id": "nt31_four_squares_99",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 24 (four squares theorem)",
+    "reason": "99=9^2+4^2+1^2+1^2.",
+    "expr": "9^2+4^2+1^2+1^2",
+    "exact": "99"
+  },
+  {
+    "id": "nt31_four_squares_2026",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 24 (four squares theorem)",
+    "reason": "2026=44^2+9^2+3^2+0^2=1936+81+9.",
+    "expr": "44^2+9^2+3^2+0^2",
+    "exact": "2026"
+  },
+  {
+    "id": "nt31_three_squares_seven_impossible",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 24 (four squares theorem)",
+    "reason": "7 is 7 mod 8, not a sum of three squares; bounded search finds none.",
+    "expr": "sum(x in 0..2, sum(y in 0..2, sum(z in 0..2, if x^2+y^2+z^2=7 then 1 else 0)))",
+    "exact": "0"
+  },
+  {
+    "id": "nt31_two_squares_325_representations",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 19 (two squares theorem)",
+    "reason": "Ordered signed representations of 325=18^2+1^2=17^2+6^2=15^2+10^2: 3*8=24.",
+    "expr": "sum(x in -18..18, sum(y in -18..18, if x^2+y^2=325 then 1 else 0))",
+    "exact": "24"
+  },
+  {
+    "id": "nt31_circle_65_lattice_points",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 26 (rational points on conics)",
+    "reason": "x^2+y^2=65 has representations (1,8),(4,7) up to order/sign: 16 points.",
+    "expr": "sum(x in -8..8, sum(y in -8..8, if x^2+y^2=65 then 1 else 0))",
+    "exact": "16"
+  },
+  {
+    "id": "nt31_pythagorean_65_72_97",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 25 (Pythagorean triples)",
+    "reason": "65^2+72^2=4225+5184=9409=97^2.",
+    "expr": "65^2+72^2-97^2",
+    "exact": "0"
+  },
+  {
+    "id": "nt31_pythagorean_primitive_count_hyp65",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 25 (Pythagorean triples)",
+    "reason": "65=5*13 has 2 distinct prime factors each 1 mod 4, giving 2^(2-1)=2 primitive triples: (16,63,65) and (33,56,65).",
+    "expr": "2^(2-1)",
+    "exact": "2"
+  },
+  {
+    "id": "nt31_negative_pell_solutions_y_to_20",
+    "source": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 18.781 Theory of Numbers, Lecture 23 (Brahmagupta-Pell equation)",
+    "reason": "x^2-2y^2=-1 with 1<=y<=20: (1,1),(7,5),(41,29) exceeds, so (1,1),(7,5) plus x positive only: 2.",
+    "expr": "sum(x in 1..30, sum(y in 1..20, if x^2-2*y^2=-1 then 1 else 0))",
+    "exact": "2"
+  }
+]

@@ -1,0 +1,609 @@
+[
+  {
+    "id": "c33_count_choose_eighteen_seven",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Choose 7 of 18: 18!/(7!11!).",
+    "expr": "product(i in 12..18,i)/product(i in 1..7,i)",
+    "exact": "31824"
+  },
+  {
+    "id": "c33_count_permutations_fourteen_five",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Ordered selection of 5 from 14 multiplies 14 down to 10.",
+    "expr": "14*13*12*11*10",
+    "exact": "240240"
+  },
+  {
+    "id": "c33_count_circular_twelve",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Fix one of 12 around a circle, then arrange the other 11 in 11! ways.",
+    "expr": "product(i in 1..11,i)",
+    "exact": "39916800"
+  },
+  {
+    "id": "c33_count_circular_reflection_twelve",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Circular arrangements of 12, identifying mirror images, give 11!/2.",
+    "expr": "product(i in 1..11,i)/2",
+    "exact": "19958400"
+  },
+  {
+    "id": "c33_count_multinomial_fifteen_456",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Multinomial coefficient 15!/(4!5!6!).",
+    "expr": "product(i in 1..15,i)/(product(i in 1..4,i)*product(i in 1..5,i)*product(i in 1..6,i))",
+    "exact": "630630"
+  },
+  {
+    "id": "c33_count_stars_bars_twentythree_seven",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Nonnegative solutions of x1+...+x7=23 number C(23+7-1,6).",
+    "expr": "product(i in 24..29,i)/product(i in 1..6,i)",
+    "exact": "475020"
+  },
+  {
+    "id": "c33_count_positive_stars_bars_twentythree_seven",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Positive solutions of x1+...+x7=23: substitute yi=xi-1, giving C(22,6).",
+    "expr": "product(i in 17..22,i)/product(i in 1..6,i)",
+    "exact": "74613"
+  },
+  {
+    "id": "c33_count_lattice_through_point_nine_seven",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Paths from (0,0) to (9,7) through (4,3): C(7,3) ways to the point times C(9,4) onward.",
+    "expr": "(product(i in 5..7,i)/product(i in 1..3,i))*(product(i in 6..9,i)/product(i in 1..4,i))",
+    "exact": "4410"
+  },
+  {
+    "id": "c33_count_subsets_eighteen_large",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Subsets of an 18-set of size at least 16: C(18,16)+C(18,17)+C(18,18).",
+    "expr": "(product(i in 17..18,i)/product(i in 1..2,i))+18+1",
+    "exact": "172"
+  },
+  {
+    "id": "c33_count_committee_four_women",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Choose 4 of 8 women and 3 of 9 men for a committee of 7.",
+    "expr": "(product(i in 5..8,i)/product(i in 1..4,i))*(product(i in 7..9,i)/product(i in 1..3,i))",
+    "exact": "5880"
+  },
+  {
+    "id": "c33_count_poker_flush",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "A flush: choose one of 4 suits and 5 of its 13 ranks.",
+    "expr": "4*(product(i in 9..13,i)/product(i in 1..5,i))",
+    "exact": "5148"
+  },
+  {
+    "id": "c33_count_poker_straight_flush",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "A straight flush: 4 suits times 10 possible rank sequences.",
+    "expr": "4*10",
+    "exact": "40"
+  },
+  {
+    "id": "c33_count_mississippi_arrangements",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "MISSISSIPPI has 11 letters with I and S repeated 4 times and P twice: 11!/(4!4!2!).",
+    "expr": "product(i in 1..11,i)/(product(i in 1..4,i)*product(i in 1..4,i)*2)",
+    "exact": "34650"
+  },
+  {
+    "id": "c33_count_binary_necklaces_ten",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Burnside for binary necklaces of 10 beads under rotation, summing fixed colorings over divisor cycle types.",
+    "expr": "(2^10+2^5+4*2^2+4*2)/10",
+    "exact": "108"
+  },
+  {
+    "id": "c33_id_sum_k_binom_ten",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Differentiating (1+x)^10 at x=1 gives sum k*C(10,k)=10*2^9.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((1+x)^10,x),x=1)",
+    "exact": "5120"
+  },
+  {
+    "id": "c33_id_sum_k_squared_binom_twelve",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Applying x*d/dx twice to (1+x)^12 at x=1 gives sum k^2*C(12,k)=12*13*2^10.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x*diff((1+x)^12,x),x),x=1)",
+    "exact": "159744"
+  },
+  {
+    "id": "c33_id_binomial_weighted_two_fourteen",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "The binomial theorem at x=2 gives sum C(14,k)2^k=3^14.",
+    "setup": "symbol x: Real",
+    "expr": "subst((1+x)^14,x=2)",
+    "exact": "4782969"
+  },
+  {
+    "id": "c33_id_alternating_k_binom_eleven",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Differentiating (1+x)^11 at x=-1 gives sum (-1)^(k-1)k*C(11,k)=0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((1+x)^11,x),x=-1)",
+    "exact": "0"
+  },
+  {
+    "id": "c33_id_even_binom_sum_fifteen",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Averaging (1+1)^15 and (1-1)^15 isolates even binomial coefficients, summing to 2^14.",
+    "expr": "((1+1)^15+(1-1)^15)/2",
+    "exact": "16384"
+  },
+  {
+    "id": "c33_id_odd_binom_sum_fifteen",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Half the difference of (1+1)^15 and (1-1)^15 isolates odd binomial coefficients, summing to 2^14.",
+    "expr": "((1+1)^15-(1-1)^15)/2",
+    "exact": "16384"
+  },
+  {
+    "id": "c33_id_vandermonde_twenty_nine",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Vandermonde convolution sum_k C(8,k)C(12,9-k) equals C(20,9).",
+    "expr": "product(i in 12..20,i)/product(i in 1..9,i)",
+    "exact": "167960"
+  },
+  {
+    "id": "c33_id_pascal_seventeen_six",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Pascal's identity: C(17,6)=C(16,5)+C(16,6).",
+    "expr": "(product(i in 12..16,i)/product(i in 1..5,i))+(product(i in 11..16,i)/product(i in 1..6,i))",
+    "exact": "12376"
+  },
+  {
+    "id": "c33_id_hockey_stick_twelve_four",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Hockey-stick identity: sum_{k=4}^{12} C(k,4)=C(13,5).",
+    "expr": "sum(k in 4..12,k*(k-1)*(k-2)*(k-3)/24)",
+    "exact": "1287"
+  },
+  {
+    "id": "c33_id_sum_binom_squared_ten",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Sum of squared C(10,k) equals C(20,10) by Vandermonde convolution.",
+    "expr": "product(i in 11..20,i)/product(i in 1..10,i)",
+    "exact": "184756"
+  },
+  {
+    "id": "c33_id_binomial_reciprocal_integral_twelve",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Integrating the binomial expansion of (1-x)^12 over [0,1] gives sum (-1)^k*C(12,k)/(k+1)=1/13.",
+    "setup": "symbol x: Real",
+    "expr": "integrate((1-x)^12,x,0,1)",
+    "exact": "1/13"
+  },
+  {
+    "id": "c33_id_binomial_reciprocal_eleven",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Integrating (1+x)^11 over [0,1] gives sum C(11,k)/(k+1)=(2^12-1)/12.",
+    "setup": "symbol x: Real",
+    "expr": "integrate((1+x)^11,x,0,1)",
+    "exact": "1365/4"
+  },
+  {
+    "id": "c33_id_fibonacci_binomial_sum_ten",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Sum_{k} C(10-k,k)=1+9+28+35+15+1=89, the Fibonacci number F_11.",
+    "expr": "1+9+28+35+15+1",
+    "exact": "89"
+  },
+  {
+    "id": "c33_id_central_binom_ratio_eighteen",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "C(18,9)/C(17,8)=2 by cancelling factorials.",
+    "expr": "(product(i in 10..18,i)/product(i in 1..9,i))/(product(i in 10..17,i)/product(i in 1..8,i))",
+    "exact": "2"
+  },
+  {
+    "id": "c33_id_narayana_nine_four",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Narayana number N(9,4)=(1/9)C(9,4)C(9,3).",
+    "expr": "(product(i in 6..9,i)/product(i in 1..4,i))*(product(i in 7..9,i)/product(i in 1..3,i))/9",
+    "exact": "1176"
+  },
+  {
+    "id": "c33_stirling2_ten_three",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "Inclusion-exclusion for surjections gives S(10,3)=(3^10-3*2^10+3)/6.",
+    "expr": "(3^10-3*2^10+3)/6",
+    "exact": "9330"
+  },
+  {
+    "id": "c33_stirling2_ten_four",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "S(10,4) by inclusion-exclusion over empty blocks.",
+    "expr": "(4^10-4*3^10+6*2^10-4)/24",
+    "exact": "34105"
+  },
+  {
+    "id": "c33_stirling2_eleven_five",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "S(11,5) by inclusion-exclusion over empty blocks.",
+    "expr": "(5^11-5*4^11+10*3^11-10*2^11+5)/120",
+    "exact": "246730"
+  },
+  {
+    "id": "c33_surjections_nine_four",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "Surjections from 9 to 4 labeled boxes: 4!*S(9,4).",
+    "expr": "24*((4^9-4*3^9+6*2^9-4)/24)",
+    "exact": "186480"
+  },
+  {
+    "id": "c33_stirling1_unsigned_eight_three",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Unsigned Stirling first kind c(8,3) is the x^3 coefficient of the rising factorial x(x+1)...(x+7).",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x*(x+1)*(x+2)*(x+3)*(x+4)*(x+5)*(x+6)*(x+7),x,3),x=0)/6",
+    "exact": "13132"
+  },
+  {
+    "id": "c33_stirling1_signed_eight_four",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Signed Stirling first kind s(8,4) is the x^4 coefficient of the falling factorial.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x*(x-1)*(x-2)*(x-3)*(x-4)*(x-5)*(x-6)*(x-7),x,4),x=0)/24",
+    "exact": "6769"
+  },
+  {
+    "id": "c33_bell_ten_recurrence",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Bell recurrence B10=sum C(9,k)B_k with B0..B9 = 1,1,2,5,15,52,203,877,4140,21147.",
+    "expr": "1+9+36*2+84*5+126*15+126*52+84*203+36*877+9*4140+21147",
+    "exact": "115975"
+  },
+  {
+    "id": "c33_catalan_nine",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Catalan C9=(1/10)C(18,9).",
+    "expr": "(product(i in 10..18,i)/product(i in 1..9,i))/10",
+    "exact": "4862"
+  },
+  {
+    "id": "c33_catalan_ten",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Catalan C10=(1/11)C(20,10).",
+    "expr": "(product(i in 11..20,i)/product(i in 1..10,i))/11",
+    "exact": "16796"
+  },
+  {
+    "id": "c33_partition_twelve_pentagonal",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Pentagonal recurrence p(12)=p(11)+p(10)-p(7)-p(5)+p(0).",
+    "expr": "56+42-15-7+1",
+    "exact": "77"
+  },
+  {
+    "id": "c33_partition_fifteen_pentagonal",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Pentagonal recurrence p(15)=p(14)+p(13)-p(10)-p(8)+p(3)+p(0).",
+    "expr": "135+101-42-22+3+1",
+    "exact": "176"
+  },
+  {
+    "id": "c33_partition_distinct_twelve",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Partitions of 12 into distinct parts, counted by largest part 12,11,10,9,8,7,6,5, give 1+1+1+2+2+3+3+2; equivalently the x^12 coefficient of prod_{i=1}^{12}(1+x^i).",
+    "expr": "1+1+1+2+2+3+3+2",
+    "exact": "15"
+  },
+  {
+    "id": "c33_partition_exactly_four_parts_fourteen",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Partitions of 14 into exactly 4 parts, counted by smallest part 1,2,3, give 14+7+2; equivalently the x^14 coefficient of x^4/((1-x)(1-x^2)(1-x^3)(1-x^4)).",
+    "expr": "14+7+2",
+    "exact": "23"
+  },
+  {
+    "id": "c33_partition_odd_eleven",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Partitions of 11 into odd parts, counted by largest part 11,9,7,5,3,1, give 1+1+2+4+3+1; equivalently the x^11 coefficient of the odd-parts generating function.",
+    "expr": "1+1+2+4+3+1",
+    "exact": "12"
+  },
+  {
+    "id": "c33_derangements_ten",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "Derangements D10 by inclusion-exclusion: sum (-1)^k 10!/k!.",
+    "expr": "3628800-3628800+1814400-604800+151200-30240+5040-720+90-10+1",
+    "exact": "1334961"
+  },
+  {
+    "id": "c33_gf_scaled_binomial_eleven_six",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "x^6 coefficient of (1+3x)^11 is C(11,6)3^6.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((1+3*x)^11,x,6),x=0)/720",
+    "exact": "336798"
+  },
+  {
+    "id": "c33_gf_inverse_seventh_coeff_nine",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "x^9 coefficient of 1/(1-x)^7 is C(9+6,6).",
+    "expr": "product(i in 10..15,i)/product(i in 1..6,i)",
+    "exact": "5005"
+  },
+  {
+    "id": "c33_gf_geometric_cube_scaled_coeff_six",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "x^6 coefficient of 1/(1-3x)^4 is C(9,3)3^6.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/(1-3*x)^4,x,6),x=0)/720",
+    "exact": "61236"
+  },
+  {
+    "id": "c33_gf_shifted_inverse_coeff_twelve",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "x^12 coefficient of x^4/(1-x)^6 equals x^8 coefficient of 1/(1-x)^6, C(13,5).",
+    "expr": "product(i in 9..13,i)/product(i in 1..5,i)",
+    "exact": "1287"
+  },
+  {
+    "id": "c33_gf_trinomial_seventh_coeff_seven",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "x^7 coefficient of (1+x+x^2)^7 by trinomial expansion.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((1+x+x^2)^7,x,7),x=0)/5040",
+    "exact": "393"
+  },
+  {
+    "id": "c33_gf_coin_one_four_five_twenty",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Ways to make 20 with 1,4,5 coins: for each number c of 5-coins, floor((20-5c)/4)+1 choices for the 4-coins; equivalently the x^20 coefficient of 1/((1-x)(1-x^4)(1-x^5)).",
+    "expr": "sum(c in 0..4,floor((20-5*c)/4)+1)",
+    "exact": "16"
+  },
+  {
+    "id": "c33_gf_exp_four_coeff_five",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "x^5 coefficient of exp(4x) is 4^5/5!.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(exp(4*x),x,5),x=0)/120",
+    "exact": "128/15"
+  },
+  {
+    "id": "c33_gf_negative_log_scaled_coeff_six",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "x^6 coefficient of -log(1-2x) is 2^6/6.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(-log(1-2*x),x,6),x=0)/720",
+    "exact": "32/3"
+  },
+  {
+    "id": "c33_gf_sqrt_scaled_coeff_four",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "x^4 coefficient of sqrt(1+4x) is binom(1/2,4)4^4=-10.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sqrt(1+4*x),x,4),x=0)/24",
+    "exact": "-10"
+  },
+  {
+    "id": "c33_gf_inverse_sqrt_scaled_coeff_four",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "x^4 coefficient of 1/sqrt(1-8x) is C(8,4)2^4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/sqrt(1-8*x),x,4),x=0)/24",
+    "exact": "1120"
+  },
+  {
+    "id": "c33_gf_fibonacci_coeff_fifteen",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "x^15 coefficient of x/(1-x-x^2) is F_15=F_14+F_13=377+233.",
+    "expr": "377+233",
+    "exact": "610"
+  },
+  {
+    "id": "c33_gf_catalan_coeff_eight",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "x^8 coefficient of the Catalan generating function is C8=(1/9)C(16,8).",
+    "expr": "(product(i in 9..16,i)/product(i in 1..8,i))/9",
+    "exact": "1430"
+  },
+  {
+    "id": "c33_rec_tribonacci_twelve",
+    "source": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec07-08.pdf",
+    "reference": "MIT 18.200 Lectures 7-8, Generating Functions",
+    "reason": "Tribonacci recurrence t12=t11+t10+t9=149+81+44.",
+    "expr": "149+81+44",
+    "exact": "274"
+  },
+  {
+    "id": "c33_rec_involutions_eleven",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Involutions a(n)=a(n-1)+(n-1)a(n-2): a11=a10+10*a9=9496+10*2620.",
+    "expr": "9496+10*2620",
+    "exact": "35696"
+  },
+  {
+    "id": "c33_rec_motzkin_nine_convolution",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Motzkin recurrence M9=M8+sum_{k=0}^{7} M_k M_{7-k}=323+512 with M=(1,1,2,4,9,21,51,127,323).",
+    "expr": "323+(127+51+42+36+36+42+51+127)",
+    "exact": "835"
+  },
+  {
+    "id": "c33_ie_union_three_sets_large",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "Inclusion-exclusion for three sets with the stated single, pair, and triple sizes.",
+    "expr": "84+67+59-31-26-22+11",
+    "exact": "142"
+  },
+  {
+    "id": "c33_ie_divisible_three_seven_eleven_1000",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "Count integers up to 1000 divisible by 3, 7, or 11 by inclusion-exclusion.",
+    "expr": "floor(1000/3)+floor(1000/7)+floor(1000/11)-floor(1000/21)-floor(1000/33)-floor(1000/77)+floor(1000/231)",
+    "exact": "480"
+  },
+  {
+    "id": "c33_ie_coprime_to_210",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "Euler totient phi(210)=210(1-1/2)(1-1/3)(1-1/5)(1-1/7).",
+    "expr": "210*(1-1/2)*(1-1/3)*(1-1/5)*(1-1/7)",
+    "exact": "48"
+  },
+  {
+    "id": "c33_ie_surjections_nine_five",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "Surjections from 9 to 5 by inclusion-exclusion over missed values.",
+    "expr": "5^9-5*4^9+10*3^9-10*2^9+5",
+    "exact": "834120"
+  },
+  {
+    "id": "c33_ie_bounded_compositions_twentyfive",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "Solutions of x1+...+x5=25 with each xi<=6, by inclusion-exclusion subtracting 7 for violations.",
+    "expr": "(product(i in 26..29,i)/product(i in 1..4,i))-5*(product(i in 19..22,i)/product(i in 1..4,i))+10*(product(i in 12..15,i)/product(i in 1..4,i))-10*(product(i in 5..8,i)/product(i in 1..4,i))",
+    "exact": "126"
+  },
+  {
+    "id": "c33_ie_strings_all_five_symbols",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "Length-12 strings over 5 symbols using every symbol, by inclusion-exclusion.",
+    "expr": "5^12-5*4^12+10*3^12-10*2^12+5",
+    "exact": "165528000"
+  },
+  {
+    "id": "c33_ie_at_least_one_fixed_ten",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "Permutations of 10 with at least one fixed point: 10!-D10.",
+    "expr": "product(i in 1..10,i)-1334961",
+    "exact": "2293839"
+  },
+  {
+    "id": "c33_ie_passwords_digit_seven",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "Length-7 alphanumeric passwords containing at least one digit: 36^7-26^7.",
+    "expr": "36^7-26^7",
+    "exact": "70332353920"
+  },
+  {
+    "id": "c33_ie_lattice_avoiding_point",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "Paths from (0,0) to (9,8) avoiding (4,3): total minus paths through the point.",
+    "expr": "(product(i in 10..17,i)/product(i in 1..8,i))-(product(i in 5..7,i)/product(i in 1..3,i))*(product(i in 6..10,i)/product(i in 1..5,i))",
+    "exact": "15490"
+  },
+  {
+    "id": "c33_ie_committee_avoiding_three_pairs",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "Choose 6 from 14 containing neither member-pair fully, for 3 disjoint forbidden pairs, by inclusion-exclusion.",
+    "expr": "(product(i in 9..14,i)/product(i in 1..6,i))-3*(product(i in 9..12,i)/product(i in 1..4,i))+3*(product(i in 9..10,i)/product(i in 1..2,i))-1",
+    "exact": "1652"
+  },
+  {
+    "id": "c33_ie_exactly_two_properties_large",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring00/archive/lectures/L14.pdf",
+    "reference": "MIT 6.042J Lecture 14, Inclusion-Exclusion",
+    "reason": "Exactly-two count from pairwise sum 41 and triple count 13: 41-3*13.",
+    "expr": "41-3*13",
+    "exact": "2"
+  },
+  {
+    "id": "c33_burnside_ternary_necklaces_nine",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Burnside for ternary necklaces of 9 beads under rotation.",
+    "expr": "(3^9+2*3^3+6*3)/9",
+    "exact": "2195"
+  },
+  {
+    "id": "c33_burnside_square_colorings_four",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Burnside for 4-colorings of square vertices under rotation: (256+16+4+4)/4.",
+    "expr": "(4^4+4^2+2*4)/4",
+    "exact": "70"
+  },
+  {
+    "id": "c33_burnside_cube_faces_three",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Burnside for 3-colorings of cube faces under the 24 rotations.",
+    "expr": "(3^6+6*3^3+3*3^4+8*3^2+6*3^3)/24",
+    "exact": "57"
+  },
+  {
+    "id": "c33_cayley_trees_eight",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec05-06.pdf",
+    "reference": "MIT 18.200 Lectures 5-6, Counting",
+    "reason": "Cayley's formula: labeled trees on 8 vertices number 8^(8-2).",
+    "expr": "8^6",
+    "exact": "262144"
+  }
+]

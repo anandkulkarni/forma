@@ -1,0 +1,517 @@
+[
+  {
+    "id": "bio21_gen_dihybrid_dominant_recessive_class",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "AaBb x AaBb: P(A_)=3/4 and P(bb)=1/4, independent, giving 3/16.",
+    "expr": "(3/4)*(1/4)",
+    "exact": "3/16"
+  },
+  {
+    "id": "bio21_gen_trihybrid_all_dominant",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "AaBbCc self-cross: each locus shows the dominant phenotype with probability 3/4, so (3/4)^3.",
+    "expr": "(3/4)^3",
+    "exact": "27/64"
+  },
+  {
+    "id": "bio21_gen_trihybrid_expected_count",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "Of 64 offspring from AaBbCc x AaBbCc, the expected A_B_C_ count is 64*(3/4)^3.",
+    "expr": "64*(3/4)^3",
+    "exact": "27"
+  },
+  {
+    "id": "bio21_gen_tetrahybrid_all_dominant",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "Four independently assorting heterozygous loci each give the dominant phenotype with probability 3/4.",
+    "expr": "(3/4)^4",
+    "exact": "81/256"
+  },
+  {
+    "id": "bio21_gen_incomplete_dominance_intermediate",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "Aa x Aa with incomplete dominance: heterozygotes arise two ways, 2*(1/2)*(1/2).",
+    "expr": "2*(1/2)*(1/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "bio21_gen_recessive_epistasis_class",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "In a 9:3:4 recessive-epistasis ratio the aa__ class is 4/16 of offspring.",
+    "expr": "4/16",
+    "exact": "1/4"
+  },
+  {
+    "id": "bio21_gen_complementary_epistasis_count",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "Complementary genes give 9/16 double-dominant offspring; of 160 the expected count is 90.",
+    "expr": "160*9/16",
+    "exact": "90"
+  },
+  {
+    "id": "bio21_gen_duplicate_dominant_recessive_count",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "Duplicate dominant genes give a 15:1 ratio; of 320 offspring the expected double-recessive count is 20.",
+    "expr": "320/16",
+    "exact": "20"
+  },
+  {
+    "id": "bio21_gen_recombination_frequency",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "18 recombinant offspring among 240 gives a recombination frequency of 18/240.",
+    "expr": "18/240",
+    "exact": "3/40"
+  },
+  {
+    "id": "bio21_gen_map_distance_centimorgans",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "42 recombinants among 350 offspring is 12 percent recombination, i.e. 12 cM.",
+    "expr": "100*42/350",
+    "exact": "12"
+  },
+  {
+    "id": "bio21_gen_parental_gamete_frequency",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "With recombination frequency 1/5, each parental gamete class has frequency (1-1/5)/2.",
+    "expr": "(1-1/5)/2",
+    "exact": "2/5"
+  },
+  {
+    "id": "bio21_gen_recombinant_gamete_frequency",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "With recombination frequency 3/10, each recombinant gamete class has frequency (3/10)/2.",
+    "expr": "(3/10)/2",
+    "exact": "3/20"
+  },
+  {
+    "id": "bio21_gen_haldane_map_distance",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "Haldane mapping function: -50*log(1-2r) cM with r=1/5. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(-50*log(1-2/5), digits: 16)",
+    "approx": 25.541281188299536,
+    "atol": 1e-14
+  },
+  {
+    "id": "bio21_gen_chi_square_single_term",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "Chi-square term (observed-expected)^2/expected with observed 84 and expected 96.",
+    "expr": "(84-96)^2/96",
+    "exact": "3/2"
+  },
+  {
+    "id": "bio21_gen_chi_square_dihybrid_total",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "9:3:3:1 with n=160 expects 90,30,30,10; observed 96,24,32,8 gives the summed chi-square terms.",
+    "expr": "(96-90)^2/90+(24-30)^2/30+(32-30)^2/30+(8-10)^2/10",
+    "exact": "32/15"
+  },
+  {
+    "id": "bio21_gen_pedigree_carrier_child_risk",
+    "source": "https://openstax.org/books/biology/pages/12-3-laws-of-inheritance",
+    "reference": "OpenStax Biology 12.3 laws of inheritance",
+    "reason": "Unaffected sibling of an affected child is a carrier with probability 2/3; with a partner carrier probability 1/50, an affected child has probability (2/3)*(1/50)*(1/4).",
+    "expr": "(2/3)*(1/50)*(1/4)",
+    "exact": "1/300"
+  },
+  {
+    "id": "bio21_pop_hw_homozygous_dominant_freq",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1 Hardy-Weinberg",
+    "reason": "Hardy-Weinberg: p=7/10 gives AA frequency p^2.",
+    "expr": "(7/10)^2",
+    "exact": "49/100"
+  },
+  {
+    "id": "bio21_pop_hw_expected_heterozygote_count",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1 Hardy-Weinberg",
+    "reason": "p=13/20, q=7/20: expected heterozygotes among 400 are 400*2pq.",
+    "expr": "400*2*(13/20)*(7/20)",
+    "exact": "182"
+  },
+  {
+    "id": "bio21_pop_hw_q_from_recessive_freq",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1 Hardy-Weinberg",
+    "reason": "Recessive phenotype frequency q^2=4/25, so q is its square root.",
+    "expr": "sqrt(4/25)",
+    "exact": "2/5"
+  },
+  {
+    "id": "bio21_pop_allele_freq_from_counts",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1 Hardy-Weinberg",
+    "reason": "64 AA, 32 Aa, 4 aa: A copies are 2*64+32 out of 200 total copies.",
+    "expr": "(2*64+32)/(2*100)",
+    "exact": "4/5"
+  },
+  {
+    "id": "bio21_pop_hw_genotype_freq_sum",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1 Hardy-Weinberg",
+    "reason": "p=2/7, q=5/7: p^2+2pq+q^2 must equal 1.",
+    "expr": "(2/7)^2+2*(2/7)*(5/7)+(5/7)^2",
+    "exact": "1"
+  },
+  {
+    "id": "bio21_pop_mean_fitness",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1 Hardy-Weinberg",
+    "reason": "p=q=1/2 with fitnesses 1, 4/5, 3/5: mean fitness is the genotype-frequency-weighted average.",
+    "expr": "(1/2)^2*1+2*(1/2)*(1/2)*(4/5)+(1/2)^2*(3/5)",
+    "exact": "4/5"
+  },
+  {
+    "id": "bio21_pop_allele_freq_after_selection",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1 Hardy-Weinberg",
+    "reason": "p' = p(p*wAA+q*wAa)/mean fitness with p=q=1/2, wAA=1, wAa=4/5, mean fitness 4/5.",
+    "expr": "(1/2)*((1/2)*1+(1/2)*(4/5))/(4/5)",
+    "exact": "9/16"
+  },
+  {
+    "id": "bio21_pop_selection_coefficient",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1 Hardy-Weinberg",
+    "reason": "Relative fitness 17/20 means selection coefficient s=1-17/20.",
+    "expr": "1-17/20",
+    "exact": "3/20"
+  },
+  {
+    "id": "bio21_pop_overdominance_equilibrium",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1 Hardy-Weinberg",
+    "reason": "Heterozygote advantage with wAA=7/10, wAa=1, waa=1/2: p*=(1-waa)/((1-wAA)+(1-waa)).",
+    "expr": "(1-1/2)/((1-7/10)+(1-1/2))",
+    "exact": "5/8"
+  },
+  {
+    "id": "bio21_pop_mutation_equilibrium",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1 Hardy-Weinberg",
+    "reason": "Forward mutation 1/1000 and back mutation 1/500 balance at q=mu/(mu+nu).",
+    "expr": "(1/1000)/((1/1000)+(1/500))",
+    "exact": "1/3"
+  },
+  {
+    "id": "bio21_pop_migration_allele_freq",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1 Hardy-Weinberg",
+    "reason": "Migration rate 1/20 from a population with p=1/5 into one with p=3/5: p'=(1-m)p+m*pm.",
+    "expr": "(1-1/20)*(3/5)+(1/20)*(1/5)",
+    "exact": "29/50"
+  },
+  {
+    "id": "bio21_pop_drift_variance",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877 Lecture 4 drift/selection",
+    "reason": "Wright-Fisher drift variance pq/(2N) with p=3/10, q=7/10, N=25.",
+    "expr": "(3/10)*(7/10)/(2*25)",
+    "exact": "21/5000"
+  },
+  {
+    "id": "bio21_pop_heterozygosity_decay",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877 Lecture 4 drift/selection",
+    "reason": "Heterozygosity 1/2 decays by factor (1-1/(2N)) per generation; N=20, two generations.",
+    "expr": "(1/2)*(1-1/(2*20))^2",
+    "exact": "1521/3200"
+  },
+  {
+    "id": "bio21_pop_inbreeding_heterozygosity",
+    "source": "https://openstax.org/books/biology/pages/19-1-population-evolution",
+    "reference": "OpenStax Biology 19.1 Hardy-Weinberg",
+    "reason": "p=q=1/2 with inbreeding F=1/8: heterozygosity 2pq(1-F).",
+    "expr": "2*(1/2)*(1/2)*(1-1/8)",
+    "exact": "7/16"
+  },
+  {
+    "id": "bio21_pop_effective_size_sex_ratio",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877 Lecture 4 drift/selection",
+    "reason": "Ne=4*Nm*Nf/(Nm+Nf) with 10 males and 30 females.",
+    "expr": "4*10*30/(10+30)",
+    "exact": "30"
+  },
+  {
+    "id": "bio21_pop_neutral_fixation_probability",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877 Lecture 4 drift/selection",
+    "reason": "A neutral allele at frequency 7/40 fixes with probability equal to its frequency.",
+    "expr": "7/40",
+    "exact": "7/40"
+  },
+  {
+    "id": "bio21_pop_haldane_fixation_approximation",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877 Lecture 4 drift/selection",
+    "reason": "Haldane approximation: a beneficial allele with advantage s=3/100 fixes with probability about 2s.",
+    "expr": "2*(3/100)",
+    "exact": "3/50"
+  },
+  {
+    "id": "bio21_pop_mutation_selection_recessive",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877 Lecture 4 drift/selection",
+    "reason": "Recessive deleterious allele balance q=sqrt(mu/s) with mu=1/10000, s=1/25.",
+    "expr": "sqrt((1/10000)/(1/25))",
+    "exact": "1/20"
+  },
+  {
+    "id": "bio21_pop_mutation_selection_dominant",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877 Lecture 4 drift/selection",
+    "reason": "Dominant deleterious allele balance q=mu/s with mu=1/5000, s=1/10.",
+    "expr": "(1/5000)/(1/10)",
+    "exact": "1/500"
+  },
+  {
+    "id": "bio21_pop_exponential_growth_rate",
+    "source": "https://openstax.org/books/biology/pages/45-3-environmental-limits-to-population-growth",
+    "reference": "OpenStax Biology 45.3 logistic growth eq. 45.9",
+    "reason": "Exponential growth dN/dt=rN with r=1/20 per year and N=400.",
+    "expr": "(1/20)*400",
+    "exact": "20"
+  },
+  {
+    "id": "bio21_pop_logistic_growth_rate",
+    "source": "https://openstax.org/books/biology/pages/45-3-environmental-limits-to-population-growth",
+    "reference": "OpenStax Biology 45.3 logistic growth eq. 45.9",
+    "reason": "Logistic dN/dt=rN(K-N)/K with r=1/10, N=300, K=1000.",
+    "expr": "(1/10)*300*(1000-300)/1000",
+    "exact": "21"
+  },
+  {
+    "id": "bio21_pop_logistic_max_growth",
+    "source": "https://openstax.org/books/biology/pages/45-3-environmental-limits-to-population-growth",
+    "reference": "OpenStax Biology 45.3 logistic growth eq. 45.9",
+    "reason": "Logistic growth is maximal at N=K/2, giving rK/4 with r=1/5, K=800.",
+    "expr": "(1/5)*800/4",
+    "exact": "40"
+  },
+  {
+    "id": "bio21_pop_doubling_time",
+    "source": "https://openstax.org/books/biology/pages/45-3-environmental-limits-to-population-growth",
+    "reference": "OpenStax Biology 45.3 logistic growth eq. 45.9",
+    "reason": "Doubling time log(2)/r with r=1/25 per year. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(log(2)/(1/25), digits: 16)",
+    "approx": 17.328679513998633,
+    "atol": 1e-14
+  },
+  {
+    "id": "bio21_pop_exponential_population_size",
+    "source": "https://openstax.org/books/biology/pages/45-3-environmental-limits-to-population-growth",
+    "reference": "OpenStax Biology 45.3 logistic growth eq. 45.9",
+    "reason": "N=N0*exp(rt) with N0=50 and rt=log(3), so the population triples.., so atol 1e-14 covers rounding. Allow four floating-point spacings at this magnitude.",
+    "expr": "numeric(50*exp(log(3)), digits: 16)",
+    "approx": 150.0,
+    "atol": 1.1e-13
+  },
+  {
+    "id": "bio21_pop_mark_recapture_estimate",
+    "source": "https://openstax.org/books/biology/pages/45-3-environmental-limits-to-population-growth",
+    "reference": "OpenStax Biology 45.3 logistic growth eq. 45.9",
+    "reason": "Lincoln-Petersen estimate N=M*C/R with M=40 marked, C=50 caught, R=10 recaptured.",
+    "expr": "40*50/10",
+    "exact": "200"
+  },
+  {
+    "id": "bio21_enz_mm_rate_saturating",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Michaelis-Menten v=Vmax*S/(Km+S) with Vmax=90, Km=3, S=6.",
+    "expr": "90*6/(3+6)",
+    "exact": "60"
+  },
+  {
+    "id": "bio21_enz_mm_rate_low_substrate",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Vmax=90, Km=3, S=1 gives v=90/4.",
+    "expr": "90*1/(3+1)",
+    "exact": "45/2"
+  },
+  {
+    "id": "bio21_enz_mm_fraction_of_vmax",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Fraction of Vmax is S/(Km+S) with S=12, Km=4.",
+    "expr": "12/(4+12)",
+    "exact": "3/4"
+  },
+  {
+    "id": "bio21_enz_kcat_from_vmax",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "kcat=Vmax/[E]total with Vmax=240 per second and enzyme 3 units.",
+    "expr": "240/3",
+    "exact": "80"
+  },
+  {
+    "id": "bio21_enz_enzyme_amount_from_vmax",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "[E]total=Vmax/kcat with Vmax=180 and kcat=60.",
+    "expr": "180/60",
+    "exact": "3"
+  },
+  {
+    "id": "bio21_enz_km_from_rate_constants",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Km=(k-1+kcat)/k1 with k-1=40, kcat=20, k1=12.",
+    "expr": "(40+20)/12",
+    "exact": "5"
+  },
+  {
+    "id": "bio21_enz_specificity_constant",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "kcat/Km with kcat=450 and Km=9/2.",
+    "expr": "450/(9/2)",
+    "exact": "100"
+  },
+  {
+    "id": "bio21_enz_low_substrate_slope",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "At low substrate v is approximately (Vmax/Km)S; Vmax=96, Km=8 gives slope 12.",
+    "expr": "96/8",
+    "exact": "12"
+  },
+  {
+    "id": "bio21_enz_lineweaver_burk_slope",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Lineweaver-Burk slope Km/Vmax with Km=7, Vmax=140.",
+    "expr": "7/140",
+    "exact": "1/20"
+  },
+  {
+    "id": "bio21_enz_lineweaver_burk_intercept",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Lineweaver-Burk intercept 1/Vmax with Vmax=140.",
+    "expr": "1/140",
+    "exact": "1/140"
+  },
+  {
+    "id": "bio21_enz_lineweaver_burk_x_intercept",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Lineweaver-Burk x-intercept is -1/Km with Km=7.",
+    "expr": "-1/7",
+    "exact": "-1/7"
+  },
+  {
+    "id": "bio21_enz_hanes_woolf_intercept",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Hanes-Woolf intercept Km/Vmax with Km=5, Vmax=60.",
+    "expr": "5/60",
+    "exact": "1/12"
+  },
+  {
+    "id": "bio21_enz_eadie_hofstee_slope",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Eadie-Hofstee slope is -Km; with Km=9/2 the slope is -9/2.",
+    "expr": "-9/2",
+    "exact": "-9/2"
+  },
+  {
+    "id": "bio21_enz_competitive_apparent_km",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Competitive inhibition: apparent Km=Km(1+I/Ki) with Km=6, I=4, Ki=2.",
+    "expr": "6*(1+4/2)",
+    "exact": "18"
+  },
+  {
+    "id": "bio21_enz_competitive_rate",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "With apparent Km=18, Vmax=120, S=6: v=120*6/(18+6).",
+    "expr": "120*6/(18+6)",
+    "exact": "30"
+  },
+  {
+    "id": "bio21_enz_noncompetitive_apparent_vmax",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Pure noncompetitive inhibition divides Vmax by (1+I/Ki)=4: 200/4.",
+    "expr": "200/(1+3)",
+    "exact": "50"
+  },
+  {
+    "id": "bio21_enz_uncompetitive_rate",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Uncompetitive inhibition with alpha=4 divides Vmax=160 and Km=8 by 4; at S=2, v=(160/4)*2/((8/4)+2).",
+    "expr": "(160/4)*2/((8/4)+2)",
+    "exact": "20"
+  },
+  {
+    "id": "bio21_enz_mixed_inhibition_rate",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Mixed inhibition v=Vmax*S/(alpha*Km+alpha'*S) with Vmax=100, S=4, Km=2, alpha=2, alpha'=4.",
+    "expr": "100*4/(2*2+4*4)",
+    "exact": "20"
+  },
+  {
+    "id": "bio21_enz_cheng_prusoff_ic50",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Cheng-Prusoff IC50=Ki(1+S/Km) with Ki=3, S=8, Km=4.",
+    "expr": "3*(1+8/4)",
+    "exact": "9"
+  },
+  {
+    "id": "bio21_enz_hill_fraction_cooperative",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Hill fraction S^n/(K^n+S^n) with n=2, K=3, S=6.",
+    "expr": "6^2/(3^2+6^2)",
+    "exact": "4/5"
+  },
+  {
+    "id": "bio21_enz_hill_fraction_low",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Hill fraction with n=3, K=2, S=1 is 1/(8+1).",
+    "expr": "1^3/(2^3+1^3)",
+    "exact": "1/9"
+  },
+  {
+    "id": "bio21_enz_substrate_inhibition_rate",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Substrate inhibition v=Vmax*S/(Km+S+S^2/Ki) with Vmax=100, S=4, Km=2, Ki=8.",
+    "expr": "100*4/(2+4+4^2/8)",
+    "exact": "50"
+  },
+  {
+    "id": "bio21_enz_ph_activity_fraction",
+    "source": "https://openstax.org/books/biology/pages/6-5-enzymes",
+    "reference": "OpenStax Biology 6.5 enzymes",
+    "reason": "Fraction in the active deprotonated form 1/(1+10^(pKa-pH)) with pKa=6, pH=7, i.e. 1/(1+1/10).",
+    "expr": "1/(1+1/10)",
+    "exact": "10/11"
+  }
+]

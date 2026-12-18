@@ -1,0 +1,432 @@
+[
+  {
+    "id": "gmeas28_complement_in_finite_window",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 6, Lebesgue measure",
+    "reason": "Inside a window of length 7, a set of measure 9/4 has complement measure 7-9/4=19/4.",
+    "expr": "7-9/4",
+    "exact": "19/4"
+  },
+  {
+    "id": "gmeas28_outer_cover_three_intervals",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 6, outer measure",
+    "reason": "The displayed interval cover has total length 1/3+1/5+1/7=71/105, an outer-measure upper bound.",
+    "expr": "1/3+1/5+1/7",
+    "exact": "71/105"
+  },
+  {
+    "id": "gmeas28_subadditivity_overlap_gap",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 6, outer measure",
+    "reason": "Intervals [0,2] and [1,4] have lengths summing to 5 while their union has length 4, so the overlap gap is 1.",
+    "expr": "(2+3)-4",
+    "exact": "1"
+  },
+  {
+    "id": "gmeas28_translation_invariance_interval",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 9, translation invariance",
+    "reason": "Translating [-3,5] by 11 gives [8,16], whose Lebesgue measure remains 8.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1, x, 8, 16)",
+    "exact": "8"
+  },
+  {
+    "id": "gmeas28_dilation_measure_factor",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 9, dilation invariance",
+    "reason": "Dilation by -3 multiplies one-dimensional Lebesgue measure by |-3|=3; an interval of length 2 becomes length 6.",
+    "expr": "abs(-3)*2",
+    "exact": "6"
+  },
+  {
+    "id": "gmeas28_rotation_area_invariance",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 9, rotation invariance",
+    "reason": "Rotation preserves area, so a 3 by 5 rectangle still has area 15 after rotation.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(1, y, 0, 5), x, 0, 3)",
+    "exact": "15"
+  },
+  {
+    "id": "gmeas28_shear_area_factor",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 9, invariance under linear maps",
+    "reason": "The shear matrix [[1,2],[0,1]] has determinant 1, hence preserves Lebesgue area.",
+    "expr": "1*1-2*0",
+    "exact": "1"
+  },
+  {
+    "id": "gmeas28_polar_sector_area",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 18, Fubini in polar coordinates",
+    "reason": "With Jacobian r, the sector 0<=r<=2, 0<=theta<=pi/3 has area (pi/3)*(2^2/2)=2pi/3; residual is zero.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "simplify(integrate(integrate(x, x, 0, 2), y, 0, pi/3)-2*pi/3)",
+    "exact": "0"
+  },
+  {
+    "id": "gmeas28_spherical_octant_volume",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 18, Fubini in spherical coordinates",
+    "reason": "The spherical Jacobian rho^2 sin(phi) over the unit octant gives (1/3)*(pi/2)*1=pi/6; residual is zero.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "simplify(integrate(integrate(integrate(x^2*sin(y), x, 0, 1), y, 0, pi/2), x, 0, pi/2)-pi/6)",
+    "exact": "0"
+  },
+  {
+    "id": "gmeas28_outer_regularity_open_interval",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 6, outer regularity",
+    "reason": "Enlarging [0,1] by 1/100 on both sides gives an open interval of length 51/50 approximating it from outside.",
+    "expr": "1+2/100",
+    "exact": "51/50"
+  },
+  {
+    "id": "gmeas28_inner_regularity_compact_interval",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 6, inner regularity",
+    "reason": "The compact interval [1/100,99/100] inside (0,1) has length 49/50, approximating from within.",
+    "expr": "99/100-1/100",
+    "exact": "49/50"
+  },
+  {
+    "id": "gmeas28_generalized_cantor_remaining",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 8, Cantor set",
+    "reason": "If each stage retains total proportion 3/5, after four stages the remaining measure is (3/5)^4=81/625.",
+    "expr": "(3/5)^4",
+    "exact": "81/625"
+  },
+  {
+    "id": "gmeas28_jordan_positive_mass_linear",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, Lebesgue decomposition",
+    "reason": "For density 3x-1 on [0,1], the positive part integrates over [1/3,1] to 2/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(3*x-1, x, 1/3, 1)",
+    "exact": "2/3"
+  },
+  {
+    "id": "gmeas28_jordan_negative_mass_linear",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, Lebesgue decomposition",
+    "reason": "The negative part of density 3x-1 has magnitude integral_0^(1/3)(1-3x)=1/6.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1-3*x, x, 0, 1/3)",
+    "exact": "1/6"
+  },
+  {
+    "id": "gmeas28_total_variation_linear_density",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, signed measures",
+    "reason": "Total variation adds positive and negative masses: 2/3+1/6=5/6.",
+    "expr": "2/3+1/6",
+    "exact": "5/6"
+  },
+  {
+    "id": "gmeas28_complex_measure_total_variation",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, signed measures",
+    "reason": "A complex density 3+4i has modulus 5; over an interval of length 2 its total variation is 10.",
+    "expr": "sqrt(3^2+4^2)*2",
+    "exact": "10"
+  },
+  {
+    "id": "gmeas28_finite_signed_atoms_variation",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, signed measures",
+    "reason": "Atoms with masses 2,-3,5,-7 have total variation 2+3+5+7=17.",
+    "expr": "abs(2)+abs(-3)+abs(5)+abs(-7)",
+    "exact": "17"
+  },
+  {
+    "id": "gmeas28_hahn_positive_mass_atoms",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, Hahn decomposition",
+    "reason": "For atoms 2,-3,5,-7, the Hahn positive set carries mass 2+5=7.",
+    "expr": "2+5",
+    "exact": "7"
+  },
+  {
+    "id": "gmeas28_rn_beta_density_half_mass",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, Radon-Nikodym theorem",
+    "reason": "Density 6x(1-x) has antiderivative 3x^2-2x^3, so mass on [0,1/2] is 1/2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(6*x*(1-x), x, 0, 1/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gmeas28_rn_beta_density_point_value",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, Radon-Nikodym theorem",
+    "reason": "The Radon-Nikodym density 6x(1-x) at x=1/4 equals 9/8.",
+    "expr": "6*(1/4)*(3/4)",
+    "exact": "9/8"
+  },
+  {
+    "id": "gmeas28_rn_reciprocal_density",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, Radon-Nikodym theorem",
+    "reason": "Where dnu/dmu=9/8, the reciprocal density dmu/dnu is 8/9.",
+    "expr": "1/(9/8)",
+    "exact": "8/9"
+  },
+  {
+    "id": "gmeas28_lebesgue_decomposition_total",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, Lebesgue decomposition",
+    "reason": "Measure 2dx+3delta_0+Cantor measure has total mass 2+3+1=6 on [0,1].",
+    "expr": "2+3+1",
+    "exact": "6"
+  },
+  {
+    "id": "gmeas28_stieltjes_jump_total_mass",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, Stieltjes measures",
+    "reason": "For F(x)=x^2+2H(x-1/2), dF mass on [0,1] is continuous mass 1 plus jump mass 2, total 3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(2*x, x, 0, 1)+2",
+    "exact": "3"
+  },
+  {
+    "id": "gmeas28_stieltjes_first_moment",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, Stieltjes measures",
+    "reason": "For dF=2x dx+2delta_(1/2), integral x dF equals 2/3+1=5/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x*2*x, x, 0, 1)+2*(1/2)",
+    "exact": "5/3"
+  },
+  {
+    "id": "gmeas28_pushforward_square_density",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, pushforward measures",
+    "reason": "If X is uniform on [0,1], Y=X^2 has density 1/(2sqrt(y)); at y=1/4 this is 1.",
+    "expr": "1/(2*sqrt(1/4))",
+    "exact": "1"
+  },
+  {
+    "id": "gmeas28_conditional_expectation_projection_norm",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 15, L2 projection",
+    "reason": "Averaging x^2 over [0,1/2] and [1/2,1] gives 1/12 and 7/12; squared L2 norm of the projection is (1/2)(1/144+49/144)=25/144.",
+    "expr": "(1/2)*((1/12)^2+(7/12)^2)",
+    "exact": "25/144"
+  },
+  {
+    "id": "gmeas28_product_measure_rectangle_variants",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 19, product measure",
+    "reason": "Product measure of [0,3/2] by [0,4/3] is (3/2)(4/3)=2.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(1, y, 0, 4/3), x, 0, 3/2)",
+    "exact": "2"
+  },
+  {
+    "id": "gmeas28_fubini_signed_cancellation",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 19, Fubini theorem",
+    "reason": "The integrable function x-y is antisymmetric on the unit square, so its double integral is 0.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(x-y, y, 0, 1), x, 0, 1)",
+    "exact": "0"
+  },
+  {
+    "id": "gmeas28_tonelli_double_series",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 18, Tonelli theorem",
+    "reason": "Tonelli gives sum_{m,n>=1}2^-m3^-n=(sum_m2^-m)(sum_n3^-n)=1*(1/2)=1/2.",
+    "expr": "1*(1/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gmeas28_fubini_exponential_product",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 19, Fubini theorem",
+    "reason": "Separating exp(x+y) on the unit square gives (e-1)^2; residual is zero.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "simplify(integrate(integrate(exp(x+y), y, 0, 1), x, 0, 1)-(e-1)^2)",
+    "exact": "0"
+  },
+  {
+    "id": "gmeas28_section_measure_triangle",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 18, Tonelli theorem",
+    "reason": "For the triangle x>=0,y>=0,x+y<=2, the vertical section at x=1/2 has length 3/2.",
+    "expr": "2-1/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "gmeas28_convolution_indicators_midpoint",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 20, convolutions",
+    "reason": "Convolution of 1_[0,1] with itself at 1/2 is overlap length 1/2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1, x, 1/2, 1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gmeas28_young_exponent_two_four_thirds",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 21, Young inequality",
+    "reason": "For p=2,q=4/3, Young exponent satisfies 1/r=1/2+3/4-1=1/4, so r=4.",
+    "expr": "1/(1/2+3/4-1)",
+    "exact": "4"
+  },
+  {
+    "id": "gmeas28_approximate_identity_quadratic_average",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 21, mollifiers",
+    "reason": "Averaging x^2 over [-1/2,1/2] gives (1/1) integral =1/12, tending to value 0 at the center as width shrinks.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^2, x, -1/2, 1/2)",
+    "exact": "1/12"
+  },
+  {
+    "id": "gmeas28_kernel_operator_row_mass",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 19, product measure",
+    "reason": "Kernel K(x,y)=x+y has row integral over y in [0,1] at x=1/4 equal to 1/4+1/2=3/4.",
+    "setup": "symbol y: Real",
+    "expr": "integrate(1/4+y, y, 0, 1)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gmeas28_sigma_finite_exhaustion_mass",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 19, product measure",
+    "reason": "Exhausting by sets of measure 1-2^-n gives at n=5 mass 31/32 increasing to total mass 1.",
+    "expr": "1-(1/2)^5",
+    "exact": "31/32"
+  },
+  {
+    "id": "gmeas28_product_density_normalization",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 19, product measure",
+    "reason": "Density 4xy on the unit square integrates to 4*(1/2)*(1/2)=1, a product probability density.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(4*x*y, y, 0, 1), x, 0, 1)",
+    "exact": "1"
+  },
+  {
+    "id": "gmeas28_lp_l3_norm_linear",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 15, Lp spaces",
+    "reason": "||x||_3 on [0,3] is (integral_0^3 x^3)^(1/3)=(81/4)^(1/3). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((integrate(x^3, x, 0, 3))^(1/3), digits: 16)",
+    "approx": 2.725680889248209,
+    "atol": 1e-14
+  },
+  {
+    "id": "gmeas28_lp_l4_norm_constant_small_interval",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 15, Lp spaces",
+    "reason": "Constant 2 on interval length 1/16 has L4 norm 2*(1/16)^(1/4)=1.",
+    "expr": "2*(1/16)^(1/4)",
+    "exact": "1"
+  },
+  {
+    "id": "gmeas28_dual_sequence_l3_norm",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 15, Lp duality",
+    "reason": "Sequence (1,2) has l3 norm (1^3+2^3)^(1/3)=9^(1/3). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((1^3+2^3)^(1/3), digits: 16)",
+    "approx": 2.080083823051904,
+    "atol": 1e-14
+  },
+  {
+    "id": "gmeas28_holder_gap_linear_constant",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 14, Holder inequality",
+    "reason": "On [0,2], integral x*1=2 while ||x||_2||1||_2=4/sqrt(3); Holder gap is 4/sqrt(3)-2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(4/sqrt(3)-2, digits: 16)",
+    "approx": 0.309401076758503,
+    "atol": 1e-14
+  },
+  {
+    "id": "gmeas28_minkowski_sequence_gap",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 14, Minkowski inequality",
+    "reason": "For vectors (3,0) and (0,4), l2 norms sum to 7 while sum vector norm is 5, gap 2.",
+    "expr": "(3+4)-sqrt(3^2+4^2)",
+    "exact": "2"
+  },
+  {
+    "id": "gmeas28_interpolation_theta_l1_l4_to_l2",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 24, Marcinkiewicz interpolation",
+    "reason": "Interpolation 1/2=(1-theta)/1+theta/4 gives theta=2/3.",
+    "expr": "(1-1/2)/(1-1/4)",
+    "exact": "2/3"
+  },
+  {
+    "id": "gmeas28_weak_l1_quasinorm_reciprocal",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 24, distribution functions",
+    "reason": "For f(x)=1/x on (0,1], t*m{f>t}=1 for t>=1, so weak L1 quasinorm is 1.",
+    "expr": "4*(1/4)",
+    "exact": "1"
+  },
+  {
+    "id": "gmeas28_lebesgue_differentiation_cubic_average",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 23, Lebesgue differentiation",
+    "reason": "Average of x^3 over [1/2,3/2] is ((3/2)^4-(1/2)^4)/4=5/4, approaching value 1 as interval shrinks to 1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^3, x, 1/2, 3/2)",
+    "exact": "5/4"
+  },
+  {
+    "id": "gmeas28_density_point_interval_ratio",
+    "source": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 18.125 (graduate) Lecture 23, Lebesgue differentiation",
+    "reason": "At x=1/4, small intervals lie inside [0,1/2], so density ratio of that set is 1.",
+    "expr": "(1/10)/(1/10)",
+    "exact": "1"
+  },
+  {
+    "id": "gmeas28_bounded_variation_piecewise",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, bounded variation",
+    "reason": "A path rising 2, falling 1, then rising 3 has total variation 2+1+3=6.",
+    "expr": "2+1+3",
+    "exact": "6"
+  },
+  {
+    "id": "gmeas28_absolutely_continuous_variation_square",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, absolutely continuous functions",
+    "reason": "F(x)=x^2 on [0,2] has variation integral_0^2 2x dx=4.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(2*x, x, 0, 2)",
+    "exact": "4"
+  },
+  {
+    "id": "gmeas28_brunn_minkowski_squares",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, Steiner symmetrization",
+    "reason": "Minkowski sum of squares side 2 and 3 is square side 5 with area 25, matching (sqrt4+sqrt9)^2.",
+    "expr": "(sqrt(4)+sqrt(9))^2",
+    "exact": "25"
+  },
+  {
+    "id": "gmeas28_isodiametric_disk_ratio",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, isodiametric inequality",
+    "reason": "A disk diameter 2 has area pi, so area divided by pi is 1 in the isodiametric extremal ratio.",
+    "expr": "simplify(pi*(2/2)^2/pi)",
+    "exact": "1"
+  },
+  {
+    "id": "gmeas28_periodic_orbit_ergodic_average",
+    "source": "https://math.mit.edu/~dyatlov/125spring16/",
+    "reference": "MIT 18.125 (graduate) Spring 2016, ergodic averages",
+    "reason": "Equal weights on a period-4 orbit with values 1,2,3,6 give ergodic average 3.",
+    "expr": "(1+2+3+6)/4",
+    "exact": "3"
+  }
+]

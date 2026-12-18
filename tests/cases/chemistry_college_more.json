@@ -1,0 +1,499 @@
+[
+  {
+    "id": "chem27_iodine_for_aluminum",
+    "source": "https://openstax.org/books/chemistry/pages/4-3-reaction-stoichiometry",
+    "reference": "OpenStax Chemistry 2e 4.3 Reaction Stoichiometry",
+    "reason": "For 2Al+3I2->2AlI3, 6/5 mol Al requires (6/5)*(3/2)=9/5 mol I2.",
+    "expr": "(6/5)*(3/2)",
+    "exact": "9/5"
+  },
+  {
+    "id": "chem27_calcium_hydroxide_required",
+    "source": "https://openstax.org/books/chemistry/pages/4-3-reaction-stoichiometry",
+    "reference": "OpenStax Chemistry 2e 4.3 Reaction Stoichiometry",
+    "reason": "For 3Ca(OH)2+2H3PO4->Ca3(PO4)2+6H2O, 4/3 mol acid requires (4/3)*(3/2)=2 mol base.",
+    "expr": "(4/3)*(3/2)",
+    "exact": "2"
+  },
+  {
+    "id": "chem27_hcl_from_chlorine",
+    "source": "https://openstax.org/books/chemistry/pages/4-3-reaction-stoichiometry",
+    "reference": "OpenStax Chemistry 2e 4.3 Reaction Stoichiometry",
+    "reason": "H2+Cl2->2HCl, so 5/2 mol Cl2 forms 5 mol HCl.",
+    "expr": "(5/2)*2",
+    "exact": "5"
+  },
+  {
+    "id": "chem27_limiting_extent_ammonia",
+    "source": "https://openstax.org/books/chemistry/pages/4-3-reaction-stoichiometry",
+    "reference": "OpenStax Chemistry 2e 4.3 Reaction Stoichiometry",
+    "reason": "With 2 mol N2 and 3 mol H2, extents allowed are 2 and 3/3=1; the minimum, written with abs, is 1 mol of reaction.",
+    "expr": "(2+1-abs(2-1))/2",
+    "exact": "1"
+  },
+  {
+    "id": "chem27_excess_hydrogen_left",
+    "source": "https://openstax.org/books/chemistry/pages/4-3-reaction-stoichiometry",
+    "reference": "OpenStax Chemistry 2e 4.3 Reaction Stoichiometry",
+    "reason": "1 mol N2 consumes 3 mol H2; starting from 5 mol H2 leaves 2 mol.",
+    "expr": "5-3*1",
+    "exact": "2"
+  },
+  {
+    "id": "chem27_percent_yield",
+    "source": "https://openstax.org/books/chemistry/pages/4-3-reaction-stoichiometry",
+    "reference": "OpenStax Chemistry 2e 4.3 Reaction Stoichiometry",
+    "reason": "Percent yield is actual/theoretical*100 = (18/25)*100=72 percent.",
+    "expr": "(18/25)*100",
+    "exact": "72"
+  },
+  {
+    "id": "chem27_theoretical_mass_co2",
+    "source": "https://openstax.org/books/chemistry/pages/4-3-reaction-stoichiometry",
+    "reference": "OpenStax Chemistry 2e 4.3 Reaction Stoichiometry",
+    "reason": "2 mol CO2 at a stated 44 g/mol has mass 88 g.",
+    "expr": "2*44",
+    "exact": "88"
+  },
+  {
+    "id": "chem27_moles_glucose",
+    "source": "https://openstax.org/books/chemistry/pages/4-3-reaction-stoichiometry",
+    "reference": "OpenStax Chemistry 2e 4.3 Reaction Stoichiometry",
+    "reason": "90 g glucose at a stated 180 g/mol is 90/180=1/2 mol.",
+    "expr": "90/180",
+    "exact": "1/2"
+  },
+  {
+    "id": "chem27_carbon_mass_fraction_co2",
+    "source": "https://openstax.org/books/chemistry/pages/4-3-reaction-stoichiometry",
+    "reference": "OpenStax Chemistry 2e 4.3 Reaction Stoichiometry",
+    "reason": "Using C=12 and O=16, carbon mass fraction in CO2 is 12/(12+2*16)=3/11.",
+    "expr": "12/(12+2*16)",
+    "exact": "3/11"
+  },
+  {
+    "id": "chem27_empirical_hydrogen_ratio",
+    "source": "https://openstax.org/books/chemistry/pages/4-3-reaction-stoichiometry",
+    "reference": "OpenStax Chemistry 2e 4.3 Reaction Stoichiometry",
+    "reason": "Amounts C:H:O = 3/10:6/10:3/10 give H/C=2 in the empirical formula.",
+    "expr": "(6/10)/(3/10)",
+    "exact": "2"
+  },
+  {
+    "id": "chem27_molecular_formula_multiplier",
+    "source": "https://openstax.org/books/chemistry/pages/4-3-reaction-stoichiometry",
+    "reference": "OpenStax Chemistry 2e 4.3 Reaction Stoichiometry",
+    "reason": "A molar mass of 180 with empirical-unit mass 30 gives multiplier 180/30=6.",
+    "expr": "180/30",
+    "exact": "6"
+  },
+  {
+    "id": "chem27_solution_moles_molarity",
+    "source": "https://openstax.org/books/chemistry/pages/4-3-reaction-stoichiometry",
+    "reference": "OpenStax Chemistry 2e 4.3 Reaction Stoichiometry",
+    "reason": "Moles = molarity*volume = (1/5 mol/L)*(7/20 L)=7/100 mol.",
+    "expr": "(1/5)*(7/20)",
+    "exact": "7/100"
+  },
+  {
+    "id": "chem27_titration_acid_moles",
+    "source": "https://openstax.org/books/chemistry/pages/4-3-reaction-stoichiometry",
+    "reference": "OpenStax Chemistry 2e 4.3 Reaction Stoichiometry",
+    "reason": "(1/10 mol/L)*(25/1000 L)=1/400 mol of acid.",
+    "expr": "(1/10)*(25/1000)",
+    "exact": "1/400"
+  },
+  {
+    "id": "chem27_neutrons_chlorine37",
+    "source": "https://openstax.org/books/chemistry/pages/2-3-atomic-structure-and-symbolism",
+    "reference": "OpenStax Chemistry 2e 2.3 Atomic Structure and Symbolism",
+    "reason": "Neutrons = mass number - atomic number = 37-17=20.",
+    "expr": "37-17",
+    "exact": "20"
+  },
+  {
+    "id": "chem27_electrons_iron3plus",
+    "source": "https://openstax.org/books/chemistry/pages/2-3-atomic-structure-and-symbolism",
+    "reference": "OpenStax Chemistry 2e 2.3 Atomic Structure and Symbolism",
+    "reason": "Fe has Z=26; Fe3+ has lost 3 electrons, leaving 23.",
+    "expr": "26-3",
+    "exact": "23"
+  },
+  {
+    "id": "chem27_mass_number_iron56",
+    "source": "https://openstax.org/books/chemistry/pages/2-3-atomic-structure-and-symbolism",
+    "reference": "OpenStax Chemistry 2e 2.3 Atomic Structure and Symbolism",
+    "reason": "Mass number = protons+neutrons = 26+30=56.",
+    "expr": "26+30",
+    "exact": "56"
+  },
+  {
+    "id": "chem27_ion_charge_calcium",
+    "source": "https://openstax.org/books/chemistry/pages/2-3-atomic-structure-and-symbolism",
+    "reference": "OpenStax Chemistry 2e 2.3 Atomic Structure and Symbolism",
+    "reason": "Charge = protons-electrons = 20-18=+2.",
+    "expr": "20-18",
+    "exact": "2"
+  },
+  {
+    "id": "chem27_average_atomic_mass_boron_like",
+    "source": "https://openstax.org/books/chemistry/pages/2-3-atomic-structure-and-symbolism",
+    "reference": "OpenStax Chemistry 2e 2.3 Atomic Structure and Symbolism",
+    "reason": "Isotopes of mass 10 and 11 with fractions 1/5 and 4/5 average to 10/5+44/5=54/5.",
+    "expr": "10*(1/5)+11*(4/5)",
+    "exact": "54/5"
+  },
+  {
+    "id": "chem27_heavy_isotope_abundance",
+    "source": "https://openstax.org/books/chemistry/pages/2-3-atomic-structure-and-symbolism",
+    "reference": "OpenStax Chemistry 2e 2.3 Atomic Structure and Symbolism",
+    "reason": "For masses 10 and 11 averaging 54/5, heavy fraction x satisfies 10+x=54/5, so x=4/5.",
+    "expr": "54/5-10",
+    "exact": "4/5"
+  },
+  {
+    "id": "chem27_amu_carbon12_fraction",
+    "source": "https://openstax.org/books/chemistry/pages/2-3-atomic-structure-and-symbolism",
+    "reference": "OpenStax Chemistry 2e 2.3 Atomic Structure and Symbolism",
+    "reason": "One amu is exactly 1/12 of a carbon-12 atom's mass.",
+    "expr": "1/12",
+    "exact": "1/12"
+  },
+  {
+    "id": "chem27_proton_electron_mass_ratio",
+    "source": "https://openstax.org/books/chemistry/pages/2-3-atomic-structure-and-symbolism",
+    "reference": "OpenStax Chemistry 2e 2.3 Atomic Structure and Symbolism",
+    "reason": "Using table masses 1.00727 amu and 0.00055 amu, the ratio is about 1831.4; numeric value., atol 1e-14. Allow four floating-point spacings at this magnitude.",
+    "expr": "numeric(100727/55, digits: 16)",
+    "approx": 1831.4,
+    "atol": 9.1e-13
+  },
+  {
+    "id": "chem27_valence_electrons_sulfur",
+    "source": "https://openstax.org/books/chemistry/pages/2-3-atomic-structure-and-symbolism",
+    "reference": "OpenStax Chemistry 2e 2.3 Atomic Structure and Symbolism",
+    "reason": "Sulfur is in group 16, so a main-group atom has 16-10=6 valence electrons.",
+    "expr": "16-10",
+    "exact": "6"
+  },
+  {
+    "id": "chem27_max_electrons_n4_shell",
+    "source": "https://openstax.org/books/chemistry/pages/2-3-atomic-structure-and-symbolism",
+    "reference": "OpenStax Chemistry 2e 2.3 Atomic Structure and Symbolism",
+    "reason": "A shell holds 2n^2 electrons; for n=4 this is 32.",
+    "expr": "2*4^2",
+    "exact": "32"
+  },
+  {
+    "id": "chem27_sodium_effective_nuclear_charge",
+    "source": "https://openstax.org/books/chemistry/pages/2-3-atomic-structure-and-symbolism",
+    "reference": "OpenStax Chemistry 2e 2.3 Atomic Structure and Symbolism",
+    "reason": "With a stated core shielding of 10, sodium's valence Zeff is approximately 11-10=1.",
+    "expr": "11-10",
+    "exact": "1"
+  },
+  {
+    "id": "chem27_neutron_proton_ratio_lead208",
+    "source": "https://openstax.org/books/chemistry/pages/2-3-atomic-structure-and-symbolism",
+    "reference": "OpenStax Chemistry 2e 2.3 Atomic Structure and Symbolism",
+    "reason": "Pb-208 has 208-82=126 neutrons and 82 protons; ratio 126/82=63/41.",
+    "expr": "(208-82)/82",
+    "exact": "63/41"
+  },
+  {
+    "id": "chem27_formal_charge_ammonium_n",
+    "source": "https://openstax.org/books/chemistry/pages/7-4-formal-charges-and-resonance",
+    "reference": "OpenStax Chemistry 2e 7.4 Formal Charges and Resonance",
+    "reason": "Formal charge = valence - lone - bonds = 5-0-4=+1 for N in NH4+.",
+    "expr": "5-0-4",
+    "exact": "1"
+  },
+  {
+    "id": "chem27_formal_charge_hydronium_o",
+    "source": "https://openstax.org/books/chemistry/pages/7-4-formal-charges-and-resonance",
+    "reference": "OpenStax Chemistry 2e 7.4 Formal Charges and Resonance",
+    "reason": "For O in H3O+: 6-2-3=+1.",
+    "expr": "6-2-3",
+    "exact": "1"
+  },
+  {
+    "id": "chem27_formal_charge_carbon_monoxide_c",
+    "source": "https://openstax.org/books/chemistry/pages/7-4-formal-charges-and-resonance",
+    "reference": "OpenStax Chemistry 2e 7.4 Formal Charges and Resonance",
+    "reason": "For C in :C#O: with a triple bond: 4-2-3=-1.",
+    "expr": "4-2-3",
+    "exact": "-1"
+  },
+  {
+    "id": "chem27_formal_charge_nitrate_single_o",
+    "source": "https://openstax.org/books/chemistry/pages/7-4-formal-charges-and-resonance",
+    "reference": "OpenStax Chemistry 2e 7.4 Formal Charges and Resonance",
+    "reason": "A singly bonded nitrate O has 6 lone electrons: 6-6-1=-1.",
+    "expr": "6-6-1",
+    "exact": "-1"
+  },
+  {
+    "id": "chem27_formal_charge_carbonate_c",
+    "source": "https://openstax.org/books/chemistry/pages/7-4-formal-charges-and-resonance",
+    "reference": "OpenStax Chemistry 2e 7.4 Formal Charges and Resonance",
+    "reason": "Carbonate C has four bonds: 4-0-4=0.",
+    "expr": "4-0-4",
+    "exact": "0"
+  },
+  {
+    "id": "chem27_formal_charge_sulfate_s",
+    "source": "https://openstax.org/books/chemistry/pages/7-4-formal-charges-and-resonance",
+    "reference": "OpenStax Chemistry 2e 7.4 Formal Charges and Resonance",
+    "reason": "Expanded-octet sulfate S with six bonds: 6-0-6=0.",
+    "expr": "6-0-6",
+    "exact": "0"
+  },
+  {
+    "id": "chem27_nitrate_resonance_bond_order",
+    "source": "https://openstax.org/books/chemistry/pages/7-4-formal-charges-and-resonance",
+    "reference": "OpenStax Chemistry 2e 7.4 Formal Charges and Resonance",
+    "reason": "Nitrate averages one double and two single bonds: (2+1+1)/3=4/3.",
+    "expr": "(2+1+1)/3",
+    "exact": "4/3"
+  },
+  {
+    "id": "chem27_benzene_resonance_bond_order",
+    "source": "https://openstax.org/books/chemistry/pages/7-4-formal-charges-and-resonance",
+    "reference": "OpenStax Chemistry 2e 7.4 Formal Charges and Resonance",
+    "reason": "Benzene averages alternating double and single bonds: (2+1)/2=3/2.",
+    "expr": "(2+1)/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "chem27_valence_electrons_co2",
+    "source": "https://openstax.org/books/chemistry/pages/7-4-formal-charges-and-resonance",
+    "reference": "OpenStax Chemistry 2e 7.4 Formal Charges and Resonance",
+    "reason": "CO2 valence electrons: carbon 4 plus two oxygens at 6 each gives 16.",
+    "expr": "4+2*6",
+    "exact": "16"
+  },
+  {
+    "id": "chem27_valence_electrons_ammonium",
+    "source": "https://openstax.org/books/chemistry/pages/7-4-formal-charges-and-resonance",
+    "reference": "OpenStax Chemistry 2e 7.4 Formal Charges and Resonance",
+    "reason": "NH4+ valence electrons: 5+4*1-1 for the positive charge = 8.",
+    "expr": "5+4*1-1",
+    "exact": "8"
+  },
+  {
+    "id": "chem27_octet_deficit_boron_bf3",
+    "source": "https://openstax.org/books/chemistry/pages/7-4-formal-charges-and-resonance",
+    "reference": "OpenStax Chemistry 2e 7.4 Formal Charges and Resonance",
+    "reason": "Boron in BF3 has 6 electrons around it, 2 short of an octet.",
+    "expr": "8-6",
+    "exact": "2"
+  },
+  {
+    "id": "chem27_formal_charge_sum_sulfate",
+    "source": "https://openstax.org/books/chemistry/pages/7-4-formal-charges-and-resonance",
+    "reference": "OpenStax Chemistry 2e 7.4 Formal Charges and Resonance",
+    "reason": "Sulfate formal charges sum to the ion charge: 0+0+0-1-1=-2.",
+    "expr": "0+0+0-1-1",
+    "exact": "-2"
+  },
+  {
+    "id": "chem27_boyle_final_pressure",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 2e 9.2 Ideal Gas Law",
+    "reason": "Boyle: P2=P1V1/V2=2*3/4=3/2 in stated pressure units.",
+    "expr": "2*3/4",
+    "exact": "3/2"
+  },
+  {
+    "id": "chem27_charles_final_volume",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 2e 9.2 Ideal Gas Law",
+    "reason": "Charles: V2=V1T2/T1=2*450/300=3 L.",
+    "expr": "2*450/300",
+    "exact": "3"
+  },
+  {
+    "id": "chem27_amontons_final_pressure",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 2e 9.2 Ideal Gas Law",
+    "reason": "Amontons: P2=P1T2/T1=1*400/300=4/3 atm.",
+    "expr": "1*400/300",
+    "exact": "4/3"
+  },
+  {
+    "id": "chem27_avogadro_final_volume",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 2e 9.2 Ideal Gas Law",
+    "reason": "Avogadro: tripling amount from 2 to 3 mol scales 5 L by 3/2 to 15/2 L.",
+    "expr": "5*(3/2)",
+    "exact": "15/2"
+  },
+  {
+    "id": "chem27_ideal_gas_moles_scaled",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 2e 9.2 Ideal Gas Law",
+    "reason": "With stated scaled R=1/10, n=PV/(RT)=2*3/((1/10)*300)=1/5 mol.",
+    "expr": "2*3/((1/10)*300)",
+    "exact": "1/5"
+  },
+  {
+    "id": "chem27_molar_mass_from_density_scaled",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 2e 9.2 Ideal Gas Law",
+    "reason": "M=dRT/P with stated d=2, R=1/10, T=300, P=3 gives 2*(1/10)*300/3=20 g/mol.",
+    "expr": "2*(1/10)*300/3",
+    "exact": "20"
+  },
+  {
+    "id": "chem27_dalton_partial_pressure",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 2e 9.2 Ideal Gas Law",
+    "reason": "Partial pressure = mole fraction*total = (3/10)*5=3/2 atm.",
+    "expr": "(3/10)*5",
+    "exact": "3/2"
+  },
+  {
+    "id": "chem27_dalton_total_pressure",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 2e 9.2 Ideal Gas Law",
+    "reason": "Dalton: total = 6/5+4/5=2 atm.",
+    "expr": "6/5+4/5",
+    "exact": "2"
+  },
+  {
+    "id": "chem27_dry_gas_pressure_over_water",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 2e 9.2 Ideal Gas Law",
+    "reason": "Dry-gas pressure = total - vapor pressure = 760-24=736 torr.",
+    "expr": "760-24",
+    "exact": "736"
+  },
+  {
+    "id": "chem27_graham_rate_ratio_h2_o2",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 2e 9.2 Ideal Gas Law",
+    "reason": "Graham ratio sqrt(M_O2/M_H2)=sqrt(32/2)=4 using stated molar masses.",
+    "expr": "sqrt(32/2)",
+    "exact": "4"
+  },
+  {
+    "id": "chem27_effusion_time_ratio",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 2e 9.2 Ideal Gas Law",
+    "reason": "Effusion time scales as sqrt(M); sqrt(36/9)=2 for the heavier gas.",
+    "expr": "sqrt(36/9)",
+    "exact": "2"
+  },
+  {
+    "id": "chem27_rms_speed_temperature_ratio",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 2e 9.2 Ideal Gas Law",
+    "reason": "rms speed scales as sqrt(T); quadrupling T doubles speed: sqrt(1200/300)=2.",
+    "expr": "sqrt(1200/300)",
+    "exact": "2"
+  },
+  {
+    "id": "chem27_combined_gas_final_volume",
+    "source": "https://openstax.org/books/chemistry/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law",
+    "reference": "OpenStax Chemistry 2e 9.2 Ideal Gas Law",
+    "reason": "Combined law: V2=2*(3/2)*(400/300)=4 L.",
+    "expr": "2*(3/2)*(400/300)",
+    "exact": "4"
+  },
+  {
+    "id": "chem27_molarity_from_moles",
+    "source": "https://openstax.org/books/chemistry/pages/11-4-colligative-properties",
+    "reference": "OpenStax Chemistry 2e 11.4 Colligative Properties",
+    "reason": "Molarity = (1/2 mol)/(2 L)=1/4 mol/L.",
+    "expr": "(1/2)/2",
+    "exact": "1/4"
+  },
+  {
+    "id": "chem27_mass_percent_fraction",
+    "source": "https://openstax.org/books/chemistry/pages/11-4-colligative-properties",
+    "reference": "OpenStax Chemistry 2e 11.4 Colligative Properties",
+    "reason": "Mass fraction = 20/200=1/10, i.e. 10 percent by mass.",
+    "expr": "20/200",
+    "exact": "1/10"
+  },
+  {
+    "id": "chem27_ppm_concentration",
+    "source": "https://openstax.org/books/chemistry/pages/11-4-colligative-properties",
+    "reference": "OpenStax Chemistry 2e 11.4 Colligative Properties",
+    "reason": "5 mg solute in 2 kg solution is 5/2 mg/kg = 5/2 ppm.",
+    "expr": "5/2",
+    "exact": "5/2"
+  },
+  {
+    "id": "chem27_dilution_volume_required",
+    "source": "https://openstax.org/books/chemistry/pages/11-4-colligative-properties",
+    "reference": "OpenStax Chemistry 2e 11.4 Colligative Properties",
+    "reason": "To dilute 1 mol/L to 1/5 mol/L keeping 1/10 L stock, final volume is 1*(1/10)/(1/5)=1/2 L.",
+    "expr": "1*(1/10)/(1/5)",
+    "exact": "1/2"
+  },
+  {
+    "id": "chem27_raoult_vapor_pressure",
+    "source": "https://openstax.org/books/chemistry/pages/11-4-colligative-properties",
+    "reference": "OpenStax Chemistry 2e 11.4 Colligative Properties",
+    "reason": "Raoult: P=(9/10)*100=90 torr for solvent mole fraction 9/10.",
+    "expr": "(9/10)*100",
+    "exact": "90"
+  },
+  {
+    "id": "chem27_vapor_pressure_lowering",
+    "source": "https://openstax.org/books/chemistry/pages/11-4-colligative-properties",
+    "reference": "OpenStax Chemistry 2e 11.4 Colligative Properties",
+    "reason": "Lowering = solute fraction*P0 = (1/10)*100=10 torr.",
+    "expr": "(1/10)*100",
+    "exact": "10"
+  },
+  {
+    "id": "chem27_boiling_point_elevation",
+    "source": "https://openstax.org/books/chemistry/pages/11-4-colligative-properties",
+    "reference": "OpenStax Chemistry 2e 11.4 Colligative Properties",
+    "reason": "With stated Kb=512/1000 and m=2, delta Tb=2*512/1000=128/125 degrees.",
+    "expr": "2*(512/1000)",
+    "exact": "128/125"
+  },
+  {
+    "id": "chem27_freezing_point_depression_nacl",
+    "source": "https://openstax.org/books/chemistry/pages/11-4-colligative-properties",
+    "reference": "OpenStax Chemistry 2e 11.4 Colligative Properties",
+    "reason": "With i=2, m=1/2, stated Kf=186/100: delta Tf=2*(1/2)*(186/100)=93/50 degrees.",
+    "expr": "2*(1/2)*(186/100)",
+    "exact": "93/50"
+  },
+  {
+    "id": "chem27_osmotic_pressure_scaled",
+    "source": "https://openstax.org/books/chemistry/pages/11-4-colligative-properties",
+    "reference": "OpenStax Chemistry 2e 11.4 Colligative Properties",
+    "reason": "Pi=iMRT with i=1, M=1/10, stated scaled R=1/12, T=300 gives 5/2 atm.",
+    "expr": "1*(1/10)*(1/12)*300",
+    "exact": "5/2"
+  },
+  {
+    "id": "chem27_effective_particle_molality",
+    "source": "https://openstax.org/books/chemistry/pages/11-4-colligative-properties",
+    "reference": "OpenStax Chemistry 2e 11.4 Colligative Properties",
+    "reason": "Particle molality = i*m = 3*(1/5)=3/5 mol/kg.",
+    "expr": "3*(1/5)",
+    "exact": "3/5"
+  },
+  {
+    "id": "chem27_henry_law_solubility",
+    "source": "https://openstax.org/books/chemistry/pages/11-4-colligative-properties",
+    "reference": "OpenStax Chemistry 2e 11.4 Colligative Properties",
+    "reason": "Henry solubility = kP with stated k=1/20 and P=2 gives 1/10 mol/L.",
+    "expr": "(1/20)*2",
+    "exact": "1/10"
+  },
+  {
+    "id": "chem27_mixed_solution_molarity",
+    "source": "https://openstax.org/books/chemistry/pages/11-4-colligative-properties",
+    "reference": "OpenStax Chemistry 2e 11.4 Colligative Properties",
+    "reason": "Equal volumes of 1/5 M and 3/5 M average to (1/5+3/5)/2=2/5 M.",
+    "expr": "((1/5)+(3/5))/2",
+    "exact": "2/5"
+  }
+]

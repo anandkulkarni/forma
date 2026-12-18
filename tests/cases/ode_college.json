@@ -1,0 +1,416 @@
+[
+  {
+    "id": "ode_college_decay_value_log_two",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 3",
+    "reason": "For y'=-3y and y(0)=8, y=8e^(-3t); at t=log(2) this is 8/8=1.",
+    "expr": "simplify(8*exp(-3*log(2)))",
+    "exact": "1"
+  },
+  {
+    "id": "ode_college_growth_value_half_log_three",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 3",
+    "reason": "For y'=2y and y(0)=5, y=5e^(2t); at t=log(3)/2 the exponential factor is 3.",
+    "expr": "simplify(5*exp(2*(log(3)/2)))",
+    "exact": "15"
+  },
+  {
+    "id": "ode_college_linear_forced_value",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/4-5-first-order-linear-equations",
+    "reference": "OpenStax Calculus Volume 2, Section 4.5, Eq. 4.23",
+    "reason": "The integrating-factor solution of y'+2y=6 with y(0)=1 is 3-2e^(-2t), equal to 5/2 at log(2).",
+    "expr": "simplify(3-2*exp(-2*log(2)))",
+    "exact": "5/2"
+  },
+  {
+    "id": "ode_college_linear_exponential_forcing_value",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/4-5-first-order-linear-equations",
+    "reference": "OpenStax Calculus Volume 2, Section 4.5, Eq. 4.23",
+    "reason": "y'-y=2 with y(0)=0 has y=2(e^t-1), hence y(log(2))=2.",
+    "expr": "simplify(2*(exp(log(2))-1))",
+    "exact": "2"
+  },
+  {
+    "id": "ode_college_separable_gaussian_value",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 4",
+    "reason": "Separating y'=2ty with y(0)=3 gives y=3e^(t^2); at sqrt(log(2)) the value is 6.",
+    "expr": "simplify(3*exp(sqrt(log(2))^2))",
+    "exact": "6"
+  },
+  {
+    "id": "ode_college_logistic_value_log_three",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation",
+    "reference": "OpenStax Calculus Volume 2, Section 4.4, Theorem 4.2, Eq. 4.11",
+    "reason": "The logistic solution 12/(1+3e^(-t)) has denominator 2 at t=log(3).",
+    "expr": "simplify(12/(1+3*exp(-log(3))))",
+    "exact": "6"
+  },
+  {
+    "id": "ode_college_bernoulli_value_log_three",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 4",
+    "reason": "For y'+y=y^2 and y(0)=1/2, substitution u=1/y gives y=1/(1+e^t), so y(log(3))=1/4.",
+    "expr": "simplify(1/(1+exp(log(3))))",
+    "exact": "1/4"
+  },
+  {
+    "id": "ode_college_polynomial_solution_value",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 3",
+    "reason": "Integrating y'=3t^2-2t with y(0)=4 gives y=t^3-t^2+4, whose value at 2 is 8.",
+    "expr": "2^3-2^2+4",
+    "exact": "8"
+  },
+  {
+    "id": "ode_college_oscillator_value_quarter_period",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 11",
+    "reason": "y=2cos(3t)+sin(3t) solves y''+9y=0; at pi/6 the cosine term vanishes and sine is 1.",
+    "expr": "simplify(2*cos(3*(pi/6))+sin(3*(pi/6)))",
+    "exact": "1"
+  },
+  {
+    "id": "ode_college_distinct_roots_value_log_two",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 11",
+    "reason": "y=e^(2t)+2e^(3t) solves y''-5y'+6y=0; at log(2) it is 4+16=20.",
+    "expr": "simplify(exp(2*log(2))+2*exp(3*log(2)))",
+    "exact": "20"
+  },
+  {
+    "id": "ode_college_repeated_root_value_half",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 12",
+    "reason": "The repeated-root solution (1+3t)e^(-2t) at t=1/2 is (5/2)e^(-1); tolerance covers 15-decimal rounding.",
+    "expr": "numeric((5/2)*exp(-1),digits:16)",
+    "approx": 0.919698602928606,
+    "atol": 1e-14
+  },
+  {
+    "id": "ode_college_variation_parameters_value",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 15",
+    "reason": "y=(e^(2t)+2e^(-t))/3 solves y''-y=e^(2t); at log(2) it is (4+1)/3=5/3.",
+    "expr": "simplify((exp(2*log(2))+2*exp(-log(2)))/3)",
+    "exact": "5/3"
+  },
+  {
+    "id": "ode_college_wronskian_exponentials_log_two",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 11",
+    "reason": "For e^t and e^(3t), the Wronskian is 3e^(4t)-e^(4t)=2e^(4t), equal to 32 at log(2).",
+    "expr": "simplify(2*exp(4*log(2)))",
+    "exact": "32"
+  },
+  {
+    "id": "ode_college_laplace_exponential_at_two",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 26",
+    "reason": "L{e^(-3t)}=1/(s+3), evaluated at s=2.",
+    "setup": "symbol s: Real",
+    "expr": "subst(1/(s+3),s=2)",
+    "exact": "1/5"
+  },
+  {
+    "id": "ode_college_laplace_cubic_at_two",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 26",
+    "reason": "L{t^3}=3!/s^4=6/s^4, evaluated at s=2.",
+    "setup": "symbol s: Real",
+    "expr": "subst(6/s^4,s=2)",
+    "exact": "3/8"
+  },
+  {
+    "id": "ode_college_laplace_sine_at_two",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 26",
+    "reason": "L{sin(2t)}=2/(s^2+4), evaluated at s=2.",
+    "setup": "symbol s: Real",
+    "expr": "subst(2/(s^2+4),s=2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "ode_college_laplace_cosine_at_four",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 26",
+    "reason": "L{cos(3t)}=s/(s^2+9), evaluated at s=4.",
+    "setup": "symbol s: Real",
+    "expr": "subst(s/(s^2+9),s=4)",
+    "exact": "4/25"
+  },
+  {
+    "id": "ode_college_laplace_shifted_cosine_at_three",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 26",
+    "reason": "Exponential shifting gives L{e^(2t)cos(t)}=(s-2)/((s-2)^2+1), equal to 1/2 at s=3.",
+    "setup": "symbol s: Real",
+    "expr": "subst((s-2)/((s-2)^2+1),s=3)",
+    "exact": "1/2"
+  },
+  {
+    "id": "ode_college_laplace_t_exponential_at_two",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 26",
+    "reason": "Differentiating 1/(s+1) with a sign gives L{t e^(-t)}=1/(s+1)^2, equal to 1/9 at s=2.",
+    "setup": "symbol s: Real",
+    "expr": "subst(1/(s+1)^2,s=2)",
+    "exact": "1/9"
+  },
+  {
+    "id": "ode_college_laplace_derivative_rule_value",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 27",
+    "reason": "For y=e^(-2t), L{y'}=s/(s+2)-y(0)=-2/(s+2), equal to -1/2 at s=2.",
+    "setup": "symbol s: Real",
+    "expr": "subst(s/(s+2)-1,s=2)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "ode_college_laplace_second_derivative_value",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 28",
+    "reason": "For y=cos(2t), L{y''}=s^2(s/(s^2+4))-s=-4s/(s^2+4), equal to -1 at s=2.",
+    "setup": "symbol s: Real",
+    "expr": "subst(s^2*(s/(s^2+4))-s,s=2)",
+    "exact": "-1"
+  },
+  {
+    "id": "ode_college_inverse_laplace_exponential_value",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 27",
+    "reason": "The inverse transform of 3/(s+2) is 3e^(-2t), equal to 1/3 at log(3).",
+    "expr": "simplify(3*exp(-2*log(3)))",
+    "exact": "1/3"
+  },
+  {
+    "id": "ode_college_inverse_laplace_sine_value",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 28",
+    "reason": "The inverse transform of 5/(s^2+25) is sin(5t), equal to 1 at pi/10.",
+    "expr": "simplify(sin(5*(pi/10)))",
+    "exact": "1"
+  },
+  {
+    "id": "ode_college_inverse_laplace_damped_cosine_value",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 28",
+    "reason": "Completing the square gives e^(-t)cos(2t); at pi/2 this is -e^(-pi/2), with tolerance for rounding.",
+    "expr": "numeric(-exp(-pi/2),digits:16)",
+    "approx": -0.207879576350762,
+    "atol": 1e-14
+  },
+  {
+    "id": "ode_college_partial_fraction_inverse_value",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 27",
+    "reason": "1/((s+1)(s+2))=1/(s+1)-1/(s+2), whose inverse at log(2) is 1/2-1/4=1/4.",
+    "expr": "simplify(exp(-log(2))-exp(-2*log(2)))",
+    "exact": "1/4"
+  },
+  {
+    "id": "ode_college_convolution_exponentials_log_two",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 25",
+    "reason": "The convolution integral at t=log(2) equals e^(-t)-e^(-2t)=1/4.",
+    "setup": "symbol u: Real",
+    "expr": "simplify(integrate(exp(-(log(2)-u))*exp(-2*u),u,0,log(2)))",
+    "exact": "1/4"
+  },
+  {
+    "id": "ode_college_delayed_step_value_after_delay",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 23",
+    "reason": "The inverse transform of e^(-2s)/s is the unit step delayed to t=2, so its value at t=3 is 1.",
+    "expr": "if 3 >= 2 then 1 else 0",
+    "exact": "1"
+  },
+  {
+    "id": "ode_college_final_value_theorem_limit",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 26",
+    "reason": "For F(s)=2/(s(s+2)), the final-value limit lim sF(s) as s approaches 0 is 1.",
+    "setup": "symbol s: Real",
+    "expr": "limit(s*(2/(s*(s+2))),s,0)",
+    "exact": "1"
+  },
+  {
+    "id": "ode_college_system_symmetric_larger_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 33",
+    "reason": "For [[2,1],[1,2]], trace/2 plus sqrt((trace/2)^2-det) is 2+1=3.",
+    "expr": "2+sqrt(2^2-3)",
+    "exact": "3"
+  },
+  {
+    "id": "ode_college_system_symmetric_smaller_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 33",
+    "reason": "For [[2,1],[1,2]], trace/2 minus sqrt((trace/2)^2-det) is 2-1=1.",
+    "expr": "2-sqrt(2^2-3)",
+    "exact": "1"
+  },
+  {
+    "id": "ode_college_system_eigenvalue_product_determinant",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 33",
+    "reason": "The determinant of [[0,1],[-2,-3]] is 2, the product of eigenvalues -1 and -2.",
+    "expr": "0*(-3)-1*(-2)",
+    "exact": "2"
+  },
+  {
+    "id": "ode_college_system_complex_eigenvalue_imaginary_part",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 34",
+    "reason": "For [[-1,-2],[2,-1]], sqrt(det-(trace/2)^2)=sqrt(5-1)=2 is the imaginary part magnitude.",
+    "expr": "sqrt(5-(-1)^2)",
+    "exact": "2"
+  },
+  {
+    "id": "ode_college_system_repeated_eigenvalue_solution",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 34",
+    "reason": "A Jordan block with eigenvalue 2 contributes t e^(2t); at t=1/2 this is e/2, with tolerance for rounding.",
+    "expr": "numeric(exp(1)/2,digits:16)",
+    "approx": 1.359140914229523,
+    "atol": 1e-14
+  },
+  {
+    "id": "ode_college_system_rotation_exponential_entry",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 34",
+    "reason": "The exponential of (pi/2)[[0,-1],[1,0]] has lower-left entry sin(pi/2)=1.",
+    "expr": "simplify(sin(pi/2))",
+    "exact": "1"
+  },
+  {
+    "id": "ode_college_system_saddle_solution_component",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 35",
+    "reason": "For x'=x and y'=-2y with y(0)=8, y(log(2))=8/4=2.",
+    "expr": "simplify(8*exp(-2*log(2)))",
+    "exact": "2"
+  },
+  {
+    "id": "ode_college_system_fundamental_determinant",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 36",
+    "reason": "Abel's identity gives determinant exp(trace(A)t); trace -3 at t=log(2) gives 1/8.",
+    "expr": "simplify(exp(-3*log(2)))",
+    "exact": "1/8"
+  },
+  {
+    "id": "ode_college_system_triangular_eigenvalue_product",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 33",
+    "reason": "A triangular matrix with diagonal 2,-1,3 has eigenvalue product equal to its determinant -6.",
+    "expr": "2*(-1)*3",
+    "exact": "-6"
+  },
+  {
+    "id": "ode_college_phase_logistic_stable_equilibrium_slope",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 8",
+    "reason": "For x'=x(1-x), the linearization derivative 1-2x at x=1 is -1.",
+    "expr": "1-2*1",
+    "exact": "-1"
+  },
+  {
+    "id": "ode_college_phase_predator_prey_jacobian_determinant",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 38",
+    "reason": "The Jacobian at (2,3) is [[0,-2],[3,0]], whose determinant is 6.",
+    "expr": "0*0-(-2)*3",
+    "exact": "6"
+  },
+  {
+    "id": "ode_college_phase_duffing_jacobian_determinant",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 37",
+    "reason": "For x'=y, y'=x-x^3 at x=1, the Jacobian [[0,1],[-2,0]] has determinant 2.",
+    "expr": "0*0-1*(-2)",
+    "exact": "2"
+  },
+  {
+    "id": "ode_college_phase_limit_cycle_radial_slope",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 39",
+    "reason": "For r'=r(1-r^2), the radial derivative 1-3r^2 at r=1 is -2, so the cycle attracts radially.",
+    "expr": "1-3*1^2",
+    "exact": "-2"
+  },
+  {
+    "id": "ode_college_phase_harmonic_energy_value",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 35",
+    "reason": "For x'=y, y'=-4x, energy (y^2+4x^2)/2 at (1,2) is (4+4)/2=4.",
+    "expr": "(2^2+4*1^2)/2",
+    "exact": "4"
+  },
+  {
+    "id": "ode_college_phase_stable_spiral_discriminant",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/supp_notes/",
+    "reference": "MIT 18.03 Supplementary Notes, Chapter 26",
+    "reason": "For trace -4 and determinant 13, trace^2-4det=16-52=-36, the stable-spiral discriminant.",
+    "expr": "(-4)^2-4*13",
+    "exact": "-36"
+  },
+  {
+    "id": "ode_college_phase_center_trace_det_test",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/supp_notes/",
+    "reference": "MIT 18.03 Supplementary Notes, Chapter 26",
+    "reason": "Trace 0 with determinant 4 gives a linear center, so both stated conditions hold.",
+    "expr": "0 = 0 and 4 > 0",
+    "boolean": true
+  },
+  {
+    "id": "ode_college_series_airy_coefficient_cubic",
+    "source": "https://ocw.mit.edu/courses/res-18-008-calculus-revisited-complex-variables-differential-equations-and-linear-algebra-fall-2011/pages/study-materials/",
+    "reference": "MIT RES.18-008, Part II Lecture 6, Unit 8",
+    "reason": "For Airy y''-xy=0 with a0=1,a1=0, recurrence gives a3=a0/(3*2)=1/6.",
+    "expr": "1/(3*2)",
+    "exact": "1/6"
+  },
+  {
+    "id": "ode_college_series_airy_coefficient_sixth",
+    "source": "https://ocw.mit.edu/courses/res-18-008-calculus-revisited-complex-variables-differential-equations-and-linear-algebra-fall-2011/pages/study-materials/",
+    "reference": "MIT RES.18-008, Part II Lecture 6, Unit 8",
+    "reason": "Continuing Airy recurrence from a3=1/6 gives a6=a3/(6*5)=1/180.",
+    "expr": "(1/6)/(6*5)",
+    "exact": "1/180"
+  },
+  {
+    "id": "ode_college_series_frobenius_larger_indicial_root",
+    "source": "https://ocw.mit.edu/courses/res-18-008-calculus-revisited-complex-variables-differential-equations-and-linear-algebra-fall-2011/pages/study-materials/",
+    "reference": "MIT RES.18-008, Part II Lecture 6, Unit 8",
+    "reason": "For x^2y''+3xy'+(x-1)y=0, the indicial equation r^2+2r-1=0 has larger root -1+sqrt(2); tolerance covers rounding.",
+    "expr": "numeric(-1+sqrt(2),digits:16)",
+    "approx": 0.414213562373095,
+    "atol": 1e-14
+  },
+  {
+    "id": "ode_college_series_euler_indicial_root_product",
+    "source": "https://ocw.mit.edu/courses/res-18-008-calculus-revisited-complex-variables-differential-equations-and-linear-algebra-fall-2011/pages/study-materials/",
+    "reference": "MIT RES.18-008, Part II Lecture 6, Unit 8",
+    "reason": "For x^2y''-2xy'+2y=0, indicial roots are 1 and 2, with product 2.",
+    "expr": "1*2",
+    "exact": "2"
+  },
+  {
+    "id": "ode_college_series_exponential_coefficient_fifth",
+    "source": "https://ocw.mit.edu/courses/res-18-008-calculus-revisited-complex-variables-differential-equations-and-linear-algebra-fall-2011/pages/study-materials/",
+    "reference": "MIT RES.18-008, Part II Lecture 6, Unit 8",
+    "reason": "The series solution of y'=y with y(0)=1 is e^x, whose x^5 coefficient is 1/120.",
+    "expr": "1/120",
+    "exact": "1/120"
+  },
+  {
+    "id": "ode_college_series_variable_coefficient_cubic",
+    "source": "https://ocw.mit.edu/courses/res-18-008-calculus-revisited-complex-variables-differential-equations-and-linear-algebra-fall-2011/pages/study-materials/",
+    "reference": "MIT RES.18-008, Part II Lecture 6, Unit 8",
+    "reason": "For y''+xy'=0 with a1=1, coefficient matching gives 6a3+a1=0, hence a3=-1/6.",
+    "expr": "-1/6",
+    "exact": "-1/6"
+  }
+]

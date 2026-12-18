@@ -1,0 +1,148 @@
+[
+  {
+    "id": "gtopo30_morse_index_negative_eigenvalues",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "The Morse index counts negative Hessian eigenvalues; diag(-2,-3,5,7) has two.",
+    "expr": "sum(i in 1..4, if [-2,-3,5,7][i] < 0 then 1 else 0)",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo30_morse_hessian_signature_diag",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "For diag(-2,-2,2) the signature is (#positive)-(#negative)=1-2.",
+    "expr": "1-2",
+    "exact": "-1"
+  },
+  {
+    "id": "gtopo30_morse_torus_euler_from_counts",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "The alternating sum of torus Morse counts is 1-2+1, the Euler characteristic.",
+    "expr": "1-2+1",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo30_morse_genus3_euler_from_counts",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "A perfect Morse function on a genus-3 surface has counts 1,6,1, so chi=1-6+1.",
+    "expr": "1-6+1",
+    "exact": "-4"
+  },
+  {
+    "id": "gtopo30_morse_cp3_critical_total",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Lectures 23-28, Morse theory",
+    "reason": "CP3 has one critical point in each even degree 0,2,4,6 and none in odd degrees.",
+    "expr": "sum(i in 1..7, [1,0,1,0,1,0,1][i])",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_morse_homology_total_rank_genus4",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 6, Morse homology",
+    "reason": "Morse homology of a genus-4 surface has ranks 1,8,1 in degrees 0,1,2, totaling 10.",
+    "expr": "1+8+1",
+    "exact": "10"
+  },
+  {
+    "id": "gtopo30_transversality_intersection_dim_3_4_6",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965, parametric transversality",
+    "reason": "Transverse submanifolds of dimensions 3 and 4 in a 6-manifold meet in dimension 3+4-6.",
+    "expr": "3+4-6",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo30_hodge_star_square_n5_k2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 15, Hodge star operator",
+    "reason": "On k-forms in dimension n, star squared is (-1)^(k(n-k)); for n=5, k=2 the exponent is 6.",
+    "expr": "(-1)^(2*3)",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo30_hodge_star_square_n4_k1",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 15, Hodge star operator",
+    "reason": "For n=4, k=1, star squared is (-1)^(1*3).",
+    "expr": "(-1)^(1*3)",
+    "exact": "-1"
+  },
+  {
+    "id": "gtopo30_k3_b2_plus",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 24, intersection pairings",
+    "reason": "For K3, b2=22 and signature=-16, so b2^+=(22-16)/2.",
+    "expr": "(22-16)/2",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo30_k3_b2_minus",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 24, intersection pairings",
+    "reason": "For K3, b2^-=(b2-signature)/2=(22+16)/2.",
+    "expr": "(22+16)/2",
+    "exact": "19"
+  },
+  {
+    "id": "gtopo30_k3_h11",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond",
+    "reason": "The K3 Hodge diamond has h20=h02=1 and b2=22, leaving h11=22-1-1.",
+    "expr": "22-1-1",
+    "exact": "20"
+  },
+  {
+    "id": "gtopo30_derham_period_integral_circle",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 1, de Rham cohomology",
+    "reason": "The period of d(theta) over the circle is the integral from 0 to 2*pi, namely 2*pi; tolerance covers 15-decimal rounding.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(integrate(1, x, 0, 2*pi), digits: 16)",
+    "approx": 6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "gtopo30_rochlin_k3_signature_quotient",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lecture 24, spin structures",
+    "reason": "Rochlin's theorem makes the signature of a smooth spin 4-manifold divisible by 16; for K3, -16/16.",
+    "expr": "-16/16",
+    "exact": "-1"
+  },
+  {
+    "id": "gtopo30_seiberg_witten_dimension_example",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Lectures 25-26, Seiberg-Witten equations",
+    "reason": "The expected dimension (c1^2-2*chi-3*sigma)/4 with c1^2=16, chi=12, sigma=-8 is (16-24+24)/4.",
+    "expr": "(16-2*12-3*(-8))/4",
+    "exact": "4"
+  },
+  {
+    "id": "gtopo30_serre_e2_total_dim_t2_over_s2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 24, Serre spectral sequence",
+    "reason": "For fiber T2 over base S2, E2 has total dimension (1+1)*(1+2+1).",
+    "expr": "(1+1)*(1+2+1)",
+    "exact": "8"
+  },
+  {
+    "id": "gtopo30_cartan_sq2_term_count",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 37, Steenrod operations",
+    "reason": "The Cartan formula for Sq2 of a product sums over i=0,1,2, giving three terms.",
+    "expr": "sum(i in 0..2, 1)",
+    "exact": "3"
+  },
+  {
+    "id": "gtopo30_surface_bundle_euler_genus2_genus3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT 18.906 Lecture 24, Serre spectral sequence",
+    "reason": "Euler characteristic multiplies in a fiber bundle: chi of genus-2 base times genus-3 fiber is (-2)*(-4).",
+    "expr": "(-2)*(-4)",
+    "exact": "8"
+  }
+]

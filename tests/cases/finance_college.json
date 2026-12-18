@@ -1,0 +1,576 @@
+[
+  {
+    "id": "fin21_fv_compound",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "1000 grows at 5 percent for two years: 1000*(21/20)^2.",
+    "expr": "1000*(1+5/100)^2",
+    "exact": "2205/2"
+  },
+  {
+    "id": "fin21_pv_discount",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "1210 in two years at 10 percent discounts by (11/10)^2 to 1000.",
+    "expr": "1210/(1+10/100)^2",
+    "exact": "1000"
+  },
+  {
+    "id": "fin21_fv_simple_interest",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "Simple interest adds 4 percent of principal each of three years.",
+    "expr": "500*(1+4/100*3)",
+    "exact": "560"
+  },
+  {
+    "id": "fin21_fv_semiannual",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "6 percent nominal compounded semiannually is 3 percent per half-year, four periods.",
+    "expr": "1000*(1+6/200)^4",
+    "exact": "112550881/100000"
+  },
+  {
+    "id": "fin21_ear_quarterly",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "8 percent nominal quarterly compounds at 2 percent four times; subtract one.",
+    "expr": "(1+8/400)^4-1",
+    "exact": "515201/6250000"
+  },
+  {
+    "id": "fin21_ear_continuous",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "Continuous compounding at 5 percent gives effective rate exp(0.05)-1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(5/100)-1, digits: 16)",
+    "approx": 0.051271096376024,
+    "atol": 1e-14
+  },
+  {
+    "id": "fin21_perpetuity_pv",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "A level perpetuity of 100 at 5 percent is worth 100/(1/20).",
+    "expr": "100/(5/100)",
+    "exact": "2000"
+  },
+  {
+    "id": "fin21_growing_perpetuity_pv",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "First payment 100 growing at 3 percent, discounted at 8 percent: 100/(0.08-0.03).",
+    "expr": "100/(8/100-3/100)",
+    "exact": "2000"
+  },
+  {
+    "id": "fin21_annuity_pv",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "Three payments of 100 at 5 percent: 100*(1-(20/21)^3)/(1/20).",
+    "expr": "100*(1-(20/21)^3)/(5/100)",
+    "exact": "2522000/9261"
+  },
+  {
+    "id": "fin21_annuity_fv",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "Payments of 100 at each year-end accumulate at 10 percent to 100*(1.1^2+1.1+1).",
+    "expr": "100*((11/10)^2+11/10+1)",
+    "exact": "331"
+  },
+  {
+    "id": "fin21_annuity_due_pv",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "An annuity due is the ordinary annuity value shifted one period earlier at 5 percent.",
+    "expr": "105*(100*(1-(20/21)^3)/(5/100))/100",
+    "exact": "126100/441"
+  },
+  {
+    "id": "fin21_loan_payment",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "A 10000 two-year loan at 10 percent: payment = 10000*(1/10)/(1-(10/11)^2).",
+    "expr": "10000*(10/100)/(1-(10/11)^2)",
+    "exact": "121000/21"
+  },
+  {
+    "id": "fin21_npv_project",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "NPV of -1000 now plus 600 in each of two years at 10 percent.",
+    "expr": "-1000+600/(11/10)+600/(11/10)^2",
+    "exact": "5000/121"
+  },
+  {
+    "id": "fin21_doubling_time",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "Doubling at 8 percent solves (1.08)^t=2, so t=log(2)/log(1.08). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(2)/log(108/100), digits: 16)",
+    "approx": 9.006468342000595,
+    "atol": 1e-14
+  },
+  {
+    "id": "fin21_real_rate_fisher",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "Fisher: (1.08/1.03)-1 = 5/103.",
+    "expr": "(108/100)/(103/100)-1",
+    "exact": "5/103"
+  },
+  {
+    "id": "fin21_nominal_rate_fisher",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "Nominal rate compounds 3 percent real with 4 percent inflation.",
+    "expr": "(103/100)*(104/100)-1",
+    "exact": "89/1250"
+  },
+  {
+    "id": "fin21_discount_factor",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "Four-year discount factor at 5 percent is (20/21)^4.",
+    "expr": "1/(1+5/100)^4",
+    "exact": "160000/194481"
+  },
+  {
+    "id": "fin21_deferred_perpetuity",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "A 100 perpetuity starting in year 6 is worth 2000 in year 5, discounted five years at 5 percent.",
+    "expr": "(100/(5/100))/(21/20)^5",
+    "exact": "6400000000/4084101"
+  },
+  {
+    "id": "fin21_growing_annuity_pv",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 1, Present Value Relations",
+    "reason": "Growing annuity: 100/(0.10-0.05) times one minus ((1.05)/(1.10))^2.",
+    "expr": "100/(10/100-5/100)*(1-((105/100)/(110/100))^2)",
+    "exact": "21500/121"
+  },
+  {
+    "id": "fin21_zero_bond_price",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Two-year zero, face 1000, yield 10 percent: 1000/(11/10)^2.",
+    "expr": "1000/(11/10)^2",
+    "exact": "100000/121"
+  },
+  {
+    "id": "fin21_zero_bond_yield",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Price 800 for face 1000 in two years: yield is sqrt(1000/800)-1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sqrt(1000/800)-1, digits: 16)",
+    "approx": 0.118033988749895,
+    "atol": 1e-14
+  },
+  {
+    "id": "fin21_coupon_bond_par",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Coupon 50 and yield 5 percent on face 1000 for two years prices at par.",
+    "expr": "50/(21/20)+1050/(21/20)^2",
+    "exact": "1000"
+  },
+  {
+    "id": "fin21_coupon_bond_discount",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Coupon 40, yield 10 percent, face 1000, two years: below par.",
+    "expr": "40/(11/10)+1040/(11/10)^2",
+    "exact": "108400/121"
+  },
+  {
+    "id": "fin21_coupon_bond_premium",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Coupon 80, yield 5 percent, face 1000, two years: above par.",
+    "expr": "80/(21/20)+1080/(21/20)^2",
+    "exact": "155200/147"
+  },
+  {
+    "id": "fin21_current_yield",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Annual coupon 60 on a price of 960 gives current yield 60/960.",
+    "expr": "60/960",
+    "exact": "1/16"
+  },
+  {
+    "id": "fin21_semiannual_coupon",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "A 6 percent coupon on face 1000 paid semiannually is 30 per period.",
+    "expr": "1000*(6/100)/2",
+    "exact": "30"
+  },
+  {
+    "id": "fin21_macaulay_duration",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Cash flows 100 in year 1 and 1100 in year 2 at 10 percent; PV weights give duration.",
+    "expr": "(1*(100/(11/10))+2*(1100/(11/10)^2))/(100/(11/10)+1100/(11/10)^2)",
+    "exact": "21/11"
+  },
+  {
+    "id": "fin21_modified_duration",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Modified duration is Macaulay duration 21/11 divided by 1.10.",
+    "expr": "(21/11)/(11/10)",
+    "exact": "210/121"
+  },
+  {
+    "id": "fin21_price_change_duration",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "A 0.01 yield rise with modified duration 210/121 on price 1000 lowers price by about 1000*(210/121)*0.01.",
+    "expr": "-1000*(210/121)*(1/100)",
+    "exact": "-2100/121"
+  },
+  {
+    "id": "fin21_forward_rate",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "One-year spot 5 percent and two-year spot 6 percent imply forward (1.06^2/1.05)-1.",
+    "expr": "(106/100)^2/(105/100)-1",
+    "exact": "184/2625"
+  },
+  {
+    "id": "fin21_spot_from_discount_factors",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Discount factors 20/21 and 400/441 imply the second-year forward rate is 5 percent.",
+    "expr": "(20/21)/(400/441)-1",
+    "exact": "1/20"
+  },
+  {
+    "id": "fin21_ytm_one_year",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Pay 950 for 1045 in one year: yield 1045/950-1.",
+    "expr": "1045/950-1",
+    "exact": "1/10"
+  },
+  {
+    "id": "fin21_dirty_price",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Clean price 980 plus accrued interest 25 gives dirty price 1005.",
+    "expr": "980+25",
+    "exact": "1005"
+  },
+  {
+    "id": "fin21_accrued_interest",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Halfway through a semiannual period with 30 coupon, accrued interest is 15.",
+    "expr": "30*(1/2)",
+    "exact": "15"
+  },
+  {
+    "id": "fin21_credit_spread",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Corporate yield 7 percent minus Treasury yield 4 percent is a 3 percent spread.",
+    "expr": "7/100-4/100",
+    "exact": "3/100"
+  },
+  {
+    "id": "fin21_callable_bond_value",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Callable value equals straight value 1050 minus call option value 30.",
+    "expr": "1050-30",
+    "exact": "1020"
+  },
+  {
+    "id": "fin21_convexity_approx_gain",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 2, Fixed-Income Securities",
+    "reason": "Convexity adjustment one-half*C*(dy)^2*P with C=2, dy=0.01, P=1000 adds 0.1.",
+    "expr": "(1/2)*2*(1/100)^2*1000",
+    "exact": "1/10"
+  },
+  {
+    "id": "fin21_ddm_zero_growth",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Constant dividend 4 at required return 8 percent: 4/0.08.",
+    "expr": "4/(8/100)",
+    "exact": "50"
+  },
+  {
+    "id": "fin21_gordon_growth",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Next dividend 3, required return 10 percent, growth 4 percent: 3/0.06.",
+    "expr": "3/(10/100-4/100)",
+    "exact": "50"
+  },
+  {
+    "id": "fin21_gordon_from_d0",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Current dividend 2 growing 5 percent, required return 10 percent: 2*1.05/0.05.",
+    "expr": "2*(105/100)/(10/100-5/100)",
+    "exact": "42"
+  },
+  {
+    "id": "fin21_implied_return_ddm",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Implied return is dividend yield 3/50 plus growth 4 percent.",
+    "expr": "3/50+4/100",
+    "exact": "1/10"
+  },
+  {
+    "id": "fin21_dividend_yield",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Dividend 2.5 on price 50 is a 5 percent yield.",
+    "expr": "(25/10)/50",
+    "exact": "1/20"
+  },
+  {
+    "id": "fin21_capital_gains_yield",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Price rising from 50 to 53 is a 6 percent capital gain.",
+    "expr": "(53-50)/50",
+    "exact": "3/50"
+  },
+  {
+    "id": "fin21_two_stage_ddm",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Dividends 2 then 3, then terminal value 3*1.05/0.05=63 at year 2, discounted at 10 percent.",
+    "expr": "2/(11/10)+(3+63)/(11/10)^2",
+    "exact": "620/11"
+  },
+  {
+    "id": "fin21_pe_ratio",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Price 60 over earnings per share 4 gives a P/E of 15.",
+    "expr": "60/4",
+    "exact": "15"
+  },
+  {
+    "id": "fin21_earnings_yield",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "EPS 4 on price 80 is a 5 percent earnings yield.",
+    "expr": "4/80",
+    "exact": "1/20"
+  },
+  {
+    "id": "fin21_payout_ratio",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Dividend 1.5 on EPS 5 is a 30 percent payout.",
+    "expr": "(15/10)/5",
+    "exact": "3/10"
+  },
+  {
+    "id": "fin21_retention_ratio",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Retaining all but a 30 percent payout leaves 70 percent.",
+    "expr": "1-3/10",
+    "exact": "7/10"
+  },
+  {
+    "id": "fin21_sustainable_growth",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "ROE 12 percent times retention 50 percent gives 6 percent sustainable growth.",
+    "expr": "(12/100)*(1/2)",
+    "exact": "3/50"
+  },
+  {
+    "id": "fin21_pvgo",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Price 50 minus no-growth value EPS/r = 4/0.10=40 leaves PVGO 10.",
+    "expr": "50-4/(10/100)",
+    "exact": "10"
+  },
+  {
+    "id": "fin21_market_cap",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Price 25 with 40 million shares is a market cap of 1000 million.",
+    "expr": "25*40",
+    "exact": "1000"
+  },
+  {
+    "id": "fin21_total_return_holding",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Buy at 40, receive dividend 2, sell at 46: return (46+2-40)/40.",
+    "expr": "(46+2-40)/40",
+    "exact": "1/5"
+  },
+  {
+    "id": "fin21_capm_required_return",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "CAPM: 3 percent plus beta 1.2 times a 5 percent market premium.",
+    "expr": "3/100+(12/10)*(5/100)",
+    "exact": "9/100"
+  },
+  {
+    "id": "fin21_beta_cov_var",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Beta is covariance 0.03 over market variance 0.04.",
+    "expr": "(3/100)/(4/100)",
+    "exact": "3/4"
+  },
+  {
+    "id": "fin21_sharpe_ratio",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 3, Equities / Common Stocks",
+    "reason": "Excess return 6 percent over volatility 15 percent gives Sharpe ratio 0.4. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((6/100)/(15/100), digits: 16)",
+    "approx": 0.4,
+    "atol": 1e-14
+  },
+  {
+    "id": "fin21_call_payoff_itm",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Call strike 50 with stock at 65 pays 15.",
+    "expr": "(abs(65-50)+(65-50))/2",
+    "exact": "15"
+  },
+  {
+    "id": "fin21_call_payoff_otm",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Call strike 70 with stock at 65 expires worthless.",
+    "expr": "(abs(65-70)+(65-70))/2",
+    "exact": "0"
+  },
+  {
+    "id": "fin21_put_payoff_itm",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Put strike 70 with stock at 55 pays 15.",
+    "expr": "(abs(70-55)+(70-55))/2",
+    "exact": "15"
+  },
+  {
+    "id": "fin21_put_payoff_otm",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Put strike 50 with stock at 65 expires worthless.",
+    "expr": "(abs(50-65)+(50-65))/2",
+    "exact": "0"
+  },
+  {
+    "id": "fin21_call_intrinsic_value",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Stock 80, strike 65: intrinsic value is 15.",
+    "expr": "80-65",
+    "exact": "15"
+  },
+  {
+    "id": "fin21_option_time_value",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Premium 18 minus intrinsic value 15 leaves time value 3.",
+    "expr": "18-15",
+    "exact": "3"
+  },
+  {
+    "id": "fin21_put_call_parity_call",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Parity: call = put 4 + stock 100 - strike 95 discounted one year at 5 percent.",
+    "expr": "4+100-95/(21/20)",
+    "exact": "284/21"
+  },
+  {
+    "id": "fin21_put_call_parity_put",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Parity: put = call 12 - stock 100 + strike 95 discounted one year at 5 percent.",
+    "expr": "12-100+95/(21/20)",
+    "exact": "52/21"
+  },
+  {
+    "id": "fin21_forward_price_continuous",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Forward price is spot 100 grown continuously at 5 percent for one year. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(100*exp(5/100), digits: 16)",
+    "approx": 105.1271096376024,
+    "atol": 1e-12
+  },
+  {
+    "id": "fin21_forward_price_discrete",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Forward price is spot 100 grown one year at 5 percent.",
+    "expr": "100*(105/100)",
+    "exact": "105"
+  },
+  {
+    "id": "fin21_binomial_risk_neutral_p",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Up factor 1.2, down 0.9, risk-free growth 1.05: p=(1.05-0.9)/(1.2-0.9).",
+    "expr": "((105/100)-(9/10))/((12/10)-(9/10))",
+    "exact": "1/2"
+  },
+  {
+    "id": "fin21_binomial_call_price",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Stock 100 to 120 or 90, strike 100: payoffs 20 and 0, p=1/2, discounted at 5 percent.",
+    "expr": "((1/2)*20+(1/2)*0)/(105/100)",
+    "exact": "200/21"
+  },
+  {
+    "id": "fin21_binomial_delta",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Delta is payoff spread 20 over stock spread 30.",
+    "expr": "(20-0)/(120-90)",
+    "exact": "2/3"
+  },
+  {
+    "id": "fin21_call_lower_bound",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "European call is worth at least S - K exp(-rT) = 100 - 100 exp(-0.05). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(100-100*exp(-5/100), digits: 16)",
+    "approx": 4.877057549928599,
+    "atol": 1e-14
+  },
+  {
+    "id": "fin21_straddle_payoff",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Straddle struck at 60 with stock at 75 pays the 15 move.",
+    "expr": "abs(75-60)",
+    "exact": "15"
+  },
+  {
+    "id": "fin21_bull_spread_payoff",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 5, Options",
+    "reason": "Long 50 call, short 65 call, stock at 80: payoff capped at 15.",
+    "expr": "(abs(80-50)+(80-50))/2-(abs(80-65)+(80-65))/2",
+    "exact": "15"
+  }
+]

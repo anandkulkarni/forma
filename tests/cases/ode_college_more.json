@@ -1,0 +1,321 @@
+[
+  {
+    "id": "ode21_sys_eigenvector_residual",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Notes LS (linear systems) / Exercises 4",
+    "reason": "A(1,1)=(3,3)=3(1,1), so first residual component is 0.",
+    "expr": "(2*1+1*1)-3*1",
+    "exact": "0"
+  },
+  {
+    "id": "ode21_sys_eigenvector_second",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Notes LS (linear systems) / Exercises 4",
+    "reason": "A(1,-1)=(1,-1), eigenvalue 1; second residual 0.",
+    "expr": "(2*1+1*(-1))-1*1",
+    "exact": "0"
+  },
+  {
+    "id": "ode21_sys_solution_decay_value",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Notes LS (linear systems) / Exercises 4",
+    "reason": "x'=-2x, x(0)=6 gives x=6e^(-2t); at t=log(3)/2 value 6/3=2.",
+    "expr": "simplify(6*exp(-2*(log(3)/2)))",
+    "exact": "2"
+  },
+  {
+    "id": "ode21_sys_coupled_sum_mode",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Notes LS (linear systems) / Exercises 4",
+    "reason": "For x'=y, y'=x with x(0)=1,y(0)=0, x=cosh(t); x(log2)=(2+1/2)/2=5/4.",
+    "expr": "simplify((exp(log(2))+exp(-log(2)))/2)",
+    "exact": "5/4"
+  },
+  {
+    "id": "ode21_sys_nilpotent_exp_entry",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Notes LS (linear systems) / Exercises 4",
+    "reason": "N=[[0,1],[0,0]] has N^2=0 so exp(Nt)=I+Nt; (1,2) entry at t=3 is 3.",
+    "expr": "[[1,3],[0,1]][1,2]",
+    "exact": "3"
+  },
+  {
+    "id": "ode21_sys_equilibrium_x",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Notes LS (linear systems) / Exercises 4",
+    "reason": "Equilibrium of x'=-2x+y+4, y'=x-2y solves 2x-y=4, x-2y=0 giving x=8/3.",
+    "expr": "linearSolve([[2,-1],[1,-2]],[4,0]).solution[1]",
+    "exact": "8/3"
+  },
+  {
+    "id": "ode21_sys_equilibrium_y",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Notes LS (linear systems) / Exercises 4",
+    "reason": "Same equilibrium gives y=4/3.",
+    "expr": "linearSolve([[2,-1],[1,-2]],[4,0]).solution[2]",
+    "exact": "4/3"
+  },
+  {
+    "id": "ode21_sys_stable_spiral_trace",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Notes LS (linear systems) / Exercises 4",
+    "reason": "A=[[-1,-2],[2,-1]] trace -2 <0 with det 5>0: stable spiral; trace value -2.",
+    "expr": "-1 + -1",
+    "exact": "-2"
+  },
+  {
+    "id": "ode21_sys_saddle_det",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Notes LS (linear systems) / Exercises 4",
+    "reason": "A=[[1,2],[2,1]] determinant -3<0: saddle.",
+    "expr": "1*1-2*2",
+    "exact": "-3"
+  },
+  {
+    "id": "ode21_sys_decoupled_u_value",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Notes LS (linear systems) / Exercises 4",
+    "reason": "u=x+y for x'=-x+y,y'=x-y satisfies u'=0; u(0)=5 stays 5.",
+    "expr": "simplify(5*exp(0))",
+    "exact": "5"
+  },
+  {
+    "id": "ode21_lap_sin_transform_at_1",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/30364347a6539066d841ffd90fece5b6_MIT18_03SCF11_s29_3text.pdf",
+    "reference": "MIT 18.03SC Laplace: Solving Initial Value Problems",
+    "reason": "L{sin 2t}=2/(s^2+4); at s=1 value 2/5.",
+    "expr": "2/(1+4)",
+    "exact": "2/5"
+  },
+  {
+    "id": "ode21_lap_cos_transform_at_2",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/30364347a6539066d841ffd90fece5b6_MIT18_03SCF11_s29_3text.pdf",
+    "reference": "MIT 18.03SC Laplace: Solving Initial Value Problems",
+    "reason": "L{cos 3t}=s/(s^2+9); at s=2 value 2/13.",
+    "expr": "2/(4+9)",
+    "exact": "2/13"
+  },
+  {
+    "id": "ode21_lap_shifted_exp_at_1",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/30364347a6539066d841ffd90fece5b6_MIT18_03SCF11_s29_3text.pdf",
+    "reference": "MIT 18.03SC Laplace: Solving Initial Value Problems",
+    "reason": "L{e^(2t)}=1/(s-2) for s>2; formula at s=5 gives 1/3.",
+    "expr": "1/(5-2)",
+    "exact": "1/3"
+  },
+  {
+    "id": "ode21_lap_partial_fraction_b",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/30364347a6539066d841ffd90fece5b6_MIT18_03SCF11_s29_3text.pdf",
+    "reference": "MIT 18.03SC Laplace: Solving Initial Value Problems",
+    "reason": "Cover-up at s=-3 gives B=-1/2.",
+    "expr": "1/(1-3)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "ode21_lap_ivp_first_order_value",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/30364347a6539066d841ffd90fece5b6_MIT18_03SCF11_s29_3text.pdf",
+    "reference": "MIT 18.03SC Laplace: Solving Initial Value Problems",
+    "reason": "x'+3x=e^(-t), rest IC: x=(e^(-t)-e^(-3t))/2; at log2: (1/2-1/8)/2=3/16.",
+    "expr": "simplify((exp(-log(2))-exp(-3*log(2)))/2)",
+    "exact": "3/16"
+  },
+  {
+    "id": "ode21_lap_step_response_value",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/30364347a6539066d841ffd90fece5b6_MIT18_03SCF11_s29_3text.pdf",
+    "reference": "MIT 18.03SC Laplace: Solving Initial Value Problems",
+    "reason": "Step response of x'+2x=1 rest is (1-e^(-2t))/2; at log2: (1-1/4)/2=3/8.",
+    "expr": "simplify((1-exp(-2*log(2)))/2)",
+    "exact": "3/8"
+  },
+  {
+    "id": "ode21_lap_convolution_value",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/30364347a6539066d841ffd90fece5b6_MIT18_03SCF11_s29_3text.pdf",
+    "reference": "MIT 18.03SC Laplace: Solving Initial Value Problems",
+    "reason": "Convolution of e^(-t) with e^(-2t) at t=log2: e^(-t)-e^(-2t)=1/2-1/4=1/4.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(exp(-log(2))-exp(-2*log(2)))",
+    "exact": "1/4"
+  },
+  {
+    "id": "ode21_lap_final_value",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/30364347a6539066d841ffd90fece5b6_MIT18_03SCF11_s29_3text.pdf",
+    "reference": "MIT 18.03SC Laplace: Solving Initial Value Problems",
+    "reason": "Final value: limit s*(1/(s(s+2))) as s->0 equals 1/2.",
+    "setup": "symbol s: Real",
+    "expr": "limit(1/(s+2), s, 0)",
+    "exact": "1/2"
+  },
+  {
+    "id": "ode21_lap_initial_value",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/30364347a6539066d841ffd90fece5b6_MIT18_03SCF11_s29_3text.pdf",
+    "reference": "MIT 18.03SC Laplace: Solving Initial Value Problems",
+    "reason": "Initial value: limit s/(s+3) as s large; evaluated ratio limit via 1/(1+3/s) at symbolic limit 1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1000000/1000003, digits: 16)",
+    "approx": 0.999997000009,
+    "atol": 1e-14
+  },
+  {
+    "id": "ode21_lap_transfer_gain_dc",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/30364347a6539066d841ffd90fece5b6_MIT18_03SCF11_s29_3text.pdf",
+    "reference": "MIT 18.03SC Laplace: Solving Initial Value Problems",
+    "reason": "Transfer 1/(s^2+2s+2) DC gain at s=0 is 1/2.",
+    "expr": "1/(0+0+2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "ode21_lap_delay_factor",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/30364347a6539066d841ffd90fece5b6_MIT18_03SCF11_s29_3text.pdf",
+    "reference": "MIT 18.03SC Laplace: Solving Initial Value Problems",
+    "reason": "Delay e^(-2s) at s=log(3)/2 equals e^(-log3)=1/3.",
+    "expr": "simplify(exp(-2*(log(3)/2)))",
+    "exact": "1/3"
+  },
+  {
+    "id": "ode21_lap_derivative_rule_coeff",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/30364347a6539066d841ffd90fece5b6_MIT18_03SCF11_s29_3text.pdf",
+    "reference": "MIT 18.03SC Laplace: Solving Initial Value Problems",
+    "reason": "L{x'} = sX - x(0); with x(0)=4 constant term -4.",
+    "expr": "0-4",
+    "exact": "-4"
+  },
+  {
+    "id": "ode21_lap_second_order_ivp_value",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/30364347a6539066d841ffd90fece5b6_MIT18_03SCF11_s29_3text.pdf",
+    "reference": "MIT 18.03SC Laplace: Solving Initial Value Problems",
+    "reason": "x''+2x'+2x=0, x(0)=1,x'(0)=0: x=e^(-t)(cos t+sin t); at t=0 value 1.",
+    "expr": "simplify(exp(0)*(cos(0)+sin(0)))",
+    "exact": "1"
+  },
+  {
+    "id": "ode21_ser_geometric_sum",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Exercises 6 (power series)",
+    "reason": "Sum_{k=0}^4 (1/2)^k = 31/16.",
+    "expr": "sum(k in 0..4, (1/2)^k)",
+    "exact": "31/16"
+  },
+  {
+    "id": "ode21_ser_airy_recurrence_a4",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Exercises 6 (power series)",
+    "reason": "Same Airy recurrence a4=a1/(4*3)=0.",
+    "expr": "0/(4*3)",
+    "exact": "0"
+  },
+  {
+    "id": "ode21_ser_legendre_p2_value",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Exercises 6 (power series)",
+    "reason": "Legendre P2(x)=(3x^2-1)/2; P2(0)=-1/2.",
+    "expr": "(3*0-1)/2",
+    "exact": "-1/2"
+  },
+  {
+    "id": "ode21_ser_frobenius_indicial_root",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Exercises 6 (power series)",
+    "reason": "x^2y''+xy'+(x^2-1)y=0 indicial r^2-1=0, larger root 1.",
+    "expr": "sqrt(1)",
+    "exact": "1"
+  },
+  {
+    "id": "ode21_ser_recurrence_a4",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Exercises 6 (power series)",
+    "reason": "y''+y=0: a4=-a2/(4*3)=1/24.",
+    "expr": "(1/2)/(4*3)",
+    "exact": "1/24"
+  },
+  {
+    "id": "ode21_ser_partial_sum_exp",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/",
+    "reference": "MIT 18.03 Exercises 6 (power series)",
+    "reason": "Partial sum e^x at x=1 through k=3: 1+1+1/2+1/6=8/3.",
+    "expr": "1+1+1/2+1/6",
+    "exact": "8/3"
+  },
+  {
+    "id": "ode21_bvp_dirichlet_eig_ratio",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_heat_equation.pdf",
+    "reference": "MIT ES.1803 Heat Equation note (boundary conditions, modal solutions)",
+    "reason": "-y''=lambda y, y(0)=y(pi)=0: lambda_n=n^2; lambda_3/lambda_1=9.",
+    "expr": "3^2/1^2",
+    "exact": "9"
+  },
+  {
+    "id": "ode21_bvp_eigenfunction_midpoint",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_heat_equation.pdf",
+    "reference": "MIT ES.1803 Heat Equation note (boundary conditions, modal solutions)",
+    "reason": "Mode sin(2x) at x=pi/4 equals sin(pi/2)=1.",
+    "expr": "simplify(sin(2*(pi/4)))",
+    "exact": "1"
+  },
+  {
+    "id": "ode21_bvp_orthogonality",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_heat_equation.pdf",
+    "reference": "MIT ES.1803 Heat Equation note (boundary conditions, modal solutions)",
+    "reason": "Integral_0^pi sin x sin 2x dx = 0 by orthogonality.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(x)*sin(2*x), x, 0, pi)",
+    "exact": "0"
+  },
+  {
+    "id": "ode21_bvp_normalization",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_heat_equation.pdf",
+    "reference": "MIT ES.1803 Heat Equation note (boundary conditions, modal solutions)",
+    "reason": "Integral_0^pi sin^2 x dx = pi/2; divided by pi gives 1/2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(x)^2, x, 0, pi)/pi",
+    "exact": "1/2"
+  },
+  {
+    "id": "ode21_bvp_mixed_eig_ratio",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_heat_equation.pdf",
+    "reference": "MIT ES.1803 Heat Equation note (boundary conditions, modal solutions)",
+    "reason": "Mixed y(0)=0,y'(pi)=0 eigenvalues (n-1/2)^2; ratio lambda_2/lambda_1=(3/2)^2/(1/2)^2=9.",
+    "expr": "(3/2)^2/(1/2)^2",
+    "exact": "9"
+  },
+  {
+    "id": "ode21_bvp_solution_value",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_heat_equation.pdf",
+    "reference": "MIT ES.1803 Heat Equation note (boundary conditions, modal solutions)",
+    "reason": "y''=2, y(0)=y(1)=0 gives y=x^2-x; y(1/2)=-1/4.",
+    "expr": "(1/2)^2-1/2",
+    "exact": "-1/4"
+  },
+  {
+    "id": "ode21_bvp_resonance_bool",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_heat_equation.pdf",
+    "reference": "MIT ES.1803 Heat Equation note (boundary conditions, modal solutions)",
+    "reason": "y''+y=0, y(0)=0,y(pi)=1 has no solution since sin(pi)=0.",
+    "expr": "sin(pi) = 0",
+    "boolean": true
+  },
+  {
+    "id": "ode21_bvp_fourier_sine_coeff",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_heat_equation.pdf",
+    "reference": "MIT ES.1803 Heat Equation note (boundary conditions, modal solutions)",
+    "reason": "Sine coefficient of f=1 on [0,pi], b1=(2/pi) integral sin x = 4/pi; times pi =4.",
+    "setup": "symbol x: Real",
+    "expr": "(2/pi)*integrate(sin(x), x, 0, pi)*pi",
+    "exact": "4"
+  },
+  {
+    "id": "ode21_bvp_rayleigh_quotient",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_heat_equation.pdf",
+    "reference": "MIT ES.1803 Heat Equation note (boundary conditions, modal solutions)",
+    "reason": "Rayleigh quotient for sin x on [0,pi] equals lambda_1=1: int cos^2/int sin^2=1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(cos(x)^2, x, 0, pi)/integrate(sin(x)^2, x, 0, pi)",
+    "exact": "1"
+  },
+  {
+    "id": "ode21_bvp_nonhomog_value",
+    "source": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_heat_equation.pdf",
+    "reference": "MIT ES.1803 Heat Equation note (boundary conditions, modal solutions)",
+    "reason": "-y''=1, y(0)=y(1)=0: y=x(1-x)/2; y(1/2)=1/8.",
+    "expr": "(1/2)*(1-1/2)/2",
+    "exact": "1/8"
+  }
+]

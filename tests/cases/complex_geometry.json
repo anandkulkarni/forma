@@ -1,0 +1,320 @@
+[
+  {
+    "exact": "24",
+    "expr": "(4*3/2)*4",
+    "id": "cgeom22_c4_21_form_dimension",
+    "reason": "In complex dimension 4, (2,1)-forms have binomial(4,2)*binomial(4,1)=6*4 dimensions.",
+    "reference": "MIT 18.117 Lecture 12, linear aspects of Kahler geometry",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec12/"
+  },
+  {
+    "exact": "3",
+    "expr": "3*2/2",
+    "id": "cgeom22_c3_20_form_dimension",
+    "reason": "The (2,0)-forms in complex dimension 3 are spanned by the binomial(3,2)=3 wedges of distinct holomorphic differentials.",
+    "reference": "MIT 18.117 Lecture 12, linear aspects of Kahler geometry",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec12/"
+  },
+  {
+    "exact": "1",
+    "expr": "diff(x^2, x, 2)/2",
+    "id": "cgeom22_flat_potential_metric_coefficient",
+    "reason": "For the flat potential |z|^2, the mixed Wirtinger derivative is 1; on the real slice this is half the second derivative of x^2.",
+    "reference": "MIT 18.117 Lecture 13, local geometry of Kahler manifolds",
+    "setup": "symbol x: Real",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec13/"
+  },
+  {
+    "exact": "2",
+    "expr": "diff(2*x^2, x, 2)/2",
+    "id": "cgeom22_scaled_flat_potential_metric_coefficient",
+    "reason": "Scaling the flat Kahler potential by 2 scales its mixed derivative, hence the metric coefficient, by 2.",
+    "reference": "MIT 18.117 Lecture 13, local geometry of Kahler manifolds",
+    "setup": "symbol x: Real",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec13/"
+  },
+  {
+    "exact": "6",
+    "expr": "sqrt(4*9)",
+    "id": "cgeom22_diagonal_kahler_volume_density",
+    "reason": "For diagonal metric coefficients 4 and 9, the volume density factor is sqrt(4*9)=6.",
+    "reference": "MIT 18.117 Lecture 13, local geometry of Kahler manifolds",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec13/"
+  },
+  {
+    "exact": "1",
+    "expr": "subst(diff(log(1+x^2), x, 2), x=0)/2",
+    "id": "cgeom22_fubini_study_metric_at_origin",
+    "reason": "The Fubini-Study potential log(1+|z|^2) has mixed derivative 1 at z=0; on the real slice this is half the second derivative at x=0.",
+    "reference": "MIT 18.117 Lecture 15, Fubini-Study metric on CPn",
+    "setup": "symbol x: Real",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec15/"
+  },
+  {
+    "exact": "1/4",
+    "expr": "subst(1/(1+x^2)^2, x=1)",
+    "id": "cgeom22_fubini_study_metric_unit_radius",
+    "reason": "In one affine coordinate the Fubini-Study coefficient is 1/(1+|z|^2)^2, which equals 1/4 when |z|=1.",
+    "reference": "MIT 18.117 Lecture 15, Fubini-Study metric on CPn",
+    "setup": "symbol x: Real",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec15/"
+  },
+  {
+    "approx": 1.570796326794897,
+    "atol": 1e-14,
+    "expr": "numeric(integrate(2/(1+x^2), x, 0, 1), digits: 16)",
+    "id": "cgeom22_fubini_study_radial_integral",
+    "reason": "The radial Fubini-Study density factor integrates as integral from 0 to 1 of 2/(1+x^2) dx = 2 arctan(1) = pi/2; the value is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "reference": "MIT 18.117 Lecture 15, Fubini-Study metric on CPn",
+    "setup": "symbol x: Real",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec15/"
+  },
+  {
+    "exact": "1/6",
+    "expr": "1/6",
+    "id": "cgeom22_cp3_kahler_volume",
+    "reason": "With Kahler class H on CP3, the volume is the integral of H^3/3!, and H^3 integrates to 1.",
+    "reference": "MIT 18.966 Lecture 14, Kahler forms and Fubini-Study form",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/"
+  },
+  {
+    "exact": "1/24",
+    "expr": "1/24",
+    "id": "cgeom22_cp4_kahler_volume",
+    "reason": "With Kahler class H on CP4, the volume is the integral of H^4/4!, and H^4 integrates to 1.",
+    "reference": "MIT 18.966 Lecture 14, Kahler forms and Fubini-Study form",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/"
+  },
+  {
+    "exact": "19",
+    "expr": "20-1",
+    "id": "cgeom22_primitive_11_k3",
+    "reason": "A K3 surface has h^(1,1)=20; removing the Kahler line leaves 19 primitive (1,1)-classes.",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond and hard Lefschetz theorem",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/"
+  },
+  {
+    "exact": "5",
+    "expr": "2+3",
+    "id": "cgeom22_product_kahler_curve_pairing",
+    "reason": "The Kahler class H1+H2 on CP1 x CP1 pairs with a curve of bidegree (2,3) to give 2+3.",
+    "reference": "MIT 18.966 Lecture 14, Kahler forms and examples",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/"
+  },
+  {
+    "exact": "20",
+    "expr": "22-2*1",
+    "id": "cgeom22_k3_h11",
+    "reason": "The second Betti number is 22. Subtracting h20 and h02, both 1, leaves 20.",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/"
+  },
+  {
+    "exact": "22",
+    "expr": "1+20+1",
+    "id": "cgeom22_k3_b2",
+    "reason": "For K3, b2=h^(2,0)+h^(1,1)+h^(0,2)=1+20+1.",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/"
+  },
+  {
+    "exact": "3",
+    "expr": "2*1+1",
+    "id": "cgeom22_k3_b2_plus",
+    "reason": "On a Kahler surface b2+ = 2 h^(2,0)+1; for K3 this is 2*1+1.",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond and hard Lefschetz theorem",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/"
+  },
+  {
+    "exact": "1",
+    "expr": "2*1/2",
+    "id": "cgeom22_complex_torus_dim2_h20",
+    "reason": "A complex 2-torus has h^(2,0)=binomial(2,2)=1.",
+    "reference": "MIT 18.117 Lecture 29, Hodge theory on Kahler manifolds",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec29/"
+  },
+  {
+    "exact": "9",
+    "expr": "(3*2/2)*3",
+    "id": "cgeom22_complex_torus_dim3_h21",
+    "reason": "A complex 3-torus has h^(2,1)=binomial(3,2)*binomial(3,1)=3*3.",
+    "reference": "MIT 18.117 Lecture 29, Hodge theory on Kahler manifolds",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec29/"
+  },
+  {
+    "exact": "20",
+    "expr": "1+9+9+1",
+    "id": "cgeom22_complex_torus_dim3_b3",
+    "reason": "For a complex 3-torus, b3 is the Hodge sum 1+9+9+1.",
+    "reference": "MIT 18.117 Lecture 29, Hodge theory on Kahler manifolds",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec29/"
+  },
+  {
+    "exact": "36",
+    "expr": "(4*3/2)^2",
+    "id": "cgeom22_abelian_fourfold_h22",
+    "reason": "An abelian fourfold has h^(2,2)=binomial(4,2)^2=6^2.",
+    "reference": "MIT 18.117 Lecture 29, Hodge theory on Kahler manifolds",
+    "source": "https://ocw.mit.edu/courses/18-117-topics-in-several-complex-variables-spring-2005/resources/18117_lec29/"
+  },
+  {
+    "exact": "101",
+    "expr": "126-25",
+    "id": "cgeom22_quintic_threefold_h21",
+    "reason": "Quintic monomials give binomial(9,4)=126 coefficients; quotienting by 25 coordinate changes leaves h^(2,1)=101 complex-structure deformations.",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/"
+  },
+  {
+    "exact": "-200",
+    "expr": "2*(1-101)",
+    "id": "cgeom22_quintic_threefold_euler",
+    "reason": "For a Calabi-Yau threefold the Euler characteristic is 2(h^(1,1)-h^(2,1)); for the quintic this is 2(1-101).",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/"
+  },
+  {
+    "exact": "101",
+    "expr": "126-1-24",
+    "id": "cgeom22_mirror_quintic_h11",
+    "reason": "There are 126 degree-five monomials in five variables. Removing overall scaling and 24 projective coordinate changes gives 101 complex structure parameters, exchanged with h11 under mirror symmetry.",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/"
+  },
+  {
+    "exact": "-168",
+    "expr": "2*(2-86)",
+    "id": "cgeom22_cy3_euler_h11_2_h21_86",
+    "reason": "A Calabi-Yau threefold with h^(1,1)=2 and h^(2,1)=86 has Euler characteristic 2(2-86).",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/"
+  },
+  {
+    "exact": "2",
+    "expr": "1-0+1",
+    "id": "cgeom22_k3_holomorphic_euler",
+    "reason": "The holomorphic Euler characteristic of K3 is 1-h^(0,1)+h^(0,2)=1-0+1.",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/"
+  },
+  {
+    "exact": "14",
+    "expr": "2*7",
+    "id": "cgeom22_kahler_threefold_b3_h21_7",
+    "reason": "On a compact Kahler threefold with h^(3,0)=0 and h^(2,1)=7, Hodge symmetry gives b3=h^(2,1)+h^(1,2)=2*7.",
+    "reference": "MIT 18.966 Lecture 17, Hodge diamond",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect17/"
+  },
+  {
+    "exact": "2",
+    "expr": "2*1",
+    "id": "cgeom22_cp1_euler_from_top_chern",
+    "reason": "The top Chern class of CP1 is 2H and integrates to the Euler characteristic 2.",
+    "reference": "MIT 18.966 Lecture 10, Euler class and top Chern class",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/"
+  },
+  {
+    "exact": "10",
+    "expr": "5*4/2",
+    "id": "cgeom22_cp4_c2_coefficient",
+    "reason": "From c(T CP4)=(1+H)^5, the c2 coefficient is binomial(5,2)=10.",
+    "reference": "MIT 18.966 Lecture 10, Chern classes of complex vector bundles",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/"
+  },
+  {
+    "exact": "10",
+    "expr": "5*4*3/6",
+    "id": "cgeom22_cp4_c3_coefficient",
+    "reason": "From c(T CP4)=(1+H)^5, the c3 coefficient is binomial(5,3)=10.",
+    "reference": "MIT 18.966 Lecture 10, Chern classes of complex vector bundles",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/"
+  },
+  {
+    "exact": "5",
+    "expr": "5*4*3*2/24",
+    "id": "cgeom22_cp4_euler_top_chern",
+    "reason": "The top Chern coefficient of CP4 is binomial(5,4)=5, equal to its Euler characteristic.",
+    "reference": "MIT 18.966 Lecture 10, Euler class and top Chern class",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/"
+  },
+  {
+    "exact": "20",
+    "expr": "6*5*4/6",
+    "id": "cgeom22_cp5_c3_coefficient",
+    "reason": "From c(T CP5)=(1+H)^6, the c3 coefficient is binomial(6,3)=20.",
+    "reference": "MIT 18.966 Lecture 10, Chern classes of complex vector bundles",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/"
+  },
+  {
+    "exact": "-4",
+    "expr": "-(3+1)",
+    "id": "cgeom22_cp3_canonical_degree",
+    "reason": "The canonical bundle of CP3 is O(-4), so its degree relative to H is -4.",
+    "reference": "MIT 18.966 Lecture 11, classification of complex line bundles",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect11/"
+  },
+  {
+    "exact": "-5",
+    "expr": "-(4+1)",
+    "id": "cgeom22_cp4_canonical_degree",
+    "reason": "The canonical bundle of CP4 is O(-5), so its degree relative to H is -5.",
+    "reference": "MIT 18.966 Lecture 11, classification of complex line bundles",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect11/"
+  },
+  {
+    "exact": "0",
+    "expr": "4-4",
+    "id": "cgeom22_quartic_surface_canonical_coefficient",
+    "reason": "Adjunction gives K=O(4-4)=O for a quartic surface in CP3, a K3 surface.",
+    "reference": "MIT 18.966 Lecture 11, naturality of Chern classes",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect11/"
+  },
+  {
+    "exact": "0",
+    "expr": "5-5",
+    "id": "cgeom22_quintic_threefold_canonical_coefficient",
+    "reason": "Adjunction gives K=O(5-5)=O for a quintic threefold in CP4.",
+    "reference": "MIT 18.966 Lecture 11, naturality of Chern classes",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect11/"
+  },
+  {
+    "exact": "1",
+    "expr": "6-5",
+    "id": "cgeom22_sextic_threefold_canonical_coefficient",
+    "reason": "Adjunction gives K=O(6-5)=O(1) for a sextic threefold in CP4.",
+    "reference": "MIT 18.966 Lecture 11, naturality of Chern classes",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect11/"
+  },
+  {
+    "exact": "8",
+    "expr": "2*(2*2)",
+    "id": "cgeom22_quadric_surface_c1_square",
+    "reason": "For CP1 x CP1, c1=2H1+2H2 and H1^2=H2^2=0 while H1 H2 integrates to 1, so c1^2 integrates to 8.",
+    "reference": "MIT 18.966 Lecture 10, Chern classes of complex vector bundles",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/"
+  },
+  {
+    "exact": "9",
+    "expr": "3+6",
+    "id": "cgeom22_cubic_surface_euler",
+    "reason": "A smooth cubic surface is CP2 blown up at 6 points, so its Euler characteristic is 3+6.",
+    "reference": "MIT 18.966 Lecture 10, Euler class and top Chern class",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/"
+  },
+  {
+    "exact": "-2",
+    "expr": "-2*1",
+    "id": "cgeom22_line_bundle_o_minus2_cp1_degree",
+    "reason": "Line bundles on CP1 are classified by degree; O(-2) has first Chern number -2.",
+    "reference": "MIT 18.966 Lecture 11, classification of complex line bundles",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect11/"
+  },
+  {
+    "exact": "8",
+    "expr": "10+1-3",
+    "id": "cgeom22_riemann_roch_genus3_degree10",
+    "reason": "Riemann-Roch on a genus 3 curve gives chi(L)=deg L+1-g=10+1-3 for a degree 10 line bundle.",
+    "reference": "MIT 18.966 Lecture 11, naturality of Chern classes",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect11/"
+  }
+]

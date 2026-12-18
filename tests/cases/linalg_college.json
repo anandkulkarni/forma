@@ -1,0 +1,676 @@
+[
+  {
+    "id": "linalg_college_eigen_dominant_action_first",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4, Summary: Ax = eigenvalue x and powers scale eigenvectors",
+    "reason": "For A=[[4,1],[2,3]], A[1,1]=[5,5], so the first entry is the eigenvalue 5.",
+    "setup": "A := [[4,1],[2,3]]",
+    "expr": "(A*[1,1])[1]",
+    "exact": "5"
+  },
+  {
+    "id": "linalg_college_eigen_second_action_second",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4, Summary: Ax = eigenvalue x and powers scale eigenvectors",
+    "reason": "A[1,-2]=[2,-4]=2[1,-2], so the second entry is -4.",
+    "setup": "A := [[4,1],[2,3]]",
+    "expr": "(A*[1,-2])[2]",
+    "exact": "-4"
+  },
+  {
+    "id": "linalg_college_eigen_characteristic_at_dominant",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4, Summary: Ax = eigenvalue x and powers scale eigenvectors",
+    "reason": "det(A-5I)=(4-5)(3-5)-1*2=0, confirming lambda=5 is a characteristic root.",
+    "setup": "A := [[4,1],[2,3]]",
+    "expr": "(A[1,1]-5)*(A[2,2]-5)-A[1,2]*A[2,1]",
+    "exact": "0"
+  },
+  {
+    "id": "linalg_college_eigen_trace_sum",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4, Summary: Ax = eigenvalue x and powers scale eigenvectors",
+    "reason": "The eigenvalues are 5 and 2; their sum equals trace(A)=4+3=7.",
+    "setup": "A := [[4,1],[2,3]]",
+    "expr": "A[1,1]+A[2,2]",
+    "exact": "7"
+  },
+  {
+    "id": "linalg_college_eigen_determinant_product",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4, Summary: Ax = eigenvalue x and powers scale eigenvectors",
+    "reason": "The eigenvalues are 5 and 2; their product equals det(A)=4*3-1*2=10.",
+    "setup": "A := [[4,1],[2,3]]",
+    "expr": "A[1,1]*A[2,2]-A[1,2]*A[2,1]",
+    "exact": "10"
+  },
+  {
+    "id": "linalg_college_eigen_cube_action_first",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4, Summary: Ax = eigenvalue x and powers scale eigenvectors",
+    "reason": "Cubing scales the lambda=5 eigenvector by 5^3=125.",
+    "setup": "A := [[4,1],[2,3]]",
+    "expr": "((A^3)*[1,1])[1]",
+    "exact": "125"
+  },
+  {
+    "id": "linalg_college_eigen_inverse_action_first",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4, Summary: Ax = eigenvalue x and powers scale eigenvectors",
+    "reason": "Inverting scales the lambda=5 eigenvector by 1/5.",
+    "setup": "A := [[4,1],[2,3]]",
+    "expr": "((A^(-1))*[1,1])[1]",
+    "exact": "1/5"
+  },
+  {
+    "id": "linalg_college_eigen_shift_action_first",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4, Summary: Ax = eigenvalue x and powers scale eigenvectors",
+    "reason": "Adding 3I shifts the eigenvalue 5 to 8 while keeping [1,1] as eigenvector.",
+    "setup": "A := [[4,1],[2,3]]",
+    "expr": "((A+[[3,0],[0,3]])*[1,1])[1]",
+    "exact": "8"
+  },
+  {
+    "id": "linalg_college_eigen_complex_rotation_imaginary_part",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4, Summary: Ax = eigenvalue x and powers scale eigenvectors",
+    "reason": "For R=[[0,-2],[2,0]] and v=[1,-i], Rv=[2i,2]=2i v; the imaginary part of the first entry is 2.",
+    "setup": "R := [[0,-2],[2,0]]; v := [1,-im]",
+    "expr": "simplify(imag((R*v)[1]))",
+    "exact": "2"
+  },
+  {
+    "id": "linalg_college_eigen_similarity_action_first",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4, Summary: Ax = eigenvalue x and powers scale eigenvectors",
+    "reason": "B=[[4,1/2],[4,3]] is similar to A and B[1/2,1]=[5/2,5]=5[1/2,1].",
+    "setup": "B := [[4,1/2],[4,3]]",
+    "expr": "(B*[1/2,1])[1]",
+    "exact": "5/2"
+  },
+  {
+    "id": "linalg_college_eigen_symmetric_dominant_action_first",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/804ab1e53134741d2044d241b50a285e_MIT18_06SCF11_Ses3.1sum.pdf",
+    "reference": "MIT 18.06 Lecture 25 summary: symmetric matrices have real eigenvalues and orthonormal eigenvectors",
+    "reason": "For symmetric S=[[5,2],[2,2]], S[2,1]=[12,6]=6[2,1].",
+    "setup": "S := [[5,2],[2,2]]",
+    "expr": "(S*[2,1])[1]",
+    "exact": "12"
+  },
+  {
+    "id": "linalg_college_eigen_symmetric_orthogonality",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/804ab1e53134741d2044d241b50a285e_MIT18_06SCF11_Ses3.1sum.pdf",
+    "reference": "MIT 18.06 Lecture 25 summary: symmetric matrices have real eigenvalues and orthonormal eigenvectors",
+    "reason": "The eigenvectors [2,1] and [1,-2] for distinct eigenvalues 6 and 1 have dot product 2-2=0.",
+    "setup": "S := [[5,2],[2,2]]",
+    "expr": "dot([2,1],[1,-2])",
+    "exact": "0"
+  },
+  {
+    "id": "linalg_college_eigen_rayleigh_quotient_mixed",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/804ab1e53134741d2044d241b50a285e_MIT18_06SCF11_Ses3.1sum.pdf",
+    "reference": "MIT 18.06 Lecture 25 summary: symmetric matrices have real eigenvalues and orthonormal eigenvectors",
+    "reason": "For x=[1,1], x^T S x=11 and x^T x=2, so the Rayleigh quotient is 11/2.",
+    "setup": "S := [[5,2],[2,2]]; x := [1,1]",
+    "expr": "dot(x,S*x)/dot(x,x)",
+    "exact": "11/2"
+  },
+  {
+    "id": "linalg_college_eigen_rayleigh_quotient_dominant",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/804ab1e53134741d2044d241b50a285e_MIT18_06SCF11_Ses3.1sum.pdf",
+    "reference": "MIT 18.06 Lecture 25 summary: symmetric matrices have real eigenvalues and orthonormal eigenvectors",
+    "reason": "For the lambda=6 eigenvector x=[2,1], the Rayleigh quotient equals 6.",
+    "setup": "S := [[5,2],[2,2]]; x := [2,1]",
+    "expr": "dot(x,S*x)/dot(x,x)",
+    "exact": "6"
+  },
+  {
+    "id": "linalg_college_eigen_jordan_power_generalized_first",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/",
+    "reference": "MIT 18.065 Lecture 4, Summary: Ax = eigenvalue x and powers scale eigenvectors",
+    "reason": "For J=[[3,1],[0,3]], J^4[0,1]=[4*3^3,3^4]=[108,81] by the binomial expansion.",
+    "setup": "J := [[3,1],[0,3]]",
+    "expr": "((J^4)*[0,1])[1]",
+    "exact": "108"
+  },
+  {
+    "id": "linalg_college_svd_gram_first_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, Summary: Av = sigma u and sigma^2 is an eigenvalue of A^T A",
+    "reason": "The first column of A has squared norm 3^2+4^2=25, the larger eigenvalue of A^T A.",
+    "setup": "A := [[3,-8/5],[4,6/5]]",
+    "expr": "(transpose(A)*A)[1,1]",
+    "exact": "25"
+  },
+  {
+    "id": "linalg_college_svd_gram_off_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, Summary: Av = sigma u and sigma^2 is an eigenvalue of A^T A",
+    "reason": "The columns of A are orthogonal: 3(-8/5)+4(6/5)=0.",
+    "setup": "A := [[3,-8/5],[4,6/5]]",
+    "expr": "(transpose(A)*A)[1,2]",
+    "exact": "0"
+  },
+  {
+    "id": "linalg_college_svd_gram_second_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, Summary: Av = sigma u and sigma^2 is an eigenvalue of A^T A",
+    "reason": "The second column of A has squared norm (8/5)^2+(6/5)^2=4.",
+    "setup": "A := [[3,-8/5],[4,6/5]]",
+    "expr": "(transpose(A)*A)[2,2]",
+    "exact": "4"
+  },
+  {
+    "id": "linalg_college_svd_largest_singular_value",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, Summary: Av = sigma u and sigma^2 is an eigenvalue of A^T A",
+    "reason": "The largest singular value is sqrt(25)=5; the target is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "setup": "A := [[3,-8/5],[4,6/5]]",
+    "expr": "numeric(sqrt((transpose(A)*A)[1,1]), digits: 16)",
+    "approx": 5.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "linalg_college_svd_smallest_singular_value",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, Summary: Av = sigma u and sigma^2 is an eigenvalue of A^T A",
+    "reason": "The smallest singular value is sqrt(4)=2; the target is rounded to 15 decimals, so 1e-14 covers rounding.",
+    "setup": "A := [[3,-8/5],[4,6/5]]",
+    "expr": "numeric(sqrt((transpose(A)*A)[2,2]), digits: 16)",
+    "approx": 2.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "linalg_college_svd_condition_ratio",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, Summary: Av = sigma u and sigma^2 is an eigenvalue of A^T A",
+    "reason": "The singular values are 5 and 2, so the 2-norm condition number is 5/2; 1e-14 covers decimal rounding.",
+    "setup": "A := [[3,-8/5],[4,6/5]]",
+    "expr": "numeric(sqrt((transpose(A)*A)[1,1])/sqrt((transpose(A)*A)[2,2]), digits: 16)",
+    "approx": 2.5,
+    "atol": 1e-14
+  },
+  {
+    "id": "linalg_college_svd_frobenius_norm_squared",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, Summary: Av = sigma u and sigma^2 is an eigenvalue of A^T A",
+    "reason": "The squared Frobenius norm is 3^2+(8/5)^2+4^2+(6/5)^2=29, also 5^2+2^2.",
+    "setup": "A := [[3,-8/5],[4,6/5]]",
+    "expr": "A[1,1]^2+A[1,2]^2+A[2,1]^2+A[2,2]^2",
+    "exact": "29"
+  },
+  {
+    "id": "linalg_college_svd_nuclear_norm",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, Summary: Av = sigma u and sigma^2 is an eigenvalue of A^T A",
+    "reason": "The nuclear norm is the singular-value sum 5+2=7; 1e-14 covers decimal rounding.",
+    "setup": "A := [[3,-8/5],[4,6/5]]",
+    "expr": "numeric(sqrt((transpose(A)*A)[1,1])+sqrt((transpose(A)*A)[2,2]), digits: 16)",
+    "approx": 7.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "linalg_college_svd_determinant_product",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, Summary: Av = sigma u and sigma^2 is an eigenvalue of A^T A",
+    "reason": "det(A)=3(6/5)-(-8/5)4=10, the signed product of singular values 5 and 2.",
+    "setup": "A := [[3,-8/5],[4,6/5]]",
+    "expr": "A[1,1]*A[2,2]-A[1,2]*A[2,1]",
+    "exact": "10"
+  },
+  {
+    "id": "linalg_college_svd_rank_one_second_row_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, Summary: Av = sigma u and sigma^2 is an eigenvalue of A^T A",
+    "reason": "The rank-one term is 5[3/5,4/5]^T[1,0]=[[3,0],[4,0]], whose second-row first entry is 4.",
+    "setup": "A := [[3,-8/5],[4,6/5]]",
+    "expr": "([[3],[4]]*[[1,0]])[2,1]",
+    "exact": "4"
+  },
+  {
+    "id": "linalg_college_svd_rank_one_residual_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, Summary: Av = sigma u and sigma^2 is an eigenvalue of A^T A",
+    "reason": "Subtracting the rank-one term [[3,0],[4,0]] from A leaves first-row second entry -8/5.",
+    "setup": "A := [[3,-8/5],[4,6/5]]",
+    "expr": "(A-[[3,0],[4,0]])[1,2]",
+    "exact": "-8/5"
+  },
+  {
+    "id": "linalg_college_svd_eckart_young_error_squared",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, Summary: Av = sigma u and sigma^2 is an eigenvalue of A^T A",
+    "reason": "The rank-one residual has only second-column entries -8/5 and 6/5; their squares sum to 4=sigma_2^2.",
+    "setup": "A := [[3,-8/5],[4,6/5]]",
+    "expr": "(A-[[3,0],[4,0]])[1,2]^2+(A-[[3,0],[4,0]])[2,2]^2",
+    "exact": "4"
+  },
+  {
+    "id": "linalg_college_svd_pseudoinverse_left_projection_off_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-33-left-and-right-inverses-pseudoinverse/",
+    "reference": "MIT 18.06 Lecture 33: pseudoinverse obtained from the SVD",
+    "reason": "With A^+=[[3/25,4/25],[-2/5,3/10]], A^+A=I, so its off-diagonal entry is 0.",
+    "setup": "A := [[3,-8/5],[4,6/5]]; P := [[3/25,4/25],[-2/5,3/10]]",
+    "expr": "(P*A)[1,2]",
+    "exact": "0"
+  },
+  {
+    "id": "linalg_college_svd_pseudoinverse_right_projection_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-33-left-and-right-inverses-pseudoinverse/",
+    "reference": "MIT 18.06 Lecture 33: pseudoinverse obtained from the SVD",
+    "reason": "With the same pseudoinverse, AA^+=I for this invertible A, so the second diagonal entry is 1.",
+    "setup": "A := [[3,-8/5],[4,6/5]]; P := [[3/25,4/25],[-2/5,3/10]]",
+    "expr": "(A*P)[2,2]",
+    "exact": "1"
+  },
+  {
+    "id": "linalg_college_svd_rank_deficient_singular_value",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/",
+    "reference": "MIT 18.065 Lecture 6, Summary: Av = sigma u and sigma^2 is an eigenvalue of A^T A",
+    "reason": "B=[[1,2],[2,4],[3,6]] has rank one and B^T B has trace 14+56=70, so its nonzero singular value is sqrt(70), rounded to 15 decimals.",
+    "setup": "B := [[1,2],[2,4],[3,6]]",
+    "expr": "numeric(sqrt((transpose(B)*B)[1,1]+(transpose(B)*B)[2,2]), digits: 16)",
+    "approx": 8.366600265340756,
+    "atol": 1e-14
+  },
+  {
+    "id": "linalg_college_qr_r11_norm",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-11-minimizing-2016x2016-subject-to-ax-b/",
+    "reference": "MIT 18.065 Lecture 11, Summary: Gram-Schmidt orthogonalization and A = QR",
+    "reason": "r11 is the norm of a1=[3,4,0], namely 5; 1e-14 covers decimal rounding.",
+    "setup": "a1 := [3,4,0]; a2 := [1,1,1]; a3 := [0,0,2]; q1 := [3/5,4/5,0]",
+    "expr": "numeric(sqrt(dot(a1,a1)), digits: 16)",
+    "approx": 5.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "linalg_college_qr_q1_first_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-11-minimizing-2016x2016-subject-to-ax-b/",
+    "reference": "MIT 18.065 Lecture 11, Summary: Gram-Schmidt orthogonalization and A = QR",
+    "reason": "q1=a1/||a1||=[3/5,4/5,0], so its first entry is 3/5.",
+    "setup": "a1 := [3,4,0]; a2 := [1,1,1]; a3 := [0,0,2]; q1 := [3/5,4/5,0]",
+    "expr": "a1[1]/sqrt(dot(a1,a1))",
+    "exact": "3/5"
+  },
+  {
+    "id": "linalg_college_qr_r12_projection",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-11-minimizing-2016x2016-subject-to-ax-b/",
+    "reference": "MIT 18.065 Lecture 11, Summary: Gram-Schmidt orthogonalization and A = QR",
+    "reason": "r12=q1^T a2=(3/5)+(4/5)=7/5.",
+    "setup": "a1 := [3,4,0]; a2 := [1,1,1]; a3 := [0,0,2]; q1 := [3/5,4/5,0]",
+    "expr": "dot(q1,a2)",
+    "exact": "7/5"
+  },
+  {
+    "id": "linalg_college_qr_second_residual_first_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-11-minimizing-2016x2016-subject-to-ax-b/",
+    "reference": "MIT 18.065 Lecture 11, Summary: Gram-Schmidt orthogonalization and A = QR",
+    "reason": "The Gram-Schmidt residual a2-(7/5)q1 has first entry 1-(7/5)(3/5)=4/25.",
+    "setup": "a1 := [3,4,0]; a2 := [1,1,1]; a3 := [0,0,2]; q1 := [3/5,4/5,0]",
+    "expr": "(a2-(7/5)*q1)[1]",
+    "exact": "4/25"
+  },
+  {
+    "id": "linalg_college_qr_r22_residual_norm",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-11-minimizing-2016x2016-subject-to-ax-b/",
+    "reference": "MIT 18.065 Lecture 11, Summary: Gram-Schmidt orthogonalization and A = QR",
+    "reason": "The second residual is [4/25,-3/25,1], whose norm is sqrt(26)/5, rounded to 15 decimals.",
+    "setup": "a1 := [3,4,0]; a2 := [1,1,1]; a3 := [0,0,2]; q1 := [3/5,4/5,0]; r := [4/25,-3/25,1]",
+    "expr": "numeric(sqrt(dot(r,r)), digits: 16)",
+    "approx": 1.019803902718557,
+    "atol": 1e-14
+  },
+  {
+    "id": "linalg_college_qr_q2_third_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-11-minimizing-2016x2016-subject-to-ax-b/",
+    "reference": "MIT 18.065 Lecture 11, Summary: Gram-Schmidt orthogonalization and A = QR",
+    "reason": "Normalizing [4/25,-3/25,1] gives third entry 5/sqrt(26), rounded to 15 decimals.",
+    "setup": "a1 := [3,4,0]; a2 := [1,1,1]; a3 := [0,0,2]; q1 := [3/5,4/5,0]; r := [4/25,-3/25,1]",
+    "expr": "numeric(1/sqrt(dot(r,r)), digits: 16)",
+    "approx": 0.98058067569092,
+    "atol": 1e-14
+  },
+  {
+    "id": "linalg_college_qr_r13_projection",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-11-minimizing-2016x2016-subject-to-ax-b/",
+    "reference": "MIT 18.065 Lecture 11, Summary: Gram-Schmidt orthogonalization and A = QR",
+    "reason": "r13=q1^T a3=0 because q1 has zero third entry and a3=[0,0,2].",
+    "setup": "a1 := [3,4,0]; a2 := [1,1,1]; a3 := [0,0,2]; q1 := [3/5,4/5,0]",
+    "expr": "dot(q1,a3)",
+    "exact": "0"
+  },
+  {
+    "id": "linalg_college_qr_r23_projection",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-11-minimizing-2016x2016-subject-to-ax-b/",
+    "reference": "MIT 18.065 Lecture 11, Summary: Gram-Schmidt orthogonalization and A = QR",
+    "reason": "With q2=[4,-3,25]/(5sqrt(26)) in unnormalized form, r23=q2^T[0,0,2]=10/sqrt(26), rounded to 15 decimals.",
+    "setup": "a1 := [3,4,0]; a2 := [1,1,1]; a3 := [0,0,2]; q1 := [3/5,4/5,0]; q2 := [4/(5*sqrt(26)),-3/(5*sqrt(26)),5/sqrt(26)]",
+    "expr": "numeric(dot(q2,a3), digits: 16)",
+    "approx": 1.96116135138184,
+    "atol": 1e-14
+  },
+  {
+    "id": "linalg_college_qr_r33_residual_norm",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-11-minimizing-2016x2016-subject-to-ax-b/",
+    "reference": "MIT 18.065 Lecture 11, Summary: Gram-Schmidt orthogonalization and A = QR",
+    "reason": "The third residual is [-4/13,3/13,1/13], whose norm is sqrt(2/13), rounded to 15 decimals.",
+    "setup": "a1 := [3,4,0]; a2 := [1,1,1]; a3 := [0,0,2]; q1 := [3/5,4/5,0]; r := [-4/13,3/13,1/13]",
+    "expr": "numeric(sqrt(dot(r,r)), digits: 16)",
+    "approx": 0.392232270276368,
+    "atol": 1e-14
+  },
+  {
+    "id": "linalg_college_qr_q_orthonormality_off_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-11-minimizing-2016x2016-subject-to-ax-b/",
+    "reference": "MIT 18.065 Lecture 11, Summary: Gram-Schmidt orthogonalization and A = QR",
+    "reason": "q1 and q2 are orthogonal: (3/5)(4/(5sqrt(26)))+(4/5)(-3/(5sqrt(26)))=0.",
+    "setup": "a1 := [3,4,0]; a2 := [1,1,1]; a3 := [0,0,2]; q1 := [3/5,4/5,0]; q2 := [4/(5*sqrt(26)),-3/(5*sqrt(26)),5/sqrt(26)]",
+    "expr": "simplify(dot(q1,q2))",
+    "exact": "0"
+  },
+  {
+    "id": "linalg_college_qr_reconstruction_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-11-minimizing-2016x2016-subject-to-ax-b/",
+    "reference": "MIT 18.065 Lecture 11, Summary: Gram-Schmidt orthogonalization and A = QR",
+    "reason": "The derived Q and R satisfy QR=A; the third-row second entry reconstructs a2's third entry 1.",
+    "setup": "Q := [[3/5,4/(5*sqrt(26)),-4/sqrt(26)],[4/5,-3/(5*sqrt(26)),3/sqrt(26)],[0,5/sqrt(26),1/sqrt(26)]]; R := [[5,7/5,0],[0,sqrt(26)/5,10/sqrt(26)],[0,0,sqrt(2/13)]]",
+    "expr": "simplify((Q*R)[3,2])",
+    "exact": "1"
+  },
+  {
+    "id": "linalg_college_qr_r_diagonal_product",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-11-minimizing-2016x2016-subject-to-ax-b/",
+    "reference": "MIT 18.065 Lecture 11, Summary: Gram-Schmidt orthogonalization and A = QR",
+    "reason": "The R diagonal product is 5*(sqrt(26)/5)*sqrt(2/13)=2, equal to |det(A)|.",
+    "setup": "R := [[5,7/5,0],[0,sqrt(26)/5,10/sqrt(26)],[0,0,sqrt(2/13)]]",
+    "expr": "simplify(R[1,1]*R[2,2]*R[3,3])",
+    "exact": "2"
+  },
+  {
+    "id": "linalg_college_qr_householder_reflection_first_entry",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-4/",
+    "reference": "MIT 18.335J Week 4, Lectures 9-10: QR, modified Gram-Schmidt, Householder and Givens methods",
+    "reason": "The Householder reflector H=[[-3/5,-4/5],[-4/5,3/5]] sends [3,4] to [-5,0].",
+    "setup": "H := [[-3/5,-4/5],[-4/5,3/5]]; a := [3,4]",
+    "expr": "(H*a)[1]",
+    "exact": "-5"
+  },
+  {
+    "id": "linalg_college_qr_householder_involution_off_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-4/",
+    "reference": "MIT 18.335J Week 4, Lectures 9-10: QR, modified Gram-Schmidt, Householder and Givens methods",
+    "reason": "A Householder reflector is its own inverse, so H^2=I and the off-diagonal entry is 0.",
+    "setup": "H := [[-3/5,-4/5],[-4/5,3/5]]",
+    "expr": "(H*H)[1,2]",
+    "exact": "0"
+  },
+  {
+    "id": "linalg_college_qr_givens_zeroing_second_entry",
+    "source": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-4/",
+    "reference": "MIT 18.335J Week 4, Lectures 9-10: QR, modified Gram-Schmidt, Householder and Givens methods",
+    "reason": "The Givens rotation [[3/5,4/5],[-4/5,3/5]] sends [3,4] to [5,0], zeroing the second entry.",
+    "setup": "G := [[3/5,4/5],[-4/5,3/5]]; a := [3,4]",
+    "expr": "(G*a)[2]",
+    "exact": "0"
+  },
+  {
+    "id": "linalg_college_least_squares_normal_matrix_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Summary items 1-2: normal equations and QR least squares",
+    "reason": "For design rows [1,x] with x=0,1,2,3, the slope-slope normal entry is 0+1+4+9=14.",
+    "setup": "A := [[1,0],[1,1],[1,2],[1,3]]; b := [1,2,2,4]",
+    "expr": "(transpose(A)*A)[2,2]",
+    "exact": "14"
+  },
+  {
+    "id": "linalg_college_least_squares_normal_rhs_entry",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Summary items 1-2: normal equations and QR least squares",
+    "reason": "The slope component of A^T b is 0*1+1*2+2*2+3*4=18.",
+    "setup": "A := [[1,0],[1,1],[1,2],[1,3]]; b := [1,2,2,4]",
+    "expr": "(transpose(A)*b)[2]",
+    "exact": "18"
+  },
+  {
+    "id": "linalg_college_least_squares_intercept",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Summary items 1-2: normal equations and QR least squares",
+    "reason": "Solving [[4,6],[6,14]]x=[9,18] gives intercept 9/10.",
+    "expr": "linearSolve([[4,6],[6,14]],[9,18]).solution[1]",
+    "exact": "9/10"
+  },
+  {
+    "id": "linalg_college_least_squares_slope",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Summary items 1-2: normal equations and QR least squares",
+    "reason": "Solving [[4,6],[6,14]]x=[9,18] gives slope 9/10.",
+    "expr": "linearSolve([[4,6],[6,14]],[9,18]).solution[2]",
+    "exact": "9/10"
+  },
+  {
+    "id": "linalg_college_least_squares_fitted_third_value",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Summary items 1-2: normal equations and QR least squares",
+    "reason": "The fitted line is 9/10+(9/10)x; at x=2 the fitted value is 27/10.",
+    "setup": "A := [[1,0],[1,1],[1,2],[1,3]]; b := [1,2,2,4]; x := [9/10,9/10]",
+    "expr": "(A*x)[3]",
+    "exact": "27/10"
+  },
+  {
+    "id": "linalg_college_least_squares_residual_third_value",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Summary items 1-2: normal equations and QR least squares",
+    "reason": "At x=2, b-Ax has third entry 2-27/10=-7/10.",
+    "setup": "A := [[1,0],[1,1],[1,2],[1,3]]; b := [1,2,2,4]; x := [9/10,9/10]",
+    "expr": "(b-A*x)[3]",
+    "exact": "-7/10"
+  },
+  {
+    "id": "linalg_college_least_squares_residual_sum_squares",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Summary items 1-2: normal equations and QR least squares",
+    "reason": "Residuals [1/10,1/5,-7/10,2/5] have squared sum 7/10.",
+    "setup": "r := [1/10,1/5,-7/10,2/5]",
+    "expr": "dot(r,r)",
+    "exact": "7/10"
+  },
+  {
+    "id": "linalg_college_least_squares_residual_orthogonality_slope",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Summary items 1-2: normal equations and QR least squares",
+    "reason": "Normal equations make the residual orthogonal to the slope column: 0(1/10)+1(1/5)+2(-7/10)+3(2/5)=0.",
+    "setup": "r := [1/10,1/5,-7/10,2/5]",
+    "expr": "dot([0,1,2,3],r)",
+    "exact": "0"
+  },
+  {
+    "id": "linalg_college_least_squares_leverage_first_point",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Summary items 1-2: normal equations and QR least squares",
+    "reason": "With (A^T A)^-1=[[7/10,-3/10],[-3/10,1/5]], the first hat-matrix diagonal entry is 7/10.",
+    "setup": "A := [[1,0],[1,1],[1,2],[1,3]]; b := [1,2,2,4]; Ninv := [[7/10,-3/10],[-3/10,1/5]]",
+    "expr": "(A*Ninv*transpose(A))[1,1]",
+    "exact": "7/10"
+  },
+  {
+    "id": "linalg_college_least_squares_projection_trace",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Summary items 1-2: normal equations and QR least squares",
+    "reason": "The hat matrix is a rank-2 projection, so its diagonal entries sum to 2.",
+    "setup": "A := [[1,0],[1,1],[1,2],[1,3]]; b := [1,2,2,4]; Ninv := [[7/10,-3/10],[-3/10,1/5]]",
+    "expr": "(A*Ninv*transpose(A))[1,1]+(A*Ninv*transpose(A))[2,2]+(A*Ninv*transpose(A))[3,3]+(A*Ninv*transpose(A))[4,4]",
+    "exact": "2"
+  },
+  {
+    "id": "linalg_college_least_squares_r_squared",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Summary items 1-2: normal equations and QR least squares",
+    "reason": "SSE=7/10 and SST about mean 9/4 is 19/4, so R^2=1-(7/10)/(19/4)=81/95.",
+    "setup": "A := [[1,0],[1,1],[1,2],[1,3]]; b := [1,2,2,4]; r := [1/10,1/5,-7/10,2/5]",
+    "expr": "1-dot(r,r)/((b[1]-9/4)^2+(b[2]-9/4)^2+(b[3]-9/4)^2+(b[4]-9/4)^2)",
+    "exact": "81/95"
+  },
+  {
+    "id": "linalg_college_least_squares_ridge_intercept",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Summary items 1-2: normal equations and QR least squares",
+    "reason": "Ridge penalty 2 changes the normal matrix to [[6,6],[6,16]]; solving with rhs [9,18] gives intercept 3/5.",
+    "expr": "linearSolve([[6,6],[6,16]],[9,18]).solution[1]",
+    "exact": "3/5"
+  },
+  {
+    "id": "linalg_college_least_squares_weighted_slope",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Summary items 1-2: normal equations and QR least squares",
+    "reason": "Weights [1,2,1,2] give weighted normal equations [[6,10],[10,24]]x=[15,32], whose slope is 21/22.",
+    "expr": "linearSolve([[6,10],[10,24]],[15,32]).solution[2]",
+    "exact": "21/22"
+  },
+  {
+    "id": "linalg_college_least_squares_minimum_norm_first_component",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-33-left-and-right-inverses-pseudoinverse/",
+    "reference": "MIT 18.06 Lecture 33: pseudoinverse obtained from the SVD",
+    "reason": "The minimum-norm solution of x+2y=5 is [1,2], from 5[1,2]/(1^2+2^2); its first component is 1.",
+    "setup": "a := [1,2]",
+    "expr": "(5*a[1])/dot(a,a)",
+    "exact": "1"
+  },
+  {
+    "id": "linalg_college_least_squares_quadratic_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/",
+    "reference": "MIT 18.065 Lecture 9, Summary items 1-2: normal equations and QR least squares",
+    "reason": "For quadratic design at x=-1,0,1,2 and b=[2,1,3,5], the normal equations have quadratic coefficient 3/4.",
+    "expr": "linearSolve([[4,2,6],[2,6,8],[6,8,18]],[11,11,25]).solution[3]",
+    "exact": "3/4"
+  },
+  {
+    "id": "linalg_college_markov_column_sum_first",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov columns sum to 1 and steady state has eigenvalue 1",
+    "reason": "In column-stochastic convention, the first column sums to 7/10+3/10=1.",
+    "setup": "P := [[7/10,1/5],[3/10,4/5]]; steady := [2/5,3/5]",
+    "expr": "P[1,1]+P[2,1]",
+    "exact": "1"
+  },
+  {
+    "id": "linalg_college_markov_stationary_first_state",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov columns sum to 1 and steady state has eigenvalue 1",
+    "reason": "Solving (I-P)pi=0 with pi1+pi2=1 gives pi1=2/5.",
+    "expr": "linearSolve([[3/10,-1/5],[1,1]],[0,1]).solution[1]",
+    "exact": "2/5"
+  },
+  {
+    "id": "linalg_college_markov_stationary_second_state",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov columns sum to 1 and steady state has eigenvalue 1",
+    "reason": "Solving (I-P)pi=0 with pi1+pi2=1 gives pi2=3/5.",
+    "expr": "linearSolve([[3/10,-1/5],[1,1]],[0,1]).solution[2]",
+    "exact": "3/5"
+  },
+  {
+    "id": "linalg_college_markov_stationary_fixed_point_first",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov columns sum to 1 and steady state has eigenvalue 1",
+    "reason": "P[2/5,3/5] has first entry (7/10)(2/5)+(1/5)(3/5)=2/5.",
+    "setup": "P := [[7/10,1/5],[3/10,4/5]]; steady := [2/5,3/5]",
+    "expr": "(P*steady)[1]",
+    "exact": "2/5"
+  },
+  {
+    "id": "linalg_college_markov_second_eigenvalue_from_trace",
+    "source": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/4c926d96cd76ee6427d207d0cc08b841_MIT6_262S11_lec08.pdf",
+    "reference": "MIT 6.262 Lecture 8: Markov eigenvalues, eigenvectors and steady state",
+    "reason": "One eigenvalue is 1 and trace(P)=3/2, so the second eigenvalue is 1/2.",
+    "setup": "P := [[7/10,1/5],[3/10,4/5]]; steady := [2/5,3/5]",
+    "expr": "P[1,1]+P[2,2]-1",
+    "exact": "1/2"
+  },
+  {
+    "id": "linalg_college_markov_three_step_first_state",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov columns sum to 1 and steady state has eigenvalue 1",
+    "reason": "Starting from state 1, the first-state probability after three steps is 2/5+(3/5)(1/2)^3=19/40.",
+    "setup": "P := [[7/10,1/5],[3/10,4/5]]; steady := [2/5,3/5]",
+    "expr": "((P^3)*[1,0])[1]",
+    "exact": "19/40"
+  },
+  {
+    "id": "linalg_college_markov_detailed_balance_flow_difference",
+    "source": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/3cecee2c03e12ddcc3baa79f8ca271fe_MIT6_262S11_lec18.pdf",
+    "reference": "MIT 6.262 Lecture 18: reversibility condition pi_i P_ij = pi_j P_ji",
+    "reason": "Stationary flows balance: pi1 P21=(2/5)(3/10)=3/25 and pi2 P12=(3/5)(1/5)=3/25, so their difference is 0.",
+    "setup": "P := [[7/10,1/5],[3/10,4/5]]; steady := [2/5,3/5]",
+    "expr": "steady[1]*P[2,1]-steady[2]*P[1,2]",
+    "exact": "0"
+  },
+  {
+    "id": "linalg_college_markov_mean_recurrence_first_state",
+    "source": "https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/f7bbbb40126e2e9e505cbbf64dc36ff1_MIT6_436JF18_lec22.pdf",
+    "reference": "MIT 6.436J Lecture 22: stationary probability is reciprocal mean recurrence time",
+    "reason": "Mean recurrence time for state 1 is 1/pi1=1/(2/5)=5/2.",
+    "setup": "P := [[7/10,1/5],[3/10,4/5]]; steady := [2/5,3/5]",
+    "expr": "1/steady[1]",
+    "exact": "5/2"
+  },
+  {
+    "id": "linalg_college_markov_entropy_rate_bits",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/1ee6cd2ac020fb973e876abf675e0890_MIT6_441S10_lec04.pdf",
+    "reference": "MIT 6.441 Lecture 4: Markov-chain entropy rate -sum pi_i p_ij log p_ij",
+    "reason": "The entropy rate -sum_j pi_j sum_i P_ij log2(P_ij) for pi=[2/5,3/5] is 0.785673216624694 bits, rounded to 15 decimals.",
+    "expr": "numeric(-((2/5)*((7/10)*log(7/10)/log(2)+(3/10)*log(3/10)/log(2))+(3/5)*((1/5)*log(1/5)/log(2)+(4/5)*log(4/5)/log(2))), digits: 16)",
+    "approx": 0.785673216624694,
+    "atol": 1e-14
+  },
+  {
+    "id": "linalg_college_markov_three_state_stationary_middle",
+    "source": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/4c926d96cd76ee6427d207d0cc08b841_MIT6_262S11_lec08.pdf",
+    "reference": "MIT 6.262 Lecture 8: Markov eigenvalues, eigenvectors and steady state",
+    "reason": "For the three-state column-stochastic P, stationarity and normalization give pi=[1/4,1/2,1/4], so the middle entry is 1/2.",
+    "expr": "linearSolve([[1/2,-1/4,0],[1,1,1],[0,-1/4,1/2]],[0,1,0]).solution[2]",
+    "exact": "1/2"
+  },
+  {
+    "id": "linalg_college_markov_three_state_second_eigenvalue_action",
+    "source": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/4c926d96cd76ee6427d207d0cc08b841_MIT6_262S11_lec08.pdf",
+    "reference": "MIT 6.262 Lecture 8: Markov eigenvalues, eigenvectors and steady state",
+    "reason": "P[1,0,-1]=[1/2,0,-1/2], so [1,0,-1] is an eigenvector with eigenvalue 1/2.",
+    "setup": "P := [[1/2,1/4,0],[1/2,1/2,1/2],[0,1/4,1/2]]",
+    "expr": "(P*[1,0,-1])[1]",
+    "exact": "1/2"
+  },
+  {
+    "id": "linalg_college_markov_three_state_two_step_entry",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a77a2a3a8c01d73741727acb73bffb69_lGGDIGizcQ0.pdf",
+    "reference": "MIT 18.06 Lecture 24: Markov columns sum to 1 and steady state has eigenvalue 1",
+    "reason": "Squaring the three-state transition matrix gives (P^2)[1,3]=1/8.",
+    "setup": "P := [[1/2,1/4,0],[1/2,1/2,1/2],[0,1/4,1/2]]",
+    "expr": "(P^2)[1,3]",
+    "exact": "1/8"
+  },
+  {
+    "id": "linalg_college_markov_absorbing_fundamental_entry",
+    "source": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d31b560378553e2f48e3d4fbc378aedd_MITRES_6_012S18_L26AS.pdf",
+    "reference": "MIT RES.6-012 Lecture 26: absorption probabilities and expected time to absorption",
+    "reason": "For transient block Q=[[1/2,1/4],[1/4,1/2]], (I-Q)^-1 has first column [8/3,4/3].",
+    "expr": "linearSolve([[1/2,-1/4],[-1/4,1/2]],[1,0]).solution[1]",
+    "exact": "8/3"
+  },
+  {
+    "id": "linalg_college_markov_expected_absorption_time_first_transient",
+    "source": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d31b560378553e2f48e3d4fbc378aedd_MITRES_6_012S18_L26AS.pdf",
+    "reference": "MIT RES.6-012 Lecture 26: absorption probabilities and expected time to absorption",
+    "reason": "Expected absorption time from transient state 1 is the first fundamental-matrix column sum 8/3+4/3=4.",
+    "expr": "linearSolve([[1/2,-1/4],[-1/4,1/2]],[1,0]).solution[1]+linearSolve([[1/2,-1/4],[-1/4,1/2]],[1,0]).solution[2]",
+    "exact": "4"
+  },
+  {
+    "id": "linalg_college_markov_absorption_probability_first_absorbing",
+    "source": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d31b560378553e2f48e3d4fbc378aedd_MITRES_6_012S18_L26AS.pdf",
+    "reference": "MIT RES.6-012 Lecture 26: absorption probabilities and expected time to absorption",
+    "reason": "Absorption into the first absorbing state has probability (1/4)(8/3)=2/3 from transient state 1.",
+    "expr": "(1/4)*linearSolve([[1/2,-1/4],[-1/4,1/2]],[1,0]).solution[1]",
+    "exact": "2/3"
+  }
+]

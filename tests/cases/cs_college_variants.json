@@ -1,0 +1,602 @@
+[
+  {
+    "id": "cs39_os_page_offset_bits_8192",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Basics of Virtual Memory / Building the MMU",
+    "reason": "An 8192-byte page has 2^13 bytes, so the page offset needs 13 bits.",
+    "expr": "simplify(log(8192)/log(2))",
+    "exact": "13"
+  },
+  {
+    "id": "cs39_os_vpn_bits_48_8192",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Basics of Virtual Memory / Building the MMU",
+    "reason": "With a 48-bit virtual address and 13 offset bits for 8 KiB pages, 48-13=35 bits form the virtual page number.",
+    "expr": "48-13",
+    "exact": "35"
+  },
+  {
+    "id": "cs39_os_page_table_entries_39bit",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Basics of Virtual Memory / Building the MMU",
+    "reason": "A 39-bit virtual address space with 4 KiB (2^12-byte) pages contains 2^(39-12)=2^27 pages.",
+    "expr": "2^(39-12)",
+    "exact": "134217728"
+  },
+  {
+    "id": "cs39_os_entries_per_page_table_page",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Basics of Virtual Memory / Building the MMU",
+    "reason": "A 4096-byte page-table page holding 8-byte entries contains 4096/8=512 entries.",
+    "expr": "4096/8",
+    "exact": "512"
+  },
+  {
+    "id": "cs39_os_tlb_reach_1536_8kib",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Basics of Virtual Memory / Building the MMU",
+    "reason": "1536 TLB entries each covering an 8192-byte page reach 1536*8192=12582912 bytes.",
+    "expr": "1536*8192",
+    "exact": "12582912"
+  },
+  {
+    "id": "cs39_os_effective_access_time_tlb",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Basics of Virtual Memory / Building the MMU",
+    "reason": "With a 98% TLB hit rate, 2 ns hit cost, and 202 ns miss cost, EAT=0.98*2+0.02*202=6 ns.",
+    "expr": "(98/100)*2+(2/100)*202",
+    "exact": "6"
+  },
+  {
+    "id": "cs39_os_effective_access_time_page_fault",
+    "source": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-4/",
+    "reference": "MIT 6.033 Lecture 6, Virtualizing Memory",
+    "reason": "Memory takes 100 ns and a fault (probability 1/10000) adds 8000000 ns, so EAT=(9999/10000)*100+(1/10000)*8000100=900 ns.",
+    "expr": "(9999/10000)*100+(1/10000)*(100+8000000)",
+    "exact": "900"
+  },
+  {
+    "id": "cs39_os_fcfs_average_waiting",
+    "source": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-4/",
+    "reference": "MIT 6.033 Lecture 7, Concurrency/Scheduling",
+    "reason": "Bursts 7,4,10 arriving together under FCFS wait 0,7,11, averaging (0+7+11)/3=6.",
+    "expr": "(0+7+11)/3",
+    "exact": "6"
+  },
+  {
+    "id": "cs39_os_sjf_average_waiting",
+    "source": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-4/",
+    "reference": "MIT 6.033 Lecture 7, Concurrency/Scheduling",
+    "reason": "Shortest-job-first orders bursts 4,7,10, so waits are 0,4,11 and average (0+4+11)/3=5.",
+    "expr": "(0+4+11)/3",
+    "exact": "5"
+  },
+  {
+    "id": "cs39_os_round_robin_cpu_efficiency",
+    "source": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-4/",
+    "reference": "MIT 6.033 Lecture 7, Concurrency/Scheduling",
+    "reason": "A 47 ms quantum with 3 ms context-switch overhead gives useful fraction 47/(47+3)=47/50.",
+    "expr": "47/(47+3)",
+    "exact": "47/50"
+  },
+  {
+    "id": "cs39_os_multiprogramming_utilization",
+    "source": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-4/",
+    "reference": "MIT 6.033 Lecture 7, Performance",
+    "reason": "If each of 4 processes waits 3/5 of the time independently, utilization is 1-(3/5)^4=544/625.",
+    "expr": "1-(3/5)^4",
+    "exact": "544/625"
+  },
+  {
+    "id": "cs39_os_scan_disk_distance",
+    "source": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-4/",
+    "reference": "MIT 6.033 Lecture 7, Disk Throughput",
+    "reason": "SCAN from track 61 upward through 77,96,125 then down to 18 travels (125-61)+(125-18)=171 tracks.",
+    "expr": "(125-61)+(125-18)",
+    "exact": "171"
+  },
+  {
+    "id": "cs39_os_lru_page_faults",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Page Faults",
+    "reason": "For references 1,2,3,1,4,1,5,1,2,1,3,1,4 with 3 frames, LRU hits on the five later 1s, so 13-5=8 references fault.",
+    "expr": "13-5",
+    "exact": "8"
+  },
+  {
+    "id": "cs39_os_inode_direct_indirect_bytes",
+    "source": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-4/",
+    "reference": "MIT 6.033 Lecture 6, Operating Systems Structure",
+    "reason": "Twelve direct blocks plus 1024 single-indirect pointers, each block 4096 bytes, address (12+1024)*4096=4243456 bytes.",
+    "expr": "(12+1024)*4096",
+    "exact": "4243456"
+  },
+  {
+    "id": "cs39_os_raid6_usable_capacity",
+    "source": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-4/",
+    "reference": "MIT 6.033 Lecture 7, Performance",
+    "reason": "RAID-6 uses two parity disks, so nine 3 TB disks provide (9-2)*3=21 TB usable.",
+    "expr": "(9-2)*3",
+    "exact": "21"
+  },
+  {
+    "id": "cs39_arch_amdahl_speedup_90_10",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Improving Beta Performance / Pipelined Beta",
+    "reason": "Amdahl: speeding 9/10 of work by 10 gives 1/((1/10)+(9/10)/10)=100/19.",
+    "expr": "1/((1-9/10)+(9/10)/10)",
+    "exact": "100/19"
+  },
+  {
+    "id": "cs39_arch_amdahl_limit_96",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Improving Beta Performance / Pipelined Beta",
+    "reason": "If 24/25 of work is parallel, the limiting speedup is 1/(1-24/25)=25.",
+    "expr": "1/(1-24/25)",
+    "exact": "25"
+  },
+  {
+    "id": "cs39_arch_weighted_cpi",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Improving Beta Performance / Pipelined Beta",
+    "reason": "Instruction mix 45% at CPI 1, 35% at CPI 2, and 20% at CPI 4 gives 0.45+0.70+0.80=39/20.",
+    "expr": "(45/100)*1+(35/100)*2+(20/100)*4",
+    "exact": "39/20"
+  },
+  {
+    "id": "cs39_arch_execution_time_seconds",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Improving Beta Performance / Pipelined Beta",
+    "reason": "3.6e9 instructions at CPI 5/4 on a 3e9 Hz clock take 3600000000*(5/4)/3000000000=3/2 seconds.",
+    "expr": "3600000000*(5/4)/3000000000",
+    "exact": "3/2"
+  },
+  {
+    "id": "cs39_arch_mips_rate",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Improving Beta Performance / Pipelined Beta",
+    "reason": "A 2800 MHz processor at CPI 7/5 executes 2800/(7/5)=2000 million instructions per second.",
+    "expr": "2800/(7/5)",
+    "exact": "2000"
+  },
+  {
+    "id": "cs39_arch_pipeline_speedup_117",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Basic 5-Stage Pipeline / Pipelining Summary",
+    "reason": "A 6-stage pipeline takes 6+117-1=122 cycles for 117 instructions versus 702 unpipelined, a speedup of 702/122=351/61.",
+    "expr": "(6*117)/(6+117-1)",
+    "exact": "351/61"
+  },
+  {
+    "id": "cs39_arch_pipeline_cpi_branch_hazard",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Control Hazards",
+    "reason": "Base CPI 1 plus branch frequency 1/5, misprediction rate 1/10, and 3-cycle penalty gives 1+(1/5)(1/10)3=53/50.",
+    "expr": "1+(1/5)*(1/10)*3",
+    "exact": "53/50"
+  },
+  {
+    "id": "cs39_arch_amat_two_level_cache",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Caches / Associative Caches",
+    "reason": "AMAT=1+(4/100)*(12+(25/100)*80)=1+0.04*32=57/25 cycles.",
+    "expr": "1+(4/100)*(12+(25/100)*80)",
+    "exact": "57/25"
+  },
+  {
+    "id": "cs39_arch_cache_sets_128kib",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Direct-mapped Caches / Associative Caches",
+    "reason": "A 131072-byte cache with 64-byte lines and 8 ways has 131072/(64*8)=256 sets.",
+    "expr": "131072/(64*8)",
+    "exact": "256"
+  },
+  {
+    "id": "cs39_arch_cache_tag_bits",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Associative Caches",
+    "reason": "A 48-bit address with 8 index bits (256 sets) and 6 offset bits (64-byte lines) leaves 48-8-6=34 tag bits.",
+    "expr": "48-8-6",
+    "exact": "34"
+  },
+  {
+    "id": "cs39_arch_cache_words_per_line",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Block Size; Cache Conflicts",
+    "reason": "A 128-byte cache line holds 128/8=16 eight-byte words.",
+    "expr": "128/8",
+    "exact": "16"
+  },
+  {
+    "id": "cs39_arch_branch_mispredictions_per_1000",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Control Hazards",
+    "reason": "Of 1000 instructions, 250 branches with 92% prediction accuracy mispredict 250*(1-92/100)=20 times.",
+    "expr": "250*(1-92/100)",
+    "exact": "20"
+  },
+  {
+    "id": "cs39_arch_parallel_efficiency_30_36",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Thread-level Parallelism",
+    "reason": "Speedup 30 on 36 cores has parallel efficiency 30/36=5/6.",
+    "expr": "30/36",
+    "exact": "5/6"
+  },
+  {
+    "id": "cs39_arch_memory_bandwidth_mb_s",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Memory Technologies / Buses",
+    "reason": "Two 64-bit (8-byte) channels at 3200 MT/s transfer 2*8*3200=51200 MB/s.",
+    "expr": "2*8*3200",
+    "exact": "51200"
+  },
+  {
+    "id": "cs39_arch_twos_complement_min_18",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.004, Signed Integers: 2's complement",
+    "reason": "An 18-bit two's-complement integer ranges down to -2^17=-131072.",
+    "expr": "-2^(18-1)",
+    "exact": "-131072"
+  },
+  {
+    "id": "cs39_net_transmission_delay_ms",
+    "source": "https://live.ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/0139d45c186408d828399ba2abd77c19_MIT6_033S18lec12.pdf",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "1500 bytes is 12000 bits; at 120 Mbps (120000 bits/ms) transmission takes 12000/120000=1/10 ms.",
+    "expr": "1500*8/120000",
+    "exact": "1/10"
+  },
+  {
+    "id": "cs39_net_propagation_delay_ms",
+    "source": "https://live.ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/0139d45c186408d828399ba2abd77c19_MIT6_033S18lec12.pdf",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "A 4200 km path at 210000 km/s takes 4200/210000 s, which is 4200/210=20 ms.",
+    "expr": "4200/210",
+    "exact": "20"
+  },
+  {
+    "id": "cs39_net_bandwidth_delay_product_mb",
+    "source": "https://live.ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/0139d45c186408d828399ba2abd77c19_MIT6_033S18lec12.pdf",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "10 Gbps for 64 ms carries 10*64=640 megabits, or 640/8=80 megabytes in flight.",
+    "expr": "10*64/8",
+    "exact": "80"
+  },
+  {
+    "id": "cs39_net_window_throughput_mbps",
+    "source": "https://live.ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/0139d45c186408d828399ba2abd77c19_MIT6_033S18lec12.pdf",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "A 96 KiB window per 48 ms RTT gives 96*1024*8/(48*1000)=2048/125 Mbps.",
+    "expr": "96*1024*8/(48*1000)",
+    "exact": "2048/125"
+  },
+  {
+    "id": "cs39_net_slow_start_cwnd_mss",
+    "source": "https://live.ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/0139d45c186408d828399ba2abd77c19_MIT6_033S18lec12.pdf",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "Slow start doubles the window each RTT: starting at 2 MSS, after 7 RTTs it is 2*2^7=256 MSS.",
+    "expr": "2*2^7",
+    "exact": "256"
+  },
+  {
+    "id": "cs39_net_fragment_count_mtu1500",
+    "source": "https://live.ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/0139d45c186408d828399ba2abd77c19_MIT6_033S18lec12.pdf",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "A 5020-byte datagram has 5000 data bytes; each 1500-byte MTU fragment carries 1480 data bytes, so ceil(5000/1480)=4 fragments.",
+    "expr": "-floor(-5000/1480)",
+    "exact": "4"
+  },
+  {
+    "id": "cs39_net_subnet_usable_hosts_26",
+    "source": "https://live.ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/0139d45c186408d828399ba2abd77c19_MIT6_033S18lec12.pdf",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "A /26 subnet has 2^(32-26)=64 addresses, minus network and broadcast, leaving 62 usable hosts.",
+    "expr": "2^(32-26)-2",
+    "exact": "62"
+  },
+  {
+    "id": "cs39_net_cidr_aggregate_prefix",
+    "source": "https://live.ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/0139d45c186408d828399ba2abd77c19_MIT6_033S18lec12.pdf",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "Four adjacent /24 blocks total 1024 addresses, needing 10 host bits, so they aggregate to a /(32-10)=/22 prefix.",
+    "expr": "32-10",
+    "exact": "22"
+  },
+  {
+    "id": "cs39_net_tcp_payload_efficiency",
+    "source": "https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "A 1460-byte TCP payload with 54 bytes of Ethernet/IP/TCP headers has efficiency 1460/(1460+54)=730/757.",
+    "expr": "1460/(1460+54)",
+    "exact": "730/757"
+  },
+  {
+    "id": "cs39_net_mm1_mean_number_in_system",
+    "source": "https://live.ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/0139d45c186408d828399ba2abd77c19_MIT6_033S18lec12.pdf",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "For M/M/1 utilization rho=3/4, the mean number in system is rho/(1-rho)=3.",
+    "expr": "(3/4)/(1-3/4)",
+    "exact": "3"
+  },
+  {
+    "id": "cs39_net_mm1_mean_queue_wait_ms",
+    "source": "https://live.ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/0139d45c186408d828399ba2abd77c19_MIT6_033S18lec12.pdf",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "With lambda=45/s and mu=60/s, M/M/1 mean queue wait is lambda/(mu(mu-lambda))=45/(60*15) s = 50 ms.",
+    "expr": "45/(60*(60-45))*1000",
+    "exact": "50"
+  },
+  {
+    "id": "cs39_net_stop_and_wait_utilization",
+    "source": "https://live.ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/0139d45c186408d828399ba2abd77c19_MIT6_033S18lec12.pdf",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "With 2 ms transmission and 18 ms one-way propagation, utilization is 2/(2+2*18)=1/19.",
+    "expr": "2/(2+2*18)",
+    "exact": "1/19"
+  },
+  {
+    "id": "cs39_net_gobackn_sequence_bits",
+    "source": "https://live.ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/0139d45c186408d828399ba2abd77c19_MIT6_033S18lec12.pdf",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "Go-Back-N with window 200 needs 2^m>=201 sequence numbers, so m=ceil(log2(201))=8 bits.",
+    "expr": "ceil(log(201)/log(2))",
+    "exact": "8"
+  },
+  {
+    "id": "cs39_net_selective_repeat_sequence_bits",
+    "source": "https://live.ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/0139d45c186408d828399ba2abd77c19_MIT6_033S18lec12.pdf",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "Selective repeat with window 96 needs 2^m>=192 sequence numbers, so m=ceil(log2(192))=8 bits.",
+    "expr": "ceil(log(192)/log(2))",
+    "exact": "8"
+  },
+  {
+    "id": "cs39_net_weighted_fair_queue_share",
+    "source": "https://live.ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/0139d45c186408d828399ba2abd77c19_MIT6_033S18lec12.pdf",
+    "reference": "MIT 6.033 Lecture 12, In-Network Resource Management",
+    "reason": "Weights 3,5,7 share 150 units of capacity, so the weight-5 flow receives 150*5/(3+5+7)=50.",
+    "expr": "150*5/(3+5+7)",
+    "exact": "50"
+  },
+  {
+    "id": "cs39_db_selection_cardinality",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 10 Transactions and Locking",
+    "reason": "Selecting with selectivity 3/200 from 84000 rows estimates 84000*3/200=1260 rows.",
+    "expr": "84000*3/200",
+    "exact": "1260"
+  },
+  {
+    "id": "cs39_db_equijoin_cardinality_estimate",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 10 Transactions and Locking",
+    "reason": "The standard estimate |R||S|/max(distinct values) gives 60000*45000/30000=90000 joined rows.",
+    "expr": "60000*45000/30000",
+    "exact": "90000"
+  },
+  {
+    "id": "cs39_db_cross_product_cardinality",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 10 Transactions and Locking",
+    "reason": "A cross product of 320-row and 275-row relations has 320*275=88000 rows.",
+    "expr": "320*275",
+    "exact": "88000"
+  },
+  {
+    "id": "cs39_db_records_per_page",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 10 Transactions and Locking",
+    "reason": "An 8192-byte page with 128-byte header fits floor((8192-128)/96)=84 records of 96 bytes.",
+    "expr": "floor((8192-128)/96)",
+    "exact": "84"
+  },
+  {
+    "id": "cs39_db_table_pages",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 10 Transactions and Locking",
+    "reason": "At 84 records per page, 100800 records occupy 100800/84=1200 pages.",
+    "expr": "100800/84",
+    "exact": "1200"
+  },
+  {
+    "id": "cs39_db_bplus_internal_fanout",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 10 Transactions and Locking",
+    "reason": "With 16-byte keys and 8-byte pointers in an 8192-byte node, d keys need 24d+8 bytes, so max fanout is floor((8192-8)/24)+1=342 children.",
+    "expr": "floor((8192-8)/24)+1",
+    "exact": "342"
+  },
+  {
+    "id": "cs39_db_bplus_leaf_capacity",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 10 Transactions and Locking",
+    "reason": "A leaf with 16-byte header and 24-byte key-pointer entries holds floor((8192-16)/24)=340 entries.",
+    "expr": "floor((8192-16)/24)",
+    "exact": "340"
+  },
+  {
+    "id": "cs39_db_bplus_height3_capacity",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 10 Transactions and Locking",
+    "reason": "Fanout 101 and 50 entries per leaf give at most 101^2 leaf pages and 101^2*50=510050 entries at height 3.",
+    "expr": "101^2*50",
+    "exact": "510050"
+  },
+  {
+    "id": "cs39_db_index_range_scan_pages",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 10 Transactions and Locking",
+    "reason": "A height-6 B+ tree range scan reads 6 index pages plus 4 heap pages, totaling 10 page reads.",
+    "expr": "6+4",
+    "exact": "10"
+  },
+  {
+    "id": "cs39_db_external_sort_initial_runs",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 10 Transactions and Locking",
+    "reason": "Sorting 12500 pages with 125 buffer pages creates 12500/125=100 initial runs.",
+    "expr": "12500/125",
+    "exact": "100"
+  },
+  {
+    "id": "cs39_db_external_sort_merge_passes",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 10 Transactions and Locking",
+    "reason": "With 10000 runs and merge fan-in 100, merge passes are ceil(log_100(10000))=2.",
+    "expr": "ceil(log(10000)/log(100))",
+    "exact": "2"
+  },
+  {
+    "id": "cs39_db_page_nested_loop_join_cost",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 10 Transactions and Locking",
+    "reason": "Page nested-loop join reads the 180-page outer once and the 450-page inner per outer page: 180+180*450=81180 page reads.",
+    "expr": "180+180*450",
+    "exact": "81180"
+  },
+  {
+    "id": "cs39_db_hash_join_partition_pages",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 10 Transactions and Locking",
+    "reason": "Hash partitioning a 2400-page relation into 16 partitions averages 2400/16=150 pages per partition.",
+    "expr": "2400/16",
+    "exact": "150"
+  },
+  {
+    "id": "cs39_db_two_phase_commit_messages",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 16 Two-Phase Commit",
+    "reason": "Two-phase commit with 13 participants sends prepare, vote, decision, and acknowledgment rounds: 4*13=52 messages.",
+    "expr": "4*13",
+    "exact": "52"
+  },
+  {
+    "id": "cs39_db_replication_quorum_majority",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/resources/mit6_830f10_lec10/",
+    "reference": "MIT 6.830/6.814 Database Systems, Lecture 10 Transactions and Locking",
+    "reason": "A majority quorum of 11 replicas needs floor(11/2)+1=6 replicas.",
+    "expr": "floor(11/2)+1",
+    "exact": "6"
+  },
+  {
+    "id": "cs39_comp_lexer_token_count",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035 Computer Language Engineering, Lecture Notes",
+    "reason": "The statement x = a + 42 ; has 2 identifiers, 2 operators, 1 literal, and 1 semicolon, totaling 6 tokens.",
+    "expr": "2+2+1+1",
+    "exact": "6"
+  },
+  {
+    "id": "cs39_comp_ll1_table_entries",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035 Computer Language Engineering, Lecture Notes",
+    "reason": "An LL(1) table with 18 nonterminals and 27 terminals plus end-of-input has 18*28=504 entries.",
+    "expr": "18*28",
+    "exact": "504"
+  },
+  {
+    "id": "cs39_comp_lr_item_count",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035 Computer Language Engineering, Lecture Notes",
+    "reason": "LR items place a dot in each of 24 productions; with 91 total right-hand-side symbols there are 91+24=115 items.",
+    "expr": "91+24",
+    "exact": "115"
+  },
+  {
+    "id": "cs39_comp_ast_node_count",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035 Computer Language Engineering, Lecture Notes",
+    "reason": "The expression ((a+b)*(c-d))/(e+f) has 6 leaves and 5 binary operators, so its AST has 11 nodes.",
+    "expr": "6+5",
+    "exact": "11"
+  },
+  {
+    "id": "cs39_comp_cfg_cyclomatic_complexity",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035 Computer Language Engineering, Lecture Notes",
+    "reason": "Cyclomatic complexity E-N+2 for 31 edges and 24 nodes in one component is 31-24+2=9.",
+    "expr": "31-24+2",
+    "exact": "9"
+  },
+  {
+    "id": "cs39_comp_basic_block_leaders",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035 Computer Language Engineering, Lecture Notes",
+    "reason": "Leaders are the first instruction, 7 branch targets, and 6 instructions after branches, with 1 overlap, giving 1+7+6-1=13 leaders.",
+    "expr": "1+7+6-1",
+    "exact": "13"
+  },
+  {
+    "id": "cs39_comp_reaching_definitions_bitvector_bits",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035, Dataflow Analysis",
+    "reason": "Reaching-definitions bitvectors for 36 blocks and 125 definitions need 36*125=4500 bits.",
+    "expr": "36*125",
+    "exact": "4500"
+  },
+  {
+    "id": "cs39_comp_interference_graph_clique_edges",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035, Register Allocation",
+    "reason": "Fourteen mutually live variables form a clique with 14*13/2=91 interference edges.",
+    "expr": "14*13/2",
+    "exact": "91"
+  },
+  {
+    "id": "cs39_comp_register_spills_clique",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035, Register Allocation",
+    "reason": "A 13-variable interference clique colored with 10 registers forces at least 13-10=3 spills.",
+    "expr": "13-10",
+    "exact": "3"
+  },
+  {
+    "id": "cs39_comp_stack_frame_aligned_size",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035 Computer Language Engineering, Lecture Notes",
+    "reason": "Locals 37 bytes, saved registers 16 bytes, and return address 8 bytes total 61 bytes, aligned up to a 16-byte boundary as 64 bytes.",
+    "expr": "-floor(-61/16)*16",
+    "exact": "64"
+  },
+  {
+    "id": "cs39_comp_stack_passed_arguments",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035 Computer Language Engineering, Lecture Notes",
+    "reason": "With 11 arguments and 6 argument registers, 11-6=5 arguments pass on the stack.",
+    "expr": "11-6",
+    "exact": "5"
+  },
+  {
+    "id": "cs39_comp_loop_unroll_remainder",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035 Computer Language Engineering, Lecture Notes",
+    "reason": "Unrolling 1003 iterations by 8 leaves 1003-8*floor(1003/8)=3 remainder iterations.",
+    "expr": "1003-8*floor(1003/8)",
+    "exact": "3"
+  },
+  {
+    "id": "cs39_comp_vector_lanes_1024_64",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035 Computer Language Engineering, Lecture Notes",
+    "reason": "A 1024-bit vector register holds 1024/64=16 sixty-four-bit lanes.",
+    "expr": "1024/64",
+    "exact": "16"
+  },
+  {
+    "id": "cs39_comp_inline_code_growth",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035 Computer Language Engineering, Lecture Notes",
+    "reason": "Inlining a 23-instruction body at 17 call sites, replacing each 1-instruction call, grows code by 17*(23-1)=374 instructions.",
+    "expr": "17*(23-1)",
+    "exact": "374"
+  },
+  {
+    "id": "cs39_comp_register_pressure_exceeds_supply",
+    "source": "https://ocw.mit.edu/courses/6-035-computer-language-engineering-sma-5502-fall-2005/resources/lecture-notes/",
+    "reference": "MIT 6.035, Register Allocation",
+    "reason": "Register pressure exceeds supply when a 13-clique must fit in 10 registers, since 13>10.",
+    "expr": "13>10",
+    "boolean": true
+  }
+]

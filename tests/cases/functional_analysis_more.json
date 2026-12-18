@@ -1,0 +1,520 @@
+[
+  {
+    "id": "fa24_ell3_norm",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "The ell^3 norm of (1,-2,2) is (1+8+8)^(1/3)=17^(1/3). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((abs(1)^3+abs(-2)^3+abs(2)^3)^(1/3), digits: 16)",
+    "approx": 2.571281590658235,
+    "atol": 1e-14
+  },
+  {
+    "id": "fa24_ell4_norm",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "The ell^4 norm of (1,2,-1) is (1+16+1)^(1/4)=18^(1/4). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((abs(1)^4+abs(2)^4+abs(-1)^4)^(1/4), digits: 16)",
+    "approx": 2.059767143907118,
+    "atol": 1e-14
+  },
+  {
+    "id": "fa24_conjugate_exponent",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "For p=7/3, 1/q=1-3/7=4/7, so q=7/4.",
+    "expr": "1/(1-3/7)",
+    "exact": "7/4"
+  },
+  {
+    "id": "fa24_dual_ell43_functional_norm",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "The dual of ell^(4/3) is ell^4, so coefficients (1,2) have norm (1+16)^(1/4). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((1^4+2^4)^(1/4), digits: 16)",
+    "approx": 2.030543184868931,
+    "atol": 1e-14
+  },
+  {
+    "id": "fa24_holder_slack",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "For a=(1,2), b=(3,1), Holder slack at p=2 is sqrt(5)sqrt(10)-5. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(5)*sqrt(10)-dot([1,2],[3,1]), digits: 16)",
+    "approx": 2.071067811865476,
+    "atol": 1e-14
+  },
+  {
+    "id": "fa24_young_inequality_slack",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "Young at p=2: 2^2/2+3^2/2-2*3=1/2.",
+    "expr": "2^2/2+3^2/2-2*3",
+    "exact": "1/2"
+  },
+  {
+    "id": "fa24_quotient_norm_x_axis",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "Quotient of R^2 by the x-axis: (5,-12) is closest to (5,0) in its coset, distance 12.",
+    "expr": "sqrt(0^2+(-12)^2)",
+    "exact": "12"
+  },
+  {
+    "id": "fa24_quotient_norm_diagonal",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "Distance from (4,0) to span{(1,1)} is |4-0|/sqrt(2)=2sqrt(2). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(4/sqrt(2), digits: 16)",
+    "approx": 2.82842712474619,
+    "atol": 1e-14
+  },
+  {
+    "id": "fa24_norm_equivalence_sharp_constant",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "In dimension 4, ||x||_1<=4||x||_inf with equality for (1,1,1,1), ratio 4.",
+    "expr": "(1+1+1+1)/1",
+    "exact": "4"
+  },
+  {
+    "id": "fa24_multiplication_operator_norm",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "Multiplier x^2-3x on C[0,3] has minimum -9/4 at x=3/2 and endpoint value 0, so norm 9/4.",
+    "expr": "abs((3/2)^2-3*(3/2))",
+    "exact": "9/4"
+  },
+  {
+    "id": "fa24_evaluation_functional_norm",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "L(f)=2f(-1)-3f(1) on C[-1,1] has norm |2|+|-3|=5, attained by a sign-matching continuous f.",
+    "expr": "abs(2)+abs(-3)",
+    "exact": "5"
+  },
+  {
+    "id": "fa24_l1_integral_functional_norm",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "Kernel x-1 on L1[0,2] has essential supremum 1 (endpoint values -1 and 1), the dual norm.",
+    "expr": "(abs(-1)+abs(1)+abs(abs(-1)-abs(1)))/2",
+    "exact": "1"
+  },
+  {
+    "id": "fa24_l2_integral_functional_norm",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "Kernel 1+x on L2[0,1] has norm sqrt(integral_0^1(1+x)^2 dx)=sqrt(7/3). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(integrate((1+x)^2, x, 0, 1)), digits: 16)",
+    "approx": 1.527525231651947,
+    "atol": 1e-14,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "fa24_hahn_banach_norming_pairing",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "For x=(2,-3) in ell^1, sign functional (1,-1) has dual norm 1 and pairs to ||x||_1=5.",
+    "expr": "dot([1,-1],[2,-3])",
+    "exact": "5"
+  },
+  {
+    "id": "fa24_completion_cauchy_tail",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/lecture_notes/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), lecture notes, Sections 4-6 (Lp spaces, Hilbert space, duals)",
+    "reason": "Tail sum_{n>=5}2^(-n)=(1/32)/(1-1/2)=1/16, the completion tail bound.",
+    "expr": "(1/32)/(1-1/2)",
+    "exact": "1/16"
+  },
+  {
+    "id": "fa24_gram_schmidt_residual_norm",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/section5.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 5, Hilbert space",
+    "reason": "Unit u=(3/5,4/5), v=(1,0): residual norm sqrt(1-(3/5)^2)=4/5.",
+    "expr": "sqrt(1-(3/5)^2)",
+    "exact": "4/5"
+  },
+  {
+    "id": "fa24_fourier_sine_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/section5.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 5, Hilbert space",
+    "reason": "Normalized sine mode sin(x)/sqrt(pi) on [-pi,pi]: coefficient of f(x)=x is 2pi/sqrt(pi)=2sqrt(pi). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(integrate(x*sin(x), x, -pi, pi)/sqrt(pi), digits: 16)",
+    "approx": 3.544907701811032,
+    "atol": 1e-14,
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "fa24_parseval_tail_energy",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/section5.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 5, Hilbert space",
+    "reason": "Coefficients 1/n (n>=1): tail energy beyond n=1 is pi^2/6-1 by Parseval/zeta(2). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(pi^2/6-1, digits: 16)",
+    "approx": 0.644934066848226,
+    "atol": 1e-14
+  },
+  {
+    "id": "fa24_projection_plane_norm_squared",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/section5.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 5, Hilbert space",
+    "reason": "Projection of (3,0,0) onto plane x+y+z=0 is (2,-1,-1), squared norm 6.",
+    "expr": "dot([2,-1,-1],[2,-1,-1])",
+    "exact": "6"
+  },
+  {
+    "id": "fa24_distance_to_plane",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/section5.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 5, Hilbert space",
+    "reason": "Distance from (3,0,0) to plane x+2y+2z=0 is |3|/sqrt(1+4+4)=1.",
+    "expr": "3/sqrt(1+4+4)",
+    "exact": "1"
+  },
+  {
+    "id": "fa24_riesz_representer_norm",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/section5.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 5, Hilbert space",
+    "reason": "L(x)=3x1-4x2 has Riesz representer (3,-4), norm 5.",
+    "expr": "sqrt(3^2+(-4)^2)",
+    "exact": "5"
+  },
+  {
+    "id": "fa24_polarization_real_part",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/section5.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 5, Hilbert space",
+    "reason": "x=(1,2), y=(3,-1): (||x+y||^2-||x-y||^2)/4=(17-13)/4=1=Re<x,y>.",
+    "expr": "(dot([4,1],[4,1])-dot([-2,3],[-2,3]))/4",
+    "exact": "1"
+  },
+  {
+    "id": "fa24_best_constant_approx_l2",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/section5.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 5, Hilbert space",
+    "reason": "Best constant L2 approximation to x^2 on [0,2] is its mean (8/3)/2=4/3.",
+    "expr": "integrate(x^2, x, 0, 2)/2",
+    "exact": "4/3",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "fa24_legendre_projection_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/section5.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 5, Hilbert space",
+    "reason": "Projection of x^3 onto x in L2[-1,1]: <x^3,x>/<x,x>=(2/5)/(2/3)=3/5.",
+    "expr": "integrate(x^4, x, -1, 1)/integrate(x^2, x, -1, 1)",
+    "exact": "3/5",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "fa24_legendre_p2_normalization",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/section5.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 5, Hilbert space",
+    "reason": "P2 has L2[-1,1] norm sqrt(2/5), so the normalizing factor is sqrt(5/2). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(5/2), digits: 16)",
+    "approx": 1.58113883008419,
+    "atol": 1e-14
+  },
+  {
+    "id": "fa24_reproducing_kernel_eval_norm",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/section5.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 5, Hilbert space",
+    "reason": "Kernel K(s,t)=1+st: evaluation at 2 has norm sqrt(K(2,2))=sqrt(5). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(1+2*2), digits: 16)",
+    "approx": 2.23606797749979,
+    "atol": 1e-14
+  },
+  {
+    "id": "fa24_principal_angle_cosine",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/section5.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 5, Hilbert space",
+    "reason": "Lines span{(1,0)} and span{(1,1)} have principal cosine 1/sqrt(2). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(dot([1,0],[1,1])/(sqrt(dot([1,0],[1,0]))*sqrt(dot([1,1],[1,1]))), digits: 16)",
+    "approx": 0.707106781186547,
+    "atol": 1e-14
+  },
+  {
+    "id": "fa24_bessel_slack_energy",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/section5.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 5, Hilbert space",
+    "reason": "Unit vector with orthonormal coefficients 1/2,1/3: Bessel slack energy 1-1/4-1/9=23/36.",
+    "expr": "1-(1/2)^2-(1/3)^2",
+    "exact": "23/36"
+  },
+  {
+    "id": "fa24_matrix_ell1_operator_norm",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "A=[[1,-2],[3,1]] ell^1 operator norm is max column sum max(4,3)=4.",
+    "expr": "(4+3+abs(4-3))/2",
+    "exact": "4"
+  },
+  {
+    "id": "fa24_matrix_ellinf_operator_norm",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "A=[[1,2],[-3,1]] ell^inf operator norm is max row sum max(3,4)=4.",
+    "expr": "(3+4+abs(3-4))/2",
+    "exact": "4"
+  },
+  {
+    "id": "fa24_matrix_ell2_operator_norm",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "A=[[0,2],[3,0]] has singular values 3,2, so operator norm 3.",
+    "expr": "sqrt(3^2)",
+    "exact": "3"
+  },
+  {
+    "id": "fa24_hilbert_schmidt_matrix_norm",
+    "source": "https://math.mit.edu/~rbm/18-155-F17/L14.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "Matrix [[1,2],[3,4]] Hilbert-Schmidt norm sqrt(1+4+9+16)=sqrt(30). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(1^2+2^2+3^2+4^2), digits: 16)",
+    "approx": 5.477225575051661,
+    "atol": 1e-14
+  },
+  {
+    "id": "fa24_adjoint_entry_imaginary",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "If A12=2+3i then (A*)21=2-3i, imaginary part -3.",
+    "expr": "imag(simplify(conjugate(2+3*im)))",
+    "exact": "-3"
+  },
+  {
+    "id": "fa24_positive_sqrt_trace",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "sqrt(diag(4,9))=diag(2,3), trace 5.",
+    "expr": "sqrt(4)+sqrt(9)",
+    "exact": "5"
+  },
+  {
+    "id": "fa24_rank_one_operator_norm",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "Rank-one u v* with u=(3,4), v=(1,-2): norm ||u|| ||v||=5sqrt(5). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(dot([3,4],[3,4]))*sqrt(dot([1,-2],[1,-2])), digits: 16)",
+    "approx": 11.180339887498949,
+    "atol": 1e-14
+  },
+  {
+    "id": "fa24_projection_trace_rank",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "Orthogonal projection onto span{(3,4)} has trace (9+16)/25=1, its rank.",
+    "expr": "(3^2+4^2)/(3^2+4^2)",
+    "exact": "1"
+  },
+  {
+    "id": "fa24_volterra_hs_norm_squared",
+    "source": "https://math.mit.edu/~rbm/18-155-F17/L14.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "Volterra kernel 1_{y<x} on [0,1]^2: HS norm squared is triangle area integral_0^1 x dx=1/2.",
+    "expr": "integrate(x, x, 0, 1)",
+    "exact": "1/2",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "fa24_commutator_trace",
+    "source": "https://math.mit.edu/~rbm/18-155-F17/L14.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "A=E12, B=E21: AB-BA=diag(1,-1), trace 0, as for every finite commutator.",
+    "expr": "dot([0,1],[0,1])-dot([1,0],[1,0])",
+    "exact": "0"
+  },
+  {
+    "id": "fa24_numerical_radius_selfadjoint",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "Self-adjoint [[0,2],[2,0]] has spectrum {2,-2}, numerical radius 2.",
+    "expr": "sqrt(2^2)",
+    "exact": "2"
+  },
+  {
+    "id": "fa24_diagonal_geometric_trace_norm",
+    "source": "https://math.mit.edu/~rbm/18-155-F17/L14.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "Diagonal singular values 3^(-n), n>=1: trace norm (1/3)/(1-1/3)=1/2.",
+    "expr": "(1/3)/(1-1/3)",
+    "exact": "1/2"
+  },
+  {
+    "id": "fa24_diagonal_geometric_hs_squared",
+    "source": "https://math.mit.edu/~rbm/18-155-F17/L14.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "Diagonal 2^(-n): HS norm squared sum 4^(-n)=1/3.",
+    "expr": "(1/4)/(1-1/4)",
+    "exact": "1/3"
+  },
+  {
+    "id": "fa24_schatten4_geometric_norm",
+    "source": "https://math.mit.edu/~rbm/18-155-F17/L14.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "Diagonal 2^(-n): Schatten-4 norm (sum 16^(-n))^(1/4)=(1/15)^(1/4). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(((1/16)/(1-1/16))^(1/4), digits: 16)",
+    "approx": 0.508132748154615,
+    "atol": 1e-14
+  },
+  {
+    "id": "fa24_eckart_young_rank_one_error",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L15.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "Singular values 5,3,1: rank-1 Frobenius error sqrt(3^2+1^2)=sqrt(10). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(3^2+1^2), digits: 16)",
+    "approx": 3.16227766016838,
+    "atol": 1e-14
+  },
+  {
+    "id": "fa24_nuclear_norm_diagonal",
+    "source": "https://math.mit.edu/~rbm/18-155-F17/L14.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "diag(-2,3,-5) nuclear norm is sum of singular values 2+3+5=10.",
+    "expr": "abs(-2)+abs(3)+abs(-5)",
+    "exact": "10"
+  },
+  {
+    "id": "fa24_hs_kernel_norm_squared",
+    "source": "https://math.mit.edu/~rbm/18-155-F17/L14.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "K(x,y)=xy+x^2y^2 on [0,1]^2: HS norm squared 1/9+1/8+1/25=497/1800.",
+    "expr": "integrate(integrate((x*y+x^2*y^2)^2, y, 0, 1), x, 0, 1)",
+    "exact": "497/1800",
+    "setup": "symbol x: Real\nsymbol y: Real"
+  },
+  {
+    "id": "fa24_trace_rank_one_product",
+    "source": "https://math.mit.edu/~rbm/18-155-F17/L14.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "u=(1,2), v=(3,-1): Tr((uv*)(vu*))=||u||^2||v||^2=5*10=50.",
+    "expr": "dot([1,2],[1,2])*dot([3,-1],[3,-1])",
+    "exact": "50"
+  },
+  {
+    "id": "fa24_weyl_perturbation_lower_bound",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L15.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "Eigenvalue 3 perturbed by compact/self-adjoint K with ||K||=1/8 stays >=3-1/8=23/8 by Weyl.",
+    "expr": "3-1/8",
+    "exact": "23/8"
+  },
+  {
+    "id": "fa24_equi_small_tail_energy",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L15.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "Coefficients bounded by 1/n: tail energy beyond N=3 is pi^2/6-1-1/4-1/9. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(pi^2/6-1-1/4-1/9, digits: 16)",
+    "approx": 0.283822955737115,
+    "atol": 1e-14
+  },
+  {
+    "id": "fa24_singular_value_product",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "[[2,1],[0,3]] singular values multiply to |det|=6.",
+    "expr": "abs(2*3-1*0)",
+    "exact": "6"
+  },
+  {
+    "id": "fa24_polar_partial_isometry_rank",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "diag(2,0,-3) has two nonzero singular values, so its polar partial isometry has rank 2.",
+    "expr": "sum(k in 1..3, if (k-2)^2>0 then 1 else 0)",
+    "exact": "2"
+  },
+  {
+    "id": "fa24_schatten_norm_ratio",
+    "source": "https://math.mit.edu/~rbm/18-155-F17/L14.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "Singular values (3,4): Schatten-1/Schatten-2 ratio is 7/5.",
+    "expr": "(3+4)/sqrt(3^2+4^2)",
+    "exact": "7/5"
+  },
+  {
+    "id": "fa24_spectral_radius_diagonal",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "diag(-2,3,1) spectral radius is max absolute eigenvalue 3.",
+    "expr": "(abs(-2)+abs(3)+abs(abs(-2)-abs(3)))/2",
+    "exact": "3"
+  },
+  {
+    "id": "fa24_resolvent_norm_selfadjoint",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "Self-adjoint spectrum in [-1,4], lambda=6: resolvent norm 1/dist=1/2.",
+    "expr": "1/(6-4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "fa24_resolvent_diagonal_entry",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "A=diag(1,3), lambda=5: ((lambda-A)^-1 e2,e2)=1/(5-3)=1/2.",
+    "expr": "1/(5-3)",
+    "exact": "1/2"
+  },
+  {
+    "id": "fa24_spectral_projection_rank_interval",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "Eigenvalues k-3 for k=1..5 are -2..2; those in [-1,1] number 3, the spectral projection rank.",
+    "expr": "sum(k in 1..5, if (k-3)^2<=1 then 1 else 0)",
+    "exact": "3"
+  },
+  {
+    "id": "fa24_functional_calculus_norm",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "f(t)=t^2+1, A=diag(-2,1): f(A)=diag(5,2), norm 5.",
+    "expr": "(-2)^2+1",
+    "exact": "5"
+  },
+  {
+    "id": "fa24_polynomial_spectral_mapping_radius",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "Unilateral shift spectrum is closed unit disk; p(z)=z^2-1 attains |p(i)|=2, spectral radius of p(S) is 2.",
+    "expr": "abs(simplify(im^2-1))",
+    "exact": "2"
+  },
+  {
+    "id": "fa24_shift_spectral_radius",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "Unilateral shift is an isometry with spectrum the closed unit disk, spectral radius 1.",
+    "expr": "sqrt(dot([1],[1]))",
+    "exact": "1"
+  },
+  {
+    "id": "fa24_fredholm_index_additivity",
+    "source": "https://math.mit.edu/~rbm/18-155-F17/L14.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "Index adds under composition: ind(S*)+ind(S)=1+(-1)=0 for S*S=I.",
+    "expr": "1+(-1)",
+    "exact": "0"
+  },
+  {
+    "id": "fa24_fredholm_alternative_obstruction",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L15.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "A=diag(1,0): Au=f solvable iff f orthogonal to ker A*=span{e2}; for f=(3,4) obstruction is 4.",
+    "expr": "dot([3,4],[0,1])",
+    "exact": "4"
+  },
+  {
+    "id": "fa24_essential_spectrum_resolvent_bound",
+    "source": "https://math.mit.edu/~rbm/18-155-F17/L14.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 14 (compact spectral theorem, Hilbert-Schmidt/trace class, Fredholm operators)",
+    "reason": "I+compact has essential spectrum {1}; at lambda=4 distance 3 gives essential resolvent bound 1/3.",
+    "expr": "1/(4-1)",
+    "exact": "1/3"
+  },
+  {
+    "id": "fa24_riesz_projection_rank",
+    "source": "https://math.mit.edu/~rbm/18-155-F15/L13.pdf",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Lecture 13 (spectrum, functional calculus, polar decomposition)",
+    "reason": "Contour enclosing eigenvalues 1,2 but not 5: Riesz projection rank counts enclosed eigenvalues, 2.",
+    "expr": "sum(k in 1..3, if k<3 then 1 else 0)",
+    "exact": "2"
+  }
+]

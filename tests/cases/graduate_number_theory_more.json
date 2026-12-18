@@ -1,0 +1,434 @@
+[
+  {
+    "id": "gnt26_cft_ray_class_q_mod5_wide",
+    "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf",
+    "reference": "MIT 18.785 Lecture 21, ray class groups and fields Ex. 21.6",
+    "reason": "For Q with modulus (5) the ray class group is (Z/5)^x/{+-1}, of order (5-1)/2.",
+    "expr": "(5-1)/2",
+    "exact": "2"
+  },
+  {
+    "id": "gnt26_cft_ray_class_q_mod16_wide",
+    "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf",
+    "reference": "MIT 18.785 Lecture 21, ray class groups and fields Sec. 21.3",
+    "reason": "phi(16)=8, and quotienting by {+-1} for the wide group halves it.",
+    "expr": "(16*(1-1/2))/2",
+    "exact": "4"
+  },
+  {
+    "id": "gnt26_cft_ray_class_q_mod20_narrow",
+    "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf",
+    "reference": "MIT 18.785 Lecture 21, ray class groups and fields Sec. 21.2",
+    "reason": "phi(20)=20(1-1/2)(1-1/5) counts the narrow ray classes mod 20.",
+    "expr": "20*(1-1/2)*(1-1/5)",
+    "exact": "8"
+  },
+  {
+    "id": "gnt26_cft_cyclotomic_degree_15",
+    "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf",
+    "reference": "MIT 18.785 Lecture 21, ray class groups and fields Sec. 21.2",
+    "reason": "Gal(Q(zeta_15)/Q) is (Z/15)^x, of order phi(15)=15(1-1/3)(1-1/5).",
+    "expr": "15*(1-1/3)*(1-1/5)",
+    "exact": "8"
+  },
+  {
+    "id": "gnt26_cft_cyclotomic_degree_21",
+    "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf",
+    "reference": "MIT 18.785 Lecture 21, ray class groups and fields Sec. 21.2",
+    "reason": "phi(21)=21(1-1/3)(1-1/7) is the degree of Q(zeta_21) over Q.",
+    "expr": "21*(1-1/3)*(1-1/7)",
+    "exact": "12"
+  },
+  {
+    "id": "gnt26_cft_real_subfield_degree_13",
+    "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf",
+    "reference": "MIT 18.785 Lecture 21, ray class groups and fields Sec. 21.2",
+    "reason": "Complex conjugation halves the degree phi(13)=12, giving the maximal real subfield degree.",
+    "expr": "(13-1)/2",
+    "exact": "6"
+  },
+  {
+    "id": "gnt26_cft_real_subfield_degree_20",
+    "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf",
+    "reference": "MIT 18.785 Lecture 21, ray class groups and fields Sec. 21.2",
+    "reason": "phi(20)=8 and complex conjugation has order 2, so the real subfield of Q(zeta_20) has degree 8/2.",
+    "expr": "(20*(1-1/2)*(1-1/5))/2",
+    "exact": "4"
+  },
+  {
+    "id": "gnt26_cft_chebotarev_c4_generator",
+    "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf",
+    "reference": "MIT 18.785 Lecture 28, global class field theory and Chebotarev",
+    "reason": "A cyclic quartic group has phi(4)=2 generators among 4 elements.",
+    "expr": "(4*(1-1/2))/4",
+    "exact": "1/2"
+  },
+  {
+    "id": "gnt26_cft_norm_intersection_index",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec27.pdf",
+    "reference": "MIT 18.785 Lecture 27, local class field theory Cor. 27.5",
+    "reason": "In a cyclic tower, norm groups of indices 6 and 10 multiply to index gcd(6,10)=(6*10)/30.",
+    "expr": "(6*10)/30",
+    "exact": "2"
+  },
+  {
+    "id": "gnt26_cft_biquadratic_discriminant",
+    "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf",
+    "reference": "MIT 18.785 Lecture 21, ray class groups and fields Sec. 21.3",
+    "reason": "Conductor-discriminant for Q(i,sqrt(5)): quadratic discriminants -4, 5, -20 multiply to 400 in absolute value.",
+    "expr": "4*5*20",
+    "exact": "400"
+  },
+  {
+    "id": "gnt26_gal_torsion_size_125",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.1",
+    "reason": "E[5^3] is (Z/125)^2, of size 5^(2*3).",
+    "expr": "5^(2*3)",
+    "exact": "15625"
+  },
+  {
+    "id": "gnt26_gal_gl2_f5_order",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.1",
+    "reason": "|GL2(F5)|=(5^2-1)(5^2-5).",
+    "expr": "(5^2-1)*(5^2-5)",
+    "exact": "480"
+  },
+  {
+    "id": "gnt26_gal_sl2_f5_order",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.1",
+    "reason": "SL2(F5) is the determinant kernel in GL2(F5), dividing its order by 5-1.",
+    "expr": "((5^2-1)*(5^2-5))/(5-1)",
+    "exact": "120"
+  },
+  {
+    "id": "gnt26_gal_borel_f5_order",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.3",
+    "reason": "Upper-triangular invertible 2x2 matrices over F5: 5 choices off-diagonal, 4 each on the diagonal.",
+    "expr": "5*4^2",
+    "exact": "80"
+  },
+  {
+    "id": "gnt26_gal_nonsplit_cartan_f7_order",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.3",
+    "reason": "A nonsplit Cartan is F49^x, of order 7^2-1.",
+    "expr": "7^2-1",
+    "exact": "48"
+  },
+  {
+    "id": "gnt26_gal_split_cartan_normalizer_f7",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.3",
+    "reason": "The normalizer of a split Cartan in GL2(F7) doubles its order 6^2.",
+    "expr": "2*6^2",
+    "exact": "72"
+  },
+  {
+    "id": "gnt26_gal_cyclotomic_det_frob7_mod5",
+    "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf",
+    "reference": "MIT 18.785 Lecture 21, ray class groups and fields Sec. 21.2",
+    "reason": "The mod-5 cyclotomic character sends Frob_7 to 7 mod 5 = 7-5.",
+    "expr": "7-5",
+    "exact": "2"
+  },
+  {
+    "id": "gnt26_gal_cyclotomic_det_frob11_mod7",
+    "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf",
+    "reference": "MIT 18.785 Lecture 21, ray class groups and fields Sec. 21.2",
+    "reason": "The mod-7 cyclotomic character sends Frob_11 to 11 mod 7 = 11-7.",
+    "expr": "11-7",
+    "exact": "4"
+  },
+  {
+    "id": "gnt26_gal_frobenius_trace_curve_p7",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.1",
+    "reason": "y^2=x^3+x+1 has 5 points over F7 by direct count, so trace a_7=7+1-5.",
+    "expr": "7+1-5",
+    "exact": "3"
+  },
+  {
+    "id": "gnt26_gal_frobenius_trace_curve_p13",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.1",
+    "reason": "y^2=x^3+x+1 has 18 points over F13, so a_13=13+1-18.",
+    "expr": "13+1-18",
+    "exact": "-4"
+  },
+  {
+    "id": "gnt26_gal_frobenius_trace_curve_p17",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.1",
+    "reason": "y^2=x^3-2x has 20 points over F17, so a_17=17+1-20.",
+    "expr": "17+1-20",
+    "exact": "-2"
+  },
+  {
+    "id": "gnt26_gal_frobenius_trace_mordell_p13",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.1",
+    "reason": "y^2=x^3-2 has 19 points over F13, so a_13=13+1-19.",
+    "expr": "13+1-19",
+    "exact": "-5"
+  },
+  {
+    "id": "gnt26_gal_charpoly_at_one_p13",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.1",
+    "reason": "For a_13=-4 the Frobenius characteristic polynomial at 1 is 13+1-(-4), the point count.",
+    "expr": "13+1-(-4)",
+    "exact": "18"
+  },
+  {
+    "id": "gnt26_gal_frobenius_discriminant_p7",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.1",
+    "reason": "With a_7=3 the eigenvalue discriminant is a^2-4p=9-28.",
+    "expr": "3^2-4*7",
+    "exact": "-19"
+  },
+  {
+    "id": "gnt26_gal_symmetric_square_trace_p13",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.1",
+    "reason": "Sym^2 Frobenius trace is a^2-p; with a_13=-4 this is 16-13.",
+    "expr": "(-4)^2-13",
+    "exact": "3"
+  },
+  {
+    "id": "gnt26_gal_dual_trace_p13",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.1",
+    "reason": "The dual representation has Frobenius trace a_p/p = -4/13.",
+    "expr": "-4/13",
+    "exact": "-4/13"
+  },
+  {
+    "id": "gnt26_gal_quadratic_twist_trace_p13",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.1",
+    "reason": "A quadratic twist with character value -1 at 13 flips trace -4 to 4.",
+    "expr": "(-1)*(-4)",
+    "exact": "4"
+  },
+  {
+    "id": "gnt26_gal_local_l_factor_at_one_p7",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.1",
+    "reason": "The local factor at s=1 is (p+1-a_p)/p=(7+1-3)/7.",
+    "expr": "(7+1-3)/7",
+    "exact": "5/7"
+  },
+  {
+    "id": "gnt26_gal_trace_mod3_p13",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.1",
+    "reason": "Mod-3 trace is a_13=-4 reduced mod 3: -4+2*3.",
+    "expr": "-4+2*3",
+    "exact": "2"
+  },
+  {
+    "id": "gnt26_gal_conductor_prime_power",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes20.pdf",
+    "reference": "MIT 18.786 Lecture 20, Galois representations attached to elliptic curves Sec. 20.3",
+    "reason": "Tame exponent 2 plus Swan exponent 1 gives conductor exponent 3 at 7, so conductor 7^(2+1).",
+    "expr": "7^(2+1)",
+    "exact": "343"
+  },
+  {
+    "id": "gnt26_mod_dim_m12",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(e)",
+    "reason": "Dimension formula: k=12 is 0 mod 12, so dim M_12=12/12+1.",
+    "expr": "12/12+1",
+    "exact": "2"
+  },
+  {
+    "id": "gnt26_mod_dim_m26",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(e)",
+    "reason": "k=26 is 2 mod 12, so dim M_26=floor(26/12)=(26-2)/12.",
+    "expr": "(26-2)/12",
+    "exact": "2"
+  },
+  {
+    "id": "gnt26_mod_dim_m36",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(e)",
+    "reason": "k=36 is 0 mod 12, so dim M_36=36/12+1.",
+    "expr": "36/12+1",
+    "exact": "4"
+  },
+  {
+    "id": "gnt26_mod_dim_s24",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(c)",
+    "reason": "dim S_24=dim M_24-1=(24/12+1)-1, subtracting the Eisenstein line.",
+    "expr": "(24/12+1)-1",
+    "exact": "2"
+  },
+  {
+    "id": "gnt26_mod_dim_s38",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(h)",
+    "reason": "dim M_38=(38-2)/12=3, so dim S_38=3-1, matching the two Miller basis forms.",
+    "expr": "((38-2)/12)-1",
+    "exact": "2"
+  },
+  {
+    "id": "gnt26_mod_sturm_bound_38",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(g)",
+    "reason": "The Sturm bound in weight 38 is floor(38/12)=(38-2)/12.",
+    "expr": "(38-2)/12",
+    "exact": "3"
+  },
+  {
+    "id": "gnt26_mod_monomial_basis_weight24",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(f)",
+    "reason": "Solutions of 4a+6b=24 are a=0,3,6, giving three monomials E4^a E6^b.",
+    "expr": "sum(a in 0..6, if a = 0 then 1 else if a = 3 then 1 else if a = 6 then 1 else 0)",
+    "exact": "3"
+  },
+  {
+    "id": "gnt26_mod_e4_hecke_t2_eigenvalue",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(i)",
+    "reason": "T(2) eigenvalue on E4 is sigma_3(2)=1+2^3.",
+    "expr": "1+2^3",
+    "exact": "9"
+  },
+  {
+    "id": "gnt26_mod_e4_hecke_t3_eigenvalue",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(i)",
+    "reason": "T(3) eigenvalue on E4 is sigma_3(3)=1+3^3.",
+    "expr": "1+3^3",
+    "exact": "28"
+  },
+  {
+    "id": "gnt26_mod_e6_hecke_t2_eigenvalue",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(i)",
+    "reason": "T(2) eigenvalue on E6 is sigma_5(2)=1+2^5.",
+    "expr": "1+2^5",
+    "exact": "33"
+  },
+  {
+    "id": "gnt26_mod_e6_hecke_t3_eigenvalue",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(i)",
+    "reason": "T(3) eigenvalue on E6 is sigma_5(3)=1+3^5.",
+    "expr": "1+3^5",
+    "exact": "244"
+  },
+  {
+    "id": "gnt26_mod_e8_hecke_t2_eigenvalue",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(i)",
+    "reason": "T(2) eigenvalue on E8 is sigma_7(2)=1+2^7.",
+    "expr": "1+2^7",
+    "exact": "129"
+  },
+  {
+    "id": "gnt26_mod_sigma3_of_6",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(a)",
+    "reason": "sigma_3(6) sums cubes of divisors 1,2,3,6.",
+    "expr": "1^3+2^3+3^3+6^3",
+    "exact": "252"
+  },
+  {
+    "id": "gnt26_mod_sigma5_of_6",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(a)",
+    "reason": "sigma_5(6) sums fifth powers of divisors 1,2,3,6.",
+    "expr": "1^5+2^5+3^5+6^5",
+    "exact": "8052"
+  },
+  {
+    "id": "gnt26_mod_e4_first_coefficient",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(a)",
+    "reason": "Normalized E4 has q-coefficient -2k/B_k with k=4, B_4=-1/30: -8/(-1/30).",
+    "expr": "(-8)/(-1/30)",
+    "exact": "240"
+  },
+  {
+    "id": "gnt26_mod_e6_first_coefficient",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(a)",
+    "reason": "Normalized E6 has q-coefficient -12/B_6 with B_6=1/42.",
+    "expr": "(-12)/(1/42)",
+    "exact": "-504"
+  },
+  {
+    "id": "gnt26_mod_delta_tau2_from_eisenstein",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(c)",
+    "reason": "Delta=(E4^3-E6^2)/1728; q^2 coefficients 2160 and -16632 give tau(2) by expansion.",
+    "expr": "((3*2160+3*240^2)-(2*(-16632)+(-504)^2))/1728",
+    "exact": "-24"
+  },
+  {
+    "id": "gnt26_mod_delta_euler_factor_p2_s6",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(i)",
+    "reason": "Euler factor 1-tau(2)2^-6+2^(11-12)=1+24/64+1/2.",
+    "expr": "1+24/64+1/2",
+    "exact": "15/8"
+  },
+  {
+    "id": "gnt26_mod_delta_tau9_hecke",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 2(f)",
+    "reason": "Hecke relation tau(9)=tau(3)^2-3^11 with tau(3)=252.",
+    "expr": "252^2-3^11",
+    "exact": "-113643"
+  },
+  {
+    "id": "gnt26_mod_delta_tau10_multiplicative",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 2(f)",
+    "reason": "Multiplicativity: tau(10)=tau(2)tau(5)=(-24)(4830).",
+    "expr": "(-24)*4830",
+    "exact": "-115920"
+  },
+  {
+    "id": "gnt26_mod_bernoulli_b12_denominator",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 3(c)",
+    "reason": "Denominator of B_12 is the product of primes p with p-1 dividing 12: 2,3,5,7,13.",
+    "expr": "2*3*5*7*13",
+    "exact": "2730"
+  },
+  {
+    "id": "gnt26_mod_e12_constant_term",
+    "source": "https://math.mit.edu/classes/18.786/2024/ProblemSet4.pdf",
+    "reference": "MIT 18.786 Problem Set 4, modular forms on SL2(Z) Problem 1(a)",
+    "reason": "E12 constant term is -B_12/24 with B_12=-691/2730, giving 691/(2730*24).",
+    "expr": "691/(2730*24)",
+    "exact": "691/65520"
+  },
+  {
+    "id": "gnt26_mod_hecke_coset_count_t8",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes12.pdf",
+    "reference": "MIT 18.786 Lecture 12, Hecke algebras Lemma 12.10",
+    "reason": "For p=2 not dividing level, T(2^3) has 2^3+2^2 right cosets.",
+    "expr": "2^3+2^2",
+    "exact": "12"
+  },
+  {
+    "id": "gnt26_mod_gamma0_30_index",
+    "source": "https://math.mit.edu/classes/18.786/2024/LectureNotes12.pdf",
+    "reference": "MIT 18.786 Lecture 12, Hecke algebras Sec. 12.1",
+    "reason": "Index of Gamma0(30) is 30(1+1/2)(1+1/3)(1+1/5).",
+    "expr": "30*(1+1/2)*(1+1/3)*(1+1/5)",
+    "exact": "72"
+  }
+]

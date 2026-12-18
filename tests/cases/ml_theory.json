@@ -1,0 +1,499 @@
+[
+  {
+    "id": "mlt_sauer_bound_d3_n10",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lectures 4-5 (VC theory and VC inequality)",
+    "reason": "Sauer-Shelah sum for d=3,n=10 is 1+10+45+120.",
+    "expr": "1+10+45+120",
+    "exact": "176"
+  },
+  {
+    "id": "mlt_sauer_exponential_form_d5_n100",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lectures 4-5 (VC theory and VC inequality)",
+    "reason": "The exponential Sauer form is (en/d)^d; at n=100,d=5 this is (20e)^5. Rounded to 15 decimals; atol 1e-06 covers rounding at this magnitude.",
+    "expr": "numeric((e*100/5)^5, digits: 16)",
+    "approx": 474922109.12824494,
+    "atol": 1e-06
+  },
+  {
+    "id": "mlt_vc_inequality_term_d5_n1000",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lectures 4-5 (VC theory and VC inequality)",
+    "reason": "VC inequality deviation scale sqrt(2 d log(2en/d)/n) at d=5,n=1000. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(2*5*log(2*e*1000/5)/1000), digits: 16)",
+    "approx": 0.264413777006948,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_vc_inequality_term_d10_n10000",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lectures 4-5 (VC theory and VC inequality)",
+    "reason": "VC inequality deviation scale sqrt(2 d log(2en/d)/n) at d=10,n=10000. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(2*10*log(2*e*10000/10)/10000), digits: 16)",
+    "approx": 0.131155651495024,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_interval_patterns_n10",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lectures 4-5 (VC theory and VC inequality)",
+    "reason": "Intervals on a line induce n(n+1)+1 labelings of n ordered points; n=10 gives 111.",
+    "expr": "10*11+1",
+    "exact": "111"
+  },
+  {
+    "id": "mlt_rademacher_finite_class_m1024_n100",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Statistical Learning Theory, Sessions 16-19 (uniform convergence, Rademacher averages)",
+    "reason": "Finite-class Rademacher bound sqrt(2 log M / n) at M=1024,n=100. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(2*log(1024)/100), digits: 16)",
+    "approx": 0.372329741105903,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_massart_finite_class_bound",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Statistical Learning Theory, Sessions 16-19 (uniform convergence, Rademacher averages)",
+    "reason": "Massart bound r sqrt(2 log M)/n with r=3, log M=8, n=100 equals 3*4/100. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(3*sqrt(2*log(exp(8)))/100, digits: 16)",
+    "approx": 0.12,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_rademacher_linear_class_bound",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Statistical Learning Theory, Sessions 16-19 (uniform convergence, Rademacher averages)",
+    "reason": "Norm-bounded linear class Rademacher bound B X/sqrt(n); B=2,X=3,n=100 gives 6/10.",
+    "expr": "simplify(2*3/sqrt(100))",
+    "exact": "3/5"
+  },
+  {
+    "id": "mlt_rademacher_contraction_lipschitz",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Statistical Learning Theory, Sessions 16-19 (uniform convergence, Rademacher averages)",
+    "reason": "Ledoux-Talagrand contraction multiplies Rademacher complexity by Lipschitz constant 2; 2*(1/20)=1/10.",
+    "expr": "2*(1/20)",
+    "exact": "1/10"
+  },
+  {
+    "id": "mlt_vc_sample_complexity_scale",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lectures 4-5 (VC theory and VC inequality)",
+    "reason": "Agnostic VC sample scale d/epsilon^2 at d=10, epsilon=1/10 is 10/(1/100).",
+    "expr": "10/(1/10)^2",
+    "exact": "1000"
+  },
+  {
+    "id": "mlt_growth_bound_d2_n20",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lectures 4-5 (VC theory and VC inequality)",
+    "reason": "Exponential growth bound (en/d)^d at n=20,d=2 is (10e)^2. Rounded to 15 decimals; atol 1e-12 covers rounding at this magnitude.",
+    "expr": "numeric((e*20/2)^2, digits: 16)",
+    "approx": 738.9056098930649,
+    "atol": 1e-12
+  },
+  {
+    "id": "mlt_kernel_ridge_alpha_first",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Kernel Methods notes, Sec. 1.3 (kernel trick and representer form)",
+    "reason": "Kernel ridge alpha=(K+lambda I)^-1 y with K=[[2,1],[1,2]], lambda=1, y=[4,0]; first component.",
+    "expr": "linearSolve([[3,1],[1,3]],[4,0]).solution[1]",
+    "exact": "3/2"
+  },
+  {
+    "id": "mlt_kernel_ridge_alpha_second",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Kernel Methods notes, Sec. 1.3 (kernel trick and representer form)",
+    "reason": "Same kernel ridge system; second dual coefficient.",
+    "expr": "linearSolve([[3,1],[1,3]],[4,0]).solution[2]",
+    "exact": "-1/2"
+  },
+  {
+    "id": "mlt_kernel_ridge_prediction_train_first",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Kernel Methods notes, Sec. 1.3 (kernel trick and representer form)",
+    "reason": "Fitted value at first training point is row1(K) dot alpha = 2*(3/2)+1*(-1/2).",
+    "expr": "2*(3/2)+1*(-1/2)",
+    "exact": "5/2"
+  },
+  {
+    "id": "mlt_kernel_ridge_residual_first",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Kernel Methods notes, Sec. 1.3 (kernel trick and representer form)",
+    "reason": "Residual y1 minus fitted value is 4-5/2; equals lambda*alpha1.",
+    "expr": "4-5/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "mlt_kernel_ridge_rkhs_norm_sq",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Kernel Methods notes, Sec. 1.3 (kernel trick and representer form)",
+    "reason": "RKHS norm squared alpha^T K alpha for alpha=[3/2,-1/2], K=[[2,1],[1,2]] equals 7/2.",
+    "expr": "(3/2)*(2*(3/2)+1*(-1/2))+(-1/2)*(1*(3/2)+2*(-1/2))",
+    "exact": "7/2"
+  },
+  {
+    "id": "mlt_kernel_ridge_objective_value",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Kernel Methods notes, Sec. 1.3 (kernel trick and representer form)",
+    "reason": "Objective (1/2)||y-Kalpha||^2+(lambda/2)||alpha||^2 with residuals [3/2,1/2], lambda=1.",
+    "expr": "(1/2)*((3/2)^2+(1/2)^2)+(1/2)*((3/2)^2+(-1/2)^2)",
+    "exact": "5/2"
+  },
+  {
+    "id": "mlt_kernel_ridge_effective_dof",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Kernel Methods notes, Sec. 1.3 (kernel trick and representer form)",
+    "reason": "Effective degrees of freedom sum s_i/(s_i+lambda) for kernel eigenvalues 3,1 and lambda=1: 3/4+1/2.",
+    "expr": "3/(3+1)+1/(1+1)",
+    "exact": "5/4"
+  },
+  {
+    "id": "mlt_rbf_kernel_value_distance_two",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Kernel Methods notes, Sec. 1.3 (kernel trick and representer form)",
+    "reason": "RBF kernel at distance 2, ell=1 is exp(-4/2)=exp(-2). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-(2^2)/2), digits: 16)",
+    "approx": 0.135335283236613,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_polynomial_kernel_degree2",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Kernel Methods notes, Sec. 1.3 (kernel trick and representer form)",
+    "reason": "Polynomial kernel (1+x z)^2 at x=2,z=3 is (1+6)^2.",
+    "expr": "(1+2*3)^2",
+    "exact": "49"
+  },
+  {
+    "id": "mlt_kernel_ridge_lambda_large_alpha",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Kernel Methods notes, Sec. 1.3 (kernel trick and representer form)",
+    "reason": "With K=[[2,1],[1,2]], lambda=7, y=[4,0], A=[[9,1],[1,9]]; first alpha component is 9/20.",
+    "expr": "linearSolve([[9,1],[1,9]],[4,0]).solution[1]",
+    "exact": "9/20"
+  },
+  {
+    "id": "mlt_kernel_ridge_new_point_prediction",
+    "source": "https://cs229.stanford.edu/notes2021fall/cs229-notes3.pdf",
+    "reference": "Stanford CS229 Kernel Methods notes, Sec. 1.3 (kernel trick and representer form)",
+    "reason": "Prediction k(x)^T alpha for k=[1,1/2], alpha=[3/2,-1/2] is 3/2-1/4.",
+    "expr": "1*(3/2)+(1/2)*(-1/2)",
+    "exact": "5/4"
+  },
+  {
+    "id": "mlt_gp_posterior_mean_single_obs",
+    "source": "https://cs229.stanford.edu/summer2022/gaussian_processes.pdf",
+    "reference": "Stanford CS229 Gaussian Processes notes, Sec. 4 (GP regression posterior)",
+    "reason": "One observation, prior var 4, noise var 1, k*=2, y=5: mean=k*y/(k+sigma^2)=2*5/5.",
+    "expr": "2*5/(4+1)",
+    "exact": "2"
+  },
+  {
+    "id": "mlt_gp_posterior_var_single_obs",
+    "source": "https://cs229.stanford.edu/summer2022/gaussian_processes.pdf",
+    "reference": "Stanford CS229 Gaussian Processes notes, Sec. 4 (GP regression posterior)",
+    "reason": "Posterior var k**-k*^2/(k+sigma^2)=4-4/5 with k**=4,k*=2,noise var 1.",
+    "expr": "4-2^2/(4+1)",
+    "exact": "16/5"
+  },
+  {
+    "id": "mlt_gp_posterior_mean_at_train",
+    "source": "https://cs229.stanford.edu/summer2022/gaussian_processes.pdf",
+    "reference": "Stanford CS229 Gaussian Processes notes, Sec. 4 (GP regression posterior)",
+    "reason": "At training input k*=k=4, noise var 1, y=5: mean=4*5/5.",
+    "expr": "4*5/(4+1)",
+    "exact": "4"
+  },
+  {
+    "id": "mlt_gp_posterior_var_at_train",
+    "source": "https://cs229.stanford.edu/summer2022/gaussian_processes.pdf",
+    "reference": "Stanford CS229 Gaussian Processes notes, Sec. 4 (GP regression posterior)",
+    "reason": "At training input posterior var=4-16/5.",
+    "expr": "4-4^2/(4+1)",
+    "exact": "4/5"
+  },
+  {
+    "id": "mlt_gp_noiseless_interpolation_var",
+    "source": "https://cs229.stanford.edu/summer2022/gaussian_processes.pdf",
+    "reference": "Stanford CS229 Gaussian Processes notes, Sec. 4 (GP regression posterior)",
+    "reason": "Noiseless GP posterior var at training point is 4-16/4.",
+    "expr": "4-4^2/4",
+    "exact": "0"
+  },
+  {
+    "id": "mlt_gp_two_obs_posterior_mean",
+    "source": "https://cs229.stanford.edu/summer2022/gaussian_processes.pdf",
+    "reference": "Stanford CS229 Gaussian Processes notes, Sec. 4 (GP regression posterior)",
+    "reason": "K=[[2,1],[1,2]], noise var 1, k*=[1,1], y=[4,0]: mean=k*^T(K+I)^-1 y = alpha1+alpha2=1.",
+    "expr": "linearSolve([[3,1],[1,3]],[4,0]).solution[1]+linearSolve([[3,1],[1,3]],[4,0]).solution[2]",
+    "exact": "1"
+  },
+  {
+    "id": "mlt_gp_two_obs_posterior_var",
+    "source": "https://cs229.stanford.edu/summer2022/gaussian_processes.pdf",
+    "reference": "Stanford CS229 Gaussian Processes notes, Sec. 4 (GP regression posterior)",
+    "reason": "Posterior var k**-k*^T(K+I)^-1 k* with k**=2,k*=[1,1]; inverse quadratic form is 1/2.",
+    "expr": "2-(1/4+1/4)",
+    "exact": "3/2"
+  },
+  {
+    "id": "mlt_gp_log_marginal_density_term",
+    "source": "https://cs229.stanford.edu/summer2022/gaussian_processes.pdf",
+    "reference": "Stanford CS229 Gaussian Processes notes, Sec. 4 (GP regression posterior)",
+    "reason": "Log marginal term -(1/2)log(2 pi (k+sigma^2)) at total var 5 (y=0 case). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-(1/2)*log(2*pi*5), digits: 16)",
+    "approx": -1.723657489421723,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_gp_se_kernel_lengthscale_two",
+    "source": "https://cs229.stanford.edu/summer2022/gaussian_processes.pdf",
+    "reference": "Stanford CS229 Gaussian Processes notes, Sec. 4 (GP regression posterior)",
+    "reason": "Squared-exponential kernel exp(-d^2/(2 ell^2)) at d=2,ell=2 is exp(-1/2). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-(2^2)/(2*2^2)), digits: 16)",
+    "approx": 0.606530659712633,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_gp_posterior_mean_prior_mean_shift",
+    "source": "https://cs229.stanford.edu/summer2022/gaussian_processes.pdf",
+    "reference": "Stanford CS229 Gaussian Processes notes, Sec. 4 (GP regression posterior)",
+    "reason": "Nonzero prior mean m=1: posterior mean m+k*(y-m)/(k+sigma^2)=1+2*(6-1)/5.",
+    "expr": "1+2*(6-1)/(4+1)",
+    "exact": "3"
+  },
+  {
+    "id": "mlt_gp_predictive_std_single_obs",
+    "source": "https://cs229.stanford.edu/summer2022/gaussian_processes.pdf",
+    "reference": "Stanford CS229 Gaussian Processes notes, Sec. 4 (GP regression posterior)",
+    "reason": "Predictive std is sqrt(posterior var 16/5) from single-observation case. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(16/5), digits: 16)",
+    "approx": 1.788854381999832,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_gp_information_gain_single",
+    "source": "https://cs229.stanford.edu/summer2022/gaussian_processes.pdf",
+    "reference": "Stanford CS229 Gaussian Processes notes, Sec. 4 (GP regression posterior)",
+    "reason": "Information gain (1/2)log(1+k/sigma^2) simplifies at k=3,sigma^2=1 to log 2; checked as exp of gain.",
+    "expr": "simplify(exp((1/2)*log(1+3/1)))",
+    "exact": "2"
+  },
+  {
+    "id": "mlt_accelerated_contraction_kappa100",
+    "source": "https://optml.mit.edu/talks/mlss_lect3a.pdf",
+    "reference": "MIT Optimization for Machine Learning, Lecture 3-A (iteration complexity, smooth and strongly convex rates)",
+    "reason": "Accelerated rate factor 1-1/sqrt(kappa) at kappa=100.",
+    "expr": "1-1/sqrt(100)",
+    "exact": "9/10"
+  },
+  {
+    "id": "mlt_gd_iterations_to_epsilon",
+    "source": "https://optml.mit.edu/talks/mlss_lect3a.pdf",
+    "reference": "MIT Optimization for Machine Learning, Lecture 3-A (iteration complexity, smooth and strongly convex rates)",
+    "reason": "Iterations log(1/epsilon)/log(1/(1-1/kappa)) scale at epsilon=1e-6,kappa=10, ignoring constants. Rounded to 15 decimals; atol 1e-12 covers rounding at this magnitude.",
+    "expr": "numeric(log(1000000)/log(10/9), digits: 16)",
+    "approx": 131.12607196069692,
+    "atol": 1e-12
+  },
+  {
+    "id": "mlt_smooth_convex_rate_constant",
+    "source": "https://optml.mit.edu/talks/mlss_lect3a.pdf",
+    "reference": "MIT Optimization for Machine Learning, Lecture 3-A (iteration complexity, smooth and strongly convex rates)",
+    "reason": "Smooth convex GD bound scale L R^2/(2t) at L=4,R=3,t=100: 36/200.",
+    "expr": "4*3^2/(2*100)",
+    "exact": "9/50"
+  },
+  {
+    "id": "mlt_sgd_variance_average",
+    "source": "https://optml.mit.edu/talks/mlss_lect3a.pdf",
+    "reference": "MIT Optimization for Machine Learning, Lecture 3-A (iteration complexity, smooth and strongly convex rates)",
+    "reason": "Averaging t SGD iterates scales noise variance sigma^2/t; sigma^2=9,t=100.",
+    "expr": "9/100",
+    "exact": "9/100"
+  },
+  {
+    "id": "mlt_sgd_strongly_convex_rate_scale",
+    "source": "https://optml.mit.edu/talks/mlss_lect3a.pdf",
+    "reference": "MIT Optimization for Machine Learning, Lecture 3-A (iteration complexity, smooth and strongly convex rates)",
+    "reason": "Strongly convex SGD rate scale sigma^2/(mu t) at sigma^2=4,mu=2,t=100.",
+    "expr": "4/(2*100)",
+    "exact": "1/50"
+  },
+  {
+    "id": "mlt_gd_descent_lemma_progress",
+    "source": "https://courses.csail.mit.edu/6.854/16/Notes/n16-gradient_descent.html",
+    "reference": "MIT 6.854 Lecture 16, Gradient Descent (smoothness progress and convergence analysis)",
+    "reason": "Descent lemma progress (1/(2L))||grad||^2 at L=5, grad norm 10.",
+    "expr": "(1/(2*5))*10^2",
+    "exact": "10"
+  },
+  {
+    "id": "mlt_newton_quadratic_convergence_step",
+    "source": "https://optml.mit.edu/talks/mlss_lect3a.pdf",
+    "reference": "MIT Optimization for Machine Learning, Lecture 3-A (iteration complexity, smooth and strongly convex rates)",
+    "reason": "Newton error squaring e_{t+1}=e_t^2 at e_t=1/10 gives 1/100; log10 accuracy doubles from 1 to 2, ratio shown. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(100)/log(10), digits: 16)",
+    "approx": 2.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_momentum_heavy_ball_factor",
+    "source": "https://optml.mit.edu/talks/mlss_lect3a.pdf",
+    "reference": "MIT Optimization for Machine Learning, Lecture 3-A (iteration complexity, smooth and strongly convex rates)",
+    "reason": "Heavy-ball momentum ((sqrt(kappa)-1)/(sqrt(kappa)+1))^2 at kappa=25 is (4/6)^2.",
+    "expr": "((sqrt(25)-1)/(sqrt(25)+1))^2",
+    "exact": "4/9"
+  },
+  {
+    "id": "mlt_sgd_step_size_strongly_convex",
+    "source": "https://optml.mit.edu/talks/mlss_lect3a.pdf",
+    "reference": "MIT Optimization for Machine Learning, Lecture 3-A (iteration complexity, smooth and strongly convex rates)",
+    "reason": "SGD step 1/(mu t) at mu=2,t=50.",
+    "expr": "1/(2*50)",
+    "exact": "1/100"
+  },
+  {
+    "id": "mlt_gd_error_after_100_steps",
+    "source": "https://optml.mit.edu/talks/mlss_lect3a.pdf",
+    "reference": "MIT Optimization for Machine Learning, Lecture 3-A (iteration complexity, smooth and strongly convex rates)",
+    "reason": "Contraction (1-1/kappa)^t at kappa=10,t=100. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((1-1/10)^100, digits: 16)",
+    "approx": 2.6561398888e-05,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_hoeffding_epsilon_n1000_delta",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 3 (concentration inequalities)",
+    "reason": "Hoeffding epsilon sqrt(log(2/delta)/(2n)) at delta=1/20,n=1000. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(log(40)/2000), digits: 16)",
+    "approx": 0.042946940834674,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_hoeffding_sample_size",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 3 (concentration inequalities)",
+    "reason": "Sample size log(2/delta)/(2 epsilon^2) at delta=1/20,epsilon=1/20..; atol 1e-14 covers rounding. Allow four floating-point spacings at this magnitude.",
+    "expr": "numeric(log(40)/(2*(1/20)^2), digits: 16)",
+    "approx": 737.7758908227872,
+    "atol": 4.5e-13
+  },
+  {
+    "id": "mlt_finite_class_union_bound_epsilon",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 3 (concentration inequalities)",
+    "reason": "Finite class epsilon sqrt((log M+log(2/delta))/(2n)), M=1024,delta=1/20,n=1000. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt((log(1024)+log(40))/2000), digits: 16)",
+    "approx": 0.072870951893444,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_erm_excess_risk_factor_two",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 3 (concentration inequalities)",
+    "reason": "ERM excess risk at most twice uniform deviation; deviation bound sqrt(log(40)/2000) doubled. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*sqrt(log(40)/2000), digits: 16)",
+    "approx": 0.085893881669348,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_mcdiarmid_epsilon",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 3 (concentration inequalities)",
+    "reason": "McDiarmid epsilon c sqrt((n/2) log(2/delta)) form per-coordinate c=1/n: sqrt(log(40)/(2n)), n=500. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(log(40)/(2*500)), digits: 16)",
+    "approx": 0.060736146190831,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_bernstein_variance_term",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 3 (concentration inequalities)",
+    "reason": "Bernstein variance term sqrt(2 sigma^2 log(1/delta)/n), sigma^2=1/4,delta=1/20,n=1000. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(2*(1/4)*log(20)/1000), digits: 16)",
+    "approx": 0.038702275602049,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_stability_generalization_gap",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 3 (concentration inequalities)",
+    "reason": "Uniform stability beta=1/500 bounds expected generalization gap by beta; scaled by n=500 gives 1.",
+    "expr": "500*(1/500)",
+    "exact": "1"
+  },
+  {
+    "id": "mlt_pac_bayes_kl_term",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 3 (concentration inequalities)",
+    "reason": "PAC-Bayes complexity term (KL+log(1/delta))/n at KL=10,delta=1/20,n=1000. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((10+log(20))/1000, digits: 16)",
+    "approx": 0.012995732273554,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_margin_bound_scale",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 3 (concentration inequalities)",
+    "reason": "Margin bound scale R/(gamma sqrt(n)) at R=1,gamma=1/2,n=10000. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1/((1/2)*sqrt(10000)), digits: 16)",
+    "approx": 0.02,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_realizable_sample_complexity_scale",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 3 (concentration inequalities)",
+    "reason": "Realizable finite-class scale (log M)/epsilon with log M=8 (M=e^8), epsilon=1/10 gives 80.",
+    "expr": "simplify(log(exp(8))/(1/10))",
+    "exact": "80"
+  },
+  {
+    "id": "mlt_agnostic_sample_complexity_scale",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 3 (concentration inequalities)",
+    "reason": "Agnostic scale log(M/delta)/epsilon^2 with M=1024,delta=1/20,epsilon=1/10..; atol 1e-14 covers rounding. Allow four floating-point spacings at this magnitude.",
+    "expr": "numeric(log(1024*20)/(1/10)^2, digits: 16)",
+    "approx": 992.7204079153444,
+    "atol": 4.5e-13
+  },
+  {
+    "id": "mlt_rademacher_generalization_bound",
+    "source": "https://ocw.mit.edu/courses/9-520-statistical-learning-theory-and-applications-spring-2006/pages/lecture-notes",
+    "reference": "MIT 9.520 Statistical Learning Theory, Sessions 16-19 (uniform convergence, Rademacher averages)",
+    "reason": "Bound 2R+sqrt(log(1/delta)/(2n)) at R=1/100,delta=1/20,n=1000. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*(1/100)+sqrt(log(20)/2000), digits: 16)",
+    "approx": 0.058702275602049,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_bias_variance_decomposition",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 3 (concentration inequalities)",
+    "reason": "Bias-variance-noise sum: bias^2=1/25, variance=3/100, noise=1/10 total.",
+    "expr": "1/25+3/100+1/10",
+    "exact": "17/100"
+  },
+  {
+    "id": "mlt_chebyshev_epsilon",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 3 (concentration inequalities)",
+    "reason": "Chebyshev epsilon sigma/sqrt(n delta) at sigma=1/2,n=1000,delta=1/20. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((1/2)/sqrt(1000/20), digits: 16)",
+    "approx": 0.070710678118655,
+    "atol": 1e-14
+  },
+  {
+    "id": "mlt_subgaussian_tail_exponent",
+    "source": "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/pages/lecture-notes/",
+    "reference": "MIT 18.657 Mathematics of Machine Learning, Lecture 3 (concentration inequalities)",
+    "reason": "Sub-Gaussian tail exp(-n epsilon^2/(2 sigma^2)) at n=100,epsilon=1/2,sigma=1. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-100*(1/2)^2/2), digits: 16)",
+    "approx": 3.726653172e-06,
+    "atol": 1e-14
+  }
+]

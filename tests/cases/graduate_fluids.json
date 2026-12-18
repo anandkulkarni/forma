@@ -1,0 +1,537 @@
+[
+  {
+    "id": "gfluid20_reynolds_number",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "Re=UL/nu with U=3, L=2, nu=1/100 gives 6/(1/100)=600.",
+    "expr": "3*2/(1/100)",
+    "exact": "600"
+  },
+  {
+    "id": "gfluid20_viscous_inertia_ratio",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "The viscous-to-inertia scale ratio is 1/Re=nu/(UL)=1/600 for the stated scales.",
+    "expr": "(1/100)/(3*2)",
+    "exact": "1/600"
+  },
+  {
+    "id": "gfluid20_couette_velocity",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "Plane Couette flow has u=U y/h; U=8 at y/h=1/4 gives 2.",
+    "expr": "8*(1/4)",
+    "exact": "2"
+  },
+  {
+    "id": "gfluid20_couette_shear",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "Couette shear mu U/h with mu=1/10, U=8, h=2 is 2/5.",
+    "expr": "(1/10)*8/2",
+    "exact": "2/5"
+  },
+  {
+    "id": "gfluid20_poiseuille_centerline",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "For pressure-gradient magnitude G=12, half-height 1/2, mu=3/10, centerline G h^2/(2mu)=5.",
+    "expr": "12*(1/2)^2/(2*(3/10))",
+    "exact": "5"
+  },
+  {
+    "id": "gfluid20_poiseuille_mean",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "The parabolic channel profile mean is 2/3 of its centerline value 5, hence 10/3.",
+    "expr": "(2/3)*5",
+    "exact": "10/3"
+  },
+  {
+    "id": "gfluid20_poiseuille_flow_rate",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "Integrating (G/(2mu))(h^2-y^2) for G=12, mu=3/10, h=1/2 over the channel gives 10/3 per unit span.",
+    "setup": "symbol y: Real",
+    "expr": "integrate((12/(2*(3/10)))*((1/2)^2-y^2), y, -1/2, 1/2)",
+    "exact": "10/3"
+  },
+  {
+    "id": "gfluid20_pipe_centerline",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "Pipe centerline velocity G R^2/(4mu) with G=16, R=1/2, mu=1/5 equals 5.",
+    "expr": "16*(1/2)^2/(4*(1/5))",
+    "exact": "5"
+  },
+  {
+    "id": "gfluid20_pipe_flow_rate",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "Q=pi R^4 G/(8mu) with R=1/2, G=16, mu=1/5 reduces to 5pi/8. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(5*pi/8, digits: 16)",
+    "approx": 1.963495408493621,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_pipe_pressure_drop",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "Delta p=f(L/D)rho U^2/2 with f=2/25, L/D=20, rho=2, U=3 gives 72/5.",
+    "expr": "(2/25)*20*2*3^2/2",
+    "exact": "72/5"
+  },
+  {
+    "id": "gfluid20_stokes_settling",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "Settling speed (2/9)(Delta rho)g a^2/mu with Delta rho=9, g=10, a=1/2, mu=1/2 equals 10 in scaled units.",
+    "expr": "(2/9)*9*10*(1/2)^2/(1/2)",
+    "exact": "10"
+  },
+  {
+    "id": "gfluid20_taylor_green_vorticity",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "The corresponding vorticity amplitude is twice the modal decay factor, 2exp(-1/2), at its spatial maximum. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*exp(-1/2), digits: 16)",
+    "approx": 1.213061319425267,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_lamb_oseen_core",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "Lamb-Oseen core radius sqrt(4 nu t) with nu=1/16, t=4 equals 1.",
+    "expr": "sqrt(4*(1/16)*4)",
+    "exact": "1"
+  },
+  {
+    "id": "gfluid20_lamb_oseen_circulation",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "Circulation inside r^2=4nu t is Gamma(1-exp(-1)); Gamma=2 gives the stated value. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*(1-exp(-1)), digits: 16)",
+    "approx": 1.264241117657115,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_stokes_layer_thickness",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "Oscillatory Stokes thickness sqrt(2nu/omega) with nu=1/50, omega=4 equals 1/10.",
+    "expr": "sqrt(2*(1/50)/4)",
+    "exact": "1/10"
+  },
+  {
+    "id": "gfluid20_stokes_layer_phase",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "Phase lag y/delta at y=1/5 and delta=1/10 is 2 radians.",
+    "expr": "(1/5)/(1/10)",
+    "exact": "2"
+  },
+  {
+    "id": "gfluid20_lubrication_pressure_scale",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "Lubrication pressure scale mu U L/h^2 with mu=1/100, U=2, L=3, h=1/10 equals 6.",
+    "expr": "(1/100)*2*3/(1/10)^2",
+    "exact": "6"
+  },
+  {
+    "id": "gfluid20_reynolds_lubrication_coefficient",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "The Reynolds-equation mobility h^3/(12mu) with h=1/2, mu=1/24 equals 1/4.",
+    "expr": "(1/2)^3/(12*(1/24))",
+    "exact": "1/4"
+  },
+  {
+    "id": "gfluid20_darcy_velocity",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_5/",
+    "reference": "MIT 16.13 Lecture 5, Navier-Stokes equations and dynamic similarity",
+    "reason": "Darcy velocity (k/mu)G with k=1/100, mu=1/10, G=5 equals 1/2.",
+    "expr": "((1/100)/(1/10))*5",
+    "exact": "1/2"
+  },
+  {
+    "id": "gfluid20_blasius_delta99",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_9/",
+    "reference": "MIT 16.13 Lecture 9, local scaling and Falkner-Skan flows",
+    "reason": "Blasius delta99/x=4.91/sqrt(Re_x); at Re_x=10000 this is 0.0491. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(491/10000, digits: 16)",
+    "approx": 0.0491,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_blasius_displacement",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_9/",
+    "reference": "MIT 16.13 Lecture 9, local scaling and Falkner-Skan flows",
+    "reason": "Blasius displacement thickness ratio 1.7208/sqrt(Re_x) at Re_x=10000 is 0.017208. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(17208/1000000, digits: 16)",
+    "approx": 0.017208,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_blasius_momentum",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_9/",
+    "reference": "MIT 16.13 Lecture 9, local scaling and Falkner-Skan flows",
+    "reason": "Blasius momentum thickness ratio 0.6641/sqrt(Re_x) at Re_x=10000 is 0.006641. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(6641/1000000, digits: 16)",
+    "approx": 0.006641,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_blasius_shape_factor",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_9/",
+    "reference": "MIT 16.13 Lecture 9, local scaling and Falkner-Skan flows",
+    "reason": "Shape factor H=delta*/theta=1.7208/0.6641 for the Blasius profile. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(17208/6641, digits: 16)",
+    "approx": 2.591176027706671,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_blasius_local_cf",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_9/",
+    "reference": "MIT 16.13 Lecture 9, local scaling and Falkner-Skan flows",
+    "reason": "Local Blasius skin friction 0.664/sqrt(Re_x) at Re_x=10000 is 0.00664. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(664/100000, digits: 16)",
+    "approx": 0.00664,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_blasius_average_cf",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_9/",
+    "reference": "MIT 16.13 Lecture 9, local scaling and Falkner-Skan flows",
+    "reason": "Average one-sided Blasius skin friction 1.328/sqrt(Re_L) at Re_L=10000 is 0.01328. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1328/100000, digits: 16)",
+    "approx": 0.01328,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_blasius_drag",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_9/",
+    "reference": "MIT 16.13 Lecture 9, local scaling and Falkner-Skan flows",
+    "reason": "Drag per span Cf*(rho U^2 L/2) with Cf=0.01328, rho=2, U=10, L=3 equals 3.984. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1328/100000*2*10^2*3/2, digits: 16)",
+    "approx": 3.984,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_blasius_momentum_slope",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 16.13 Lectures 12-13, integral boundary-layer methods",
+    "reason": "Zero-pressure-gradient von Karman balance gives d(theta/x)/d(ln x) scale cf/2=0.00332 at Re_x=10000. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(664/200000, digits: 16)",
+    "approx": 0.00332,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_falkner_skan_beta",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_9/",
+    "reference": "MIT 16.13 Lecture 9, local scaling and Falkner-Skan flows",
+    "reason": "For external velocity U proportional to x^m with m=1/3, Hartree beta=2m/(m+1)=1/2.",
+    "expr": "2*(1/3)/(1/3+1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gfluid20_falkner_skan_stagnation",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_9/",
+    "reference": "MIT 16.13 Lecture 9, local scaling and Falkner-Skan flows",
+    "reason": "The Falkner-Skan stagnation case beta=1 has tabulated f''(0)=1.232588. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1232588/1000000, digits: 16)",
+    "approx": 1.232588,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_thwaites_lambda",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 16.13 Lectures 12-13, integral boundary-layer methods",
+    "reason": "Thwaites lambda=(theta^2/nu)dU/dx with theta=1/100, nu=1/100000, dU/dx=1/100 equals 1/10.",
+    "expr": "((1/100)^2/(1/100000))*(1/100)",
+    "exact": "1/10"
+  },
+  {
+    "id": "gfluid20_thwaites_theta_squared",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 16.13 Lectures 12-13, integral boundary-layer methods",
+    "reason": "For constant U=5, Thwaites gives theta^2=0.47 nu x/U; nu=1/100000 and x=2 give 1.88e-6. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(47/100*(1/100000)*2/5, digits: 16)",
+    "approx": 1.88e-06,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_cubic_displacement",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 16.13 Lectures 12-13, integral boundary-layer methods",
+    "reason": "For cubic profile f=3eta/2-eta^3/2, integral_0^1(1-f)deta=3/8.",
+    "setup": "symbol eta: Real",
+    "expr": "integrate(1-(3*eta/2-eta^3/2), eta, 0, 1)",
+    "exact": "3/8"
+  },
+  {
+    "id": "gfluid20_cubic_momentum",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 16.13 Lectures 12-13, integral boundary-layer methods",
+    "reason": "For the cubic profile, integral_0^1 f(1-f)deta=39/280.",
+    "setup": "symbol eta: Real",
+    "expr": "integrate((3*eta/2-eta^3/2)*(1-(3*eta/2-eta^3/2)), eta, 0, 1)",
+    "exact": "39/280"
+  },
+  {
+    "id": "gfluid20_cubic_shape_factor",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 16.13 Lectures 12-13, integral boundary-layer methods",
+    "reason": "Cubic-profile shape factor (3/8)/(39/280)=35/13.",
+    "expr": "(3/8)/(39/280)",
+    "exact": "35/13"
+  },
+  {
+    "id": "gfluid20_cubic_wall_slope",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 16.13 Lectures 12-13, integral boundary-layer methods",
+    "reason": "The cubic profile derivative at eta=0 is 3/2.",
+    "setup": "symbol eta: Real",
+    "expr": "subst(diff(3*eta/2-eta^3/2, eta), eta=0)",
+    "exact": "3/2"
+  },
+  {
+    "id": "gfluid20_quartic_displacement",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 16.13 Lectures 12-13, integral boundary-layer methods",
+    "reason": "For quartic Pohlhausen profile f=2eta-2eta^3+eta^4, displacement ratio integral_0^1(1-f)deta=3/10.",
+    "setup": "symbol eta: Real",
+    "expr": "integrate(1-(2*eta-2*eta^3+eta^4), eta, 0, 1)",
+    "exact": "3/10"
+  },
+  {
+    "id": "gfluid20_quartic_momentum",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 16.13 Lectures 12-13, integral boundary-layer methods",
+    "reason": "For the quartic profile, momentum ratio integral_0^1 f(1-f)deta=37/315.",
+    "setup": "symbol eta: Real",
+    "expr": "integrate((2*eta-2*eta^3+eta^4)*(1-(2*eta-2*eta^3+eta^4)), eta, 0, 1)",
+    "exact": "37/315"
+  },
+  {
+    "id": "gfluid20_quartic_shape_factor",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 16.13 Lectures 12-13, integral boundary-layer methods",
+    "reason": "Quartic-profile shape factor (3/10)/(37/315)=189/74.",
+    "expr": "(3/10)/(37/315)",
+    "exact": "189/74"
+  },
+  {
+    "id": "gfluid20_quartic_wall_slope",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 16.13 Lectures 12-13, integral boundary-layer methods",
+    "reason": "The quartic profile derivative at eta=0 is 2.",
+    "setup": "symbol eta: Real",
+    "expr": "subst(diff(2*eta-2*eta^3+eta^4, eta), eta=0)",
+    "exact": "2"
+  },
+  {
+    "id": "gfluid20_von_karman_balance",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 16.13 Lectures 12-13, integral boundary-layer methods",
+    "reason": "tau_w/rho=U^2 dtheta/dx+delta* U dU/dx; U=4, dtheta/dx=1/1000, delta*=3/100, dU/dx=1/2 gives 19/250.",
+    "expr": "4^2*(1/1000)+(3/100)*4*(1/2)",
+    "exact": "19/250"
+  },
+  {
+    "id": "gfluid20_transition_location",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_9/",
+    "reference": "MIT 16.13 Lecture 9, local scaling and Falkner-Skan flows",
+    "reason": "Transition at Re_x=500000 occurs at x=Re_x nu/U; nu=1/100000, U=5 gives x=1.",
+    "expr": "500000*(1/100000)/5",
+    "exact": "1"
+  },
+  {
+    "id": "gfluid20_turbulent_delta",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_24/",
+    "reference": "MIT 16.13 Lecture 24, Reynolds averaging and Prandtl analogy",
+    "reason": "The 1/7-power turbulent estimate delta/x=0.16 Re_x^(-1/7) at Re_x=10^7 gives 0.016. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(16/1000, digits: 16)",
+    "approx": 0.016,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_turbulent_local_cf",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_24/",
+    "reference": "MIT 16.13 Lecture 24, Reynolds averaging and Prandtl analogy",
+    "reason": "Schlichting local turbulent cf=0.0592 Re_x^(-1/5) at Re_x=10^5 gives 0.00592. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(592/100000, digits: 16)",
+    "approx": 0.00592,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_kolmogorov_length",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "eta=(nu^3/epsilon)^(1/4) with nu=1/16, epsilon=16 gives (1/65536)^(1/4)=1/16.",
+    "expr": "((1/16)^3/16)^(1/4)",
+    "exact": "1/16"
+  },
+  {
+    "id": "gfluid20_kolmogorov_time",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "tau_eta=(nu/epsilon)^(1/2) with nu=1/16, epsilon=16 equals 1/16.",
+    "expr": "sqrt((1/16)/16)",
+    "exact": "1/16"
+  },
+  {
+    "id": "gfluid20_kolmogorov_velocity",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "u_eta=(nu epsilon)^(1/4) with nu=1/16, epsilon=16 equals 1.",
+    "expr": "((1/16)*16)^(1/4)",
+    "exact": "1"
+  },
+  {
+    "id": "gfluid20_kolmogorov_scale_ratio",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "eta/L scales as Re^(-3/4); at Re=10000 the ratio is 1/1000.",
+    "expr": "10000^(-3/4)",
+    "exact": "1/1000"
+  },
+  {
+    "id": "gfluid20_dns_degrees_freedom",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "Resolved DNS degrees of freedom scale as Re^(9/4); at Re=10000 this scale is 10^9.",
+    "expr": "10000^(9/4)",
+    "exact": "1000000000"
+  },
+  {
+    "id": "gfluid20_kolmogorov_spectrum",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "E(k)=C epsilon^(2/3)k^(-5/3) with C=3/2, epsilon=8, k=8 gives 3/16.",
+    "expr": "(3/2)*8^(2/3)*8^(-5/3)",
+    "exact": "3/16"
+  },
+  {
+    "id": "gfluid20_spectrum_ratio",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "In the inertial range E(8k)/E(k)=8^(-5/3)=1/32.",
+    "expr": "8^(-5/3)",
+    "exact": "1/32"
+  },
+  {
+    "id": "gfluid20_structure_function",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "Second-order structure function C epsilon^(2/3)r^(2/3) with C=2, epsilon=27, r=1/8 equals 9/2.",
+    "expr": "2*27^(2/3)*(1/8)^(2/3)",
+    "exact": "9/2"
+  },
+  {
+    "id": "gfluid20_velocity_increment",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "Inertial-range increment (epsilon r)^(1/3) with epsilon=64, r=1/8 equals 2.",
+    "expr": "(64*(1/8))^(1/3)",
+    "exact": "2"
+  },
+  {
+    "id": "gfluid20_eddy_turnover",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "Turnover time epsilon^(-1/3)r^(2/3) with epsilon=1, r=8 equals 4.",
+    "expr": "8^(2/3)",
+    "exact": "4"
+  },
+  {
+    "id": "gfluid20_taylor_microscale",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "lambda=sqrt(15 nu u'^2/epsilon) with nu=1/15, u'=2, epsilon=4 equals 1.",
+    "expr": "sqrt(15*(1/15)*2^2/4)",
+    "exact": "1"
+  },
+  {
+    "id": "gfluid20_taylor_reynolds",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "Re_lambda=u'lambda/nu with u'=2, lambda=1, nu=1/15 equals 30.",
+    "expr": "2*1/(1/15)",
+    "exact": "30"
+  },
+  {
+    "id": "gfluid20_dissipation_gradient",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "Isotropic dissipation epsilon=15nu<(du/dx)^2> with nu=1/15 and mean-square gradient 60 equals 60.",
+    "expr": "15*(1/15)*60",
+    "exact": "60"
+  },
+  {
+    "id": "gfluid20_turbulent_kinetic_energy",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "k=(<u^2>+<v^2>+<w^2>)/2 with variances 4,1,1 equals 3.",
+    "expr": "(4+1+1)/2",
+    "exact": "3"
+  },
+  {
+    "id": "gfluid20_turbulence_production",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_24/",
+    "reference": "MIT 16.13 Lecture 24, Reynolds averaging and Prandtl analogy",
+    "reason": "Production -<u'v'>dU/dy with <u'v'>=-3/10 and dU/dy=5 equals 3/2.",
+    "expr": "-(-3/10)*5",
+    "exact": "3/2"
+  },
+  {
+    "id": "gfluid20_mixing_length_viscosity",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_24/",
+    "reference": "MIT 16.13 Lecture 24, Reynolds averaging and Prandtl analogy",
+    "reason": "Prandtl mixing-length viscosity l^2|dU/dy| with l=1/10, dU/dy=5 equals 1/20.",
+    "expr": "(1/10)^2*5",
+    "exact": "1/20"
+  },
+  {
+    "id": "gfluid20_log_law_velocity",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_24/",
+    "reference": "MIT 16.13 Lecture 24, Reynolds averaging and Prandtl analogy",
+    "reason": "Log law u+=(1/kappa)ln(y+)+B with kappa=41/100, y+=100, B=5 gives the stated value. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((100/41)*log(100)+5, digits: 16)",
+    "approx": 16.232122404849004,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfluid20_wall_coordinate",
+    "source": "https://ocw.mit.edu/courses/16-13-aerodynamics-of-viscous-fluids-fall-2003/resources/lecture_24/",
+    "reference": "MIT 16.13 Lecture 24, Reynolds averaging and Prandtl analogy",
+    "reason": "y+=y u_tau/nu with y=1/100, u_tau=3, nu=1/1000 equals 30.",
+    "expr": "(1/100)*3/(1/1000)",
+    "exact": "30"
+  },
+  {
+    "id": "gfluid20_four_fifths_law",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "Kolmogorov four-fifths law <(delta u)^3>=-4 epsilon r/5 with epsilon=5, r=2 equals -8.",
+    "expr": "-4*5*2/5",
+    "exact": "-8"
+  },
+  {
+    "id": "gfluid20_anisotropy_component",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "b_11=<u^2>/(2k)-1/3 with <u^2>=4, k=3 equals 1/3.",
+    "expr": "4/(2*3)-1/3",
+    "exact": "1/3"
+  },
+  {
+    "id": "gfluid20_richardson_separation",
+    "source": "https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/resources/concepts/",
+    "reference": "MIT 2.27 Concepts in Turbulence, graduate lecture notes",
+    "reason": "Richardson pair separation <r^2>=g epsilon t^3 with g=1/2, epsilon=8, t=2 equals 32.",
+    "expr": "(1/2)*8*2^3",
+    "exact": "32"
+  }
+]

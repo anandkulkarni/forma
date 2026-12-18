@@ -1,0 +1,391 @@
+[
+  {
+    "id": "gee3_dsp_allpass_magnitude_squared",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 3, minimum-phase and all-pass systems (graduate)",
+    "reason": "For the first-order all-pass with pole 1/2 at omega=pi/2, numerator and denominator magnitude squares both equal 1+(1/2)^2, so the squared gain is 1.",
+    "expr": "(1+(1/2)^2)/(1+(1/2)^2)",
+    "exact": "1"
+  },
+  {
+    "id": "gee3_dsp_decimation_output_rate",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 5, sampling rate conversion (graduate)",
+    "reason": "Decimating a 48 kHz sequence by 6 gives an 8 kHz output rate.",
+    "expr": "48/6",
+    "exact": "8"
+  },
+  {
+    "id": "gee3_dsp_interpolation_cutoff_ratio",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 5, sampling rate conversion (graduate)",
+    "reason": "Interpolation by 4 needs an anti-imaging cutoff of pi/4, which is 1/4 of pi.",
+    "expr": "simplify((pi/4)/pi)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gee3_dsp_rational_resample_rate",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 5, sampling rate conversion (graduate)",
+    "reason": "Resampling 48 kHz by the rational factor 3/2 gives 72 kHz.",
+    "expr": "48*3/2",
+    "exact": "72"
+  },
+  {
+    "id": "gee3_dsp_quantizer_step_4bit",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 6, quantization and oversampled noise shaping (graduate)",
+    "reason": "A 4-bit quantizer spanning -1 to 1 has step 2/2^4 = 1/8.",
+    "expr": "2/2^4",
+    "exact": "1/8"
+  },
+  {
+    "id": "gee3_dsp_quantization_noise_variance",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 6, quantization and oversampled noise shaping (graduate)",
+    "reason": "Uniform quantization noise variance is step^2/12; with step 1/8 this is 1/768.",
+    "expr": "(1/8)^2/12",
+    "exact": "1/768"
+  },
+  {
+    "id": "gee3_dsp_oversampling_snr_gain_db",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 6, quantization and oversampled noise shaping (graduate)",
+    "reason": "Oversampling by 16 spreads white quantization noise, gaining 10*log10(16) dB in band. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(10*log(16)/log(10), digits: 16)",
+    "approx": 12.041199826559248,
+    "atol": 1e-14
+  },
+  {
+    "id": "gee3_dsp_first_order_noise_shaping_factor",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 6, quantization and oversampled noise shaping (graduate)",
+    "reason": "First-order noise shaping leaves an in-band noise factor near pi^2/(3*OSR^3); at OSR=8 this is pi^2/1536. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(pi^2/(3*8^3), digits: 16)",
+    "approx": 0.006425523698626,
+    "atol": 1e-14
+  },
+  {
+    "id": "gee3_dsp_bilinear_prewarping",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 8, IIR filter design (graduate)",
+    "reason": "Bilinear prewarping with T=1 and digital frequency pi/2 gives analog frequency 2*tan(pi/4) = 2.",
+    "expr": "2*tan(pi/4)",
+    "exact": "2"
+  },
+  {
+    "id": "gee3_dsp_chebyshev_ripple_epsilon",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 8, IIR filter design (graduate)",
+    "reason": "A 1 dB Chebyshev ripple has epsilon = sqrt(10^(1/10)-1). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(10^(1/10)-1), digits: 16)",
+    "approx": 0.508847139909588,
+    "atol": 1e-14
+  },
+  {
+    "id": "gee3_dsp_rectangular_window_mainlobe_ratio",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 9, FIR filter design (graduate)",
+    "reason": "A length-16 rectangular window has main-lobe width 4*pi/16 = pi/4, a ratio of 1/4 to pi.",
+    "expr": "simplify((4*pi/16)/pi)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gee3_dsp_hamming_sidelobe_ratio",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 9, FIR filter design (graduate)",
+    "reason": "The Hamming window peak sidelobe near -43 dB is an amplitude ratio of 10^(-43/20). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(10^(-43/20), digits: 16)",
+    "approx": 0.007079457843841,
+    "atol": 1e-14
+  },
+  {
+    "id": "gee3_dsp_parks_mcclellan_alternations",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lecture 9, FIR filter design (graduate)",
+    "reason": "A type-I length-21 equiripple FIR design needs at least (21+3)/2 = 12 alternations.",
+    "expr": "(21+3)/2",
+    "exact": "12"
+  },
+  {
+    "id": "gee3_dsp_polyphase_branch_length",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 10-11, multirate and polyphase structures (graduate)",
+    "reason": "A length-50 decimation filter split into 5 polyphase branches gives branches of length 10.",
+    "expr": "50/5",
+    "exact": "10"
+  },
+  {
+    "id": "gee3_dsp_levinson_reflection_coefficient",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 12-13, linear prediction and Levinson-Durbin (graduate)",
+    "reason": "With autocorrelation r0=5 and r1=3, the first Levinson reflection coefficient is -r1/r0 = -3/5.",
+    "expr": "-3/5",
+    "exact": "-3/5"
+  },
+  {
+    "id": "gee3_dsp_prediction_error_variance",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 12-13, linear prediction and Levinson-Durbin (graduate)",
+    "reason": "First-order prediction error variance is r0*(1-k^2) = 5*(1-9/25) = 16/5.",
+    "expr": "5*(1-(3/5)^2)",
+    "exact": "16/5"
+  },
+  {
+    "id": "gee3_dsp_allpole_dc_power_gain",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 12-13, linear prediction and Levinson-Durbin (graduate)",
+    "reason": "An all-pole model 1/(1-(1/2)z^-1) has DC amplitude gain 2 and hence power gain 4.",
+    "expr": "(1/(1-1/2))^2",
+    "exact": "4"
+  },
+  {
+    "id": "gee3_dsp_dft_bin_spacing",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 15-19, DFT and FFT algorithms (graduate)",
+    "reason": "A 1024-point DFT at 48 kHz sampling has bin spacing 48000/1024 = 375/8 Hz.",
+    "expr": "48000/1024",
+    "exact": "375/8"
+  },
+  {
+    "id": "gee3_dsp_fft_complex_multiplies",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 15-19, DFT and FFT algorithms (graduate)",
+    "reason": "A radix-2 FFT of length 1024 uses (N/2)*log2(N) = 512*10 = 5120 complex multiplies.",
+    "expr": "(1024/2)*10",
+    "exact": "5120"
+  },
+  {
+    "id": "gee3_dsp_overlap_add_block_length",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 15-19, DFT and FFT algorithms (graduate)",
+    "reason": "Convolving a length-64 block with a length-17 filter gives a length 64+17-1 = 80 output block.",
+    "expr": "64+17-1",
+    "exact": "80"
+  },
+  {
+    "id": "gee3_dsp_filter_bank_multiplies_per_sample",
+    "source": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 6.341 Lectures 21-22, short-time Fourier analysis and modulated filter banks (graduate)",
+    "reason": "A polyphase modulated filter bank with prototype length 256 and 32 channels costs L/N + log2(N) = 8+5 = 13 multiplies per input sample.",
+    "expr": "256/32+5",
+    "exact": "13"
+  },
+  {
+    "id": "gee3_em_phase_velocity_dielectric_ratio",
+    "source": "https://ocw.mit.edu/courses/6-632-electromagnetic-wave-theory-spring-2003/",
+    "reference": "MIT 6.632 Electromagnetic Wave Theory, waves in media (graduate)",
+    "reason": "Phase velocity in a medium with relative permittivity 9 and relative permeability 1 is c/3, a ratio of 1/3.",
+    "expr": "1/sqrt(9*1)",
+    "exact": "1/3"
+  },
+  {
+    "id": "gee3_em_brewster_tangent",
+    "source": "https://ocw.mit.edu/courses/6-632-electromagnetic-wave-theory-spring-2003/",
+    "reference": "MIT 6.632 Electromagnetic Wave Theory, waves in media (graduate)",
+    "reason": "For incidence from relative permittivity 1 onto 4, tan of the Brewster angle is sqrt(4/1) = 2.",
+    "expr": "sqrt(4/1)",
+    "exact": "2"
+  },
+  {
+    "id": "gee3_em_fresnel_reflection_normal",
+    "source": "https://ocw.mit.edu/courses/6-632-electromagnetic-wave-theory-spring-2003/",
+    "reference": "MIT 6.632 Electromagnetic Wave Theory, waves in media (graduate)",
+    "reason": "With impedance ratio eta2/eta1 = 1/3, normal-incidence reflection is (1/3-1)/(1/3+1) = -1/2.",
+    "expr": "((1/3)-1)/((1/3)+1)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "gee3_em_fresnel_transmission_field",
+    "source": "https://ocw.mit.edu/courses/6-632-electromagnetic-wave-theory-spring-2003/",
+    "reference": "MIT 6.632 Electromagnetic Wave Theory, waves in media (graduate)",
+    "reason": "The transmitted electric-field coefficient 2*eta2/(eta2+eta1) with eta2/eta1=1/3 equals 1/2.",
+    "expr": "2*(1/3)/((1/3)+1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gee3_em_tm_wave_impedance_factor",
+    "source": "https://ocw.mit.edu/courses/6-632-electromagnetic-wave-theory-spring-2003/",
+    "reference": "MIT 6.632 Electromagnetic Wave Theory, guided waves (graduate)",
+    "reason": "TM wave impedance is eta*sqrt(1-(fc/f)^2); at f=2*fc the factor is sqrt(3)/2. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(3)/2, digits: 16)",
+    "approx": 0.866025403784439,
+    "atol": 1e-14
+  },
+  {
+    "id": "gee3_em_fiber_numerical_aperture",
+    "source": "https://ocw.mit.edu/courses/6-632-electromagnetic-wave-theory-spring-2003/",
+    "reference": "MIT 6.632 Electromagnetic Wave Theory, dielectric waveguides and fibers (graduate)",
+    "reason": "With core index 5/4 and cladding index 1, numerical aperture is sqrt((5/4)^2-1) = 3/4.",
+    "expr": "sqrt((5/4)^2-1)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gee3_em_single_mode_v_number",
+    "source": "https://ocw.mit.edu/courses/6-632-electromagnetic-wave-theory-spring-2003/",
+    "reference": "MIT 6.632 Electromagnetic Wave Theory, dielectric waveguides and fibers (graduate)",
+    "reason": "A fiber V-number of 2 is below the single-mode cutoff near 2.405, so only the fundamental mode guides.",
+    "expr": "2 < 2405/1000",
+    "boolean": true
+  },
+  {
+    "id": "gee3_em_fraunhofer_distance",
+    "source": "https://ocw.mit.edu/courses/6-632-electromagnetic-wave-theory-spring-2003/",
+    "reference": "MIT 6.632 Electromagnetic Wave Theory, diffraction and scattering (graduate)",
+    "reason": "Fraunhofer distance 2*D^2/lambda with D=3 and lambda=1/2 in scaled units is 36.",
+    "expr": "2*3^2/(1/2)",
+    "exact": "36"
+  },
+  {
+    "id": "gee3_em_aperture_gain_residual",
+    "source": "https://ocw.mit.edu/courses/6-632-electromagnetic-wave-theory-spring-2003/",
+    "reference": "MIT 6.632 Electromagnetic Wave Theory, diffraction and scattering (graduate)",
+    "reason": "Aperture gain 4*pi*A/lambda^2 with A=4 and lambda=1 equals 16*pi, so the residual against 16*pi is zero.",
+    "expr": "simplify(4*pi*4/1-16*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "gee3_em_array_first_null_sine",
+    "source": "https://ocw.mit.edu/courses/6-632-electromagnetic-wave-theory-spring-2003/",
+    "reference": "MIT 6.632 Electromagnetic Wave Theory, diffraction and scattering (graduate)",
+    "reason": "A 4-element array with half-wavelength spacing has its first null at sin(theta) = 1/(4*(1/2)) = 1/2.",
+    "expr": "1/(4*(1/2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gee3_em_radar_range_power_scaling",
+    "source": "https://ocw.mit.edu/courses/6-632-electromagnetic-wave-theory-spring-2003/",
+    "reference": "MIT 6.632 Electromagnetic Wave Theory, diffraction and scattering (graduate)",
+    "reason": "Radar range scales as the fourth root of transmitted power, so 16 times the power doubles the range.",
+    "expr": "16^(1/4)",
+    "exact": "2"
+  },
+  {
+    "id": "gee3_em_fresnel_number",
+    "source": "https://ocw.mit.edu/courses/6-632-electromagnetic-wave-theory-spring-2003/",
+    "reference": "MIT 6.632 Electromagnetic Wave Theory, diffraction and scattering (graduate)",
+    "reason": "Fresnel number a^2/(lambda*z) with a=2, lambda=1/2, z=8 in scaled units equals 1.",
+    "expr": "2^2/((1/2)*8)",
+    "exact": "1"
+  },
+  {
+    "id": "gee3_pwr_buck_duty_ratio",
+    "source": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/resources/ch5/",
+    "reference": "MIT 6.334 Ch. 5, DC/DC converters and periodic steady state (graduate)",
+    "reason": "A buck converter from 48 V to 12 V needs duty ratio 12/48 = 1/4.",
+    "expr": "12/48",
+    "exact": "1/4"
+  },
+  {
+    "id": "gee3_pwr_buck_inductor_ripple",
+    "source": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/resources/ch5/",
+    "reference": "MIT 6.334 Ch. 5, DC/DC converters and periodic steady state (graduate)",
+    "reason": "Buck inductor ripple (Vin-Vout)*D/(L*f); with 36 V across the inductor, D=1/4, and L*f=9 in scaled units, ripple is 1 A.",
+    "expr": "(48-12)*(1/4)/9",
+    "exact": "1"
+  },
+  {
+    "id": "gee3_pwr_boost_duty_ratio",
+    "source": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/resources/ch5/",
+    "reference": "MIT 6.334 Ch. 5, DC/DC converters and periodic steady state (graduate)",
+    "reason": "A boost converter from 12 V to 48 V needs duty ratio 1-12/48 = 3/4.",
+    "expr": "1-12/48",
+    "exact": "3/4"
+  },
+  {
+    "id": "gee3_pwr_flyback_gain",
+    "source": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/resources/ch7/",
+    "reference": "MIT 6.334 Ch. 7, isolated DC/DC converters (graduate)",
+    "reason": "Flyback gain (Ns/Np)*D/(1-D) with turns ratio 1/2 and D=1/2 equals 1/2.",
+    "expr": "(1/2)*(1/2)/(1-1/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gee3_pwr_sepic_gain",
+    "source": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/resources/ch5/",
+    "reference": "MIT 6.334 Ch. 5, DC/DC converters and periodic steady state (graduate)",
+    "reason": "SEPIC gain D/(1-D) at D=2/5 equals 2/3.",
+    "expr": "(2/5)/(1-2/5)",
+    "exact": "2/3"
+  },
+  {
+    "id": "gee3_pwr_dcm_boundary_inductance",
+    "source": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/resources/ch5/",
+    "reference": "MIT 6.334 Ch. 5, DC/DC converters and periodic steady state (graduate)",
+    "reason": "Buck discontinuous-conduction boundary inductance (1-D)*R/(2*f); with D=1/2, R=8, f=2 in scaled units this is 1.",
+    "expr": "(1-1/2)*8/(2*2)",
+    "exact": "1"
+  },
+  {
+    "id": "gee3_pwr_buck_capacitor_ripple",
+    "source": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/resources/ch5/",
+    "reference": "MIT 6.334 Ch. 5, DC/DC converters and periodic steady state (graduate)",
+    "reason": "Buck output capacitor ripple deltaI/(8*f*C); with deltaI=2, f=1, C=1/4 in scaled units this is 1.",
+    "expr": "2/(8*1*(1/4))",
+    "exact": "1"
+  },
+  {
+    "id": "gee3_pwr_switch_conduction_loss",
+    "source": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/resources/ch5/",
+    "reference": "MIT 6.334 Ch. 5, DC/DC converters and periodic steady state (graduate)",
+    "reason": "Switch conduction loss D*I^2*R with D=1/4, I=4, R=1/4 in scaled units equals 1.",
+    "expr": "(1/4)*4^2*(1/4)",
+    "exact": "1"
+  },
+  {
+    "id": "gee3_pwr_switching_loss",
+    "source": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/resources/ch5/",
+    "reference": "MIT 6.334 Ch. 5, DC/DC converters and periodic steady state (graduate)",
+    "reason": "Hard-switching loss (1/2)*V*I*(tr+tf)*f with V=10, I=2, tr+tf=1/10, f=1 in scaled units equals 1.",
+    "expr": "(1/2)*10*2*(1/10)*1",
+    "exact": "1"
+  },
+  {
+    "id": "gee3_pwr_magnetic_reluctance",
+    "source": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/resources/ch6/",
+    "reference": "MIT 6.334 Ch. 6, magnetics and inductor design (graduate)",
+    "reason": "Reluctance l/(mu*A) with l=2, mu=1/2, A=2 in scaled units equals 2.",
+    "expr": "2/((1/2)*2)",
+    "exact": "2"
+  },
+  {
+    "id": "gee3_pwr_inductor_stored_energy",
+    "source": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/resources/ch6/",
+    "reference": "MIT 6.334 Ch. 6, magnetics and inductor design (graduate)",
+    "reason": "Inductor stored energy (1/2)*L*I^2 with L=1/2 and I=4 in scaled units equals 4.",
+    "expr": "(1/2)*(1/2)*4^2",
+    "exact": "4"
+  },
+  {
+    "id": "gee3_pwr_flux_density_from_inductance",
+    "source": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/resources/ch6/",
+    "reference": "MIT 6.334 Ch. 6, magnetics and inductor design (graduate)",
+    "reason": "Flux density L*I/(N*Ae) with L=1/2, I=4, N=2, Ae=1 in scaled units equals 1.",
+    "expr": "((1/2)*4)/(2*1)",
+    "exact": "1"
+  },
+  {
+    "id": "gee3_pwr_transformer_magnetizing_current_ripple",
+    "source": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/resources/ch6/",
+    "reference": "MIT 6.334 Ch. 6, magnetics and inductor design (graduate)",
+    "reason": "Magnetizing current ripple V*D/(Lm*f) with V=10, D=1/2, Lm=5, f=1 in scaled units equals 1.",
+    "expr": "10*(1/2)/(5*1)",
+    "exact": "1"
+  },
+  {
+    "id": "gee3_pwr_rotor_frequency",
+    "source": "https://ocw.mit.edu/courses/6-685-electric-machines-fall-2013/d834469bd6c3f56c6bec451d76176156_MIT6_685F13_chapter10.pdf",
+    "reference": "MIT 6.685 Ch. 10, induction machine control (graduate)",
+    "reason": "Rotor frequency is slip times stator frequency: (1/20)*60 = 3 Hz.",
+    "expr": "(1/20)*60",
+    "exact": "3"
+  },
+  {
+    "id": "gee3_pwr_dq_torque",
+    "source": "https://ocw.mit.edu/courses/6-685-electric-machines-fall-2013/d834469bd6c3f56c6bec451d76176156_MIT6_685F13_chapter10.pdf",
+    "reference": "MIT 6.685 Ch. 10, induction machine control (graduate)",
+    "reason": "With pole pairs p=2, lambda_d=3, i_q=2, lambda_q=1, i_d=1 in scaled units, dq torque p*(lambda_d*i_q-lambda_q*i_d) = 10.",
+    "expr": "2*(3*2-1*1)",
+    "exact": "10"
+  }
+]

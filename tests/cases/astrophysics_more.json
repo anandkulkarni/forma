@@ -1,0 +1,474 @@
+[
+  {
+    "id": "astro34_mean_free_path",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 7.1, Eqs. 68-71",
+    "reason": "Mean free path is 1/(n sigma); scaled n=8 and sigma=1/4 give 1/2.",
+    "expr": "1/(8*(1/4))",
+    "exact": "1/2"
+  },
+  {
+    "id": "astro34_constant_source_intensity",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 7.2, Eq. 79",
+    "reason": "For I0=8, S=3, tau=log(2), I=8/2+3(1-1/2)=11/2.",
+    "expr": "simplify(8*exp(-log(2))+3*(1-exp(-log(2))))",
+    "exact": "11/2"
+  },
+  {
+    "id": "astro34_strong_shock_compression",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 24.3, Rankine-Hugoniot equations",
+    "reason": "Strong-shock compression is (gamma+1)/(gamma-1); gamma=5/3 gives (8/3)/(2/3)=4.",
+    "expr": "((5/3)+1)/((5/3)-1)",
+    "exact": "4"
+  },
+  {
+    "id": "astro34_sedov_radius_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 24.4, Sedov-Taylor phase",
+    "reason": "Sedov radius scales as (E/rho)^(1/5)t^(2/5); quadrupling E, rho, and t gives 4^(2/5)=2^(4/5). Approximate expectation rounded to 15 decimal places; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(2^(4/5), digits: 16)",
+    "approx": 1.741101126592248,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro34_wien_tail_frequency_ratio",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 6.3, blackbody radiation",
+    "reason": "In the Wien tail B_nu is proportional to nu^3 exp(-h nu/(kT)); doubling nu while h nu/(kT) rises from 2 to 4 gives 8 exp(-2). Approximate expectation rounded to 15 decimal places; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(8*exp(-2), digits: 16)",
+    "approx": 1.082682265892902,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro34_photon_occupation_number",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 8.4, stellar lines and atomic populations",
+    "reason": "The Planck occupation number is 1/(exp(h nu/(kT))-1); scaled h nu/(kT)=3/2 gives 1/(exp(3/2)-1). Approximate expectation rounded to 15 decimal places; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(1/(exp(3/2)-1), digits: 16)",
+    "approx": 0.287216916788868,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro34_boltzmann_level_ratio",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 8.4, stellar lines and atomic populations",
+    "reason": "Boltzmann populations obey n2/n1=(g2/g1)exp(-Delta E/(kT)); g2/g1=2 and Delta E/(kT)=2 give 2 exp(-2). Approximate expectation rounded to 15 decimal places; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(2*exp(-2), digits: 16)",
+    "approx": 0.270670566473225,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro34_saha_temperature_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 8.5, Saha equation",
+    "reason": "The Saha right-hand side scales as T^(3/2)exp(-chi/(kT)); quadrupling T changes chi/(kT) from 2 to 1/2, giving 8 exp(3/2). Approximate expectation rounded to 15 decimal places; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(8*exp(3/2), digits: 16)",
+    "approx": 35.853512562704516,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro34_gray_atmosphere_photosphere",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 9.2, gray atmosphere",
+    "reason": "Gray-atmosphere T^4=(3/4)T_eff^4(tau+2/3); at tau=2/3 the ratio T/T_eff is 1.",
+    "expr": "simplify(((3/4)*(2/3+2/3))^(1/4))",
+    "exact": "1"
+  },
+  {
+    "id": "astro34_bremsstrahlung_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 9.5, free-free opacity and emission",
+    "reason": "Thermal bremsstrahlung emissivity scales as n^2 sqrt(T); doubling n and quadrupling T gives 4*2=8.",
+    "expr": "2^2*sqrt(4)",
+    "exact": "8"
+  },
+  {
+    "id": "astro34_free_free_absorption_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 9.5, free-free opacity",
+    "reason": "Free-free absorption scales as n^2 T^(-3/2) nu^(-2); doubling n, T, and nu gives 4/(2^(3/2)*4)=1/(2 sqrt(2)). Approximate expectation rounded to 15 decimal places; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(1/(2*sqrt(2)), digits: 16)",
+    "approx": 0.353553390593274,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro34_rotation_measure_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 25.6, Eqs. 772-773",
+    "reason": "With the Faraday constant scaled to 1, RM is the integral of n_e B_parallel; n_e=2, B_parallel=3, path=4 give 24.",
+    "expr": "2*3*4",
+    "exact": "24"
+  },
+  {
+    "id": "astro34_faraday_rotation_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 25.6, Eq. 772",
+    "reason": "Faraday rotation is RM lambda^2; RM=24 and lambda=1/2 give 6 radians in scaled units.",
+    "expr": "24*(1/2)^2",
+    "exact": "6"
+  },
+  {
+    "id": "astro34_compton_y_parameter",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 29.1, opacity and Compton scattering",
+    "reason": "For small optical depth y approximately tau*4kT/(m_e c^2); tau=1/10 and kT/(m_e c^2)=1/100 give 1/250.",
+    "expr": "(1/10)*4*(1/100)",
+    "exact": "1/250"
+  },
+  {
+    "id": "astro34_debye_length_scaling",
+    "source": "https://ocw.mit.edu/courses/22-611j-introduction-to-plasma-physics-i-fall-2003/pages/lecture-notes/",
+    "reference": "MIT 22.611J Introduction to Plasma Physics I (graduate), Sec. 1.2.3, Debye shielding",
+    "reason": "Debye length scales as sqrt(T/n); quadrupling both T and n leaves it unchanged.",
+    "expr": "sqrt(4/4)",
+    "exact": "1"
+  },
+  {
+    "id": "astro34_stromgren_radius_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 25.4, Eq. 736",
+    "reason": "Stromgren radius is [3Q/(4 pi alpha n^2)]^(1/3); scaled Q=128 pi, alpha=3, n=2 give cube root of 8, namely 2.",
+    "expr": "simplify(((3*(128*pi))/(4*pi*3*2^2))^(1/3))",
+    "exact": "2"
+  },
+  {
+    "id": "astro34_recombination_time_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 25.4, Eqs. 731-735",
+    "reason": "Recombination time is 1/(alpha n); scaled alpha=1/4 and n=8 give 1/2.",
+    "expr": "1/((1/4)*8)",
+    "exact": "1/2"
+  },
+  {
+    "id": "astro34_cooling_time_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 25.2, ISM reservoirs and cooling",
+    "reason": "With k_B scaled to 1, t_cool=(3T)/(2n Lambda); T=8, n=2, Lambda=3 give 24/12=2.",
+    "expr": "(3*8)/(2*2*3)",
+    "exact": "2"
+  },
+  {
+    "id": "astro34_chandrasekhar_mu_e_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 20.3, white dwarfs",
+    "reason": "Chandrasekhar mass scales as mu_e^(-2); changing mu_e from 1 to 2 multiplies it by 1/4.",
+    "expr": "2^(-2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "astro34_white_dwarf_radius_mass_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 20.3, white dwarfs",
+    "reason": "Nonrelativistic white-dwarf radius scales as M^(-1/3); increasing mass eightfold halves radius.",
+    "expr": "simplify(8^(-1/3))",
+    "exact": "1/2"
+  },
+  {
+    "id": "astro34_white_dwarf_cooling_age_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 20.4, white dwarf cooling",
+    "reason": "Mestel cooling age scales as L^(-5/7); increasing L by 128=2^7 multiplies age by 2^(-5)=1/32.",
+    "expr": "simplify(128^(-5/7))",
+    "exact": "1/32"
+  },
+  {
+    "id": "astro34_neutron_star_moment_inertia",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 21.4, neutron star structure",
+    "reason": "Uniform-sphere moment of inertia is (2/5)MR^2; scaled M=5 and R=3 give 18.",
+    "expr": "(2/5)*5*3^2",
+    "exact": "18"
+  },
+  {
+    "id": "astro34_pulsar_rotational_energy",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 21.6, pulsars",
+    "reason": "Rotational energy is I Omega^2/2; I=18 and Omega=1/3 give 1 in scaled units.",
+    "expr": "18*(1/3)^2/2",
+    "exact": "1"
+  },
+  {
+    "id": "astro34_pulsar_spindown_age",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 21.6, pulsars",
+    "reason": "Characteristic spin-down age is P/(2 Pdot); P=2 and Pdot=1/100 give 100 scaled time units.",
+    "expr": "2/(2*(1/100))",
+    "exact": "100"
+  },
+  {
+    "id": "astro34_dipole_spindown_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 21.6, pulsars",
+    "reason": "Magnetic-dipole spin-down luminosity scales as B^2 Omega^4 at fixed radius; doubling B and halving Omega gives 4/16=1/4.",
+    "expr": "2^2*(1/2)^4",
+    "exact": "1/4"
+  },
+  {
+    "id": "astro34_corotation_radius_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.5, accretion disks",
+    "reason": "Corotation radius is (GM/Omega^2)^(1/3); scaled GM=32 and Omega=2 give cube root of 8, namely 2.",
+    "expr": "simplify((32/2^2)^(1/3))",
+    "exact": "2"
+  },
+  {
+    "id": "astro34_alfven_radius_accretion_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.5, accretion",
+    "reason": "Magnetospheric Alfven radius scales as Mdot^(-2/7); increasing Mdot by 128=2^7 multiplies radius by 1/4.",
+    "expr": "simplify(128^(-2/7))",
+    "exact": "1/4"
+  },
+  {
+    "id": "astro34_kerr_horizon_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 22.4, non-Newtonian orbits",
+    "reason": "In G=c=1 units r_+=M+sqrt(M^2-a^2); M=1 and a=3/5 give 1+4/5=9/5.",
+    "expr": "1+sqrt(1-(3/5)^2)",
+    "exact": "9/5"
+  },
+  {
+    "id": "astro34_kerr_ergosphere_gap",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 22.4, non-Newtonian orbits",
+    "reason": "Equatorial ergosphere radius is 2M; for M=1 and a=3/5 its gap outside r_+=9/5 is 1/5.",
+    "expr": "2-(1+sqrt(1-(3/5)^2))",
+    "exact": "1/5"
+  },
+  {
+    "id": "astro34_black_hole_entropy_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 22.2, black holes",
+    "reason": "Bekenstein-Hawking entropy is proportional to horizon area and hence M^2; quadrupling mass multiplies entropy by 16.",
+    "expr": "4^2",
+    "exact": "16"
+  },
+  {
+    "id": "astro34_tidal_disruption_radius_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 22.3, black hole observations",
+    "reason": "Tidal radius scales as R_*(M_BH/m_*)^(1/3); mass ratio 1000 gives 10 stellar radii.",
+    "expr": "simplify(1000^(1/3))",
+    "exact": "10"
+  },
+  {
+    "id": "astro34_equal_mass_chirp_mass",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 5.1, gravitational radiation",
+    "reason": "Chirp mass is (m1 m2)^(3/5)/(m1+m2)^(1/5); equal scaled masses m1=m2=2 give 2/2^(1/5). Approximate expectation rounded to 15 decimal places; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(2/2^(1/5), digits: 16)",
+    "approx": 1.741101126592248,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro34_gravitational_wave_strain_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 5.1, gravitational radiation",
+    "reason": "Inspiral strain scales as M_c^(5/3) f^(2/3)/d; multiplying M_c and f by 8 and d by 2 gives 32*4/2=64.",
+    "expr": "simplify(8^(5/3)*8^(2/3)/2)",
+    "exact": "64"
+  },
+  {
+    "id": "astro34_gravitational_wave_chirp_rate_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 5.1, gravitational radiation",
+    "reason": "Frequency derivative scales as M_c^(5/3) f^(11/3); multiplying M_c by 8 and f by 2 gives 32*2^(11/3). Approximate expectation rounded to 15 decimal places; atol 1e-12 covers rounding at this magnitude.",
+    "expr": "numeric(32*2^(11/3), digits: 16)",
+    "approx": 406.3746693038591,
+    "atol": 1e-12
+  },
+  {
+    "id": "astro34_conservative_mass_transfer_period_rate",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.4, Roche lobe overflow",
+    "reason": "Conservative transfer gives Pdot/P=3 Mdot1(1/M2-1/M1); M1=2, M2=1, Mdot1=-1/10 give -3/20 per scaled time.",
+    "expr": "3*(-1/10)*(1/1-1/2)",
+    "exact": "-3/20"
+  },
+  {
+    "id": "astro34_radial_velocity_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 4.3, binary observations",
+    "reason": "At fixed total mass and inclination, radial-velocity semiamplitude scales as companion mass times P^(-1/3); doubling companion mass and increasing period eightfold leaves K unchanged.",
+    "expr": "simplify(2*8^(-1/3))",
+    "exact": "1"
+  },
+  {
+    "id": "astro34_exoplanet_equilibrium_temperature_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 26.1, exoplanet temperatures",
+    "reason": "Equilibrium temperature scales as a^(-1/2) at fixed star and albedo; quadrupling separation halves Teq.",
+    "expr": "simplify(4^(-1/2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "astro34_atmospheric_scale_height_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 26.3, transmission spectroscopy",
+    "reason": "Scale height is kT/(mu m g); with k/m scaled to 1, T=12, mu=3, g=2 give 2.",
+    "expr": "12/(3*2)",
+    "exact": "2"
+  },
+  {
+    "id": "astro34_plummer_potential_scaled",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/resources/mit8_902_f23_lec04_pdf/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 04, Potential-Density Pairs and Orbits",
+    "reason": "Plummer potential is -GM/sqrt(r^2+b^2); scaled GM=10, r=3, b=4 give -10/5=-2.",
+    "expr": "-10/sqrt(3^2+4^2)",
+    "exact": "-2"
+  },
+  {
+    "id": "astro34_hernquist_enclosed_mass_fraction",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/resources/mit8_902_f23_lec04_pdf/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 04, Potential-Density Pairs and Orbits",
+    "reason": "Hernquist enclosed mass fraction is r^2/(r+a)^2; at r=a it is 1/4.",
+    "expr": "2^2/(2+2)^2",
+    "exact": "1/4"
+  },
+  {
+    "id": "astro34_closed_box_metallicity",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 08, Stellar and Chemical Evolution",
+    "reason": "Closed-box metallicity is Z=y ln(1/mu); yield y=1/50 and gas fraction mu=exp(-2) give 1/25.",
+    "expr": "simplify((1/50)*log(1/exp(-2)))",
+    "exact": "1/25"
+  },
+  {
+    "id": "astro34_nfw_concentration",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 02, Structure of Galaxies",
+    "reason": "NFW concentration is r_vir/r_s; scaled radii 200 and 10 give 20.",
+    "expr": "200/10",
+    "exact": "20"
+  },
+  {
+    "id": "astro34_nfw_mass_function_c_three",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 02, Structure of Galaxies",
+    "reason": "The NFW enclosed-mass function is ln(1+c)-c/(1+c); c=3 gives ln(4)-3/4. Approximate expectation rounded to 15 decimal places; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(log(4)-3/4, digits: 16)",
+    "approx": 0.636294361119891,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro34_isothermal_sphere_mass",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/resources/mit8_902_f23_lec04_pdf/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 04, Potential-Density Pairs and Orbits",
+    "reason": "Singular isothermal sphere mass is 2 sigma^2 r/G; sigma=3, r=4, G=2 give 36.",
+    "expr": "2*3^2*4/2",
+    "exact": "36"
+  },
+  {
+    "id": "astro34_isothermal_circular_velocity",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/resources/mit8_902_f23_lec04_pdf/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 04, Potential-Density Pairs and Orbits",
+    "reason": "A singular isothermal sphere has flat circular speed sqrt(2) sigma; sigma=5 gives 5 sqrt(2). Approximate expectation rounded to 15 decimal places; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(5*sqrt(2), digits: 16)",
+    "approx": 7.071067811865476,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro34_exponential_disk_enclosed_fraction",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 02, Structure of Galaxies",
+    "reason": "Exponential-disk enclosed mass fraction is 1-(1+R/h)exp(-R/h); at R=h it is 1-2/e. Approximate expectation rounded to 15 decimal places; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(1-2/exp(1), digits: 16)",
+    "approx": 0.264241117657115,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro34_de_vaucouleurs_brightness_ratio",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 02, Structure of Galaxies",
+    "reason": "A de Vaucouleurs profile scales as exp[-b((r/r_e)^(1/4)-1)]; with scaled b=8 and r=16 r_e, the ratio to I_e is exp(-8). Approximate expectation rounded to 15 decimal places; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(exp(-8), digits: 16)",
+    "approx": 0.000335462627903,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro34_inner_lindblad_resonance_factor",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 05, Epicycles",
+    "reason": "Inner Lindblad resonance satisfies Omega_p=Omega-kappa/2; for a flat curve Omega_p/Omega=1-1/sqrt(2). Approximate expectation rounded to 15 decimal places; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(1-1/sqrt(2), digits: 16)",
+    "approx": 0.292893218813452,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro34_relaxation_time_ratio",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/mit8_902_f23_lec03.pdf",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 03, Galaxy Relaxation",
+    "reason": "Relaxation time scales as N/ln(N) crossing times; comparing N=exp(10) with N=exp(5) gives exp(5)/2. Approximate expectation rounded to 15 decimal places; atol 1e-12 covers rounding at this magnitude.",
+    "expr": "numeric(exp(5)/2, digits: 16)",
+    "approx": 74.2065795512883,
+    "atol": 1e-12
+  },
+  {
+    "id": "astro34_dynamical_friction_scaling",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 03, Galaxy Relaxation",
+    "reason": "Dynamical-friction time scales as v^3/(rho M ln Lambda); doubling v, quadrupling rho, and doubling M at fixed ln Lambda leaves it unchanged.",
+    "expr": "2^3/(4*2)",
+    "exact": "1"
+  },
+  {
+    "id": "astro34_cluster_tidal_radius_scaling",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 03, Galaxy Relaxation",
+    "reason": "Tidal radius scales as R_g[m/(3M)]^(1/3); scaled mass factor 1/1000 gives r_t/R_g=1/10.",
+    "expr": "simplify((1/1000)^(1/3))",
+    "exact": "1/10"
+  },
+  {
+    "id": "astro34_photon_baryon_sound_speed",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/mit8_902_f23_lec17.pdf",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 17, Anisotropies in the CMB",
+    "reason": "Photon-baryon sound speed is c/sqrt(3(1+R)); baryon loading R=1/3 gives c/2, so c_s/c=1/2.",
+    "expr": "1/sqrt(3*(1+1/3))",
+    "exact": "1/2"
+  },
+  {
+    "id": "astro34_peak_height_scaled",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 16, Spherical Collapse and the Mass Function",
+    "reason": "Peak height is nu=delta_c/sigma; scaled delta_c=17/10 and sigma=17/20 give nu=2.",
+    "expr": "(17/10)/(17/20)",
+    "exact": "2"
+  },
+  {
+    "id": "astro34_bao_angular_scale",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 15, Power Spectrum",
+    "reason": "BAO angular scale is approximately r_s/D_A; scaled r_s=150 and D_A=3000 give 1/20 radian.",
+    "expr": "150/3000",
+    "exact": "1/20"
+  },
+  {
+    "id": "astro34_cmb_acoustic_multipole",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/mit8_902_f23_lec17.pdf",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 17, Anisotropies in the CMB",
+    "reason": "Acoustic multipole scale is l_A=pi D_A/r_s; D_A/r_s=100 gives 100 pi. Approximate expectation rounded to 15 decimal places; atol 1e-12 covers rounding at this magnitude.",
+    "expr": "numeric(100*pi, digits: 16)",
+    "approx": 314.1592653589793,
+    "atol": 1e-12
+  },
+  {
+    "id": "astro34_bbn_helium_mass_fraction",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/mit8_902_f23_lec20.pdf",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 20, Big Bang Nucleosynthesis",
+    "reason": "If r=n_n/n_p, helium mass fraction is Y=2r/(1+r); r=1/7 gives Y=1/4.",
+    "expr": "(2*(1/7))/(1+1/7)",
+    "exact": "1/4"
+  },
+  {
+    "id": "astro34_neutron_proton_freezeout_ratio",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/mit8_902_f23_lec20.pdf",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 20, Big Bang Nucleosynthesis",
+    "reason": "Equilibrium neutron-to-proton ratio is exp(-Q/(kT)); scaled Q/(kT)=13/10 gives exp(-13/10). Approximate expectation rounded to 15 decimal places; atol 1e-14 covers rounding at this magnitude.",
+    "expr": "numeric(exp(-13/10), digits: 16)",
+    "approx": 0.272531793034013,
+    "atol": 1e-14
+  }
+]

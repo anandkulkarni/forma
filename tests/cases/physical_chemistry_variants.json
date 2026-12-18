@@ -1,0 +1,487 @@
+[
+  {
+    "id": "pchem33_phase_rule_ternary_two_phase",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/b312114e4e885b69b5746dcad660cc4f_lec_18.pdf",
+    "reference": "MIT 5.60 Lecture 18, phase equilibria in a one-component system",
+    "reason": "Gibbs phase rule F=C-P+2 with C=3 and P=2 gives 3-2+2=3.",
+    "expr": "3-2+2",
+    "exact": "3"
+  },
+  {
+    "id": "pchem33_clapeyron_slope_scaled",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/b312114e4e885b69b5746dcad660cc4f_lec_18.pdf",
+    "reference": "MIT 5.60 Lecture 18, phase equilibria in a one-component system",
+    "reason": "Clapeyron slope dp/dT=Delta H/(T Delta V); scaled values Delta H=36, T=300, Delta V=3/1000 give (36/300)/(3/1000)=40.",
+    "expr": "(36/300)/(3/1000)",
+    "exact": "40"
+  },
+  {
+    "id": "pchem33_clausius_clapeyron_log_ratio",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/b312114e4e885b69b5746dcad660cc4f_lec_18.pdf",
+    "reference": "MIT 5.60 Lecture 18, phase equilibria in a one-component system",
+    "reason": "Integrated Clausius-Clapeyron ln(p2/p1)=(Delta Hvap/R)(1/T1-1/T2); scaled Delta Hvap/R=6000 K, T1=300 K, T2=400 K gives 6000(1/300-1/400)=5.",
+    "expr": "6000*(1/300-1/400)",
+    "exact": "5"
+  },
+  {
+    "id": "pchem33_raoult_partial_pressure",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 14, multicomponent systems and chemical potential",
+    "reason": "Raoult law p_i=x_i p_i*; x_i=3/10 and p_i*=80 (scaled pressure units) give 24.",
+    "expr": "(3/10)*80",
+    "exact": "24"
+  },
+  {
+    "id": "pchem33_raoult_total_vapor_pressure",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 14, multicomponent systems and chemical potential",
+    "reason": "Binary ideal-solution vapor pressure is x1 p1*+x2 p2*; (1/4)(80)+(3/4)(40)=50 in scaled pressure units.",
+    "expr": "(1/4)*80+(3/4)*40",
+    "exact": "50"
+  },
+  {
+    "id": "pchem33_vapor_mole_fraction_raoult",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 14, multicomponent systems and chemical potential",
+    "reason": "Vapor mole fraction y1=x1 p1*/(x1 p1*+x2 p2*); with x1=1/5,p1*=100,x2=4/5,p2*=25 this is 20/(20+20)=1/2.",
+    "expr": "((1/5)*100)/(((1/5)*100)+((4/5)*25))",
+    "exact": "1/2"
+  },
+  {
+    "id": "pchem33_henry_law_pressure",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 14, multicomponent systems and chemical potential",
+    "reason": "Henry law p=K_H x; scaled K_H=500 and x=2/1000 give p=1.",
+    "expr": "500*(2/1000)",
+    "exact": "1"
+  },
+  {
+    "id": "pchem33_activity_from_gamma_x",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 14, multicomponent systems and chemical potential",
+    "reason": "Activity a=gamma x; gamma=6/5 and x=1/4 give a=3/10.",
+    "expr": "(6/5)*(1/4)",
+    "exact": "3/10"
+  },
+  {
+    "id": "pchem33_ideal_mixing_gibbs_scaled",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 14, multicomponent systems and chemical potential",
+    "reason": "Ideal mixing Delta G_mix/(RT)=sum x_i ln x_i; equimolar binary gives ln(1/2)=-ln 2. Approx tolerance 1e-14.",
+    "expr": "numeric(log(1/2), digits: 16)",
+    "approx": -0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem33_osmotic_pressure_scaled",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 14, multicomponent systems and chemical potential",
+    "reason": "van t Hoff osmotic pressure pi=cRT; c=1/10 and scaled RT=25 give pi=5/2.",
+    "expr": "(1/10)*25",
+    "exact": "5/2"
+  },
+  {
+    "id": "pchem33_freezing_point_depression_scaled",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 16, equilibrium in solution",
+    "reason": "Freezing-point depression magnitude i Kf m; i=2, scaled Kf=2, m=1/2 gives 2.",
+    "expr": "2*2*(1/2)",
+    "exact": "2"
+  },
+  {
+    "id": "pchem33_boiling_point_elevation_scaled",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 16, equilibrium in solution",
+    "reason": "Boiling-point elevation i Kb m; i=1, scaled Kb=1/2, m=3/2 gives 3/4.",
+    "expr": "1*(1/2)*(3/2)",
+    "exact": "3/4"
+  },
+  {
+    "id": "pchem33_lever_rule_liquid_fraction",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/b312114e4e885b69b5746dcad660cc4f_lec_18.pdf",
+    "reference": "MIT 5.60 Lecture 18, phase equilibria in a one-component system",
+    "reason": "Lever rule liquid fraction=(z-x_s)/(x_l-x_s); z=2/5,x_s=1/10,x_l=7/10 gives (3/10)/(6/10)=1/2.",
+    "expr": "((2/5)-(1/10))/((7/10)-(1/10))",
+    "exact": "1/2"
+  },
+  {
+    "id": "pchem33_cell_potential_cathode_minus_anode",
+    "source": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/6b82fc0cbc1dcf5e58ed968b6d8b1882_MIT5_111F14_Lecture26.pdf",
+    "reference": "MIT 5.111 Lecture 26, cell potential, Gibbs energy, and Nernst equation",
+    "reason": "Standard cell potential E_cathode-E_anode; 34/100-(-76/100)=11/10 V for the stated rounded half-cell potentials.",
+    "expr": "34/100-(-76/100)",
+    "exact": "11/10"
+  },
+  {
+    "id": "pchem33_cell_gibbs_scaled_faraday",
+    "source": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/6b82fc0cbc1dcf5e58ed968b6d8b1882_MIT5_111F14_Lecture26.pdf",
+    "reference": "MIT 5.111 Lecture 26, cell potential, Gibbs energy, and Nernst equation",
+    "reason": "Delta G=-nFE; n=2, E=11/10, scaled F=100 charge units per mole gives -220 energy units.",
+    "expr": "-2*100*(11/10)",
+    "exact": "-220"
+  },
+  {
+    "id": "pchem33_nernst_potential_scaled",
+    "source": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/6b82fc0cbc1dcf5e58ed968b6d8b1882_MIT5_111F14_Lecture26.pdf",
+    "reference": "MIT 5.111 Lecture 26, cell potential, Gibbs energy, and Nernst equation",
+    "reason": "Nernst E=E0-(RT/(nF))ln Q; E0=1, scaled RT/F=1/40, n=2, Q=e^4 gives 1-(1/80)(4)=19/20. Approx tolerance 1e-14.",
+    "expr": "numeric(1-(1/80)*log(exp(4)), digits: 16)",
+    "approx": 0.95,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem33_equilibrium_logk_from_cell",
+    "source": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/6b82fc0cbc1dcf5e58ed968b6d8b1882_MIT5_111F14_Lecture26.pdf",
+    "reference": "MIT 5.111 Lecture 26, cell potential, Gibbs energy, and Nernst equation",
+    "reason": "ln K=nFE/(RT)=nE/(RT/F); n=2,E=1/2,scaled RT/F=1/40 gives 2(1/2)/(1/40)=40.",
+    "expr": "2*(1/2)/(1/40)",
+    "exact": "40"
+  },
+  {
+    "id": "pchem33_concentration_cell_potential",
+    "source": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/6b82fc0cbc1dcf5e58ed968b6d8b1882_MIT5_111F14_Lecture26.pdf",
+    "reference": "MIT 5.111 Lecture 26, cell potential, Gibbs energy, and Nernst equation",
+    "reason": "Concentration-cell E=(RT/(nF))ln(c_high/c_low); scaled RT/F=1/40,n=1,ratio=e^2 gives 1/20. Approx tolerance 1e-14.",
+    "expr": "numeric((1/40)*log(exp(2)), digits: 16)",
+    "approx": 0.05,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem33_electrodeposition_mass_two_faraday",
+    "source": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/6b82fc0cbc1dcf5e58ed968b6d8b1882_MIT5_111F14_Lecture26.pdf",
+    "reference": "MIT 5.111 Lecture 26, cell potential, Gibbs energy, and Nernst equation",
+    "reason": "Deposited mass M Q/(nF); M=64 g/mol, Q=2F, n=2 gives 64 g, written with scaled F=1.",
+    "expr": "64*2/(2*1)",
+    "exact": "64"
+  },
+  {
+    "id": "pchem33_ionic_strength_calcium_chloride",
+    "source": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/6b82fc0cbc1dcf5e58ed968b6d8b1882_MIT5_111F14_Lecture26.pdf",
+    "reference": "MIT 5.111 Lecture 26, cell potential, Gibbs energy, and Nernst equation",
+    "reason": "Ionic strength (1/2)sum c_i z_i^2; 0.01 M Ca2+ and 0.02 M Cl- give (1/2)[(1/100)4+(2/100)1]=3/100 M.",
+    "expr": "(1/2)*(((1/100)*4)+((2/100)*1))",
+    "exact": "3/100"
+  },
+  {
+    "id": "pchem33_debye_length_ionic_strength_scaling",
+    "source": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/6b82fc0cbc1dcf5e58ed968b6d8b1882_MIT5_111F14_Lecture26.pdf",
+    "reference": "MIT 5.111 Lecture 26, cell potential, Gibbs energy, and Nernst equation",
+    "reason": "Debye length scales as I^(-1/2); quadrupling ionic strength multiplies length by 1/sqrt(4)=1/2. Approx tolerance 1e-14.",
+    "expr": "numeric(1/sqrt(4), digits: 16)",
+    "approx": 0.5,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem33_molar_conductivity_from_kappa",
+    "source": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/6b82fc0cbc1dcf5e58ed968b6d8b1882_MIT5_111F14_Lecture26.pdf",
+    "reference": "MIT 5.111 Lecture 26, cell potential, Gibbs energy, and Nernst equation",
+    "reason": "Molar conductivity Lambda=kappa/c; scaled kappa=1/100 and c=1/1000 give 10.",
+    "expr": "(1/100)/(1/1000)",
+    "exact": "10"
+  },
+  {
+    "id": "pchem33_kohlrausch_square_root_law",
+    "source": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/6b82fc0cbc1dcf5e58ed968b6d8b1882_MIT5_111F14_Lecture26.pdf",
+    "reference": "MIT 5.111 Lecture 26, cell potential, Gibbs energy, and Nernst equation",
+    "reason": "Kohlrausch Lambda=Lambda0-K sqrt(c); Lambda0=150,K=50,c=1/100 gives 150-50/10=145 in scaled units.",
+    "expr": "150-50*(1/10)",
+    "exact": "145"
+  },
+  {
+    "id": "pchem33_cation_transport_number",
+    "source": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/6b82fc0cbc1dcf5e58ed968b6d8b1882_MIT5_111F14_Lecture26.pdf",
+    "reference": "MIT 5.111 Lecture 26, cell potential, Gibbs energy, and Nernst equation",
+    "reason": "Cation transport number lambda+/(lambda+ + lambda-); scaled ionic conductivities 40 and 60 give 2/5.",
+    "expr": "40/(40+60)",
+    "exact": "2/5"
+  },
+  {
+    "id": "pchem33_fick_first_law_flux",
+    "source": "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/aa1e1cabaa1d4904209040f98b4436a3_MIT3_091F18_REC26.pdf",
+    "reference": "MIT 3.091 Recitation 26, steady-state diffusion and Fick laws",
+    "reason": "Fick first law J=-D dc/dx; scaled D=3 and gradient dc/dx=-2 give J=6.",
+    "expr": "-3*(-2)",
+    "exact": "6"
+  },
+  {
+    "id": "pchem33_mean_squared_displacement_1d",
+    "source": "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/aa1e1cabaa1d4904209040f98b4436a3_MIT3_091F18_REC26.pdf",
+    "reference": "MIT 3.091 Recitation 26, steady-state diffusion and Fick laws",
+    "reason": "One-dimensional Einstein relation <x^2>=2Dt; scaled D=4 and t=9 give 72.",
+    "expr": "2*4*9",
+    "exact": "72"
+  },
+  {
+    "id": "pchem33_stokes_einstein_scaling",
+    "source": "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/aa1e1cabaa1d4904209040f98b4436a3_MIT3_091F18_REC26.pdf",
+    "reference": "MIT 3.091 Recitation 26, steady-state diffusion and Fick laws",
+    "reason": "Stokes-Einstein D is proportional to T/(eta r); doubling T, doubling eta, and halving r multiplies D by 2/(2*(1/2))=2.",
+    "expr": "2/(2*(1/2))",
+    "exact": "2"
+  },
+  {
+    "id": "pchem33_lindemann_unimolecular_rate_constant",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/cc5acc515e0501d62f524d06ef5cef41_lec_32.pdf",
+    "reference": "MIT 5.60 Lecture 32, steady-state approximation and Lindemann mechanism",
+    "reason": "Lindemann k_uni=k1 k2 [M]/(k_-1[M]+k2); scaled k1=2,k2=3,[M]=2,k_-1=4 gives 12/11.",
+    "expr": "2*3*2/(4*2+3)",
+    "exact": "12/11"
+  },
+  {
+    "id": "pchem33_lindemann_falloff_ratio",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/cc5acc515e0501d62f524d06ef5cef41_lec_32.pdf",
+    "reference": "MIT 5.60 Lecture 32, steady-state approximation and Lindemann mechanism",
+    "reason": "Falloff ratio k_uni/k_inf=k_-1[M]/(k_-1[M]+k2); k_-1=4,[M]=2,k2=3 gives 8/11.",
+    "expr": "4*2/(4*2+3)",
+    "exact": "8/11"
+  },
+  {
+    "id": "pchem33_chain_radical_steady_state",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/cc5acc515e0501d62f524d06ef5cef41_lec_32.pdf",
+    "reference": "MIT 5.60 Lecture 32, steady-state approximation and Lindemann mechanism",
+    "reason": "Radical steady state with initiation Ri and termination kt[R]^2 gives [R]=sqrt(Ri/kt); scaled Ri=36,kt=4 gives 3.",
+    "expr": "sqrt(36/4)",
+    "exact": "3"
+  },
+  {
+    "id": "pchem33_competitive_inhibition_apparent_km",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/cc5acc515e0501d62f524d06ef5cef41_lec_32.pdf",
+    "reference": "MIT 5.60 Lecture 32, steady-state approximation and Lindemann mechanism",
+    "reason": "Competitive inhibition Km,app=Km(1+[I]/Ki); Km=2 and [I]/Ki=3 give 8 in scaled concentration units.",
+    "expr": "2*(1+3)",
+    "exact": "8"
+  },
+  {
+    "id": "pchem33_noncompetitive_inhibition_apparent_vmax",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/cc5acc515e0501d62f524d06ef5cef41_lec_32.pdf",
+    "reference": "MIT 5.60 Lecture 32, steady-state approximation and Lindemann mechanism",
+    "reason": "Pure noncompetitive inhibition Vmax,app=Vmax/(1+[I]/Ki); Vmax=12 and [I]/Ki=3 give 3.",
+    "expr": "12/(1+3)",
+    "exact": "3"
+  },
+  {
+    "id": "pchem33_eyring_enthalpy_from_slope_scaled",
+    "source": "https://ocw.mit.edu/courses/5-62-physical-chemistry-ii-spring-2008/resources/34_562ln08/",
+    "reference": "MIT 5.62 lecture notes, transition state theory and kinetic isotope effect",
+    "reason": "Eyring slope d ln(k/T)/d(1/T)=-Delta H‡/R; slope=-5000 K and scaled R=1/100 energy units gives Delta H‡=50.",
+    "expr": "5000*(1/100)",
+    "exact": "50"
+  },
+  {
+    "id": "pchem33_kinetic_isotope_effect_zpe",
+    "source": "https://ocw.mit.edu/courses/5-62-physical-chemistry-ii-spring-2008/resources/34_562ln08/",
+    "reference": "MIT 5.62 lecture notes, transition state theory and kinetic isotope effect",
+    "reason": "Semiclassical KIE from zero-point difference is exp(Delta Delta ZPE/(RT)); scaled exponent ln 4 gives ratio 4. Approx tolerance 1e-14.",
+    "expr": "numeric(exp(log(4)), digits: 16)",
+    "approx": 4.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem33_collision_theory_steric_factor",
+    "source": "https://ocw.mit.edu/courses/5-62-physical-chemistry-ii-spring-2008/resources/34_562ln08/",
+    "reference": "MIT 5.62 lecture notes, transition state theory and kinetic isotope effect",
+    "reason": "Collision-theory k=p Z exp(-Ea/(RT)); scaled p=1/10,Z=1000,Boltzmann factor=1/100 gives k=1.",
+    "expr": "(1/10)*1000*(1/100)",
+    "exact": "1"
+  },
+  {
+    "id": "pchem33_two_level_partition_function",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 24, statistical mechanics and partition functions",
+    "reason": "Two-level molecular partition function q=1+exp(-beta epsilon); beta epsilon=2 gives 1+e^-2. Approx tolerance 1e-14.",
+    "expr": "numeric(1+exp(-2), digits: 16)",
+    "approx": 1.135335283236613,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem33_two_level_excited_probability",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 24, statistical mechanics and partition functions",
+    "reason": "Excited-state probability exp(-beta epsilon)/q with beta epsilon=2 is e^-2/(1+e^-2). Approx tolerance 1e-14.",
+    "expr": "numeric(exp(-2)/(1+exp(-2)), digits: 16)",
+    "approx": 0.119202922022118,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem33_degenerate_level_partition_function",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 24, statistical mechanics and partition functions",
+    "reason": "Partition function with ground degeneracy 1 and excited degeneracy 3 at beta epsilon=1 is 1+3e^-1. Approx tolerance 1e-14.",
+    "expr": "numeric(1+3*exp(-1), digits: 16)",
+    "approx": 2.103638323514327,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem33_rotational_partition_function_linear",
+    "source": "https://ocw.mit.edu/courses/5-62-physical-chemistry-ii-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.62 lecture notes, canonical and molecular partition functions",
+    "reason": "High-temperature linear-rotor q_rot=T/(sigma theta_rot); T=300 K,sigma=2,theta_rot=3 K gives 50.",
+    "expr": "300/(2*3)",
+    "exact": "50"
+  },
+  {
+    "id": "pchem33_vibrational_partition_function_ground_zero",
+    "source": "https://ocw.mit.edu/courses/5-62-physical-chemistry-ii-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.62 lecture notes, canonical and molecular partition functions",
+    "reason": "Harmonic vibrational q with zero at ground level is 1/(1-exp(-beta h nu)); beta h nu=2 gives 1/(1-e^-2). Approx tolerance 1e-14.",
+    "expr": "numeric(1/(1-exp(-2)), digits: 16)",
+    "approx": 1.156517642749666,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem33_vibrational_mean_occupation",
+    "source": "https://ocw.mit.edu/courses/5-62-physical-chemistry-ii-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.62 lecture notes, canonical and molecular partition functions",
+    "reason": "Mean harmonic occupation 1/(exp(beta h nu)-1); beta h nu=2 gives 1/(e^2-1). Approx tolerance 1e-14.",
+    "expr": "numeric(1/(exp(2)-1), digits: 16)",
+    "approx": 0.156517642749666,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem33_einstein_solid_heat_capacity",
+    "source": "https://ocw.mit.edu/courses/5-62-physical-chemistry-ii-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.62 lecture notes, canonical and molecular partition functions",
+    "reason": "Einstein Cv/(3R)=x^2 e^x/(e^x-1)^2 with x=theta_E/T=1 gives e/(e-1)^2. Approx tolerance 1e-14.",
+    "expr": "numeric(exp(1)/(exp(1)-1)^2, digits: 16)",
+    "approx": 0.920673594207792,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem33_canonical_partition_indistinguishable",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 24, statistical mechanics and partition functions",
+    "reason": "Indistinguishable-particle canonical Q=q^N/N!; q=6,N=3 gives 216/6=36.",
+    "expr": "6^3/6",
+    "exact": "36"
+  },
+  {
+    "id": "pchem33_equipartition_cv_nonlinear_molecule",
+    "source": "https://ocw.mit.edu/courses/5-62-physical-chemistry-ii-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.62 lecture notes, canonical and molecular partition functions",
+    "reason": "Classical translation plus rotation for a nonlinear molecule gives Cv/R=3/2+3/2=3, excluding vibration.",
+    "expr": "3/2+3/2",
+    "exact": "3"
+  },
+  {
+    "id": "pchem33_maxwell_most_probable_to_rms_ratio",
+    "source": "https://ocw.mit.edu/courses/5-62-physical-chemistry-ii-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.62 lecture notes, canonical and molecular partition functions",
+    "reason": "Maxwell most-probable speed sqrt(2kT/m) divided by rms speed sqrt(3kT/m) is sqrt(2/3). Approx tolerance 1e-14.",
+    "expr": "numeric(sqrt(2/3), digits: 16)",
+    "approx": 0.816496580927726,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem33_boltzmann_population_ratio_degeneracy",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 24, statistical mechanics and partition functions",
+    "reason": "Population ratio (g2/g1)exp(-beta Delta epsilon); g2/g1=3 and beta Delta epsilon=ln 3 gives 1. Approx tolerance 1e-14.",
+    "expr": "numeric(3*exp(-log(3)), digits: 16)",
+    "approx": 1.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem33_configurational_microstate_count",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/pages/lecture-notes/",
+    "reference": "MIT 5.60 Lecture 24, statistical mechanics and partition functions",
+    "reason": "Microstates for distributing 4 distinguishable molecules as 2 and 2 between two states: 4!/(2!2!)=6.",
+    "expr": "24/(2*2)",
+    "exact": "6"
+  },
+  {
+    "id": "pchem33_rotational_transition_j0_to_j1",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/4351d41edcd6249c76e9ab23f576b930_MIT5_61F17_lec27.pdf",
+    "reference": "MIT 5.61 Lecture 27, centrifugal distortion and vibration-rotation interaction",
+    "reason": "Rigid-rotor transition wavenumber 2B(J+1); J=0,B=5 cm^-1 gives 10 cm^-1.",
+    "expr": "2*5*(0+1)",
+    "exact": "10"
+  },
+  {
+    "id": "pchem33_rotational_transition_j2_to_j3",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/4351d41edcd6249c76e9ab23f576b930_MIT5_61F17_lec27.pdf",
+    "reference": "MIT 5.61 Lecture 27, centrifugal distortion and vibration-rotation interaction",
+    "reason": "Rigid-rotor transition wavenumber 2B(J+1); J=2,B=5 cm^-1 gives 30 cm^-1.",
+    "expr": "2*5*(2+1)",
+    "exact": "30"
+  },
+  {
+    "id": "pchem33_centrifugal_distortion_level_j2",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/4351d41edcd6249c76e9ab23f576b930_MIT5_61F17_lec27.pdf",
+    "reference": "MIT 5.61 Lecture 27, centrifugal distortion and vibration-rotation interaction",
+    "reason": "Rotational term B J(J+1)-D[J(J+1)]^2; J=2,B=10,D=1/10 cm^-1 gives 60-36/10=282/5 cm^-1.",
+    "expr": "10*2*3-(1/10)*(2*3)^2",
+    "exact": "282/5"
+  },
+  {
+    "id": "pchem33_vibration_rotation_constant_b1",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/4351d41edcd6249c76e9ab23f576b930_MIT5_61F17_lec27.pdf",
+    "reference": "MIT 5.61 Lecture 27, centrifugal distortion and vibration-rotation interaction",
+    "reason": "B_v=B_e-alpha_e(v+1/2); B_e=10,alpha_e=1/5,v=1 gives 10-3/10=97/10 cm^-1.",
+    "expr": "10-(1/5)*(1+1/2)",
+    "exact": "97/10"
+  },
+  {
+    "id": "pchem33_anharmonic_fundamental_wavenumber",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/f5c4710b0d4a2fc0df0fb9149f0640bb_MIT5_61F17_lec19_supp.pdf",
+    "reference": "MIT 5.61 Lecture 19 supplement, anharmonic vibrational energy levels",
+    "reason": "Anharmonic fundamental G(1)-G(0)=omega_e-2 omega_e x_e; values 1000 and 20 cm^-1 give 960 cm^-1.",
+    "expr": "1000-2*20",
+    "exact": "960"
+  },
+  {
+    "id": "pchem33_anharmonic_first_overtone_wavenumber",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/f5c4710b0d4a2fc0df0fb9149f0640bb_MIT5_61F17_lec19_supp.pdf",
+    "reference": "MIT 5.61 Lecture 19 supplement, anharmonic vibrational energy levels",
+    "reason": "First overtone G(2)-G(0)=2 omega_e-6 omega_e x_e; values 1000 and 20 cm^-1 give 1880 cm^-1.",
+    "expr": "2*1000-6*20",
+    "exact": "1880"
+  },
+  {
+    "id": "pchem33_anharmonic_hot_band_wavenumber",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/f5c4710b0d4a2fc0df0fb9149f0640bb_MIT5_61F17_lec19_supp.pdf",
+    "reference": "MIT 5.61 Lecture 19 supplement, anharmonic vibrational energy levels",
+    "reason": "Hot band G(2)-G(1)=omega_e-4 omega_e x_e; values 1000 and 20 cm^-1 give 920 cm^-1.",
+    "expr": "1000-4*20",
+    "exact": "920"
+  },
+  {
+    "id": "pchem33_morse_dissociation_from_anharmonicity",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/f5c4710b0d4a2fc0df0fb9149f0640bb_MIT5_61F17_lec19_supp.pdf",
+    "reference": "MIT 5.61 Lecture 19 supplement, anharmonic vibrational energy levels",
+    "reason": "Morse relation D_e=omega_e^2/(4 omega_e x_e); omega_e=1000,omega_e x_e=20 cm^-1 gives 12500 cm^-1.",
+    "expr": "1000^2/(4*20)",
+    "exact": "12500"
+  },
+  {
+    "id": "pchem33_morse_max_vibrational_quantum",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/f5c4710b0d4a2fc0df0fb9149f0640bb_MIT5_61F17_lec19_supp.pdf",
+    "reference": "MIT 5.61 Lecture 19 supplement, anharmonic vibrational energy levels",
+    "reason": "Morse last bound level estimate v_max=omega_e/(2 omega_e x_e)-1/2; values 1000 and 20 give 49/2.",
+    "expr": "1000/(2*20)-1/2",
+    "exact": "49/2"
+  },
+  {
+    "id": "pchem33_normal_modes_nonlinear_five_atom",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2007/resources/lecture35/",
+    "reference": "MIT 5.61 Lecture 35, vibrational spectroscopy and polyatomic molecules",
+    "reason": "Nonlinear molecule vibrational modes 3N-6; N=5 gives 9.",
+    "expr": "3*5-6",
+    "exact": "9"
+  },
+  {
+    "id": "pchem33_normal_modes_linear_four_atom",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2007/resources/lecture35/",
+    "reference": "MIT 5.61 Lecture 35, vibrational spectroscopy and polyatomic molecules",
+    "reason": "Linear molecule vibrational modes 3N-5; N=4 gives 7.",
+    "expr": "3*4-5",
+    "exact": "7"
+  },
+  {
+    "id": "pchem33_beer_lambert_absorbance",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2007/resources/lecture35/",
+    "reference": "MIT 5.61 Lecture 35, vibrational spectroscopy and polyatomic molecules",
+    "reason": "Beer-Lambert A=epsilon c l; scaled epsilon=1000,c=1/1000,l=1 gives A=1.",
+    "expr": "1000*(1/1000)*1",
+    "exact": "1"
+  }
+]

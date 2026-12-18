@@ -1,0 +1,74 @@
+[
+  {
+    "id": "comm2_dedekind_factor_six_multiplicity",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides22.pdf",
+    "reference": "MIT 18.705 Lecture 22, unique factorization of ideals",
+    "reason": "(2)=p^2 and (3)=q*qbar in Z[sqrt(-5)], so (6) has 2+1+1 prime factors counted with multiplicity.",
+    "expr": "2+1+1",
+    "exact": "4"
+  },
+  {
+    "id": "comm2_dedekind_ideal_norm_mixed_powers",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides22.pdf",
+    "reference": "MIT 18.705 Lecture 22, ideal group valuations",
+    "reason": "Ideal norm is multiplicative and N(p)=2, N(q)=3, so N(p^3 q^2)=2^3*3^2=72.",
+    "expr": "2^3*3^2",
+    "exact": "72"
+  },
+  {
+    "id": "comm2_dedekind_colon_exponent_sum",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides22.pdf",
+    "reference": "MIT 18.705 Lecture 22, to contain is to divide",
+    "reason": "For I=p^3 q and J=p q^4, the colon (I:J) has exponents 3-1=2 and 1-4=-3, summing to -1.",
+    "expr": "2-3",
+    "exact": "-1"
+  },
+  {
+    "id": "comm2_integral_element_norm_golden",
+    "source": "https://math.mit.edu/~miguel73/comm_algebra_fall24/Summary_of_lectures.pdf",
+    "reference": "MIT 18.705 Fall 2024 summary, Lecture 10 (integral elements)",
+    "reason": "(1+sqrt(5))/2 satisfies x^2-x-1=0, so its norm is the constant term with sign, (1-5)/4=-1.",
+    "expr": "(1-5)/4",
+    "exact": "-1"
+  },
+  {
+    "id": "comm2_regular_parameters_quotient_dim",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides15.pdf",
+    "reference": "MIT 18.705 Lecture 15, regular local rings corollary",
+    "reason": "Cutting a regular local ring of dimension 6 by 3 regular parameters gives a regular local ring of dimension 3.",
+    "expr": "6-3",
+    "exact": "3"
+  },
+  {
+    "id": "comm2_serre_s2_depth_bound",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides20.pdf",
+    "reference": "MIT 18.705 Lecture 20, Serre conditions",
+    "reason": "Condition (S2) requires depth at a prime of height 2 to be at least min(2,2)=2.",
+    "expr": "if 2<2 then 2 else 2",
+    "exact": "2"
+  },
+  {
+    "id": "comm2_depth_direct_sum_with_residue",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides20.pdf",
+    "reference": "MIT 18.705 Lecture 20, depth zero and depth one",
+    "reason": "Depth of a direct sum is the minimum of the depths; R has depth 2 and k has depth 0, so R plus k has depth 0.",
+    "expr": "if 0<2 then 0 else 2",
+    "exact": "0"
+  },
+  {
+    "id": "comm2_completion_units_mod_49",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides17.pdf",
+    "reference": "MIT 18.705 Lecture 17, p-adic integers",
+    "reason": "Units modulo 49 are the residues coprime to 7: 49-7=42.",
+    "expr": "49-7",
+    "exact": "42"
+  },
+  {
+    "id": "comm2_hensel_lift_sqrt2_mod49",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides17.pdf",
+    "reference": "MIT 18.705 Lecture 17, completions",
+    "reason": "Of the lifts 3+7k, k=0 through 6, only k=1 gives a square congruent to 2 modulo 49.",
+    "expr": "sum(k in 0..6, if ((3+7*k)^2-2)/49 = floor(((3+7*k)^2-2)/49) then 3+7*k else 0)",
+    "exact": "10"
+  }
+]

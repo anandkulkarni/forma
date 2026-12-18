@@ -1,0 +1,469 @@
+[
+  {
+    "id": "grob_lqr_scalar_integrator_riccati",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 8, Linear Quadratic Regulators",
+    "reason": "Scalar CARE -P^2+4=0 for integrator with Q=4,R=1 gives stabilizing P=2.",
+    "expr": "simplify(sqrt(4))",
+    "exact": "2"
+  },
+  {
+    "id": "grob_lqr_scalar_integrator_closed_loop",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 8, Linear Quadratic Regulators",
+    "reason": "Closed-loop pole A-BK=0-2=-2.",
+    "expr": "0-1*2",
+    "exact": "-2"
+  },
+  {
+    "id": "grob_lqr_scalar_unstable_riccati",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 8, Linear Quadratic Regulators",
+    "reason": "CARE -P^2+2P+3=0 (a=1,Q=3,R=1) stabilizing root is (2+4)/2=3.",
+    "expr": "simplify((2+sqrt(4+12))/2)",
+    "exact": "3"
+  },
+  {
+    "id": "grob_lqr_scalar_unstable_closed_loop",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 8, Linear Quadratic Regulators",
+    "reason": "Closed-loop pole 1-BK=1-3=-2.",
+    "expr": "1-3",
+    "exact": "-2"
+  },
+  {
+    "id": "grob_lqr_scalar_damped_riccati",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 8, Linear Quadratic Regulators",
+    "reason": "CARE -P^2-2P+5=0 (a=-1,B=2,Q=5,R=4, so B^2/R=1) gives P=sqrt(6)-1. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(6)-1, digits: 16)",
+    "approx": 1.449489742783178,
+    "atol": 1e-14
+  },
+  {
+    "id": "grob_lqr_scalar_damped_gain",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 8, Linear Quadratic Regulators",
+    "reason": "K=B P/R=2P/4=P/2 with P=sqrt(6)-1. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((sqrt(6)-1)/2, digits: 16)",
+    "approx": 0.724744871391589,
+    "atol": 1e-14
+  },
+  {
+    "id": "grob_lqr_double_integrator_position_gain",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 8, Linear Quadratic Regulators",
+    "reason": "Double integrator Q=diag(1,0),R=1: K1=p12=sqrt(q1 R)=1.",
+    "expr": "simplify(sqrt(1*1))",
+    "exact": "1"
+  },
+  {
+    "id": "grob_lqr_double_integrator_heavy_position_gain",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 8, Linear Quadratic Regulators",
+    "reason": "With q1=16,R=1, position gain K1=sqrt(q1 R)=4.",
+    "expr": "simplify(sqrt(16))",
+    "exact": "4"
+  },
+  {
+    "id": "grob_lqr_double_integrator_velocity_weighted_gain",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 8, Linear Quadratic Regulators",
+    "reason": "Q=diag(1,3): p12=1, p22=sqrt(2 p12+q2)=sqrt(5). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(5), digits: 16)",
+    "approx": 2.23606797749979,
+    "atol": 1e-14
+  },
+  {
+    "id": "grob_lqr_discrete_scalar_gain",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 8, Linear Quadratic Regulators",
+    "reason": "Discrete gain K=P/(R+P) with R=1 and golden-ratio P. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(((1+sqrt(5))/2)/(1+(1+sqrt(5))/2), digits: 16)",
+    "approx": 0.618033988749895,
+    "atol": 1e-14
+  },
+  {
+    "id": "grob_lqr_discrete_scalar_closed_loop",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 8, Linear Quadratic Regulators",
+    "reason": "Closed-loop discrete pole 1-K lies inside unit circle. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1-((1+sqrt(5))/2)/(1+(1+sqrt(5))/2), digits: 16)",
+    "approx": 0.381966011250105,
+    "atol": 1e-14
+  },
+  {
+    "id": "grob_lqr_finite_horizon_riccati_step",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 8, Linear Quadratic Regulators",
+    "reason": "Riccati step P=Q+P-P^2/(R+P)=1+1-1/2=3/2.",
+    "expr": "1+1-1/(1+1)",
+    "exact": "3/2"
+  },
+  {
+    "id": "grob_lqr_finite_horizon_second_riccati",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 8, Linear Quadratic Regulators",
+    "reason": "Second Riccati step: 5/2-(9/4)/(5/2)=8/5.",
+    "expr": "1+3/2-(3/2)^2/(1+3/2)",
+    "exact": "8/5"
+  },
+  {
+    "id": "grob_lqr_return_difference_dc",
+    "source": "https://underactuated.mit.edu/",
+    "reference": "MIT Underactuated Robotics Ch. 8, Linear Quadratic Regulators",
+    "reason": "Return difference 1+K/(s) magnitude factor at s=2 with K=2 is 2, consistent with LQR return-difference inequality >=1. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1+2/2, digits: 16)",
+    "approx": 2.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "grob_lqg_separation_pole_sum",
+    "source": "https://ocw.mit.edu/courses/16-323-principles-of-optimal-control-spring-2008/bddede775e7aded443ceb0db7bee8e6f_assn6.pdf",
+    "reference": "MIT 16.323 Principles of Optimal Control, LQR/LQE Riccati design",
+    "reason": "LQG separation: regulator pole -2 and estimator pole -3 give combined pole sum -5.",
+    "expr": "(-2)+(-3)",
+    "exact": "-5"
+  },
+  {
+    "id": "grob_kalman_predict_covariance_process_noise",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "Prediction P- = A^2 P+Q with A=1/2,P=4,Q=1/4 gives 1+1/4=5/4.",
+    "expr": "4*(1/2)^2+1/4",
+    "exact": "5/4"
+  },
+  {
+    "id": "grob_kalman_gain_from_predicted_covariance",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "Gain K=P-/(P-+R) with P-=5/4,R=3/4 is 5/8.",
+    "expr": "(5/4)/((5/4)+3/4)",
+    "exact": "5/8"
+  },
+  {
+    "id": "grob_kalman_posterior_from_gain",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "Posterior P=(1-K)P-=(3/8)(5/4)=15/32.",
+    "expr": "(1-5/8)*(5/4)",
+    "exact": "15/32"
+  },
+  {
+    "id": "grob_kalman_update_estimate_fraction",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "Update x=2+K(y-x-)=2+(5/8)*4=9/2.",
+    "expr": "2+(5/8)*(6-2)",
+    "exact": "9/2"
+  },
+  {
+    "id": "grob_kalman_innovation_variance_sum",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "Innovation covariance S=P-+R=5/4+3/4=2.",
+    "expr": "5/4+3/4",
+    "exact": "2"
+  },
+  {
+    "id": "grob_kalman_information_posterior",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "Information form: posterior precision 1/4+1=5/4, so variance 4/5.",
+    "expr": "1/(1/4+1/1)",
+    "exact": "4/5"
+  },
+  {
+    "id": "grob_kalman_information_mean",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "Information mean P*(prior mean/Pprior + y/R)=(4/5)(0+5)=4.",
+    "expr": "(4/5)*(0/4+5/1)",
+    "exact": "4"
+  },
+  {
+    "id": "grob_kalman_vector_gain_position",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "H=[1,1],P=diag(4,1),R=1: S=6 and K1=4/6=2/3.",
+    "expr": "4/(4+1+1)",
+    "exact": "2/3"
+  },
+  {
+    "id": "grob_kalman_vector_gain_velocity",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "Same vector update gives K2=1/6.",
+    "expr": "1/(4+1+1)",
+    "exact": "1/6"
+  },
+  {
+    "id": "grob_kalman_vector_posterior_11",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "Posterior P11=4-(PH^T)_1^2/S=4-16/6=4/3.",
+    "expr": "4-(4^2)/6",
+    "exact": "4/3"
+  },
+  {
+    "id": "grob_kalman_vector_posterior_12",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "Posterior cross term P12=-(4*1)/6=-2/3.",
+    "expr": "0-(4*1)/6",
+    "exact": "-2/3"
+  },
+  {
+    "id": "grob_kalman_vector_posterior_22",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "Posterior P22=1-1/6=5/6.",
+    "expr": "1-(1^2)/6",
+    "exact": "5/6"
+  },
+  {
+    "id": "grob_kalman_joseph_form_scalar",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "Joseph form (1-K)^2 P-+K^2 R equals 15/32, matching simple update.",
+    "expr": "(1-5/8)^2*(5/4)+(5/8)^2*(3/4)",
+    "exact": "15/32"
+  },
+  {
+    "id": "grob_kalman_steady_state_gain_golden",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "Steady gain K=P-/(P-+1) at golden-ratio predicted covariance. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(((1+sqrt(5))/2)/(((1+sqrt(5))/2)+1), digits: 16)",
+    "approx": 0.618033988749895,
+    "atol": 1e-14
+  },
+  {
+    "id": "grob_kalman_continuous_are_covariance",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/825d8851ab6950cebfab991c3e435f90_lecture_7.pdf",
+    "reference": "MIT 2.160 Lecture 7, continuous Kalman filter eqs. (62)-(64) and ARE eq. (67)",
+    "reason": "Continuous ARE 0=-4P-P^2+2 (F=-2,Q=2,R=1) gives P=sqrt(6)-2. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(6)-2, digits: 16)",
+    "approx": 0.449489742783178,
+    "atol": 1e-14
+  },
+  {
+    "id": "grob_kalman_continuous_estimator_pole",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/825d8851ab6950cebfab991c3e435f90_lecture_7.pdf",
+    "reference": "MIT 2.160 Lecture 7, continuous Kalman filter eqs. (62)-(64) and ARE eq. (67)",
+    "reason": "Estimator pole F-KH=-2-(sqrt6-2)=-sqrt6. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-2-(sqrt(6)-2), digits: 16)",
+    "approx": -2.449489742783178,
+    "atol": 1e-14
+  },
+  {
+    "id": "grob_ekf_bearing_jacobian_x",
+    "source": "https://live.ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5d7c37b93786ddb91cd913d1ab994848_lecture_8.pdf",
+    "reference": "MIT 2.160 Lecture 8, Extended Kalman Filter linearization eqs. (94)-(97)",
+    "reason": "Bearing Jacobian x-component -y/(x^2+y^2)=-4/25 at (3,4).",
+    "expr": "-4/25",
+    "exact": "-4/25"
+  },
+  {
+    "id": "grob_ekf_bearing_jacobian_y",
+    "source": "https://live.ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5d7c37b93786ddb91cd913d1ab994848_lecture_8.pdf",
+    "reference": "MIT 2.160 Lecture 8, Extended Kalman Filter linearization eqs. (94)-(97)",
+    "reason": "Bearing Jacobian y-component x/(x^2+y^2)=3/25.",
+    "expr": "3/25",
+    "exact": "3/25"
+  },
+  {
+    "id": "grob_ukf_sigma_weight_side",
+    "source": "https://live.ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5d7c37b93786ddb91cd913d1ab994848_lecture_8.pdf",
+    "reference": "MIT 2.160 Lecture 8, Extended Kalman Filter linearization eqs. (94)-(97)",
+    "reason": "UKF side sigma weights 1/(2(n+lambda)) with n=2,lambda=0 equal 1/4.",
+    "expr": "1/(2*(2+0))",
+    "exact": "1/4"
+  },
+  {
+    "id": "grob_ukf_central_covariance_weight",
+    "source": "https://live.ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5d7c37b93786ddb91cd913d1ab994848_lecture_8.pdf",
+    "reference": "MIT 2.160 Lecture 8, Extended Kalman Filter linearization eqs. (94)-(97)",
+    "reason": "Central covariance weight W0c=lambda/(n+lambda)+(1-alpha^2+beta)=0+2 for alpha=1,beta=2.",
+    "expr": "0+(1-1+2)",
+    "exact": "2"
+  },
+  {
+    "id": "grob_rts_smoother_gain",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38) and covariance update eq. (40)",
+    "reason": "RTS gain G=P_filt A^T/P_pred with P_filt=3/4,A=1,P_pred=3/2 equals 1/2.",
+    "expr": "(3/4)/(3/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "grob_traj_min_energy_cost_unit",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Minimum-energy double integrator rest-to-rest distance1 time1 cost integral u^2 dt=12.",
+    "expr": "12*1^2/1^3",
+    "exact": "12"
+  },
+  {
+    "id": "grob_traj_min_energy_initial_control",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Optimal control u(t)=6-12t starts at 6.",
+    "expr": "6*1/1^2",
+    "exact": "6"
+  },
+  {
+    "id": "grob_traj_min_energy_final_control",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Optimal control ends at -6 for unit rest-to-rest move.",
+    "expr": "6-12*1",
+    "exact": "-6"
+  },
+  {
+    "id": "grob_traj_min_energy_cost_scaled",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Cost scaling 12D^2/T^3 with D=2,T=2 gives 6.",
+    "expr": "12*2^2/2^3",
+    "exact": "6"
+  },
+  {
+    "id": "grob_traj_min_energy_peak_velocity",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Cubic position profile peak velocity 3D/(2T)=3/2.",
+    "expr": "3*1/(2*1)",
+    "exact": "3/2"
+  },
+  {
+    "id": "grob_traj_min_jerk_peak_velocity",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Quintic min-jerk profile peak velocity is 15D/(8T)=15/8.",
+    "expr": "15/8",
+    "exact": "15/8"
+  },
+  {
+    "id": "grob_traj_min_jerk_peak_acceleration",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Quintic peak acceleration magnitude 10/(sqrt3) D/T^2. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(10/sqrt(3), digits: 16)",
+    "approx": 5.773502691896258,
+    "atol": 1e-14
+  },
+  {
+    "id": "grob_traj_min_jerk_initial_jerk",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "At zero only the cubic term contributes to the third derivative, giving 10 times 3! = 60.",
+    "expr": "subst(diff(10*t^3-15*t^4+6*t^5,t,3),t=0)",
+    "exact": "60",
+    "setup": "symbol t: Real"
+  },
+  {
+    "id": "grob_traj_quintic_midpoint_position",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Quintic profile at midpoint equals 1/2 by symmetry.",
+    "expr": "10*(1/2)^3-15*(1/2)^4+6*(1/2)^5",
+    "exact": "1/2"
+  },
+  {
+    "id": "grob_traj_trapezoidal_cruise_time",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Accel+decel cover4, remaining6 at speed2 takes3.",
+    "expr": "(10-2*(1/2)*1*2^2)/2",
+    "exact": "3"
+  },
+  {
+    "id": "grob_traj_trapezoidal_total_time",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Total trapezoidal time 2+3+2=7.",
+    "expr": "2+3+2",
+    "exact": "7"
+  },
+  {
+    "id": "grob_traj_triangular_peak_velocity",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Triangular profile peak velocity sqrt(D a)=2.",
+    "expr": "simplify(sqrt(4*1))",
+    "exact": "2"
+  },
+  {
+    "id": "grob_traj_triangular_total_time",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Triangular total time 2*vpeak/a=4.",
+    "expr": "2*2/1",
+    "exact": "4"
+  },
+  {
+    "id": "grob_traj_hermite_simpson_midpoint_state",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Hermite-Simpson midpoint state (x0+x1)/2+h(f0-f1)/8=3/4.",
+    "expr": "(0+1)/2+1*(2-0)/8",
+    "exact": "3/4"
+  },
+  {
+    "id": "grob_traj_collocation_defect_zero",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Trapezoidal defect x1-x0-h(f0+f1)/2=1-1=0.",
+    "expr": "1-0-(1/2)*(2+0)",
+    "exact": "0"
+  },
+  {
+    "id": "grob_traj_collocation_defect_nonzero",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Trapezoidal defect for x1=2 is 1, infeasible.",
+    "expr": "2-0-(1/2)*(2+0)",
+    "exact": "1"
+  },
+  {
+    "id": "grob_traj_ilqr_feedforward_term",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "iLQR feedforward k=-Quu^-1 Qu=-4 for Qu=4,Quu=1.",
+    "expr": "-4/1",
+    "exact": "-4"
+  },
+  {
+    "id": "grob_traj_ilqr_value_hessian_update",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Value Hessian update Vxx=Qxx-Qux^2/Quu=2-1/2=3/2.",
+    "expr": "2-(1^2)/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "grob_traj_mpc_one_step_control",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "One-step MPC min (2+u)^2+u^2 gives u=-1.",
+    "expr": "-2/2",
+    "exact": "-1"
+  },
+  {
+    "id": "grob_traj_mpc_one_step_cost",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "Optimal one-step MPC cost is1+1=2.",
+    "expr": "(2-1)^2+(-1)^2",
+    "exact": "2"
+  },
+  {
+    "id": "grob_traj_zmp_position",
+    "source": "https://underactuated.mit.edu/trajopt.html",
+    "reference": "MIT Underactuated Robotics Ch. 10, Trajectory Optimization",
+    "reason": "ZMP x - h xddot/g =1-2/10=4/5.",
+    "expr": "1-1*2/10",
+    "exact": "4/5"
+  }
+]

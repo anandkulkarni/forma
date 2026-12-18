@@ -1,0 +1,258 @@
+[
+  {
+    "id": "glogic2_structures_binary_unary_constants",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lectures 8-11, structures",
+    "reason": "Two constants, one unary predicate and one binary relation on 9 elements: 9^2 * 2^9 * 2^81 structures.",
+    "expr": "9^2*2^9*2^(9*9)",
+    "exact": "100273143182115802266829062144"
+  },
+  {
+    "id": "glogic2_structures_ternary_function",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lectures 8-11, structures",
+    "reason": "A ternary function on 4 elements has 64 inputs, each with 4 possible values.",
+    "expr": "4^(4*4*4)",
+    "exact": "340282366920938463463374607431768211456"
+  },
+  {
+    "id": "glogic2_partial_isomorphisms_size_three",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lecture 11, isomorphism",
+    "reason": "An injective partial map of size 3 between 8-element sets is determined by ordered domain and image triples: P(8,3)^2.",
+    "expr": "(8*7*6)^2",
+    "exact": "112896"
+  },
+  {
+    "id": "glogic2_embeddings_four_into_ten",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lecture 11, embeddings",
+    "reason": "Embeddings of a 4-element pure set into a 10-element set are injective maps: 10*9*8*7.",
+    "expr": "10*9*8*7",
+    "exact": "5040"
+  },
+  {
+    "id": "glogic2_automorphisms_disjoint_cycles",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lecture 11, automorphisms",
+    "reason": "Centralizer size for cycle type 2,2,3 in S7: (2^2 * 2!) * (3^1 * 1!) = 24, computed as 2*3*2*2.",
+    "expr": "2*3*2*2",
+    "exact": "24"
+  },
+  {
+    "id": "glogic2_random_graph_extensions",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lectures 15-17, model existence",
+    "reason": "Extension axioms for disjoint finite sets of sizes 4 and 6 require choosing adjacency to all 10 vertices: 2^10 patterns.",
+    "expr": "2^(4+6)",
+    "exact": "1024"
+  },
+  {
+    "id": "glogic2_ultraproduct_representatives",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lectures 6-7, compactness/ultraproducts",
+    "reason": "Functions from a 6-element index set to a 3-element structure: 3^6 representatives before quotienting by an ultrafilter.",
+    "expr": "3^6",
+    "exact": "729"
+  },
+  {
+    "id": "glogic2_ultrafilter_cofinite_gap",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lectures 6-7, ultrafilters",
+    "reason": "Subsets of an 8-set that are neither singletons nor empty: 2^8-9.",
+    "expr": "2^8-8-1",
+    "exact": "247"
+  },
+  {
+    "id": "glogic2_henkin_constants_stages",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lectures 15-17, Henkin construction",
+    "reason": "Doubling witnesses over six Henkin stages adds 2+4+...+64 constants.",
+    "expr": "sum(i in 1..6, 2^i)",
+    "exact": "126"
+  },
+  {
+    "id": "glogic2_formula_subformulas",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lectures 1-3, formulas",
+    "reason": "A full binary formula tree of depth 3 has 15 subformulas.",
+    "expr": "2^4-1",
+    "exact": "15"
+  },
+  {
+    "id": "glogic2_quantifier_rank_nesting",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lectures 8-10, quantifier rank",
+    "reason": "Nested quantifier blocks of sizes 3, 4, 5 have total quantifier rank contribution 12.",
+    "expr": "3+4+5",
+    "exact": "12"
+  },
+  {
+    "id": "glogic2_qe_cells_line",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lectures 8-11, quantifier elimination",
+    "reason": "Seven points on a line cut it into 8 intervals plus 7 points: 15 cells in a cylindrical decomposition.",
+    "expr": "2*7+1",
+    "exact": "15"
+  },
+  {
+    "id": "glogic2_prime_model_generators",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lectures 15-17, prime models",
+    "reason": "Ordered triples of distinct generators from five elements: 60.",
+    "expr": "5*4*3",
+    "exact": "60"
+  },
+  {
+    "id": "glogic2_lovasz_local_lemma_bound",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lectures 6-7, compactness applications",
+    "reason": "With dependency degree d=12, the symmetric Lovasz Local Lemma denominator is d+1=13.",
+    "expr": "4*3+1",
+    "exact": "13"
+  },
+  {
+    "id": "glogic2_functions_six_to_five",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 set theory, cardinal arithmetic",
+    "reason": "Functions from 6 to 5 elements: 5^6.",
+    "expr": "5^6",
+    "exact": "15625"
+  },
+  {
+    "id": "glogic2_injections_nine_to_four",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 set theory, cardinal arithmetic",
+    "reason": "Injections from 4 labeled points into 9: 9*8*7*6.",
+    "expr": "9*8*7*6",
+    "exact": "3024"
+  },
+  {
+    "id": "glogic2_surjections_seven_to_three",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 set theory, cardinal arithmetic",
+    "reason": "Inclusion-exclusion for surjections 7 to 3.",
+    "expr": "3^7-3*2^7+3",
+    "exact": "1806"
+  },
+  {
+    "id": "glogic2_cantor_pairing_seven_two",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 set theory, pairing",
+    "reason": "Cantor pairing pi(7,2)=(9*10)/2+2=47.",
+    "expr": "(7+2)*(7+2+1)/2+2",
+    "exact": "47"
+  },
+  {
+    "id": "glogic2_cumulative_hierarchy_v3",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 set theory, cumulative hierarchy",
+    "reason": "|V3| with V0 empty: |V1|=1, |V2|=2, |V3|=4.",
+    "expr": "2^(2^1)",
+    "exact": "4"
+  },
+  {
+    "id": "glogic2_transitive_closure_chain",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 set theory, transitive sets",
+    "reason": "Membership pairs in the von Neumann ordinal 9 form a chain count 1+...+8=36.",
+    "expr": "sum(i in 1..8, i)",
+    "exact": "36"
+  },
+  {
+    "id": "glogic2_cohen_conditions_two_reals",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 set theory, forcing",
+    "reason": "Finite partial binary functions on 2x4 coordinates with undefined allowed: 3^8 conditions.",
+    "expr": "3^(2*4)",
+    "exact": "6561"
+  },
+  {
+    "id": "glogic2_inaccessible_reflection_stages",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 set theory, reflection",
+    "reason": "Three reflection steps with three formulas each give 27 formula-stage pairs.",
+    "expr": "3*3*3",
+    "exact": "27"
+  },
+  {
+    "id": "glogic2_beth_numbers_finite",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 set theory, beth numbers",
+    "reason": "Finite beth iteration from 1: beth steps give 2, 4, 16.",
+    "expr": "2^(2^(2^0))",
+    "exact": "4"
+  },
+  {
+    "id": "glogic2_godel_number_sequence_314",
+    "source": "https://ocw.mit.edu/courses/6-844-computability-theory-of-and-with-scheme-spring-2003/",
+    "reference": "MIT 6.844 graduate computability, coding",
+    "reason": "Prime-power coding of sequence (3,1,4): 2^3*3*5^4.",
+    "expr": "2^3*3^1*5^4",
+    "exact": "15000"
+  },
+  {
+    "id": "glogic2_ackermann_two_five",
+    "source": "https://ocw.mit.edu/courses/6-844-computability-theory-of-and-with-scheme-spring-2003/",
+    "reference": "MIT 6.844 graduate computability, Ackermann",
+    "reason": "A(2,n)=2n+3, so A(2,5)=13.",
+    "expr": "2*5+3",
+    "exact": "13"
+  },
+  {
+    "id": "glogic2_ackermann_three_four",
+    "source": "https://ocw.mit.edu/courses/6-844-computability-theory-of-and-with-scheme-spring-2003/",
+    "reference": "MIT 6.844 graduate computability, Ackermann",
+    "reason": "A(3,n)=2^(n+3)-3, so A(3,4)=125.",
+    "expr": "2^(4+3)-3",
+    "exact": "125"
+  },
+  {
+    "id": "glogic2_turing_configurations_bounded2",
+    "source": "https://ocw.mit.edu/courses/6-844-computability-theory-of-and-with-scheme-spring-2003/",
+    "reference": "MIT 6.844 graduate computability, Turing machines",
+    "reason": "6 states, 7 head positions, tape alphabet 4 over 6 cells: 6*7*4^6 configurations.",
+    "expr": "6*7*4^6",
+    "exact": "172032"
+  },
+  {
+    "id": "glogic2_sat_assignments_eleven",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lectures 1-3, satisfiability",
+    "reason": "Eleven Boolean variables have 2048 assignments.",
+    "expr": "2^11",
+    "exact": "2048"
+  },
+  {
+    "id": "glogic2_horn_clauses_count",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 Lectures 1-3, Horn formulas",
+    "reason": "Horn clause head choices over five atoms plus the goal clause: 6 possibilities for the head.",
+    "expr": "sum(i in 0..5, 1)",
+    "exact": "6"
+  },
+  {
+    "id": "glogic2_modal_frames_reflexive",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 modal logic, frames",
+    "reason": "Reflexive frames on 5 worlds: off-diagonal pairs 20 are free, giving 2^20 frames.",
+    "expr": "2^(5*4)",
+    "exact": "1048576"
+  },
+  {
+    "id": "glogic2_modal_frames_symmetric",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 modal logic, frames",
+    "reason": "Symmetric frames on 5 worlds are determined by 10 unordered pairs: 2^10.",
+    "expr": "2^(5*4/2)",
+    "exact": "1024"
+  },
+  {
+    "id": "glogic2_provability_gl_iterations",
+    "source": "https://pi.math.cornell.edu/~kessler/Logic/groupnotes.html",
+    "reference": "MIT 18.510 provability logic",
+    "reason": "Iterated provability boxes of depths 1..4 total 10 box symbols.",
+    "expr": "sum(i in 1..4, i)",
+    "exact": "10"
+  }
+]

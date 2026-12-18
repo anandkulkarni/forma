@@ -1,0 +1,579 @@
+[
+  {
+    "id": "stat29_desc_median",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "For ordered data 2,3,5,7,11,13,17,19, the median averages the fourth and fifth values, (7+11)/2.",
+    "expr": "(7+11)/2",
+    "exact": "9"
+  },
+  {
+    "id": "stat29_desc_first_quartile",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "Tukey lower half of ordered data 2,3,5,7,11,13,17,19 is 2,3,5,7, whose median is (3+5)/2.",
+    "expr": "(3+5)/2",
+    "exact": "4"
+  },
+  {
+    "id": "stat29_desc_third_quartile",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "Tukey upper half of ordered data 2,3,5,7,11,13,17,19 is 11,13,17,19, whose median is (13+17)/2.",
+    "expr": "(13+17)/2",
+    "exact": "15"
+  },
+  {
+    "id": "stat29_desc_iqr",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "The interquartile range is Q3-Q1=15-4 for the ordered data in the quartile cases.",
+    "expr": "15-4",
+    "exact": "11"
+  },
+  {
+    "id": "stat29_desc_range",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "Range of ordered data 2,3,5,7,11,13,17,19 is max-min=19-2.",
+    "expr": "19-2",
+    "exact": "17"
+  },
+  {
+    "id": "stat29_desc_midrange",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "Midrange of ordered data 2,3,5,7,11,13,17,19 is (min+max)/2=(2+19)/2.",
+    "expr": "(2+19)/2",
+    "exact": "21/2"
+  },
+  {
+    "id": "stat29_desc_trimmed_mean",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "Dropping the smallest and largest of ordered data 2,3,5,7,11,13,17,19 leaves sum 56 over 6 values.",
+    "expr": "(3+5+7+11+13+17)/6",
+    "exact": "28/3"
+  },
+  {
+    "id": "stat29_desc_ecdf_at_eleven",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "Five of the eight values in ordered data 2,3,5,7,11,13,17,19 are at most 11, so the empirical CDF there is 5/8.",
+    "expr": "5/8",
+    "exact": "5/8"
+  },
+  {
+    "id": "stat29_desc_empirical_survival",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "Empirical survival is 1-Fn(11)=1-5/8 for the same ordered data.",
+    "expr": "1-5/8",
+    "exact": "3/8"
+  },
+  {
+    "id": "stat29_desc_ecdf_variance",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "With F(x)=5/8 and n=40, Var(Fn(x))=F(x)(1-F(x))/n=(5/8)(3/8)/40.",
+    "expr": "(5/8)*(3/8)/40",
+    "exact": "3/512"
+  },
+  {
+    "id": "stat29_desc_ks_gap",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "A Kolmogorov-Smirnov gap at a point with Fn=5/8 and model F=1/2 is |5/8-1/2|.",
+    "expr": "abs(5/8-1/2)",
+    "exact": "1/8"
+  },
+  {
+    "id": "stat29_desc_boxplot_upper_fence",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "The upper boxplot fence is Q3+1.5*IQR=15+(3/2)*11.",
+    "expr": "15+(3/2)*11",
+    "exact": "63/2"
+  },
+  {
+    "id": "stat29_desc_histogram_density",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "A histogram bin of width 2 containing 6 of 24 points has density height 6/(24*2).",
+    "expr": "6/(24*2)",
+    "exact": "1/8"
+  },
+  {
+    "id": "stat29_boot_basic_lower",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class24-prep.pdf",
+    "reference": "MIT 18.05 Class 24, Bootstrap confidence intervals",
+    "reason": "Basic bootstrap lower endpoint reflects the 97.5% bootstrap quantile 19.5 about the estimate 17: 2*17-19.5.",
+    "expr": "2*17-19.5",
+    "exact": "29/2"
+  },
+  {
+    "id": "stat29_est_hardy_weinberg_mle",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class10-prep-b.pdf",
+    "reference": "MIT 18.05 Class 10b, Maximum Likelihood Estimates Example 7",
+    "reason": "Counts AA=18, Aa=24, aa=8 give allele-frequency MLE (2*18+24)/(2*50).",
+    "expr": "(2*18+24)/(2*50)",
+    "exact": "3/5"
+  },
+  {
+    "id": "stat29_est_capture_recapture",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class10-prep-b.pdf",
+    "reference": "MIT 18.05 Class 10b, Maximum Likelihood Estimates Example 6",
+    "reason": "With 12 tagged, a second sample of 30, and 6 recaptures, matching tagged fractions gives 12*30/6.",
+    "expr": "12*30/6",
+    "exact": "60"
+  },
+  {
+    "id": "stat29_est_uniform_mle_width",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class10-prep-b.pdf",
+    "reference": "MIT 18.05 Class 10b, Maximum Likelihood Estimates Example 5",
+    "reason": "For Uniform(a,b) data with min -2 and max 7, the MLE interval width is 7-(-2).",
+    "expr": "7-(-2)",
+    "exact": "9"
+  },
+  {
+    "id": "stat29_est_uniform_mle_midpoint",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class10-prep-b.pdf",
+    "reference": "MIT 18.05 Class 10b, Maximum Likelihood Estimates Example 5",
+    "reason": "The midpoint of the Uniform(a,b) MLE interval [-2,7] is (-2+7)/2.",
+    "expr": "(-2+7)/2",
+    "exact": "5/2"
+  },
+  {
+    "id": "stat29_est_normal_mle_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class10-prep-b.pdf",
+    "reference": "MIT 18.05 Class 10b, Maximum Likelihood Estimates Example 4",
+    "reason": "Normal MLE variance divides the squared-deviation sum 42 by n=7.",
+    "expr": "42/7",
+    "exact": "6"
+  },
+  {
+    "id": "stat29_est_exponential_mle_rate",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class10-prep-b.pdf",
+    "reference": "MIT 18.05 Class 10b, Maximum Likelihood Estimates Example 3",
+    "reason": "Exponential lifetimes totaling 35 over 7 observations have sample mean 5, so the rate MLE is 7/35.",
+    "expr": "7/35",
+    "exact": "1/5"
+  },
+  {
+    "id": "stat29_est_gamma_mom_rate",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class10-prep-b.pdf",
+    "reference": "MIT 18.05 Class 10b, Maximum Likelihood Estimates",
+    "reason": "Gamma mean 6 and variance 9 give method-of-moments rate mean/variance=6/9.",
+    "expr": "6/9",
+    "exact": "2/3"
+  },
+  {
+    "id": "stat29_est_beta_mom_alpha",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class10-prep-b.pdf",
+    "reference": "MIT 18.05 Class 10b, Maximum Likelihood Estimates",
+    "reason": "Beta mean 2/5 and variance 1/25 give concentration (2/5)(3/5)/(1/25)-1=5, so alpha=(2/5)*5.",
+    "expr": "(2/5)*(((2/5)*(3/5))/(1/25)-1)",
+    "exact": "2"
+  },
+  {
+    "id": "stat29_est_beta_mom_beta",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class10-prep-b.pdf",
+    "reference": "MIT 18.05 Class 10b, Maximum Likelihood Estimates",
+    "reason": "With the same beta moments, concentration is 5 and beta=(3/5)*5.",
+    "expr": "(3/5)*(((2/5)*(3/5))/(1/25)-1)",
+    "exact": "3"
+  },
+  {
+    "id": "stat29_est_fisher_normal_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class10-prep-b.pdf",
+    "reference": "MIT 18.05 Class 10b, Maximum Likelihood Estimates",
+    "reason": "Normal variance Fisher information for n=12 and sigma^2=4 is n/(2*(sigma^2)^2)=12/(2*16).",
+    "expr": "12/(2*4^2)",
+    "exact": "3/8"
+  },
+  {
+    "id": "stat29_est_cramer_rao_normal_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class10-prep-b.pdf",
+    "reference": "MIT 18.05 Class 10b, Maximum Likelihood Estimates",
+    "reason": "The Cramer-Rao bound for a normal mean with sigma^2=9 and n=27 is 9/27.",
+    "expr": "9/27",
+    "exact": "1/3"
+  },
+  {
+    "id": "stat29_est_delta_method_sqrt",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class10-prep-b.pdf",
+    "reference": "MIT 18.05 Class 10b, Maximum Likelihood Estimates",
+    "reason": "Delta method for sqrt(mean) at mu=16 with Var(mean)=4/25 multiplies by (1/(2*sqrt(16)))^2=1/64.",
+    "expr": "(4/25)/(4*16)",
+    "exact": "1/400"
+  },
+  {
+    "id": "stat29_ci_z_lower",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class22-prep.pdf",
+    "reference": "MIT 18.05 Class 22, Confidence intervals based on normal data Eq. (1)",
+    "reason": "Mean 20, sigma 10, n=100, critical value 1.96: lower endpoint 20-1.96*10/10.",
+    "expr": "20-1.96*10/sqrt(100)",
+    "exact": "451/25"
+  },
+  {
+    "id": "stat29_ci_z_upper",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class22-prep.pdf",
+    "reference": "MIT 18.05 Class 22, Confidence intervals based on normal data Eq. (1)",
+    "reason": "Mean 20, sigma 10, n=100, critical value 1.96: upper endpoint 20+1.96*10/10.",
+    "expr": "20+1.96*10/sqrt(100)",
+    "exact": "549/25"
+  },
+  {
+    "id": "stat29_ci_t_margin",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class22-prep.pdf",
+    "reference": "MIT 18.05 Class 22, Confidence intervals based on normal data",
+    "reason": "With s=6, n=16, and stated t critical value 2.131, the margin is 2.131*6/4.",
+    "expr": "2.131*6/sqrt(16)",
+    "exact": "6393/2000"
+  },
+  {
+    "id": "stat29_ci_variance_lower",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class22-prep.pdf",
+    "reference": "MIT 18.05 Class 22, Confidence intervals based on normal data",
+    "reason": "Chi-square variance interval lower endpoint (n-1)s^2/upper critical value with n=11, s^2=10, stated critical value 20.",
+    "expr": "(11-1)*10/20",
+    "exact": "5"
+  },
+  {
+    "id": "stat29_ci_variance_upper",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class22-prep.pdf",
+    "reference": "MIT 18.05 Class 22, Confidence intervals based on normal data",
+    "reason": "Chi-square variance interval upper endpoint (n-1)s^2/lower critical value with n=11, s^2=10, stated critical value 4.",
+    "expr": "(11-1)*10/4",
+    "exact": "25"
+  },
+  {
+    "id": "stat29_ci_proportion_wald_margin",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class22-prep.pdf",
+    "reference": "MIT 18.05 Class 22, Confidence intervals based on normal data",
+    "reason": "Wald margin with p=0.36, n=400, critical value 2 is 2*sqrt(0.36*0.64/400).",
+    "expr": "2*sqrt(0.36*0.64/400)",
+    "exact": "6/125"
+  },
+  {
+    "id": "stat29_ci_wilson_center",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class22-prep.pdf",
+    "reference": "MIT 18.05 Class 22, Confidence intervals based on normal data",
+    "reason": "Wilson center for p=2/5, n=100, z=2 is (2/5+4/200)/(1+4/100).",
+    "expr": "(2/5+4/200)/(1+4/100)",
+    "exact": "21/52"
+  },
+  {
+    "id": "stat29_ci_difference_lower",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class19-prep.pdf",
+    "reference": "MIT 18.05 Class 19, Null Hypothesis Significance Testing III Sec. 4.3",
+    "reason": "An estimated mean difference 7 with standard error 2 and stated critical value 2 has lower endpoint 7-2*2.",
+    "expr": "7-2*2",
+    "exact": "3"
+  },
+  {
+    "id": "stat29_ci_paired_upper",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class19-prep.pdf",
+    "reference": "MIT 18.05 Class 19, Null Hypothesis Significance Testing III Sec. 4.3.3",
+    "reason": "Paired mean difference 2, standard error 1/2, stated t critical value 2.262: upper endpoint 2+2.262/2.",
+    "expr": "2+2.262/2",
+    "exact": "3131/1000"
+  },
+  {
+    "id": "stat29_test_z_one_sided_p",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class19-prep.pdf",
+    "reference": "MIT 18.05 Class 19, Null Hypothesis Significance Testing III Sec. 4.1",
+    "reason": "Upper one-sided p for z=3/2 is 1-Phi(3/2). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(1-phi(3/2), digits: 16)",
+    "approx": 0.066807201268858,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat29_test_z_two_sided_p",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class19-prep.pdf",
+    "reference": "MIT 18.05 Class 19, Null Hypothesis Significance Testing III Sec. 4.1",
+    "reason": "Two-sided p for z=-5/2 is 2*(1-Phi(5/2)). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(2*(1-phi(5/2)), digits: 16)",
+    "approx": 0.012419330651552,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat29_test_power_two_sided",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class18-prep.pdf",
+    "reference": "MIT 18.05 Class 18, Null Hypothesis Significance Testing II Sec. 3.2",
+    "reason": "Two-sided z test with critical value 1.96 and true shift 3 standard errors has power Phi(3-1.96)+Phi(-3-1.96). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..60, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(phi(3-1.96)+phi(-3-1.96), digits: 16)",
+    "approx": 0.850830402134917,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat29_test_sample_size_proportion",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class22-prep.pdf",
+    "reference": "MIT 18.05 Class 22, Confidence intervals based on normal data",
+    "reason": "Worst-case proportion sample size for margin 1/25 with critical value 2 is (2*(1/2)/(1/25))^2.",
+    "expr": "(2*(1/2)/(1/25))^2",
+    "exact": "625"
+  },
+  {
+    "id": "stat29_test_sample_size_two_sample",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class18-prep.pdf",
+    "reference": "MIT 18.05 Class 18, Null Hypothesis Significance Testing II Sec. 3.2",
+    "reason": "Per-group size with stated z sum 1.96+0.84, sigma 10, effect 4 is 2*((2.8)*10/4)^2.",
+    "expr": "2*((1.96+0.84)*10/4)^2",
+    "exact": "98"
+  },
+  {
+    "id": "stat29_test_detectable_effect",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class18-prep.pdf",
+    "reference": "MIT 18.05 Class 18, Null Hypothesis Significance Testing II Sec. 3.2",
+    "reason": "Detectable effect (1.96+0.84)*sigma/sqrt(n) with sigma=15 and n=49 equals 2.8*15/7.",
+    "expr": "(1.96+0.84)*15/sqrt(49)",
+    "exact": "6"
+  },
+  {
+    "id": "stat29_cat_risk_difference",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/c9f6cf548a6e918d3dc798fc0d7c8170_MIT18_443S15_LEC17.pdf",
+    "reference": "MIT 18.443 Lecture 17, Analysis of Categorical Data",
+    "reason": "For table [[30,10],[12,28]] with row risks 30/40 and 12/40, risk difference is 3/4-3/10.",
+    "expr": "30/40-12/40",
+    "exact": "9/20"
+  },
+  {
+    "id": "stat29_cat_risk_ratio",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/c9f6cf548a6e918d3dc798fc0d7c8170_MIT18_443S15_LEC17.pdf",
+    "reference": "MIT 18.443 Lecture 17, Analysis of Categorical Data",
+    "reason": "For table [[30,10],[12,28]] with row risks 30/40 and 12/40, risk ratio is (3/4)/(3/10).",
+    "expr": "(30/40)/(12/40)",
+    "exact": "5/2"
+  },
+  {
+    "id": "stat29_cat_odds_ratio",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/c9f6cf548a6e918d3dc798fc0d7c8170_MIT18_443S15_LEC17.pdf",
+    "reference": "MIT 18.443 Lecture 17, Analysis of Categorical Data",
+    "reason": "For table [[30,10],[12,28]] with row risks 30/40 and 12/40, odds ratio is (30*28)/(10*12).",
+    "expr": "(30*28)/(10*12)",
+    "exact": "7"
+  },
+  {
+    "id": "stat29_cat_expected_cell",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/c9f6cf548a6e918d3dc798fc0d7c8170_MIT18_443S15_LEC17.pdf",
+    "reference": "MIT 18.443 Lecture 17, Analysis of Categorical Data",
+    "reason": "Under independence for table [[30,10],[12,28]] with row risks 30/40 and 12/40, the first expected cell is row total 40 times column total 42 over 80.",
+    "expr": "40*42/80",
+    "exact": "21"
+  },
+  {
+    "id": "stat29_cat_pearson_chi_square",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/c9f6cf548a6e918d3dc798fc0d7c8170_MIT18_443S15_LEC17.pdf",
+    "reference": "MIT 18.443 Lecture 17, Analysis of Categorical Data",
+    "reason": "Expected cells are 21,19,21,19 and each deviation has magnitude 9, giving 2*81/21+2*81/19.",
+    "expr": "2*81/21+2*81/19",
+    "exact": "2160/133"
+  },
+  {
+    "id": "stat29_cat_yates_chi_square",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/c9f6cf548a6e918d3dc798fc0d7c8170_MIT18_443S15_LEC17.pdf",
+    "reference": "MIT 18.443 Lecture 17, Analysis of Categorical Data",
+    "reason": "Yates correction replaces each |deviation| 9 by 17/2 in the same expected-cell sum.",
+    "expr": "(17/2)^2*(2/21+2/19)",
+    "exact": "5780/399"
+  },
+  {
+    "id": "stat29_cat_cramers_v",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/c9f6cf548a6e918d3dc798fc0d7c8170_MIT18_443S15_LEC17.pdf",
+    "reference": "MIT 18.443 Lecture 17, Analysis of Categorical Data",
+    "reason": "Cramer V for the 2x2 table is sqrt(chi-square/n)=sqrt((2160/133)/80). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt((2160/133)/80), digits: 16)",
+    "approx": 0.450563556889583,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat29_cat_fisher_table_probability",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/c9f6cf548a6e918d3dc798fc0d7c8170_MIT18_443S15_LEC17.pdf",
+    "reference": "MIT 18.443 Lecture 17, Analysis of Categorical Data",
+    "reason": "For table [[3,1],[1,3]] with all margins 4, the hypergeometric probability uses counts 16 favorable of 70.",
+    "expr": "16/70",
+    "exact": "8/35"
+  },
+  {
+    "id": "stat29_cat_fisher_two_sided_p",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/c9f6cf548a6e918d3dc798fc0d7c8170_MIT18_443S15_LEC17.pdf",
+    "reference": "MIT 18.443 Lecture 17, Analysis of Categorical Data",
+    "reason": "Tables at least as extreme as [[3,1],[1,3]] have hypergeometric counts 1+16+16+1 out of 70.",
+    "expr": "(1+16+16+1)/70",
+    "exact": "17/35"
+  },
+  {
+    "id": "stat29_cat_mcnemar_chi_square",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/c9f6cf548a6e918d3dc798fc0d7c8170_MIT18_443S15_LEC17.pdf",
+    "reference": "MIT 18.443 Lecture 17, Analysis of Categorical Data",
+    "reason": "McNemar statistic with discordant counts 18 and 6 is (18-6)^2/(18+6).",
+    "expr": "(18-6)^2/(18+6)",
+    "exact": "6"
+  },
+  {
+    "id": "stat29_cat_mcnemar_exact_p",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/c9f6cf548a6e918d3dc798fc0d7c8170_MIT18_443S15_LEC17.pdf",
+    "reference": "MIT 18.443 Lecture 17, Analysis of Categorical Data",
+    "reason": "Exact two-sided McNemar p doubles the Binomial(24,1/2) lower tail through 6, whose coefficients sum to 190051.",
+    "expr": "2*(1+24+276+2024+10626+42504+134596)/2^24",
+    "exact": "190051/8388608"
+  },
+  {
+    "id": "stat29_rank_wilcoxon_positive",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "Wilcoxon signed-rank W+ sums the positive-difference ranks 2,5,7,9.",
+    "expr": "2+5+7+9",
+    "exact": "23"
+  },
+  {
+    "id": "stat29_rank_mann_whitney_u",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "Mann-Whitney U from rank sum 58 with n1=8 is 58-8*9/2.",
+    "expr": "58-8*9/2",
+    "exact": "22"
+  },
+  {
+    "id": "stat29_rank_spearman",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "Spearman rho with n=6 and squared rank differences summing to 14 is 1-6*14/(6*(36-1)).",
+    "expr": "1-6*14/(6*(6^2-1))",
+    "exact": "3/5"
+  },
+  {
+    "id": "stat29_rank_kendall_tau",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/60566d882db226c2f71b081d9fbc139d_MIT18_443S15_LEC12.pdf",
+    "reference": "MIT 18.443 Lecture 12, Summarizing Data",
+    "reason": "Kendall tau with 18 concordant and 3 discordant pairs is (18-3)/(18+3).",
+    "expr": "(18-3)/(18+3)",
+    "exact": "5/7"
+  },
+  {
+    "id": "stat29_reg_slope",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/2899653f8b884645bf4ce06ac95a5b85_MIT18_443S15_LEC14.pdf",
+    "reference": "MIT 18.443 Lecture 14, Regression Analysis II",
+    "reason": "For regression summaries n=12, xbar=4, ybar=10, Sxx=20, Sxy=24, Syy=50, slope=Sxy/Sxx=24/20.",
+    "expr": "24/20",
+    "exact": "6/5"
+  },
+  {
+    "id": "stat29_reg_intercept",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/2899653f8b884645bf4ce06ac95a5b85_MIT18_443S15_LEC14.pdf",
+    "reference": "MIT 18.443 Lecture 14, Regression Analysis II",
+    "reason": "For regression summaries n=12, xbar=4, ybar=10, Sxx=20, Sxy=24, Syy=50, intercept=ybar-slope*xbar=10-(6/5)*4.",
+    "expr": "10-(6/5)*4",
+    "exact": "26/5"
+  },
+  {
+    "id": "stat29_reg_ssr",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/2899653f8b884645bf4ce06ac95a5b85_MIT18_443S15_LEC14.pdf",
+    "reference": "MIT 18.443 Lecture 14, Regression Analysis II",
+    "reason": "For regression summaries n=12, xbar=4, ybar=10, Sxx=20, Sxy=24, Syy=50, regression sum of squares is slope*Sxy=(6/5)*24.",
+    "expr": "(6/5)*24",
+    "exact": "144/5"
+  },
+  {
+    "id": "stat29_reg_sse",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/2899653f8b884645bf4ce06ac95a5b85_MIT18_443S15_LEC14.pdf",
+    "reference": "MIT 18.443 Lecture 14, Regression Analysis II",
+    "reason": "For regression summaries n=12, xbar=4, ybar=10, Sxx=20, Sxy=24, Syy=50, SSE=Syy-SSR=50-144/5.",
+    "expr": "50-144/5",
+    "exact": "106/5"
+  },
+  {
+    "id": "stat29_reg_r_squared",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/2899653f8b884645bf4ce06ac95a5b85_MIT18_443S15_LEC14.pdf",
+    "reference": "MIT 18.443 Lecture 14, Regression Analysis II",
+    "reason": "For regression summaries n=12, xbar=4, ybar=10, Sxx=20, Sxy=24, Syy=50, R^2=SSR/Syy=(144/5)/50.",
+    "expr": "(144/5)/50",
+    "exact": "72/125"
+  },
+  {
+    "id": "stat29_reg_mse",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/2899653f8b884645bf4ce06ac95a5b85_MIT18_443S15_LEC14.pdf",
+    "reference": "MIT 18.443 Lecture 14, Regression Analysis II",
+    "reason": "For regression summaries n=12, xbar=4, ybar=10, Sxx=20, Sxy=24, Syy=50, MSE=SSE/(n-2)=(106/5)/10.",
+    "expr": "(106/5)/10",
+    "exact": "53/25"
+  },
+  {
+    "id": "stat29_reg_slope_se",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/2899653f8b884645bf4ce06ac95a5b85_MIT18_443S15_LEC14.pdf",
+    "reference": "MIT 18.443 Lecture 14, Regression Analysis II",
+    "reason": "For regression summaries n=12, xbar=4, ybar=10, Sxx=20, Sxy=24, Syy=50, slope standard error is sqrt(MSE/Sxx)=sqrt((53/25)/20). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt((53/25)/20), digits: 16)",
+    "approx": 0.325576411921994,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat29_reg_slope_t",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/2899653f8b884645bf4ce06ac95a5b85_MIT18_443S15_LEC14.pdf",
+    "reference": "MIT 18.443 Lecture 14, Regression Analysis II",
+    "reason": "For regression summaries n=12, xbar=4, ybar=10, Sxx=20, Sxy=24, Syy=50, slope t statistic is (6/5)/sqrt(53/500). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((6/5)/sqrt(53/500), digits: 16)",
+    "approx": 3.685770701003707,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat29_reg_fitted_at_nine",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/2899653f8b884645bf4ce06ac95a5b85_MIT18_443S15_LEC14.pdf",
+    "reference": "MIT 18.443 Lecture 14, Regression Analysis II",
+    "reason": "For regression summaries n=12, xbar=4, ybar=10, Sxx=20, Sxy=24, Syy=50, fitted value at x=9 is 26/5+(6/5)*9.",
+    "expr": "26/5+(6/5)*9",
+    "exact": "16"
+  },
+  {
+    "id": "stat29_reg_leverage_at_seven",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/2899653f8b884645bf4ce06ac95a5b85_MIT18_443S15_LEC14.pdf",
+    "reference": "MIT 18.443 Lecture 14, Regression Analysis II",
+    "reason": "For regression summaries n=12, xbar=4, ybar=10, Sxx=20, Sxy=24, Syy=50, leverage at x=7 is 1/12+(7-4)^2/20.",
+    "expr": "1/12+(7-4)^2/20",
+    "exact": "8/15"
+  },
+  {
+    "id": "stat29_anova_weighted_grand_mean",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/2899653f8b884645bf4ce06ac95a5b85_MIT18_443S15_LEC14.pdf",
+    "reference": "MIT 18.443 Lecture 14, Regression Analysis II",
+    "reason": "Groups of sizes 10 and 30 with means 5 and 9 have weighted grand mean (10*5+30*9)/40.",
+    "expr": "(10*5+30*9)/40",
+    "exact": "8"
+  },
+  {
+    "id": "stat29_anova_ss_between_unequal",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/2899653f8b884645bf4ce06ac95a5b85_MIT18_443S15_LEC14.pdf",
+    "reference": "MIT 18.443 Lecture 14, Regression Analysis II",
+    "reason": "Between-group SS around grand mean 8 is 10*(5-8)^2+30*(9-8)^2.",
+    "expr": "10*(5-8)^2+30*(9-8)^2",
+    "exact": "120"
+  },
+  {
+    "id": "stat29_reg_partial_f",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/2899653f8b884645bf4ce06ac95a5b85_MIT18_443S15_LEC14.pdf",
+    "reference": "MIT 18.443 Lecture 14, Regression Analysis II",
+    "reason": "Partial F comparing SSE 80 (reduced) with 50 (full), 2 added parameters, and 20 denominator df is ((80-50)/2)/(50/20).",
+    "expr": "((80-50)/2)/(50/20)",
+    "exact": "6"
+  },
+  {
+    "id": "stat29_bay_normal_posterior_mean_multi",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class15-prep.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate priors: Beta and normal Sec. 7",
+    "reason": "Prior N(0,4), three observations with mean 6 and known variance 9: posterior mean is ((3/9)*6)/(1/4+3/9).",
+    "expr": "((3/9)*6)/(1/4+3/9)",
+    "exact": "24/7"
+  },
+  {
+    "id": "stat29_bay_normal_posterior_variance_multi",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class15-prep.pdf",
+    "reference": "MIT 18.05 Class 15, Conjugate priors: Beta and normal Sec. 7",
+    "reason": "Posterior precision is 1/4+3/9=7/12, so posterior variance is 12/7.",
+    "expr": "1/(1/4+3/9)",
+    "exact": "12/7"
+  }
+]

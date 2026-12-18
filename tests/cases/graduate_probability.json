@@ -1,0 +1,519 @@
+[
+  {
+    "id": "gp_cf_rademacher_pi_half",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 15, characteristic function examples",
+    "reason": "Rademacher phi(t)=cos t vanishes at pi/2.",
+    "expr": "simplify(cos(pi/2))",
+    "exact": "0"
+  },
+  {
+    "id": "gp_cf_bernoulli_real_pi",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 15, characteristic function examples",
+    "reason": "Bernoulli(1/4): Re phi(pi)=3/4+(1/4)cos pi=1/2.",
+    "expr": "simplify(3/4+(1/4)*cos(pi))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gp_cf_bernoulli_imag_pi_half",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 15, characteristic function examples",
+    "reason": "Bernoulli(1/4): Im phi(pi/2)=(1/4)sin(pi/2)=1/4.",
+    "expr": "simplify((1/4)*sin(pi/2))",
+    "exact": "1/4"
+  },
+  {
+    "id": "gp_cf_poisson_real_pi_half",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 15, characteristic function examples",
+    "reason": "Poisson(2) phi(t)=exp(2(e^{it}-1)); real part at pi/2 is exp(-2)cos 2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-2)*cos(2), digits: 16)",
+    "approx": -0.056319349992128,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp_cf_poisson_imag_pi",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 15, characteristic function examples",
+    "reason": "Poisson(2): Im phi(pi)=exp(-4)sin(0)=0.",
+    "expr": "simplify(exp(-4)*sin(0))",
+    "exact": "0"
+  },
+  {
+    "id": "gp_cf_normal_real_one",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 15, characteristic function examples",
+    "reason": "N(1,4): Re phi(1)=exp(-2)cos 1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-2)*cos(1), digits: 16)",
+    "approx": 0.07312196559806,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp_cf_normal_imag_one",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 15, characteristic function examples",
+    "reason": "N(1,4): Im phi(1)=exp(-2)sin 1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-2)*sin(1), digits: 16)",
+    "approx": 0.113880714064368,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp_cf_laplace_two",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 15, characteristic function examples",
+    "reason": "Bilateral exponential density e^{-|x|}/2 has phi(t)=1/(1+t^2); at t=2 this is 1/5.",
+    "expr": "simplify(1/(1+2^2))",
+    "exact": "1/5"
+  },
+  {
+    "id": "gp_cf_exponential_real_one",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 15, characteristic function examples",
+    "reason": "Exp(1) phi(t)=1/(1-it); real part at t=1 is 1/2.",
+    "expr": "simplify(1/(1+1^2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gp_cf_exponential_imag_two",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 15, characteristic function examples",
+    "reason": "Exp(1): Im phi(2)=2/(1+4)=2/5.",
+    "expr": "simplify(2/(1+2^2))",
+    "exact": "2/5"
+  },
+  {
+    "id": "gp_cf_sum_four_rademacher",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 15, characteristic function examples",
+    "reason": "Independent sum multiplies CFs: cos(pi/3)^4=(1/2)^4=1/16.",
+    "expr": "simplify(cos(pi/3)^4)",
+    "exact": "1/16"
+  },
+  {
+    "id": "gp_cf_scaling_double",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 15, characteristic function examples",
+    "reason": "phi_{2X}(t)=phi_X(2t); Rademacher at t=pi/6 gives cos(pi/3)=1/2.",
+    "expr": "simplify(cos(2*(pi/6)))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gp_cf_second_moment_rademacher",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 15, characteristic function examples",
+    "reason": "E X^2=-phi''(0); phi=cos gives 1.",
+    "setup": "symbol t: Real",
+    "expr": "-subst(diff(cos(t), t, 2), t=0)",
+    "exact": "1"
+  },
+  {
+    "id": "gp_clt_binomial_standardized_threshold",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 12, DeMoivre-Laplace and central limit theorem",
+    "reason": "Binomial(100,1/4): mean 25, sd sqrt(75)/2; threshold 40 is 30/sqrt(75)=2sqrt3 sd above mean. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(30/sqrt(75), digits: 16)",
+    "approx": 3.464101615137754,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp_clt_mean_variance_exponential",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 12, DeMoivre-Laplace and central limit theorem",
+    "reason": "Mean of 36 Exp(1) variables has variance 1/36.",
+    "expr": "simplify(1/36)",
+    "exact": "1/36"
+  },
+  {
+    "id": "gp_clt_skewness_scaling",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 12, DeMoivre-Laplace and central limit theorem",
+    "reason": "Standardized mean skewness is gamma/sqrt(n); gamma=2, n=64 gives 1/4.",
+    "expr": "simplify(2/sqrt(64))",
+    "exact": "1/4"
+  },
+  {
+    "id": "gp_clt_excess_kurtosis_scaling",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 12, DeMoivre-Laplace and central limit theorem",
+    "reason": "Excess kurtosis of standardized mean is kappa/n; kappa=6, n=48 gives 1/8.",
+    "expr": "simplify(6/48)",
+    "exact": "1/8"
+  },
+  {
+    "id": "gp_clt_local_rademacher_return",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 12, DeMoivre-Laplace and central limit theorem",
+    "reason": "Local CLT: P(S_50=0) approx 1/sqrt(50 pi) since lattice span 2 gives 2/sqrt(2 pi 50). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1/sqrt(50*pi), digits: 16)",
+    "approx": 0.079788456080287,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp_clt_local_normal_density_one",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 12, DeMoivre-Laplace and central limit theorem",
+    "reason": "Standard normal density at 1 is exp(-1/2)/sqrt(2 pi). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-1/2)/sqrt(2*pi), digits: 16)",
+    "approx": 0.241970724519143,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp_clt_continuity_correction_z",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 12, DeMoivre-Laplace and central limit theorem",
+    "reason": "Binomial(64,1/2), P(S<=24) with continuity correction: z=(24.5-32)/4=-15/8.",
+    "expr": "simplify((49/2-32)/4)",
+    "exact": "-15/8"
+  },
+  {
+    "id": "gp_clt_poisson_standardized",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 12, DeMoivre-Laplace and central limit theorem",
+    "reason": "Poisson(144) approximated normal: value 168 is (168-144)/12=2 sd above mean.",
+    "expr": "simplify((168-144)/12)",
+    "exact": "2"
+  },
+  {
+    "id": "gp_clt_delta_method_variance",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 12, DeMoivre-Laplace and central limit theorem",
+    "reason": "Delta method for sqrt(mean), mu=4, sigma^2=8, n=50: variance (1/(4 mu)) sigma^2/n=1/100.",
+    "expr": "simplify((1/(4*4))*8/50)",
+    "exact": "1/100"
+  },
+  {
+    "id": "gp_clt_multivariate_covariance_entry",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 12, DeMoivre-Laplace and central limit theorem",
+    "reason": "Mean of 25 iid vectors with covariance entry 10 has covariance entry 10/25=2/5.",
+    "expr": "simplify(10/25)",
+    "exact": "2/5"
+  },
+  {
+    "id": "gp_clt_berry_esseen_bound",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 12, DeMoivre-Laplace and central limit theorem",
+    "reason": "Berry-Esseen form C rho/(sigma^3 sqrt n) with C=1/2, rho=8, sigma=2, n=100 gives 1/20.",
+    "expr": "simplify((1/2)*8/(2^3*sqrt(100)))",
+    "exact": "1/20"
+  },
+  {
+    "id": "gp_clt_lindeberg_fraction",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 12, DeMoivre-Laplace and central limit theorem",
+    "reason": "Lindeberg ratio for one variance-3 term among total variance 48 is 3/48=1/16.",
+    "expr": "simplify(3/48)",
+    "exact": "1/16"
+  },
+  {
+    "id": "gp_clt_studentized_variance_factor",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 12, DeMoivre-Laplace and central limit theorem",
+    "reason": "Variance of mean with sigma^2=9 and n=81 is 1/9.",
+    "expr": "simplify(9/81)",
+    "exact": "1/9"
+  },
+  {
+    "id": "gp_ld_bernoulli_rate_three_quarter",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 13, Cramer theorem and Legendre transform",
+    "reason": "Bernoulli(1/2) rate at a=3/4 is KL(3/4||1/2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((3/4)*log(3/2)+(1/4)*log(1/2), digits: 16)",
+    "approx": 0.130812035941137,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp_ld_bernoulli_rate_half_quarter",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 13, Cramer theorem and Legendre transform",
+    "reason": "Bernoulli(1/4) rate at a=1/2 is KL(1/2||1/4). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((1/2)*log(2)+(1/2)*log(2/3), digits: 16)",
+    "approx": 0.14384103622589,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp_ld_poisson_rate_four",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 13, Cramer theorem and Legendre transform",
+    "reason": "Poisson(1) rate at a=4: a log a-a+1=4 log4-3. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(4*log(4)-3, digits: 16)",
+    "approx": 2.545177444479562,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp_ld_gaussian_rate",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 13, Cramer theorem and Legendre transform",
+    "reason": "N(1,4) rate at a=3: (3-1)^2/(2*4)=1/2.",
+    "expr": "simplify((3-1)^2/(2*4))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gp_ld_rate_at_mean_bernoulli",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 13, Cramer theorem and Legendre transform",
+    "reason": "Rate vanishes at the mean a=p=1/4: KL=0.",
+    "expr": "simplify((1/4)*log(1)+(3/4)*log(1))",
+    "exact": "0"
+  },
+  {
+    "id": "gp_ld_log_mgf_rademacher",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 13, Cramer theorem and Legendre transform",
+    "reason": "Rademacher log mgf Lambda(1)=log cosh 1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log((exp(1)+exp(-1))/2), digits: 16)",
+    "approx": 0.433780830483027,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp_ld_legendre_gaussian_optimizer",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 13, Cramer theorem and Legendre transform",
+    "reason": "For N(0,4), Lambda(theta)=2 theta^2; optimizer for a=3 is theta=a/4=3/4.",
+    "expr": "simplify(3/4)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gp_ld_sanov_two_point",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 13, Cramer theorem and Legendre transform",
+    "reason": "Sanov rate for empirical frequencies (2/3,1/3) vs fair coin is KL of those laws. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((2/3)*log(4/3)+(1/3)*log(2/3), digits: 16)",
+    "approx": 0.056633012265132,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp_ld_quadratic_rate_approx",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 13, Cramer theorem and Legendre transform",
+    "reason": "Quadratic rate approximation (a-mu)^2/(2 sigma^2) for a-mu=1/5, sigma^2=1/4 gives 2/25.",
+    "expr": "simplify((1/5)^2/(2*(1/4)))",
+    "exact": "2/25"
+  },
+  {
+    "id": "gp_ld_hoeffding_exponent",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 13, Cramer theorem and Legendre transform",
+    "reason": "Hoeffding exponent 2 n epsilon^2 for n=50, epsilon=1/10 is 1.",
+    "expr": "simplify(2*50*(1/10)^2)",
+    "exact": "1"
+  },
+  {
+    "id": "gp_ld_gibbs_variational_value",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 13, Cramer theorem and Legendre transform",
+    "reason": "Gibbs variational: log E e^{theta X} for Rademacher theta=log2 is log((2+1/2)/2)=log(5/4). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(5/4), digits: 16)",
+    "approx": 0.22314355131421,
+    "atol": 1e-14
+  },
+  {
+    "id": "gp_ce_gaussian_conditional_mean",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 27, conditional expectation",
+    "reason": "Joint Gaussian mean 0, Var X=4, Cov=2, Var Y=5: E[X|Y=5]=(2/5)*5=2.",
+    "expr": "simplify((2/5)*5)",
+    "exact": "2"
+  },
+  {
+    "id": "gp_ce_gaussian_conditional_variance",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 27, conditional expectation",
+    "reason": "Conditional variance 4-2^2/5=16/5.",
+    "expr": "simplify(4-2^2/5)",
+    "exact": "16/5"
+  },
+  {
+    "id": "gp_ce_tower_value",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 27, conditional expectation",
+    "reason": "Tower: E[E[X|G]] with conditional means 2 and 6 equally likely is 4.",
+    "expr": "simplify((2+6)/2)",
+    "exact": "4"
+  },
+  {
+    "id": "gp_ce_total_variance_between",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 27, conditional expectation",
+    "reason": "Var(E[X|G]) for conditional means 2,6 equally likely: variance about 4 is 4.",
+    "expr": "simplify(((2-4)^2+(6-4)^2)/2)",
+    "exact": "4"
+  },
+  {
+    "id": "gp_ce_total_variance_within",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 27, conditional expectation",
+    "reason": "E[Var(X|G)] for conditional variances 3 and 5 equally likely is 4.",
+    "expr": "simplify((3+5)/2)",
+    "exact": "4"
+  },
+  {
+    "id": "gp_ce_projection_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 27, conditional expectation",
+    "reason": "L2 projection coefficient Cov(X,Y)/Var(Y)=6/9=2/3.",
+    "expr": "simplify(6/9)",
+    "exact": "2/3"
+  },
+  {
+    "id": "gp_ce_poisson_thinning_mean",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 27, conditional expectation",
+    "reason": "Poisson(10) thinned with retention 3/10 has conditional mean 3.",
+    "expr": "simplify(10*(3/10))",
+    "exact": "3"
+  },
+  {
+    "id": "gp_ce_binomial_given_sum",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 27, conditional expectation",
+    "reason": "Given sum 8 of two Binomial(10,1/2), first count is Hypergeometric mean 8*(10/20)=4.",
+    "expr": "simplify(8*(10/20))",
+    "exact": "4"
+  },
+  {
+    "id": "gp_ce_uniform_order_mean",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 27, conditional expectation",
+    "reason": "E[U_(2)] for 3 Uniform(0,1): 2/(3+1)=1/2.",
+    "expr": "simplify(2/(3+1))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gp_ce_exponential_memoryless_mean",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 27, conditional expectation",
+    "reason": "Exp(rate 2) given X>3: mean 3+1/2=7/2 by memorylessness.",
+    "expr": "simplify(3+1/2)",
+    "exact": "7/2"
+  },
+  {
+    "id": "gp_ce_jensen_gap_square",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 27, conditional expectation",
+    "reason": "E[X^2]-(E X)^2 for X=0,2 equally likely: 2-1=1.",
+    "expr": "simplify((0^2+2^2)/2-((0+2)/2)^2)",
+    "exact": "1"
+  },
+  {
+    "id": "gp_ce_best_predictor_mse",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 27, conditional expectation",
+    "reason": "Best predictor MSE = conditional variance 16/5 from Gaussian example with Var X=4, Cov=2, Var Y=5.",
+    "expr": "simplify(4-4/5)",
+    "exact": "16/5"
+  },
+  {
+    "id": "gp_ce_doob_compensator_increment",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 27, conditional expectation",
+    "reason": "Doob compensator increment E[X_{n+1}-X_n|F_n] when conditional mean of increment is 3/7.",
+    "expr": "simplify(3/7)",
+    "exact": "3/7"
+  },
+  {
+    "id": "gp_ce_bayes_posterior_mean",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 27, conditional expectation",
+    "reason": "Beta(2,3) prior with 4 successes 1 failure: posterior Beta(6,4) mean 6/10=3/5.",
+    "expr": "simplify(6/(6+4))",
+    "exact": "3/5"
+  },
+  {
+    "id": "gp_stop_wald_mean",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 25, Wald equations and optional stopping",
+    "reason": "Wald: E S_N=E X1 E N=2*7=14.",
+    "expr": "simplify(2*7)",
+    "exact": "14"
+  },
+  {
+    "id": "gp_stop_wald_second_moment",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 25, Wald equations and optional stopping",
+    "reason": "Wald second: E S_N^2=sigma^2 E N=9*5=45 for mean-zero increments.",
+    "expr": "simplify(9*5)",
+    "exact": "45"
+  },
+  {
+    "id": "gp_stop_gambler_ruin_probability",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 25, Wald equations and optional stopping",
+    "reason": "Fair walk from 3 absorbed at 0 or 10: hit 10 with probability 3/10.",
+    "expr": "simplify(3/10)",
+    "exact": "3/10"
+  },
+  {
+    "id": "gp_stop_gambler_duration",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 25, Wald equations and optional stopping",
+    "reason": "Fair walk from 3 absorbed at 0 or 10: expected duration 3*(10-3)=21.",
+    "expr": "simplify(3*(10-3))",
+    "exact": "21"
+  },
+  {
+    "id": "gp_stop_geometric_hitting_mean",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 25, Wald equations and optional stopping",
+    "reason": "First success with p=1/6 has mean 6.",
+    "expr": "simplify(1/(1/6))",
+    "exact": "6"
+  },
+  {
+    "id": "gp_stop_geometric_hitting_variance",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 25, Wald equations and optional stopping",
+    "reason": "Geometric(p=1/4) variance (1-p)/p^2=12.",
+    "expr": "simplify((3/4)/(1/4)^2)",
+    "exact": "12"
+  },
+  {
+    "id": "gp_stop_martingale_transform_gain",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 25, Wald equations and optional stopping",
+    "reason": "Predictable stake 3 on fair increment: expected gain 3*0=0.",
+    "expr": "simplify(3*0)",
+    "exact": "0"
+  },
+  {
+    "id": "gp_stop_doob_maximal_bound",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 25, Wald equations and optional stopping",
+    "reason": "Doob maximal inequality bound E|X_n|/lambda with E|X_n|=2, lambda=8 gives 1/4.",
+    "expr": "simplify(2/8)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gp_stop_upcrossing_bound",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 25, Wald equations and optional stopping",
+    "reason": "Upcrossing bound (E[(X_n-a)^-]+... ) form: (1+2)/(5-1)=3/4 for interval [1,5] numerator 3.",
+    "expr": "simplify(3/(5-1))",
+    "exact": "3/4"
+  },
+  {
+    "id": "gp_stop_brownian_first_passage_mean",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 25, Wald equations and optional stopping",
+    "reason": "Inverse Gaussian first passage to level 2 with drift 1/2: mean level/drift=4.",
+    "expr": "simplify(2/(1/2))",
+    "exact": "4"
+  },
+  {
+    "id": "gp_stop_brownian_first_passage_variance",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 25, Wald equations and optional stopping",
+    "reason": "First passage variance level*sigma^2/drift^3 with level 2, sigma^2=1, drift 1/2: 2/(1/8)=16.",
+    "expr": "simplify(2/(1/2)^3)",
+    "exact": "16"
+  },
+  {
+    "id": "gp_stop_ballot_probability",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 25, Wald equations and optional stopping",
+    "reason": "Ballot/Bertrand: alpha=5,beta=3 gives (5-3)/(5+3)=1/4.",
+    "expr": "simplify((5-3)/(5+3))",
+    "exact": "1/4"
+  }
+]

@@ -1,0 +1,526 @@
+[
+  {
+    "id": "grad_opt_least_norm_value",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, least-norm solution of linear equations",
+    "reason": "For min x^2+y^2 subject to x+2y=5, projection onto the line gives (x,y)=(1,2), whose squared norm is 5.",
+    "expr": "dot([1,2],[1,2])",
+    "exact": "5"
+  },
+  {
+    "id": "grad_opt_least_norm_dual_value",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, least-norm dual function",
+    "reason": "Here g(nu)=-5nu^2/4-5nu; maximizing gives nu=-2 and g(-2)=5, matching the primal.",
+    "expr": "-(5*(-2)^2)/4-5*(-2)",
+    "exact": "5"
+  },
+  {
+    "id": "grad_opt_lp_strong_dual_value",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, weak and strong duality",
+    "reason": "The LP max 5x+4y with x+y<=6, 2x+y<=8 has dual min 6u+8v with u+2v>=5, u+v>=4; (u,v)=(3,1) gives 26.",
+    "expr": "dot([6,8],[3,1])",
+    "exact": "26"
+  },
+  {
+    "id": "grad_opt_lp_shadow_price",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, sensitivity analysis",
+    "reason": "Solving the tight dual equations u+2v=5 and u+v=4 gives u=3, the shadow price of the first right-hand side.",
+    "expr": "linearSolve([[1,2],[1,1]],[5,4]).solution[1]",
+    "exact": "3"
+  },
+  {
+    "id": "grad_opt_weak_duality_gap",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, lower bound property",
+    "reason": "Primal feasible (2,3) has value 22 and dual feasible (4,1) has value 32, so this weak-duality gap is 10.",
+    "expr": "dot([6,8],[4,1])-dot([5,4],[2,3])",
+    "exact": "10"
+  },
+  {
+    "id": "grad_opt_complementary_slackness_sum",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, KKT complementary slackness",
+    "reason": "At primal (2,4) both LP constraints are tight, so both slack-multiplier products vanish.",
+    "expr": "3*0+1*0",
+    "exact": "0"
+  },
+  {
+    "id": "grad_opt_conjugate_quartic",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, Lagrange dual and conjugate function",
+    "reason": "For f(x)=x^4/4, f*(y)=3|y|^(4/3)/4; at y=8 this is 3*16/4=12.",
+    "expr": "simplify(3*8^(4/3)/4)",
+    "exact": "12"
+  },
+  {
+    "id": "grad_opt_conjugate_exp_at_e",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, conjugate function",
+    "reason": "For f(x)=exp(x), f*(y)=y log y-y for y>0; at y=e this is e-e=0.",
+    "expr": "simplify(e*log(e)-e)",
+    "exact": "0"
+  },
+  {
+    "id": "grad_opt_fenchel_gap",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, conjugate function and Fenchel inequality",
+    "reason": "For f(x)=x^2, f*(3)=9/4; at x=1 the Fenchel gap is 1+9/4-3=1/4.",
+    "expr": "1+9/4-3",
+    "exact": "1/4"
+  },
+  {
+    "id": "grad_opt_dual_norm_linf",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, equality constrained norm minimization",
+    "reason": "The dual norm of the l1 norm is l-infinity, so the dual norm of (3,-5,2) is max(3,5,2)=5.",
+    "expr": "((3+5+abs(3-5))/2+2+abs((3+5+abs(3-5))/2-2))/2",
+    "exact": "5"
+  },
+  {
+    "id": "grad_opt_lagrangian_value",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, Lagrangian",
+    "reason": "For f=x^2+y^2 and constraint x+y<=3, L((2,2),2)=8+2(4-3)=10.",
+    "expr": "2^2+2^2+2*(2+2-3)",
+    "exact": "10"
+  },
+  {
+    "id": "grad_opt_saddle_lagrangian_gap",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, saddle-point interpretation",
+    "reason": "At the projection optimum the inequality is active, so changing lambda from 1 to 3 does not change the Lagrangian value 1/2; the gap is 0.",
+    "expr": "(1/2+3*0)-(1/2+1*0)",
+    "exact": "0"
+  },
+  {
+    "id": "grad_opt_equality_qp_multiplier",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/equality.pdf",
+    "reference": "Stanford EE364A Equality Constrained Minimization, KKT matrix",
+    "reason": "For min (x^2+2y^2)/2 subject to x+y=3, KKT gives x=2, y=1 and multiplier nu=-2.",
+    "expr": "linearSolve([[1,0,1],[0,2,1],[1,1,0]],[0,0,3]).solution[3]",
+    "exact": "-2"
+  },
+  {
+    "id": "grad_opt_sensitivity_value_difference",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, sensitivity analysis",
+    "reason": "Increasing x+y from 3 to 4 in that equality QP changes the value from 3 to 16/3, a difference of 7/3.",
+    "expr": "16/3-3",
+    "exact": "7/3"
+  },
+  {
+    "id": "grad_opt_projection_x",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, KKT conditions",
+    "reason": "Projecting (3,-1) onto x+y<=1 gives x=5/2 from the KKT linear system.",
+    "expr": "linearSolve([[2,0,1],[0,2,1],[1,1,0]],[6,-2,1]).solution[1]",
+    "exact": "5/2"
+  },
+  {
+    "id": "grad_opt_projection_y",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, KKT conditions",
+    "reason": "The same KKT system gives y=-3/2.",
+    "expr": "linearSolve([[2,0,1],[0,2,1],[1,1,0]],[6,-2,1]).solution[2]",
+    "exact": "-3/2"
+  },
+  {
+    "id": "grad_opt_projection_lambda",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, KKT conditions",
+    "reason": "Stationarity 2(x-3)+lambda=0 at x=5/2 gives lambda=1.",
+    "expr": "linearSolve([[2,0,1],[0,2,1],[1,1,0]],[6,-2,1]).solution[3]",
+    "exact": "1"
+  },
+  {
+    "id": "grad_opt_projection_value",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, KKT conditions",
+    "reason": "The squared distance from (3,-1) to (5/2,-3/2) is 1/4+1/4=1/2.",
+    "expr": "(5/2-3)^2+(-3/2+1)^2",
+    "exact": "1/2"
+  },
+  {
+    "id": "grad_opt_stationarity_residual",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, KKT conditions",
+    "reason": "The x-stationarity residual is 2(5/2-3)+1=0.",
+    "expr": "2*(5/2-3)+1",
+    "exact": "0"
+  },
+  {
+    "id": "grad_opt_inactive_constraint_multiplier",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, KKT conditions",
+    "reason": "For min (x-1)^2 subject to x<=5 the constraint is inactive at x=1, so complementary slackness forces lambda=0.",
+    "expr": "0*(1-5)",
+    "exact": "0"
+  },
+  {
+    "id": "grad_opt_active_bound_multiplier",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, KKT conditions",
+    "reason": "For min (x+2)^2 subject to -x<=0, stationarity at x=0 is 4-lambda=0, hence lambda=4.",
+    "expr": "2*(0+2)",
+    "exact": "4"
+  },
+  {
+    "id": "grad_opt_equality_qp_value",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/equality.pdf",
+    "reference": "Stanford EE364A Equality Constrained Minimization, optimality conditions",
+    "reason": "For min x^2+2y^2 subject to x-y=3, KKT gives (2,-1) and value 4+2=6.",
+    "expr": "2^2+2*(-1)^2",
+    "exact": "6"
+  },
+  {
+    "id": "grad_opt_equality_qp_nu",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/equality.pdf",
+    "reference": "Stanford EE364A Equality Constrained Minimization, KKT matrix",
+    "reason": "The KKT system for that equality QP gives multiplier nu=-4.",
+    "expr": "linearSolve([[2,0,1],[0,4,-1],[1,-1,0]],[0,0,3]).solution[3]",
+    "exact": "-4"
+  },
+  {
+    "id": "grad_opt_licq_determinant",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, KKT conditions",
+    "reason": "Active gradients (1,1) and (1,-1) have determinant -2, so they are linearly independent.",
+    "expr": "1*(-1)-1*1",
+    "exact": "-2"
+  },
+  {
+    "id": "grad_opt_tangent_curvature",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/equality.pdf",
+    "reference": "Stanford EE364A Equality Constrained Minimization, KKT nonsingularity",
+    "reason": "With Hessian diag(2,4), curvature along unit tangent (1,-1)/sqrt(2) is (2+4)/2=3.",
+    "expr": "(2+4)/2",
+    "exact": "3"
+  },
+  {
+    "id": "grad_opt_water_filling_value",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, KKT conditions",
+    "reason": "Projecting (0,2,5) onto sum x=4 shifts every coordinate by -1, giving squared distance 3.",
+    "expr": "(-1-0)^2+(1-2)^2+(4-5)^2",
+    "exact": "3"
+  },
+  {
+    "id": "grad_opt_nonnegative_water_filling_value",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, KKT conditions",
+    "reason": "Adding x>=0 makes the projection (0,1/2,7/2), whose squared distance to (0,2,5) is 9/2.",
+    "expr": "(0-0)^2+(1/2-2)^2+(7/2-5)^2",
+    "exact": "9/2"
+  },
+  {
+    "id": "grad_opt_strict_complementarity_sum",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, KKT conditions",
+    "reason": "One active constraint has lambda=1, slack 0 and an inactive constraint has lambda=0, slack 3/2; both products sum to 0.",
+    "expr": "1*0+0*(3/2)",
+    "exact": "0"
+  },
+  {
+    "id": "grad_opt_kkt_primal_slack",
+    "source": "https://web.stanford.edu/class/ee364a/lectures/duality.pdf",
+    "reference": "Stanford EE364A Duality, KKT conditions",
+    "reason": "The projection point satisfies x+y=1 exactly, so its slack in x+y<=1 is 0.",
+    "expr": "1-(5/2-3/2)",
+    "exact": "0"
+  },
+  {
+    "id": "grad_opt_barrier_value",
+    "source": "https://web.stanford.edu/class/msande311/lecture13.pdf",
+    "reference": "Stanford CME307/MS&E311 Lecture 13, barrier functions",
+    "reason": "For phi(x)=-log x-log(1-x), phi(1/4)=-log(3/16)=log(16/3), evaluated with numeric digits 16 and atol 1e-14.",
+    "expr": "numeric(-log(1/4)-log(3/4),digits:16)",
+    "approx": 1.673976433571672,
+    "atol": 1e-14
+  },
+  {
+    "id": "grad_opt_barrier_gradient",
+    "source": "https://web.stanford.edu/class/msande311/lecture13.pdf",
+    "reference": "Stanford CME307/MS&E311 Lecture 13, barrier functions",
+    "reason": "phi'(x)=-1/x+1/(1-x), so phi'(1/4)=-4+4/3=-8/3.",
+    "expr": "-1/(1/4)+1/(3/4)",
+    "exact": "-8/3"
+  },
+  {
+    "id": "grad_opt_barrier_hessian",
+    "source": "https://web.stanford.edu/class/msande311/lecture13.pdf",
+    "reference": "Stanford CME307/MS&E311 Lecture 13, barrier functions",
+    "reason": "phi''(x)=1/x^2+1/(1-x)^2, so phi''(1/4)=16+16/9=160/9.",
+    "expr": "1/(1/4)^2+1/(3/4)^2",
+    "exact": "160/9"
+  },
+  {
+    "id": "grad_opt_analytic_center_interval",
+    "source": "https://web.stanford.edu/class/msande311/lecture13.pdf",
+    "reference": "Stanford CME307/MS&E311 Lecture 13, analytic center",
+    "reason": "The analytic center of [0,4] maximizes x(4-x), hence x=2.",
+    "expr": "linearSolve([[2]],[4]).solution[1]",
+    "exact": "2"
+  },
+  {
+    "id": "grad_opt_newton_decrement_squared",
+    "source": "https://web.stanford.edu/class/msande311/lecture13.pdf",
+    "reference": "Stanford CME307/MS&E311 Lecture 13, interior-point Newton system",
+    "reason": "For the barrier above, gradient squared divided by Hessian is (64/9)/(160/9)=2/5.",
+    "expr": "(-8/3)^2/(160/9)",
+    "exact": "2/5"
+  },
+  {
+    "id": "grad_opt_fraction_to_boundary",
+    "source": "https://web.stanford.edu/class/msande311/lecture13.pdf",
+    "reference": "Stanford CME307/MS&E311 Lecture 13, primal-dual interior point",
+    "reason": "From x=(2,1) in direction (-4,-1), positivity allows alpha<min(1/2,1)=1/2.",
+    "expr": "(1/2+1-abs(1/2-1))/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "grad_opt_damped_step_length",
+    "source": "https://web.stanford.edu/class/msande311/lecture13.pdf",
+    "reference": "Stanford CME307/MS&E311 Lecture 13, primal-dual interior point",
+    "reason": "Applying fraction-to-boundary factor 99/100 to alpha_max=1/2 gives 99/200.",
+    "expr": "(99/100)*(1/2)",
+    "exact": "99/200"
+  },
+  {
+    "id": "grad_opt_primal_dual_mu",
+    "source": "https://web.stanford.edu/class/msande311/lecture13.pdf",
+    "reference": "Stanford CME307/MS&E311 Lecture 13, complementarity",
+    "reason": "For x=(2,3), s=(1,2), mu=x^T s/2=(2+6)/2=4.",
+    "expr": "dot([2,3],[1,2])/2",
+    "exact": "4"
+  },
+  {
+    "id": "grad_opt_complementarity_residual",
+    "source": "https://web.stanford.edu/class/msande311/lecture13.pdf",
+    "reference": "Stanford CME307/MS&E311 Lecture 13, complementarity",
+    "reason": "The first complementarity residual x1 s1-mu is 2-4=-2.",
+    "expr": "2*1-4",
+    "exact": "-2"
+  },
+  {
+    "id": "grad_opt_affine_scaling_dx",
+    "source": "https://web.stanford.edu/class/msande311/lecture13.pdf",
+    "reference": "Stanford CME307/MS&E311 Lecture 13, primal-dual Newton equations",
+    "reason": "Eliminating the second primal-dual variables gives dx+2ds=-2 and 3dx+ds=3, whose solution has dx=8/5.",
+    "expr": "linearSolve([[1,2],[3,1]],[-2,3]).solution[1]",
+    "exact": "8/5"
+  },
+  {
+    "id": "grad_opt_log_barrier_third_derivative",
+    "source": "https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/",
+    "reference": "MIT 6.251J Lecture Notes, Interior point methods I-III",
+    "reason": "For phi=-log x, phi'''(x)=-2/x^3, so at x=2 it is -1/4.",
+    "expr": "-2/2^3",
+    "exact": "-1/4"
+  },
+  {
+    "id": "grad_opt_psd_determinant",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/b55ba133484c493b02b2f442643b8508_lec14.pdf",
+    "reference": "MIT 6.854J Lecture 14, Semidefinite Programming",
+    "reason": "[[5,2],[2,1]] has determinant 5-4=1 and positive trace, hence is positive definite.",
+    "expr": "5*1-2*2",
+    "exact": "1"
+  },
+  {
+    "id": "grad_opt_psd_min_eigenvalue_approx",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/b55ba133484c493b02b2f442643b8508_lec14.pdf",
+    "reference": "MIT 6.854J Lecture 14, Semidefinite Programming",
+    "reason": "The eigenvalues of [[5,2],[2,1]] are 3+/-2sqrt(2); the smaller is evaluated with numeric digits 16 and atol 1e-14.",
+    "expr": "numeric(3-2*sqrt(2),digits:16)",
+    "approx": 0.17157287525381,
+    "atol": 1e-14
+  },
+  {
+    "id": "grad_opt_schur_complement",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/b55ba133484c493b02b2f442643b8508_lec14.pdf",
+    "reference": "MIT 6.854J Lecture 14, Semidefinite Programming",
+    "reason": "For [[4,2],[2,3]], the Schur complement of 4 is 3-2*(1/4)*2=2.",
+    "expr": "3-2*(1/4)*2",
+    "exact": "2"
+  },
+  {
+    "id": "grad_opt_sdp_trace_optimum",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/b55ba133484c493b02b2f442643b8508_lec14.pdf",
+    "reference": "MIT 6.854J Lecture 14, SDP primal form",
+    "reason": "Minimizing trace X subject to X11=1, X22=4 and X PSD fixes the trace at 5, attained diagonally.",
+    "expr": "1+4",
+    "exact": "5"
+  },
+  {
+    "id": "grad_opt_sdp_offdiagonal_max",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/b55ba133484c493b02b2f442643b8508_lec14.pdf",
+    "reference": "MIT 6.854J Lecture 14, SDP primal form",
+    "reason": "PSD with unit diagonal entries implies |X12|<=sqrt(1*1)=1, and the bound is attainable.",
+    "expr": "sqrt(1*1)",
+    "exact": "1"
+  },
+  {
+    "id": "grad_opt_sdp_trace_lower_bound",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/b55ba133484c493b02b2f442643b8508_lec14.pdf",
+    "reference": "MIT 6.854J Lecture 14, SDP duality and weak duality",
+    "reason": "If X12=2 and X is PSD, trace X>=2|X12|=4 by AM-GM on the diagonal, attained by [[2,2],[2,2]].",
+    "expr": "2*abs(2)",
+    "exact": "4"
+  },
+  {
+    "id": "grad_opt_gram_determinant",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/b55ba133484c493b02b2f442643b8508_lec14.pdf",
+    "reference": "MIT 6.854J Lecture 14, Semidefinite Programming",
+    "reason": "Vectors (1,0) and (1,1) have Gram matrix [[1,1],[1,2]], whose determinant is 1.",
+    "expr": "1*2-1*1",
+    "exact": "1"
+  },
+  {
+    "id": "grad_opt_maxcut_sdp_triangle",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/b55ba133484c493b02b2f442643b8508_lec14.pdf",
+    "reference": "MIT 6.854J Lecture 14, SDP relaxation",
+    "reason": "Unit vectors at 120 degrees have pairwise inner product -1/2; three edges give SDP objective 3(1+1/2)/2=9/4.",
+    "expr": "3*(1-(-1/2))/2",
+    "exact": "9/4"
+  },
+  {
+    "id": "grad_opt_nuclear_norm_diagonal",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/b55ba133484c493b02b2f442643b8508_lec14.pdf",
+    "reference": "MIT 6.854J Lecture 14, conic programming",
+    "reason": "diag(3,-2) has singular values 3 and 2, so its nuclear norm is 5.",
+    "expr": "abs(3)+abs(-2)",
+    "exact": "5"
+  },
+  {
+    "id": "grad_opt_psd_projection_trace",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/b55ba133484c493b02b2f442643b8508_lec14.pdf",
+    "reference": "MIT 6.854J Lecture 14, Semidefinite Programming",
+    "reason": "Projecting diag(3,-1) onto the PSD cone clips the negative eigenvalue, giving diag(3,0) with trace 3.",
+    "expr": "3+0",
+    "exact": "3"
+  },
+  {
+    "id": "grad_opt_sos_polynomial_value",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/b55ba133484c493b02b2f442643b8508_lec14.pdf",
+    "reference": "MIT 6.854J Lecture 14, Semidefinite Programming",
+    "reason": "x^2+2xy+2y^2 has PSD Gram matrix [[1,1],[1,2]] and value 1-2+2=1 at (1,-1).",
+    "expr": "1^2+2*1*(-1)+2*(-1)^2",
+    "exact": "1"
+  },
+  {
+    "id": "grad_opt_lmi_minimum_t",
+    "source": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/b55ba133484c493b02b2f442643b8508_lec14.pdf",
+    "reference": "MIT 6.854J Lecture 14, Semidefinite Programming",
+    "reason": "[[t,1],[1,1]] is PSD exactly when t-1>=0, so the minimum feasible t is 1.",
+    "expr": "1/1",
+    "exact": "1"
+  },
+  {
+    "id": "grad_opt_box_worst_case",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2024fall/Lecture19_slides.pdf",
+    "reference": "Stanford CME307 Lecture 19, robust counterpart table",
+    "reason": "For a1 in [2,4], a2 in [1,3] and x=(2,-1), the worst case chooses a=(4,1), giving 7.",
+    "expr": "4*2+1*(-1)",
+    "exact": "7"
+  },
+  {
+    "id": "grad_opt_ellipsoidal_worst_case",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2024fall/Lecture19_slides.pdf",
+    "reference": "Stanford CME307 Lecture 19, ellipsoidal robust counterpart",
+    "reason": "Nominal value is 3 and radius 2 times ||(3,4)|| adds 10, so the ellipsoidal worst case is 13.",
+    "expr": "dot([1,2],[1,1])+2*sqrt(3^2+4^2)",
+    "exact": "13"
+  },
+  {
+    "id": "grad_opt_budget_gamma_two",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2024fall/Lecture19_slides.pdf",
+    "reference": "Stanford CME307 Lecture 19, budget uncertainty set",
+    "reason": "With Gamma=2 the two largest deviations 5 and 4 are added to nominal 10, giving 19.",
+    "expr": "10+5+4",
+    "exact": "19"
+  },
+  {
+    "id": "grad_opt_budget_fractional_gamma",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2024fall/Lecture19_slides.pdf",
+    "reference": "Stanford CME307 Lecture 19, budget uncertainty set",
+    "reason": "With Gamma=3/2, protection is 5 plus half of 4, so nominal 10 becomes 17.",
+    "expr": "10+5+(1/2)*4",
+    "exact": "17"
+  },
+  {
+    "id": "grad_opt_robust_constraint_slack",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2024fall/Lecture19_slides.pdf",
+    "reference": "Stanford CME307 Lecture 19, robust counterpart",
+    "reason": "Against bound 20, the ellipsoidal worst case 13 leaves robust slack 7.",
+    "expr": "20-13",
+    "exact": "7"
+  },
+  {
+    "id": "grad_opt_price_of_robustness",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2024fall/Lecture19_slides.pdf",
+    "reference": "Stanford CME307 Lecture 19, robust optimization trade-off",
+    "reason": "If nominal optimal cost is 10 and robust optimal cost is 17, the price of robustness is 7.",
+    "expr": "17-10",
+    "exact": "7"
+  },
+  {
+    "id": "grad_opt_minimax_regret",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2024fall/Lecture19_slides.pdf",
+    "reference": "Stanford CME307 Lecture 19, worst-case formulation",
+    "reason": "Decision A has max regret 10 while B has max regret 6, so the minimax regret is 6.",
+    "expr": "(10+6-abs(10-6))/2",
+    "exact": "6"
+  },
+  {
+    "id": "grad_opt_cvar_three_quarters",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2024fall/Lecture19_slides.pdf",
+    "reference": "Stanford CME307 Lecture 19, distributionally robust optimization",
+    "reason": "For equally likely losses 0,5,10,15, CVaR at alpha=3/4 is the worst quartile mean 15; the eta formula gives 10+4*(5/4)=15.",
+    "expr": "10+4*(1/4*5)",
+    "exact": "15"
+  },
+  {
+    "id": "grad_opt_cvar_one_half",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2024fall/Lecture19_slides.pdf",
+    "reference": "Stanford CME307 Lecture 19, distributionally robust optimization",
+    "reason": "For the same losses, CVaR at alpha=1/2 averages the worst half, (10+15)/2=25/2.",
+    "expr": "(10+15)/2",
+    "exact": "25/2"
+  },
+  {
+    "id": "grad_opt_chance_constraint_margin",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2024fall/Lecture19_slides.pdf",
+    "reference": "Stanford CME307 Lecture 19, calibrating uncertainty sets",
+    "reason": "A Gaussian 95 percent margin with sigma=2 is 2*1.6448536269514722, evaluated with numeric digits 16 and atol 1e-14.",
+    "expr": "numeric(2*16448536269514722/10000000000000000,digits:16)",
+    "approx": 3.289707253902944,
+    "atol": 1e-14
+  },
+  {
+    "id": "grad_opt_moment_dro_second_moment",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2024fall/Lecture19_slides.pdf",
+    "reference": "Stanford CME307 Lecture 19, distributionally robust optimization",
+    "reason": "With mean 0 and variance at most 4, the worst second moment is 0^2+4=4.",
+    "expr": "0^2+4",
+    "exact": "4"
+  },
+  {
+    "id": "grad_opt_robust_portfolio_return",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2024fall/Lecture19_slides.pdf",
+    "reference": "Stanford CME307 Lecture 19, robust portfolio example",
+    "reason": "Equal weights in assets with nominal returns 1/10 and 1/20 give 3/40; box uncertainty subtracts 1/50, leaving 11/200.",
+    "expr": "(1/10+1/20)/2-1/50",
+    "exact": "11/200"
+  },
+  {
+    "id": "grad_opt_bertsimas_probability_bound",
+    "source": "https://stanford-cme-307.github.io/web/lectures/2024fall/Lecture19_slides.pdf",
+    "reference": "Stanford CME307 Lecture 19, high-probability constraint satisfaction",
+    "reason": "The budget bound exp(-Gamma^2/(2n)) at Gamma=2, n=8 is exp(-1/4), evaluated with numeric digits 16 and atol 1e-14.",
+    "expr": "numeric(exp(-1/4),digits:16)",
+    "approx": 0.778800783071405,
+    "atol": 1e-14
+  }
+]

@@ -1,0 +1,523 @@
+[
+  {
+    "id": "meas35_union_inclusion_exclusion",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "m(A union B)=m(A)+m(B)-m(A cap B)=5/6+3/4-1/3=5/4.",
+    "expr": "5/6+3/4-1/3",
+    "exact": "5/4"
+  },
+  {
+    "id": "meas35_complement_in_unit_interval",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "Complement of a set of measure 7/12 in [0,1] has measure 1-7/12=5/12.",
+    "expr": "1-7/12",
+    "exact": "5/12"
+  },
+  {
+    "id": "meas35_symmetric_difference_measure",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "m(A triangle B)=m(A)+m(B)-2m(A cap B)=2/3+5/6-2*(1/4)=1.",
+    "expr": "2/3+5/6-2*(1/4)",
+    "exact": "1"
+  },
+  {
+    "id": "meas35_disjoint_union_three_intervals",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "Disjoint intervals of lengths 1/8, 3/16, 5/16 have total measure 3/4.",
+    "expr": "1/8+3/16+5/16",
+    "exact": "5/8"
+  },
+  {
+    "id": "meas35_cantor_removed_first_three_stages",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "Removed lengths 1/3+2/9+4/27=19/27 after three stages, tending to 1.",
+    "expr": "1/3+2/9+4/27",
+    "exact": "19/27"
+  },
+  {
+    "id": "meas35_dyadic_intervals_total_length",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "Eight dyadic intervals of length 1/16 plus four of length 1/8 total 8/16+4/8=1.",
+    "expr": "8*(1/16)+4*(1/8)",
+    "exact": "1"
+  },
+  {
+    "id": "meas35_translation_invariance_interval",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "Translating [2/7,9/7] by 5 gives [37/7,44/7], still length 1.",
+    "expr": "44/7-37/7",
+    "exact": "1"
+  },
+  {
+    "id": "meas35_dilation_measure_factor_three",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "Dilating a set of measure 4/9 by factor 3 multiplies Lebesgue measure by 3, giving 4/3.",
+    "expr": "3*(4/9)",
+    "exact": "4/3"
+  },
+  {
+    "id": "meas35_reflection_interval_length",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "Reflecting [-3/5,7/5] gives [-7/5,3/5], length 2.",
+    "expr": "3/5-(-7/5)",
+    "exact": "2"
+  },
+  {
+    "id": "meas35_rational_cover_outer_measure_bound",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "Covering the k-th rational by length eps/2^k with eps=1/5: first four lengths sum to (1/5)(1/2+1/4+1/8+1/16)=3/16, below eps.",
+    "expr": "(1/5)*(1/2+1/4+1/8+1/16)",
+    "exact": "3/16"
+  },
+  {
+    "id": "meas35_subadditivity_three_sets_bound",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "Countable subadditivity bound for three sets of measures 1/6,1/4,1/3 is their sum 3/4.",
+    "expr": "1/6+1/4+1/3",
+    "exact": "3/4"
+  },
+  {
+    "id": "meas35_limsup_tail_measure_bound",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "If m(A_k)=2^-k then m(limsup A_k)<=sum_{k>=5}2^-k=1/16 by Borel-Cantelli.",
+    "expr": "sum(k in 5..12, 1/2^k)+1/4096",
+    "exact": "1/16"
+  },
+  {
+    "id": "meas35_simple_four_values",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "Simple integral: 5*(1/6)-3*(1/4)+2*(1/3)+7*(1/4)=7/2.",
+    "expr": "5*(1/6)-3*(1/4)+2*(1/3)+7*(1/4)",
+    "exact": "5/2"
+  },
+  {
+    "id": "meas35_indicator_union_disjoint",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "Integral of indicator of [0,1/5] union [2/5,4/5] is 1/5+2/5=3/5.",
+    "expr": "1/5+2/5",
+    "exact": "3/5"
+  },
+  {
+    "id": "meas35_piecewise_linear_constant",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "int_0^2 x dx + int_2^3 3 dx = 2+3=5 by additivity.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x, x, 0, 2)+integrate(3, x, 2, 3)",
+    "exact": "5"
+  },
+  {
+    "id": "meas35_reciprocal_integral_log_residual",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/e407e57ea631a29148ee94afecef7d33_MIT18_102s21_lec12.pdf",
+    "reference": "MIT 18.102 Lecture 12, integrable functions and dominated convergence",
+    "reason": "int_0^3 dx/(1+x)=log 4; residual is zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(1/(1+x), x, 0, 3)-log(4))",
+    "exact": "0"
+  },
+  {
+    "id": "meas35_exp_decay_rate_three_residual",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/e407e57ea631a29148ee94afecef7d33_MIT18_102s21_lec12.pdf",
+    "reference": "MIT 18.102 Lecture 12, integrable functions and dominated convergence",
+    "reason": "int_0^1 exp(-3x) dx=(1-exp(-3))/3; residual is zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(exp(-3*x), x, 0, 1)-(1-exp(-3))/3)",
+    "exact": "0"
+  },
+  {
+    "id": "meas35_singular_cube_root_integral",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "Nonnegative singular integrand x^(-1/3) on [0,8] has integral (3/2)*8^(2/3)=6.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1/x^(1/3), x, 0, 8)",
+    "exact": "6"
+  },
+  {
+    "id": "meas35_layer_cake_quadratic_decay",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "For f=3(1-x)^2 on [0,1], layer cake / direct integration gives int f =1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(3*(1-x)^2, x, 0, 1)",
+    "exact": "1"
+  },
+  {
+    "id": "meas35_expectation_density_two_x",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "Density 2x on [0,1] has mean int 2x^2 dx=2/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(2*x^2, x, 0, 1)",
+    "exact": "2/3"
+  },
+  {
+    "id": "meas35_variance_triangular_density",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "For density 2x on [0,1], E[X^2]=1/2 and mean 2/3, so variance=1/2-4/9=1/18.",
+    "expr": "1/2-(2/3)^2",
+    "exact": "1/18"
+  },
+  {
+    "id": "meas35_counting_measure_reciprocal_squares",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "Counting-measure integral partial sum 1+1/4+1/9+1/16=205/144.",
+    "expr": "1+1/4+1/9+1/16",
+    "exact": "205/144"
+  },
+  {
+    "id": "meas35_positive_negative_parts_x_minus_two",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/e407e57ea631a29148ee94afecef7d33_MIT18_102s21_lec12.pdf",
+    "reference": "MIT 18.102 Lecture 12, integrable functions and dominated convergence",
+    "reason": "For f=x-2 on [0,5], int f+ =9/2 and int f- =2, so int f=5/2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x-2, x, 0, 5)",
+    "exact": "5/2"
+  },
+  {
+    "id": "meas35_integral_abs_x_minus_one",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/e407e57ea631a29148ee94afecef7d33_MIT18_102s21_lec12.pdf",
+    "reference": "MIT 18.102 Lecture 12, integrable functions and dominated convergence",
+    "reason": "int_0^3 |x-1| dx = 1/2+2=5/2 by splitting at 1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(abs(x-1), x, 0, 3)",
+    "exact": "5/2"
+  },
+  {
+    "id": "meas35_integral_min_x_one",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/e407e57ea631a29148ee94afecef7d33_MIT18_102s21_lec12.pdf",
+    "reference": "MIT 18.102 Lecture 12, integrable functions and dominated convergence",
+    "reason": "min(x,1) on [0,2]: int_0^1 x dx + int_1^2 1 dx = 1/2+1=3/2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x, x, 0, 1)+integrate(1, x, 1, 2)",
+    "exact": "3/2"
+  },
+  {
+    "id": "meas35_integral_floor_steps",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions",
+    "reason": "floor(x) on [0,4] is a simple function with integral 0+1+2+3=6.",
+    "expr": "0+1+2+3",
+    "exact": "6"
+  },
+  {
+    "id": "meas35_mct_one_minus_power_twelve",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions (Monotone Convergence Theorem)",
+    "reason": "1-x^12 increases to 1 a.e. on [0,1]; integral 1-1/13=12/13.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1-x^12, x, 0, 1)",
+    "exact": "12/13"
+  },
+  {
+    "id": "meas35_mct_geometric_partial_eight",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions (Monotone Convergence Theorem)",
+    "reason": "Partial sums of 2^-k: eight terms from k=1 give 255/256, increasing to 1.",
+    "expr": "sum(k in 1..8, 1/2^k)",
+    "exact": "255/256"
+  },
+  {
+    "id": "meas35_mct_indicator_expanding_twenty",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions (Monotone Convergence Theorem)",
+    "reason": "Indicator of [0,1-1/20] has integral 19/20, increasing to 1.",
+    "expr": "19/20",
+    "exact": "19/20"
+  },
+  {
+    "id": "meas35_mct_truncated_singular_six",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions (Monotone Convergence Theorem)",
+    "reason": "min(6,1/sqrt(x)) on [0,1]: split at 1/36 gives 1/6+(2-1/3)=11/6, below limit 2.",
+    "setup": "symbol x: Real",
+    "expr": "6*(1/36)+integrate(1/sqrt(x), x, 1/36, 1)",
+    "exact": "11/6"
+  },
+  {
+    "id": "meas35_fatou_escaping_spike_twelve",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions (Fatou's Lemma)",
+    "reason": "Spike 12 on (0,1/12) has integral 1 but pointwise limit 0 a.e.; Fatou gap 1.",
+    "expr": "12*(1/12)-0",
+    "exact": "1"
+  },
+  {
+    "id": "meas35_fatou_moving_bump_height_three",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions (Fatou's Lemma)",
+    "reason": "Bump of height 3 on [n,n+1/3] has integral 1 for all n yet tends to 0 pointwise; gap 1.",
+    "expr": "3*(1/3)",
+    "exact": "1"
+  },
+  {
+    "id": "meas35_fatou_typewriter_level_five",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions (Fatou's Lemma)",
+    "reason": "Typewriter interval at level 5 has length 1/32, integral 1/32, while liminf of functions is 0.",
+    "expr": "1/32",
+    "exact": "1/32"
+  },
+  {
+    "id": "meas35_dct_rational_quadratic_residual",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/e407e57ea631a29148ee94afecef7d33_MIT18_102s21_lec12.pdf",
+    "reference": "MIT 18.102 Lecture 12, integrable functions and dominated convergence",
+    "reason": "x^2/(1+x^2) dominated by 1 on [0,2]; integral 2-arctan 2, residual zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(x^2/(1+x^2), x, 0, 2)-(2-atan(2)))",
+    "exact": "0"
+  },
+  {
+    "id": "meas35_dct_sin_scaled_five",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/e407e57ea631a29148ee94afecef7d33_MIT18_102s21_lec12.pdf",
+    "reference": "MIT 18.102 Lecture 12, integrable functions and dominated convergence",
+    "reason": "sin(5x)/5 dominated by 1/5, tends to 0; integral on [0,pi] is 2/25.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(5*x)/5, x, 0, pi)",
+    "exact": "2/25"
+  },
+  {
+    "id": "meas35_dct_exp_scaled_four_residual",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/e407e57ea631a29148ee94afecef7d33_MIT18_102s21_lec12.pdf",
+    "reference": "MIT 18.102 Lecture 12, integrable functions and dominated convergence",
+    "reason": "exp(-4x) on [0,1] dominated by 1; integral (1-exp(-4))/4, residual zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(exp(-4*x), x, 0, 1)-(1-exp(-4))/4)",
+    "exact": "0"
+  },
+  {
+    "id": "meas35_diff_under_integral_exp_rate_two",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/e407e57ea631a29148ee94afecef7d33_MIT18_102s21_lec12.pdf",
+    "reference": "MIT 18.102 Lecture 12, integrable functions and dominated convergence",
+    "reason": "Differentiating int_0^1 exp(-a x) dx at a=2 gives int_0^1 -x exp(-2x) dx=(3 exp(-2)-1)/4; residual zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(-x*exp(-2*x), x, 0, 1)-(3*exp(-2)-1)/4)",
+    "exact": "0"
+  },
+  {
+    "id": "meas35_egorov_exceptional_measure_sixtyfourth",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/e407e57ea631a29148ee94afecef7d33_MIT18_102s21_lec12.pdf",
+    "reference": "MIT 18.102 Lecture 12, integrable functions and dominated convergence",
+    "reason": "Egorov: uniform convergence off a set of measure 1/64 leaves good set measure 63/64 in [0,1].",
+    "expr": "1-1/64",
+    "exact": "63/64"
+  },
+  {
+    "id": "meas35_ae_but_not_l1_spike_twenty",
+    "source": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/c8a8b5c725392343a92e40314bec1c9a_AH5jnR3RxJU.pdf",
+    "reference": "MIT RES.6-012, convergence in probability",
+    "reason": "20*1_(0,1/20) tends to 0 a.e. and in measure but L1 norm stays 1.",
+    "expr": "20*(1/20)",
+    "exact": "1"
+  },
+  {
+    "id": "meas35_l2_norm_x_squared_unit",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/aad5fcf3b0f85788519a0324258dd296_MIT18_102s21_lec13.pdf",
+    "reference": "MIT 18.102 Lecture 13, Lp spaces (Definitions 128-133, Theorems 130-131)",
+    "reason": "||x^2||_2 on [0,1]=sqrt(int x^4)=1/sqrt(5). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(sqrt(integrate(x^4, x, 0, 1)), digits: 16)",
+    "approx": 0.447213595499958,
+    "atol": 1e-14
+  },
+  {
+    "id": "meas35_l4_norm_fourth_power_linear",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/aad5fcf3b0f85788519a0324258dd296_MIT18_102s21_lec13.pdf",
+    "reference": "MIT 18.102 Lecture 13, Lp spaces (Definitions 128-133, Theorems 130-131)",
+    "reason": "||x||_4^4 on [0,2]=int_0^2 x^4 dx=32/5.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^4, x, 0, 2)",
+    "exact": "32/5"
+  },
+  {
+    "id": "meas35_holder_conjugate_seven",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/aad5fcf3b0f85788519a0324258dd296_MIT18_102s21_lec13.pdf",
+    "reference": "MIT 18.102 Lecture 13, Lp spaces (Definitions 128-133, Theorems 130-131)",
+    "reason": "Holder conjugates p=7, q=7/6 satisfy 1/7+6/7=1.",
+    "expr": "1/7+6/7",
+    "exact": "1"
+  },
+  {
+    "id": "meas35_holder_integral_x_cubed",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/aad5fcf3b0f85788519a0324258dd296_MIT18_102s21_lec13.pdf",
+    "reference": "MIT 18.102 Lecture 13, Lp spaces (Definitions 128-133, Theorems 130-131)",
+    "reason": "int_0^1 x*x^2 dx=1/4, bounded by ||x||_2||x^2||_2=1/sqrt(15).",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^3, x, 0, 1)",
+    "exact": "1/4"
+  },
+  {
+    "id": "meas35_minkowski_l2_orthogonal_gap",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/aad5fcf3b0f85788519a0324258dd296_MIT18_102s21_lec13.pdf",
+    "reference": "MIT 18.102 Lecture 13, Lp spaces (Definitions 128-133, Theorems 130-131)",
+    "reason": "For f=1, g=x-1/2 on [0,1] (orthogonal), ||f+g||_2^2=1+1/12=13/12.",
+    "setup": "symbol x: Real",
+    "expr": "1+integrate((x-1/2)^2, x, 0, 1)",
+    "exact": "13/12"
+  },
+  {
+    "id": "meas35_essential_supremum_modified_constant",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/aad5fcf3b0f85788519a0324258dd296_MIT18_102s21_lec13.pdf",
+    "reference": "MIT 18.102 Lecture 13, Lp spaces (Definitions 128-133, Theorems 130-131)",
+    "reason": "f=3 except f=100 on rationals has essential supremum 3; excess over a.e. value is 0.",
+    "expr": "3-3",
+    "exact": "0"
+  },
+  {
+    "id": "meas35_lp_inclusion_l6_l3_gap",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/aad5fcf3b0f85788519a0324258dd296_MIT18_102s21_lec13.pdf",
+    "reference": "MIT 18.102 Lecture 13, Lp spaces (Definitions 128-133, Theorems 130-131)",
+    "reason": "On [0,1], x: ||x||_6^6=1/7 and ||x||_3^3=1/4, gap 1/4-1/7=3/28.",
+    "expr": "1/4-1/7",
+    "exact": "3/28"
+  },
+  {
+    "id": "meas35_interpolation_exponent_theta",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/aad5fcf3b0f85788519a0324258dd296_MIT18_102s21_lec13.pdf",
+    "reference": "MIT 18.102 Lecture 13, Lp spaces (Definitions 128-133, Theorems 130-131)",
+    "reason": "Interpolation 1/4=(1-theta)/2+theta/6 gives theta=3/4; check (1/4)/2+(3/4)/6=1/4.",
+    "expr": "(1/4)/2+(3/4)/6",
+    "exact": "1/4"
+  },
+  {
+    "id": "meas35_markov_inequality_bound_five",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/aad5fcf3b0f85788519a0324258dd296_MIT18_102s21_lec13.pdf",
+    "reference": "MIT 18.102 Lecture 13, Lp spaces (Definitions 128-133, Theorems 130-131)",
+    "reason": "Markov: P(X>=5)<=E[X]/5; with E[X]=3/2 the bound is 3/10.",
+    "expr": "(3/2)/5",
+    "exact": "3/10"
+  },
+  {
+    "id": "meas35_chebyshev_variance_bound_eight",
+    "source": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/c8a8b5c725392343a92e40314bec1c9a_AH5jnR3RxJU.pdf",
+    "reference": "MIT RES.6-012, convergence in probability",
+    "reason": "Chebyshev with variance 4 and epsilon 8 gives bound 4/64=1/16.",
+    "expr": "4/64",
+    "exact": "1/16"
+  },
+  {
+    "id": "meas35_jensen_square_mean_gap",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/aad5fcf3b0f85788519a0324258dd296_MIT18_102s21_lec13.pdf",
+    "reference": "MIT 18.102 Lecture 13, Lp spaces (Definitions 128-133, Theorems 130-131)",
+    "reason": "Jensen gap for square: int_0^1 x^2 dx-(int_0^1 x dx)^2=1/3-1/4=1/12.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^2, x, 0, 1)-(integrate(x, x, 0, 1))^2",
+    "exact": "1/12"
+  },
+  {
+    "id": "meas35_young_inequality_product_bound",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/aad5fcf3b0f85788519a0324258dd296_MIT18_102s21_lec13.pdf",
+    "reference": "MIT 18.102 Lecture 13, Lp spaces (Definitions 128-133, Theorems 130-131)",
+    "reason": "Young: ab<=a^2/2+b^2/2; at a=2,b=1/2 the bound is 2+1/8=17/8.",
+    "expr": "2^2/2+(1/2)^2/2",
+    "exact": "17/8"
+  },
+  {
+    "id": "meas35_fubini_product_cos",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/e407e57ea631a29148ee94afecef7d33_MIT18_102s21_lec12.pdf",
+    "reference": "MIT 18.102 Lecture 12, integrable functions and dominated convergence",
+    "reason": "Separable: (int_0^(pi/2) cos x dx)(int_0^2 y dy)=1*2=2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(cos(x), x, 0, pi/2)*integrate(x, x, 0, 2)",
+    "exact": "2"
+  },
+  {
+    "id": "meas35_tonelli_series_integral_powers",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/615c26170233747c081d6dab928f7d91_MIT18_102s21_lec11.pdf",
+    "reference": "MIT 18.102 Lecture 11, Lebesgue integral of nonnegative functions (interchanging summation and integration)",
+    "reason": "sum_{k=1}^5 int_0^1 x^k dx=1/2+1/3+1/4+1/5+1/6=29/20.",
+    "expr": "sum(k in 1..5, 1/(k+1))",
+    "exact": "29/20"
+  },
+  {
+    "id": "meas35_radon_nikodym_density_decreasing",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/e407e57ea631a29148ee94afecef7d33_MIT18_102s21_lec12.pdf",
+    "reference": "MIT 18.102 Lecture 12, integrable functions and dominated convergence",
+    "reason": "Density 2(1-x) integrates to 1 and gives mass int_0^(1/2)2(1-x)dx=3/4.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(2*(1-x), x, 0, 1/2)",
+    "exact": "3/4"
+  },
+  {
+    "id": "meas35_conditional_expectation_half_interval",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/aad5fcf3b0f85788519a0324258dd296_MIT18_102s21_lec13.pdf",
+    "reference": "MIT 18.102 Lecture 13, Lp spaces (Definitions 128-133, Theorems 130-131)",
+    "reason": "Conditional expectation of x^2 given [0,1/2] (uniform) is average (1/24)/(1/2)=1/12.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^2, x, 0, 1/2)/(1/2)",
+    "exact": "1/12"
+  },
+  {
+    "id": "meas35_total_probability_mixture",
+    "source": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/c8a8b5c725392343a92e40314bec1c9a_AH5jnR3RxJU.pdf",
+    "reference": "MIT RES.6-012, convergence in probability",
+    "reason": "Total probability: (2/5)(1/3)+(3/5)(5/6)=19/30.",
+    "expr": "(2/5)*(1/3)+(3/5)*(5/6)",
+    "exact": "19/30"
+  },
+  {
+    "id": "meas35_borel_cantelli_cubes_partial",
+    "source": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/c8a8b5c725392343a92e40314bec1c9a_AH5jnR3RxJU.pdf",
+    "reference": "MIT RES.6-012, convergence in probability",
+    "reason": "sum 1/k^3 converges (Borel-Cantelli: a.s. finitely often); partial k=1..3 is 251/216.",
+    "expr": "1+1/8+1/27",
+    "exact": "251/216"
+  },
+  {
+    "id": "meas35_slln_sample_mean_variance",
+    "source": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/c8a8b5c725392343a92e40314bec1c9a_AH5jnR3RxJU.pdf",
+    "reference": "MIT RES.6-012, convergence in probability",
+    "reason": "Sample mean of n=400 iid variance-9 variables has variance 9/400.",
+    "expr": "9/400",
+    "exact": "9/400"
+  },
+  {
+    "id": "meas35_characteristic_function_uniform_point",
+    "source": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/c8a8b5c725392343a92e40314bec1c9a_AH5jnR3RxJU.pdf",
+    "reference": "MIT RES.6-012, convergence in probability",
+    "reason": "Uniform[-1,1] characteristic function at t=pi/2 is sin(pi/2)/(pi/2)=2/pi; residual with pi factor: (2/pi)*pi/2=1.",
+    "expr": "simplify((2/pi)*(pi/2))",
+    "exact": "1"
+  },
+  {
+    "id": "meas35_mgf_exponential_rate_two_at_one",
+    "source": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/c8a8b5c725392343a92e40314bec1c9a_AH5jnR3RxJU.pdf",
+    "reference": "MIT RES.6-012, convergence in probability",
+    "reason": "Exponential rate 2 MGF at t=1 is 2/(2-1)=2, checked numerically. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(2/(2-1), digits: 16)",
+    "approx": 2.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "meas35_mutual_information_independent_gap",
+    "source": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/c8a8b5c725392343a92e40314bec1c9a_AH5jnR3RxJU.pdf",
+    "reference": "MIT RES.6-012, convergence in probability",
+    "reason": "Independent variables have mutual information 0; joint entropy 5/2 minus marginals 1 and 3/2 is 0.",
+    "expr": "1+3/2-5/2",
+    "exact": "0"
+  },
+  {
+    "id": "meas35_absolute_continuity_density_nonnegative",
+    "source": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/e407e57ea631a29148ee94afecef7d33_MIT18_102s21_lec12.pdf",
+    "reference": "MIT 18.102 Lecture 12, integrable functions and dominated convergence",
+    "reason": "A Radon-Nikodym density must be nonnegative a.e.; density 2(1-x) on [0,1] has minimum 0 at x=1, so 0>=0 holds.",
+    "expr": "0 >= 0",
+    "boolean": true
+  }
+]

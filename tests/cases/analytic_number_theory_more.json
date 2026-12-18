@@ -1,0 +1,623 @@
+[
+  {
+    "id": "ant36_zeta_14",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/resources/mit18_785f21_lec17/",
+    "reference": "MIT 18.785 Lecture 17, functional equation",
+    "reason": "Bernoulli formula with B_14=7/6 gives zeta(14)=(2/18243225)pi^14. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*pi^14/18243225, digits: 16)",
+    "approx": 1.000061248135059,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_zeta_16",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/resources/mit18_785f21_lec17/",
+    "reference": "MIT 18.785 Lecture 17, functional equation",
+    "reason": "Bernoulli formula with B_16=-3617/510 gives zeta(16)=(3617/325641566250)pi^16. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(3617*pi^16/325641566250, digits: 16)",
+    "approx": 1.000015282259409,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_zeta_18",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/resources/mit18_785f21_lec17/",
+    "reference": "MIT 18.785 Lecture 17, functional equation",
+    "reason": "Bernoulli formula with B_18=43867/798 gives zeta(18)=(43867/38979295480125)pi^18. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(43867*pi^18/38979295480125, digits: 16)",
+    "approx": 1.000003817293265,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_zeta_20",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/resources/mit18_785f21_lec17/",
+    "reference": "MIT 18.785 Lecture 17, functional equation",
+    "reason": "Bernoulli formula with B_20=-174611/330 gives zeta(20)=(174611/1531329465290625)pi^20. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(174611*pi^20/1531329465290625, digits: 16)",
+    "approx": 1.000000953962034,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_zeta_neg_7",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/resources/mit18_785f21_lec17/",
+    "reference": "MIT 18.785 Lecture 17, functional equation",
+    "reason": "For odd negative arguments zeta(-7)=-B_8/8, with B_8=-1/30.",
+    "expr": "-(-1/30)/8",
+    "exact": "1/240"
+  },
+  {
+    "id": "ant36_zeta_neg_9",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/resources/mit18_785f21_lec17/",
+    "reference": "MIT 18.785 Lecture 17, functional equation",
+    "reason": "For odd negative arguments zeta(-9)=-B_10/10, with B_10=5/66.",
+    "expr": "-(5/66)/10",
+    "exact": "-1/132"
+  },
+  {
+    "id": "ant36_zeta_neg_13",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/resources/mit18_785f21_lec17/",
+    "reference": "MIT 18.785 Lecture 17, functional equation",
+    "reason": "For odd negative arguments zeta(-13)=-B_14/14, with B_14=7/6.",
+    "expr": "-(7/6)/14",
+    "exact": "-1/12"
+  },
+  {
+    "id": "ant36_zeta_neg_15",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/resources/mit18_785f21_lec17/",
+    "reference": "MIT 18.785 Lecture 17, functional equation",
+    "reason": "For odd negative arguments zeta(-15)=-B_16/16, with B_16=-3617/510.",
+    "expr": "-(-3617/510)/16",
+    "exact": "3617/8160"
+  },
+  {
+    "id": "ant36_zeta_neg_17",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/resources/mit18_785f21_lec17/",
+    "reference": "MIT 18.785 Lecture 17, functional equation",
+    "reason": "For odd negative arguments zeta(-17)=-B_18/18, with B_18=43867/798.",
+    "expr": "-(43867/798)/18",
+    "exact": "-43867/14364"
+  },
+  {
+    "id": "ant36_eta_three_partial_500",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec16.pdf",
+    "reference": "MIT 18.785 Lecture 16, Riemann zeta function and prime number theorem",
+    "reason": "Sum the first 500 alternating reciprocal cubes in the Dirichlet eta series at s=3. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sum(k in 1..500, (-1)^(k+1)/k^3), digits: 16)",
+    "approx": 0.901542673381696,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_eta_six",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec16.pdf",
+    "reference": "MIT 18.785 Lecture 16, Riemann zeta function and prime number theorem",
+    "reason": "eta(6)=(1-2^-5)zeta(6)=(31/32)(pi^6/945). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(31*pi^6/(32*945), digits: 16)",
+    "approx": 0.985551091297435,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_eta_eight",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec16.pdf",
+    "reference": "MIT 18.785 Lecture 16, Riemann zeta function and prime number theorem",
+    "reason": "eta(8)=(1-2^-7)zeta(8)=(127/128)(pi^8/9450). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(127*pi^8/(128*9450), digits: 16)",
+    "approx": 0.996233001852648,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_zeta_prime_zero",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/resources/mit18_785f21_lec17/",
+    "reference": "MIT 18.785 Lecture 17, functional equation",
+    "reason": "The functional equation gives zeta prime at zero as -(1/2)log(2pi). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-log(2*pi)/2, digits: 16)",
+    "approx": -0.918938533204673,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_completed_zeta_four",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/resources/mit18_785f21_lec17/",
+    "reference": "MIT 18.785 Lecture 17, functional equation",
+    "reason": "Completed zeta at 4 is pi^-2 Gamma(2) zeta(4)=pi^2/90. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(pi^2/90, digits: 16)",
+    "approx": 0.109662271123215,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_completed_zeta_six",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/resources/mit18_785f21_lec17/",
+    "reference": "MIT 18.785 Lecture 17, functional equation",
+    "reason": "Completed zeta at 6 is pi^-3 Gamma(3) zeta(6)=2pi^3/945. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*pi^3/945, digits: 16)",
+    "approx": 0.065621749587936,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_theta_30",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec16.pdf",
+    "reference": "MIT 18.785 Lecture 16, Riemann zeta function and prime number theorem",
+    "reason": "Chebyshev theta(30) is the sum of log p over primes p<=30. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(2)+log(3)+log(5)+log(7)+log(11)+log(13)+log(17)+log(19)+log(23)+log(29), digits: 16)",
+    "approx": 22.590394530115656,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_psi_30",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec16.pdf",
+    "reference": "MIT 18.785 Lecture 16, Riemann zeta function and prime number theorem",
+    "reason": "Chebyshev psi(30) counts log p once for each prime power p^k<=30. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(4*log(2)+3*log(3)+2*log(5)+log(7)+log(11)+log(13)+log(17)+log(19)+log(23)+log(29), digits: 16)",
+    "approx": 28.476498561565812,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_theta_50",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec16.pdf",
+    "reference": "MIT 18.785 Lecture 16, Riemann zeta function and prime number theorem",
+    "reason": "Chebyshev theta(50) is the sum of log p over primes p<=50. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(2)+log(3)+log(5)+log(7)+log(11)+log(13)+log(17)+log(19)+log(23)+log(29)+log(31)+log(37)+log(41)+log(43)+log(47), digits: 16)",
+    "approx": 40.960219431352954,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_psi_50",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec16.pdf",
+    "reference": "MIT 18.785 Lecture 16, Riemann zeta function and prime number theorem",
+    "reason": "Chebyshev psi(50) counts log p once for each prime power p^k<=50. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(5*log(2)+3*log(3)+2*log(5)+2*log(7)+log(11)+log(13)+log(17)+log(19)+log(23)+log(29)+log(31)+log(37)+log(41)+log(43)+log(47), digits: 16)",
+    "approx": 49.48538079241837,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_prime_reciprocals_19",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Dirichlet L-functions and primes in arithmetic progressions Theorem 18.3 (Mertens)",
+    "reason": "Add reciprocal primes through 19 over a common denominator.",
+    "expr": "1/2+1/3+1/5+1/7+1/11+1/13+1/17+1/19",
+    "exact": "14117683/9699690"
+  },
+  {
+    "id": "ant36_prime_reciprocals_23",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Dirichlet L-functions and primes in arithmetic progressions Theorem 18.3 (Mertens)",
+    "reason": "Add reciprocal primes through 23 over a common denominator.",
+    "expr": "1/2+1/3+1/5+1/7+1/11+1/13+1/17+1/19+1/23",
+    "exact": "334406399/223092870"
+  },
+  {
+    "id": "ant36_mertens_product_11",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Dirichlet L-functions and primes in arithmetic progressions Theorem 18.3 (Mertens)",
+    "reason": "Multiply (1-1/p) over primes p<=11.",
+    "expr": "(1-1/2)*(1-1/3)*(1-1/5)*(1-1/7)*(1-1/11)",
+    "exact": "16/77"
+  },
+  {
+    "id": "ant36_mertens_product_13",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Dirichlet L-functions and primes in arithmetic progressions Theorem 18.3 (Mertens)",
+    "reason": "Multiply (1-1/p) over primes p<=13.",
+    "expr": "(1-1/2)*(1-1/3)*(1-1/5)*(1-1/7)*(1-1/11)*(1-1/13)",
+    "exact": "192/1001"
+  },
+  {
+    "id": "ant36_mertens_log_prime_sum_13",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 1",
+    "reason": "Add (log p)/p over primes p<=13, the finite sum in Mertens first theorem. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(2)/2+log(3)/3+log(5)/5+log(7)/7+log(11)/11+log(13)/13, digits: 16)",
+    "approx": 1.727946709213372,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_mertens_log_prime_sum_19",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 1",
+    "reason": "Add (log p)/p over primes p<=19, the finite sum in Mertens first theorem. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(2)/2+log(3)/3+log(5)/5+log(7)/7+log(11)/11+log(13)/13+log(17)/17+log(19)/19, digits: 16)",
+    "approx": 2.049576790274974,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_pnt_ratio_1000",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec16.pdf",
+    "reference": "MIT 18.785 Lecture 16, Riemann zeta function and prime number theorem",
+    "reason": "pi(1000)=168, so pi(1000)/(1000/log 1000)=168 log(1000)/1000. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(168*log(1000)/1000, digits: 16)",
+    "approx": 1.160502886868999,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_theta_100_ratio",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec16.pdf",
+    "reference": "MIT 18.785 Lecture 16, Riemann zeta function and prime number theorem",
+    "reason": "Divide theta(100), the sum of log p for p<=97, by 100. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((log(2)+log(3)+log(5)+log(7)+log(11)+log(13)+log(17)+log(19)+log(23)+log(29)+log(31)+log(37)+log(41)+log(43)+log(47)+log(53)+log(59)+log(61)+log(67)+log(71)+log(73)+log(79)+log(83)+log(89)+log(97))/100, digits: 16)",
+    "approx": 0.837283903990639,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_psi_100_ratio",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec16.pdf",
+    "reference": "MIT 18.785 Lecture 16, Riemann zeta function and prime number theorem",
+    "reason": "Divide psi(100), counting every prime power up to 100, by 100. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((6*log(2)+4*log(3)+2*log(5)+2*log(7)+log(11)+log(13)+log(17)+log(19)+log(23)+log(29)+log(31)+log(37)+log(41)+log(43)+log(47)+log(53)+log(59)+log(61)+log(67)+log(71)+log(73)+log(79)+log(83)+log(89)+log(97))/100, digits: 16)",
+    "approx": 0.940453112293574,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_offset_log_integral_20",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec16.pdf",
+    "reference": "MIT 18.785 Lecture 16, Riemann zeta function and prime number theorem",
+    "reason": "The offset logarithmic integral Li(20) is the integral of 1/log t from 2 to 20. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(integrate(1/log(t), t, 2, 20), digits: 16)",
+    "approx": 8.86013619751533,
+    "atol": 1e-14,
+    "setup": "symbol t: Real"
+  },
+  {
+    "id": "ant36_offset_log_integral_50",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec16.pdf",
+    "reference": "MIT 18.785 Lecture 16, Riemann zeta function and prime number theorem",
+    "reason": "The offset logarithmic integral Li(50) is the integral of 1/log t from 2 to 50. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(integrate(1/log(t), t, 2, 50), digits: 16)",
+    "approx": 17.42353258468869,
+    "atol": 1e-14,
+    "setup": "symbol t: Real"
+  },
+  {
+    "id": "ant36_divisor_summatory_20",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 2",
+    "reason": "Dirichlet hyperbola identity: sum_{n<=20} tau(n)=sum_{k<=20} floor(20/k).",
+    "expr": "sum(k in 1..20, floor(20/k))",
+    "exact": "66"
+  },
+  {
+    "id": "ant36_divisor_summatory_50",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 2",
+    "reason": "Dirichlet hyperbola identity: sum_{n<=50} tau(n)=sum_{k<=50} floor(50/k).",
+    "expr": "sum(k in 1..50, floor(50/k))",
+    "exact": "207"
+  },
+  {
+    "id": "ant36_divisor_summatory_100",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 2",
+    "reason": "Dirichlet hyperbola identity: sum_{n<=100} tau(n)=sum_{k<=100} floor(100/k).",
+    "expr": "sum(k in 1..100, floor(100/k))",
+    "exact": "482"
+  },
+  {
+    "id": "ant36_phi_summatory_20",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 2",
+    "reason": "Add phi(1) through phi(20) from their prime factorizations.",
+    "expr": "1+1+2+2+4+2+6+4+6+4+10+4+12+6+8+8+16+6+18+8",
+    "exact": "128"
+  },
+  {
+    "id": "ant36_phi_summatory_30",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 2",
+    "reason": "Add phi(1) through phi(30) from their prime factorizations.",
+    "expr": "1+1+2+2+4+2+6+4+6+4+10+4+12+6+8+8+16+6+18+8+12+10+22+8+20+12+18+12+28+8",
+    "exact": "278"
+  },
+  {
+    "id": "ant36_mertens_function_20",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 1",
+    "reason": "Mertens M(20) is the sum of mu(n) for n<=20, with mu vanishing on non-squarefree n.",
+    "expr": "1+(-1)+(-1)+0+(-1)+1+(-1)+0+0+1+(-1)+0+(-1)+1+1+0+(-1)+0+(-1)+0",
+    "exact": "-3"
+  },
+  {
+    "id": "ant36_mertens_function_50",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 1",
+    "reason": "Mertens M(50) is the sum of mu(n) for n<=50, with mu vanishing on non-squarefree n.",
+    "expr": "1+(-1)+(-1)+0+(-1)+1+(-1)+0+0+1+(-1)+0+(-1)+1+1+0+(-1)+0+(-1)+0+1+1+(-1)+0+0+1+0+0+(-1)+(-1)+(-1)+0+1+1+1+0+(-1)+1+1+0+(-1)+(-1)+(-1)+0+0+1+(-1)+0+0+0",
+    "exact": "-3"
+  },
+  {
+    "id": "ant36_liouville_summatory_20",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 2",
+    "reason": "Add Liouville lambda(n)=(-1)^Omega(n) for n<=20.",
+    "expr": "1+(-1)+(-1)+1+(-1)+1+(-1)+(-1)+1+1+(-1)+(-1)+(-1)+1+1+1+(-1)+(-1)+(-1)+(-1)",
+    "exact": "-4"
+  },
+  {
+    "id": "ant36_squarefree_count_30",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 2",
+    "reason": "mu(n)^2 is the squarefree indicator; add it for n<=30.",
+    "expr": "1+1+1+0+1+1+1+0+0+1+1+0+1+1+1+0+1+0+1+0+1+1+1+0+0+1+0+0+1+1",
+    "exact": "19"
+  },
+  {
+    "id": "ant36_sigma_summatory_20",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 2",
+    "reason": "Add sigma(n), the divisor-sum function, for n<=20.",
+    "expr": "1+3+4+7+6+12+8+15+13+18+12+28+14+24+24+31+18+39+20+42",
+    "exact": "339"
+  },
+  {
+    "id": "ant36_von_mangoldt_summatory_20",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 1",
+    "reason": "Summatory von Mangoldt through 20 is psi(20), counting prime powers 2,4,8,16 and 3,9 with multiplicity. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(4*log(2)+2*log(3)+log(5)+log(7)+log(11)+log(13)+log(17)+log(19), digits: 16)",
+    "approx": 19.265658314547977,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_log_factorial_20",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 2",
+    "reason": "The summatory logarithm through 20 is log(20!). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sum(n in 1..20, log(n)), digits: 16)",
+    "approx": 42.335616460753485,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_tau_convolution_36",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 2",
+    "reason": "The zeta^3 coefficient at 36 is sum_{d|36} tau(d) over divisors 1,2,3,4,6,9,12,18,36.",
+    "expr": "1+2+2+3+4+3+6+6+9",
+    "exact": "36"
+  },
+  {
+    "id": "ant36_divisor_d3_72",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 2",
+    "reason": "72=2^3*3^2, so d_3(72)=C(5,2)C(4,2)=10*6.",
+    "expr": "10*6",
+    "exact": "60"
+  },
+  {
+    "id": "ant36_mu_over_n_partial_20",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset9.pdf",
+    "reference": "MIT 18.785 Problem Set 9, Mertens theorems and Dirichlet series Problem 1",
+    "reason": "Add mu(n)/n for n<=20, omitting non-squarefree terms where mu(n)=0.",
+    "expr": "1/1+(-1)/2+(-1)/3+(-1)/5+1/6+(-1)/7+1/10+(-1)/11+(-1)/13+1/14+1/15+(-1)/17+(-1)/19",
+    "exact": "-81988/1616615"
+  },
+  {
+    "id": "ant36_principal_l_residue_mod6",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Dirichlet L-functions and primes in arithmetic progressions Section 18.3",
+    "reason": "The principal L-function modulo 6 has residue product over p|6 of (1-1/p)=phi(6)/6.",
+    "expr": "(1-1/2)*(1-1/3)",
+    "exact": "1/3"
+  },
+  {
+    "id": "ant36_principal_l_residue_mod8",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Dirichlet L-functions and primes in arithmetic progressions Section 18.3",
+    "reason": "The principal L-function modulo 8 has residue product over p|8 of (1-1/p)=phi(8)/8.",
+    "expr": "(1-1/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "ant36_principal_l_residue_mod9",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Dirichlet L-functions and primes in arithmetic progressions Section 18.3",
+    "reason": "The principal L-function modulo 9 has residue product over p|9 of (1-1/p)=phi(9)/9.",
+    "expr": "(1-1/3)",
+    "exact": "2/3"
+  },
+  {
+    "id": "ant36_principal_l_residue_mod10",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Dirichlet L-functions and primes in arithmetic progressions Section 18.3",
+    "reason": "The principal L-function modulo 10 has residue product over p|10 of (1-1/p)=phi(10)/10.",
+    "expr": "(1-1/2)*(1-1/5)",
+    "exact": "2/5"
+  },
+  {
+    "id": "ant36_principal_l_residue_mod15",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Dirichlet L-functions and primes in arithmetic progressions Section 18.3",
+    "reason": "The principal L-function modulo 15 has residue product over p|15 of (1-1/p)=phi(15)/15.",
+    "expr": "(1-1/3)*(1-1/5)",
+    "exact": "8/15"
+  },
+  {
+    "id": "ant36_l_one_chi_7",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "For discriminant -7, class number 1 and two roots of unity give L(1,chi)=2pi*1/(2sqrt(7)). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1*pi/sqrt(7), digits: 16)",
+    "approx": 1.187410411723726,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_l_one_chi_11",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "For discriminant -11, class number 1 and two roots of unity give L(1,chi)=2pi*1/(2sqrt(11)). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1*pi/sqrt(11), digits: 16)",
+    "approx": 0.947225825099483,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_l_one_chi_19",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "For discriminant -19, class number 1 and two roots of unity give L(1,chi)=2pi*1/(2sqrt(19)). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1*pi/sqrt(19), digits: 16)",
+    "approx": 0.720730784145668,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_l_one_chi_15",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "For discriminant -15, class number 2 and two roots of unity give L(1,chi)=2pi*2/(2sqrt(15)). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*pi/sqrt(15), digits: 16)",
+    "approx": 1.622311470389445,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_l_one_chi_20",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "For discriminant -20, class number 2 and two roots of unity give L(1,chi)=2pi*2/(2sqrt(20)). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*pi/sqrt(20), digits: 16)",
+    "approx": 1.404962946208145,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_l_one_chi8",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "For Q(sqrt(2)), class number 1 and regulator log(1+sqrt(2)) give L(1,chi_8)=log(1+sqrt(2))/sqrt(2). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(1+sqrt(2))/sqrt(2), digits: 16)",
+    "approx": 0.623225240140231,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_l_one_chi5",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "For Q(sqrt(5)), class number 1 and regulator log((1+sqrt(5))/2) give L(1,chi_5)=2log((1+sqrt(5))/2)/sqrt(5). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*log((1+sqrt(5))/2)/sqrt(5), digits: 16)",
+    "approx": 0.430408940964004,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_l_one_chi12",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "For Q(sqrt(3)), class number 1 and regulator log(2+sqrt(3)) give L(1,chi_12)=log(2+sqrt(3))/sqrt(3). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(2+sqrt(3))/sqrt(3), digits: 16)",
+    "approx": 0.760345996300946,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_l_neg_one_chi4",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Dirichlet L-functions and primes in arithmetic progressions Section 18.3",
+    "reason": "Generalized Bernoulli B_{2,chi_4}=-1/3, and L(-1,chi_4)=-B_{2,chi_4}/2.",
+    "expr": "-(-1/3)/2",
+    "exact": "1/6"
+  },
+  {
+    "id": "ant36_dedekind_gaussian_two",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "zeta_{Q(i)}(2)=zeta(2)L(2,chi_4)=(pi^2/6) times Catalan constant. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(pi^2/6*0.915965594177219, digits: 16)",
+    "approx": 1.506703009922985,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_dedekind_eisenstein_two",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "zeta_{Q(sqrt(-3))}(2)=zeta(2)L(2,chi_3), with L(2,chi_3)=0.781302412896486 from its residue-class series. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(pi^2/6*0.781302412896486, digits: 16)",
+    "approx": 1.285190955484149,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_dedekind_sqrt5_two",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "zeta_{Q(sqrt(5))}(2)=zeta(2)L(2,chi_5)=2pi^4/(75sqrt(5)). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*pi^4/(75*sqrt(5)), digits: 16)",
+    "approx": 1.161671195618639,
+    "atol": 1e-14
+  },
+  {
+    "id": "ant36_gaussian_euler_split_5",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "5 splits in Q(i), so at s=2 the Euler factor is (1-5^-2)^-2=(25/24)^2.",
+    "expr": "(25/24)^2",
+    "exact": "625/576"
+  },
+  {
+    "id": "ant36_gaussian_euler_inert_3",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "3 is inert in Q(i), so at s=2 the Euler factor is (1-3^-4)^-1=81/80.",
+    "expr": "81/80",
+    "exact": "81/80"
+  },
+  {
+    "id": "ant36_eisenstein_euler_split_7",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "7 splits in Q(sqrt(-3)), so at s=2 the Euler factor is (1-7^-2)^-2=(49/48)^2.",
+    "expr": "(49/48)^2",
+    "exact": "2401/2304"
+  },
+  {
+    "id": "ant36_eisenstein_euler_inert_5",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "5 is inert in Q(sqrt(-3)), so at s=2 the Euler factor is (1-5^-4)^-1=625/624.",
+    "expr": "625/624",
+    "exact": "625/624"
+  },
+  {
+    "id": "ant36_eisenstein_euler_ramified_3",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "3 ramifies in Q(sqrt(-3)), so at s=2 the Euler factor is (1-3^-2)^-1=9/8.",
+    "expr": "9/8",
+    "exact": "9/8"
+  },
+  {
+    "id": "ant36_gaussian_ideal_count_10",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "Gaussian ideal counts by norm 1 through 10 are 1,1,0,1,2,0,0,1,1,2.",
+    "expr": "1+1+0+1+2+0+0+1+1+2",
+    "exact": "9"
+  },
+  {
+    "id": "ant36_eisenstein_ideal_count_10",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "Eisenstein ideal counts by norm 1 through 10 are 1,0,1,1,0,0,2,0,1,0.",
+    "expr": "1+0+1+1+0+0+2+0+1+0",
+    "exact": "6"
+  },
+  {
+    "id": "ant36_sieve_coprime_210_count_100",
+    "source": "https://ocw.mit.edu/courses/18-156-projection-theory-spring-2025/resources/mit18_156_s25_lec07_pdf/",
+    "reference": "MIT 18.156 Lecture 7, applications of the large sieve to number theory",
+    "reason": "Inclusion-exclusion over squarefree divisors of 210 counts integers up to 100 coprime to 2,3,5,7.",
+    "expr": "floor(100/1)-floor(100/2)-floor(100/3)-floor(100/5)+floor(100/6)-floor(100/7)+floor(100/10)+floor(100/14)+floor(100/15)+floor(100/21)-floor(100/30)+floor(100/35)-floor(100/42)-floor(100/70)-floor(100/105)+floor(100/210)",
+    "exact": "22"
+  },
+  {
+    "id": "ant36_goldbach_representations_100",
+    "source": "https://ocw.mit.edu/courses/18-156-projection-theory-spring-2025/resources/mit18_156_s25_lec07_pdf/",
+    "reference": "MIT 18.156 Lecture 7, applications of the large sieve to number theory",
+    "reason": "Trial division by 2 through 10 detects primality below 100. Count p from 11 to 50 with 100-p prime, then add the representation 3+97; the p values are 3,11,17,29,41,47.",
+    "expr": "1+sum(n in 11..50, (if sum(d in 2..10, if n-d*floor(n/d)=0 then 1 else 0)=0 then 1 else 0)*(if sum(d in 2..10, if (100-n)-d*floor((100-n)/d)=0 then 1 else 0)=0 then 1 else 0))",
+    "exact": "6"
+  },
+  {
+    "id": "ant36_twin_prime_pairs_100",
+    "source": "https://ocw.mit.edu/courses/18-156-projection-theory-spring-2025/resources/mit18_156_s25_lec07_pdf/",
+    "reference": "MIT 18.156 Lecture 7, applications of the large sieve to number theory",
+    "reason": "Trial division by 2 through 10 detects primality below 100. Count odd lower members from 11 to 97 with the next odd number prime, then add pairs (3,5) and (5,7).",
+    "expr": "2+sum(n in 5..48, (if sum(d in 2..10, if (2*n+1)-d*floor((2*n+1)/d)=0 then 1 else 0)=0 then 1 else 0)*(if sum(d in 2..10, if (2*n+3)-d*floor((2*n+3)/d)=0 then 1 else 0)=0 then 1 else 0))",
+    "exact": "8"
+  },
+  {
+    "id": "ant36_goldbach_singular_series_100",
+    "source": "https://ocw.mit.edu/courses/18-156-projection-theory-spring-2025/resources/mit18_156_s25_lec07_pdf/",
+    "reference": "MIT 18.156 Lecture 7, applications of the large sieve to number theory",
+    "reason": "For 100=4*5^2, the Goldbach singular-series factor is 2C_2(5-1)/(5-2)=8C_2/3, where C_2 is the twin-prime constant. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(8*0.66016181584687/3, digits: 16)",
+    "approx": 1.760431508924986,
+    "atol": 1e-14
+  }
+]

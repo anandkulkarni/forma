@@ -1,0 +1,492 @@
+[
+  {
+    "id": "gradastro_hydrostatic_gradient_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 11.2",
+    "reason": "Scaled hydrostatic equilibrium dP/dr=-GMrho/r^2 with G=2,M=3,rho=5,r=4 gives -30/16.",
+    "expr": "-(2*3*5)/(4^2)",
+    "exact": "-15/8"
+  },
+  {
+    "id": "gradastro_mass_shell_derivative_over_pi",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 11.2",
+    "reason": "Mass continuity dm/dr=4 pi r^2 rho; at r=3,rho=2 this is 72 pi, divided by pi.",
+    "expr": "simplify((4*pi*3^2*2)/pi)",
+    "exact": "72"
+  },
+  {
+    "id": "gradastro_polytrope_n1_mean_central_density",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 13",
+    "reason": "For n=1, theta=sin(xi)/xi, xi1=pi and mean/central density=3/pi^2. Approx rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(3/pi^2, digits: 16)",
+    "approx": 0.303963550927013,
+    "atol": 1e-14
+  },
+  {
+    "id": "gradastro_polytrope_n0_surface",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 13",
+    "reason": "For n=0, theta=1-xi^2/6, whose first zero is sqrt(6). Approx rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(sqrt(6), digits: 16)",
+    "approx": 2.449489742783178,
+    "atol": 1e-14
+  },
+  {
+    "id": "gradastro_polytrope_n5_theta_sqrt3",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 13",
+    "reason": "For n=5, theta=(1+xi^2/3)^(-1/2); at xi=sqrt(3) this is 1/sqrt(2). Approx rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric((1+3/3)^(-1/2), digits: 16)",
+    "approx": 0.707106781186547,
+    "atol": 1e-14
+  },
+  {
+    "id": "gradastro_gamma_polytrope_n_three_halves",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 13",
+    "reason": "Polytropic gamma=1+1/n; n=3/2 gives 5/3.",
+    "expr": "1+1/(3/2)",
+    "exact": "5/3"
+  },
+  {
+    "id": "gradastro_gamma_polytrope_n_three",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 13",
+    "reason": "Polytropic gamma=1+1/n; n=3 gives 4/3.",
+    "expr": "1+1/3",
+    "exact": "4/3"
+  },
+  {
+    "id": "gradastro_adiabatic_gradient_gamma_five_thirds",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 12.3",
+    "reason": "Adiabatic gradient (gamma-1)/gamma at gamma=5/3 is (2/3)/(5/3).",
+    "expr": "(5/3-1)/(5/3)",
+    "exact": "2/5"
+  },
+  {
+    "id": "gradastro_schwarzschild_stability_margin",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 12.3",
+    "reason": "A radiative gradient 3/10 lies below adiabatic 2/5 by 1/10, so the layer is Schwarzschild-stable.",
+    "expr": "2/5-3/10",
+    "exact": "1/10"
+  },
+  {
+    "id": "gradastro_virial_kinetic_from_potential",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 10.8",
+    "reason": "Virial equilibrium 2K+U=0 with U=-12 gives K=6 in scaled energy units.",
+    "expr": "-(-12)/2",
+    "exact": "6"
+  },
+  {
+    "id": "gradastro_virial_total_energy",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 10.8",
+    "reason": "Virial equilibrium gives total energy E=U/2; U=-12 gives -6.",
+    "expr": "-12/2",
+    "exact": "-6"
+  },
+  {
+    "id": "gradastro_kelvin_helmholtz_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 10.5",
+    "reason": "Scaled Kelvin-Helmholtz time GM^2/(RL) with G=2,M=3,R=3,L=4 is 18/12.",
+    "expr": "(2*3^2)/(3*4)",
+    "exact": "3/2"
+  },
+  {
+    "id": "gradastro_sound_crossing_time",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 10.3",
+    "reason": "Sound-crossing time R/c_s with R=12 and c_s=3 is 4 scaled time units.",
+    "expr": "12/3",
+    "exact": "4"
+  },
+  {
+    "id": "gradastro_jeans_length_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 18.3",
+    "reason": "Jeans length c_s sqrt(pi/(G rho)); c_s=2 and G rho=4 pi give 2*(1/2).",
+    "expr": "simplify(2*sqrt(pi/(4*pi)))",
+    "exact": "1"
+  },
+  {
+    "id": "gradastro_jeans_mass_temperature_doubling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 18.3",
+    "reason": "At fixed density Jeans mass scales as T^(3/2); doubling T gives 2^(3/2). Approx rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(2^(3/2), digits: 16)",
+    "approx": 2.82842712474619,
+    "atol": 1e-14
+  },
+  {
+    "id": "gradastro_eddington_luminosity_over_pi",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 19.3",
+    "reason": "Eddington luminosity 4 pi G M c/kappa with scaled G=2,M=3,c=5,kappa=6 is 20 pi, divided by pi.",
+    "expr": "simplify((4*pi*2*3*5/6)/pi)",
+    "exact": "20"
+  },
+  {
+    "id": "gradastro_eddington_ratio",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 19.3",
+    "reason": "Luminosity 3 against Eddington luminosity 12 gives Eddington ratio 1/4.",
+    "expr": "3/12",
+    "exact": "1/4"
+  },
+  {
+    "id": "gradastro_gas_pressure_fraction",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 11.3",
+    "reason": "With gas and radiation pressures 3 and 1, the gas-pressure fraction beta is 3/4.",
+    "expr": "3/(3+1)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gradastro_kramers_opacity_temperature_doubling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 9.5",
+    "reason": "Kramers opacity scales as T^(-7/2) at fixed density; doubling T gives 2^(-7/2). Approx rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(2^(-7/2), digits: 16)",
+    "approx": 0.088388347648318,
+    "atol": 1e-14
+  },
+  {
+    "id": "gradastro_radiative_gradient_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 29.2",
+    "reason": "Scaled radiative-gradient proportionality kappa L P/(M T^4) with factors 2,8,3 over 4,16 gives 48/64.",
+    "expr": "(2*8*3)/(4*16)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gradastro_homology_luminosity_mass_quadrupling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 11.5",
+    "reason": "Homology scaling L proportional to M^(7/2); quadrupling mass gives 4^(7/2)=128.",
+    "expr": "simplify(4^(7/2))",
+    "exact": "128"
+  },
+  {
+    "id": "gradastro_bondi_radius_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.5",
+    "reason": "Bondi radius 2GM/c_s^2 with scaled GM=6 and c_s=3 is 12/9.",
+    "expr": "(2*6)/(3^2)",
+    "exact": "4/3"
+  },
+  {
+    "id": "gradastro_bondi_sonic_radius_gamma_four_thirds",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.5",
+    "reason": "Bondi sonic radius ((5-3gamma)/4)GM/c_s^2; gamma=4/3 and GM/c_s^2=6/9 give (1/4)(2/3).",
+    "expr": "((5-3*(4/3))/4)*(6/9)",
+    "exact": "1/6"
+  },
+  {
+    "id": "gradastro_bondi_rate_over_pi",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.5",
+    "reason": "Bondi rate 4 pi lambda G^2 M^2 rho/c_s^3 with lambda=1/2,G=2,M=3,rho=2,c_s=2 is 18 pi, divided by pi.",
+    "expr": "simplify((4*pi*(1/2)*2^2*3^2*2/2^3)/pi)",
+    "exact": "18"
+  },
+  {
+    "id": "gradastro_hoyle_lyttleton_radius",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.5",
+    "reason": "Hoyle-Lyttleton radius 2GM/v^2 with scaled GM=8 and v=4 is 16/16.",
+    "expr": "(2*8)/(4^2)",
+    "exact": "1"
+  },
+  {
+    "id": "gradastro_accretion_luminosity_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.5",
+    "reason": "Accretion luminosity GM Mdot/R with scaled GM=10,Mdot=3,R=6 is 30/6.",
+    "expr": "(2*5*3)/6",
+    "exact": "5"
+  },
+  {
+    "id": "gradastro_disk_luminosity_half",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.5",
+    "reason": "A Newtonian thin disk radiates GM Mdot/(2R_in); scaled GM=10,Mdot=3,R_in=6 gives 30/12.",
+    "expr": "(2*5*3)/(2*6)",
+    "exact": "5/2"
+  },
+  {
+    "id": "gradastro_kerr_max_accretion_efficiency",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.5",
+    "reason": "Extremal Kerr ISCO efficiency 1-1/sqrt(3) is about 0.4227. Approx rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(1-1/sqrt(3), digits: 16)",
+    "approx": 0.422649730810374,
+    "atol": 1e-14
+  },
+  {
+    "id": "gradastro_isco_schwarzschild_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 22.4",
+    "reason": "Schwarzschild ISCO 6GM/c^2 with scaled GM=2,c^2=4 is 12/4.",
+    "expr": "6*2/4",
+    "exact": "3"
+  },
+  {
+    "id": "gradastro_photon_sphere_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 22.4",
+    "reason": "Photon sphere 3GM/c^2 with scaled GM=2,c^2=4 is 6/4.",
+    "expr": "3*2/4",
+    "exact": "3/2"
+  },
+  {
+    "id": "gradastro_disk_temperature_radius_sixteen",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.5",
+    "reason": "Thin-disk temperature scales as r^(-3/4); increasing radius by 16 multiplies T by 16^(-3/4).",
+    "expr": "simplify(16^(-3/4))",
+    "exact": "1/8"
+  },
+  {
+    "id": "gradastro_kepler_omega_radius_quadrupling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.5",
+    "reason": "Keplerian Omega scales as r^(-3/2); quadrupling r gives 4^(-3/2).",
+    "expr": "simplify(4^(-3/2))",
+    "exact": "1/8"
+  },
+  {
+    "id": "gradastro_orbital_period_radius_quadrupling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.5",
+    "reason": "Kepler period scales as r^(3/2); quadrupling r gives 4^(3/2)=8.",
+    "expr": "simplify(4^(3/2))",
+    "exact": "8"
+  },
+  {
+    "id": "gradastro_alpha_viscosity",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.6",
+    "reason": "Alpha viscosity nu=alpha c_s H with alpha=1/10,c_s=6,H=2 gives 12/10.",
+    "expr": "(1/10)*6*2",
+    "exact": "6/5"
+  },
+  {
+    "id": "gradastro_viscous_time",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.6",
+    "reason": "Viscous time r^2/nu with r=6 and nu=6/5 is 36 divided by 6/5.",
+    "expr": "36/(6/5)",
+    "exact": "30"
+  },
+  {
+    "id": "gradastro_disk_inflow_speed",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.6",
+    "reason": "Steady thin-disk inflow speed 3nu/(2r) with nu=6/5,r=6 is 18/60.",
+    "expr": "(3*(6/5))/(2*6)",
+    "exact": "3/10"
+  },
+  {
+    "id": "gradastro_surface_density_times_pi",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.6",
+    "reason": "Steady disk Sigma=Mdot/(3 pi nu); Mdot=9,nu=2 gives Sigma=3/(2pi), multiplied by pi.",
+    "expr": "simplify(pi*9/(3*pi*2))",
+    "exact": "3/2"
+  },
+  {
+    "id": "gradastro_toomre_q_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.6",
+    "reason": "Toomre Q=c_s Omega/(pi G Sigma); c_s Omega=6,G=1,Sigma=6/pi gives Q=1, marginal stability.",
+    "expr": "simplify((2*3)/(pi*1*(6/pi)))",
+    "exact": "1"
+  },
+  {
+    "id": "gradastro_roche_lobe_q_one",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.3",
+    "reason": "Eggleton Roche-lobe radius at mass ratio q=1 is 0.49/(0.6+ln 2) of the separation. Approx rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric((49/100)/((3/5)+log(2)), digits: 16)",
+    "approx": 0.378920518380456,
+    "atol": 1e-14
+  },
+  {
+    "id": "gradastro_eddington_accretion_rate_scaled",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.5",
+    "reason": "Eddington accretion rate L_Edd/(eta c^2) with L_Edd=12,eta=1/10,c^2=4 is 12/(2/5).",
+    "expr": "12/((1/10)*4)",
+    "exact": "30"
+  },
+  {
+    "id": "gradastro_salpeter_time_efficiency_ratio",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.5",
+    "reason": "Salpeter growth time is proportional to efficiency eta; eta=1/10 versus 1/20 doubles it.",
+    "expr": "(1/10)/(1/20)",
+    "exact": "2"
+  },
+  {
+    "id": "gradastro_alpha_disk_sigma_alpha_scaling",
+    "source": "https://www.mit.edu/~iancross/8901_2019A/astrophysics_lecture_notes_2019_Crossfield.pdf",
+    "reference": "MIT 8.901 Astrophysics I (graduate), Sec. 23.6",
+    "reason": "Gas-pressure alpha-disk Sigma scales as alpha^(-4/5); increasing alpha by 32 gives 32^(-4/5).",
+    "expr": "simplify(32^(-4/5))",
+    "exact": "1/16"
+  },
+  {
+    "id": "gradastro_friedmann_hubble_squared_over_pi",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 10, Cosmological Principle and Dynamics",
+    "reason": "Flat Friedmann equation H^2=8 pi G rho/3; scaled G=3,rho=2 gives H^2=16 pi, divided by pi.",
+    "expr": "simplify((8*pi*3*2/3)/pi)",
+    "exact": "16"
+  },
+  {
+    "id": "gradastro_critical_density_times_pi",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 10, Cosmological Principle and Dynamics",
+    "reason": "Critical density 3H^2/(8 pi G); H=4,G=2 gives 3/pi, multiplied by pi.",
+    "expr": "simplify(pi*3*4^2/(8*pi*2))",
+    "exact": "3"
+  },
+  {
+    "id": "gradastro_curvature_omega",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 10, Cosmological Principle and Dynamics",
+    "reason": "Curvature fraction 1-Omega_total with Omega_total=3/10+3/5=9/10 gives 1/10.",
+    "expr": "1-(3/10+3/5)",
+    "exact": "1/10"
+  },
+  {
+    "id": "gradastro_matter_density_ratio_z_one",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 10, Cosmological Principle and Dynamics",
+    "reason": "Matter density scales as (1+z)^3; at z=1 the factor is 8.",
+    "expr": "(1+1)^3",
+    "exact": "8"
+  },
+  {
+    "id": "gradastro_radiation_density_ratio_z_one",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 10, Cosmological Principle and Dynamics",
+    "reason": "Radiation density scales as (1+z)^4; at z=1 the factor is 16.",
+    "expr": "(1+1)^4",
+    "exact": "16"
+  },
+  {
+    "id": "gradastro_deceleration_parameter",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 10, Cosmological Principle and Dynamics",
+    "reason": "q0=Omega_m/2-Omega_Lambda with 3/10 and 7/10 gives 3/20-14/20.",
+    "expr": "(3/10)/2-7/10",
+    "exact": "-11/20"
+  },
+  {
+    "id": "gradastro_radiation_equation_of_state",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 10, Cosmological Principle and Dynamics",
+    "reason": "Radiation pressure over density w=p/rho with scaled p=2,rho=6 is 1/3.",
+    "expr": "2/6",
+    "exact": "1/3"
+  },
+  {
+    "id": "gradastro_density_scaling_exponent_radiation",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 10, Cosmological Principle and Dynamics",
+    "reason": "Density scales as a^(-3(1+w)); w=1/3 gives exponent -4.",
+    "expr": "-3*(1+1/3)",
+    "exact": "-4"
+  },
+  {
+    "id": "gradastro_comoving_distance_matter_z_three",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 11, Observational Cosmology",
+    "reason": "Flat matter comoving distance in units c/H0 is 2(1-1/sqrt(1+z)); z=3 gives 2(1-1/2).",
+    "expr": "2*(1-1/sqrt(4))",
+    "exact": "1"
+  },
+  {
+    "id": "gradastro_particle_horizon_matter_ratio",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 11, Observational Cosmology",
+    "reason": "Flat matter particle horizon 2c/H0 divided by Hubble distance c/H0 is 2.",
+    "expr": "(2*12/3)/(12/3)",
+    "exact": "2"
+  },
+  {
+    "id": "gradastro_growth_factor_scale_ratio",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 13, Linear Perturbation Theory",
+    "reason": "Matter-era linear growth D is proportional to a; a=1/2 versus 1/4 doubles D.",
+    "expr": "(1/2)/(1/4)",
+    "exact": "2"
+  },
+  {
+    "id": "gradastro_spherical_collapse_delta_c",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 16, Spherical Collapse and the Mass Function",
+    "reason": "Spherical-collapse threshold delta_c=(3/5)(3 pi/2)^(2/3), about 1.686. Approx rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric((3/5)*((3*pi)/2)^(2/3), digits: 16)",
+    "approx": 1.686470199841145,
+    "atol": 1e-14
+  },
+  {
+    "id": "gradastro_virial_overdensity",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 16, Spherical Collapse and the Mass Function",
+    "reason": "Einstein-de Sitter virial overdensity is 18 pi^2, about 177.65; tolerance scaled to magnitude. Approx rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(18*pi^2, digits: 16)",
+    "approx": 177.65287921960845,
+    "atol": 1e-12
+  },
+  {
+    "id": "gradastro_turnaround_overdensity",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 16, Spherical Collapse and the Mass Function",
+    "reason": "Spherical-collapse turnaround overdensity is (3 pi/4)^2, about 5.55. Approx rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric((3*pi/4)^2, digits: 16)",
+    "approx": 5.551652475612764,
+    "atol": 1e-14
+  },
+  {
+    "id": "gradastro_lookback_fraction_matter_z_three",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 11, Observational Cosmology",
+    "reason": "Matter-era lookback fraction 1-(1+z)^(-3/2); z=3 gives 1-1/8.",
+    "expr": "simplify(1-4^(-3/2))",
+    "exact": "7/8"
+  },
+  {
+    "id": "gradastro_luminosity_angular_diameter_ratio_z_one",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 11, Observational Cosmology",
+    "reason": "Etherington relation gives d_L/d_A=(1+z)^2; z=1 gives 4.",
+    "expr": "(1+1)^2",
+    "exact": "4"
+  },
+  {
+    "id": "gradastro_slow_roll_spectral_index",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 12, Inflation",
+    "reason": "Slow-roll n_s=1-6 epsilon+2 eta with epsilon=1/100,eta=1/50 gives 49/50.",
+    "expr": "1-6*(1/100)+2*(1/50)",
+    "exact": "49/50"
+  },
+  {
+    "id": "gradastro_tensor_scalar_ratio",
+    "source": "https://ocw.mit.edu/courses/8-902-astrophysics-ii-fall-2023/lists/lecture-notes/",
+    "reference": "MIT 8.902 Astrophysics II (graduate), Lecture 12, Inflation",
+    "reason": "Slow-roll tensor-to-scalar ratio r=16 epsilon; epsilon=1/100 gives 4/25.",
+    "expr": "16*(1/100)",
+    "exact": "4/25"
+  }
+]

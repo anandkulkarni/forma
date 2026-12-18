@@ -1,0 +1,533 @@
+[
+  {
+    "id": "stat2_reg_slope",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class26_pset_sol.pdf",
+    "reference": "MIT 18.05 Class 26 Problem 2, least-squares slope formula",
+    "reason": "Sxy=15 and Sxx=10 for the five points, so slope=15/10=3/2.",
+    "expr": "15/10",
+    "exact": "3/2"
+  },
+  {
+    "id": "stat2_reg_intercept",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class26_pset_sol.pdf",
+    "reference": "MIT 18.05 Class 26 Problem 2, intercept formula",
+    "reason": "Intercept=ybar-slope*xbar=24/5-(3/2)*3=3/10.",
+    "expr": "24/5-(3/2)*3",
+    "exact": "3/10"
+  },
+  {
+    "id": "stat2_reg_fitted_at_four",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "Fitted value at x=4 is 3/10+(3/2)*4=63/10.",
+    "expr": "3/10+(3/2)*4",
+    "exact": "63/10"
+  },
+  {
+    "id": "stat2_reg_residual_at_two",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "At x=2 fitted 33/10 and observed 3, residual=3-33/10=-3/10.",
+    "expr": "3-(3/10+(3/2)*2)",
+    "exact": "-3/10"
+  },
+  {
+    "id": "stat2_reg_sse",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "Residuals 1/5,-3/10,1/5,-3/10,1/5 have squared sum 3/10.",
+    "expr": "3*(1/5)^2+2*(3/10)^2",
+    "exact": "3/10"
+  },
+  {
+    "id": "stat2_reg_r_squared",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "SSR=slope*Sxy=45/2 and SST=114/5, so R^2=(45/2)/(114/5)=75/76.",
+    "expr": "((3/2)*15)/(114/5)",
+    "exact": "75/76"
+  },
+  {
+    "id": "stat2_reg_adjusted_r_squared",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "Adjusted R^2=1-(1-75/76)*(5-1)/(5-2)=56/57.",
+    "expr": "1-(1-75/76)*4/3",
+    "exact": "56/57"
+  },
+  {
+    "id": "stat2_reg_residual_sd",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "Residual standard error is sqrt(MSE)=sqrt(1/10). Approx rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(sqrt(1/10), digits: 16)",
+    "approx": 0.316227766016838,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_reg_slope_se",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "SE(slope)=sqrt(MSE/Sxx)=sqrt((1/10)/10)=1/10.",
+    "expr": "sqrt((1/10)/10)",
+    "exact": "1/10"
+  },
+  {
+    "id": "stat2_reg_intercept_se",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "SE(intercept)=sqrt(MSE*(1/5+3^2/10))=sqrt(11)/10. Approx rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(sqrt((1/10)*(1/5+9/10)), digits: 16)",
+    "approx": 0.33166247903554,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_reg_slope_t",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "t for slope 3/2 with SE 1/10 is 15.",
+    "expr": "(3/2)/(1/10)",
+    "exact": "15"
+  },
+  {
+    "id": "stat2_reg_overall_f",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "With one predictor overall F=t^2=225, equivalently (SSR/1)/(SSE/3).",
+    "expr": "((45/2)/1)/((3/10)/3)",
+    "exact": "225"
+  },
+  {
+    "id": "stat2_reg_correlation",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "r=Sxy/sqrt(Sxx*SST)=15/sqrt(228), positive since slope is positive. Approx rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(15/sqrt(10*(114/5)), digits: 16)",
+    "approx": 0.993399267798783,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_reg_prediction_at_six",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "Prediction at x=6 is 3/10+(3/2)*6=93/10.",
+    "expr": "3/10+(3/2)*6",
+    "exact": "93/10"
+  },
+  {
+    "id": "stat2_reg_prediction_se_center",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "At x=xbar, prediction SE=sqrt(MSE*(1+1/n))=sqrt(3/25). Approx rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(sqrt((1/10)*(1+1/5)), digits: 16)",
+    "approx": 0.346410161513775,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_reg_leverage_at_five",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "Leverage at x=5 is 1/5+(5-3)^2/10=3/5.",
+    "expr": "1/5+(5-3)^2/10",
+    "exact": "3/5"
+  },
+  {
+    "id": "stat2_reg_cooks_distance_at_five",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "Cook D=(e^2/(2*MSE))*(h/(1-h)^2) with e=1/5,h=3/5 gives 3/4.",
+    "expr": "((1/5)^2/(2*(1/10)))*((3/5)/(2/5)^2)",
+    "exact": "3/4"
+  },
+  {
+    "id": "stat2_reg_slope_ci_lower",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 15-18, simple and multiple linear regression",
+    "reason": "Using t critical 3.182 on 3 df, lower slope limit=3/2-3.182*(1/10)=5909/5000.",
+    "expr": "3/2-3.182*(1/10)",
+    "exact": "5909/5000"
+  },
+  {
+    "id": "stat2_anova_grand_mean",
+    "source": "https://ocw.mit.edu/courses/9-07-statistics-for-brain-and-cognitive-science-fall-2016/a1fd35f8b1d882ee0dafc9b3cb0195ce_MIT9_07F16_lec14.pdf",
+    "reference": "MIT 9.07 Lecture 14, one-way ANOVA model",
+    "reason": "Equal group sizes 4 with means 5,7,9 give grand mean 7.",
+    "expr": "(5+7+9)/3",
+    "exact": "7"
+  },
+  {
+    "id": "stat2_anova_ss_between",
+    "source": "https://ocw.mit.edu/courses/9-07-statistics-for-brain-and-cognitive-science-fall-2016/a1fd35f8b1d882ee0dafc9b3cb0195ce_MIT9_07F16_lec14.pdf",
+    "reference": "MIT 9.07 Lecture 14, one-way ANOVA sums of squares",
+    "reason": "SSB=4*((5-7)^2+(7-7)^2+(9-7)^2)=32.",
+    "expr": "4*((5-7)^2+(7-7)^2+(9-7)^2)",
+    "exact": "32"
+  },
+  {
+    "id": "stat2_anova_ms_within",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 19-20, linear constraints and analysis of variance",
+    "reason": "MSW=SSW/(N-k)=24/9=8/3.",
+    "expr": "24/9",
+    "exact": "8/3"
+  },
+  {
+    "id": "stat2_anova_f_statistic",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 19-20, linear constraints and analysis of variance",
+    "reason": "F=MSB/MSW=16/(8/3)=6.",
+    "expr": "16/(8/3)",
+    "exact": "6"
+  },
+  {
+    "id": "stat2_anova_eta_squared",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 19-20, linear constraints and analysis of variance",
+    "reason": "Eta^2=SSB/(SSB+SSW)=32/56=4/7.",
+    "expr": "32/(32+24)",
+    "exact": "4/7"
+  },
+  {
+    "id": "stat2_anova_omega_squared",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 19-20, linear constraints and analysis of variance",
+    "reason": "Omega^2=(SSB-(k-1)MSW)/(SST+MSW)=(32-16/3)/(56+8/3)=5/11.",
+    "expr": "(32-2*(8/3))/(56+8/3)",
+    "exact": "5/11"
+  },
+  {
+    "id": "stat2_anova_cohen_f",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 19-20, linear constraints and analysis of variance",
+    "reason": "Cohen f=sqrt(eta^2/(1-eta^2))=sqrt(4/3). Approx rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(sqrt((4/7)/(3/7)), digits: 16)",
+    "approx": 1.154700538379251,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_anova_contrast_estimate",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 19-20, linear constraints and analysis of variance",
+    "reason": "Contrast coefficients -1,0,1 applied to means 5,7,9 give 4.",
+    "expr": "-1*5+0*7+1*9",
+    "exact": "4"
+  },
+  {
+    "id": "stat2_anova_contrast_se",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 19-20, linear constraints and analysis of variance",
+    "reason": "Contrast SE=sqrt(MSW*(1/4+1/4))=sqrt(4/3) for coefficients -1,0,1. Approx rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(sqrt((8/3)*(1/4+1/4)), digits: 16)",
+    "approx": 1.154700538379251,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_anova_contrast_ss",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 19-20, linear constraints and analysis of variance",
+    "reason": "Contrast SS=estimate^2/(sum c_i^2/n)=16/(2/4)=32.",
+    "expr": "4^2/((1+1)/4)",
+    "exact": "32"
+  },
+  {
+    "id": "stat2_anova_tukey_hsd",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 19-20, linear constraints and analysis of variance",
+    "reason": "With studentized-range q=3.95, HSD=q*sqrt(MSW/n)=3.95*sqrt(2/3). Approx rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(3.95*sqrt((8/3)/4), digits: 16)",
+    "approx": 3.225161494664518,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_anova_bonferroni_alpha",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 19-20, linear constraints and analysis of variance",
+    "reason": "Bonferroni level for 3 comparisons at family 0.05 is 0.05/3=1/60.",
+    "expr": "0.05/3",
+    "exact": "1/60"
+  },
+  {
+    "id": "stat2_anova_scheffe_critical",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 19-20, linear constraints and analysis of variance",
+    "reason": "Scheffe multiplier sqrt((k-1)*Fcrit)=sqrt(2*4.26)=sqrt(8.52). Approx rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(sqrt(2*4.26), digits: 16)",
+    "approx": 2.918903903865285,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_anova_twoway_f_a",
+    "source": "https://ocw.mit.edu/courses/9-07-statistics-for-brain-and-cognitive-science-fall-2016/a1fd35f8b1d882ee0dafc9b3cb0195ce_MIT9_07F16_lec14.pdf",
+    "reference": "MIT 9.07 Lecture 14, two-way ANOVA model",
+    "reason": "Factor A: F=(30/2)/(24/12)=15/2.",
+    "expr": "(30/2)/(24/12)",
+    "exact": "15/2"
+  },
+  {
+    "id": "stat2_anova_twoway_f_b",
+    "source": "https://ocw.mit.edu/courses/9-07-statistics-for-brain-and-cognitive-science-fall-2016/a1fd35f8b1d882ee0dafc9b3cb0195ce_MIT9_07F16_lec14.pdf",
+    "reference": "MIT 9.07 Lecture 14, two-way ANOVA model",
+    "reason": "Factor B: F=(12/1)/(24/12)=6.",
+    "expr": "(12/1)/(24/12)",
+    "exact": "6"
+  },
+  {
+    "id": "stat2_anova_twoway_f_interaction",
+    "source": "https://ocw.mit.edu/courses/9-07-statistics-for-brain-and-cognitive-science-fall-2016/a1fd35f8b1d882ee0dafc9b3cb0195ce_MIT9_07F16_lec14.pdf",
+    "reference": "MIT 9.07 Lecture 14, two-way ANOVA model",
+    "reason": "Interaction: F=(6/2)/(24/12)=3/2.",
+    "expr": "(6/2)/(24/12)",
+    "exact": "3/2"
+  },
+  {
+    "id": "stat2_anova_partial_eta_a",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 19-20, linear constraints and analysis of variance",
+    "reason": "Partial eta^2 for A=SSA/(SSA+SSE)=30/54=5/9.",
+    "expr": "30/(30+24)",
+    "exact": "5/9"
+  },
+  {
+    "id": "stat2_anova_ancova_adjusted_mean",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 19-20, linear constraints and analysis of variance",
+    "reason": "Adjusted mean=ybar-b*(xbar-xgrand)=10-2*(6-5)=8.",
+    "expr": "10-2*(6-5)",
+    "exact": "8"
+  },
+  {
+    "id": "stat2_anova_random_effects_icc",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 19-20, linear constraints and analysis of variance",
+    "reason": "ICC=(MSB-MSW)/(MSB+(n-1)MSW) with MSB16,MSW8/3,n4 gives 5/9.",
+    "expr": "(16-8/3)/(16+3*(8/3))",
+    "exact": "5/9"
+  },
+  {
+    "id": "stat2_hyp_z_statistic",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class18-prep.pdf",
+    "reference": "MIT 18.05 Class 18, null hypothesis significance testing II",
+    "reason": "z=(xbar-mu0)/(sigma/sqrt(n))=(52-50)/(10/sqrt(25))=1.",
+    "expr": "(52-50)/(10/sqrt(25))",
+    "exact": "1"
+  },
+  {
+    "id": "stat2_hyp_z_two_sided_p",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class18-prep.pdf",
+    "reference": "MIT 18.05 Class 18, null hypothesis significance testing II",
+    "reason": "Two-sided p for z=1 is 2*(1-Phi(1)). Approx rounded to 15 decimals; atol covers rounding.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(2*(1-phi(1)), digits: 16)",
+    "approx": 0.317310507862914,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_hyp_z_one_sided_p",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class18-prep.pdf",
+    "reference": "MIT 18.05 Class 18, null hypothesis significance testing II",
+    "reason": "Upper one-sided p for z=2 is 1-Phi(2). Approx rounded to 15 decimals; atol covers rounding.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(1-phi(2), digits: 16)",
+    "approx": 0.022750131948179,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_hyp_t_statistic",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class18-prep.pdf",
+    "reference": "MIT 18.05 Class 18, null hypothesis significance testing II",
+    "reason": "One-sample t=(11-10)/(2/sqrt(16))=2.",
+    "expr": "(11-10)/(2/sqrt(16))",
+    "exact": "2"
+  },
+  {
+    "id": "stat2_hyp_paired_t",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class18-prep.pdf",
+    "reference": "MIT 18.05 Class 18, null hypothesis significance testing II",
+    "reason": "Paired differences mean 3, sd 4, n16: t=3/(4/sqrt(16))=3.",
+    "expr": "3/(4/sqrt(16))",
+    "exact": "3"
+  },
+  {
+    "id": "stat2_hyp_pooled_variance",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 7-8, t-tests for normal parameters",
+    "reason": "Pooled variance=((10-1)*9+(10-1)*16)/(10+10-2)=25/2.",
+    "expr": "((10-1)*9+(10-1)*16)/(10+10-2)",
+    "exact": "25/2"
+  },
+  {
+    "id": "stat2_hyp_two_sample_t",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 7-8, t-tests for normal parameters",
+    "reason": "t=5/sqrt((25/2)*(1/10+1/10))=sqrt(10). Approx rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(5/sqrt((25/2)*(1/10+1/10)), digits: 16)",
+    "approx": 3.16227766016838,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_hyp_welch_df",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 7-8, t-tests for normal parameters",
+    "reason": "Welch df for s1^2=9,n1=10,s2^2=16,n2=10 by Welch-Satterthwaite. Approx rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric((9/10+16/10)^2/((9/10)^2/9+(16/10)^2/9), digits: 16)",
+    "approx": 16.69139465875371,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_hyp_two_proportion_pooled",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class18-prep.pdf",
+    "reference": "MIT 18.05 Class 18, null hypothesis significance testing II",
+    "reason": "Pooled proportion=(30+20)/(100+100)=1/4.",
+    "expr": "(30+20)/(100+100)",
+    "exact": "1/4"
+  },
+  {
+    "id": "stat2_hyp_chisquare_gof",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 11, chi-squared goodness-of-fit test",
+    "reason": "Observed 30,20,50 vs expected 25,25,50: chi2=25/25+25/25+0=2.",
+    "expr": "(30-25)^2/25+(20-25)^2/25+(50-50)^2/50",
+    "exact": "2"
+  },
+  {
+    "id": "stat2_hyp_independence_expected",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 13, tests of independence and homogeneity",
+    "reason": "Expected count=row total*col total/N=40*30/100=12.",
+    "expr": "40*30/100",
+    "exact": "12"
+  },
+  {
+    "id": "stat2_hyp_chisquare_independence",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 13, tests of independence and homogeneity",
+    "reason": "Table [[20,20],[10,50]] has expected [[12,28],[18,42]]; Pearson chi2 sums to 800/63.",
+    "expr": "(20-12)^2/12+(20-28)^2/28+(10-18)^2/18+(50-42)^2/42",
+    "exact": "800/63"
+  },
+  {
+    "id": "stat2_hyp_variance_chisquare",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lectures 7-8, F-tests and normal variance tests",
+    "reason": "Variance statistic (n-1)s^2/sigma0^2=15*4/2=30.",
+    "expr": "15*4/2",
+    "exact": "30"
+  },
+  {
+    "id": "stat2_hyp_sign_test_p",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class18-prep.pdf",
+    "reference": "MIT 18.05 Class 18, null hypothesis significance testing II",
+    "reason": "9 positives of 10 under p=1/2: upper p=(C(10,9)+C(10,10))/2^10=11/1024.",
+    "expr": "(10+1)/2^10",
+    "exact": "11/1024"
+  },
+  {
+    "id": "stat2_hyp_power_z",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class18-prep.pdf",
+    "reference": "MIT 18.05 Class 18, null hypothesis significance testing II",
+    "reason": "Reject xbar>1.645*SE; with true mean shift 2 SE, power=Phi(2-1.645)=Phi(0.355) using stated critical value. Approx rounded to 15 decimals; atol covers rounding.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(phi(2-1.645), digits: 16)",
+    "approx": 0.638705204383687,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_hyp_familywise_error",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class18-prep.pdf",
+    "reference": "MIT 18.05 Class 18, null hypothesis significance testing II",
+    "reason": "Ten independent level-0.05 tests: familywise error=1-0.95^10. Approx rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(1-0.95^10, digits: 16)",
+    "approx": 0.401263060761621,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_hyp_sample_size_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class18-prep.pdf",
+    "reference": "MIT 18.05 Class 18, null hypothesis significance testing II",
+    "reason": "n=((z_alpha+z_beta)*sigma/delta)^2 with values (2+1)*10/5=6, so n=36.",
+    "expr": "((2+1)*10/5)^2",
+    "exact": "36"
+  },
+  {
+    "id": "stat2_bay_beta_posterior_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, conjugate priors: beta and normal",
+    "reason": "Beta(9,6) variance=9*6/((15)^2*16)=3/200.",
+    "expr": "9*6/(15^2*16)",
+    "exact": "3/200"
+  },
+  {
+    "id": "stat2_bay_beta_posterior_mode",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, conjugate priors: beta and normal",
+    "reason": "Beta(9,6) mode=(9-1)/(9+6-2)=8/13.",
+    "expr": "(9-1)/(9+6-2)",
+    "exact": "8/13"
+  },
+  {
+    "id": "stat2_bay_beta_predictive_two",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, conjugate priors: beta and normal",
+    "reason": "Predictive probability of two successes is E[theta^2]=9*10/(15*16)=3/8 for Beta(9,6).",
+    "expr": "9*10/(15*16)",
+    "exact": "3/8"
+  },
+  {
+    "id": "stat2_bay_gamma_poisson_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, conjugate priors: beta and normal",
+    "reason": "Gamma(shape2,rate1) prior, Poisson total12 in exposure3: posterior Gamma(14,4), mean14/4=7/2.",
+    "expr": "(2+12)/(1+3)",
+    "exact": "7/2"
+  },
+  {
+    "id": "stat2_bay_gamma_poisson_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, conjugate priors: beta and normal",
+    "reason": "Gamma(14,4) variance=14/4^2=7/8.",
+    "expr": "14/4^2",
+    "exact": "7/8"
+  },
+  {
+    "id": "stat2_bay_gamma_predictive_zero",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, conjugate priors: beta and normal",
+    "reason": "Predictive P(next count0)=(rate/(rate+1))^shape=(4/5)^14 for Gamma(14,4). Approx rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric((4/5)^14, digits: 16)",
+    "approx": 0.04398046511104,
+    "atol": 1e-14
+  },
+  {
+    "id": "stat2_bay_normal_posterior_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, conjugate priors: beta and normal",
+    "reason": "Prior N(0,1), data n=4 mean3 known var1: precision1+4, mean=(0+4*3)/5=12/5.",
+    "expr": "(0+4*3)/(1+4)",
+    "exact": "12/5"
+  },
+  {
+    "id": "stat2_bay_normal_predictive_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, conjugate priors: beta and normal",
+    "reason": "Predictive variance=observation var1+posterior var1/5=6/5.",
+    "expr": "1+1/5",
+    "exact": "6/5"
+  },
+  {
+    "id": "stat2_bay_posterior_odds",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 9, testing simple hypotheses and Bayes decision rules",
+    "reason": "Prior odds1/3 times Bayes factor6 gives posterior odds2.",
+    "expr": "(1/3)*6",
+    "exact": "2"
+  },
+  {
+    "id": "stat2_bay_beta_credible_upper",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec15.pdf",
+    "reference": "MIT 18.05 Class 15, conjugate priors: beta and normal",
+    "reason": "Beta(2,1) CDF is theta^2, so 95% upper credible bound is sqrt(0.95). Approx rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(sqrt(0.95), digits: 16)",
+    "approx": 0.974679434480896,
+    "atol": 1e-14
+  }
+]

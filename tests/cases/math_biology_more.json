@@ -1,0 +1,418 @@
+[
+  {
+    "id": "mbio2_hill_activation_fraction",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/input-function-michaelis-menten-kinetics-and-cooperativity/",
+    "reference": "MIT 8.591J (graduate), input function and cooperativity",
+    "reason": "Hill activation x^2/(K^2+x^2) at x=2, K=1 is 4/(1+4).",
+    "expr": "2^2/(1^2+2^2)",
+    "exact": "4/5"
+  },
+  {
+    "id": "mbio2_hill_repression_fraction",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/input-function-michaelis-menten-kinetics-and-cooperativity/",
+    "reference": "MIT 8.591J (graduate), input function and cooperativity",
+    "reason": "Hill repression 1/(1+(x/K)^2) at x=2, K=1 is 1/(1+4).",
+    "expr": "1/(1+(2/1)^2)",
+    "exact": "1/5"
+  },
+  {
+    "id": "mbio2_binding_polynomial_doubly_bound",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/input-function-michaelis-menten-kinetics-and-cooperativity/",
+    "reference": "MIT 8.591J (graduate), cooperative binding",
+    "reason": "Binding-state weights 1, 2, and 4 give doubly bound probability 4/(1+2+4).",
+    "expr": "4/(1+2+4)",
+    "exact": "4/7"
+  },
+  {
+    "id": "mbio2_hill_log_sensitivity_midpoint",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/input-function-michaelis-menten-kinetics-and-cooperativity/",
+    "reference": "MIT 8.591J (graduate), ultrasensitivity",
+    "reason": "For Hill coefficient 2 at half-maximal input, d log f/d log x = 2(1-1/2)=1; evaluated by differentiating log(x^2/(1+x^2)) at x=1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(log(x^2/(1+x^2)), x), x=1)",
+    "exact": "1"
+  },
+  {
+    "id": "mbio2_negative_autoregulation_steady_residual",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/autoregulation-feedback-and-bistability/",
+    "reference": "MIT 8.591J (graduate), negative autoregulation",
+    "reason": "At x=2, production 12/(1+x)=4 balances degradation 2x=4, so the residual is zero.",
+    "expr": "12/(1+2)-2*2",
+    "exact": "0"
+  },
+  {
+    "id": "mbio2_negative_autoregulation_response_time",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/autoregulation-feedback-and-bistability/",
+    "reference": "MIT 8.591J (graduate), negative autoregulation",
+    "reason": "Linearizing 12/(1+x)-2x at x=2 gives decay rate 12/9+2=10/3, hence response time 3/10.",
+    "expr": "1/(12/(1+2)^2+2)",
+    "exact": "3/10"
+  },
+  {
+    "id": "mbio2_positive_autoregulation_loop_gain",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/autoregulation-feedback-and-bistability/",
+    "reference": "MIT 8.591J (graduate), positive autoregulation and bistability",
+    "reason": "Production 8x^2/(1+x^2) has slope 4 at x=1; dividing by degradation slope 8 gives loop gain 1/2.",
+    "expr": "(16*1/(1+1^2)^2)/8",
+    "exact": "1/2"
+  },
+  {
+    "id": "mbio2_toggle_saddle_jacobian_determinant",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/synthetic-biology-and-stability-analysis-in-the-toggle-switch/",
+    "reference": "MIT 8.591J (graduate), toggle-switch stability analysis",
+    "reason": "The symmetric toggle Jacobian [[-1,-2],[-2,-1]] has determinant 1-4=-3, the saddle sign.",
+    "expr": "(-1)*(-1)-(-2)*(-2)",
+    "exact": "-3"
+  },
+  {
+    "id": "mbio2_repressilator_hopf_real_part",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/graph-properties-of-transcription-networks/",
+    "reference": "MIT 8.591J (graduate), genetic oscillators",
+    "reason": "A three-repressor ring with gain 2 has complex Jacobian eigenvalues with real part -1+2/2=0 at the Hopf threshold.",
+    "expr": "-1+2/2",
+    "exact": "0"
+  },
+  {
+    "id": "mbio2_incoherent_feedforward_adapted_output",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/graph-properties-of-transcription-networks/",
+    "reference": "MIT 8.591J (graduate), network motifs",
+    "reason": "In an incoherent feed-forward loop at steady state Z=(kX)/(gamma Y); k=6, X=4, gamma=2, Y=3 gives 24/6=4, unchanged when X and Y scale together.",
+    "expr": "(6*4)/(2*3)",
+    "exact": "4"
+  },
+  {
+    "id": "mbio2_feedforward_or_shutoff_persistence",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/graph-properties-of-transcription-networks/",
+    "reference": "MIT 8.591J (graduate), network motifs",
+    "reason": "After input shutoff an OR feed-forward intermediate decays as exp(-t/tau); falling to one quarter with tau=2 takes 2 log 4. Absolute tolerance 1e-14.",
+    "expr": "numeric(2*log(4), digits: 16)",
+    "approx": 2.772588722239781,
+    "atol": 1e-14
+  },
+  {
+    "id": "mbio2_chemotaxis_drift_velocity",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/robustness-and-bacterial-chemotaxis/",
+    "reference": "MIT 8.591J (graduate), bacterial chemotaxis",
+    "reason": "Runs at speed 20 with right/left probabilities 3/5 and 2/5 give drift 20(3/5-2/5)=4.",
+    "expr": "20*(3/5-2/5)",
+    "exact": "4"
+  },
+  {
+    "id": "mbio2_bursty_protein_mean",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/causes-and-consequences-of-stochastic-gene-expression/",
+    "reference": "MIT 8.591J (graduate), stochastic gene expression",
+    "reason": "Burst frequency 2, burst size 10, and protein decay rate 1 give mean 2*10/1=20.",
+    "expr": "2*10/1",
+    "exact": "20"
+  },
+  {
+    "id": "mbio2_bursty_protein_fano_factor",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/causes-and-consequences-of-stochastic-gene-expression/",
+    "reference": "MIT 8.591J (graduate), stochastic gene expression",
+    "reason": "In the simple bursty limit the Fano factor is 1 plus burst size, here 1+10=11.",
+    "expr": "1+10",
+    "exact": "11"
+  },
+  {
+    "id": "mbio2_effective_transcription_rate",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/causes-and-consequences-of-stochastic-gene-expression/",
+    "reference": "MIT 8.591J (graduate), stochastic gene expression",
+    "reason": "Transcription at rate 12 while on, with on-fraction 3/4, averages to 9.",
+    "expr": "12*(3/4)",
+    "exact": "9"
+  },
+  {
+    "id": "mbio2_gillespie_mean_waiting_time",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/stochastic-modeling/",
+    "reference": "MIT 8.591J (graduate), stochastic modeling and the Gillespie algorithm",
+    "reason": "Propensities 2, 3, and 5 total 10, so the mean waiting time is 1/10.",
+    "expr": "1/(2+3+5)",
+    "exact": "1/10"
+  },
+  {
+    "id": "mbio2_gillespie_reaction_selection_probability",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/stochastic-modeling/",
+    "reference": "MIT 8.591J (graduate), stochastic modeling and the Gillespie algorithm",
+    "reason": "The reaction with propensity 3 is selected with probability 3/(2+3+5)=3/10.",
+    "expr": "3/(2+3+5)",
+    "exact": "3/10"
+  },
+  {
+    "id": "mbio2_master_equation_probability_derivative",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/stochastic-modeling/",
+    "reference": "MIT 8.591J (graduate), master equation",
+    "reason": "Birth rate 2 and per-molecule death rate 3 with P0=1/2, P1=1/4, P2=1/4 give dP1/dt=2(1/2)+6(1/4)-5(1/4)=5/4.",
+    "expr": "2*(1/2)+6*(1/4)-5*(1/4)",
+    "exact": "5/4"
+  },
+  {
+    "id": "mbio2_hebbian_weight_increment",
+    "source": "https://ocw.mit.edu/courses/9-29j-introduction-to-computational-neuroscience-spring-2004/bf699be0528543856f9daac4f88e29f6_hss_assocmem1.pdf",
+    "reference": "MIT 9.641 (graduate), Lecture 15, Hebbian paradigm",
+    "reason": "A Hebbian increment eta*x*y with eta=1/10, x=2, y=3 is 6/10=3/5.",
+    "expr": "(1/10)*2*3",
+    "exact": "3/5"
+  },
+  {
+    "id": "mbio2_hopfield_weight_two_patterns",
+    "source": "https://ocw.mit.edu/courses/9-29j-introduction-to-computational-neuroscience-spring-2004/bf699be0528543856f9daac4f88e29f6_hss_assocmem1.pdf",
+    "reference": "MIT 9.641 (graduate), Lecture 15, Hopfield model Eq. (2)",
+    "reason": "Patterns (1,1) and (1,-1) give W12=(1*1+1*(-1))/2=0.",
+    "expr": "(1*1+1*(-1))/2",
+    "exact": "0"
+  },
+  {
+    "id": "mbio2_hopfield_pattern_overlap",
+    "source": "https://ocw.mit.edu/courses/9-29j-introduction-to-computational-neuroscience-spring-2004/bf699be0528543856f9daac4f88e29f6_hss_assocmem1.pdf",
+    "reference": "MIT 9.641 (graduate), Lecture 15, single-pattern overlap",
+    "reason": "Three agreements and one disagreement among four neurons give overlap (3-1)/4=1/2.",
+    "expr": "(3-1)/4",
+    "exact": "1/2"
+  },
+  {
+    "id": "mbio2_hopfield_local_field",
+    "source": "https://ocw.mit.edu/courses/9-29j-introduction-to-computational-neuroscience-spring-2004/bf699be0528543856f9daac4f88e29f6_hss_assocmem1.pdf",
+    "reference": "MIT 9.641 (graduate), Lecture 15, binary model neurons Eq. (1)",
+    "reason": "Weights (1/2,-1/4,3/4) dotted with state (1,-1,1) give 1/2+1/4+3/4=3/2.",
+    "expr": "(1/2)*1+(-1/4)*(-1)+(3/4)*1",
+    "exact": "3/2"
+  },
+  {
+    "id": "mbio2_hopfield_energy_antialigned_pair",
+    "source": "https://ocw.mit.edu/courses/9-29j-introduction-to-computational-neuroscience-spring-2004/bf699be0528543856f9daac4f88e29f6_hss_assocmem1.pdf",
+    "reference": "MIT 9.641 (graduate), Lecture 15, energy function",
+    "reason": "For W12=W21=1/2 and state (1,-1), E=-(1/2)(2*(1/2)(1)(-1))=1/2.",
+    "expr": "-(1/2)*(2*(1/2)*1*(-1))",
+    "exact": "1/2"
+  },
+  {
+    "id": "mbio2_hopfield_capacity_load",
+    "source": "https://ocw.mit.edu/courses/9-29j-introduction-to-computational-neuroscience-spring-2004/bf699be0528543856f9daac4f88e29f6_hss_assocmem1.pdf",
+    "reference": "MIT 9.641 (graduate), Lecture 15, many patterns and capacity",
+    "reason": "Storing 14 patterns in 100 neurons gives load alpha=14/100=7/50, the classical capacity scale.",
+    "expr": "14/100",
+    "exact": "7/50"
+  },
+  {
+    "id": "mbio2_hopfield_crosstalk_standard_deviation",
+    "source": "https://ocw.mit.edu/courses/9-29j-introduction-to-computational-neuroscience-spring-2004/bf699be0528543856f9daac4f88e29f6_hss_assocmem1.pdf",
+    "reference": "MIT 9.641 (graduate), Lecture 15, crosstalk term",
+    "reason": "At load alpha=7/50 the dense-pattern crosstalk standard deviation scale is sqrt(alpha)=sqrt(7/50). Absolute tolerance 1e-14.",
+    "expr": "numeric(sqrt(7/50), digits: 16)",
+    "approx": 0.374165738677394,
+    "atol": 1e-14
+  },
+  {
+    "id": "mbio2_sparse_pattern_active_neurons",
+    "source": "https://ocw.mit.edu/courses/9-29j-introduction-to-computational-neuroscience-spring-2004/614c4ed033780401f65843a8d6583562_hss_assocmem2.pdf",
+    "reference": "MIT 9.641 (graduate), Lecture 16, sparse patterns",
+    "reason": "Activity fraction f=1/10 in N=200 neurons gives 20 active neurons.",
+    "expr": "(1/10)*200",
+    "exact": "20"
+  },
+  {
+    "id": "mbio2_covariance_rule_weight_entry",
+    "source": "https://ocw.mit.edu/courses/9-29j-introduction-to-computational-neuroscience-spring-2004/614c4ed033780401f65843a8d6583562_hss_assocmem2.pdf",
+    "reference": "MIT 9.641 (graduate), Lecture 16, covariance rule",
+    "reason": "With f=1/4, N=100, xi_i=1, xi_j=0, one covariance-rule term is ((3/4)(-1/4))/(100*(1/4)*(3/4))=-1/100.",
+    "expr": "((3/4)*(-1/4))/(100*(1/4)*(3/4))",
+    "exact": "-1/100"
+  },
+  {
+    "id": "mbio2_sparse_capacity_estimate",
+    "source": "https://ocw.mit.edu/courses/9-29j-introduction-to-computational-neuroscience-spring-2004/614c4ed033780401f65843a8d6583562_hss_assocmem2.pdf",
+    "reference": "MIT 9.641 (graduate), Lecture 16, sparse-pattern capacity",
+    "reason": "The sparse capacity estimate 1/(2 f |log f|) at f=1/10 is 1/(0.2 log 10). Absolute tolerance 1e-14.",
+    "expr": "numeric(1/(2*(1/10)*log(10)), digits: 16)",
+    "approx": 2.171472409516259,
+    "atol": 1e-14
+  },
+  {
+    "id": "mbio2_gta_pure_pattern_stability_margin",
+    "source": "https://ocw.mit.edu/courses/9-29j-introduction-to-computational-neuroscience-spring-2004/614c4ed033780401f65843a8d6583562_hss_assocmem2.pdf",
+    "reference": "MIT 9.641 (graduate), Lecture 16, GTA model",
+    "reason": "Pure GTA patterns are stable for neighbor coupling a<1/2; at a=1/4 the margin 1-2a is 1/2.",
+    "expr": "1-2*(1/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "mbio2_linear_rate_model_fixed_point",
+    "source": "https://ocw.mit.edu/courses/9-641j-introduction-to-neural-networks-spring-2005/pages/syllabus/",
+    "reference": "MIT 9.641 (graduate), recurrent network dynamics",
+    "reason": "A scalar rate unit x=w x+I with w=1/4 and I=6 has fixed point 6/(1-1/4)=8.",
+    "expr": "6/(1-1/4)",
+    "exact": "8"
+  },
+  {
+    "id": "mbio2_recurrent_network_spectral_radius",
+    "source": "https://ocw.mit.edu/courses/9-641j-introduction-to-neural-networks-spring-2005/pages/syllabus/",
+    "reference": "MIT 9.641 (graduate), recurrent network dynamics",
+    "reason": "The matrix [[0,2],[1/8,0]] has eigenvalues plus/minus sqrt(2/8)=plus/minus 1/2, so spectral radius 1/2.",
+    "expr": "sqrt(2*(1/8))",
+    "exact": "1/2"
+  },
+  {
+    "id": "mbio2_neural_integrator_effective_time_constant",
+    "source": "https://ocw.mit.edu/courses/9-641j-introduction-to-neural-networks-spring-2005/pages/syllabus/",
+    "reference": "MIT 9.641 (graduate), recurrent network dynamics",
+    "reason": "Positive feedback w=3/4 stretches a time constant 2 to 2/(1-3/4)=8.",
+    "expr": "2/(1-3/4)",
+    "exact": "8"
+  },
+  {
+    "id": "mbio2_perceptron_geometric_margin",
+    "source": "https://ocw.mit.edu/courses/9-641j-introduction-to-neural-networks-spring-2005/pages/syllabus/",
+    "reference": "MIT 9.641 (graduate), statistical pattern recognition",
+    "reason": "For w=(3,4) and x=(1,2), the margin is (3+8)/sqrt(9+16)=11/5.",
+    "expr": "(3*1+4*2)/sqrt(3^2+4^2)",
+    "exact": "11/5"
+  },
+  {
+    "id": "mbio2_perceptron_weight_after_update",
+    "source": "https://ocw.mit.edu/courses/9-641j-introduction-to-neural-networks-spring-2005/pages/syllabus/",
+    "reference": "MIT 9.641 (graduate), statistical pattern recognition",
+    "reason": "Starting at w1=1, a perceptron update eta*y*x1=(1/10)*1*2=1/5 gives w1=6/5.",
+    "expr": "1+(1/10)*1*2",
+    "exact": "6/5"
+  },
+  {
+    "id": "mbio2_population_fisher_information_sum",
+    "source": "https://ocw.mit.edu/courses/9-641j-introduction-to-neural-networks-spring-2005/pages/syllabus/",
+    "reference": "MIT 9.641 (graduate), statistical analysis of neurobiological data",
+    "reason": "Independent neurons with Fisher informations 4, 9, and 16 sum to 29.",
+    "expr": "4+9+16",
+    "exact": "29"
+  },
+  {
+    "id": "mbio2_binary_symmetric_channel_mutual_information",
+    "source": "https://ocw.mit.edu/courses/9-641j-introduction-to-neural-networks-spring-2005/pages/syllabus/",
+    "reference": "MIT 9.641 (graduate), statistical analysis of neurobiological data",
+    "reason": "A binary symmetric channel with crossover 1/4 carries 1-h2(1/4) bits, where h2 is binary entropy. Absolute tolerance 1e-14.",
+    "expr": "numeric(1-(-(1/4)*(log(1/4)/log(2))-(3/4)*(log(3/4)/log(2))), digits: 16)",
+    "approx": 0.188721875540867,
+    "atol": 1e-14
+  },
+  {
+    "id": "mbio2_synaptic_depression_steady_resource",
+    "source": "https://ocw.mit.edu/courses/9-641j-introduction-to-neural-networks-spring-2005/pages/syllabus/",
+    "reference": "MIT 9.641 (graduate), network dynamics",
+    "reason": "Depressing synapse resource x=1/(1+U tau_rec r) with U=1/2, tau_rec=2, r=1 is 1/2.",
+    "expr": "1/(1+(1/2)*2*1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "mbio2_logistic_equilibrium_with_mortality",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/b468d23e85f2539a2a216e4770bc02e5_lC3XSwQ62iw.pdf",
+    "reference": "MIT 8.591J (graduate), ecosystem stability lecture, logistic growth with death rate",
+    "reason": "Logistic growth r=2, K=100 with added mortality delta=1/2 equilibrates at K(1-delta/r)=75.",
+    "expr": "100*(1-(1/2)/2)",
+    "exact": "75"
+  },
+  {
+    "id": "mbio2_logistic_maximum_growth_rate",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/b468d23e85f2539a2a216e4770bc02e5_lC3XSwQ62iw.pdf",
+    "reference": "MIT 8.591J (graduate), ecosystem stability lecture, logistic growth",
+    "reason": "Maximum logistic growth rK/4 with r=2, K=100 is 50.",
+    "expr": "2*100/4",
+    "exact": "50"
+  },
+  {
+    "id": "mbio2_allee_per_capita_growth_below_threshold",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/b468d23e85f2539a2a216e4770bc02e5_lC3XSwQ62iw.pdf",
+    "reference": "MIT 8.591J (graduate), ecosystem stability lecture, Allee effect",
+    "reason": "Strong-Allee per-capita growth r(N/A-1)(1-N/K) at r=2, A=10, K=100, N=5 is 2(-1/2)(19/20)=-19/20.",
+    "expr": "2*(5/10-1)*(1-5/100)",
+    "exact": "-19/20"
+  },
+  {
+    "id": "mbio2_lotka_volterra_prey_equilibrium",
+    "source": "https://ocw.mit.edu/courses/12-517-dynamics-of-complex-systems-ecological-theory-spring-2001/pages/readings/",
+    "reference": "MIT 12.517 (graduate), Lecture 1, predator-prey models",
+    "reason": "Predator growth e*a*N=m with e=1/2, a=1/10, m=2 gives prey equilibrium N=2/((1/2)(1/10))=40.",
+    "expr": "2/((1/2)*(1/10))",
+    "exact": "40"
+  },
+  {
+    "id": "mbio2_competition_invasion_growth_rate",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/84fc45d756bc031a2f52ab2bba936454_3eIzIJ6QncY.pdf",
+    "reference": "MIT 8.591J (graduate), Lotka-Volterra competition lecture",
+    "reason": "Species 2 invading species 1 at K1=100 grows at r2(1-alpha21 K1/K2)=3(1-(1/4)(100/80))=33/16.",
+    "expr": "3*(1-(1/4)*100/80)",
+    "exact": "33/16"
+  },
+  {
+    "id": "mbio2_holling_type_two_intake",
+    "source": "https://ocw.mit.edu/courses/12-517-dynamics-of-complex-systems-ecological-theory-spring-2001/pages/readings/",
+    "reference": "MIT 12.517 (graduate), Lecture 1, predator-prey models",
+    "reason": "Holling type II intake aN/(1+a h N) with a=1/10, h=2, N=20 is 2/(1+4)=2/5.",
+    "expr": "((1/10)*20)/(1+(1/10)*2*20)",
+    "exact": "2/5"
+  },
+  {
+    "id": "mbio2_may_stability_margin",
+    "source": "https://ocw.mit.edu/courses/12-517-dynamics-of-complex-systems-ecological-theory-spring-2001/pages/readings/",
+    "reference": "MIT 12.517 (graduate), Lecture 4, stability of complex systems",
+    "reason": "May's criterion compares sigma sqrt(S C) with self-regulation d; sigma=1/10, S=100, C=1/4, d=1 gives margin 1-(1/10)*5=1/2.",
+    "expr": "1-(1/10)*sqrt(100*(1/4))",
+    "exact": "1/2"
+  },
+  {
+    "id": "mbio2_food_web_connectance",
+    "source": "https://ocw.mit.edu/courses/12-517-dynamics-of-complex-systems-ecological-theory-spring-2001/pages/readings/",
+    "reference": "MIT 12.517 (graduate), Lecture 7, network theory",
+    "reason": "A directed food web with 45 links among 10 species has connectance 45/10^2=9/20.",
+    "expr": "45/10^2",
+    "exact": "9/20"
+  },
+  {
+    "id": "mbio2_levins_metapopulation_equilibrium",
+    "source": "https://ocw.mit.edu/courses/12-517-dynamics-of-complex-systems-ecological-theory-spring-2001/pages/readings/",
+    "reference": "MIT 12.517 (graduate), Lecture 11, spatial models",
+    "reason": "Levins occupancy p*=1-e/c with extinction e=1/5 and colonization c=4/5 is 3/4.",
+    "expr": "1-(1/5)/(4/5)",
+    "exact": "3/4"
+  },
+  {
+    "id": "mbio2_island_biogeography_equilibrium_richness",
+    "source": "https://ocw.mit.edu/courses/12-517-dynamics-of-complex-systems-ecological-theory-spring-2001/pages/readings/",
+    "reference": "MIT 12.517 (graduate), Lecture 14, scaling and species diversity",
+    "reason": "Immigration 10(1-S/100) balances extinction S/10 at S=10/(1/10+1/10)=50.",
+    "expr": "10/(1/10+1/10)",
+    "exact": "50"
+  },
+  {
+    "id": "mbio2_simpson_diversity_index",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/ecosystem-stability-critical-transitions-and-biodiversity/",
+    "reference": "MIT 8.591J (graduate), ecosystem stability and biodiversity",
+    "reason": "For proportions 1/2, 1/4, 1/4, Simpson diversity 1-sum p_i^2 = 1-(1/4+1/16+1/16)=5/8.",
+    "expr": "1-((1/2)^2+(1/4)^2+(1/4)^2)",
+    "exact": "5/8"
+  },
+  {
+    "id": "mbio2_shannon_diversity_bits",
+    "source": "https://ocw.mit.edu/courses/8-591j-systems-biology-fall-2014/resources/ecosystem-stability-critical-transitions-and-biodiversity/",
+    "reference": "MIT 8.591J (graduate), ecosystem stability and biodiversity",
+    "reason": "Proportions 1/2, 1/4, 1/4 have Shannon diversity 1/2+1/2+1/2=3/2 bits. Absolute tolerance 1e-14.",
+    "expr": "numeric(-((1/2)*(log(1/2)/log(2))+(1/4)*(log(1/4)/log(2))+(1/4)*(log(1/4)/log(2))), digits: 16)",
+    "approx": 1.5,
+    "atol": 1e-14
+  },
+  {
+    "id": "mbio2_leslie_matrix_net_reproductive_rate",
+    "source": "https://ocw.mit.edu/courses/12-517-dynamics-of-complex-systems-ecological-theory-spring-2001/pages/readings/",
+    "reference": "MIT 12.517 (graduate), Lecture 6, chaotic dynamics in ecology",
+    "reason": "A two-stage Leslie life cycle with fecundity 6 and juvenile survival 1/6 has net reproductive rate 6*(1/6)=1.",
+    "expr": "6*(1/6)",
+    "exact": "1"
+  },
+  {
+    "id": "mbio2_branching_process_extinction_probability",
+    "source": "https://ocw.mit.edu/courses/12-517-dynamics-of-complex-systems-ecological-theory-spring-2001/pages/readings/",
+    "reference": "MIT 12.517 (graduate), Lecture 11, stochastic spatial models",
+    "reason": "Poisson offspring with mean 2 has extinction probability the subunit root of q=exp(2(q-1)). Absolute tolerance 1e-14.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(root(exp(2*(x-1))=x, x in interval(0, 1/2)), digits: 16)",
+    "approx": 0.20318786997998,
+    "atol": 1e-14
+  }
+]

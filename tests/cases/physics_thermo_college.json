@@ -1,0 +1,487 @@
+[
+  {
+    "id": "ptc_avg_velocity_displacement",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 3.2 (instantaneous velocity and speed)",
+    "reason": "Average velocity is displacement over time: (84-12)/9=8 m/s.",
+    "expr": "(84-12)/9",
+    "exact": "8"
+  },
+  {
+    "id": "ptc_const_accel_final_velocity",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 3.4 (motion with constant acceleration)",
+    "reason": "v=v0+at=3+2*7=17 m/s.",
+    "expr": "3+2*7",
+    "exact": "17"
+  },
+  {
+    "id": "ptc_speed_from_distance_accel",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 3.4 (motion with constant acceleration)",
+    "reason": "v=sqrt(v0^2+2a Delta x)=sqrt(81+80)=sqrt(161) m/s. Approx rounded to 15 decimals.",
+    "expr": "numeric(sqrt(9^2+2*4*10), digits: 16)",
+    "approx": 12.68857754044952,
+    "atol": 1e-14
+  },
+  {
+    "id": "ptc_projectile_range_sin30",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 4.3 (projectile motion)",
+    "reason": "Range=v0^2 sin(2 theta)/g with v0=20, sin(2 theta)=1/2, clean g=10 gives 20 m.",
+    "expr": "20^2*(1/2)/10",
+    "exact": "20"
+  },
+  {
+    "id": "ptc_projectile_max_height",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 4.3 (projectile motion)",
+    "reason": "Max height=v0y^2/(2g)=900/20=45 m with clean g=10.",
+    "expr": "30^2/(2*10)",
+    "exact": "45"
+  },
+  {
+    "id": "ptc_relative_velocity_opposite",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 4.5 (relative motion in one and two dimensions)",
+    "reason": "Velocities 18 and -6 m/s differ by 24 m/s.",
+    "expr": "18-(-6)",
+    "exact": "24"
+  },
+  {
+    "id": "ptc_centripetal_acceleration",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 4.4 (uniform circular motion)",
+    "reason": "a_c=v^2/r=144/8=18 m/s^2.",
+    "expr": "12^2/8",
+    "exact": "18"
+  },
+  {
+    "id": "ptc_elevator_apparent_weight",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 5.3 (Newton's second law)",
+    "reason": "Normal force m(g+a)=60*(10+2)=720 N with clean g=10.",
+    "expr": "60*(10+2)",
+    "exact": "720"
+  },
+  {
+    "id": "ptc_max_static_friction",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/6-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 6.2 (friction)",
+    "reason": "f_s,max=mu_s m g=(2/5)*50*10=200 N.",
+    "expr": "(2/5)*50*10",
+    "exact": "200"
+  },
+  {
+    "id": "ptc_incline_accel_with_friction",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/6-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 6.2 (friction)",
+    "reason": "a=g(sin theta-mu_k cos theta)=10*(3/5-(1/4)(4/5))=4 m/s^2.",
+    "expr": "10*(3/5-(1/4)*(4/5))",
+    "exact": "4"
+  },
+  {
+    "id": "ptc_atwood_acceleration",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/6-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 6.1 (solving problems with Newton's laws)",
+    "reason": "Atwood a=(7-3)/(7+3)*g=4 m/s^2 with clean g=10.",
+    "expr": "(7-3)/(7+3)*10",
+    "exact": "4"
+  },
+  {
+    "id": "ptc_linear_drag_terminal_speed",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/6-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 6.4 (drag force and terminal speed)",
+    "reason": "Terminal speed mg/b=2*10/5=4 m/s for linear drag.",
+    "expr": "2*10/5",
+    "exact": "4"
+  },
+  {
+    "id": "ptc_hooke_spring_force",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 15.2 (energy in simple harmonic motion)",
+    "reason": "Hooke force magnitude k x=250*(3/25)=30 N.",
+    "expr": "250*(3/25)",
+    "exact": "30"
+  },
+  {
+    "id": "ptc_work_force_angle",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 7.1 (work)",
+    "reason": "W=F d cos theta=50*6*(3/5)=180 J.",
+    "expr": "50*6*(3/5)",
+    "exact": "180"
+  },
+  {
+    "id": "ptc_kinetic_energy_change",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 7.2 (kinetic energy)",
+    "reason": "Delta K=(1/2)*4*(5^2-3^2)=32 J.",
+    "expr": "(1/2)*4*(5^2-3^2)",
+    "exact": "32"
+  },
+  {
+    "id": "ptc_power_force_velocity",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 7.4 (power)",
+    "reason": "P=F v=120*7=840 W for parallel force and velocity.",
+    "expr": "120*7",
+    "exact": "840"
+  },
+  {
+    "id": "ptc_gravitational_potential_energy",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/8-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 8.1 (potential energy of a system)",
+    "reason": "U=m g h=3*10*14=420 J with clean g=10.",
+    "expr": "3*10*14",
+    "exact": "420"
+  },
+  {
+    "id": "ptc_spring_potential_energy",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/8-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 8.1 (potential energy of a system)",
+    "reason": "U=(1/2)k x^2=(1/2)*200*(1/2)^2=25 J.",
+    "expr": "(1/2)*200*(1/2)^2",
+    "exact": "25"
+  },
+  {
+    "id": "ptc_speed_from_height_drop",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/8-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 8.3 (conservation of energy)",
+    "reason": "Energy conservation gives v=sqrt(2 g h)=sqrt(2*10*7)=sqrt(140) m/s. Approx rounded to 15 decimals.",
+    "expr": "numeric(sqrt(2*10*7), digits: 16)",
+    "approx": 11.832159566199232,
+    "atol": 1e-14
+  },
+  {
+    "id": "ptc_impulse_average_force",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.2 (impulse and collisions)",
+    "reason": "Impulse F_avg Delta t=40*(3/2)=60 N s.",
+    "expr": "40*(3/2)",
+    "exact": "60"
+  },
+  {
+    "id": "ptc_inelastic_collision_speed",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.4 (types of collisions)",
+    "reason": "Sticking collision: (3*8+1*0)/(3+1)=6 m/s.",
+    "expr": "(3*8+1*0)/(3+1)",
+    "exact": "6"
+  },
+  {
+    "id": "ptc_elastic_collision_target_speed",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.4 (types of collisions)",
+    "reason": "Elastic hit on stationary equal mass transfers speed: 2*m/(m+m)*7=7 m/s.",
+    "expr": "2*2/(2+2)*7",
+    "exact": "7"
+  },
+  {
+    "id": "ptc_rocket_delta_v",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.7 (rocket propulsion)",
+    "reason": "Rocket equation Delta v=v_e ln(m0/mf)=300*ln(2) m/s. Approx rounded to 15 decimals.",
+    "expr": "numeric(300*log(2), digits: 16)",
+    "approx": 207.94415416798358,
+    "atol": 1e-12
+  },
+  {
+    "id": "ptc_tangential_speed",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 10.1 (rotational variables)",
+    "reason": "v_t=r omega=(3/2)*8=12 m/s.",
+    "expr": "(3/2)*8",
+    "exact": "12"
+  },
+  {
+    "id": "ptc_rotational_kinetic_energy",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 10.4 (moment of inertia and rotational kinetic energy)",
+    "reason": "K=(1/2)I omega^2=(1/2)*5*6^2=90 J.",
+    "expr": "(1/2)*5*6^2",
+    "exact": "90"
+  },
+  {
+    "id": "ptc_point_masses_moment_inertia",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 10.4 (moment of inertia and rotational kinetic energy)",
+    "reason": "I=sum m r^2=2*3^2+1*4^2=34 kg m^2.",
+    "expr": "2*3^2+1*4^2",
+    "exact": "34"
+  },
+  {
+    "id": "ptc_parallel_axis_theorem",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 10.5 (calculating moments of inertia)",
+    "reason": "I=I_cm+m d^2=7+4*2^2=23 kg m^2.",
+    "expr": "7+4*2^2",
+    "exact": "23"
+  },
+  {
+    "id": "ptc_torque_lever_arm",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 10.6 (torque)",
+    "reason": "Torque r_perp F=(5/2)*16=40 N m.",
+    "expr": "(5/2)*16",
+    "exact": "40"
+  },
+  {
+    "id": "ptc_rotational_newton_alpha",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 10.7 (Newton's second law for rotation)",
+    "reason": "alpha=tau/I=48/12=4 rad/s^2.",
+    "expr": "48/12",
+    "exact": "4"
+  },
+  {
+    "id": "ptc_rotational_power",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 10.8 (work and power for rotational motion)",
+    "reason": "P=tau omega=9*11=99 W.",
+    "expr": "9*11",
+    "exact": "99"
+  },
+  {
+    "id": "ptc_rolling_without_slipping_omega",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/11-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 11.1 (rolling motion)",
+    "reason": "omega=v_cm/R=14/(7/2)=4 rad/s.",
+    "expr": "14/(7/2)",
+    "exact": "4"
+  },
+  {
+    "id": "ptc_angular_momentum_conservation_omega",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/11-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 11.3 (conservation of angular momentum)",
+    "reason": "omega_f=I_i omega_i/I_f=12*3/4=9 rad/s.",
+    "expr": "12*3/4",
+    "exact": "9"
+  },
+  {
+    "id": "ptc_escape_speed_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 13.3 (gravitational potential energy and total energy)",
+    "reason": "With GM/R=50 (clean units), escape speed sqrt(2*50)=10. Approx rounded to 15 decimals.",
+    "expr": "numeric(sqrt(2*50), digits: 16)",
+    "approx": 10.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "ptc_shm_angular_frequency",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 15.1 (simple harmonic motion)",
+    "reason": "omega=sqrt(k/m)=sqrt(50/2)=5 rad/s. Approx rounded to 15 decimals.",
+    "expr": "numeric(sqrt(50/2), digits: 16)",
+    "approx": 5.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "ptc_shm_period",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 15.1 (simple harmonic motion)",
+    "reason": "T=2 pi sqrt(m/k)=2 pi sqrt(2/8)=pi s. Approx rounded to 15 decimals.",
+    "expr": "numeric(2*pi*sqrt(2/8), digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "ptc_shm_total_energy",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 15.2 (energy in simple harmonic motion)",
+    "reason": "E=(1/2)k A^2=(1/2)*18*2^2=36 J.",
+    "expr": "(1/2)*18*2^2",
+    "exact": "36"
+  },
+  {
+    "id": "ptc_simple_pendulum_period",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 15.4 (pendulums)",
+    "reason": "T=2 pi sqrt(L/g) with stated ratio L/g=5/2 s^2 gives 2 pi sqrt(5/2) s. Approx rounded to 15 decimals.",
+    "expr": "numeric(2*pi*sqrt(5/2), digits: 16)",
+    "approx": 9.934588265796101,
+    "atol": 1e-14
+  },
+  {
+    "id": "ptc_static_equilibrium_lever_force",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/12-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 12.2 (examples of static equilibrium)",
+    "reason": "Torque balance F*4=60*2 gives F=30 N.",
+    "expr": "60*2/4",
+    "exact": "30"
+  },
+  {
+    "id": "ptc_young_modulus_strain",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/12-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 12.3 (stress, strain, and elastic modulus)",
+    "reason": "Strain=stress/Y=(6*10^8)/(2*10^11)=3/1000.",
+    "expr": "(6*10^8)/(2*10^11)",
+    "exact": "3/1000"
+  },
+  {
+    "id": "ptc_hydraulic_force_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 14.3 (Pascal's principle and hydraulics)",
+    "reason": "F2=F1 A2/A1=50*9/3=150 N.",
+    "expr": "50*9/3",
+    "exact": "150"
+  },
+  {
+    "id": "ptc_buoyant_force",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 14.4 (Archimedes' principle and buoyancy)",
+    "reason": "Buoyancy rho V g=1000*(1/50)*10=200 N.",
+    "expr": "1000*(1/50)*10",
+    "exact": "200"
+  },
+  {
+    "id": "ptc_bernoulli_speed",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 14.6 (Bernoulli's equation)",
+    "reason": "Torricelli/Bernoulli speed sqrt(2 g h)=sqrt(2*10*5)=10 m/s. Approx rounded to 15 decimals.",
+    "expr": "numeric(sqrt(2*10*5), digits: 16)",
+    "approx": 10.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "ptc_celsius_to_kelvin",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 1.2 (thermometers and temperature scales)",
+    "reason": "T_K=25+273.15=298.15 K, exact decimal 5963/20.",
+    "expr": "25+27315/100",
+    "exact": "5963/20"
+  },
+  {
+    "id": "ptc_thermal_expansion_length_change",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 1.3 (thermal expansion)",
+    "reason": "Delta L=alpha L Delta T=(12/10^6)*5*50=3/1000 m.",
+    "expr": "(12/10^6)*5*50",
+    "exact": "3/1000"
+  },
+  {
+    "id": "ptc_calorimetry_heat",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 1.4 (heat transfer, specific heat, and calorimetry)",
+    "reason": "Q=m c Delta T=2*420*15=12600 J with stated c.",
+    "expr": "2*420*15",
+    "exact": "12600"
+  },
+  {
+    "id": "ptc_latent_heat_melting",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 1.5 (phase changes)",
+    "reason": "Q=m L=(1/2)*334000=167000 J with stated latent heat.",
+    "expr": "(1/2)*334000",
+    "exact": "167000"
+  },
+  {
+    "id": "ptc_conduction_rate",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 1.6 (mechanisms of heat transfer)",
+    "reason": "P=k A Delta T/d=2*3*40/(1/2)=480 W.",
+    "expr": "2*3*40/(1/2)",
+    "exact": "480"
+  },
+  {
+    "id": "ptc_stefan_boltzmann_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 1.6 (mechanisms of heat transfer)",
+    "reason": "Radiated power scales T^4, doubling T multiplies by 16. Approx rounded to 15 decimals.",
+    "expr": "numeric(2^4, digits: 16)",
+    "approx": 16.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "ptc_ideal_gas_pressure_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 2.1 (molecular model of an ideal gas)",
+    "reason": "p=nRT/V with n=2,R=8 (clean),T=300,V=4 gives 1200 Pa.",
+    "expr": "2*8*300/4",
+    "exact": "1200"
+  },
+  {
+    "id": "ptc_rms_speed_ratio_temperature",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 2.2 (pressure, temperature, and rms speed)",
+    "reason": "v_rms proportional sqrt(T); quadrupling T doubles speed, ratio 2. Approx rounded to 15 decimals.",
+    "expr": "numeric(sqrt(4), digits: 16)",
+    "approx": 2.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "ptc_equipartition_internal_energy",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 2.3 (heat capacity and equipartition of energy)",
+    "reason": "Monatomic U=(3/2)nRT=(3/2)*2*8*300=7200 J with clean R=8.",
+    "expr": "(3/2)*2*8*300",
+    "exact": "7200"
+  },
+  {
+    "id": "ptc_first_law_internal_energy",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 3.3 (first law of thermodynamics)",
+    "reason": "Delta E_int=Q-W=500-200=300 J.",
+    "expr": "500-200",
+    "exact": "300"
+  },
+  {
+    "id": "ptc_isothermal_work_ideal_gas",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 3.4 (thermodynamic processes)",
+    "reason": "W=nRT ln(Vf/Vi)=1*8*300*ln(2)=2400 ln2 J clean R=8. Approx rounded to 15 decimals.",
+    "expr": "numeric(8*300*log(2), digits: 16)",
+    "approx": 1663.5532333438687,
+    "atol": 1e-12
+  },
+  {
+    "id": "ptc_isobaric_work",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 3.4 (thermodynamic processes)",
+    "reason": "W=p Delta V=200*(5-2)=600 J.",
+    "expr": "200*(5-2)",
+    "exact": "600"
+  },
+  {
+    "id": "ptc_adiabatic_temperature_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 3.6 (adiabatic processes for an ideal gas)",
+    "reason": "T2/T1=(V1/V2)^(gamma-1)=(1/8)^(2/3)=1/4 for gamma=5/3. Approx rounded to 15 decimals.",
+    "expr": "numeric((1/8)^(2/3), digits: 16)",
+    "approx": 0.25,
+    "atol": 1e-14
+  },
+  {
+    "id": "ptc_heat_engine_efficiency",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 4.2 (heat engines)",
+    "reason": "e=1-Qc/Qh=1-300/1000=7/10.",
+    "expr": "1-300/1000",
+    "exact": "7/10"
+  },
+  {
+    "id": "ptc_refrigerator_cop_carnot",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 4.3 (refrigerators and heat pumps)",
+    "reason": "Carnot refrigerator COP=Tc/(Th-Tc)=300/(450-300)=2.",
+    "expr": "300/(450-300)",
+    "exact": "2"
+  },
+  {
+    "id": "ptc_heat_pump_cop_carnot",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 4.3 (refrigerators and heat pumps)",
+    "reason": "Carnot heat-pump COP=Th/(Th-Tc)=450/(450-300)=3.",
+    "expr": "450/(450-300)",
+    "exact": "3"
+  },
+  {
+    "id": "ptc_entropy_isothermal_expansion",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 2, Section 4.6 (entropy)",
+    "reason": "Delta S=nR ln(Vf/Vi)=2*8*ln(3)=16 ln3 J/K clean R=8. Approx rounded to 15 decimals.",
+    "expr": "numeric(2*8*log(3), digits: 16)",
+    "approx": 17.577796618689757,
+    "atol": 1e-14
+  }
+]

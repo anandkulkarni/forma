@@ -1,0 +1,154 @@
+[
+  {
+    "id": "gtopo26_char_line_bundle_o_minus3_cp4_c1_fourth",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "For O(-3) over CP^4, c1=-3h and h^4 evaluates to 1, giving (-3)^4.",
+    "expr": "(-3)^4",
+    "exact": "81"
+  },
+  {
+    "id": "gtopo26_char_sum_roots_2_minus1_c2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 35, Thom class and Whitney sum formula",
+    "reason": "By splitting and Whitney multiplicativity, roots 2h and -h give c2=(2)(-1)h^2.",
+    "expr": "2*(-1)",
+    "exact": "-2"
+  },
+  {
+    "id": "gtopo26_char_sum_roots_3_2_minus1_c3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 35, Thom class and Whitney sum formula",
+    "reason": "The top Chern class is the product of Chern roots 3, 2, and -1 in units of h.",
+    "expr": "3*2*(-1)",
+    "exact": "-6"
+  },
+  {
+    "id": "gtopo26_char_dual_roots_1_2_3_c2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "Dualizing negates roots to -1,-2,-3; c2 is the pairwise sum 2+3+6.",
+    "expr": "2+3+6",
+    "exact": "11"
+  },
+  {
+    "id": "gtopo26_char_rp6_w3_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "The tangent Stiefel-Whitney class of RP^6 is (1+a)^7 truncated; the a^3 coefficient is 35, odd.",
+    "expr": "35-2*17",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_char_rp6_w6_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "In (1+a)^7 the a^6 coefficient is 7, odd, so w6 has coefficient 1 mod 2.",
+    "expr": "7-2*3",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_char_rp7_w4_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "For RP^7 the total class is (1+a)^8 truncated; the a^4 coefficient 70 is even.",
+    "expr": "70-2*35",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo26_char_rp8_w8_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "For RP^8 the total class is (1+a)^9 truncated; the a^8 coefficient 9 is odd.",
+    "expr": "9-2*4",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_char_rp8_w2_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "For RP^8, w2 has coefficient binomial(9,2)=36, which vanishes mod 2.",
+    "expr": "36-2*18",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo26_char_chern_character2_roots_2_3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "For Chern roots 2 and 3, ch2=(2^2+3^2)/2.",
+    "expr": "(2^2+3^2)/2",
+    "exact": "13/2"
+  },
+  {
+    "id": "gtopo26_char_chern_character3_roots_1_2_3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "For roots 1,2,3, ch3=(1+8+27)/6.",
+    "expr": "(1+8+27)/6",
+    "exact": "6"
+  },
+  {
+    "id": "gtopo26_char_cp4_p1_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 36, Pontryagin classes",
+    "reason": "For CP^4, c1=5h and c2=10h^2, so p1=c1^2-2c2 has coefficient 25-20.",
+    "expr": "25-20",
+    "exact": "5"
+  },
+  {
+    "id": "gtopo26_char_cp4_p2_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 36, Pontryagin classes",
+    "reason": "Using c1=5,c2=10,c3=10,c4=5 in units of h, p2=c2^2-2c1c3+2c4=100-100+10.",
+    "expr": "100-100+10",
+    "exact": "10"
+  },
+  {
+    "id": "gtopo26_char_cp4_l_genus_degree8",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 36, Pontryagin classes",
+    "reason": "The Hirzebruch L-class degree-eight term is (7p2-p1^2)/45=(70-25)/45 for CP^4.",
+    "expr": "(7*10-25)/45",
+    "exact": "1"
+  },
+  {
+    "id": "gtopo26_char_k3_ahat_genus",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 36, Pontryagin classes",
+    "reason": "For a K3 surface signature is -16 and A-hat genus is -signature/8.",
+    "expr": "16/8",
+    "exact": "2"
+  },
+  {
+    "id": "gtopo26_char_rp2_wu_v2_eval",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 37, Steenrod operations",
+    "reason": "For RP^2, w1=a and w2=a^2; Wu class v2=w1^2+w2 has mod-2 coefficient 1+1-2=0.",
+    "expr": "1+1-2",
+    "exact": "0"
+  },
+  {
+    "id": "gtopo26_bord_mo8_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Allowed partitions of 8 are 8, 6+2, 4+4, 4+2+2, and 2+2+2+2: five in total.",
+    "expr": "1+1+1+1+1",
+    "exact": "5"
+  },
+  {
+    "id": "gtopo26_bord_mo10_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Allowed partitions of 10 are 10,8+2,6+4,6+2+2,5+5,4+4+2,4+2+2+2,2+2+2+2+2: eight total.",
+    "expr": "sum(i in 1..8, 1)",
+    "exact": "8"
+  },
+  {
+    "id": "gtopo26_bord_signature_cp2_times_reverse_cp2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, Cobordism",
+    "reason": "Signature is multiplicative under products and changes sign under orientation reversal: 1*(-1).",
+    "expr": "1*(-1)",
+    "exact": "-1"
+  }
+]

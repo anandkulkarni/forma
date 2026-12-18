@@ -1,0 +1,516 @@
+[
+  {
+    "id": "gnt_legendre_2_mod_7",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1 (quadratic reciprocity)",
+    "reason": "Euler criterion: 2^(3) mod 7 is 1, so the Legendre symbol (2/7) equals 1; quadratic reciprocity gives the same value.",
+    "expr": "if (2^3-7*floor(2^3/7)) = 6 then -1 else (2^3-7*floor(2^3/7))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_legendre_3_mod_7",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1 (quadratic reciprocity)",
+    "reason": "Euler criterion: 3^(3) mod 7 is 6, so the Legendre symbol (3/7) equals -1; quadratic reciprocity gives the same value.",
+    "expr": "if (3^3-7*floor(3^3/7)) = 6 then -1 else (3^3-7*floor(3^3/7))",
+    "exact": "-1"
+  },
+  {
+    "id": "gnt_legendre_5_mod_11",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1 (quadratic reciprocity)",
+    "reason": "Euler criterion: 5^(5) mod 11 is 1, so the Legendre symbol (5/11) equals 1; quadratic reciprocity gives the same value.",
+    "expr": "if (5^5-11*floor(5^5/11)) = 10 then -1 else (5^5-11*floor(5^5/11))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_legendre_2_mod_11",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1 (quadratic reciprocity)",
+    "reason": "Euler criterion: 2^(5) mod 11 is 10, so the Legendre symbol (2/11) equals -1; quadratic reciprocity gives the same value.",
+    "expr": "if (2^5-11*floor(2^5/11)) = 10 then -1 else (2^5-11*floor(2^5/11))",
+    "exact": "-1"
+  },
+  {
+    "id": "gnt_legendre_2_mod_17",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1 (quadratic reciprocity)",
+    "reason": "Euler criterion: 2^(8) mod 17 is 1, so the Legendre symbol (2/17) equals 1; quadratic reciprocity gives the same value.",
+    "expr": "if (2^8-17*floor(2^8/17)) = 16 then -1 else (2^8-17*floor(2^8/17))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_legendre_12_mod_13",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1 (quadratic reciprocity)",
+    "reason": "Euler criterion: 12^(6) mod 13 is 1, so the Legendre symbol (12/13) equals 1; quadratic reciprocity gives the same value.",
+    "expr": "if (12^6-13*floor(12^6/13)) = 12 then -1 else (12^6-13*floor(12^6/13))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_legendre_3_mod_13",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1 (quadratic reciprocity)",
+    "reason": "Euler criterion: 3^(6) mod 13 is 1, so the Legendre symbol (3/13) equals 1; quadratic reciprocity gives the same value.",
+    "expr": "if (3^6-13*floor(3^6/13)) = 12 then -1 else (3^6-13*floor(3^6/13))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_legendre_5_mod_13",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1 (quadratic reciprocity)",
+    "reason": "Euler criterion: 5^(6) mod 13 is 12, so the Legendre symbol (5/13) equals -1; quadratic reciprocity gives the same value.",
+    "expr": "if (5^6-13*floor(5^6/13)) = 12 then -1 else (5^6-13*floor(5^6/13))",
+    "exact": "-1"
+  },
+  {
+    "id": "gnt_legendre_7_mod_29",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1 (quadratic reciprocity)",
+    "reason": "Euler criterion: 7^(14) mod 29 is 1, so the Legendre symbol (7/29) equals 1; quadratic reciprocity gives the same value.",
+    "expr": "if (7^14-29*floor(7^14/29)) = 28 then -1 else (7^14-29*floor(7^14/29))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_legendre_10_mod_31",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1 (quadratic reciprocity)",
+    "reason": "Euler criterion: 10^(15) mod 31 is 1, so the Legendre symbol (10/31) equals 1; quadratic reciprocity gives the same value.",
+    "expr": "if (10^15-31*floor(10^15/31)) = 30 then -1 else (10^15-31*floor(10^15/31))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_legendre_6_mod_19",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1 (quadratic reciprocity)",
+    "reason": "Euler criterion: 6^(9) mod 19 is 1, so the Legendre symbol (6/19) equals 1; quadratic reciprocity gives the same value.",
+    "expr": "if (6^9-19*floor(6^9/19)) = 18 then -1 else (6^9-19*floor(6^9/19))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_legendre_14_mod_43",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1 (quadratic reciprocity)",
+    "reason": "Euler criterion: 14^(21) mod 43 is 1, so the Legendre symbol (14/43) equals 1; quadratic reciprocity gives the same value.",
+    "expr": "if (14^21-43*floor(14^21/43)) = 42 then -1 else (14^21-43*floor(14^21/43))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_reciprocity_sign_13_17",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1",
+    "reason": "Both 13 and 17 are 1 mod 4, so ((13-1)/2)((17-1)/2)=48 is even and reciprocity introduces sign (-1)^48=1.",
+    "expr": "(-1)^(((13-1)/2)*((17-1)/2))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_reciprocity_sign_7_11",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1",
+    "reason": "((7-1)/2)((11-1)/2)=15 is odd, so (7/11)=-(11/7); the reciprocity sign is -1.",
+    "expr": "(-1)^(((7-1)/2)*((11-1)/2))",
+    "exact": "-1"
+  },
+  {
+    "id": "gnt_jacobi_6_mod_35",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 1",
+    "reason": "Jacobi symbol (6/35)=(6/5)(6/7)=(1/5)(-1/7)=1*(-1)=-1 by multiplicativity in the denominator.",
+    "expr": "(if (6^2-5*floor(6^2/5)) = 4 then -1 else (6^2-5*floor(6^2/5)))*(if (6^3-7*floor(6^3/7)) = 6 then -1 else (6^3-7*floor(6^3/7)))",
+    "exact": "-1"
+  },
+  {
+    "id": "gnt_dirichlet_density_mod_12",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Theorem 18.1 (Dirichlet)",
+    "reason": "phi(12)=4 (classes 1,5,7,11), so primes in any one coprime class mod 12 have density 1/phi(12)=1/4.",
+    "expr": "1/sum(k in 1..12, if (k-2*floor(k/2)) = 0 then 0 else if (k-3*floor(k/3)) = 0 then 0 else 1)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gnt_orthogonality_chi4_sum",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Section 18.2",
+    "reason": "The nonprincipal character mod 4 takes values 0,1,0,-1 on 0,1,2,3; orthogonality sum over a full period is 0.",
+    "expr": "0+1+0+(-1)",
+    "exact": "0"
+  },
+  {
+    "id": "gnt_chi4_product_value",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Definition 18.5",
+    "reason": "chi_4 is totally multiplicative with chi_4(3)=-1 and chi_4(5)=1, so chi_4(15)=-1.",
+    "expr": "(-1)*1",
+    "exact": "-1"
+  },
+  {
+    "id": "gnt_l1_chi_minus7",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "For Q(sqrt(-7)), h=1, w=2, |D|=7: L(1,chi_-7)=2*pi/(2*sqrt(7))=pi/sqrt(7). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(pi/sqrt(7), digits: 16)",
+    "approx": 1.187410411723726,
+    "atol": 1e-14
+  },
+  {
+    "id": "gnt_l1_chi_minus20",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "For discriminant -20, h=2, w=2: L(1,chi_-20)=2*pi*2/(2*sqrt(20))=pi/sqrt(5). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(pi/sqrt(5), digits: 16)",
+    "approx": 1.404962946208145,
+    "atol": 1e-14
+  },
+  {
+    "id": "gnt_euler_factor_two_s2",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Definition 18.19",
+    "reason": "The Euler factor of zeta at p=2, s=2 is (1-2^-2)^-1=4/3.",
+    "expr": "1/(1-2^(-2))",
+    "exact": "4/3"
+  },
+  {
+    "id": "gnt_euler_factor_chi4_p5",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Definition 18.19",
+    "reason": "chi_4(5)=1, so the p=5 Euler factor of L(s,chi_4) at s=1 is (1-1/5)^-1=5/4.",
+    "expr": "1/(1-1/5)",
+    "exact": "5/4"
+  },
+  {
+    "id": "gnt_dirichlet_series_chi3_partial",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf",
+    "reference": "MIT 18.785 Lecture 18, Section 18.3",
+    "reason": "chi_3 values on 1,2,4,5 are 1,-1,1,-1; the s=1 partial sum 1-1/2+1/4-1/5=11/20, approaching pi/(3*sqrt(3)).",
+    "expr": "1-1/2+1/4-1/5",
+    "exact": "11/20"
+  },
+  {
+    "id": "gnt_v2_of_360",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 0 (p-adic fields)",
+    "reason": "360=2^3 times a unit mod 2, so v_2(360)=3; the sum counts exponents k with 2^k dividing 360.",
+    "expr": "sum(k in 1..12, if (360-2^k*floor(360/2^k)) = 0 then 1 else 0)",
+    "exact": "3"
+  },
+  {
+    "id": "gnt_v3_of_360",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 0 (p-adic fields)",
+    "reason": "360=3^2 times a unit mod 3, so v_3(360)=2; the sum counts exponents k with 3^k dividing 360.",
+    "expr": "sum(k in 1..12, if (360-3^k*floor(360/3^k)) = 0 then 1 else 0)",
+    "exact": "2"
+  },
+  {
+    "id": "gnt_v5_of_720",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 0 (p-adic fields)",
+    "reason": "720=5^1 times a unit mod 5, so v_5(720)=1; the sum counts exponents k with 5^k dividing 720.",
+    "expr": "sum(k in 1..12, if (720-5^k*floor(720/5^k)) = 0 then 1 else 0)",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_v2_of_1024",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 0 (p-adic fields)",
+    "reason": "1024=2^10 times a unit mod 2, so v_2(1024)=10; the sum counts exponents k with 2^k dividing 1024.",
+    "expr": "sum(k in 1..12, if (1024-2^k*floor(1024/2^k)) = 0 then 1 else 0)",
+    "exact": "10"
+  },
+  {
+    "id": "gnt_v3_of_999",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 0 (p-adic fields)",
+    "reason": "999=3^3 times a unit mod 3, so v_3(999)=3; the sum counts exponents k with 3^k dividing 999.",
+    "expr": "sum(k in 1..12, if (999-3^k*floor(999/3^k)) = 0 then 1 else 0)",
+    "exact": "3"
+  },
+  {
+    "id": "gnt_v7_of_1715",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 0 (p-adic fields)",
+    "reason": "1715=7^3 times a unit mod 7, so v_7(1715)=3; the sum counts exponents k with 7^k dividing 1715.",
+    "expr": "sum(k in 1..12, if (1715-7^k*floor(1715/7^k)) = 0 then 1 else 0)",
+    "exact": "3"
+  },
+  {
+    "id": "gnt_v2_factorial_10",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Lecture 8 (complete fields and valuation rings)",
+    "reason": "Legendre: v_2(10!)=floor(10/2)+floor(10/4)+floor(10/8)=5+2+1=8.",
+    "expr": "floor(10/2)+floor(10/4)+floor(10/8)",
+    "exact": "8"
+  },
+  {
+    "id": "gnt_v3_factorial_20",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Lecture 8 (complete fields and valuation rings)",
+    "reason": "Legendre: v_3(20!)=floor(20/3)+floor(20/9)+floor(20/27)=6+2+0=8.",
+    "expr": "floor(20/3)+floor(20/9)+floor(20/27)",
+    "exact": "8"
+  },
+  {
+    "id": "gnt_abs5_of_75",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Problem Set 4, Problem 4",
+    "reason": "|75|_5=5^-v5(75)=5^-2=1/25 since 75=3*5^2.",
+    "expr": "5^(-2)",
+    "exact": "1/25"
+  },
+  {
+    "id": "gnt_ultrametric_max",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Lecture 8 (complete fields and valuation rings)",
+    "reason": "v_2(12)=2 and v_2(20)=2 but v_2(12+20)=v_2(32)=5, illustrating possible strict ultrametric inequality; the valuation of the sum is 5.",
+    "expr": "sum(k in 1..12, if (32-2^k*floor(32/2^k)) = 0 then 1 else 0)",
+    "exact": "5"
+  },
+  {
+    "id": "gnt_hensel_sqrt2_mod_49",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Lecture 9 (local fields and Hensel lemmas)",
+    "reason": "Hensel lifts sqrt(2) in Z_7: 10^2=100=2 mod 49, so 10 is the lift mod 49 of the root 3 mod 7 (the other lift is 39).",
+    "expr": "10^2-49*floor(10^2/49)",
+    "exact": "2"
+  },
+  {
+    "id": "gnt_hensel_sqrt_minus1_mod_25",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Lecture 9 (local fields and Hensel lemmas)",
+    "reason": "7^2=49=-1 mod 25, so 7 is a Hensel lift to Z_5 of a square root of -1.",
+    "expr": "7^2-25*floor(7^2/25)",
+    "exact": "24"
+  },
+  {
+    "id": "gnt_units_mod_27_count",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Lecture 8 (complete fields and valuation rings)",
+    "reason": "Units of Z/27 number phi(27)=27-9=18.",
+    "expr": "27-9",
+    "exact": "18"
+  },
+  {
+    "id": "gnt_lte_v2_9_pow_4_minus_1",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset4.pdf",
+    "reference": "MIT 18.785 Lecture 8 (complete fields and valuation rings)",
+    "reason": "LTE: v_2(9^4-1)=v_2(9-1)+v_2(9+1)+v_2(4)-1=3+1+2-1=5, and indeed 9^4-1=6560=32*205.",
+    "expr": "sum(k in 1..12, if (6560-2^k*floor(6560/2^k)) = 0 then 1 else 0)",
+    "exact": "5"
+  },
+  {
+    "id": "gnt_class_number_disc_3",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "Class number of discriminant -3 equals the number of reduced binary quadratic forms [(1, 1, 1)], which is 1.",
+    "expr": "sum(a in 1..2, sum(b in -2..2, if abs(b) <= a then if (b^2+3)-(4*a)*floor((b^2+3)/(4*a)) = 0 then if ((b^2+3)/(4*a)) >= a then if abs(b) = a then if b >= 0 then 1 else 0 else if ((b^2+3)/(4*a)) = a then if b >= 0 then 1 else 0 else 1 else 0 else 0 else 0))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_class_number_disc_4",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "Class number of discriminant -4 equals the number of reduced binary quadratic forms [(1, 0, 1)], which is 1.",
+    "expr": "sum(a in 1..2, sum(b in -2..2, if abs(b) <= a then if (b^2+4)-(4*a)*floor((b^2+4)/(4*a)) = 0 then if ((b^2+4)/(4*a)) >= a then if abs(b) = a then if b >= 0 then 1 else 0 else if ((b^2+4)/(4*a)) = a then if b >= 0 then 1 else 0 else 1 else 0 else 0 else 0))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_class_number_disc_7",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "Class number of discriminant -7 equals the number of reduced binary quadratic forms [(1, 1, 2)], which is 1.",
+    "expr": "sum(a in 1..2, sum(b in -2..2, if abs(b) <= a then if (b^2+7)-(4*a)*floor((b^2+7)/(4*a)) = 0 then if ((b^2+7)/(4*a)) >= a then if abs(b) = a then if b >= 0 then 1 else 0 else if ((b^2+7)/(4*a)) = a then if b >= 0 then 1 else 0 else 1 else 0 else 0 else 0))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_class_number_disc_8",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "Class number of discriminant -8 equals the number of reduced binary quadratic forms [(1, 0, 2)], which is 1.",
+    "expr": "sum(a in 1..2, sum(b in -2..2, if abs(b) <= a then if (b^2+8)-(4*a)*floor((b^2+8)/(4*a)) = 0 then if ((b^2+8)/(4*a)) >= a then if abs(b) = a then if b >= 0 then 1 else 0 else if ((b^2+8)/(4*a)) = a then if b >= 0 then 1 else 0 else 1 else 0 else 0 else 0))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_class_number_disc_11",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "Class number of discriminant -11 equals the number of reduced binary quadratic forms [(1, 1, 3)], which is 1.",
+    "expr": "sum(a in 1..2, sum(b in -2..2, if abs(b) <= a then if (b^2+11)-(4*a)*floor((b^2+11)/(4*a)) = 0 then if ((b^2+11)/(4*a)) >= a then if abs(b) = a then if b >= 0 then 1 else 0 else if ((b^2+11)/(4*a)) = a then if b >= 0 then 1 else 0 else 1 else 0 else 0 else 0))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_class_number_disc_19",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "Class number of discriminant -19 equals the number of reduced binary quadratic forms [(1, 1, 5)], which is 1.",
+    "expr": "sum(a in 1..3, sum(b in -3..3, if abs(b) <= a then if (b^2+19)-(4*a)*floor((b^2+19)/(4*a)) = 0 then if ((b^2+19)/(4*a)) >= a then if abs(b) = a then if b >= 0 then 1 else 0 else if ((b^2+19)/(4*a)) = a then if b >= 0 then 1 else 0 else 1 else 0 else 0 else 0))",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_class_number_disc_20",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "Class number of discriminant -20 equals the number of reduced binary quadratic forms [(1, 0, 5), (2, 2, 3)], which is 2.",
+    "expr": "sum(a in 1..3, sum(b in -3..3, if abs(b) <= a then if (b^2+20)-(4*a)*floor((b^2+20)/(4*a)) = 0 then if ((b^2+20)/(4*a)) >= a then if abs(b) = a then if b >= 0 then 1 else 0 else if ((b^2+20)/(4*a)) = a then if b >= 0 then 1 else 0 else 1 else 0 else 0 else 0))",
+    "exact": "2"
+  },
+  {
+    "id": "gnt_class_number_disc_24",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "Class number of discriminant -24 equals the number of reduced binary quadratic forms [(1, 0, 6), (2, 0, 3)], which is 2.",
+    "expr": "sum(a in 1..3, sum(b in -3..3, if abs(b) <= a then if (b^2+24)-(4*a)*floor((b^2+24)/(4*a)) = 0 then if ((b^2+24)/(4*a)) >= a then if abs(b) = a then if b >= 0 then 1 else 0 else if ((b^2+24)/(4*a)) = a then if b >= 0 then 1 else 0 else 1 else 0 else 0 else 0))",
+    "exact": "2"
+  },
+  {
+    "id": "gnt_class_number_disc_35",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "Class number of discriminant -35 equals the number of reduced binary quadratic forms [(1, 1, 9), (3, 1, 3)], which is 2.",
+    "expr": "sum(a in 1..4, sum(b in -4..4, if abs(b) <= a then if (b^2+35)-(4*a)*floor((b^2+35)/(4*a)) = 0 then if ((b^2+35)/(4*a)) >= a then if abs(b) = a then if b >= 0 then 1 else 0 else if ((b^2+35)/(4*a)) = a then if b >= 0 then 1 else 0 else 1 else 0 else 0 else 0))",
+    "exact": "2"
+  },
+  {
+    "id": "gnt_class_number_disc_40",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "Class number of discriminant -40 equals the number of reduced binary quadratic forms [(1, 0, 10), (2, 0, 5)], which is 2.",
+    "expr": "sum(a in 1..4, sum(b in -4..4, if abs(b) <= a then if (b^2+40)-(4*a)*floor((b^2+40)/(4*a)) = 0 then if ((b^2+40)/(4*a)) >= a then if abs(b) = a then if b >= 0 then 1 else 0 else if ((b^2+40)/(4*a)) = a then if b >= 0 then 1 else 0 else 1 else 0 else 0 else 0))",
+    "exact": "2"
+  },
+  {
+    "id": "gnt_class_number_disc_51",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "Class number of discriminant -51 equals the number of reduced binary quadratic forms [(1, 1, 13), (3, 3, 5)], which is 2.",
+    "expr": "sum(a in 1..5, sum(b in -5..5, if abs(b) <= a then if (b^2+51)-(4*a)*floor((b^2+51)/(4*a)) = 0 then if ((b^2+51)/(4*a)) >= a then if abs(b) = a then if b >= 0 then 1 else 0 else if ((b^2+51)/(4*a)) = a then if b >= 0 then 1 else 0 else 1 else 0 else 0 else 0))",
+    "exact": "2"
+  },
+  {
+    "id": "gnt_class_number_disc_84",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec19.pdf",
+    "reference": "MIT 18.785 Lecture 19, analytic class number formula",
+    "reason": "Class number of discriminant -84 equals the number of reduced binary quadratic forms [(1, 0, 21), (2, 2, 11), (3, 0, 7), (5, 4, 5)], which is 4.",
+    "expr": "sum(a in 1..6, sum(b in -6..6, if abs(b) <= a then if (b^2+84)-(4*a)*floor((b^2+84)/(4*a)) = 0 then if ((b^2+84)/(4*a)) >= a then if abs(b) = a then if b >= 0 then 1 else 0 else if ((b^2+84)/(4*a)) = a then if b >= 0 then 1 else 0 else 1 else 0 else 0 else 0))",
+    "exact": "4"
+  },
+  {
+    "id": "gnt_unit_rank_q_sqrt5",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec15.pdf",
+    "reference": "MIT 18.785 Lecture 15, Theorem 15.12 (Dirichlet unit theorem)",
+    "reason": "Q(sqrt(5)) has r=2 real places, s=0, so unit rank r+s-1=1 (generated by the golden ratio unit).",
+    "expr": "2+0-1",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_unit_rank_cubic_one_real",
+    "source": "https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec15.pdf",
+    "reference": "MIT 18.785 Lecture 15, Theorem 15.12 (Dirichlet unit theorem)",
+    "reason": "A cubic field with r=1 real and s=1 pair of complex places has unit rank 1+1-1=1.",
+    "expr": "1+1-1",
+    "exact": "1"
+  },
+  {
+    "id": "gnt_elliptic_points_a0_b1_p5",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec13.pdf",
+    "reference": "MIT 18.783 Lecture 13 (ordinary and supersingular curves)",
+    "reason": "Counting affine solutions of y^2=x^3+0x+1 over F_5 plus the point at infinity gives #E(F_5)=6, so a_5=p+1-#E=0, within the Hasse bound 2*sqrt(5).",
+    "expr": "1+sum(x in 0..4, sum(y in 0..4, if (y^2-(x^3+0*x+1))-5*floor((y^2-(x^3+0*x+1))/5) = 0 then 1 else 0))",
+    "exact": "6"
+  },
+  {
+    "id": "gnt_elliptic_points_a0_b1_p7",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec13.pdf",
+    "reference": "MIT 18.783 Lecture 13 (ordinary and supersingular curves)",
+    "reason": "Counting affine solutions of y^2=x^3+0x+1 over F_7 plus the point at infinity gives #E(F_7)=12, so a_7=p+1-#E=-4, within the Hasse bound 2*sqrt(7).",
+    "expr": "1+sum(x in 0..6, sum(y in 0..6, if (y^2-(x^3+0*x+1))-7*floor((y^2-(x^3+0*x+1))/7) = 0 then 1 else 0))",
+    "exact": "12"
+  },
+  {
+    "id": "gnt_elliptic_points_am1_b0_p5",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec13.pdf",
+    "reference": "MIT 18.783 Lecture 13 (ordinary and supersingular curves)",
+    "reason": "Counting affine solutions of y^2=x^3+-1x+0 over F_5 plus the point at infinity gives #E(F_5)=8, so a_5=p+1-#E=-2, within the Hasse bound 2*sqrt(5).",
+    "expr": "1+sum(x in 0..4, sum(y in 0..4, if (y^2-(x^3+-1*x+0))-5*floor((y^2-(x^3+-1*x+0))/5) = 0 then 1 else 0))",
+    "exact": "8"
+  },
+  {
+    "id": "gnt_elliptic_points_am1_b0_p7",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec13.pdf",
+    "reference": "MIT 18.783 Lecture 13 (ordinary and supersingular curves)",
+    "reason": "Counting affine solutions of y^2=x^3+-1x+0 over F_7 plus the point at infinity gives #E(F_7)=8, so a_7=p+1-#E=0, within the Hasse bound 2*sqrt(7).",
+    "expr": "1+sum(x in 0..6, sum(y in 0..6, if (y^2-(x^3+-1*x+0))-7*floor((y^2-(x^3+-1*x+0))/7) = 0 then 1 else 0))",
+    "exact": "8"
+  },
+  {
+    "id": "gnt_elliptic_points_a0_bm2_p5",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec13.pdf",
+    "reference": "MIT 18.783 Lecture 13 (ordinary and supersingular curves)",
+    "reason": "Counting affine solutions of y^2=x^3+0x+-2 over F_5 plus the point at infinity gives #E(F_5)=6, so a_5=p+1-#E=0, within the Hasse bound 2*sqrt(5).",
+    "expr": "1+sum(x in 0..4, sum(y in 0..4, if (y^2-(x^3+0*x+-2))-5*floor((y^2-(x^3+0*x+-2))/5) = 0 then 1 else 0))",
+    "exact": "6"
+  },
+  {
+    "id": "gnt_elliptic_points_a1_b1_p5",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec13.pdf",
+    "reference": "MIT 18.783 Lecture 13 (ordinary and supersingular curves)",
+    "reason": "Counting affine solutions of y^2=x^3+1x+1 over F_5 plus the point at infinity gives #E(F_5)=9, so a_5=p+1-#E=-3, within the Hasse bound 2*sqrt(5).",
+    "expr": "1+sum(x in 0..4, sum(y in 0..4, if (y^2-(x^3+1*x+1))-5*floor((y^2-(x^3+1*x+1))/5) = 0 then 1 else 0))",
+    "exact": "9"
+  },
+  {
+    "id": "gnt_elliptic_points_am2_b0_p7",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec13.pdf",
+    "reference": "MIT 18.783 Lecture 13 (ordinary and supersingular curves)",
+    "reason": "Counting affine solutions of y^2=x^3+-2x+0 over F_7 plus the point at infinity gives #E(F_7)=8, so a_7=p+1-#E=0, within the Hasse bound 2*sqrt(7).",
+    "expr": "1+sum(x in 0..6, sum(y in 0..6, if (y^2-(x^3+-2*x+0))-7*floor((y^2-(x^3+-2*x+0))/7) = 0 then 1 else 0))",
+    "exact": "8"
+  },
+  {
+    "id": "gnt_elliptic_points_a0_b1_p13",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec13.pdf",
+    "reference": "MIT 18.783 Lecture 13 (ordinary and supersingular curves)",
+    "reason": "Counting affine solutions of y^2=x^3+0x+1 over F_13 plus the point at infinity gives #E(F_13)=12, so a_13=p+1-#E=2, within the Hasse bound 2*sqrt(13).",
+    "expr": "1+sum(x in 0..12, sum(y in 0..12, if (y^2-(x^3+0*x+1))-13*floor((y^2-(x^3+0*x+1))/13) = 0 then 1 else 0))",
+    "exact": "12"
+  },
+  {
+    "id": "gnt_elliptic_points_am1_b1_p11",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec13.pdf",
+    "reference": "MIT 18.783 Lecture 13 (ordinary and supersingular curves)",
+    "reason": "Counting affine solutions of y^2=x^3+-1x+1 over F_11 plus the point at infinity gives #E(F_11)=10, so a_11=p+1-#E=2, within the Hasse bound 2*sqrt(11).",
+    "expr": "1+sum(x in 0..10, sum(y in 0..10, if (y^2-(x^3+-1*x+1))-11*floor((y^2-(x^3+-1*x+1))/11) = 0 then 1 else 0))",
+    "exact": "10"
+  },
+  {
+    "id": "gnt_elliptic_points_a2_b3_p7",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec13.pdf",
+    "reference": "MIT 18.783 Lecture 13 (ordinary and supersingular curves)",
+    "reason": "Counting affine solutions of y^2=x^3+2x+3 over F_7 plus the point at infinity gives #E(F_7)=6, so a_7=p+1-#E=2, within the Hasse bound 2*sqrt(7).",
+    "expr": "1+sum(x in 0..6, sum(y in 0..6, if (y^2-(x^3+2*x+3))-7*floor((y^2-(x^3+2*x+3))/7) = 0 then 1 else 0))",
+    "exact": "6"
+  },
+  {
+    "id": "gnt_hasse_bound_p13_floor",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec13.pdf",
+    "reference": "MIT 18.783 Lecture 13 (ordinary and supersingular curves)",
+    "reason": "Hasse: |a_13|<=2*sqrt(13)=7.21..., so the integer trace satisfies |a_13|<=7.",
+    "expr": "floor(2*sqrt(13))",
+    "exact": "7"
+  },
+  {
+    "id": "gnt_congruent_curve_rank_point",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec02.pdf",
+    "reference": "MIT 18.783 Lecture 2 (elliptic curves as abelian groups)",
+    "reason": "On y^2=x^3-25x the point (-4,6) satisfies 36=-64+100, giving a nontorsion point, so rank at least 1 (5 is a congruent number); the check value is 36.",
+    "expr": "(-4)^3-25*(-4)",
+    "exact": "36"
+  },
+  {
+    "id": "gnt_bsd_root_number_sign_square",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec13.pdf",
+    "reference": "MIT 18.783 Lecture 13 (ordinary and supersingular curves)",
+    "reason": "The global root number w_E is +-1, so w_E^2=1; BSD predicts analytic rank parity matches w_E=(-1)^rank.",
+    "expr": "(-1)^2",
+    "exact": "1"
+  }
+]

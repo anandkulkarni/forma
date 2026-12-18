@@ -1,0 +1,280 @@
+[
+  {
+    "exact": "2",
+    "expr": "simplify(log(1000/10)/log(10))",
+    "id": "nlp_idf_rare_term",
+    "reason": "With N=1000 documents and df=10, base-10 idf is log10(1000/10)=log10(100)=2.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.2.2",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "exact": "0",
+    "expr": "simplify(log(50/50)/log(10))",
+    "id": "nlp_idf_ubiquitous_term",
+    "reason": "A term in all 50 of 50 documents has idf log10(50/50)=log10(1)=0.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.2.2",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "exact": "3",
+    "expr": "simplify(1+log(100)/log(10))",
+    "id": "nlp_log_tf_weight_hundred",
+    "reason": "The log-frequency weight for tf=100 is 1+log10(100)=3.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.2.2",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "exact": "2",
+    "expr": "simplify((1+log(10)/log(10))*(log(100/10)/log(10)))",
+    "id": "nlp_tfidf_weight_clean_counts",
+    "reason": "For tf=10, N=100 and df=10, the weight is (1+log10(10))*log10(100/10)=2*1=2.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.2.2",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "approx": 3.183051486932001,
+    "atol": 1e-14,
+    "expr": "numeric((1+log(3)/log(10))*(log(1000/7)/log(10)), digits: 16)",
+    "id": "nlp_tfidf_weight_approx_counts",
+    "reason": "For tf=3, N=1000 and df=7, the weight is (1+log10(3))*log10(1000/7), evaluated independently to 15 decimals.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.2.2",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "exact": "1/5",
+    "expr": "4/20",
+    "id": "nlp_relative_term_frequency",
+    "reason": "A term occurring 4 times in a 20-token document has relative term frequency 4/20=1/5.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.2",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "exact": "2",
+    "expr": "simplify((log(1000/10)/log(10))/(log(1000/100)/log(10)))",
+    "id": "nlp_idf_rarity_ratio",
+    "reason": "In 1000 documents, df=10 gives idf 2 and df=100 gives idf 1, so the rarer term has twice the idf.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.2.2",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "exact": "1",
+    "expr": "simplify((2*1+4*2)/(sqrt(2^2+4^2)*sqrt(1^2+2^2)))",
+    "id": "nlp_cosine_scaled_vectors",
+    "reason": "Vectors (2,4) and (1,2) point in the same direction: their dot product 10 divided by sqrt(20)*sqrt(5)=10 gives cosine 1.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.3",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "exact": "0",
+    "expr": "(3*0+0*4)/(sqrt(3^2+0^2)*sqrt(0^2+4^2))",
+    "id": "nlp_cosine_orthogonal_vectors",
+    "reason": "Disjoint term vectors (3,0) and (0,4) have dot product 0, hence cosine similarity 0.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.3",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "exact": "24/25",
+    "expr": "(3*4+4*3)/(sqrt(3^2+4^2)*sqrt(4^2+3^2))",
+    "id": "nlp_cosine_three_four_swap",
+    "reason": "For (3,4) and (4,3), the dot product is 24 and both norms are 5, giving cosine 24/25.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.3",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "exact": "8/9",
+    "expr": "(1*2+2*1+2*2)/(sqrt(1^2+2^2+2^2)*sqrt(2^2+1^2+2^2))",
+    "id": "nlp_cosine_three_dimensions",
+    "reason": "For (1,2,2) and (2,1,2), the dot product is 8 and both norms are 3, giving cosine 8/9.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.3",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "exact": "3/5",
+    "expr": "(2*3+0*4)/(sqrt(2^2+0^2)*sqrt(3^2+4^2))",
+    "id": "nlp_cosine_query_document",
+    "reason": "A query vector (2,0) against a document vector (3,4) has cosine 6/(2*5)=3/5.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.3",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "exact": "-4/5",
+    "expr": "simplify((-1*2+2*(-1))/(sqrt((-1)^2+2^2)*sqrt(2^2+(-1)^2)))",
+    "id": "nlp_cosine_negative_embedding",
+    "reason": "Embedding vectors (-1,2) and (2,-1) have dot product -4 and norms sqrt(5) each, so their cosine is -4/5.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.3",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "approx": 0.707106781186548,
+    "atol": 1e-14,
+    "expr": "numeric((1*1+1*0)/(sqrt(1^2+1^2)*sqrt(1^2+0^2)), digits: 16)",
+    "id": "nlp_cosine_diagonal_axis",
+    "reason": "The cosine between (1,1) and (1,0) is 1/sqrt(2), rounded to 15 decimals.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.3",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "approx": 0.894427190999916,
+    "atol": 1e-14,
+    "expr": "numeric(sqrt(2-2*(3/5)), digits: 16)",
+    "id": "nlp_unit_vector_distance_from_cosine",
+    "reason": "Unit vectors with cosine 3/5 are separated by sqrt(2-2*(3/5))=sqrt(4/5). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "reference": "Manning, Raghavan and Schutze, Introduction to Information Retrieval, Section 6.3",
+    "source": "https://web.stanford.edu/class/cs276/19handouts/lecture6-tfidf-6per.pdf"
+  },
+  {
+    "exact": "10",
+    "expr": "simplify(((1/10)^4)^(-1/4))",
+    "id": "nlp_perplexity_uniform_vocabulary",
+    "reason": "A uniform model over 10 words assigns probability (1/10)^4 to four tokens; the inverse fourth root is 10.",
+    "reference": "Jurafsky and Martin, Speech and Language Processing, Chapter 3, perplexity Eq. 3.15",
+    "source": "https://web.stanford.edu/~jurafsky/slp3/old_feb24/3.pdf"
+  },
+  {
+    "approx": 3.174802103936399,
+    "atol": 1e-14,
+    "expr": "numeric(((1/2)*(1/4)*(1/4))^(-1/3), digits: 16)",
+    "id": "nlp_perplexity_three_tokens",
+    "reason": "Token probabilities 1/2, 1/4 and 1/4 multiply to 1/32, so perplexity is 32^(1/3). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "reference": "Jurafsky and Martin, Speech and Language Processing, Chapter 3, perplexity Eq. 3.17",
+    "source": "https://web.stanford.edu/~jurafsky/slp3/old_feb24/3.pdf"
+  },
+  {
+    "exact": "4",
+    "expr": "simplify(((1/4)^5)^(-1/5))",
+    "id": "nlp_perplexity_constant_probability",
+    "reason": "If every token has probability 1/4, the geometric-mean inverse probability, hence perplexity, is 4.",
+    "reference": "Jurafsky and Martin, Speech and Language Processing, Chapter 3, perplexity Eq. 3.15",
+    "source": "https://web.stanford.edu/~jurafsky/slp3/old_feb24/3.pdf"
+  },
+  {
+    "exact": "1/512",
+    "expr": "8^(-3)",
+    "id": "nlp_sequence_probability_from_perplexity",
+    "reason": "Perplexity 8 over 3 tokens means sequence probability 8^(-3)=1/512.",
+    "reference": "Jurafsky and Martin, Speech and Language Processing, Chapter 3, perplexity Eq. 3.15",
+    "source": "https://web.stanford.edu/~jurafsky/slp3/old_feb24/3.pdf"
+  },
+  {
+    "exact": "2",
+    "expr": "simplify((log(2)/log(2)+log(8)/log(2))/2)",
+    "id": "nlp_average_negative_log_probability_bits",
+    "reason": "Probabilities 1/2 and 1/8 contribute 1 and 3 bits of negative log probability, averaging 2 bits per token.",
+    "reference": "Jurafsky and Martin, Speech and Language Processing, Chapter 3, Section 3.8",
+    "source": "https://web.stanford.edu/~jurafsky/slp3/old_feb24/3.pdf"
+  },
+  {
+    "exact": "2/7",
+    "expr": "2/7",
+    "id": "nlp_bleu_clipped_unigram_precision",
+    "reason": "A candidate repeating one word 7 times is credited only up to its maximum reference count 2, so clipped unigram precision is 2/7.",
+    "reference": "Papineni et al. BLEU definition, clipped n-gram precision",
+    "source": "https://www.formalnlp.com/topics/overlap-metrics-bleu-rouge"
+  },
+  {
+    "exact": "2/3",
+    "expr": "(7+3)/(10+5)",
+    "id": "nlp_bleu_corpus_pooled_precision",
+    "reason": "Corpus BLEU pools counts before dividing: (7+3) clipped matches over (10+5) candidate unigrams is 2/3.",
+    "reference": "Papineni et al. BLEU definition, corpus-level pooling",
+    "source": "https://www.formalnlp.com/topics/overlap-metrics-bleu-rouge"
+  },
+  {
+    "exact": "1",
+    "expr": "if 12 > 10 then 1 else exp(1-10/12)",
+    "id": "nlp_bleu_brevity_penalty_long_candidate",
+    "reason": "A candidate of length 12 against an effective reference length 10 is not short, so the brevity penalty is 1.",
+    "reference": "Papineni et al. BLEU definition, brevity penalty",
+    "source": "https://www.formalnlp.com/topics/overlap-metrics-bleu-rouge"
+  },
+  {
+    "approx": 0.606530659712633,
+    "atol": 1e-14,
+    "expr": "numeric(exp(1-12/8), digits: 16)",
+    "id": "nlp_bleu_brevity_penalty_short_candidate",
+    "reason": "For candidate length 8 and reference length 12, the brevity penalty is exp(1-12/8)=exp(-1/2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "reference": "Papineni et al. BLEU definition, brevity penalty",
+    "source": "https://www.formalnlp.com/topics/overlap-metrics-bleu-rouge"
+  },
+  {
+    "approx": 0.692820323027551,
+    "atol": 1e-14,
+    "expr": "numeric(sqrt((4/5)*(3/5)), digits: 16)",
+    "id": "nlp_bleu_two_geometric_mean",
+    "reason": "With brevity penalty 1, BLEU-2 for precisions 4/5 and 3/5 is sqrt(12/25).",
+    "reference": "Papineni et al. BLEU definition, geometric mean of precisions",
+    "source": "https://www.formalnlp.com/topics/overlap-metrics-bleu-rouge"
+  },
+  {
+    "exact": "2",
+    "expr": "if 2+1 <= 3+1 then (if 2+1 <= 1+1 then 2+1 else 1+1) else (if 3+1 <= 1+1 then 3+1 else 1+1)",
+    "id": "nlp_edit_distance_dp_cell_mismatch",
+    "reason": "For mismatching characters with deletion, insertion and substitution candidates 2+1, 3+1 and 1+1, the cell takes the minimum, 2.",
+    "reference": "Jurafsky and Martin, Speech and Language Processing, Section 2.8.1, DP recurrence",
+    "source": "https://web.stanford.edu/~jurafsky/slp3/old_feb24/2.pdf"
+  },
+  {
+    "exact": "1",
+    "expr": "if 2+1 <= 2+1 then (if 2+1 <= 1+0 then 2+1 else 1+0) else (if 2+1 <= 1+0 then 2+1 else 1+0)",
+    "id": "nlp_edit_distance_dp_cell_match",
+    "reason": "For matching characters, candidates are deletion 2+1, insertion 2+1 and diagonal 1+0, so the cell value is 1.",
+    "reference": "Jurafsky and Martin, Speech and Language Processing, Section 2.8.1, DP recurrence",
+    "source": "https://web.stanford.edu/~jurafsky/slp3/old_feb24/2.pdf"
+  },
+  {
+    "exact": "2",
+    "expr": "if 2 <= 1+1 then 2 else 1+1",
+    "id": "nlp_edit_distance_weighted_substitution",
+    "reason": "With substitution cost 2, changing the middle letter of cat to get cut costs min(2, 1+1)=2, tying substitution against delete-plus-insert.",
+    "reference": "Jurafsky and Martin, Speech and Language Processing, Section 2.8, weighted Levenshtein variant",
+    "source": "https://web.stanford.edu/~jurafsky/slp3/old_feb24/2.pdf"
+  },
+  {
+    "exact": "3/20",
+    "expr": "30/200",
+    "id": "nlp_unigram_mle_probability",
+    "reason": "A word occurring 30 times in a 200-token corpus has unigram maximum-likelihood probability 30/200=3/20.",
+    "reference": "Jurafsky and Martin, Speech and Language Processing, Chapter 3, n-gram estimation",
+    "source": "https://web.stanford.edu/~jurafsky/slp3/old_feb24/3.pdf"
+  },
+  {
+    "exact": "3/10",
+    "expr": "12/40",
+    "id": "nlp_bigram_mle_probability",
+    "reason": "A bigram occurring 12 times after a context occurring 40 times has conditional probability 12/40=3/10.",
+    "reference": "Jurafsky and Martin, Speech and Language Processing, Chapter 3, bigram estimation",
+    "source": "https://web.stanford.edu/~jurafsky/slp3/old_feb24/3.pdf"
+  },
+  {
+    "exact": "1/140",
+    "expr": "(0+1)/(40+100)",
+    "id": "nlp_add_one_unseen_bigram",
+    "reason": "Add-one smoothing with context count 40 and vocabulary 100 gives an unseen bigram probability (0+1)/(40+100)=1/140.",
+    "reference": "Jurafsky and Martin, Speech and Language Processing, Chapter 3, Laplace smoothing",
+    "source": "https://web.stanford.edu/~jurafsky/slp3/old_feb24/3.pdf"
+  },
+  {
+    "exact": "17/90",
+    "expr": "(8+1/2)/(20+50*(1/2))",
+    "id": "nlp_add_half_seen_bigram",
+    "reason": "Add-half smoothing for a bigram seen 8 times, context count 20 and vocabulary 50 gives (8+1/2)/(20+50/2)=17/90.",
+    "reference": "Jurafsky and Martin, Speech and Language Processing, Chapter 3, add-k smoothing",
+    "source": "https://web.stanford.edu/~jurafsky/slp3/old_feb24/3.pdf"
+  },
+  {
+    "exact": "37/100",
+    "expr": "(3/5)*(1/2)+(3/10)*(1/5)+(1/10)*(1/10)",
+    "id": "nlp_interpolated_trigram_probability",
+    "reason": "Interpolating trigram, bigram and unigram estimates 1/2, 1/5 and 1/10 with weights 3/5, 3/10 and 1/10 gives 37/100.",
+    "reference": "Jurafsky and Martin, Speech and Language Processing, Chapter 3, interpolation",
+    "source": "https://web.stanford.edu/~jurafsky/slp3/old_feb24/3.pdf"
+  },
+  {
+    "exact": "1/24",
+    "expr": "(1/2)*(1/3)*(1/4)",
+    "id": "nlp_bigram_sequence_probability",
+    "reason": "A three-token sequence with bigram conditional probabilities 1/2, 1/3 and 1/4 has probability 1/24 by the chain rule.",
+    "reference": "Jurafsky and Martin, Speech and Language Processing, Chapter 3, chain rule with Markov assumption",
+    "source": "https://web.stanford.edu/~jurafsky/slp3/old_feb24/3.pdf"
+  }
+]

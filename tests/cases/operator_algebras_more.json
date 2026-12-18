@@ -1,0 +1,209 @@
+[
+  {
+    "id": "opalg2_cstar_spectral_radius_diag",
+    "source": "https://ocw.mit.edu/courses/18-238-geometry-and-quantum-field-theory-spring-2023/mit18_238_s23_week08.pdf",
+    "reference": "MIT 18.238 Geometry and QFT (graduate), Week 8, operator approach / spectral theorem Thm 8.4",
+    "reason": "diag(2,-3) has spectrum {2,-3}; spectral radius/norm is 3, so norm squared read from A*A is 9.",
+    "setup": "A := [[2,0],[0,-3]]",
+    "expr": "(A*A)[2,2]",
+    "exact": "9"
+  },
+  {
+    "id": "opalg2_cstar_state_convex_combination",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "A convex combination of states with weights 2/5 and 3/5 is a state; weights sum to 1.",
+    "expr": "2/5+3/5",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_cstar_af_bratteli_edges",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Bratteli multiplicity matrix [[2,1],[1,3]] has total edge multiplicity 2+1+1+3=7.",
+    "setup": "M := [[2,1],[1,3]]",
+    "expr": "M[1,1]+M[1,2]+M[2,1]+M[2,2]",
+    "exact": "7"
+  },
+  {
+    "id": "opalg2_cstar_uhf_supernatural_stage_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "A UHF stage M_{2^3*3^2}=M_36 has dimension 36^2=5184.",
+    "expr": "(2^3*3^2)^2",
+    "exact": "5184"
+  },
+  {
+    "id": "opalg2_cstar_car_stage_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "CAR algebra finite stage for 5 modes is M_{2^5}, dimension (32)^2=1024.",
+    "expr": "(2^5)^2",
+    "exact": "1024"
+  },
+  {
+    "id": "opalg2_cstar_ccr_weyl_phase_real",
+    "source": "https://ocw.mit.edu/courses/18-238-geometry-and-quantum-field-theory-spring-2023/mit18_238_s23_week08.pdf",
+    "reference": "MIT 18.238 Geometry and QFT (graduate), Week 8, operator approach / spectral theorem Sec. 8.2",
+    "reason": "Weyl phase exp(i*pi/3) has real part cos(pi/3)=1/2.",
+    "expr": "simplify(real(exp(pi*im/3)))",
+    "exact": "1/2"
+  },
+  {
+    "id": "opalg2_cstar_rotation_trace_sqrt3",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 13 (involutions and K0)",
+    "reason": "For rotation parameter theta=sqrt(3)-1, the canonical trace range contains theta itself. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sqrt(3)-1, digits: 16)",
+    "approx": 0.732050807568877,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg2_cstar_noncomm_torus_phase_modulus",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 13 (involutions and K0)",
+    "reason": "The noncommutative-torus commutation phase is a unitary scalar, hence modulus 1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(abs(exp(2*pi*im/7)), digits: 16)",
+    "approx": 1.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg2_cstar_cuntz_o4_range_trace_sum",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 29 (Toeplitz/Cuntz context)",
+    "reason": "In O_4 four range projections sum to 1; three of them contribute 3/4 in the symmetric trace picture.",
+    "expr": "3*(1/4)",
+    "exact": "3/4"
+  },
+  {
+    "id": "opalg2_cstar_cuntz_krieger_det",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "For adjacency A=[[0,2],[1,0]], det(I-A)=1-2=-1, the Cuntz-Krieger K0 presentation determinant.",
+    "expr": "(1-0)*(1-0)-(-2)*(-1)",
+    "exact": "-1"
+  },
+  {
+    "id": "opalg2_cstar_stable_rank_torus2",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 15 (vector bundles and K0)",
+    "reason": "Stable rank of C(T^2) is floor(2/2)+1=2.",
+    "expr": "floor(2/2)+1",
+    "exact": "2"
+  },
+  {
+    "id": "opalg2_vn_ii1_orthogonal_projection_join",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Orthogonal II_1 projections of traces 3/8 and 5/8 join to trace 1.",
+    "expr": "3/8+5/8",
+    "exact": "1"
+  },
+  {
+    "id": "opalg2_vn_mv_equivalence_trace_difference",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Murray-von Neumann equivalent projections have equal trace; 5/12-5/12=0.",
+    "expr": "5/12-5/12",
+    "exact": "0"
+  },
+  {
+    "id": "opalg2_vn_jones_index_n6",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 10 (Bott periodicity / index context)",
+    "reason": "Jones index value 4cos^2(pi/6)=4*(3/4)=3. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(4*cos(pi/6)^2, digits: 16)",
+    "approx": 3.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg2_vn_jones_index_n7",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 10 (Bott periodicity / index context)",
+    "reason": "Jones discrete-series index 4cos^2(pi/7). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(4*cos(pi/7)^2, digits: 16)",
+    "approx": 3.246979603717467,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg2_vn_planar_box_catalan5",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/resources/mit18_706_s23_full_lec_pdf/",
+    "reference": "MIT 18.706 Noncommutative Algebra (graduate), full lecture notes",
+    "reason": "Ten boundary points have C5 noncrossing pairings. Divide binomial(10,5)=252 by 6 to obtain 42.",
+    "expr": "product(i in 6..10,i)/(6*product(i in 1..5,i))",
+    "exact": "42"
+  },
+  {
+    "id": "opalg2_vn_interpolated_free_dimension_sum",
+    "source": "https://ocw.mit.edu/courses/18-338j-infinite-random-matrix-theory-fall-2004/1975675dadcdef1a984a1a68b3a6a5ce_mingo_0405191.pdf",
+    "reference": "MIT 18.338J Infinite Random Matrix Theory (graduate), Mingo-Speicher free probability notes",
+    "reason": "Free product of interpolated free group factors adds parameters: 3/2+5/2=4.",
+    "expr": "3/2+5/2",
+    "exact": "4"
+  },
+  {
+    "id": "opalg2_free_poisson_upper_edge",
+    "source": "https://ocw.mit.edu/courses/18-338j-infinite-random-matrix-theory-fall-2004/1975675dadcdef1a984a1a68b3a6a5ce_mingo_0405191.pdf",
+    "reference": "MIT 18.338J Infinite Random Matrix Theory (graduate), Mingo-Speicher free probability notes",
+    "reason": "Free Poisson rate 1/4 Marchenko-Pastur upper edge (1+sqrt(1/4))^2=(3/2)^2=9/4.",
+    "expr": "(1+1/2)^2",
+    "exact": "9/4"
+  },
+  {
+    "id": "opalg2_vn_modular_operator_eigenvalue_ratio",
+    "source": "https://ocw.mit.edu/courses/18-238-geometry-and-quantum-field-theory-spring-2023/mit18_238_s23_week08.pdf",
+    "reference": "MIT 18.238 Geometry and QFT (graduate), Week 8, operator approach / spectral theorem Sec. 8.2",
+    "reason": "Density diag(2/3,1/3) modular operator eigenvalue on E12 is (2/3)/(1/3)=2.",
+    "expr": "(2/3)/(1/3)",
+    "exact": "2"
+  },
+  {
+    "id": "opalg2_vn_connes_invariant_log_lambda",
+    "source": "https://ocw.mit.edu/courses/18-238-geometry-and-quantum-field-theory-spring-2023/mit18_238_s23_week08.pdf",
+    "reference": "MIT 18.238 Geometry and QFT (graduate), Week 8, operator approach / spectral theorem Sec. 8.2",
+    "reason": "For lambda=1/4, log lambda = -2log2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-2*log(2), digits: 16)",
+    "approx": -1.386294361119891,
+    "atol": 1e-14
+  },
+  {
+    "id": "opalg2_k0_torus4_rank",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 15 (vector bundles and K0)",
+    "reason": "K0(C(T^4)) rank is even binomial sum C(4,0)+C(4,2)+C(4,4)=8.",
+    "expr": "1+6+1",
+    "exact": "8"
+  },
+  {
+    "id": "opalg2_k0_cuntz_o6_torsion_order",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 13 (involutions and K0)",
+    "reason": "K0(O_6)=Z/5, torsion order 6-1=5.",
+    "expr": "6-1",
+    "exact": "5"
+  },
+  {
+    "id": "opalg2_kk_product_degree_parity",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 28 (relative K-theory)",
+    "reason": "Kasparov product of two odd classes is even: (1+1) mod 2=0.",
+    "expr": "(1+1)-2*floor((1+1)/2)",
+    "exact": "0"
+  },
+  {
+    "id": "opalg2_ncg_connes_distance_interval_states",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 21 (curvature and Chern class)",
+    "reason": "For interval Dirac triple, Connes distance between endpoint states at 0 and 2 is 2.",
+    "expr": "2-0",
+    "exact": "2"
+  },
+  {
+    "id": "opalg2_ncg_aps_boundary_correction",
+    "source": "https://math.mit.edu/~rbm/Bkly08/Front.pdf",
+    "reference": "MIT Melrose, Smooth Operator Algebras and K-Theory (graduate topics notes) Lecture 27 (analytic index)",
+    "reason": "APS correction -(eta+h)/2 with eta=1,h=1 equals -1.",
+    "expr": "-(1+1)/2",
+    "exact": "-1"
+  }
+]

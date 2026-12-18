@@ -1,0 +1,389 @@
+[
+  {
+    "id": "calc27_limit_quadratic_factor",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Vol. 1 §2.3, factoring",
+    "reason": "Factor as (x-2)(x-3)/(x-2), leaving x-3 -> -1.",
+    "setup": "symbol x: Real",
+    "expr": "limit((x^2-5*x+6)/(x-2), x, 2)",
+    "exact": "-1"
+  },
+  {
+    "id": "calc27_limit_tan_scaled",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.01 Session 2, trigonometric limits",
+    "reason": "tan(3x)/x = 3*(sin(3x)/(3x))*(1/cos(3x)) -> 3.",
+    "setup": "symbol x: Real",
+    "expr": "limit(tan(3*x)/x, x, 0)",
+    "exact": "3"
+  },
+  {
+    "id": "calc27_limit_one_minus_cos_scaled",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.01 Session 2, trigonometric limits",
+    "reason": "1-cos(4x) has leading term 8x^2, so the quotient -> 8.",
+    "setup": "symbol x: Real",
+    "expr": "limit((1-cos(4*x))/x^2, x, 0)",
+    "exact": "8"
+  },
+  {
+    "id": "calc27_limit_exp_scaled",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.01 Session 6, exponential and log",
+    "reason": "The quotient is 3 times the derivative quotient for exp at 0, hence 3.",
+    "setup": "symbol x: Real",
+    "expr": "limit((exp(3*x)-1)/x, x, 0)",
+    "exact": "3"
+  },
+  {
+    "id": "calc27_limit_power_difference",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Vol. 1 §2.3, limit laws",
+    "reason": "This is the derivative of (1+2x)^5 at 0: 5*2=10.",
+    "setup": "symbol x: Real",
+    "expr": "limit(((1+2*x)^5-1)/x, x, 0)",
+    "exact": "10"
+  },
+  {
+    "id": "calc27_limit_fourth_power_difference",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Vol. 1 §2.3, factoring",
+    "reason": "Cancel x-2; equivalently this difference quotient is 4x^3 at x=2, namely 32.",
+    "setup": "symbol x: Real",
+    "expr": "limit((x^4-16)/(x-2), x, 2)",
+    "exact": "32"
+  },
+  {
+    "id": "calc27_limit_sqrt_linear",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Vol. 1 §2.3, conjugates",
+    "reason": "Conjugate gives 6/(sqrt(1+6x)+1) -> 3.",
+    "setup": "symbol x: Real",
+    "expr": "limit((sqrt(1+6*x)-1)/x, x, 0)",
+    "exact": "3"
+  },
+  {
+    "id": "calc27_limit_sin_square_quotient",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.01 Session 2, trigonometric limits",
+    "reason": "1-cos^2 x=sin^2 x, and (sin x/x)^2 -> 1.",
+    "setup": "symbol x: Real",
+    "expr": "limit((1-cos(x)^2)/x^2, x, 0)",
+    "exact": "1"
+  },
+  {
+    "id": "calc27_limit_tan_minus_sin",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.01 Session 34, indeterminate forms",
+    "reason": "tan x-sin x = x^3/2+O(x^5), so the quotient -> 1/2.",
+    "setup": "symbol x: Real",
+    "expr": "limit((tan(x)-sin(x))/x^3, x, 0)",
+    "exact": "1/2"
+  },
+  {
+    "id": "calc27_limit_hyperbolic_quotient",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.01 Session 6, hyperbolic functions",
+    "reason": "exp(2x)-exp(-2x)=4x+O(x^3), so division by 4x -> 1.",
+    "setup": "symbol x: Real",
+    "expr": "limit((exp(2*x)-exp(-2*x))/(4*x), x, 0)",
+    "exact": "1"
+  },
+  {
+    "id": "calc27_limit_log_difference_quotient",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.01 Session 6, exponential and log",
+    "reason": "This is the derivative of log x at x=2, namely 1/2.",
+    "setup": "symbol x: Real",
+    "expr": "limit((log(x)-log(2))/(x-2), x, 2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "calc27_limit_shifted_square",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Vol. 1 §2.3, limit laws",
+    "reason": "Expand numerator to x^2+6x; divide by x and let x->0 to get 6.",
+    "setup": "symbol x: Real",
+    "expr": "limit(((x+3)^2-9)/x, x, 0)",
+    "exact": "6"
+  },
+  {
+    "id": "calc27_limit_cubic_difference_quotient",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Vol. 1 §3.3, power rule",
+    "reason": "Expanding (x+h)^3 gives quotient 3x^2+3xh+h^2 -> 3x^2; residual is 0.",
+    "setup": "symbol x: Real, h: Real",
+    "expr": "simplify(limit(((x+h)^3-x^3)/h, h, 0)-3*x^2)",
+    "exact": "0"
+  },
+  {
+    "id": "calc27_deriv_polynomial_at_two",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Vol. 1 §3.3, power and sum rules",
+    "reason": "Derivative 20x^4-6x at x=2 is 320-12=308.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(4*x^5-3*x^2+7, x), x=2)",
+    "exact": "308"
+  },
+  {
+    "id": "calc27_deriv_product_at_one",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Vol. 1 §3.3, product rule",
+    "reason": "2x(x^3-2)+3x^2(x^2+1) at x=1 is -2+6=4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((x^2+1)*(x^3-2), x), x=1)",
+    "exact": "4"
+  },
+  {
+    "id": "calc27_deriv_quotient_at_one",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Vol. 1 §3.3, quotient rule",
+    "reason": "[3(x+2)-(3x+1)]/(x+2)^2 at x=1 is 5/9.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((3*x+1)/(x+2), x), x=1)",
+    "exact": "5/9"
+  },
+  {
+    "id": "calc27_deriv_chain_power_at_one",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule",
+    "reference": "OpenStax Calculus Vol. 1 §3.6, chain and power rules",
+    "reason": "4(2x+1)^3*2 at x=1 is 8*27=216.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((2*x+1)^4, x), x=1)",
+    "exact": "216"
+  },
+  {
+    "id": "calc27_deriv_sqrt_quadratic_at_four",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule",
+    "reference": "OpenStax Calculus Vol. 1 §3.6, chain rule",
+    "reason": "Derivative x/sqrt(x^2+9) at x=4 is 4/5.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sqrt(x^2+9), x), x=4)",
+    "exact": "4/5"
+  },
+  {
+    "id": "calc27_deriv_sin_scaled_at_pi_sixth",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule",
+    "reference": "OpenStax Calculus Vol. 1 §3.6, chain rule with trig",
+    "reason": "Derivative 3cos(3x); at pi/6, cos(pi/2)=0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sin(3*x), x), x=pi/6)",
+    "exact": "0"
+  },
+  {
+    "id": "calc27_deriv_cos_scaled_at_pi_fourth",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule",
+    "reference": "OpenStax Calculus Vol. 1 §3.6, chain rule with trig",
+    "reason": "Derivative -2sin(2x); at pi/4 this is -2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(cos(2*x), x), x=pi/4)",
+    "exact": "-2"
+  },
+  {
+    "id": "calc27_deriv_tan_at_pi_fourth",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.01 Session 3, derivatives of sine and cosine",
+    "reason": "Derivative sec^2 x at pi/4 is 1/(1/2)=2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(tan(x), x), x=pi/4)",
+    "exact": "2"
+  },
+  {
+    "id": "calc27_deriv_x_log_x_at_e",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions",
+    "reference": "OpenStax Calculus Vol. 1 §3.9, product and log rules",
+    "reason": "Derivative log x+1 at x=e is 2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x*log(x), x), x=e)",
+    "exact": "2"
+  },
+  {
+    "id": "calc27_deriv_cosh_scaled_at_zero",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.01 Session 6, hyperbolic functions",
+    "reason": "Derivative 3sinh(3x) at 0 is 0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(cosh(3*x), x), x=0)",
+    "exact": "0"
+  },
+  {
+    "id": "calc27_deriv_second_quartic_at_two",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.01 Session 4, higher derivatives",
+    "reason": "Second derivative of x^4-2x is 12x^2, hence 48 at x=2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^4-2*x, x, 2), x=2)",
+    "exact": "48"
+  },
+  {
+    "id": "calc27_deriv_third_sin_scaled_at_zero",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.01 Session 4, higher derivatives",
+    "reason": "Third derivative of sin(2x) is -8cos(2x), hence -8 at 0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sin(2*x), x, 3), x=0)",
+    "exact": "-8"
+  },
+  {
+    "id": "calc27_deriv_reciprocal_square_at_one",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule",
+    "reference": "OpenStax Calculus Vol. 1 §3.6, chain and power rules",
+    "reason": "Derivative -2/(x+1)^3 at x=1 is -1/4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/(x+1)^2, x), x=1)",
+    "exact": "-1/4"
+  },
+  {
+    "id": "calc27_deriv_three_halves_power_at_four",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Vol. 1 §3.3, power rule",
+    "reason": "Derivative (3/2)x^(1/2) at x=4 is 3.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^(3/2), x), x=4)",
+    "exact": "3"
+  },
+  {
+    "id": "calc27_deriv_exp_sin_at_zero",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule",
+    "reference": "OpenStax Calculus Vol. 1 §3.6, chain rule",
+    "reason": "exp(sin x)cos x at 0 is 1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(exp(sin(x)), x), x=0)",
+    "exact": "1"
+  },
+  {
+    "id": "calc27_deriv_sin_square_argument",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule",
+    "reference": "OpenStax Calculus Vol. 1 §3.6, chain rule",
+    "reason": "2x cos(x^2) at sqrt(pi/2) has cos(pi/2)=0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sin(x^2), x), x=sqrt(pi/2))",
+    "exact": "0"
+  },
+  {
+    "id": "calc27_integral_odd_even_mix",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+    "reference": "OpenStax Calculus Vol. 1 §5.3, FTC Part 2",
+    "reason": "x^4/4-x^2/2 at 2 minus at -1 is 2-(-1/4)=9/4.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^3-x, x, -1, 2)",
+    "exact": "9/4"
+  },
+  {
+    "id": "calc27_integral_reciprocal_log_three",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+    "reference": "OpenStax Calculus Vol. 1 §5.3, FTC Part 2",
+    "reason": "Antiderivative log x gives log 3; residual is 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(1/x, x, 1, 3)-log(3))",
+    "exact": "0"
+  },
+  {
+    "id": "calc27_integral_exp_scaled",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+    "reference": "OpenStax Calculus Vol. 1 §5.3, FTC Part 2",
+    "reason": "Antiderivative exp(2x)/2 gives (exp(2)-1)/2; residual is 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(exp(2*x), x, 0, 1)-(exp(2)-1)/2)",
+    "exact": "0"
+  },
+  {
+    "id": "calc27_integral_sin_half_period",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+    "reference": "OpenStax Calculus Vol. 1 §5.3, FTC Part 2",
+    "reason": "-cos x from 0 to pi is 1-(-1)=2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(x), x, 0, pi)",
+    "exact": "2"
+  },
+  {
+    "id": "calc27_integral_substitution_power",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-5-substitution",
+    "reference": "OpenStax Calculus Vol. 1 §5.5, definite substitution",
+    "reason": "u=x^2+1 gives integral u^3 from 1 to 2, equal 15/4.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(2*x*(x^2+1)^3, x, 0, 1)",
+    "exact": "15/4"
+  },
+  {
+    "id": "calc27_integral_substitution_exp_square",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-5-substitution",
+    "reference": "OpenStax Calculus Vol. 1 §5.5, definite substitution",
+    "reason": "u=x^2 gives (1/2) integral exp(u) from 0 to 1; residual is 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(x*exp(x^2), x, 0, 1)-(e-1)/2)",
+    "exact": "0"
+  },
+  {
+    "id": "calc27_integral_log_over_x",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-5-substitution",
+    "reference": "OpenStax Calculus Vol. 1 §5.5, definite substitution",
+    "reason": "u=log x gives integral u from 0 to 1, equal 1/2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(log(x)/x, x, 1, e)",
+    "exact": "1/2"
+  },
+  {
+    "id": "calc27_integral_parts_x_sin",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.01 Session 30, integration by parts",
+    "reason": "Antiderivative sin x-x cos x from 0 to pi is pi; residual is 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(x*sin(x), x, 0, pi)-pi)",
+    "exact": "0"
+  },
+  {
+    "id": "calc27_integral_cos_square_period",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 18.01 Session 26, trigonometric integrals",
+    "reason": "Average of cos^2 over length pi is 1/2, giving pi/2; residual is 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(cos(x)^2, x, 0, pi)-pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "calc27_integral_odd_symmetric",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+    "reference": "OpenStax Calculus Vol. 1 §5.3, FTC Part 2",
+    "reason": "x^6/6 has equal values at -1 and 1, so the integral is 0.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^5, x, -1, 1)",
+    "exact": "0"
+  },
+  {
+    "id": "calc27_integral_shifted_fourth_power",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-5-substitution",
+    "reference": "OpenStax Calculus Vol. 1 §5.5, definite substitution",
+    "reason": "u=x-1 gives integral u^4 from -1 to 0, equal 1/5.",
+    "setup": "symbol x: Real",
+    "expr": "integrate((x-1)^4, x, 0, 1)",
+    "exact": "1/5"
+  },
+  {
+    "id": "calc27_integral_linear_plus_reciprocal",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+    "reference": "OpenStax Calculus Vol. 1 §5.3, FTC Part 2",
+    "reason": "x^2/2+log x from 1 to 2 is 3/2+log 2; residual is 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(x+1/x, x, 1, 2)-(3/2+log(2)))",
+    "exact": "0"
+  },
+  {
+    "id": "calc27_integral_exp_to_log_two",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+    "reference": "OpenStax Calculus Vol. 1 §5.3, FTC Part 2",
+    "reason": "exp(x) from 0 to log 2 is 2-1=1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(exp(x), x, 0, log(2))",
+    "exact": "1"
+  },
+  {
+    "id": "calc27_integral_linear_average_form",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+    "reference": "OpenStax Calculus Vol. 1 §5.3, FTC Part 2",
+    "reason": "Antiderivative x^2+x from 0 to 3 is 12.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(2*x+1, x, 0, 3)",
+    "exact": "12"
+  }
+]

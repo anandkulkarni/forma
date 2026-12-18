@@ -1,0 +1,346 @@
+[
+  {
+    "id": "geoman36_sphere2_area_rate_over_pi",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 3, motion by mean curvature",
+    "reason": "For S^2 of radius 5 under MCF, R'=-2/R and A=4 pi R^2, so A'/pi=(8 pi*5)(-2/5)/pi=-16.",
+    "expr": "(8*pi*5)*(-2/5)/pi",
+    "exact": "-16"
+  },
+  {
+    "id": "geoman36_cylinder_s2_extinction_r4",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 3, motion by mean curvature",
+    "reason": "The S^2 factor of a cylinder has R'=-2/R, so extinction is 4^2/(2*2)=4.",
+    "expr": "4^2/(2*2)",
+    "exact": "4"
+  },
+  {
+    "id": "geoman36_cylinder_s1_extinction_r6",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 3, motion by mean curvature",
+    "reason": "The S^1 factor has R'=-1/R, so extinction is 6^2/2=18.",
+    "expr": "6^2/2",
+    "exact": "18"
+  },
+  {
+    "id": "geoman36_curve_shortening_extinction_r4",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 3, motion by mean curvature",
+    "reason": "A circle under curve-shortening flow has R'=-1/R, giving extinction 4^2/2=8.",
+    "expr": "4^2/2",
+    "exact": "8"
+  },
+  {
+    "id": "geoman36_curve_area_rate_over_pi",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 3, motion by mean curvature",
+    "reason": "Curve-shortening flow decreases enclosed area at rate 2 pi, so the rate divided by pi is -2.",
+    "expr": "-2*pi/pi",
+    "exact": "-2"
+  },
+  {
+    "id": "geoman36_bowl_asymptotic_coeff_n2",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 3, motion by mean curvature",
+    "reason": "The rotational bowl translator in dimension n=2 is asymptotic to |x|^2/(2n), coefficient 1/4.",
+    "expr": "1/(2*2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "geoman36_shrinker_sphere_radius_n3",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 3, motion by mean curvature",
+    "reason": "The self-shrinker sphere S^n has radius sqrt(2n); n=3 gives sqrt(6), rounded to 15 decimals.",
+    "expr": "numeric(sqrt(2*3), digits: 16)",
+    "approx": 2.449489742783178,
+    "atol": 1e-14
+  },
+  {
+    "id": "geoman36_shrinker_cylinder_s2_radius",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 3, motion by mean curvature",
+    "reason": "The shrinker S^2 x R has spherical radius sqrt(2*2)=2.",
+    "expr": "sqrt(2*2)",
+    "exact": "2"
+  },
+  {
+    "id": "geoman36_entropy_sphere2",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 3, motion by mean curvature",
+    "reason": "For the shrinking S^2, Gaussian area evaluates to 4/e; rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(4/e, digits: 16)",
+    "approx": 1.471517764685769,
+    "atol": 1e-14
+  },
+  {
+    "id": "geoman36_entropy_cylinder_s1",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 3, motion by mean curvature",
+    "reason": "For the shrinking cylinder S^1 x R, Gaussian area evaluates to sqrt(2 pi/e); rounded to 15 decimals.",
+    "expr": "numeric(sqrt(2*pi/e), digits: 16)",
+    "approx": 1.520346901066281,
+    "atol": 1e-14
+  },
+  {
+    "id": "geoman36_huisken_kernel_coeff_tau2",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 3, motion by mean curvature",
+    "reason": "Huisken's backward heat kernel has exponent -|x|^2/(4 tau); at tau=2 the coefficient magnitude is 1/8.",
+    "expr": "1/(4*2)",
+    "exact": "1/8"
+  },
+  {
+    "id": "geoman36_triple_junction_angle_fraction",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 3, motion by mean curvature",
+    "reason": "Stationary triple junctions meet at 120 degrees, which is 120/360=1/3 of a full turn.",
+    "expr": "120/360",
+    "exact": "1/3"
+  },
+  {
+    "id": "geoman36_tetrahedral_angle",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 3, motion by mean curvature",
+    "reason": "The tetrahedral cone angle satisfies cos(theta)=-1/3; arccos value rounded to 15 decimals.",
+    "expr": "numeric(acos(-1/3), digits: 16)",
+    "approx": 1.910633236249019,
+    "atol": 1e-14
+  },
+  {
+    "id": "geoman36_monotonicity_plane_ratio_r2",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, minimal surfaces and first variation",
+    "reason": "For a plane, area in a radius-2 disk divided by pi*2^2 is the monotonicity density 1.",
+    "expr": "(pi*2^2)/(pi*2^2)",
+    "exact": "1"
+  },
+  {
+    "id": "geoman36_expander_inner_product_value",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 3, motion by mean curvature",
+    "reason": "The expander equation H=<x,nu>/2 with <x,nu>=-4 gives H=-2.",
+    "expr": "-4/2",
+    "exact": "-2"
+  },
+  {
+    "id": "geoman36_first_variation_sphere_r3_over_pi",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, minimal surfaces and first variation",
+    "reason": "Unit normal variation of S^2 radius 3: integral of H=2/3 over area 36 pi gives 24 pi, divided by pi is 24.",
+    "expr": "(2/3)*(4*pi*3^2)/pi",
+    "exact": "24"
+  },
+  {
+    "id": "geoman36_harmonic_identity_energy_over_pi",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 13-17, Kahler/Hodge theory",
+    "reason": "Identity map S^2->S^2 has |du|^2=2 and area 4 pi, so energy (1/2)int|du|^2=4 pi; divided by pi is 4.",
+    "expr": "(1/2)*2*(4*pi)/pi",
+    "exact": "4"
+  },
+  {
+    "id": "geoman36_hodge_star_sign_n4_k1",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 13-17, Kahler/Hodge theory",
+    "reason": "On k-forms in dimension n, **=(-1)^(k(n-k)); n=4,k=1 gives (-1)^3=-1.",
+    "expr": "(-1)^(1*(4-1))",
+    "exact": "-1"
+  },
+  {
+    "id": "geoman36_hodge_star_sign_n7_k3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 13-17, Kahler/Hodge theory",
+    "reason": "**=(-1)^(k(n-k)); n=7,k=3 gives (-1)^12=1.",
+    "expr": "(-1)^(3*(7-3))",
+    "exact": "1"
+  },
+  {
+    "id": "geoman36_codifferential_sign_n5_k2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 13-17, Kahler/Hodge theory",
+    "reason": "With d*=(-1)^(n(k+1)+1) * d * on k-forms, n=5,k=2 gives exponent 16, sign 1.",
+    "expr": "(-1)^(5*(2+1)+1)",
+    "exact": "1"
+  },
+  {
+    "id": "geoman36_seiberg_witten_dimension_instance",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 24-26, Dirac/Seiberg-Witten gauge theory",
+    "reason": "Expected SW dimension (c1^2-2 chi-3 sigma)/4 with c1^2=8,chi=4,sigma=0 is 0.",
+    "expr": "(8-2*4-3*0)/4",
+    "exact": "0"
+  },
+  {
+    "id": "geoman36_asd_dimension_k2_bplus1",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 24-26, Dirac/Seiberg-Witten gauge theory",
+    "reason": "ASD moduli dimension 8k-3(1-b1+b+) with k=2,b1=0,b+=1 is 16-6=10.",
+    "expr": "8*2-3*(1-0+1)",
+    "exact": "10"
+  },
+  {
+    "id": "geoman36_instanton_energy_k3_over_pi_sq",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 24-26, Dirac/Seiberg-Witten gauge theory",
+    "reason": "Charge-k instanton Yang-Mills energy is 8 pi^2 k; k=3 divided by pi^2 is 24.",
+    "expr": "8*3",
+    "exact": "24"
+  },
+  {
+    "id": "geoman36_chern_character_ch2_instance",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 13-17, Kahler/Hodge theory",
+    "reason": "ch2=(c1^2-2c2)/2 with c1^2=10,c2=3 gives (10-6)/2=2.",
+    "expr": "(10-2*3)/2",
+    "exact": "2"
+  },
+  {
+    "id": "geoman36_myers_diameter_k4",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "Bonnet-Myers: Ric>=3K with K=4 bounds diameter by pi/sqrt(4)=pi/2; rounded to 15 decimals.",
+    "expr": "numeric(pi/sqrt(4), digits: 16)",
+    "approx": 1.570796326794897,
+    "atol": 1e-14
+  },
+  {
+    "id": "geoman36_cheeger_bound_h6",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "Cheeger's inequality lambda_1>=h^2/4 with h=6 gives 9.",
+    "expr": "6^2/4",
+    "exact": "9"
+  },
+  {
+    "id": "geoman36_faber_krahn_disk_r2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "First Dirichlet eigenvalue of a radius-2 disk is j01^2/4 with j01=2.40482555769577; rounded to 15 decimals.",
+    "expr": "numeric(2.40482555769577^2/4, digits: 16)",
+    "approx": 1.445796490736693,
+    "atol": 1e-14
+  },
+  {
+    "id": "geoman36_heat_kernel_diagonal_n4_t1",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "Leading heat-kernel diagonal (4 pi t)^(-n/2), n=4,t=1, is 1/(16 pi^2); rounded to 15 decimals.",
+    "expr": "numeric(1/(16*pi^2), digits: 16)",
+    "approx": 0.006332573977646,
+    "atol": 1e-14
+  },
+  {
+    "id": "geoman36_heat_coefficient_a1_s12",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "First heat coefficient a1=s/6; scalar curvature 12 gives 2.",
+    "expr": "12/6",
+    "exact": "2"
+  },
+  {
+    "id": "geoman36_conformal_laplacian_coeff_n5",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "Conformal Laplacian coefficient 4(n-1)/(n-2) at n=5 is 16/3.",
+    "expr": "4*(5-1)/(5-2)",
+    "exact": "16/3"
+  },
+  {
+    "id": "geoman36_conformal_laplacian_coeff_n3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "Conformal Laplacian coefficient 4(n-1)/(n-2) at n=3 is 8.",
+    "expr": "4*(3-1)/(3-2)",
+    "exact": "8"
+  },
+  {
+    "id": "geoman36_stereographic_factor_sqrt3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "Stereographic conformal factor 2/(1+r^2) at r=sqrt(3) equals 2/4=1/2.",
+    "expr": "2/(1+sqrt(3)^2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "geoman36_hyperbolic_disk_area_cosh1_over_pi",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "Hyperbolic disk area 2 pi(cosh r-1); r=1 divided by pi is 2(cosh1-1), rounded to 15 decimals.",
+    "expr": "numeric(2*(cosh(1)-1), digits: 16)",
+    "approx": 1.086161269630487,
+    "atol": 1e-14
+  },
+  {
+    "id": "geoman36_einstein_constant_s4_r2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "S^n radius R has Ric=(n-1)/R^2 g; n=4,R=2 gives 3/4.",
+    "expr": "(4-1)/2^2",
+    "exact": "3/4"
+  },
+  {
+    "id": "geoman36_scalar_curvature_s5_r2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "Scalar curvature n(n-1)/R^2 for n=5,R=2 is 20/4=5.",
+    "expr": "5*4/2^2",
+    "exact": "5"
+  },
+  {
+    "id": "geoman36_schouten_einstein_n4_lambda6",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "For Einstein Ric=lambda g in n=4, Schouten tensor is lambda/(2(n-1)) g; lambda=6 gives coefficient 1.",
+    "expr": "6/(2*(4-1))",
+    "exact": "1"
+  },
+  {
+    "id": "geoman36_isoperimetric_sphere_ratio",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "For unit sphere A=4 pi,V=4 pi/3, and A^3/(36 pi V^2)=1.",
+    "expr": "(4*pi)^3/(36*pi*(4*pi/3)^2)",
+    "exact": "1"
+  },
+  {
+    "id": "geoman36_sobolev_exponent_n6_p2",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "Critical Sobolev exponent np/(n-p) with n=6,p=2 is 12/4=3.",
+    "expr": "6*2/(6-2)",
+    "exact": "3"
+  },
+  {
+    "id": "geoman36_morrey_alpha_n4_p8",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "Morrey Holder exponent 1-n/p with n=4,p=8 is 1/2.",
+    "expr": "1-4/8",
+    "exact": "1/2"
+  },
+  {
+    "id": "geoman36_bakry_emery_lichnerowicz_k2_n5",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "CD(K,N) Lichnerowicz bound KN/(N-1) with K=2,N=5 is 10/4=5/2.",
+    "expr": "2*5/(5-1)",
+    "exact": "5/2"
+  },
+  {
+    "id": "geoman36_wasserstein_midpoint_variance",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "For independent unit-variance X,Y, Var((X+Y)/2)=(1+1)/4=1/2 along the flat Wasserstein geodesic.",
+    "expr": "(1+1)/4",
+    "exact": "1/2"
+  },
+  {
+    "id": "geoman36_sphere3_first_eigenvalue_r2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature",
+    "reason": "First nonzero Laplace eigenvalue on S^n radius R is n/R^2; n=3,R=2 gives 3/4.",
+    "expr": "3/2^2",
+    "exact": "3/4"
+  }
+]

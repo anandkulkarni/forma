@@ -1,0 +1,332 @@
+[
+  {
+    "id": "pchem19_mixed_order_tripling",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws",
+    "reference": "OpenStax Chemistry 2e 12.3, rate laws",
+    "reason": "Rate=k[A][B]^2; tripling both gives 3*3^2=27.",
+    "expr": "3*3^2",
+    "exact": "27"
+  },
+  {
+    "id": "pchem19_rate_constant_from_rate",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws",
+    "reference": "OpenStax Chemistry 2e 12.3, rate laws",
+    "reason": "k=rate/[A]^2=0.02/0.1^2=2 in stated units.",
+    "expr": "(2/100)/(1/10)^2",
+    "exact": "2"
+  },
+  {
+    "id": "pchem19_sn1_leaving_group_only",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-6-reaction-mechanisms",
+    "reference": "OpenStax Chemistry 2e 12.6, reaction mechanisms",
+    "reason": "SN1 rate=k[substrate] is zeroth order in nucleophile, so doubling nucleophile multiplies rate by 2^0=1.",
+    "expr": "2^0",
+    "exact": "1"
+  },
+  {
+    "id": "pchem19_first_order_time_quarter",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws",
+    "reference": "OpenStax Chemistry 2e 12.4, integrated rate laws",
+    "reason": "First-order t=ln([A]0/[A])/k=ln(4)/0.1. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(10*log(4), digits: 16)",
+    "approx": 13.862943611198906,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem19_first_order_half_life",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws",
+    "reference": "OpenStax Chemistry 2e 12.4, integrated rate laws",
+    "reason": "t1/2=ln2/k with k=0.05. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(20*log(2), digits: 16)",
+    "approx": 13.862943611198906,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem19_second_order_half_life",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws",
+    "reference": "OpenStax Chemistry 2e 12.4, integrated rate laws",
+    "reason": "Second-order t1/2=1/(k[A]0)=1/(2*0.5)=1.",
+    "expr": "1/(2*(1/2))",
+    "exact": "1"
+  },
+  {
+    "id": "pchem19_zero_order_half_life",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws",
+    "reference": "OpenStax Chemistry 2e 12.4, integrated rate laws",
+    "reason": "Zero-order t1/2=[A]0/(2k)=0.8/0.04=20.",
+    "expr": "(4/5)/(4/100)",
+    "exact": "20"
+  },
+  {
+    "id": "pchem19_zero_order_concentration",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws",
+    "reference": "OpenStax Chemistry 2e 12.4, integrated rate laws",
+    "reason": "[A]=[A]0-kt=1-0.02*10=4/5.",
+    "expr": "1-(2/100)*10",
+    "exact": "4/5"
+  },
+  {
+    "id": "pchem19_second_order_concentration",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws",
+    "reference": "OpenStax Chemistry 2e 12.4, integrated rate laws",
+    "reason": "1/[A]=kt+1/[A]0=2*2+2=6, so [A]=1/6.",
+    "expr": "1/(2*2+2)",
+    "exact": "1/6"
+  },
+  {
+    "id": "pchem19_arrhenius_slope",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory",
+    "reference": "OpenStax Chemistry 2e 12.5, collision theory and Arrhenius equation",
+    "reason": "Arrhenius plot slope=-Ea/R=-60000/10=-6000 K in scaled units.",
+    "expr": "-60000/10",
+    "exact": "-6000"
+  },
+  {
+    "id": "pchem19_steady_state_intermediate",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-6-reaction-mechanisms",
+    "reference": "OpenStax Chemistry 2e 12.6, reaction mechanisms",
+    "reason": "Steady state k1[A]=k2[I] gives [I]=3*0.2/6=1/10.",
+    "expr": "3*(1/5)/6",
+    "exact": "1/10"
+  },
+  {
+    "id": "pchem19_preequilibrium_kobs",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-6-reaction-mechanisms",
+    "reference": "OpenStax Chemistry 2e 12.6, reaction mechanisms",
+    "reason": "Pre-equilibrium K=4 followed by slow k2=1/8 gives kobs=1/2.",
+    "expr": "4*(1/8)",
+    "exact": "1/2"
+  },
+  {
+    "id": "pchem19_michaelis_menten_half",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-6-reaction-mechanisms",
+    "reference": "OpenStax Chemistry 2e 12.6, reaction mechanisms",
+    "reason": "v=Vmax[S]/(Km+[S]); at [S]=Km, v=Vmax/2, ratio 1/2.",
+    "expr": "(1)/(1+1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "pchem19_reaction_quotient_value",
+    "source": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants",
+    "reference": "OpenStax Chemistry 2e 13.2, equilibrium constants",
+    "reason": "Q=[C]/([A][B])=0.6/(0.2*0.3)=10.",
+    "expr": "(3/5)/((1/5)*(3/10))",
+    "exact": "10"
+  },
+  {
+    "id": "pchem19_q_less_than_k_forward",
+    "source": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle",
+    "reference": "OpenStax Chemistry 2e 13.3, Le Chatelier principle",
+    "reason": "Q=10<K=40, so net reaction proceeds forward; 10<40 is true.",
+    "expr": "10<40",
+    "boolean": true
+  },
+  {
+    "id": "pchem19_q_greater_than_k_reverse",
+    "source": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle",
+    "reference": "OpenStax Chemistry 2e 13.3, Le Chatelier principle",
+    "reason": "Q=80>K=40, so net reaction proceeds reverse; 80>40 is true.",
+    "expr": "80>40",
+    "boolean": true
+  },
+  {
+    "id": "pchem19_weak_base_hydroxide",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases",
+    "reference": "OpenStax Chemistry 2e 14.3, ionization constants",
+    "reason": "[OH-]=sqrt(Kb*C)=sqrt(4e-6*0.25)=0.001. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(sqrt((4/1000000)*(1/4)), digits: 16)",
+    "approx": 0.001,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem19_buffer_equal_ratio_ph",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers",
+    "reference": "OpenStax Chemistry 2e 14.6, Henderson-Hasselbalch equation",
+    "reason": "Equal buffer components give log term 0, so pH=pKa=5 in stated case.",
+    "expr": "5+0",
+    "exact": "5"
+  },
+  {
+    "id": "pchem19_buffer_ratio_one_tenth",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers",
+    "reference": "OpenStax Chemistry 2e 14.6, Henderson-Hasselbalch equation",
+    "reason": "pH=pKa+log10(1/10)=4.7-1=3.7. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(47/10+log(1/10)/log(10), digits: 16)",
+    "approx": 3.7,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem19_ksp_ab2_solubility",
+    "source": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution",
+    "reference": "OpenStax Chemistry 2e 15.1, solubility product",
+    "reason": "For AB2 Ksp=4s^3; Ksp=4e-12 gives s=1e-4. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(((4/1000000000000)/4)^(1/3), digits: 16)",
+    "approx": 0.0001,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem19_complex_formation_free_ligand",
+    "source": "https://openstax.org/books/chemistry-2e/pages/13-4-equilibrium-calculations",
+    "reference": "OpenStax Chemistry 2e 13.4, equilibrium calculations",
+    "reason": "Kf=[ML]/([M][L]); [ML]/[M]=20 and Kf=1000 give [L]=20/1000=1/50.",
+    "expr": "20/1000",
+    "exact": "1/50"
+  },
+  {
+    "id": "pchem19_degree_dissociation",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases",
+    "reference": "OpenStax Chemistry 2e 14.3, ionization constants",
+    "reason": "Alpha=sqrt(Ka/C)=sqrt(1e-4/1)=0.01. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(sqrt(1/10000), digits: 16)",
+    "approx": 0.01,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem19_volume_halving_q_factor",
+    "source": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle",
+    "reference": "OpenStax Chemistry 2e 13.3, Le Chatelier principle",
+    "reason": "Halving volume doubles all gas concentrations; for dn=+1, Q multiplies by 2^1=2.",
+    "expr": "2^1",
+    "exact": "2"
+  },
+  {
+    "id": "pchem19_entropy_universe",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-summary",
+    "reference": "OpenStax Chemistry 2e Ch. 16, thermodynamics",
+    "reason": "dS_univ=dS_sys+dS_surr=50-30=20 J/K.",
+    "expr": "50-30",
+    "exact": "20"
+  },
+  {
+    "id": "pchem19_microstate_ratio_entropy",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-summary",
+    "reference": "OpenStax Chemistry 2e Ch. 16, thermodynamics",
+    "reason": "dS/k=ln(W2/W1)=ln(8)=3 ln2. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(log(8), digits: 16)",
+    "approx": 2.079441541679836,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem19_dg_from_k_scaled",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-summary",
+    "reference": "OpenStax Chemistry 2e Ch. 16, thermodynamics",
+    "reason": "dG=-RT ln K; RT scaled to 2 and K=e^3 gives -6. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(-2*log(exp(3)), digits: 16)",
+    "approx": -6.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem19_clausius_entropy",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-summary",
+    "reference": "OpenStax Chemistry 2e Ch. 16, thermodynamics",
+    "reason": "dS=q_rev/T=900/300=3 J/K.",
+    "expr": "900/300",
+    "exact": "3"
+  },
+  {
+    "id": "pchem19_isothermal_expansion_work",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-summary",
+    "reference": "OpenStax Chemistry 2e Ch. 16, thermodynamics",
+    "reason": "w=-nRT ln(V2/V1); nRT scaled to 3 and volume ratio e gives -3. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(-3*log(exp(1)), digits: 16)",
+    "approx": -3.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem19_adiabatic_temperature_ratio",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-summary",
+    "reference": "OpenStax Chemistry 2e Ch. 16, thermodynamics",
+    "reason": "T2/T1=(V1/V2)^(gamma-1)=2^(2/5) for stated values. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(2^(2/5), digits: 16)",
+    "approx": 1.319507910772894,
+    "atol": 1e-14
+  },
+  {
+    "id": "pchem19_refrigerator_cop",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-summary",
+    "reference": "OpenStax Chemistry 2e Ch. 16, thermodynamics",
+    "reason": "Refrigerator COP=Tc/(Th-Tc)=270/(300-270)=9.",
+    "expr": "270/(300-270)",
+    "exact": "9"
+  },
+  {
+    "id": "pchem19_heat_pump_cop",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-summary",
+    "reference": "OpenStax Chemistry 2e Ch. 16, thermodynamics",
+    "reason": "Heat-pump COP=Th/(Th-Tc)=300/30=10.",
+    "expr": "300/(300-270)",
+    "exact": "10"
+  },
+  {
+    "id": "pchem19_hess_law_sum",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-summary",
+    "reference": "OpenStax Chemistry 2e Ch. 16, thermodynamics",
+    "reason": "Hess sum of step enthalpies -100+40=-60 kJ/mol.",
+    "expr": "-100+40",
+    "exact": "-60"
+  },
+  {
+    "id": "pchem19_formation_enthalpy_reaction",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-summary",
+    "reference": "OpenStax Chemistry 2e Ch. 16, thermodynamics",
+    "reason": "dH=sum products-sum reactants=2*(-200)-(-150)=-250 kJ/mol.",
+    "expr": "2*(-200)-(-150)",
+    "exact": "-250"
+  },
+  {
+    "id": "pchem19_bond_enthalpy_estimate",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-summary",
+    "reference": "OpenStax Chemistry 2e Ch. 16, thermodynamics",
+    "reason": "Bonds broken minus formed: 800-950=-150 kJ/mol.",
+    "expr": "800-950",
+    "exact": "-150"
+  },
+  {
+    "id": "pchem19_kirchhoff_enthalpy",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-summary",
+    "reference": "OpenStax Chemistry 2e Ch. 16, thermodynamics",
+    "reason": "dH(T2)=dH(T1)+dCp*dT=-50+0.1*100=-40 kJ/mol.",
+    "expr": "-50+(1/10)*100",
+    "exact": "-40"
+  },
+  {
+    "id": "pchem19_pib_probability_density_center",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/pages/lecture-notes/",
+    "reference": "MIT 5.61 Physical Chemistry lecture notes",
+    "reason": "|psi1(L/2)|^2=(2/L)sin^2(pi/2); L=2 gives 1 in stated units.",
+    "expr": "(2/2)*sin(pi/2)^2",
+    "exact": "1"
+  },
+  {
+    "id": "pchem19_ho_level_v2",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/pages/lecture-notes/",
+    "reference": "MIT 5.61 Physical Chemistry lecture notes",
+    "reason": "Ev=(v+1/2)h nu; v=2 gives 5/2 h nu.",
+    "expr": "2+1/2",
+    "exact": "5/2"
+  },
+  {
+    "id": "pchem19_ho_spacing",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/pages/lecture-notes/",
+    "reference": "MIT 5.61 Physical Chemistry lecture notes",
+    "reason": "Adjacent HO levels differ by h nu, coefficient 1.",
+    "expr": "(3+1/2)-(2+1/2)",
+    "exact": "1"
+  },
+  {
+    "id": "pchem19_reduced_mass_equal",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/pages/lecture-notes/",
+    "reference": "MIT 5.61 Physical Chemistry lecture notes",
+    "reason": "Reduced mass mu=m1 m2/(m1+m2); equal masses 2,2 give mu=1.",
+    "expr": "2*2/(2+2)",
+    "exact": "1"
+  },
+  {
+    "id": "pchem19_hydrogen_radial_nodes",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/pages/lecture-notes/",
+    "reference": "MIT 5.61 Physical Chemistry lecture notes",
+    "reason": "Radial nodes n-l-1 for n=4,l=1 equals 2.",
+    "expr": "4-1-1",
+    "exact": "2"
+  }
+]

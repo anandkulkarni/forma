@@ -1,0 +1,449 @@
+[
+  {
+    "id": "phys27_angular_acceleration",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 10.2 Rotation with Constant Angular Acceleration",
+    "reason": "alpha=(20-8)/4=3 rad/s^2.",
+    "expr": "(20-8)/4",
+    "exact": "3"
+  },
+  {
+    "id": "phys27_angular_displacement",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 10.2 Rotation with Constant Angular Acceleration",
+    "reason": "theta=omega0*t+(1/2)*alpha*t^2=2*5+(1/2)*2*25=35 rad.",
+    "expr": "2*5+(1/2)*2*5^2",
+    "exact": "35"
+  },
+  {
+    "id": "phys27_moment_inertia_points",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 10.4 Moment of Inertia and Rotational Kinetic Energy",
+    "reason": "I=sum m_i r_i^2=2*9+5*1=23 kg m^2.",
+    "expr": "2*3^2+5*1^2",
+    "exact": "23"
+  },
+  {
+    "id": "phys27_rotational_kinetic_energy",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 10.4 Moment of Inertia and Rotational Kinetic Energy",
+    "reason": "K=(1/2)*I*omega^2=(1/2)*8*25=100 J.",
+    "expr": "(1/2)*8*5^2",
+    "exact": "100"
+  },
+  {
+    "id": "phys27_parallel_axis",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 10.4 Moment of Inertia and Rotational Kinetic Energy",
+    "reason": "Parallel axis I=I_cm+m*d^2=2+3*16=50 kg m^2.",
+    "expr": "2+3*4^2",
+    "exact": "50"
+  },
+  {
+    "id": "phys27_rotational_power",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/10-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 10.8 Work and Power for Rotational Motion",
+    "reason": "P=tau*omega=15*4=60 W.",
+    "expr": "15*4",
+    "exact": "60"
+  },
+  {
+    "id": "phys27_gyroscope_precession",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/11-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 11.4 Precession of a Gyroscope",
+    "reason": "Precession rate m*g*r/(I*omega) with clean g=10: 2*10*1/(5*8)=1/2 rad/s.",
+    "expr": "2*10*1/(5*8)",
+    "exact": "1/2"
+  },
+  {
+    "id": "phys27_angular_impulse_delta_omega",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/11-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 11.2 Angular Momentum",
+    "reason": "Delta omega=tau*t/I=9*4/6=6 rad/s.",
+    "expr": "9*4/6",
+    "exact": "6"
+  },
+  {
+    "id": "phys27_orbital_speed_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 13.4 Satellite Orbits and Energy",
+    "reason": "Circular orbit v=sqrt(GM/r); scaled GM=400 and r=25 gives sqrt(16)=4.",
+    "expr": "sqrt(400/25)",
+    "exact": "4"
+  },
+  {
+    "id": "phys27_kepler_period_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 13.5 Kepler's Laws of Planetary Motion",
+    "reason": "Period scales as a^(3/2); axis ratio 8 gives 8^(3/2)=16*sqrt(2), approx rounded to 15 decimals.",
+    "expr": "numeric(8^(3/2), digits: 16)",
+    "approx": 22.627416997969522,
+    "atol": 1e-14
+  },
+  {
+    "id": "phys27_gravitational_potential_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/13-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 13.3 Gravitational Potential Energy and Total Energy",
+    "reason": "U=-G*m1*m2/r; scaled G=10, masses 3 and 2, r=5 gives -12.",
+    "expr": "-10*3*2/5",
+    "exact": "-12"
+  },
+  {
+    "id": "phys27_hydrostatic_pressure_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 14.2 Measuring Pressure",
+    "reason": "Gauge pressure rho*g*h with scaled rho=2, clean g=10, h=7 gives 140 pressure units.",
+    "expr": "2*10*7",
+    "exact": "140"
+  },
+  {
+    "id": "phys27_buoyant_force_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 14.4 Archimedes' Principle and Buoyancy",
+    "reason": "Buoyancy rho*V*g with scaled rho=3, V=4, clean g=10 gives 120 force units.",
+    "expr": "3*4*10",
+    "exact": "120"
+  },
+  {
+    "id": "phys27_continuity_speed",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 14.5 Fluid Dynamics",
+    "reason": "Continuity A1*v1=A2*v2 gives v2=6*5/3=10 m/s.",
+    "expr": "6*5/3",
+    "exact": "10"
+  },
+  {
+    "id": "phys27_bernoulli_pressure_drop",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 14.5 Fluid Dynamics",
+    "reason": "Bernoulli drop (1/2)*rho*(v2^2-v1^2)=(1/2)*2*(25-9)=16 pressure units.",
+    "expr": "(1/2)*2*(5^2-3^2)",
+    "exact": "16"
+  },
+  {
+    "id": "phys27_torricelli_speed",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 14.5 Fluid Dynamics",
+    "reason": "Torricelli v=sqrt(2*g*h) with clean g=10 and h=20 gives sqrt(400)=20 m/s.",
+    "expr": "sqrt(2*10*20)",
+    "exact": "20"
+  },
+  {
+    "id": "phys27_pascal_force",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 14.2 Measuring Pressure",
+    "reason": "Pascal F2=F1*A2/A1=50*8/2=200 N.",
+    "expr": "50*8/2",
+    "exact": "200"
+  },
+  {
+    "id": "phys27_absolute_pressure",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 14.2 Measuring Pressure",
+    "reason": "Absolute pressure is gauge plus atmospheric: 25+101=126 kPa with rounded atmosphere.",
+    "expr": "25+101",
+    "exact": "126"
+  },
+  {
+    "id": "phys27_reynolds_number_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 14.6 Viscosity and Turbulence",
+    "reason": "Reynolds number rho*v*L/mu with scaled values 2*3*4/(1/2)=48.",
+    "expr": "2*3*4/(1/2)",
+    "exact": "48"
+  },
+  {
+    "id": "phys27_drag_force_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 14.6 Viscosity and Turbulence",
+    "reason": "Drag (1/2)*rho*v^2*C_d*A=(1/2)*2*36*(1/2)*3=54 force units.",
+    "expr": "(1/2)*2*6^2*(1/2)*3",
+    "exact": "54"
+  },
+  {
+    "id": "phys27_spring_angular_frequency",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 15.1 Simple Harmonic Motion",
+    "reason": "omega=sqrt(k/m)=sqrt(200/2)=10 rad/s.",
+    "expr": "sqrt(200/2)",
+    "exact": "10"
+  },
+  {
+    "id": "phys27_oscillation_period",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 15.1 Simple Harmonic Motion",
+    "reason": "T=2*pi/omega with omega=5 gives 2*pi/5 s, approx rounded to 15 decimals.",
+    "expr": "numeric(2*pi/5, digits: 16)",
+    "approx": 1.256637061435917,
+    "atol": 1e-14
+  },
+  {
+    "id": "phys27_spring_energy_amplitude",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 15.2 Energy in Simple Harmonic Motion",
+    "reason": "E=(1/2)*k*A^2=(1/2)*50*9=225 J.",
+    "expr": "(1/2)*50*3^2",
+    "exact": "225"
+  },
+  {
+    "id": "phys27_physical_pendulum_omega",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 15.4 Pendulums",
+    "reason": "omega=sqrt(m*g*d/I) with clean g=10: sqrt(2*10*3/15)=sqrt(4)=2 rad/s.",
+    "expr": "sqrt(2*10*3/15)",
+    "exact": "2"
+  },
+  {
+    "id": "phys27_quality_factor",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 15.5 Damped Oscillations",
+    "reason": "Q=sqrt(k*m)/b=sqrt(100*4)/2=10.",
+    "expr": "sqrt(100*4)/2",
+    "exact": "10"
+  },
+  {
+    "id": "phys27_resonance_amplitude",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 15.6 Forced Oscillations",
+    "reason": "At resonance amplitude F0/(b*omega)=60/(3*5)=4 length units.",
+    "expr": "60/(3*5)",
+    "exact": "4"
+  },
+  {
+    "id": "phys27_shm_speed_at_half_amplitude",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 15.2 Energy in Simple Harmonic Motion",
+    "reason": "v=omega*sqrt(A^2-x^2)=5*sqrt(16-4)=10*sqrt(3), approx rounded to 15 decimals.",
+    "expr": "numeric(5*sqrt(4^2-2^2), digits: 16)",
+    "approx": 17.32050807568877,
+    "atol": 1e-14
+  },
+  {
+    "id": "phys27_shm_displacement_phase",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 15.1 Simple Harmonic Motion",
+    "reason": "x=A*cos(pi/3)=8*(1/2)=4, encoded as a zero residual.",
+    "expr": "simplify(8*cos(pi/3)-4)",
+    "exact": "0"
+  },
+  {
+    "id": "phys27_wave_speed_frequency",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 16.2 Mathematics of Waves",
+    "reason": "v=f*lambda=50*3=150 m/s.",
+    "expr": "50*3",
+    "exact": "150"
+  },
+  {
+    "id": "phys27_wave_number",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 16.2 Mathematics of Waves",
+    "reason": "k=2*pi/lambda with lambda=4 gives pi/2 rad/m, approx rounded to 15 decimals.",
+    "expr": "numeric(2*pi/4, digits: 16)",
+    "approx": 1.570796326794897,
+    "atol": 1e-14
+  },
+  {
+    "id": "phys27_wave_angular_frequency",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 16.2 Mathematics of Waves",
+    "reason": "omega=2*pi*f with f=3 gives 6*pi rad/s, approx rounded to 15 decimals.",
+    "expr": "numeric(2*pi*3, digits: 16)",
+    "approx": 18.84955592153876,
+    "atol": 1e-14
+  },
+  {
+    "id": "phys27_string_wave_speed",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 16.3 Wave Speed on a Stretched String",
+    "reason": "v=sqrt(T/mu)=sqrt(200/(1/2))=sqrt(400)=20 m/s.",
+    "expr": "sqrt(200/(1/2))",
+    "exact": "20"
+  },
+  {
+    "id": "phys27_string_fundamental",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 16.4 Energy and Power of a Wave",
+    "reason": "Fixed string fundamental f=v/(2*L)=120/(2*3)=20 Hz.",
+    "expr": "120/(2*3)",
+    "exact": "20"
+  },
+  {
+    "id": "phys27_string_wave_power",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 16.4 Energy and Power of a Wave",
+    "reason": "P=(1/2)*mu*v*omega^2*A^2 with mu=1/2, v=10, omega=10, A=1/10 gives 5/2 W.",
+    "expr": "(1/2)*(1/2)*10*10^2*(1/10)^2",
+    "exact": "5/2"
+  },
+  {
+    "id": "phys27_spherical_intensity",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 16.4 Energy and Power of a Wave",
+    "reason": "I=P/(4*pi*r^2) with P=100 and r=5 gives 1/pi, approx rounded to 15 decimals.",
+    "expr": "numeric(100/(4*pi*5^2), digits: 16)",
+    "approx": 0.318309886183791,
+    "atol": 1e-14
+  },
+  {
+    "id": "phys27_group_velocity_finite",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 16.2 Mathematics of Waves",
+    "reason": "Group velocity Delta omega/Delta k=(30-20)/(5-3)=5 m/s.",
+    "expr": "(30-20)/(5-3)",
+    "exact": "5"
+  },
+  {
+    "id": "phys27_superposition_amplitude",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 16.5 Interference of Waves",
+    "reason": "Resultant amplitude 2*A*cos(phi/2) with A=5 and phi=2*pi/3 gives 10*cos(pi/3)=5, encoded as a zero residual.",
+    "expr": "simplify(2*5*cos(pi/3)-5)",
+    "exact": "0"
+  },
+  {
+    "id": "phys27_compression_wave_speed",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 16.3 Wave Speed on a Stretched String",
+    "reason": "Compression speed sqrt(B/rho)=sqrt(180/5)=6 m/s in scaled units.",
+    "expr": "sqrt(180/5)",
+    "exact": "6"
+  },
+  {
+    "id": "phys27_mach_number",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.4 Normal Modes of a Standing Sound Wave",
+    "reason": "Mach number v/v_sound=680/340=2.",
+    "expr": "680/340",
+    "exact": "2"
+  },
+  {
+    "id": "phys27_reflection_coefficient",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 16.5 Interference of Waves",
+    "reason": "Amplitude reflection coefficient (Z2-Z1)/(Z2+Z1)=(9-3)/(9+3)=1/2.",
+    "expr": "(9-3)/(9+3)",
+    "exact": "1/2"
+  },
+  {
+    "id": "phys27_sound_speed_temperature_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.2 Speed of Sound",
+    "reason": "Sound speed in ideal gas scales as sqrt(T); temperature factor 4 gives speed factor 2.",
+    "expr": "sqrt(400/100)",
+    "exact": "2"
+  },
+  {
+    "id": "phys27_sound_level_difference",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.3 Sound Intensity",
+    "reason": "Level difference 10*log10(1000)=30 dB, encoded as a zero residual using log ratio.",
+    "expr": "simplify(10*log(1000)/log(10)-30)",
+    "exact": "0"
+  },
+  {
+    "id": "phys27_sound_intensity_ratio_db",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.3 Sound Intensity",
+    "reason": "A 20 dB increase is intensity factor 10^(20/10)=100.",
+    "expr": "10^(20/10)",
+    "exact": "100"
+  },
+  {
+    "id": "phys27_closed_pipe_fundamental",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.4 Normal Modes of a Standing Sound Wave",
+    "reason": "Closed pipe f1=v/(4*L) with scaled v=320 and L=2 gives 40 Hz.",
+    "expr": "320/(4*2)",
+    "exact": "40"
+  },
+  {
+    "id": "phys27_open_pipe_fundamental",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.4 Normal Modes of a Standing Sound Wave",
+    "reason": "Open pipe f1=v/(2*L) with scaled v=320 and L=2 gives 80 Hz.",
+    "expr": "320/(2*2)",
+    "exact": "80"
+  },
+  {
+    "id": "phys27_closed_pipe_third_harmonic",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.4 Normal Modes of a Standing Sound Wave",
+    "reason": "Closed pipe third harmonic f=3*v/(4*L) with scaled v=320 and L=2 gives 120 Hz.",
+    "expr": "3*320/(4*2)",
+    "exact": "120"
+  },
+  {
+    "id": "phys27_doppler_approaching_source",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.5 Sources of Musical Sound",
+    "reason": "Approaching source f'=f*v/(v-v_s)=100*340/(340-34)=1000/9 Hz.",
+    "expr": "100*340/(340-34)",
+    "exact": "1000/9"
+  },
+  {
+    "id": "phys27_doppler_moving_observer",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.5 Sources of Musical Sound",
+    "reason": "Observer moving toward source f'=f*(v+v_o)/v=100*374/340=110 Hz.",
+    "expr": "100*374/340",
+    "exact": "110"
+  },
+  {
+    "id": "phys27_beat_frequency",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.6 Beats",
+    "reason": "Beat frequency is |442-438|=4 Hz.",
+    "expr": "abs(442-438)",
+    "exact": "4"
+  },
+  {
+    "id": "phys27_shock_angle",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.4 Normal Modes of a Standing Sound Wave",
+    "reason": "Mach 2 shock angle satisfies sin(theta)=1/2, so theta=pi/6, encoded as a zero residual.",
+    "expr": "simplify(asin(1/2)-pi/6)",
+    "exact": "0"
+  },
+  {
+    "id": "phys27_sound_pressure_amplitude",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.3 Sound Intensity",
+    "reason": "From I=(Delta p_max)^2/(2*rho*v), Delta p_max=sqrt(2*rho*v*I)=sqrt(800) in scaled units, approx rounded to 15 decimals.",
+    "expr": "numeric(sqrt(2*2*50*4), digits: 16)",
+    "approx": 28.284271247461902,
+    "atol": 1e-14
+  },
+  {
+    "id": "phys27_sound_displacement_amplitude",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.1 Sound Waves",
+    "reason": "Delta p_max=rho*v*omega*s_max gives s_max=60/(2*10*3)=1 scaled length unit.",
+    "expr": "60/(2*10*3)",
+    "exact": "1"
+  },
+  {
+    "id": "phys27_sound_wavelength_water",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.2 Speed of Sound",
+    "reason": "lambda=v/f=1500/500=3 m.",
+    "expr": "1500/500",
+    "exact": "3"
+  },
+  {
+    "id": "phys27_resonance_tube_length",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.4 Normal Modes of a Standing Sound Wave",
+    "reason": "First resonance length v/(4*f)=340/(4*250)=17/50 m.",
+    "expr": "340/(4*250)",
+    "exact": "17/50"
+  },
+  {
+    "id": "phys27_sound_inverse_square_ratio",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 17.3 Sound Intensity",
+    "reason": "Intensity scales as 1/r^2; moving from r=2 to r=6 gives factor (2/6)^2=1/9.",
+    "expr": "(2/6)^2",
+    "exact": "1/9"
+  }
+]

@@ -1,0 +1,518 @@
+[
+  {
+    "id": "chem13_kc_ammonia_form",
+    "source": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants",
+    "reference": "OpenStax Chemistry 2e 13.2, equilibrium constant",
+    "reason": "Kc=[NH3]^2/([N2][H2]^3); with stated concentrations 0.4^2/(0.2*0.2^3)=100.",
+    "expr": "(2/5)^2/((1/5)*(1/5)^3)",
+    "exact": "100"
+  },
+  {
+    "id": "chem13_kp_from_kc_delta_n",
+    "source": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants",
+    "reference": "OpenStax Chemistry 2e 13.2, equilibrium constant",
+    "reason": "Kp=Kc(RT)^dn with Kc=2, RT taken as 25 (scaled units) and dn=-2 gives 2/625.",
+    "expr": "2/25^2",
+    "exact": "2/625"
+  },
+  {
+    "id": "chem13_ice_quadratic_extent",
+    "source": "https://openstax.org/books/chemistry-2e/pages/13-4-equilibrium-calculations",
+    "reference": "OpenStax Chemistry 2e 13.4, equilibrium calculations",
+    "reason": "ICE extent solves x^2/(1-x)=1/4, positive root (-1+sqrt17)/8 scaled form stated. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric((-1+sqrt(17))/8, digits: 16)",
+    "approx": 0.390388203202208,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_weak_acid_hydronium_approx",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases",
+    "reference": "OpenStax Chemistry 2e 14.3, ionization constants",
+    "reason": "Weak-acid approximation [H3O+]=sqrt(Ka*C)=sqrt(2e-5*0.2)=0.002. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(sqrt((2/100000)*(1/5)), digits: 16)",
+    "approx": 0.002,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_percent_ionization_weak_acid",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases",
+    "reference": "OpenStax Chemistry 2e 14.3, ionization constants",
+    "reason": "Percent ionization 100*sqrt(Ka/C) with Ka=1.8e-5, C=0.45 gives 100*0.00632... Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(100*sqrt((18/1000000)/(45/100)), digits: 16)",
+    "approx": 0.632455532033676,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_buffer_ph_ratio_three",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers",
+    "reference": "OpenStax Chemistry 2e 14.6, Henderson-Hasselbalch equation",
+    "reason": "Henderson-Hasselbalch pH=pKa+log10(3) with pKa=4.74. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(474/100+log(3)/log(10), digits: 16)",
+    "approx": 5.217121254719663,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_buffer_ratio_for_ph",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers",
+    "reference": "OpenStax Chemistry 2e 14.6, Henderson-Hasselbalch equation",
+    "reason": "pH-pKa=1 requires base/acid ratio 10^1=10.",
+    "expr": "10^1",
+    "exact": "10"
+  },
+  {
+    "id": "chem13_ksp_silver_chloride_solubility",
+    "source": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution",
+    "reference": "OpenStax Chemistry 2e 15.1, solubility product",
+    "reason": "For AgCl Ksp=s^2, s=sqrt(1.8e-10). Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(sqrt(18/100000000000), digits: 16)",
+    "approx": 1.3416407865e-05,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_ksp_calcium_fluoride_solubility",
+    "source": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution",
+    "reference": "OpenStax Chemistry 2e 15.1, solubility product",
+    "reason": "For CaF2 Ksp=4s^3, s=(3.2e-11/4)^(1/3)=2e-4. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(((32/1000000000000)/4)^(1/3), digits: 16)",
+    "approx": 0.0002,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_common_ion_solubility",
+    "source": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution",
+    "reference": "OpenStax Chemistry 2e 15.1, solubility product",
+    "reason": "Common ion: s=Ksp/[Cl-]=1.8e-10/0.1=1.8e-9. Expected value derived independently; rounded to 15 decimals. Rounding at this scale contributes less than 1e-22.",
+    "expr": "numeric((18/100000000000)/(1/10), digits: 16)",
+    "approx": 1.8e-09,
+    "atol": 1e-22
+  },
+  {
+    "id": "chem13_conjugate_base_kb",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases",
+    "reference": "OpenStax Chemistry 2e 14.3, ionization constants",
+    "reason": "Kb=Kw/Ka=1e-14/2e-5=5e-10. Expected value derived independently; rounded to 15 decimals. Rounding at this scale contributes less than 1e-22.",
+    "expr": "numeric((1/100000000000000)/(2/100000), digits: 16)",
+    "approx": 5e-10,
+    "atol": 1e-22
+  },
+  {
+    "id": "chem13_pka_from_ka",
+    "source": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases",
+    "reference": "OpenStax Chemistry 2e 14.3, ionization constants",
+    "reason": "pKa=-log10(2.5e-5). Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(-log(25/1000000)/log(10), digits: 16)",
+    "approx": 4.602059991327963,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_reaction_quotient_over_k",
+    "source": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants",
+    "reference": "OpenStax Chemistry 2e 13.2, equilibrium constant",
+    "reason": "Q/K=0.02/0.5=1/25, below one so reaction proceeds forward.",
+    "expr": "(2/100)/(1/2)",
+    "exact": "1/25"
+  },
+  {
+    "id": "chem13_vant_hoff_k_ratio",
+    "source": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants",
+    "reference": "OpenStax Chemistry 2e 13.2, equilibrium constant",
+    "reason": "van't Hoff ln(K2/K1)=-(dH/R)(1/T2-1/T1); stated scaled exponent 1.2 gives ratio e^1.2. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(exp(6/5), digits: 16)",
+    "approx": 3.320116922736547,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_complex_formation_constant",
+    "source": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution",
+    "reference": "OpenStax Chemistry 2e 15.1, solubility product",
+    "reason": "Formation constant Kf=[complex]/([metal][ligand]^2)=0.08/(0.02*0.2^2)=100.",
+    "expr": "(8/100)/((2/100)*(1/5)^2)",
+    "exact": "100"
+  },
+  {
+    "id": "chem13_hess_law_sum",
+    "source": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy",
+    "reference": "OpenStax Chemistry 2e 5.3, enthalpy and Hess's law",
+    "reason": "Hess: reversing first step flips sign, -(-120)+(-80)=40 kJ.",
+    "expr": "120-80",
+    "exact": "40"
+  },
+  {
+    "id": "chem13_calorimetry_heat_water",
+    "source": "https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry",
+    "reference": "OpenStax Chemistry 2e 5.2, calorimetry",
+    "reason": "q=mc dT with m=200 g, c=4.18 J/gK stated as 209/50, dT=10 gives 8360 J.",
+    "expr": "200*(209/50)*10",
+    "exact": "8360"
+  },
+  {
+    "id": "chem13_gibbs_from_h_s",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy",
+    "reference": "OpenStax Chemistry 2e 16.4, Gibbs free energy",
+    "reason": "dG=dH-TdS=-100-300*(-0.2)=-40 kJ.",
+    "expr": "-100-300*(-1/5)",
+    "exact": "-40"
+  },
+  {
+    "id": "chem13_gibbs_from_k",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy",
+    "reference": "OpenStax Chemistry 2e 16.4, Gibbs free energy",
+    "reason": "dG=-RT lnK with RT=2.5 kJ (scaled) and K=e^4 gives -10; here K=50: -2.5 ln50. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(-(5/2)*log(50), digits: 16)",
+    "approx": -9.780057513570364,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_k_from_gibbs",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy",
+    "reference": "OpenStax Chemistry 2e 16.4, Gibbs free energy",
+    "reason": "K=exp(-dG/RT)=exp(10/2.5)=e^4. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(exp(10/(5/2)), digits: 16)",
+    "approx": 54.598150033144236,
+    "atol": 1e-12
+  },
+  {
+    "id": "chem13_entropy_microstates",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-2-entropy",
+    "reference": "OpenStax Chemistry 2e 16.2, entropy",
+    "reason": "dS=k ln(W2/W1); scaled k=1, ratio e^3 gives 3; ratio 20 gives ln20. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(log(20), digits: 16)",
+    "approx": 2.995732273553991,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_entropy_reversible_heat",
+    "source": "https://openstax.org/books/chemistry-2e/pages/16-2-entropy",
+    "reference": "OpenStax Chemistry 2e 16.2, entropy",
+    "reason": "dS=qrev/T=6000/300=20 J/K.",
+    "expr": "6000/300",
+    "exact": "20"
+  },
+  {
+    "id": "chem13_clausius_clapeyron_ratio",
+    "source": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy",
+    "reference": "OpenStax Chemistry 2e 5.3, enthalpy and Hess's law",
+    "reason": "Clausius-Clapeyron ln(P2/P1) stated exponent 0.8, ratio e^0.8. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(exp(4/5), digits: 16)",
+    "approx": 2.225540928492468,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_bond_enthalpy_estimate",
+    "source": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy",
+    "reference": "OpenStax Chemistry 2e 5.3, enthalpy and Hess's law",
+    "reason": "dH=sum broken - sum formed = (436+243)-2*431=-183 kJ.",
+    "expr": "436+243-2*431",
+    "exact": "-183"
+  },
+  {
+    "id": "chem13_formation_enthalpy_reaction",
+    "source": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy",
+    "reference": "OpenStax Chemistry 2e 5.3, enthalpy and Hess's law",
+    "reason": "Products minus reactants: 2*(-240)-(-80)=-400 kJ.",
+    "expr": "2*(-240)-(-80)",
+    "exact": "-400"
+  },
+  {
+    "id": "chem13_bomb_calorimeter_heat",
+    "source": "https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry",
+    "reference": "OpenStax Chemistry 2e 5.2, calorimetry",
+    "reason": "q=C dT=10 kJ/K * 2.5 K=25 kJ released, sign negative for reaction.",
+    "expr": "-(10*(5/2))",
+    "exact": "-25"
+  },
+  {
+    "id": "chem13_expansion_work",
+    "source": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy",
+    "reference": "OpenStax Chemistry 2e 5.3, enthalpy and Hess's law",
+    "reason": "w=-P dV=-2 atm*3 L=-6 L atm (scaled units).",
+    "expr": "-2*3",
+    "exact": "-6"
+  },
+  {
+    "id": "chem13_cp_minus_cv",
+    "source": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy",
+    "reference": "OpenStax Chemistry 2e 5.3, enthalpy and Hess's law",
+    "reason": "Cp-Cv=R=8.314 J/molK stated constant. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(8314/1000, digits: 16)",
+    "approx": 8.314,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_rate_law_second_order",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws",
+    "reference": "OpenStax Chemistry 2e 12.3, rate laws",
+    "reason": "rate=k[A]^2[B], k=2, [A]=0.5,[B]=0.4 gives 0.2.",
+    "expr": "2*(1/2)^2*(2/5)",
+    "exact": "1/5"
+  },
+  {
+    "id": "chem13_zero_order_remaining",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws",
+    "reference": "OpenStax Chemistry 2e 12.4, integrated rate laws",
+    "reason": "Zero order [A]=[A]0-kt=0.8-0.05*6=0.5. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(4/5-(5/100)*6, digits: 16)",
+    "approx": 0.5,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_second_order_remaining",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws",
+    "reference": "OpenStax Chemistry 2e 12.4, integrated rate laws",
+    "reason": "Second order 1/[A]=1/[A]0+kt=2+3=5 so [A]=1/5.",
+    "expr": "1/(2+3)",
+    "exact": "1/5"
+  },
+  {
+    "id": "chem13_second_order_half_life",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws",
+    "reference": "OpenStax Chemistry 2e 12.4, integrated rate laws",
+    "reason": "t1/2=1/(k[A]0)=1/(2*0.25)=2.",
+    "expr": "1/(2*(1/4))",
+    "exact": "2"
+  },
+  {
+    "id": "chem13_zero_order_half_life",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws",
+    "reference": "OpenStax Chemistry 2e 12.4, integrated rate laws",
+    "reason": "t1/2=[A]0/(2k)=0.8/0.1=8.",
+    "expr": "(4/5)/(2*(5/100))",
+    "exact": "8"
+  },
+  {
+    "id": "chem13_arrhenius_ratio_temperature",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory",
+    "reference": "OpenStax Chemistry 2e 12.5, Arrhenius equation",
+    "reason": "Arrhenius ratio exp[-(Ea/R)(1/T2-1/T1)] with stated scaled exponent 1.5. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(exp(3/2), digits: 16)",
+    "approx": 4.481689070338065,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_activation_energy_two_rates",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory",
+    "reference": "OpenStax Chemistry 2e 12.5, Arrhenius equation",
+    "reason": "Ea=R ln(k2/k1)/(1/T1-1/T2); scaled R=1, ln ratio 2, denominator 1/250 gives 500 (scaled). Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(2/(1/250), digits: 16)",
+    "approx": 500,
+    "atol": 1e-12
+  },
+  {
+    "id": "chem13_catalyst_rate_enhancement",
+    "source": "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory",
+    "reference": "OpenStax Chemistry 2e 12.5, Arrhenius equation",
+    "reason": "Lowering Ea by stated RT*ln100 multiplies k by 100; exponent ln100. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(exp(log(100)), digits: 16)",
+    "approx": 100,
+    "atol": 1e-12
+  },
+  {
+    "id": "chem13_cell_potential_copper_zinc",
+    "source": "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials",
+    "reference": "OpenStax Chemistry 2e 17.3, cell potentials",
+    "reason": "Ecell=Ecathode-Eanode=0.34-(-0.76)=1.10 V. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(34/100-(-76/100), digits: 16)",
+    "approx": 1.1,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_gibbs_cell_scaled",
+    "source": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium",
+    "reference": "OpenStax Chemistry 2e 17.4, Nernst equation and free energy",
+    "reason": "dG=-nFE with n=2,F scaled 96.5 kJ/Vmol, E=1.1 gives -212.3; exact fraction -2123/10.",
+    "expr": "-2*(193/2)*(11/10)",
+    "exact": "-2123/10"
+  },
+  {
+    "id": "chem13_nernst_q_ten",
+    "source": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium",
+    "reference": "OpenStax Chemistry 2e 17.4, Nernst equation and free energy",
+    "reason": "E=E0-(0.0592/n)log10Q, n=2,Q=100 gives 1.10-0.0592. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(11/10-(592/10000/2)*2, digits: 16)",
+    "approx": 1.0408,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_logk_from_cell_potential",
+    "source": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium",
+    "reference": "OpenStax Chemistry 2e 17.4, Nernst equation and free energy",
+    "reason": "log10K=nE0/0.0592 with n=2,E0=0.592 gives 20. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(2*(592/1000)/(592/10000), digits: 16)",
+    "approx": 20,
+    "atol": 1e-12
+  },
+  {
+    "id": "chem13_electrolysis_moles_electrons",
+    "source": "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis",
+    "reference": "OpenStax Chemistry 2e 17.7, electrolysis and Faraday's law",
+    "reason": "Moles e-=Q/F=193000/96500=2.",
+    "expr": "193000/96500",
+    "exact": "2"
+  },
+  {
+    "id": "chem13_electrolysis_copper_mass",
+    "source": "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis",
+    "reference": "OpenStax Chemistry 2e 17.7, electrolysis and Faraday's law",
+    "reason": "Cu2+ +2e-: 2 mol e- deposits 1 mol Cu, 63.5 g stated molar mass 127/2.",
+    "expr": "127/2",
+    "exact": "127/2"
+  },
+  {
+    "id": "chem13_charge_current_time",
+    "source": "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis",
+    "reference": "OpenStax Chemistry 2e 17.7, electrolysis and Faraday's law",
+    "reason": "Q=It=2 A*3600 s=7200 C.",
+    "expr": "2*3600",
+    "exact": "7200"
+  },
+  {
+    "id": "chem13_concentration_cell_potential",
+    "source": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium",
+    "reference": "OpenStax Chemistry 2e 17.4, Nernst equation and free energy",
+    "reason": "Concentration cell E=(0.0592/n)log10(c2/c1), n=1 ratio 10 gives 0.0592 V. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(592/10000, digits: 16)",
+    "approx": 0.0592,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_ph_from_potential_slope",
+    "source": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium",
+    "reference": "OpenStax Chemistry 2e 17.4, Nernst equation and free energy",
+    "reason": "Glass electrode slope 0.0592 V per pH; 0.1184 V corresponds to 2 pH units. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric((1184/10000)/(592/10000), digits: 16)",
+    "approx": 2,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_standard_potential_reverse",
+    "source": "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials",
+    "reference": "OpenStax Chemistry 2e 17.3, cell potentials",
+    "reason": "Reversing a half-reaction flips sign: -0.34 V becomes +0.34 V oxidation potential. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(-(34/100), digits: 16)",
+    "approx": -0.34,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_faraday_constant_scaled",
+    "source": "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis",
+    "reference": "OpenStax Chemistry 2e 17.7, electrolysis and Faraday's law",
+    "reason": "F=N_A*e scaled: stated product 6.02*1.602 in units 10^4 gives 9.64404; exact fraction.",
+    "expr": "(602/100)*(1602/1000)",
+    "exact": "241101/25000"
+  },
+  {
+    "id": "chem13_nernst_temperature_factor",
+    "source": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium",
+    "reference": "OpenStax Chemistry 2e 17.4, Nernst equation and free energy",
+    "reason": "RT/F at 298K with R=8.314,F=96485 gives approx 0.02569 V. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric((8314/1000)*298/96485, digits: 16)",
+    "approx": 0.025678312691092,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_cell_work_maximum",
+    "source": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium",
+    "reference": "OpenStax Chemistry 2e 17.4, Nernst equation and free energy",
+    "reason": "wmax=dG=-nFE scaled n=1,F=96.5,E=0.5 gives -48.25=-193/4 kJ.",
+    "expr": "-(193/2)*(1/2)",
+    "exact": "-193/4"
+  },
+  {
+    "id": "chem13_ksp_from_potential_log",
+    "source": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium",
+    "reference": "OpenStax Chemistry 2e 17.4, Nernst equation and free energy",
+    "reason": "log10Ksp=-nE/0.0592 with n=1,E=0.592 gives -10, Ksp=1e-10. Expected value derived independently; rounded to 15 decimals. Rounding at this scale contributes less than 1e-22.",
+    "expr": "numeric(10^(-10), digits: 16)",
+    "approx": 1e-10,
+    "atol": 1e-22
+  },
+  {
+    "id": "chem13_photon_energy_scaled",
+    "source": "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory",
+    "reference": "OpenStax Chemistry 2e 6.3, quantum theory",
+    "reason": "E=hc/lambda with hc=1240 eV nm stated, lambda=620 nm gives 2 eV. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(1240/620, digits: 16)",
+    "approx": 2,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_photon_frequency_scaled",
+    "source": "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory",
+    "reference": "OpenStax Chemistry 2e 6.3, quantum theory",
+    "reason": "nu=c/lambda scaled c=3e8, lambda=600e-9 gives 5e14; scaled by 1e14 gives 5. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric((3*10^8)/((600/1000000000)*10^14), digits: 16)",
+    "approx": 5,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_de_broglie_wavelength_scaled",
+    "source": "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory",
+    "reference": "OpenStax Chemistry 2e 6.3, quantum theory",
+    "reason": "lambda=h/(mv) scaled h=6.626, m=1, v=2 gives 3.313 (scaled units). Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(6626/1000/2, digits: 16)",
+    "approx": 3.313,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_bohr_energy_n3",
+    "source": "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model",
+    "reference": "OpenStax Chemistry 2e 6.2, Bohr model",
+    "reason": "E3=-13.6/9 eV. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(-(136/10)/9, digits: 16)",
+    "approx": -1.511111111111111,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_bohr_transition_3_to_2",
+    "source": "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model",
+    "reference": "OpenStax Chemistry 2e 6.2, Bohr model",
+    "reason": "dE=13.6(1/4-1/9)=13.6*5/36 eV emitted. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric((136/10)*(1/4-1/9), digits: 16)",
+    "approx": 1.888888888888889,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_rydberg_wavenumber_scaled",
+    "source": "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model",
+    "reference": "OpenStax Chemistry 2e 6.2, Bohr model",
+    "reason": "1/lambda=R(1/4-1/9), R scaled 1.097 gives 1.097*5/36 (scaled). Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric((1097/1000)*(5/36), digits: 16)",
+    "approx": 0.152361111111111,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_uncertainty_product_minimum",
+    "source": "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory",
+    "reference": "OpenStax Chemistry 2e 6.3, quantum theory",
+    "reason": "dx dp >= h/(4pi); scaled h=1 gives 1/(4pi). Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric(1/(4*pi), digits: 16)",
+    "approx": 0.079577471545948,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_max_electrons_n3_shell",
+    "source": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+    "reference": "OpenStax Chemistry 2e 6.4, electron configurations",
+    "reason": "Max electrons 2n^2=18 for n=3.",
+    "expr": "2*3^2",
+    "exact": "18"
+  },
+  {
+    "id": "chem13_harmonic_oscillator_zero_point",
+    "source": "https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory",
+    "reference": "OpenStax Chemistry 2e 6.3, quantum theory",
+    "reason": "Zero-point E0=(1/2)h nu scaled h nu=0.4 gives 0.2. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric((1/2)*(2/5), digits: 16)",
+    "approx": 0.2,
+    "atol": 1e-14
+  },
+  {
+    "id": "chem13_ionization_energy_hydrogenlike",
+    "source": "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model",
+    "reference": "OpenStax Chemistry 2e 6.2, Bohr model",
+    "reason": "Hydrogen-like He+ ground energy -13.6*Z^2=-54.4 eV, ionization 54.4. Expected value derived independently; rounded to 15 decimals.",
+    "expr": "numeric((136/10)*2^2, digits: 16)",
+    "approx": 54.4,
+    "atol": 1e-12
+  }
+]

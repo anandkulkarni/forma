@@ -1,0 +1,492 @@
+[
+  {
+    "id": "cs27_circular_buffer_wrapped_index",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "A circular buffer of capacity 64 with head at slot 37 advances 58 positions: (37+58) mod 64 = 31.",
+    "expr": "37+58-64*floor((37+58)/64)",
+    "exact": "31"
+  },
+  {
+    "id": "cs27_deque_block_count",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "A block deque storing 1000 items in blocks of 64 needs ceil(1000/64)=16 blocks.",
+    "expr": "-floor(-1000/64)",
+    "exact": "16"
+  },
+  {
+    "id": "cs27_linked_list_reversal_rewrites",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "In-place reversal of a 25-node singly linked list saves and rewrites the next pointer for each of the 24 non-final links and updates the head once: 2*24+1=49 pointer operations.",
+    "expr": "2*24+1",
+    "exact": "49"
+  },
+  {
+    "id": "cs27_stack_net_size",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "A stack receiving 48 pushes and 19 pops (never underflowing) ends with 48-19=29 items.",
+    "expr": "48-19",
+    "exact": "29"
+  },
+  {
+    "id": "cs27_two_stack_queue_pushes",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "In a two-stack queue each of 30 enqueued items is pushed once onto the inbox and once onto the outbox during the single transfer, totaling 60 pushes.",
+    "expr": "2*30",
+    "exact": "60"
+  },
+  {
+    "id": "cs27_binary_search_worst_probes_500",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "Binary search on 500 sorted keys probes at most floor(log2(500))+1=8+1=9 positions.",
+    "expr": "floor(log(500)/log(2))+1",
+    "exact": "9"
+  },
+  {
+    "id": "cs27_interpolation_search_probe",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "Interpolating value 130 in a uniform array of 41 keys spanning 10 to 210 gives index (130-10)*40/(210-10)=24.",
+    "expr": "(130-10)*40/(210-10)",
+    "exact": "24"
+  },
+  {
+    "id": "cs27_exponential_search_bounds",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "Exponential search for a target near index 100 probes bounds 1,2,4,8,16,32,64,128, which is floor(log2(100))+2=8 probes.",
+    "expr": "floor(log(100)/log(2))+2",
+    "exact": "8"
+  },
+  {
+    "id": "cs27_ternary_search_rounds_729",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "Ternary search shrinks a unimodal interval by a factor of 3 each round, so 729=3^6 candidates need 6 rounds to reach one.",
+    "expr": "simplify(log(729)/log(3))",
+    "exact": "6"
+  },
+  {
+    "id": "cs27_jump_search_worst_steps",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "Jump search on 10000 keys with block size sqrt(10000)=100 makes at most 100 jumps and then scans at most 99 further keys, totaling 199 steps.",
+    "expr": "100+99",
+    "exact": "199"
+  },
+  {
+    "id": "cs27_quickselect_partition_comparisons",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "One quickselect partition pass over 60 elements compares each of the 59 non-pivot elements with the pivot once.",
+    "expr": "60-1",
+    "exact": "59"
+  },
+  {
+    "id": "cs27_median_two_sorted_search_steps",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "Finding the median of two sorted arrays by binary searching the smaller array of 32 elements takes floor(log2(33))+1=6 partition probes.",
+    "expr": "floor(log(33)/log(2))+1",
+    "exact": "6"
+  },
+  {
+    "id": "cs27_csr_storage_entries",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "CSR storage of a 50-row sparse matrix with 180 nonzeros stores 180 values, 180 column indices, and 51 row pointers, totaling 411 entries.",
+    "expr": "180+180+51",
+    "exact": "411"
+  },
+  {
+    "id": "cs27_bitset_word_count",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "A bitset of 10000 bits in 64-bit words needs ceil(10000/64)=157 words.",
+    "expr": "-floor(-10000/64)",
+    "exact": "157"
+  },
+  {
+    "id": "cs27_rope_total_nodes",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "A rope over 4096 characters with 256-character leaves has 16 leaves; a full binary tree with 16 leaves has 2*16-1=31 nodes.",
+    "expr": "2*(4096/256)-1",
+    "exact": "31"
+  },
+  {
+    "id": "cs27_bst_balanced_search_comparisons",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 3, binary search trees",
+    "reason": "A perfect BST of 127 keys has height 6, so a worst-case search compares against 7 keys on the root-to-leaf path.",
+    "expr": "floor(log(127)/log(2))+1",
+    "exact": "7"
+  },
+  {
+    "id": "cs27_avl_min_nodes_height_seven",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 4, balanced binary search trees",
+    "reason": "The sparsest AVL tree satisfies N(h)=N(h-1)+N(h-2)+1 with N(0)=1,N(1)=2, giving N(7)=54 nodes at height 7.",
+    "expr": "33+20+1",
+    "exact": "54"
+  },
+  {
+    "id": "cs27_red_black_height_bound_255",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 4, balanced binary search trees",
+    "reason": "A red-black tree with 255 internal nodes has height at most 2*log2(255+1)=16.",
+    "expr": "simplify(2*log(256)/log(2))",
+    "exact": "16"
+  },
+  {
+    "id": "cs27_btree_min_keys_height_two",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 4, balanced binary search trees",
+    "reason": "A B-tree with minimum degree t=3 and height 2 has at least 1 root key, 2 children with 2 keys each, and 6 leaves with 2 keys each: 1+4+12=17 keys.",
+    "expr": "1+2*2+6*2",
+    "exact": "17"
+  },
+  {
+    "id": "cs27_btree_height_bound_t10",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 4, balanced binary search trees",
+    "reason": "For minimum degree t=10 and n=1000 keys, height is at most floor(log_10((1000+1)/2))=floor(2.699)=2.",
+    "expr": "floor(log(1001/2)/log(10))",
+    "exact": "2"
+  },
+  {
+    "id": "cs27_heap_extract_sift_comparisons_63",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sorting",
+    "reason": "Extract-max on a 63-element heap sifts down at most 5 levels, comparing the two children at each level, for at most 10 comparisons.",
+    "expr": "2*floor(log(63)/log(2))",
+    "exact": "10"
+  },
+  {
+    "id": "cs27_fibonacci_heap_degree_bound_144",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sorting",
+    "reason": "Fibonacci-heap degree is at most floor(log_phi(n)); for n=144 this is floor(10.327)=10.",
+    "expr": "floor(log(144)/log((1+sqrt(5))/2))",
+    "exact": "10"
+  },
+  {
+    "id": "cs27_segment_tree_query_nodes_1024",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "A segment-tree range query over 1024 leaves has height log2(1024)=10, hence 11 levels, and visits at most 2 nodes per level, for at most 22 nodes.",
+    "expr": "2*(simplify(log(1024)/log(2))+1)",
+    "exact": "22"
+  },
+  {
+    "id": "cs27_bloom_filter_optimal_bits",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 5, hashing",
+    "reason": "For 1000 items and false-positive rate 1/100, the optimal Bloom filter size is ceil(1000*ln(100)/(ln 2)^2)=ceil(9585.058)=9586 bits.",
+    "expr": "-floor(-1000*log(100)/(log(2)*log(2)))",
+    "exact": "9586"
+  },
+  {
+    "id": "cs27_bloom_filter_optimal_hashes",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 5, hashing",
+    "reason": "With 10 bits per item the optimal hash count is round(10*ln 2)=round(6.931)=7.",
+    "expr": "floor(10*log(2)+1/2)",
+    "exact": "7"
+  },
+  {
+    "id": "cs27_bloom_filter_false_positive_rate",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 5, hashing",
+    "reason": "With k=7 hashes and 10 bits per item the false-positive probability is (1-exp(-7/10))^7, rounded to 15 decimals.",
+    "expr": "numeric((1-exp(-7/10))^7, digits: 16)",
+    "approx": 0.008193722065862,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs27_cuckoo_table_load",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 7, open addressing",
+    "reason": "Two cuckoo tables of 50 slots each holding 80 keys in total have load factor 80/100=4/5.",
+    "expr": "80/100",
+    "exact": "4/5"
+  },
+  {
+    "id": "cs27_double_hash_probe_slot",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 7, open addressing",
+    "reason": "Double hashing with h1=17, h2=6, table size 23 places the fourth probe (i=3) at (17+3*6) mod 23 = 35-23=12.",
+    "expr": "17+3*6-23*floor((17+3*6)/23)",
+    "exact": "12"
+  },
+  {
+    "id": "cs27_quadratic_probing_distinct_slots",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 7, open addressing",
+    "reason": "Quadratic probing in a prime-sized table of 101 slots visits at least (101+1)/2=51 distinct slots before repeating.",
+    "expr": "(101+1)/2",
+    "exact": "51"
+  },
+  {
+    "id": "cs27_max_chain_expected_scale_1024",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 5, hashing",
+    "reason": "Throwing 1024 balls into 1024 bins, the expected maximum load scales as ln(1024)/ln(ln(1024)), rounded to 15 decimals.",
+    "expr": "numeric(log(1024)/log(log(1024)), digits: 16)",
+    "approx": 3.580172218974003,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs27_universal_hash_family_size_101",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 5, hashing",
+    "reason": "The universal family h(k)=((a*k+b) mod p) mod m with p=101 has 100 choices for a in 1..100 and 101 choices for b, totaling 10100 functions.",
+    "expr": "100*101",
+    "exact": "10100"
+  },
+  {
+    "id": "cs27_multiplication_hash_slot",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 5, hashing",
+    "reason": "Multiplication hashing of key 12345 into 1024 slots with A=(sqrt(5)-1)/2 gives floor(1024*frac(12345*A))=floor(1024*0.629591)=644.",
+    "expr": "floor(1024*(12345*((sqrt(5)-1)/2)-floor(12345*((sqrt(5)-1)/2))))",
+    "exact": "644"
+  },
+  {
+    "id": "cs27_kruskal_successful_unions_50",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/lecture-notes/",
+    "reference": "MIT 6.046J Lecture 16, disjoint-set data structures",
+    "reason": "Kruskal's algorithm on 50 vertices performs exactly 49 successful unions to build a spanning tree of a connected graph.",
+    "expr": "50-1",
+    "exact": "49"
+  },
+  {
+    "id": "cs27_dsu_merged_component_size",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/lecture-notes/",
+    "reference": "MIT 6.046J Lecture 16, disjoint-set data structures",
+    "reason": "Union of disjoint components of sizes 13 and 29 yields a component of 42 elements.",
+    "expr": "13+29",
+    "exact": "42"
+  },
+  {
+    "id": "cs27_skip_list_expected_tall_nodes",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "In a skip list with promotion probability 1/2 and 512 nodes, the expected number reaching level at least 3 is 512/2^3=64.",
+    "expr": "512/8",
+    "exact": "64"
+  },
+  {
+    "id": "cs27_count_min_sketch_width",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 5, hashing",
+    "reason": "A count-min sketch with error parameter 1/100 uses width ceil(e/(1/100))=ceil(271.828)=272 counters per row.",
+    "expr": "-floor(-100*exp(1))",
+    "exact": "272"
+  },
+  {
+    "id": "cs27_hyperloglog_standard_error",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 5, hashing",
+    "reason": "HyperLogLog with precision 14 has 16384 registers and standard error 1.04/sqrt(16384)=1.04/128=13/1600.",
+    "expr": "simplify((104/100)/sqrt(16384))",
+    "exact": "13/1600"
+  },
+  {
+    "id": "cs27_complement_graph_edges",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, graphs and search",
+    "reason": "The complement of a 20-vertex graph with 50 edges has C(20,2)-50=190-50=140 edges.",
+    "expr": "20*19/2-50",
+    "exact": "140"
+  },
+  {
+    "id": "cs27_symmetric_adjacency_triangle_storage",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, graphs and search",
+    "reason": "Storing only the upper triangle (including diagonal) of a symmetric 30x30 adjacency matrix needs 30*31/2=465 entries.",
+    "expr": "30*31/2",
+    "exact": "465"
+  },
+  {
+    "id": "cs27_complete_bipartite_edges_7_9",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, graphs and search",
+    "reason": "The complete bipartite graph K(7,9) has 7*9=63 edges.",
+    "expr": "7*9",
+    "exact": "63"
+  },
+  {
+    "id": "cs27_cycle_rank_components",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, graphs and search",
+    "reason": "A graph with 40 edges, 25 vertices, and 3 components has cycle rank 40-25+3=18 independent cycles.",
+    "expr": "40-25+3",
+    "exact": "18"
+  },
+  {
+    "id": "cs27_spanning_forest_edges",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, graphs and search",
+    "reason": "A spanning forest of a 25-vertex graph with 3 components has 25-3=22 edges.",
+    "expr": "25-3",
+    "exact": "22"
+  },
+  {
+    "id": "cs27_handshaking_degree_sum_57",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, graphs and search",
+    "reason": "By the handshaking lemma a graph with 57 edges has degree sum 2*57=114.",
+    "expr": "2*57",
+    "exact": "114"
+  },
+  {
+    "id": "cs27_dijkstra_heap_operations",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, graphs and search",
+    "reason": "Dijkstra with a binary heap on 30 vertices and 90 edges performs 30 extract-min operations and at most 90 decrease-key operations, totaling at most 120 heap operations.",
+    "expr": "30+90",
+    "exact": "120"
+  },
+  {
+    "id": "cs27_astar_heuristic_slack",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, graphs and search",
+    "reason": "An A* heuristic value of 17 against a true remaining cost of 25 leaves admissibility slack 25-17=8.",
+    "expr": "25-17",
+    "exact": "8"
+  },
+  {
+    "id": "cs27_min_cut_capacity_sum",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, graphs and search",
+    "reason": "A cut crossed by edges of capacities 12, 7, and 9 has total capacity 28, bounding any feasible flow.",
+    "expr": "12+7+9",
+    "exact": "28"
+  },
+  {
+    "id": "cs27_floyd_warshall_relaxations_40",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, graphs and search",
+    "reason": "Floyd-Warshall on 40 vertices performs 40^3=64000 inner relaxations.",
+    "expr": "40*40*40",
+    "exact": "64000"
+  },
+  {
+    "id": "cs27_johnson_reduced_cost",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, graphs and search",
+    "reason": "Johnson reweighting with edge weight 5 and potentials h(u)=3, h(v)=6 gives reduced cost 5+3-6=2, which is nonnegative.",
+    "expr": "5+3-6",
+    "exact": "2"
+  },
+  {
+    "id": "cs27_kruskal_rejected_edges",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, graphs and search",
+    "reason": "Kruskal scanning 80 edges on 30 connected vertices accepts 29 and rejects the remaining 51 edges that close cycles.",
+    "expr": "80-29",
+    "exact": "51"
+  },
+  {
+    "id": "cs27_topological_interleavings_chains",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, graphs and search",
+    "reason": "Merging two independent chains of lengths 3 and 4 into a topological order can be done in C(7,3)=35 ways.",
+    "expr": "7*6*5/(3*2*1)",
+    "exact": "35"
+  },
+  {
+    "id": "cs27_grid_graph_edges_10x10",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, graphs and search",
+    "reason": "A 10x10 grid graph has 10*9 horizontal and 10*9 vertical edges, totaling 180.",
+    "expr": "2*10*9",
+    "exact": "180"
+  },
+  {
+    "id": "cs27_kmp_comparison_bound_80",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 6, table doubling and Karp-Rabin",
+    "reason": "KMP scanning a text of length 80 makes at most 2*80=160 character comparisons because the text pointer never moves backward.",
+    "expr": "2*80",
+    "exact": "160"
+  },
+  {
+    "id": "cs27_rabin_karp_rolling_update",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006 Lecture 6, table doubling and Karp-Rabin",
+    "reason": "A base-10 rolling hash modulo 97 for window 314 sliding to include digit 1 becomes ((314-300)*10+1) mod 97 = 141-97=44.",
+    "expr": "141-97*floor(141/97)",
+    "exact": "44"
+  },
+  {
+    "id": "cs27_suffix_array_doubling_rounds",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "Prefix-doubling suffix array construction on 1000 characters needs ceil(log2(1000))=10 doubling rounds.",
+    "expr": "-floor(-log(1000)/log(2))",
+    "exact": "10"
+  },
+  {
+    "id": "cs27_suffix_tree_node_bound_60",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "A suffix tree for a length-60 string has at most 2*60=120 nodes including the root in the standard bound.",
+    "expr": "2*60",
+    "exact": "120"
+  },
+  {
+    "id": "cs27_lcs_bitset_words_200",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "Bit-parallel LCS over a 200-character string uses ceil(200/64)=4 machine words per row update.",
+    "expr": "-floor(-200/64)",
+    "exact": "4"
+  },
+  {
+    "id": "cs27_shell_sort_gap_passes_100",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sorting",
+    "reason": "Positive halving gaps are 50, 25, 12, 6, 3 and 1. The seventh gap is zero.",
+    "expr": "sum(k in 1..7, if floor(100/2^k)>0 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "cs27_introsort_depth_limit_1000",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sorting",
+    "reason": "Introsort switches to heapsort after recursion depth 2*floor(log2(1000))=18.",
+    "expr": "2*floor(log(1000)/log(2))",
+    "exact": "18"
+  },
+  {
+    "id": "cs27_bucket_sort_expected_bucket_size",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sorting",
+    "reason": "Bucket sort distributing 1000 uniform keys into 100 buckets places an expected 1000/100=10 keys per bucket.",
+    "expr": "1000/100",
+    "exact": "10"
+  },
+  {
+    "id": "cs27_radix_sort_hex_passes_32bit",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sorting",
+    "reason": "LSD radix sort of 32-bit keys in base 16 needs 32/4=8 digit passes.",
+    "expr": "32/4",
+    "exact": "8"
+  },
+  {
+    "id": "cs27_lz77_token_bits",
+    "source": "https://courses.csail.mit.edu/6.006/fall11/notes.shtml",
+    "reference": "MIT 6.006, sequence and set interfaces",
+    "reason": "An LZ77 token with a 4096-byte window needs 12 offset bits, plus 4 length bits and 8 literal bits, totaling 24 bits.",
+    "expr": "12+4+8",
+    "exact": "24"
+  }
+]

@@ -1,0 +1,497 @@
+[
+  {
+    "id": "calc13_limit_sqrt_shift_quotient",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, limit laws",
+    "reason": "Rationalizing gives 1/(sqrt(x+9)+3), which tends to 1/6.",
+    "setup": "symbol x: Real",
+    "expr": "limit((sqrt(x+9)-3)/x, x, 0)",
+    "exact": "1/6"
+  },
+  {
+    "id": "calc13_limit_sine_scaled_argument",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, limit laws",
+    "reason": "Write as 5 sin(5x)/(5x) and use sin u/u -> 1.",
+    "setup": "symbol x: Real",
+    "expr": "limit(sin(5*x)/x, x, 0)",
+    "exact": "5"
+  },
+  {
+    "id": "calc13_limit_log_scaled_linear",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, limit laws",
+    "reason": "This is 4 log(1+4x)/(4x), and log(1+u)/u -> 1.",
+    "setup": "symbol x: Real",
+    "expr": "limit(log(1+4*x)/x, x, 0)",
+    "exact": "4"
+  },
+  {
+    "id": "calc13_limit_rational_common_factor",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, limit laws",
+    "reason": "Cancel x-2 to get (x+2)/(x+3), equal to 4/5 at x=2.",
+    "setup": "symbol x: Real",
+    "expr": "limit((x^2-4)/(x^2+x-6), x, 2)",
+    "exact": "4/5"
+  },
+  {
+    "id": "calc13_limit_exponential_second_order_scaled",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, limit laws",
+    "reason": "The exponential series leaves (3x)^2/2 as the leading numerator term.",
+    "setup": "symbol x: Real",
+    "expr": "limit((exp(3*x)-1-3*x)/x^2, x, 0)",
+    "exact": "9/2"
+  },
+  {
+    "id": "calc13_limit_cosine_fourth_order",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, limit laws",
+    "reason": "The cosine series leaves x^4/24 after the displayed terms cancel.",
+    "setup": "symbol x: Real",
+    "expr": "limit((cos(x)-1+x^2/2)/x^4, x, 0)",
+    "exact": "1/24"
+  },
+  {
+    "id": "calc13_limit_fifth_power_difference",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, limit laws",
+    "reason": "This difference quotient is the derivative of x^5 at 1, namely 5.",
+    "setup": "symbol x: Real",
+    "expr": "limit((x^5-1)/(x-1), x, 1)",
+    "exact": "5"
+  },
+  {
+    "id": "calc13_limit_arcsine_over_angle",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, limit laws",
+    "reason": "Substituting u=asin x gives u/sin u -> 1.",
+    "setup": "symbol x: Real",
+    "expr": "limit(asin(x)/x, x, 0)",
+    "exact": "1"
+  },
+  {
+    "id": "calc13_limit_arctangent_scaled_angle",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/2-3-the-limit-laws",
+    "reference": "OpenStax Calculus Volume 1, Section 2.3, limit laws",
+    "reason": "This is twice atan(2x)/(2x), and atan u/u -> 1.",
+    "setup": "symbol x: Real",
+    "expr": "limit(atan(2*x)/x, x, 0)",
+    "exact": "2"
+  },
+  {
+    "id": "calc13_deriv_quartic_quadratic_at_two",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, differentiation rules",
+    "reason": "The derivative 4x^3-6x equals 32-12=20 at x=2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^4-3*x^2, x), x=2)",
+    "exact": "20"
+  },
+  {
+    "id": "calc13_deriv_sqrt_at_sixteen",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, differentiation rules",
+    "reason": "The derivative 1/(2 sqrt x) equals 1/8 at x=16.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sqrt(x), x), x=16)",
+    "exact": "1/8"
+  },
+  {
+    "id": "calc13_deriv_reciprocal_shift_at_two",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, differentiation rules",
+    "reason": "The derivative -1/(x+1)^2 equals -1/9 at x=2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/(x+1), x), x=2)",
+    "exact": "-1/9"
+  },
+  {
+    "id": "calc13_deriv_log_quadratic_at_one",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, differentiation rules",
+    "reason": "The chain rule gives 2x/(x^2+1), equal to 1 at x=1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(log(x^2+1), x), x=1)",
+    "exact": "1"
+  },
+  {
+    "id": "calc13_deriv_arctangent_at_one",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, differentiation rules",
+    "reason": "The derivative 1/(1+x^2) equals 1/2 at x=1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(atan(x), x), x=1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "calc13_deriv_arcsine_at_zero",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, differentiation rules",
+    "reason": "The derivative 1/sqrt(1-x^2) equals 1 at x=0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(asin(x), x), x=0)",
+    "exact": "1"
+  },
+  {
+    "id": "calc13_deriv_sine_cosine_product_at_zero",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, differentiation rules",
+    "reason": "The product derivative cos^2 x-sin^2 x equals 1 at x=0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sin(x)*cos(x), x), x=0)",
+    "exact": "1"
+  },
+  {
+    "id": "calc13_deriv_tangent_at_zero",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, differentiation rules",
+    "reason": "The derivative sec^2 x equals 1 at x=0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(tan(x), x), x=0)",
+    "exact": "1"
+  },
+  {
+    "id": "calc13_deriv_sinh_scaled_at_zero",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, differentiation rules",
+    "reason": "The derivative 2 cosh(2x) equals 2 at x=0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sinh(2*x), x), x=0)",
+    "exact": "2"
+  },
+  {
+    "id": "calc13_deriv_second_quintic_at_one",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, differentiation rules",
+    "reason": "The second derivative is 20x^3, equal to 20 at x=1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^5, x, 2), x=1)",
+    "exact": "20"
+  },
+  {
+    "id": "calc13_deriv_third_exponential_identity",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, differentiation rules",
+    "reason": "Each derivative multiplies exp(2x) by 2, so the third derivative is 8exp(2x).",
+    "setup": "symbol x: Real",
+    "expr": "simplify(diff(exp(2*x), x, 3)-8*exp(2*x))",
+    "exact": "0"
+  },
+  {
+    "id": "calc13_deriv_cubic_of_quadratic_at_one",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, differentiation rules",
+    "reason": "The chain rule gives 3(x^2+1)^2(2x)=3*4*2=24 at x=1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((x^2+1)^3, x), x=1)",
+    "exact": "24"
+  },
+  {
+    "id": "calc13_deriv_quotient_linear_at_one",
+    "source": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "reference": "OpenStax Calculus Volume 1, Section 3.3, differentiation rules",
+    "reason": "The quotient derivative is 2/(x+1)^2, equal to 1/2 at x=1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((x-1)/(x+1), x), x=1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "calc13_deriv_x_times_exp_at_one",
+    "source": "https://dlmf.nist.gov/4.2",
+    "reference": "NIST DLMF 4.2, elementary function definitions and expansions",
+    "reason": "The product derivative (x+1)exp(x) equals 2e at x=1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(subst(diff(x*exp(x), x), x=1), digits: 16)",
+    "approx": 5.43656365691809,
+    "atol": 1e-14
+  },
+  {
+    "id": "calc13_integral_square_to_three",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-1-areas-between-curves",
+    "reference": "OpenStax Calculus Volume 2, Chapter 2, applications of integration",
+    "reason": "An antiderivative x^3/3 evaluated from 0 to 3 gives 9.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^2, x, 0, 3)",
+    "exact": "9"
+  },
+  {
+    "id": "calc13_integral_polynomial_to_two",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-1-areas-between-curves",
+    "reference": "OpenStax Calculus Volume 2, Chapter 2, applications of integration",
+    "reason": "An antiderivative x^3-x^2 gives 8-4=4.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(3*x^2-2*x, x, 0, 2)",
+    "exact": "4"
+  },
+  {
+    "id": "calc13_integral_fourth_power_symmetric",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-1-areas-between-curves",
+    "reference": "OpenStax Calculus Volume 2, Chapter 2, applications of integration",
+    "reason": "Evenness gives twice the integral on [0,1], namely 2/5.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x^4, x, -1, 1)",
+    "exact": "2/5"
+  },
+  {
+    "id": "calc13_integral_sqrt_unit",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-1-areas-between-curves",
+    "reference": "OpenStax Calculus Volume 2, Chapter 2, applications of integration",
+    "reason": "An antiderivative (2/3)x^(3/2) gives 2/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sqrt(x), x, 0, 1)",
+    "exact": "2/3"
+  },
+  {
+    "id": "calc13_integral_reciprocal_sqrt_one_to_four",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-1-areas-between-curves",
+    "reference": "OpenStax Calculus Volume 2, Chapter 2, applications of integration",
+    "reason": "An antiderivative 2sqrt(x) gives 4-2=2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1/sqrt(x), x, 1, 4)",
+    "exact": "2"
+  },
+  {
+    "id": "calc13_integral_rational_log_unit_identity",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-1-areas-between-curves",
+    "reference": "OpenStax Calculus Volume 2, Chapter 2, applications of integration",
+    "reason": "Substituting u=1+x^2 gives (1/2)log(2).",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(x/(1+x^2), x, 0, 1)-log(2)/2)",
+    "exact": "0"
+  },
+  {
+    "id": "calc13_integral_cubic_denominator_identity",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/2-1-areas-between-curves",
+    "reference": "OpenStax Calculus Volume 2, Chapter 2, applications of integration",
+    "reason": "Substituting u=1+x^3 gives (1/3)log(2).",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(x^2/(1+x^3), x, 0, 1)-log(2)/3)",
+    "exact": "0"
+  },
+  {
+    "id": "calc13_series_sum_squares_six",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.3, Taylor and Maclaurin series",
+    "reason": "The square-sum formula 6*7*13/6 equals 91.",
+    "expr": "sum(i in 1..6, i^2)",
+    "exact": "91"
+  },
+  {
+    "id": "calc13_series_sum_cubes_five",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.3, Taylor and Maclaurin series",
+    "reason": "The cube sum is (5*6/2)^2=225.",
+    "expr": "sum(i in 1..5, i^3)",
+    "exact": "225"
+  },
+  {
+    "id": "calc13_series_geometric_third_seven_terms",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.3, Taylor and Maclaurin series",
+    "reason": "The finite geometric formula gives (1-(1/3)^7)/(1-1/3)=1093/729.",
+    "expr": "sum(i in 0..6, (1/3)^i)",
+    "exact": "1093/729"
+  },
+  {
+    "id": "calc13_series_exp_taylor_degree_three_at_two",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.3, Taylor and Maclaurin series",
+    "reason": "The degree-three exponential Taylor polynomial at 2 is 1+2+2+4/3=19/3.",
+    "expr": "1+2+2^2/2+2^3/6",
+    "exact": "19/3"
+  },
+  {
+    "id": "calc13_series_sine_taylor_degree_five_at_one",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.3, Taylor and Maclaurin series",
+    "reason": "The sine Taylor terms at 1 through degree five sum to 101/120.",
+    "expr": "1-1/6+1/120",
+    "exact": "101/120"
+  },
+  {
+    "id": "calc13_series_cosine_taylor_degree_four_at_two",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.3, Taylor and Maclaurin series",
+    "reason": "The cosine Taylor terms at 2 through degree four give 1-2+2/3=-1/3.",
+    "expr": "1-2^2/2+2^4/24",
+    "exact": "-1/3"
+  },
+  {
+    "id": "calc13_series_ratio_term_at_ten",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.3, Taylor and Maclaurin series",
+    "reason": "The successive-term ratio simplifies to 121/(2*100)=121/200.",
+    "expr": "((10+1)^2/2^(10+1))/(10^2/2^10)",
+    "exact": "121/200"
+  },
+  {
+    "id": "calc13_series_inverse_square_four_terms",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.3, Taylor and Maclaurin series",
+    "reason": "Over denominator 144 the numerators are 144+36+16+9=205.",
+    "expr": "sum(i in 1..4, 1/i^2)",
+    "exact": "205/144"
+  },
+  {
+    "id": "calc13_series_geometric_half_eight_terms",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.3, Taylor and Maclaurin series",
+    "reason": "The finite geometric sum is 1-(1/2)^8=255/256.",
+    "expr": "sum(i in 1..8, 1/2^i)",
+    "exact": "255/256"
+  },
+  {
+    "id": "calc13_series_arctangent_taylor_four_terms_one",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.3, Taylor and Maclaurin series",
+    "reason": "The four arctangent Taylor terms at 1 sum to 76/105.",
+    "expr": "1-1/3+1/5-1/7",
+    "exact": "76/105"
+  },
+  {
+    "id": "calc13_series_weighted_geometric_five_terms",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+    "reference": "OpenStax Calculus Volume 2, Section 6.3, Taylor and Maclaurin series",
+    "reason": "The five terms 1/2+2/4+3/8+4/16+5/32 sum to 57/32.",
+    "expr": "sum(i in 1..5, i/2^i)",
+    "exact": "57/32"
+  },
+  {
+    "id": "calc13_multi_grad_x_component_cubic_square",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "The x-partial 3x^2y^2 equals 3*4*9=108.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "subst(grad(x^3*y^2, [x, y])[1], x=2, y=3)",
+    "exact": "108"
+  },
+  {
+    "id": "calc13_multi_grad_y_component_cubic_square",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "The y-partial 2x^3y equals 2*8*3=48.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "subst(grad(x^3*y^2, [x, y])[2], x=2, y=3)",
+    "exact": "48"
+  },
+  {
+    "id": "calc13_multi_directional_derivative_unit_vector",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "The gradient at (1,1) is (2,4); dotting with (3/5,4/5) gives 22/5.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "subst(dot(grad(x^2+2*y^2, [x, y]), [3/5, 4/5]), x=1, y=1)",
+    "exact": "22/5"
+  },
+  {
+    "id": "calc13_multi_hessian_xx_quartic_sum",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "The xx second partial is 12x^2, equal to 48 at x=2.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "subst(hessian(x^4+y^4, [x, y])[1, 1], x=2, y=3)",
+    "exact": "48"
+  },
+  {
+    "id": "calc13_multi_hessian_mixed_power_product",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "The mixed partial is 6xy^2, equal to 24 at (1,2).",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "subst(hessian(x^2*y^3, [x, y])[1, 2], x=1, y=2)",
+    "exact": "24"
+  },
+  {
+    "id": "calc13_multi_jacobian_entry_power_product",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "The y-partial of x^2y is x^2, equal to 9 at x=3.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "subst(jacobian([x^2*y, x-y], [x, y])[1, 2], x=3, y=2)",
+    "exact": "9"
+  },
+  {
+    "id": "calc13_multi_jacobian_determinant_bilinear",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "The Jacobian [[y,x],[1,-1]] has determinant -y-x=-5 at (2,3).",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "subst(jacobian([x*y, x-y], [x, y])[1, 1]*jacobian([x*y, x-y], [x, y])[2, 2]-jacobian([x*y, x-y], [x, y])[1, 2]*jacobian([x*y, x-y], [x, y])[2, 1], x=2, y=3)",
+    "exact": "-5"
+  },
+  {
+    "id": "calc13_multi_double_integral_product_rectangle",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, iterated integrals",
+    "reason": "Separability gives (integral_0^2 x dx)(integral_0^3 y dy)=2*(9/2)=9.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "integrate(integrate(x*y, y, 0, 3), x, 0, 2)",
+    "exact": "9"
+  },
+  {
+    "id": "calc13_multi_triple_integral_product_cube",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, iterated integrals",
+    "reason": "Each unit integral of a coordinate is 1/2, so the product is 1/8.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "integrate(integrate(integrate(x*y*z, z, 0, 1), y, 0, 1), x, 0, 1)",
+    "exact": "1/8"
+  },
+  {
+    "id": "calc13_multi_partial_log_radius_squared",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "The x-partial 2x/(x^2+y^2) equals 1 at (1,1).",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "subst(diff(log(x^2+y^2), x), x=1, y=1)",
+    "exact": "1"
+  },
+  {
+    "id": "calc13_multi_mixed_partial_exp_product_origin",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "The mixed partial is (1+xy)exp(xy), equal to 1 at the origin.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "subst(diff(diff(exp(x*y), x), y), x=0, y=0)",
+    "exact": "1"
+  },
+  {
+    "id": "calc13_multi_gradient_norm_squared_circle",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "reference": "OpenStax Calculus Volume 3, Section 4.3, partial derivatives",
+    "reason": "The gradient at (3,4) is (6,8), whose squared norm is 36+64=100.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "subst(dot(grad(x^2+y^2, [x, y]), grad(x^2+y^2, [x, y])), x=3, y=4)",
+    "exact": "100"
+  },
+  {
+    "id": "calc13_multi_quadratic_value_at_vertex",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/",
+    "reference": "MIT OCW 18.02 Multivariable Calculus",
+    "reason": "Completing squares gives (x-1)^2+(y-2)^2-5, so the vertex value is -5.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "subst(x^2+y^2-2*x-4*y, x=1, y=2)",
+    "exact": "-5"
+  },
+  {
+    "id": "calc13_multi_double_integral_triangle_linear",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, iterated integrals",
+    "reason": "The inner integral is x^2/2; integrating x from 0 to 2 gives 4/3.",
+    "setup": "symbol x: Real, y: Real, z: Real",
+    "expr": "integrate(integrate(y, y, 0, x), x, 0, 2)",
+    "exact": "4/3"
+  },
+  {
+    "id": "calc13_multi_double_integral_exp_sum_square",
+    "source": "https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions",
+    "reference": "OpenStax Calculus Volume 3, Section 5.2, iterated integrals",
+    "reason": "Separability gives (integral_0^1 exp(t) dt)^2=(e-1)^2.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "numeric(integrate(integrate(exp(x+y), y, 0, 1), x, 0, 1), digits: 16)",
+    "approx": 2.952492442012559,
+    "atol": 1e-14
+  }
+]

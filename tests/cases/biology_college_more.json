@@ -1,0 +1,546 @@
+[
+  {
+    "id": "bio29_mol_sense_codons",
+    "source": "https://openstax.org/books/biology/pages/15-1-the-genetic-code",
+    "reference": "OpenStax Biology 15.1, The Genetic Code",
+    "reason": "Of 64 codons, three are stop codons, leaving 61 sense codons.",
+    "expr": "64-3",
+    "exact": "61"
+  },
+  {
+    "id": "bio29_mol_stop_codon_fraction",
+    "source": "https://openstax.org/books/biology/pages/15-1-the-genetic-code",
+    "reference": "OpenStax Biology 15.1, The Genetic Code",
+    "reason": "Three of the 64 codons terminate translation.",
+    "expr": "3/64",
+    "exact": "3/64"
+  },
+  {
+    "id": "bio29_mol_amino_acids_from_coding_sequence",
+    "source": "https://openstax.org/books/biology/pages/15-1-the-genetic-code",
+    "reference": "OpenStax Biology 15.1, The Genetic Code",
+    "reason": "A 900-nucleotide coding sequence has 300 codons; excluding the stop codon gives 299 amino acids.",
+    "expr": "900/3-1",
+    "exact": "299"
+  },
+  {
+    "id": "bio29_mol_coding_nucleotides_for_protein",
+    "source": "https://openstax.org/books/biology/pages/15-1-the-genetic-code",
+    "reference": "OpenStax Biology 15.1, The Genetic Code",
+    "reason": "A 250-amino-acid protein needs 250 codons plus one stop codon, each three nucleotides.",
+    "expr": "3*(250+1)",
+    "exact": "753"
+  },
+  {
+    "id": "bio29_mol_tetrapeptide_sequences",
+    "source": "https://openstax.org/books/biology/pages/15-1-the-genetic-code",
+    "reference": "OpenStax Biology 15.1, The Genetic Code",
+    "reason": "Each of four positions can contain any of 20 standard amino acids.",
+    "expr": "20^4",
+    "exact": "160000"
+  },
+  {
+    "id": "bio29_mol_gc_fraction",
+    "source": "https://openstax.org/books/biology/pages/15-1-the-genetic-code",
+    "reference": "OpenStax Biology 15.1, The Genetic Code",
+    "reason": "The GC fraction is 840 GC bases divided by 2400 total bases.",
+    "expr": "840/2400",
+    "exact": "7/20"
+  },
+  {
+    "id": "bio29_mol_adenine_fraction_from_gc",
+    "source": "https://openstax.org/books/biology/pages/15-1-the-genetic-code",
+    "reference": "OpenStax Biology 15.1, The Genetic Code",
+    "reason": "With GC fraction 42/100, Chargaff pairing leaves half the remaining fraction for adenine.",
+    "expr": "(1-42/100)/2",
+    "exact": "29/100"
+  },
+  {
+    "id": "bio29_mol_base_pair_hydrogen_bonds",
+    "source": "https://openstax.org/books/biology/pages/15-1-the-genetic-code",
+    "reference": "OpenStax Biology 15.1, The Genetic Code",
+    "reason": "A-T pairs have two hydrogen bonds and G-C pairs have three: 2*300+3*200.",
+    "expr": "2*300+3*200",
+    "exact": "1200"
+  },
+  {
+    "id": "bio29_mol_replication_time_seconds",
+    "source": "https://lmu.pressbooks.pub/conceptsinbiology/chapter/dna-replication/",
+    "reference": "OpenStax Biology, DNA Replication in Prokaryotes",
+    "reason": "Two forks each adding 1000 nucleotides per second copy 4,600,000 base pairs in 4,600,000/(2*1000) seconds.",
+    "expr": "4600000/(2*1000)",
+    "exact": "2300"
+  },
+  {
+    "id": "bio29_mol_okazaki_fragment_count",
+    "source": "https://lmu.pressbooks.pub/conceptsinbiology/chapter/dna-replication/",
+    "reference": "OpenStax Biology, DNA Replication in Prokaryotes",
+    "reason": "A 120,000-nucleotide lagging strand made in 1500-nucleotide fragments requires 80 fragments.",
+    "expr": "120000/1500",
+    "exact": "80"
+  },
+  {
+    "id": "bio29_mol_mitotic_descendants",
+    "source": "https://openstax.org/books/biology/pages/11-1-the-process-of-meiosis",
+    "reference": "OpenStax Biology 11.1, The Process of Meiosis",
+    "reason": "Three starting cells undergoing seven binary mitotic rounds produce 3*2^7 descendants.",
+    "expr": "3*2^7",
+    "exact": "384"
+  },
+  {
+    "id": "bio29_mol_spermatocyte_products",
+    "source": "https://openstax.org/books/biology/pages/11-1-the-process-of-meiosis",
+    "reference": "OpenStax Biology 11.1, The Process of Meiosis",
+    "reason": "Each spermatocyte completing meiosis yields four haploid products, so 18 yield 72.",
+    "expr": "18*4",
+    "exact": "72"
+  },
+  {
+    "id": "bio29_mol_independent_assortment_combinations",
+    "source": "https://openstax.org/books/biology/pages/11-1-the-process-of-meiosis",
+    "reference": "OpenStax Biology 11.1, The Process of Meiosis",
+    "reason": "Independent assortment of 23 chromosome pairs gives 2^23 gamete combinations before crossing over.",
+    "expr": "2^23",
+    "exact": "8388608"
+  },
+  {
+    "id": "bio29_mol_nondisjunction_zygote_chromosomes",
+    "source": "https://openstax.org/books/biology/pages/11-1-the-process-of-meiosis",
+    "reference": "OpenStax Biology 11.1, The Process of Meiosis",
+    "reason": "A 24-chromosome nondisjunction gamete fertilized by a normal 23-chromosome gamete gives 47 chromosomes.",
+    "expr": "24+23",
+    "exact": "47"
+  },
+  {
+    "id": "bio29_met_calvin_atp_for_glucose",
+    "source": "https://openstax.org/books/biology/pages/8-3-using-light-energy-to-make-organic-molecules",
+    "reference": "OpenStax Biology 8.3, Calvin cycle",
+    "reason": "The Calvin cycle uses 18 ATP per glucose equivalent; five equivalents require 90 ATP.",
+    "expr": "5*18",
+    "exact": "90"
+  },
+  {
+    "id": "bio29_met_calvin_nadph_for_glucose",
+    "source": "https://openstax.org/books/biology/pages/8-3-using-light-energy-to-make-organic-molecules",
+    "reference": "OpenStax Biology 8.3, Calvin cycle",
+    "reason": "The Calvin cycle uses 12 NADPH per glucose equivalent; seven equivalents require 84 NADPH.",
+    "expr": "7*12",
+    "exact": "84"
+  },
+  {
+    "id": "bio29_met_calvin_atp_nadph_ratio",
+    "source": "https://openstax.org/books/biology/pages/8-3-using-light-energy-to-make-organic-molecules",
+    "reference": "OpenStax Biology 8.3, Calvin cycle",
+    "reason": "Per glucose equivalent, 18 ATP and 12 NADPH give an ATP/NADPH ratio of 3/2.",
+    "expr": "18/12",
+    "exact": "3/2"
+  },
+  {
+    "id": "bio29_met_co2_for_net_g3p",
+    "source": "https://openstax.org/books/biology/pages/8-3-using-light-energy-to-make-organic-molecules",
+    "reference": "OpenStax Biology 8.3, Calvin cycle",
+    "reason": "Three Calvin-cycle turns fix three CO2 for one net G3P, so nine net G3P require 27 CO2.",
+    "expr": "9*3",
+    "exact": "27"
+  },
+  {
+    "id": "bio29_met_rubp_regenerated",
+    "source": "https://openstax.org/books/biology/pages/8-3-using-light-energy-to-make-organic-molecules",
+    "reference": "OpenStax Biology 8.3, Calvin cycle",
+    "reason": "Five of six G3P from three turns regenerate three RuBP; scaling to 12 turns regenerates 12 RuBP.",
+    "expr": "12*3/3",
+    "exact": "12"
+  },
+  {
+    "id": "bio29_met_glycolysis_net_atp",
+    "source": "https://mhcc.pressbooks.pub/microbiology/chapter/8-3-cellular-respiration/",
+    "reference": "OpenStax Microbiology 8.3, Cellular Respiration",
+    "reason": "Glycolysis makes four ATP by substrate-level phosphorylation and invests two, for a net of two per glucose; nine glucose give 18.",
+    "expr": "9*(4-2)",
+    "exact": "18"
+  },
+  {
+    "id": "bio29_met_pyruvate_from_glucose",
+    "source": "https://mhcc.pressbooks.pub/microbiology/chapter/8-3-cellular-respiration/",
+    "reference": "OpenStax Microbiology 8.3, Cellular Respiration",
+    "reason": "Each glucose yields two pyruvate, so 13 glucose yield 26 pyruvate.",
+    "expr": "13*2",
+    "exact": "26"
+  },
+  {
+    "id": "bio29_met_citric_cycle_co2",
+    "source": "https://mhcc.pressbooks.pub/microbiology/chapter/8-3-cellular-respiration/",
+    "reference": "OpenStax Microbiology 8.3, Cellular Respiration",
+    "reason": "Two acetyl-CoA per glucose each release two CO2 in the citric acid cycle, totaling four CO2 per glucose; eight glucose release 32.",
+    "expr": "8*2*2",
+    "exact": "32"
+  },
+  {
+    "id": "bio29_met_nadh_oxidative_atp",
+    "source": "https://mhcc.pressbooks.pub/microbiology/chapter/8-3-cellular-respiration/",
+    "reference": "OpenStax Microbiology 8.3, Cellular Respiration",
+    "reason": "Using a P/O ratio of 5/2, eight mitochondrial NADH yield 20 ATP.",
+    "expr": "8*(5/2)",
+    "exact": "20"
+  },
+  {
+    "id": "bio29_met_fadh2_oxidative_atp",
+    "source": "https://mhcc.pressbooks.pub/microbiology/chapter/8-3-cellular-respiration/",
+    "reference": "OpenStax Microbiology 8.3, Cellular Respiration",
+    "reason": "Using a P/O ratio of 3/2, six FADH2 yield nine ATP.",
+    "expr": "6*(3/2)",
+    "exact": "9"
+  },
+  {
+    "id": "bio29_met_total_atp_from_carriers",
+    "source": "https://mhcc.pressbooks.pub/microbiology/chapter/8-3-cellular-respiration/",
+    "reference": "OpenStax Microbiology 8.3, Cellular Respiration",
+    "reason": "Four substrate-level ATP plus 10 NADH at 5/2 and two FADH2 at 3/2 give 32 ATP.",
+    "expr": "4+10*(5/2)+2*(3/2)",
+    "exact": "32"
+  },
+  {
+    "id": "bio29_met_fermentation_ethanol_co2",
+    "source": "https://mhcc.pressbooks.pub/microbiology/chapter/8-3-cellular-respiration/",
+    "reference": "OpenStax Microbiology 8.3, Cellular Respiration",
+    "reason": "Alcoholic fermentation releases two CO2 per glucose; 11 glucose release 22 CO2.",
+    "expr": "11*2",
+    "exact": "22"
+  },
+  {
+    "id": "bio29_met_palmitate_respiratory_quotient",
+    "source": "https://mhcc.pressbooks.pub/microbiology/chapter/8-3-cellular-respiration/",
+    "reference": "OpenStax Microbiology 8.3, Cellular Respiration",
+    "reason": "Complete palmitate oxidation produces 16 CO2 while consuming 23 O2, so RQ is 16/23.",
+    "expr": "16/23",
+    "exact": "16/23"
+  },
+  {
+    "id": "bio29_phys_cardiac_output_liters",
+    "source": "https://openstax.org/books/anatomy-and-physiology/pages/19-4-cardiac-physiology",
+    "reference": "OpenStax Anatomy and Physiology 19.4, Cardiac Physiology",
+    "reason": "Cardiac output is heart rate times stroke volume: 72*75 mL/min, converted to liters per minute.",
+    "expr": "72*75/1000",
+    "exact": "27/5"
+  },
+  {
+    "id": "bio29_phys_stroke_volume",
+    "source": "https://openstax.org/books/anatomy-and-physiology/pages/19-4-cardiac-physiology",
+    "reference": "OpenStax Anatomy and Physiology 19.4, Cardiac Physiology",
+    "reason": "Stroke volume is end-diastolic minus end-systolic volume: 135-55 mL.",
+    "expr": "135-55",
+    "exact": "80"
+  },
+  {
+    "id": "bio29_phys_ejection_fraction",
+    "source": "https://openstax.org/books/anatomy-and-physiology/pages/19-4-cardiac-physiology",
+    "reference": "OpenStax Anatomy and Physiology 19.4, Cardiac Physiology",
+    "reason": "Ejection fraction is stroke volume divided by end-diastolic volume, 84/140.",
+    "expr": "84/140",
+    "exact": "3/5"
+  },
+  {
+    "id": "bio29_phys_mean_arterial_pressure",
+    "source": "https://openstax.org/books/anatomy-and-physiology/pages/19-4-cardiac-physiology",
+    "reference": "OpenStax Anatomy and Physiology 19.4, Cardiac Physiology",
+    "reason": "Mean arterial pressure is diastolic pressure plus one-third pulse pressure: 80+(120-80)/3.",
+    "expr": "80+(120-80)/3",
+    "exact": "280/3"
+  },
+  {
+    "id": "bio29_phys_pulse_pressure",
+    "source": "https://openstax.org/books/anatomy-and-physiology/pages/19-4-cardiac-physiology",
+    "reference": "OpenStax Anatomy and Physiology 19.4, Cardiac Physiology",
+    "reason": "Pulse pressure is systolic minus diastolic pressure: 128-82 mmHg.",
+    "expr": "128-82",
+    "exact": "46"
+  },
+  {
+    "id": "bio29_phys_systemic_vascular_resistance",
+    "source": "https://openstax.org/books/anatomy-and-physiology/pages/19-4-cardiac-physiology",
+    "reference": "OpenStax Anatomy and Physiology 19.4, Cardiac Physiology",
+    "reason": "Resistance is pressure gradient divided by flow, (96-6)/6 in mmHg min/L.",
+    "expr": "(96-6)/6",
+    "exact": "15"
+  },
+  {
+    "id": "bio29_phys_minute_ventilation",
+    "source": "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Anatomy_and_Physiology_1e_(OpenStax)/Unit_5:_Energy_Maintenance_and_Environmental_Exchange/22:_The_Respiratory_System/22.03:_The_Process_of_Breathing",
+    "reference": "OpenStax Anatomy and Physiology 22.3, The Process of Breathing",
+    "reason": "Minute ventilation is tidal volume times rate: 550 mL times 14 breaths/min, in L/min.",
+    "expr": "550*14/1000",
+    "exact": "77/10"
+  },
+  {
+    "id": "bio29_phys_alveolar_ventilation",
+    "source": "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Anatomy_and_Physiology_1e_(OpenStax)/Unit_5:_Energy_Maintenance_and_Environmental_Exchange/22:_The_Respiratory_System/22.03:_The_Process_of_Breathing",
+    "reference": "OpenStax Anatomy and Physiology 22.3, The Process of Breathing",
+    "reason": "Alveolar ventilation subtracts 150 mL dead space before multiplying by 12 breaths/min, in L/min.",
+    "expr": "(500-150)*12/1000",
+    "exact": "21/5"
+  },
+  {
+    "id": "bio29_phys_vital_capacity",
+    "source": "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Anatomy_and_Physiology_1e_(OpenStax)/Unit_5:_Energy_Maintenance_and_Environmental_Exchange/22:_The_Respiratory_System/22.03:_The_Process_of_Breathing",
+    "reference": "OpenStax Anatomy and Physiology 22.3, The Process of Breathing",
+    "reason": "Vital capacity is tidal plus inspiratory reserve plus expiratory reserve volume.",
+    "expr": "500+3000+1200",
+    "exact": "4700"
+  },
+  {
+    "id": "bio29_phys_total_lung_capacity",
+    "source": "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Anatomy_and_Physiology_1e_(OpenStax)/Unit_5:_Energy_Maintenance_and_Environmental_Exchange/22:_The_Respiratory_System/22.03:_The_Process_of_Breathing",
+    "reference": "OpenStax Anatomy and Physiology 22.3, The Process of Breathing",
+    "reason": "Total lung capacity adds residual volume to vital capacity: 4700+1200 mL.",
+    "expr": "4700+1200",
+    "exact": "5900"
+  },
+  {
+    "id": "bio29_phys_fev1_fvc_ratio",
+    "source": "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Anatomy_and_Physiology_1e_(OpenStax)/Unit_5:_Energy_Maintenance_and_Environmental_Exchange/22:_The_Respiratory_System/22.03:_The_Process_of_Breathing",
+    "reference": "OpenStax Anatomy and Physiology 22.3, The Process of Breathing",
+    "reason": "The FEV1/FVC ratio is 3600/4500.",
+    "expr": "3600/4500",
+    "exact": "4/5"
+  },
+  {
+    "id": "bio29_phys_oxygen_partial_pressure",
+    "source": "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Anatomy_and_Physiology_1e_(OpenStax)/Unit_5:_Energy_Maintenance_and_Environmental_Exchange/22:_The_Respiratory_System/22.03:_The_Process_of_Breathing",
+    "reference": "OpenStax Anatomy and Physiology 22.3, The Process of Breathing",
+    "reason": "At 760 mmHg with oxygen fraction 21/100, Dalton law gives 760*21/100 mmHg.",
+    "expr": "760*21/100",
+    "exact": "798/5"
+  },
+  {
+    "id": "bio29_phys_gfr_liters_per_day",
+    "source": "https://openstax.org/books/biology/pages/41-chapter-summary",
+    "reference": "OpenStax Biology 41.2, The Kidneys and Osmoregulatory Organs",
+    "reason": "A GFR of 125 mL/min over 1440 min/day is 180 L/day.",
+    "expr": "125*1440/1000",
+    "exact": "180"
+  },
+  {
+    "id": "bio29_phys_renal_clearance",
+    "source": "https://openstax.org/books/biology/pages/41-chapter-summary",
+    "reference": "OpenStax Biology 41.2, The Kidneys and Osmoregulatory Organs",
+    "reason": "Clearance is urine concentration times urine flow divided by plasma concentration: 60*2/1 mL/min.",
+    "expr": "60*2/1",
+    "exact": "120"
+  },
+  {
+    "id": "bio29_phys_filtration_fraction",
+    "source": "https://openstax.org/books/biology/pages/41-chapter-summary",
+    "reference": "OpenStax Biology 41.2, The Kidneys and Osmoregulatory Organs",
+    "reason": "Filtration fraction is GFR divided by renal plasma flow, 120/600.",
+    "expr": "120/600",
+    "exact": "1/5"
+  },
+  {
+    "id": "bio29_eco_population_density",
+    "source": "https://openstax.org/books/biology/pages/45-4-population-dynamics-and-regulation",
+    "reference": "OpenStax Biology 45.4, Population Dynamics and Regulation",
+    "reason": "Density is 840 individuals divided by 12 hectares.",
+    "expr": "840/12",
+    "exact": "70"
+  },
+  {
+    "id": "bio29_eco_per_capita_birth_rate",
+    "source": "https://openstax.org/books/biology/pages/45-4-population-dynamics-and-regulation",
+    "reference": "OpenStax Biology 45.4, Population Dynamics and Regulation",
+    "reason": "A birth rate of 96 births in a population of 800 is 96/800 per individual.",
+    "expr": "96/800",
+    "exact": "3/25"
+  },
+  {
+    "id": "bio29_eco_intrinsic_growth_rate",
+    "source": "https://openstax.org/books/biology/pages/45-4-population-dynamics-and-regulation",
+    "reference": "OpenStax Biology 45.4, Population Dynamics and Regulation",
+    "reason": "Intrinsic growth rate is birth minus death rate: 18/100-7/100.",
+    "expr": "18/100-7/100",
+    "exact": "11/100"
+  },
+  {
+    "id": "bio29_eco_logistic_growth_variant",
+    "source": "https://openstax.org/books/biology/pages/45-4-population-dynamics-and-regulation",
+    "reference": "OpenStax Biology 45.4, Population Dynamics and Regulation",
+    "reason": "Logistic growth rN(1-N/K) with r=1/5, N=250, K=1000 gives 75/2.",
+    "expr": "(1/5)*250*(1-250/1000)",
+    "exact": "75/2"
+  },
+  {
+    "id": "bio29_eco_life_table_survival",
+    "source": "https://openstax.org/books/biology/pages/45-4-population-dynamics-and-regulation",
+    "reference": "OpenStax Biology 45.4, Population Dynamics and Regulation",
+    "reason": "Survival to the next age class is 630 survivors from an initial cohort of 900.",
+    "expr": "630/900",
+    "exact": "7/10"
+  },
+  {
+    "id": "bio29_eco_life_table_mortality",
+    "source": "https://openstax.org/books/biology/pages/45-4-population-dynamics-and-regulation",
+    "reference": "OpenStax Biology 45.4, Population Dynamics and Regulation",
+    "reason": "Mortality is deaths divided by the starting cohort, 180/900.",
+    "expr": "180/900",
+    "exact": "1/5"
+  },
+  {
+    "id": "bio29_eco_net_reproductive_rate",
+    "source": "https://openstax.org/books/biology/pages/45-4-population-dynamics-and-regulation",
+    "reference": "OpenStax Biology 45.4, Population Dynamics and Regulation",
+    "reason": "Net reproductive rate sums survivorship times fecundity: (1/2)*2+(1/4)*4.",
+    "expr": "(1/2)*2+(1/4)*4",
+    "exact": "2"
+  },
+  {
+    "id": "bio29_eco_generation_time",
+    "source": "https://openstax.org/books/biology/pages/45-4-population-dynamics-and-regulation",
+    "reference": "OpenStax Biology 45.4, Population Dynamics and Regulation",
+    "reason": "Mean generation time is sum x*lx*mx divided by R0: (1*1+2*1)/2 years.",
+    "expr": "(1*1+2*1)/2",
+    "exact": "3/2"
+  },
+  {
+    "id": "bio29_eco_trophic_transfer",
+    "source": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/General_Biology_1e_(OpenStax)/8:_Ecology/46:_Ecosystems/46.1:_Ecology_of_Ecosystems",
+    "reference": "OpenStax Biology 46.1, Ecology of Ecosystems",
+    "reason": "A 12 percent trophic transfer from 5000 energy units leaves 600 units.",
+    "expr": "5000*12/100",
+    "exact": "600"
+  },
+  {
+    "id": "bio29_eco_net_primary_productivity",
+    "source": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/General_Biology_1e_(OpenStax)/8:_Ecology/46:_Ecosystems/46.1:_Ecology_of_Ecosystems",
+    "reference": "OpenStax Biology 46.1, Ecology of Ecosystems",
+    "reason": "Net primary productivity is gross primary productivity minus autotrophic respiration: 2400-900.",
+    "expr": "2400-900",
+    "exact": "1500"
+  },
+  {
+    "id": "bio29_eco_assimilation_efficiency",
+    "source": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/General_Biology_1e_(OpenStax)/8:_Ecology/46:_Ecosystems/46.1:_Ecology_of_Ecosystems",
+    "reference": "OpenStax Biology 46.1, Ecology of Ecosystems",
+    "reason": "Assimilation efficiency is assimilated divided by ingested energy, 720/900.",
+    "expr": "720/900",
+    "exact": "4/5"
+  },
+  {
+    "id": "bio29_eco_production_efficiency",
+    "source": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/General_Biology_1e_(OpenStax)/8:_Ecology/46:_Ecosystems/46.1:_Ecology_of_Ecosystems",
+    "reference": "OpenStax Biology 46.1, Ecology of Ecosystems",
+    "reason": "Production efficiency is production divided by assimilation, 90/600.",
+    "expr": "90/600",
+    "exact": "3/20"
+  },
+  {
+    "id": "bio29_eco_simpson_diversity",
+    "source": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/General_Biology_1e_(OpenStax)/8:_Ecology/46:_Ecosystems/46.1:_Ecology_of_Ecosystems",
+    "reference": "OpenStax Biology 46.1, Ecology of Ecosystems",
+    "reason": "For equal proportions in four species, Simpson diversity 1-sum p^2 is 1-4*(1/4)^2.",
+    "expr": "1-4*(1/4)^2",
+    "exact": "3/4"
+  },
+  {
+    "id": "bio29_eco_species_area_scaling",
+    "source": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/General_Biology_1e_(OpenStax)/8:_Ecology/46:_Ecosystems/46.1:_Ecology_of_Ecosystems",
+    "reference": "OpenStax Biology 46.1, Ecology of Ecosystems",
+    "reason": "With species-area exponent 1/4, increasing area sixteenfold multiplies richness by 16^(1/4)=2; 35 species become 70.",
+    "expr": "35*16^(1/4)",
+    "exact": "70"
+  },
+  {
+    "id": "bio29_mic_generations_elapsed",
+    "source": "https://bio.libretexts.org/Courses/Portland_Community_College/Cascade_Microbiology/08:_Microbial_Growth/8.1:_How_Microbes_Grow",
+    "reference": "OpenStax Microbiology, How Microbes Grow",
+    "reason": "At a 25-minute generation time, 200 minutes contain eight generations.",
+    "expr": "200/25",
+    "exact": "8"
+  },
+  {
+    "id": "bio29_mic_cells_after_generations",
+    "source": "https://bio.libretexts.org/Courses/Portland_Community_College/Cascade_Microbiology/08:_Microbial_Growth/8.1:_How_Microbes_Grow",
+    "reference": "OpenStax Microbiology, How Microbes Grow",
+    "reason": "Binary fission from 300 cells for six generations gives 300*2^6 cells.",
+    "expr": "300*2^6",
+    "exact": "19200"
+  },
+  {
+    "id": "bio29_mic_generation_time_from_growth",
+    "source": "https://bio.libretexts.org/Courses/Portland_Community_College/Cascade_Microbiology/08:_Microbial_Growth/8.1:_How_Microbes_Grow",
+    "reference": "OpenStax Microbiology, How Microbes Grow",
+    "reason": "Growth from 1000 to 64000 is a 64-fold increase, or six generations; over 180 minutes generation time is 30 minutes.",
+    "expr": "180/6",
+    "exact": "30"
+  },
+  {
+    "id": "bio29_mic_cfu_per_ml",
+    "source": "https://bio.libretexts.org/Courses/Portland_Community_College/Cascade_Microbiology/08:_Microbial_Growth/8.1:_How_Microbes_Grow",
+    "reference": "OpenStax Microbiology, How Microbes Grow",
+    "reason": "CFU/mL is colonies divided by plated volume and dilution: 84/(1/10 * 1/100000).",
+    "expr": "84/((1/10)*(1/100000))",
+    "exact": "84000000"
+  },
+  {
+    "id": "bio29_mic_optical_density_cells",
+    "source": "https://bio.libretexts.org/Courses/Portland_Community_College/Cascade_Microbiology/08:_Microbial_Growth/8.1:_How_Microbes_Grow",
+    "reference": "OpenStax Microbiology, How Microbes Grow",
+    "reason": "Using a calibration of 8*10^8 cells/mL per OD unit, OD 3/4 corresponds to 6*10^8 cells/mL.",
+    "expr": "(3/4)*800000000",
+    "exact": "600000000"
+  },
+  {
+    "id": "bio29_mic_pcr_amplification",
+    "source": "https://bio.libretexts.org/Courses/Portland_Community_College/Cascade_Microbiology/08:_Microbial_Growth/8.1:_How_Microbes_Grow",
+    "reference": "OpenStax Microbiology, How Microbes Grow",
+    "reason": "Ideal PCR doubles DNA each cycle, so 25 cycles amplify one template 2^25-fold.",
+    "expr": "2^25",
+    "exact": "33554432"
+  },
+  {
+    "id": "bio29_mic_transformation_efficiency",
+    "source": "https://bio.libretexts.org/Courses/Portland_Community_College/Cascade_Microbiology/08:_Microbial_Growth/8.1:_How_Microbes_Grow",
+    "reference": "OpenStax Microbiology, How Microbes Grow",
+    "reason": "240 transformants from 3/10 microgram DNA give 800 transformants per microgram.",
+    "expr": "240/(3/10)",
+    "exact": "800"
+  },
+  {
+    "id": "bio29_mic_mic_dilution_concentration",
+    "source": "https://bio.libretexts.org/Courses/Portland_Community_College/Cascade_Microbiology/08:_Microbial_Growth/8.1:_How_Microbes_Grow",
+    "reference": "OpenStax Microbiology, How Microbes Grow",
+    "reason": "Five twofold dilutions from 64 micrograms/mL give 64/2^5=2 micrograms/mL.",
+    "expr": "64/2^5",
+    "exact": "2"
+  },
+  {
+    "id": "bio29_mic_log_reduction_survivors",
+    "source": "https://bio.libretexts.org/Courses/Portland_Community_College/Cascade_Microbiology/08:_Microbial_Growth/8.1:_How_Microbes_Grow",
+    "reference": "OpenStax Microbiology, How Microbes Grow",
+    "reason": "A six-log reduction of 10^9 cells leaves 10^(9-6)=1000 cells.",
+    "expr": "10^(9-6)",
+    "exact": "1000"
+  },
+  {
+    "id": "bio29_mic_vaccine_efficacy",
+    "source": "https://bio.libretexts.org/Courses/Portland_Community_College/Cascade_Microbiology/08:_Microbial_Growth/8.1:_How_Microbes_Grow",
+    "reference": "OpenStax Microbiology, How Microbes Grow",
+    "reason": "Vaccine efficacy is one minus relative risk: 1-(2/100)/(10/100).",
+    "expr": "1-(2/100)/(10/100)",
+    "exact": "4/5"
+  },
+  {
+    "id": "bio29_mic_diagnostic_sensitivity",
+    "source": "https://bio.libretexts.org/Courses/Portland_Community_College/Cascade_Microbiology/08:_Microbial_Growth/8.1:_How_Microbes_Grow",
+    "reference": "OpenStax Microbiology, How Microbes Grow",
+    "reason": "Sensitivity is true positives divided by all diseased: 180/(180+20).",
+    "expr": "180/(180+20)",
+    "exact": "9/10"
+  },
+  {
+    "id": "bio29_mic_positive_predictive_value",
+    "source": "https://bio.libretexts.org/Courses/Portland_Community_College/Cascade_Microbiology/08:_Microbial_Growth/8.1:_How_Microbes_Grow",
+    "reference": "OpenStax Microbiology, How Microbes Grow",
+    "reason": "Positive predictive value is true positives divided by all positive tests: 90/(90+30).",
+    "expr": "90/(90+30)",
+    "exact": "3/4"
+  }
+]

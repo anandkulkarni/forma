@@ -1,0 +1,559 @@
+[
+  {
+    "id": "earth35_convergence_normal_component",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lectures 13-15 Plate Tectonics",
+    "reason": "A 50 mm/yr plate velocity 30 degrees from the trench normal has normal component 50 cos(pi/6) mm/yr. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(50*cos(pi/6), digits: 16)",
+    "approx": 43.30127018922194,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth35_strike_slip_component",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lectures 13-15 Plate Tectonics",
+    "reason": "The trench-parallel component of the same 50 mm/yr velocity is 50 sin(pi/6) = 25 mm/yr.",
+    "expr": "simplify(50*sin(pi/6))",
+    "exact": "25"
+  },
+  {
+    "id": "earth35_slab_depth_dip45",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lectures 13-15 Plate Tectonics",
+    "reason": "A slab dipping 45 degrees reaches depth 120 tan(pi/4) = 120 km at 120 km horizontal distance from the trench.",
+    "expr": "simplify(120*tan(pi/4))",
+    "exact": "120"
+  },
+  {
+    "id": "earth35_slab_path_length_dip30",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lectures 13-15 Plate Tectonics",
+    "reason": "Reaching 100 km depth along a 30-degree dipping slab takes a path of 100/sin(pi/6) = 200 km.",
+    "expr": "simplify(100/sin(pi/6))",
+    "exact": "200"
+  },
+  {
+    "id": "earth35_volcanic_explosivity_index",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 12 Volcanoes",
+    "reason": "For erupted volume 10^8 m^3, VEI = log10(volume) - 4 = 8 - 4 = 4 on the standard volume scale.",
+    "expr": "simplify(log(10^8)/log(10)-4)",
+    "exact": "4"
+  },
+  {
+    "id": "earth35_ash_fall_thickness_m",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 12 Volcanoes",
+    "reason": "2 km^3 of ash spread uniformly over 40000 km^2 gives thickness 2/40000 km = 1/20 m.",
+    "expr": "2/40000*1000",
+    "exact": "1/20"
+  },
+  {
+    "id": "earth35_ps_arrival_distance_km",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 19 Earthquakes",
+    "reason": "With Vp = 6 km/s, Vs = 7/2 km/s and S-P time 12 s, distance = 12/(2/7 - 1/6) = 504/5 km.",
+    "expr": "12/(2/7-1/6)",
+    "exact": "504/5"
+  },
+  {
+    "id": "earth35_gutenberg_richter_count_ratio",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 19 Earthquakes",
+    "reason": "With b-value 1, events of magnitude at least 5 outnumber those at least 6 by 10^(6-5) = 10.",
+    "expr": "10^(6-5)",
+    "exact": "10"
+  },
+  {
+    "id": "earth35_omori_aftershock_rate_ratio",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 19 Earthquakes",
+    "reason": "Omori decay with p = 1 makes the aftershock rate at day 10 one tenth of the rate at day 1.",
+    "expr": "(10/1)^(-1)",
+    "exact": "1/10"
+  },
+  {
+    "id": "earth35_fault_recurrence_years",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes Natural Hazards: fault recurrence intervals",
+    "reason": "A fault slipping 3 m per event at 15 mm/yr recurs every 3/(15/1000) = 200 years.",
+    "expr": "3/(15/1000)",
+    "exact": "200"
+  },
+  {
+    "id": "earth35_seismic_moment_scaled",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 19 Earthquakes",
+    "reason": "Moment M0 = mu A D with mu = 3x10^10 Pa, A = 50 km by 20 km and D = 2 m is 60 in units of 10^18 N m.",
+    "expr": "3*10^10*(50*1000*20*1000)*2/10^18",
+    "exact": "60"
+  },
+  {
+    "id": "earth35_stress_drop_mpa",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 19 Earthquakes",
+    "reason": "Scaled stress drop mu D/W with mu = 30 GPa, D = 2 m and fault width 20 km gives 30*2/20 = 3 MPa.",
+    "expr": "30*2/20",
+    "exact": "3"
+  },
+  {
+    "id": "earth35_tsunami_speed_m_s",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes Natural Hazards: tsunamis",
+    "reason": "A tsunami in 4000 m of water travels at sqrt(g h) with scaled g = 10, namely sqrt(40000) = 200 m/s.",
+    "expr": "simplify(sqrt(10*4000))",
+    "exact": "200"
+  },
+  {
+    "id": "earth35_tsunami_wavelength_km",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes Natural Hazards: tsunamis",
+    "reason": "At 200 m/s with a 20-minute period the wavelength is 200*1200 m = 240 km.",
+    "expr": "200*1200/1000",
+    "exact": "240"
+  },
+  {
+    "id": "earth35_darcy_flux_m_day",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes The Hydrosphere: Darcy's Law",
+    "reason": "Darcy flux q = K times head gradient with K = 10 m/day and gradient 1/500 is 1/50 m/day.",
+    "expr": "10*(1/500)",
+    "exact": "1/50"
+  },
+  {
+    "id": "earth35_darcy_discharge_m3_day",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes The Hydrosphere: groundwater systems",
+    "reason": "Discharge Q = K A gradient with K = 5 m/day, A = 500 m^2 and gradient 1/250 is 10 m^3/day.",
+    "expr": "5*500*(1/250)",
+    "exact": "10"
+  },
+  {
+    "id": "earth35_aquifer_transmissivity",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes The Hydrosphere: aquifers",
+    "reason": "Transmissivity T = K b with K = 20 m/day and saturated thickness 15 m is 300 m^2/day.",
+    "expr": "20*15",
+    "exact": "300"
+  },
+  {
+    "id": "earth35_aquifer_storage_release",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes The Hydrosphere: groundwater systems",
+    "reason": "Storage release S A dh with storativity 1/10, area 10 km^2 and head drop 2 m is 2 million m^3.",
+    "expr": "(1/10)*10*2",
+    "exact": "2"
+  },
+  {
+    "id": "earth35_recharge_fraction",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes The Hydrosphere: water cycle",
+    "reason": "Recharge of 120 mm from 800 mm of precipitation is a fraction 120/800 = 3/20.",
+    "expr": "120/800",
+    "exact": "3/20"
+  },
+  {
+    "id": "earth35_runoff_coefficient",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes The Hydrosphere: rivers",
+    "reason": "Runoff of 180 mm from 600 mm of precipitation gives runoff coefficient 180/600 = 3/10.",
+    "expr": "180/600",
+    "exact": "3/10"
+  },
+  {
+    "id": "earth35_rational_method_peak_flow",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes Natural Hazards: floods",
+    "reason": "Rational method Q = C i A/3.6 with C = 3/5, i = 50 mm/h and A = 2 km^2 gives 50/3 m^3/s.",
+    "expr": "(3/5)*50*2/(18/5)",
+    "exact": "50/3"
+  },
+  {
+    "id": "earth35_manning_velocity_m_s",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes The Hydrosphere: rivers",
+    "reason": "Manning velocity (1/n) R^(2/3) S^(1/2) with n = 1/25, R = 8 m and S = 1/10000 equals 1 m/s. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(25*(8)^(2/3)*sqrt(1/10000), digits: 16)",
+    "approx": 1.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth35_froude_number_critical",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes The Hydrosphere: rivers",
+    "reason": "Froude number v/sqrt(g h) with v = 3 m/s, scaled g = 10 and h = 9/10 m is 3/3 = 1, critical flow.",
+    "expr": "simplify(3/sqrt(10*(9/10)))",
+    "exact": "1"
+  },
+  {
+    "id": "earth35_shields_parameter",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes The Hydrosphere: sediment transport",
+    "reason": "Shields stress tau/((rho_s-rho) g D) with tau = 33, density contrast 1650, scaled g = 10 and D = 1/100 m is 33/165 = 1/5.",
+    "expr": "33/(1650*10*(1/100))",
+    "exact": "1/5"
+  },
+  {
+    "id": "earth35_glacier_mass_balance",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 32 Glaciers",
+    "reason": "Accumulation 6/5 m water equivalent minus ablation 9/10 m gives net balance 3/10 m water equivalent.",
+    "expr": "6/5-9/10",
+    "exact": "3/10"
+  },
+  {
+    "id": "earth35_snow_water_equivalent_cm",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 32 Glaciers",
+    "reason": "80 cm of snow at density ratio 3/10 to water is 24 cm of snow water equivalent.",
+    "expr": "80*(3/10)",
+    "exact": "24"
+  },
+  {
+    "id": "earth35_degree_day_melt_mm",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 32 Glaciers",
+    "reason": "A degree-day factor of 4 mm per degree-day over 5 degrees for 10 days melts 200 mm.",
+    "expr": "4*5*10",
+    "exact": "200"
+  },
+  {
+    "id": "earth35_firn_pore_closeoff_density_ratio",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 32 Glaciers",
+    "reason": "Pore close-off firn density 830 kg/m^3 relative to ice density 917 kg/m^3 is the ratio 830/917. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(830/917, digits: 16)",
+    "approx": 0.905125408942203,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth35_ekman_transport_per_width",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8: Ocean Circulation",
+    "reason": "Ekman transport per unit width tau/(rho f) with tau = 1/10, rho = 1000 and f = 1/10000 is 1 m^2/s.",
+    "expr": "(1/10)/(1000*(1/10000))",
+    "exact": "1"
+  },
+  {
+    "id": "earth35_ekman_depth_m",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8: Ocean Circulation",
+    "reason": "Ekman depth sqrt(2 A_z/f) with A_z = 1/100 m^2/s and f = 1/10000 s^-1 is sqrt(200) m. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(sqrt(2*(1/100)/(1/10000)), digits: 16)",
+    "approx": 14.142135623730951,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth35_geostrophic_velocity_m_s",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 6: Geostrophic balance",
+    "reason": "Geostrophic speed (g/f) times sea-surface slope with scaled g = 10, f = 1/10000 and slope 1/1000000 is 1/10 m/s.",
+    "expr": "10/(1/10000)*(1/1000000)",
+    "exact": "1/10"
+  },
+  {
+    "id": "earth35_rossby_radius_km",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8: Ocean Circulation",
+    "reason": "Deformation radius c/f with c = 2 m/s and f = 1/10000 s^-1 is 20000 m = 20 km.",
+    "expr": "2/(1/10000)/1000",
+    "exact": "20"
+  },
+  {
+    "id": "earth35_internal_kelvin_speed",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9: Ocean Circulation",
+    "reason": "A two-layer Kelvin wave speed sqrt(g' H) with g' = 1/50 and H = 500 m is sqrt(10) m/s. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(sqrt((1/50)*500), digits: 16)",
+    "approx": 3.16227766016838,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth35_sverdrup_transport_scaled",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8: Ocean Circulation",
+    "reason": "Scaled Sverdrup transport curl(tau)/beta with scaled curl 50 and beta 2 is 25 Sv in scaled units.",
+    "expr": "50/2",
+    "exact": "25"
+  },
+  {
+    "id": "earth35_stommel_boundary_width_km",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8: Ocean Circulation",
+    "reason": "Stommel western-boundary width r/beta with r = 1/100000 and beta = 2/10^11 is 500 km.",
+    "expr": "(1/100000)/(2/10^11)/1000",
+    "exact": "500"
+  },
+  {
+    "id": "earth35_wind_stress_n_m2",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8: Ocean Circulation",
+    "reason": "Wind stress rho C_d U^2 with rho = 6/5, C_d = 1/1000 and U = 10 m/s is 3/25 N/m^2.",
+    "expr": "(6/5)*(1/1000)*10^2",
+    "exact": "3/25"
+  },
+  {
+    "id": "earth35_buoyancy_frequency",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9: Ocean Circulation",
+    "reason": "N = sqrt((g/rho) drho/dz) with scaled g = 10, rho = 1000 and drho/dz = 1/100 gives 1/100 s^-1.",
+    "expr": "simplify(sqrt((10/1000)*(1/100)))",
+    "exact": "1/100"
+  },
+  {
+    "id": "earth35_richardson_number",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9: Ocean Circulation",
+    "reason": "Gradient Richardson number N^2/(du/dz)^2 with N = 1/100 and shear 1/200 is 4, well above the instability threshold.",
+    "expr": "(1/100)^2/(1/200)^2",
+    "exact": "4"
+  },
+  {
+    "id": "earth35_tidal_beat_period_hours",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9: Ocean Circulation",
+    "reason": "M2 (621/50 h) and S2 (12 h) constituents beat with period 1/(1/12 - 50/621) hours, the spring-neap cycle. Rounded to 15 decimals; atol 1e-12 covers rounding at this magnitude.",
+    "expr": "numeric(1/(1/12-50/621), digits: 16)",
+    "approx": 354.857142857143,
+    "atol": 1e-12
+  },
+  {
+    "id": "earth35_deep_water_group_speed",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9: Ocean Circulation",
+    "reason": "Deep-water group speed g T/(4 pi) with scaled g = 10 and T = 10 s is 25/pi m/s. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(25/pi, digits: 16)",
+    "approx": 7.957747154594767,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth35_wave_energy_density",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9: Ocean Circulation",
+    "reason": "Wave energy density (1/8) rho g H^2 with rho = 1000, scaled g = 10 and H = 2 m is 5000 J/m^2.",
+    "expr": "(1/8)*1000*10*2^2",
+    "exact": "5000"
+  },
+  {
+    "id": "earth35_wave_orbital_velocity",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9: Ocean Circulation",
+    "reason": "Surface orbital velocity amplitude pi H/T with H = 2 m and T = 10 s is pi/5 m/s. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(pi/5, digits: 16)",
+    "approx": 0.628318530717959,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth35_coastal_upwelling_transport_sv",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8: Ocean Circulation",
+    "reason": "Offshore Ekman transport of 1 m^2/s along 500 km of coast totals 500000 m^3/s = 1/2 Sv.",
+    "expr": "((1/10)/(1000*(1/10000))*500000)/1000000",
+    "exact": "1/2"
+  },
+  {
+    "id": "earth35_absorbed_solar_w_m2",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/69fad51ff2c968b50a4385ed46b5ef1e_MIT12_001F13_Lec33Notes.pdf",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), Lecture 33 Climate through Geologic History",
+    "reason": "Absorbed solar flux (S0/4)(1-albedo) with S0 = 1360 W/m^2 and albedo 3/10 is 238 W/m^2.",
+    "expr": "(1360/4)*(1-3/10)",
+    "exact": "238"
+  },
+  {
+    "id": "earth35_emission_temp_albedo_ratio",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/69fad51ff2c968b50a4385ed46b5ef1e_MIT12_001F13_Lec33Notes.pdf",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), Lecture 33 Climate through Geologic History",
+    "reason": "Emission temperature scales as (1-albedo)^(1/4); raising albedo from 1/5 to 3/10 multiplies it by (7/8)^(1/4). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric((7/8)^(1/4), digits: 16)",
+    "approx": 0.967168210133835,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth35_stefan_boltzmann_flux_ratio",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/69fad51ff2c968b50a4385ed46b5ef1e_MIT12_001F13_Lec33Notes.pdf",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), Lecture 33 Climate through Geologic History",
+    "reason": "Blackbody flux ratio between 300 K and 255 K surfaces is (300/255)^4 = (20/17)^4 = 160000/83521.",
+    "expr": "(20/17)^4",
+    "exact": "160000/83521"
+  },
+  {
+    "id": "earth35_one_layer_greenhouse_factor",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/69fad51ff2c968b50a4385ed46b5ef1e_MIT12_001F13_Lec33Notes.pdf",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), Lecture 33 Climate through Geologic History",
+    "reason": "A single perfectly absorbing atmospheric layer raises surface emission by factor 2 in flux, so surface temperature scales by 2^(1/4). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(2^(1/4), digits: 16)",
+    "approx": 1.189207115002721,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth35_co2_doubling_forcing",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/69fad51ff2c968b50a4385ed46b5ef1e_MIT12_001F13_Lec33Notes.pdf",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), Lecture 33 Climate through Geologic History",
+    "reason": "CO2 forcing 5.35 ln(C/C0) for a doubling C/C0 = 2 is (535/100) ln 2 W/m^2. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric((535/100)*log(2), digits: 16)",
+    "approx": 3.708337415995707,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth35_feedback_amplification",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/69fad51ff2c968b50a4385ed46b5ef1e_MIT12_001F13_Lec33Notes.pdf",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), Lecture 33 Climate through Geologic History",
+    "reason": "A feedback factor f = 3/5 amplifies the no-feedback response by 1/(1-f) = 5/2.",
+    "expr": "1/(1-3/5)",
+    "exact": "5/2"
+  },
+  {
+    "id": "earth35_lcl_height_m",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 4: Convection and moist processes",
+    "reason": "Lifting condensation level near 125 m per degree of dew-point depression: 125*(30-18) = 1500 m.",
+    "expr": "125*(30-18)",
+    "exact": "1500"
+  },
+  {
+    "id": "earth35_bowen_ratio",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 4: Convection and moist processes",
+    "reason": "Bowen ratio sensible/latent heat flux with fluxes 30 and 100 W/m^2 is 3/10.",
+    "expr": "30/100",
+    "exact": "3/10"
+  },
+  {
+    "id": "earth35_latent_heat_flux_w_m2",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 4: Convection and moist processes",
+    "reason": "Evaporating 4 kg/m^2/day with L = (5/2)x10^6 J/kg gives flux (5/2)x10^6*4/86400 = 3125/27 W/m^2.",
+    "expr": "(5/2)*10^6*4/86400",
+    "exact": "3125/27"
+  },
+  {
+    "id": "earth35_moist_lapse_rate_scaled",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 3: Hydrostatic balance and lapse rate",
+    "reason": "A saturated lapse rate taken as 3/5 of the 10 K/km dry rate is 6 K/km.",
+    "expr": "10*(3/5)",
+    "exact": "6"
+  },
+  {
+    "id": "earth35_equivalent_potential_temp_increment",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 4: Convection and moist processes",
+    "reason": "Latent contribution L q/c_p with L = (5/2)x10^6, q = 1/100 and c_p = 1000 is 25 K.",
+    "expr": "(5/2)*10^6*(1/100)/1000",
+    "exact": "25"
+  },
+  {
+    "id": "earth35_eccentricity_insolation_ratio",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/69fad51ff2c968b50a4385ed46b5ef1e_MIT12_001F13_Lec33Notes.pdf",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), Lecture 33 Climate through Geologic History",
+    "reason": "Perihelion-to-aphelion insolation ratio ((1+e)/(1-e))^2 with e = 1/20 is (21/19)^2 = 441/361.",
+    "expr": "(21/19)^2",
+    "exact": "441/361"
+  },
+  {
+    "id": "earth35_cloud_albedo_forcing_magnitude",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/69fad51ff2c968b50a4385ed46b5ef1e_MIT12_001F13_Lec33Notes.pdf",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), Lecture 33 Climate through Geologic History",
+    "reason": "Increasing planetary albedo by 1/20 cuts absorbed flux by (1360/4)(1/20) = 17 W/m^2 in magnitude.",
+    "expr": "(1360/4)*(1/20)",
+    "exact": "17"
+  },
+  {
+    "id": "earth35_atmosphere_column_heat_capacity",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 3: Hydrostatic balance and lapse rate",
+    "reason": "Column heat capacity c_p p/g with c_p = 1000, p = 100000 Pa and scaled g = 10 is 10 in units of 10^6 J/(m^2 K).",
+    "expr": "1000*100000/10/1000000",
+    "exact": "10"
+  },
+  {
+    "id": "earth35_delta13c_permil",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes Environmental Tracers: stable isotopes",
+    "reason": "Delta value ((101/100)-1)*1000 = 10 permil for a sample ratio 101/100 of the standard.",
+    "expr": "((101/100)-1)*1000",
+    "exact": "10"
+  },
+  {
+    "id": "earth35_fractionation_epsilon_permil",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes Environmental Tracers: stable isotopes",
+    "reason": "Epsilon = (alpha-1)*1000 with fractionation factor alpha = 1009/1000 is 9 permil.",
+    "expr": "(1009/1000-1)*1000",
+    "exact": "9"
+  },
+  {
+    "id": "earth35_two_endmember_mixing_fraction",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes Environmental Tracers",
+    "reason": "A tracer value -20 between endmembers -30 and -10 gives mixing fraction (-20+30)/(-10+30) = 1/2.",
+    "expr": "(-20+30)/(-10+30)",
+    "exact": "1/2"
+  },
+  {
+    "id": "earth35_airborne_fraction",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes The Atmosphere: carbon cycle",
+    "reason": "Airborne fraction is atmospheric growth 9/2 divided by emissions 10, namely 9/20.",
+    "expr": "(9/2)/10",
+    "exact": "9/20"
+  },
+  {
+    "id": "earth35_carbonate_speciation_ratio",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes The Hydrosphere: physics and chemistry of water",
+    "reason": "CO3/HCO3 ratio 10^(pH-pKa2) with pH - pKa2 = -1 is 1/10.",
+    "expr": "10^(-1)",
+    "exact": "1/10"
+  },
+  {
+    "id": "earth35_contaminant_retardation_factor",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes The Hydrosphere: groundwater systems",
+    "reason": "Retardation R = 1 + rho_b K_d/theta with rho_b = 3/2, K_d = 2/5 and theta = 3/10 is 1 + 2 = 3.",
+    "expr": "1+(3/2)*(2/5)/(3/10)",
+    "exact": "3"
+  },
+  {
+    "id": "earth35_radiocarbon_age_years",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes Geologic Time: geochronology",
+    "reason": "One quarter of radiocarbon remaining is two half-lives of 5730 years, an age of 11460 years.",
+    "expr": "2*5730",
+    "exact": "11460"
+  },
+  {
+    "id": "earth35_pb210_sedimentation_rate",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes Environmental Tracers",
+    "reason": "Excess Pb-210 halving over 10 cm with half-life 223/10 years implies sedimentation 10/(223/10) = 100/223 cm/yr.",
+    "expr": "10/(223/10)",
+    "exact": "100/223"
+  },
+  {
+    "id": "earth35_population_doubling_time",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes Population Growth",
+    "reason": "Exponential growth at rate 1/50 per year doubles in ln(2)/(1/50) years. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(log(2)/(1/50), digits: 16)",
+    "approx": 34.657359027997266,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth35_reserve_lifetime_growing_use",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes Fossil Fuels",
+    "reason": "With reserve-to-use ratio 50 years and consumption growth 1/50 per year, lifetime is 50 ln(1 + 50/50) = 50 ln 2 years. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(50*log(2), digits: 16)",
+    "approx": 34.657359027997266,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth35_ore_metal_recovered_tonnes",
+    "source": "https://ocw.mit.edu/courses/12-102-environmental-earth-science-fall-2005/pages/lecture-notes/",
+    "reference": "MIT 12.102 Environmental Earth Science (undergraduate), lecture notes Earth Structure: mineral resources",
+    "reason": "10 million tonnes of ore at grade 1/100 with recovery 4/5 yields 80000 tonnes of metal.",
+    "expr": "10000000*(1/100)*(4/5)",
+    "exact": "80000"
+  }
+]

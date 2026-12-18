@@ -1,0 +1,552 @@
+[
+  {
+    "id": "geophys_absorbed_global_mean_flux",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "Global mean incoming flux is S0/4=340 W/m2 for S0=1360; absorbing fraction 1-3/10 gives 238 W/m2.",
+    "expr": "1360/4*(1-3/10)",
+    "exact": "238"
+  },
+  {
+    "id": "geophys_reflected_global_mean_flux",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "Reflected flux is albedo times global mean incoming flux: (3/10)*340=102 W/m2.",
+    "expr": "1360/4*(3/10)",
+    "exact": "102"
+  },
+  {
+    "id": "geophys_albedo_from_fluxes",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "Albedo is reflected over incoming flux, 102/340=3/10.",
+    "expr": "102/340",
+    "exact": "3/10"
+  },
+  {
+    "id": "geophys_emission_temperature_flux_ratio_16",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "Stefan-Boltzmann emission scales as T^4, so a flux ratio of 16 gives a temperature ratio 16^(1/4)=2.",
+    "expr": "sqrt(sqrt(16))",
+    "exact": "2"
+  },
+  {
+    "id": "geophys_insolation_cos_zenith_60",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "Horizontal-surface insolation is S0 cos(zenith angle); at 60 degrees with S0=1360 W/m2 this is 680 W/m2. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(1360*cos(pi/3), digits: 16)",
+    "approx": 680.0,
+    "atol": 1e-12
+  },
+  {
+    "id": "geophys_stefan_flux_300_to_330",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "The flux ratio is (330/300)^4=(11/10)^4=14641/10000.",
+    "expr": "(330/300)^4",
+    "exact": "14641/10000"
+  },
+  {
+    "id": "geophys_wien_peak_300k_microns",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "Wien's law lambda_max T=2898 micron K gives 2898/300=483/50 microns at 300 K.",
+    "expr": "2898/300",
+    "exact": "483/50"
+  },
+  {
+    "id": "geophys_wien_peak_5800k_microns",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "Wien's law gives 2898/5800=1449/2900 microns at 5800 K.",
+    "expr": "2898/5800",
+    "exact": "1449/2900"
+  },
+  {
+    "id": "geophys_one_layer_greenhouse_factor",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "A single black atmospheric layer raises surface emission to twice the top-of-atmosphere flux, so Ts/Te=2^(1/4). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(sqrt(sqrt(2)), digits: 16)",
+    "approx": 1.189207115002721,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_one_layer_atmosphere_surface_ratio",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "In the one-layer model the atmospheric temperature equals Te while Ts=2^(1/4) Te, so Ta/Ts=2^(-1/4). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(1/sqrt(sqrt(2)), digits: 16)",
+    "approx": 0.840896415253715,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_gray_emissivity_temperature_factor",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "Gray-body balance epsilon sigma T^4 fixed gives T proportional to epsilon^(-1/4); for epsilon=81/100 the factor is (100/81)^(1/4). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(sqrt(sqrt(100/81)), digits: 16)",
+    "approx": 1.05409255338946,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_optical_depth_transmission_ln2",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "Beer-Lambert transmission exp(-tau) with tau=log(2) equals 1/2.",
+    "expr": "simplify(exp(-log(2)))",
+    "exact": "1/2"
+  },
+  {
+    "id": "geophys_co2_forcing_quadrupling",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "Logarithmic CO2 forcing for a quadrupling is 5.35 log(4) W/m2, twice the doubling forcing. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric((535/100)*log(4), digits: 16)",
+    "approx": 7.416674831991414,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_sensitivity_response",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "Equilibrium response delta T=lambda delta F with lambda=4/5 K per W/m2 and forcing 15/4 W/m2 gives 3 K.",
+    "expr": "(4/5)*(15/4)",
+    "exact": "3"
+  },
+  {
+    "id": "geophys_planck_feedback_parameter",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "Linearizing F=sigma T^4 gives dF/dT=4F/T; at F=240 W/m2 and T=255 K this is 960/255=64/17 W/m2/K.",
+    "expr": "4*240/255",
+    "exact": "64/17"
+  },
+  {
+    "id": "geophys_climate_response_time_years",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/46fcd74720470edfe39c6417f08a18a9_hmk1.pdf",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics, Assignment 1, Earth radiation budget",
+    "reason": "Response time tau=C/lambda with heat capacity per area C=32 and feedback lambda=4/5 in consistent yearly units gives 40 years.",
+    "expr": "32/(4/5)",
+    "exact": "40"
+  },
+  {
+    "id": "geophys_coriolis_f_lat30_scaled",
+    "source": "https://ocw.mit.edu/courses/12-810-dynamics-of-the-atmosphere-spring-2008/2a3192bacaa7ab11a863ed9130049cd5_chapter_6.pdf",
+    "reference": "MIT 12.810 Dynamics of the Atmosphere, Chapter 6, equations of motion and Coriolis force",
+    "reason": "f=2 Omega sin(phi) with Omega=7.2921e-5 /s at phi=30 degrees; scaled by 1e4 this is 0.72921. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(2*(72921/1000000000)*sin(pi/6)/(1/10000), digits: 16)",
+    "approx": 0.72921,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_coriolis_f_pole_scaled",
+    "source": "https://ocw.mit.edu/courses/12-810-dynamics-of-the-atmosphere-spring-2008/2a3192bacaa7ab11a863ed9130049cd5_chapter_6.pdf",
+    "reference": "MIT 12.810 Dynamics of the Atmosphere, Chapter 6, equations of motion and Coriolis force",
+    "reason": "At the pole sin(phi)=1, so f=2 Omega; scaled by 1e4 this is 1.45842. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(2*(72921/1000000000)*sin(pi/2)/(1/10000), digits: 16)",
+    "approx": 1.45842,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_coriolis_f_lat_minus30_scaled",
+    "source": "https://ocw.mit.edu/courses/12-810-dynamics-of-the-atmosphere-spring-2008/2a3192bacaa7ab11a863ed9130049cd5_chapter_6.pdf",
+    "reference": "MIT 12.810 Dynamics of the Atmosphere, Chapter 6, equations of motion and Coriolis force",
+    "reason": "f=2 Omega sin(phi) changes sign in the southern hemisphere; at -30 degrees scaled by 1e4 it is -0.72921. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(2*(72921/1000000000)*sin(-pi/6)/(1/10000), digits: 16)",
+    "approx": -0.72921,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_coriolis_f_lat60_scaled",
+    "source": "https://ocw.mit.edu/courses/12-810-dynamics-of-the-atmosphere-spring-2008/2a3192bacaa7ab11a863ed9130049cd5_chapter_6.pdf",
+    "reference": "MIT 12.810 Dynamics of the Atmosphere, Chapter 6, equations of motion and Coriolis force",
+    "reason": "f=2 Omega sin(60 degrees), scaled by 1e4. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(2*(72921/1000000000)*sin(pi/3)/(1/10000), digits: 16)",
+    "approx": 1.263028769387301,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_coriolis_f_ratio_60_30",
+    "source": "https://ocw.mit.edu/courses/12-810-dynamics-of-the-atmosphere-spring-2008/2a3192bacaa7ab11a863ed9130049cd5_chapter_6.pdf",
+    "reference": "MIT 12.810 Dynamics of the Atmosphere, Chapter 6, equations of motion and Coriolis force",
+    "reason": "The ratio f(60)/f(30)=sin(60)/sin(30)=sqrt(3). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(sin(pi/3)/sin(pi/6), digits: 16)",
+    "approx": 1.732050807568877,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_inertial_period_pole_hours",
+    "source": "https://ocw.mit.edu/courses/12-810-dynamics-of-the-atmosphere-spring-2008/2a3192bacaa7ab11a863ed9130049cd5_chapter_6.pdf",
+    "reference": "MIT 12.810 Dynamics of the Atmosphere, Chapter 6, equations of motion and Coriolis force",
+    "reason": "Inertial period 2 pi/f at the pole is pi/Omega seconds; converted to hours. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(pi/(72921/1000000000)/3600, digits: 16)",
+    "approx": 11.967260816461167,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_inertial_period_lat30_hours",
+    "source": "https://ocw.mit.edu/courses/12-810-dynamics-of-the-atmosphere-spring-2008/2a3192bacaa7ab11a863ed9130049cd5_chapter_6.pdf",
+    "reference": "MIT 12.810 Dynamics of the Atmosphere, Chapter 6, equations of motion and Coriolis force",
+    "reason": "At 30 degrees f=Omega, so inertial period 2 pi/Omega seconds; converted to hours. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(2*pi/(2*(72921/1000000000)*sin(pi/6))/3600, digits: 16)",
+    "approx": 23.934521632922333,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_inertial_radius_metres",
+    "source": "https://ocw.mit.edu/courses/12-307-weather-and-climate-laboratory-spring-2009/d802205cc5e24d630c3e8021335b35b1_gostrophic_blnce.pdf",
+    "reference": "MIT 12.307 Weather and Climate Laboratory, Geostrophic Balance, eqs. (1)-(4)",
+    "reason": "Inertial circle radius U/f with U=10 m/s and f=1/10000 /s is 100000 m.",
+    "expr": "10/(1/10000)",
+    "exact": "100000"
+  },
+  {
+    "id": "geophys_rossby_number_synoptic",
+    "source": "https://ocw.mit.edu/courses/12-307-weather-and-climate-laboratory-spring-2009/d802205cc5e24d630c3e8021335b35b1_gostrophic_blnce.pdf",
+    "reference": "MIT 12.307 Weather and Climate Laboratory, Geostrophic Balance, eqs. (1)-(4)",
+    "reason": "Rossby number Ro=U/(f L) with U=10 m/s, f=1/10000 /s, L=1000000 m equals 1/10, the geostrophic regime.",
+    "expr": "10/((1/10000)*1000000)",
+    "exact": "1/10"
+  },
+  {
+    "id": "geophys_potential_vorticity_scaled",
+    "source": "https://ocw.mit.edu/courses/12-810-dynamics-of-the-atmosphere-spring-2008/1d6bdbcda6b9eab6cc75849cf32b0791_chapter_11.pdf",
+    "reference": "MIT 12.810 Dynamics of the Atmosphere, Chapter 11, Rossby waves and shallow water",
+    "reason": "Shallow-water potential vorticity (f+zeta)/H with f=1/10000, zeta=1/20000, H=1000, scaled by 1e7, equals 3/2.",
+    "expr": "((1/10000+1/20000)/1000)*10000000",
+    "exact": "3/2"
+  },
+  {
+    "id": "geophys_geostrophic_u_wind",
+    "source": "https://ocw.mit.edu/courses/12-307-weather-and-climate-laboratory-spring-2009/d802205cc5e24d630c3e8021335b35b1_gostrophic_blnce.pdf",
+    "reference": "MIT 12.307 Weather and Climate Laboratory, Geostrophic Balance, eqs. (1)-(4)",
+    "reason": "u_g=-(1/(rho f)) dp/dy with rho=1, f=1/10000, dp/dy=-1/1000 in consistent units gives 10 m/s.",
+    "expr": "-(1/(1*(1/10000)))*(-1/1000)",
+    "exact": "10"
+  },
+  {
+    "id": "geophys_geostrophic_v_wind",
+    "source": "https://ocw.mit.edu/courses/12-307-weather-and-climate-laboratory-spring-2009/d802205cc5e24d630c3e8021335b35b1_gostrophic_blnce.pdf",
+    "reference": "MIT 12.307 Weather and Climate Laboratory, Geostrophic Balance, eqs. (1)-(4)",
+    "reason": "v_g=(1/(rho f)) dp/dx with rho=1, f=1/10000, dp/dx=1/2000 in consistent units gives 5 m/s.",
+    "expr": "(1/(1*(1/10000)))*(1/2000)",
+    "exact": "5"
+  },
+  {
+    "id": "geophys_beta_lat45_scaled",
+    "source": "https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay3_pt3.pdf",
+    "reference": "MIT RES.12-001 Topics in Fluid Dynamics, Coriolis Tutorial Part 3, beta-plane f=f0+beta y",
+    "reason": "beta=2 Omega cos(phi)/a at 45 degrees with a=6371000 m, scaled by 1e11. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(2*(72921/1000000000)*cos(pi/4)/6371000*100000000000, digits: 16)",
+    "approx": 1.618676301707871,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_beta_equator_scaled",
+    "source": "https://ocw.mit.edu/courses/res-12-001-topics-in-fluid-dynamics-fall-2024/mitres_12_001_f24_essay3_pt3.pdf",
+    "reference": "MIT RES.12-001 Topics in Fluid Dynamics, Coriolis Tutorial Part 3, beta-plane",
+    "reason": "beta=2 Omega/a at the equator with a=6371000 m, scaled by 1e11. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(2*(72921/1000000000)/6371000*100000000000, digits: 16)",
+    "approx": 2.289153978967195,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_deformation_radius_metres",
+    "source": "https://ocw.mit.edu/courses/12-810-dynamics-of-the-atmosphere-spring-2008/1d6bdbcda6b9eab6cc75849cf32b0791_chapter_11.pdf",
+    "reference": "MIT 12.810 Dynamics of the Atmosphere, Chapter 11, shallow water equations",
+    "reason": "Rossby deformation radius sqrt(g H)/f with g=10, H=1000, f=1/10000 equals 1000000 m.",
+    "expr": "sqrt(10*1000)/(1/10000)",
+    "exact": "1000000"
+  },
+  {
+    "id": "geophys_deformation_radius_reduced_gravity",
+    "source": "https://ocw.mit.edu/courses/12-810-dynamics-of-the-atmosphere-spring-2008/1d6bdbcda6b9eab6cc75849cf32b0791_chapter_11.pdf",
+    "reference": "MIT 12.810 Dynamics of the Atmosphere, Chapter 11, shallow water equations",
+    "reason": "With reduced gravity g'=1/100, H=1000, f=1/10000, deformation radius sqrt(g' H)/f..; tolerance covers rounding. Allow four floating-point spacings at this magnitude.",
+    "expr": "numeric(sqrt((1/100)*1000)/(1/10000), digits: 16)",
+    "approx": 31622.776601683792,
+    "atol": 1.5e-11
+  },
+  {
+    "id": "geophys_long_rossby_wave_speed",
+    "source": "https://ocw.mit.edu/courses/12-810-dynamics-of-the-atmosphere-spring-2008/1d6bdbcda6b9eab6cc75849cf32b0791_chapter_11.pdf",
+    "reference": "MIT 12.810 Dynamics of the Atmosphere, Chapter 11, Rossby waves",
+    "reason": "Long Rossby wave phase speed c=-beta L_d^2 with beta=2e-11 and L_d=50000 m equals -1/20 m/s, westward.",
+    "expr": "-(2/100000000000)*50000^2",
+    "exact": "-1/20"
+  },
+  {
+    "id": "geophys_deep_water_phase_speed",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "Deep-water dispersion omega^2=g k gives phase speed sqrt(g/k); g=10, k=1/10 gives 10 m/s.",
+    "expr": "sqrt(10/(1/10))",
+    "exact": "10"
+  },
+  {
+    "id": "geophys_deep_water_group_speed",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "Deep-water group speed is half the phase speed, 5 m/s for g=10, k=1/10.",
+    "expr": "sqrt(10/(1/10))/2",
+    "exact": "5"
+  },
+  {
+    "id": "geophys_deep_water_omega",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "Deep-water frequency sqrt(g k) with g=10, k=1/10 equals 1 rad/s.",
+    "expr": "sqrt(10*(1/10))",
+    "exact": "1"
+  },
+  {
+    "id": "geophys_shallow_water_speed_depth10",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "Shallow-water speed sqrt(g H) with g=10, H=10 equals 10 m/s.",
+    "expr": "sqrt(10*10)",
+    "exact": "10"
+  },
+  {
+    "id": "geophys_shallow_water_speed_depth40",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "Shallow-water speed sqrt(g H) with g=10, H=40 equals 20 m/s.",
+    "expr": "sqrt(10*40)",
+    "exact": "20"
+  },
+  {
+    "id": "geophys_tsunami_speed_depth4000",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "Long-wave speed sqrt(g H) with g=10, H=4000 equals 200 m/s.",
+    "expr": "sqrt(10*4000)",
+    "exact": "200"
+  },
+  {
+    "id": "geophys_dispersion_omega_finite_depth",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "Dispersion omega^2=g k tanh(k D); g=10, k=1/10, D=10 gives omega=sqrt(tanh(1)). Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(sqrt(10*(1/10)*tanh(1)), digits: 16)",
+    "approx": 0.87269362089783,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_dispersion_phase_speed_finite_depth",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "Phase speed omega/k for g=10, k=1/10, D=10 is 10 sqrt(tanh(1)) m/s. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(10*sqrt(tanh(1)), digits: 16)",
+    "approx": 8.726936208978296,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_wave_energy_density_amplitude",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "Mean energy per area rho g a^2/2 with rho=1000, g=10, a=1/2 equals 1250 J/m2.",
+    "expr": "1000*10*(1/2)^2/2",
+    "exact": "1250"
+  },
+  {
+    "id": "geophys_wave_energy_density_height",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "Mean energy rho g H^2/8 with rho=1000, g=10, height H=2 equals 5000 J/m2.",
+    "expr": "1000*10*2^2/8",
+    "exact": "5000"
+  },
+  {
+    "id": "geophys_wave_energy_flux_deep",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "Energy flux is energy density times group speed: 1250 J/m2 times 5 m/s equals 6250 W/m.",
+    "expr": "(1000*10*(1/2)^2/2)*(sqrt(10/(1/10))/2)",
+    "exact": "6250"
+  },
+  {
+    "id": "geophys_wave_steepness",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "Steepness H/L with H=2 m and L=100 m equals 1/50.",
+    "expr": "2/100",
+    "exact": "1/50"
+  },
+  {
+    "id": "geophys_surface_orbital_velocity_deep",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "Surface orbital speed amplitude a omega with a=1/2 m and omega=sqrt(g k)=1 rad/s equals 1/2 m/s.",
+    "expr": "(1/2)*sqrt(10*(1/10))",
+    "exact": "1/2"
+  },
+  {
+    "id": "geophys_shallow_group_speed_nondispersive",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "In shallow water group and phase speeds both equal sqrt(g H); g=10, H=90 gives 30 m/s.",
+    "expr": "sqrt(10*90)",
+    "exact": "30"
+  },
+  {
+    "id": "geophys_kelvin_wave_speed",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/8fa4bc2f93e1f919f11ff1dbc5ed2522_MIT12_802S08_lec13.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 13, Kelvin wave",
+    "reason": "Kelvin wave speed c=sqrt(g D) with g=10, D=1000 equals 100 m/s.",
+    "expr": "sqrt(10*1000)",
+    "exact": "100"
+  },
+  {
+    "id": "geophys_kelvin_decay_scale_metres",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/8fa4bc2f93e1f919f11ff1dbc5ed2522_MIT12_802S08_lec13.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 13, Kelvin wave",
+    "reason": "Kelvin trapping scale c/f with c=100 m/s and f=1/10000 /s equals 1000000 m.",
+    "expr": "100/(1/10000)",
+    "exact": "1000000"
+  },
+  {
+    "id": "geophys_buoyancy_frequency",
+    "source": "https://ocw.mit.edu/courses/12-802-wave-motion-in-the-ocean-and-the-atmosphere-spring-2008/fcef6f0dcf0bc54a80cdf6a2d1d4f08b_MIT12_802S08_lec04.pdf",
+    "reference": "MIT 12.802 Wave Motion in the Ocean and the Atmosphere, Lecture 4, surface gravity wave dispersion and energy",
+    "reason": "N^2=-(g/rho) drho/dz; g=10, rho=1000, drho/dz=-1/100 gives N^2=1/10000, so N=1/100 /s.",
+    "expr": "sqrt((10/1000)*(1/100))",
+    "exact": "1/100"
+  },
+  {
+    "id": "geophys_p_wave_speed_lame",
+    "source": "https://www.ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/b78f19037066b01c0977aa9dda43b225_ch4.pdf",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 4, Seismology",
+    "reason": "Vp=sqrt((lambda+2 mu)/rho) with lambda=mu=30 GPa and rho=3000 kg/m3. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(sqrt((30+2*30)*1000000000/3000), digits: 16)",
+    "approx": 5477.2255750516615,
+    "atol": 1e-12
+  },
+  {
+    "id": "geophys_s_wave_speed_shear",
+    "source": "https://www.ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/b78f19037066b01c0977aa9dda43b225_ch4.pdf",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 4, Seismology",
+    "reason": "Vs=sqrt(mu/rho) with mu=30 GPa and rho=3000 kg/m3. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(sqrt(30*1000000000/3000), digits: 16)",
+    "approx": 3162.2776601683795,
+    "atol": 1e-12
+  },
+  {
+    "id": "geophys_poisson_ratio_from_vp_vs",
+    "source": "https://www.ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/b78f19037066b01c0977aa9dda43b225_ch4.pdf",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 4, Seismology",
+    "reason": "Poisson ratio ((Vp/Vs)^2-2)/(2((Vp/Vs)^2-1)) with Vp/Vs=sqrt(3) equals 1/4.",
+    "expr": "simplify(((sqrt(3))^2-2)/(2*((sqrt(3))^2-1)))",
+    "exact": "1/4"
+  },
+  {
+    "id": "geophys_p_travel_time_seconds",
+    "source": "https://ocw.mit.edu/courses/12-002-physics-and-chemistry-of-the-terrestrial-planets-fall-2008/a62921530c4948b882caa4e805a88381_MIT12_002f08_Lec11.pdf",
+    "reference": "MIT 12.002 Physics and Chemistry of the Terrestrial Planets, Lecture 11, seismic phases, travel times and Snell's law",
+    "reason": "Travel time distance/speed: 600 km at 6 km/s equals 100 s.",
+    "expr": "600/6",
+    "exact": "100"
+  },
+  {
+    "id": "geophys_s_travel_time_seconds",
+    "source": "https://ocw.mit.edu/courses/12-002-physics-and-chemistry-of-the-terrestrial-planets-fall-2008/a62921530c4948b882caa4e805a88381_MIT12_002f08_Lec11.pdf",
+    "reference": "MIT 12.002 Physics and Chemistry of the Terrestrial Planets, Lecture 11, seismic phases, travel times and Snell's law",
+    "reason": "With Vp=6 km/s and Vp/Vs=sqrt(3), S time over 600 km is 100 sqrt(3) s. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(600/(6/sqrt(3)), digits: 16)",
+    "approx": 173.20508075688772,
+    "atol": 1e-12
+  },
+  {
+    "id": "geophys_distance_from_s_minus_p",
+    "source": "https://ocw.mit.edu/courses/12-002-physics-and-chemistry-of-the-terrestrial-planets-fall-2008/a62921530c4948b882caa4e805a88381_MIT12_002f08_Lec11.pdf",
+    "reference": "MIT 12.002 Physics and Chemistry of the Terrestrial Planets, Lecture 11, seismic phases, travel times and Snell's law",
+    "reason": "Distance (ts-tp)/(1/Vs-1/Vp) with ts-tp=50 s, Vs=3, Vp=6 km/s equals 300 km.",
+    "expr": "50/(1/3-1/6)",
+    "exact": "300"
+  },
+  {
+    "id": "geophys_snell_sin_refracted",
+    "source": "https://ocw.mit.edu/courses/12-002-physics-and-chemistry-of-the-terrestrial-planets-fall-2008/a62921530c4948b882caa4e805a88381_MIT12_002f08_Lec11.pdf",
+    "reference": "MIT 12.002 Physics and Chemistry of the Terrestrial Planets, Lecture 11, seismic phases, travel times and Snell's law",
+    "reason": "Snell's law sin(i2)=(v2/v1) sin(i1); v2=8, v1=4, sin(i1)=1/4 gives sin(i2)=1/2.",
+    "expr": "(8/4)*(1/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "geophys_critical_angle_degrees",
+    "source": "https://ocw.mit.edu/courses/12-002-physics-and-chemistry-of-the-terrestrial-planets-fall-2008/a62921530c4948b882caa4e805a88381_MIT12_002f08_Lec11.pdf",
+    "reference": "MIT 12.002 Physics and Chemistry of the Terrestrial Planets, Lecture 11, seismic phases, travel times and Snell's law",
+    "reason": "Critical angle asin(1/2) converted to degrees is 30 degrees. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(asin(1/2)*180/pi, digits: 16)",
+    "approx": 30.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_ray_parameter",
+    "source": "https://ocw.mit.edu/courses/12-002-physics-and-chemistry-of-the-terrestrial-planets-fall-2008/a62921530c4948b882caa4e805a88381_MIT12_002f08_Lec11.pdf",
+    "reference": "MIT 12.002 Physics and Chemistry of the Terrestrial Planets, Lecture 11, seismic phases, travel times and Snell's law",
+    "reason": "Ray parameter p=sin(i)/v with sin(i)=1/2 and v=6 km/s equals 1/12 s/km.",
+    "expr": "(1/2)/6",
+    "exact": "1/12"
+  },
+  {
+    "id": "geophys_head_wave_intercept_time",
+    "source": "https://www.ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/b78f19037066b01c0977aa9dda43b225_ch4.pdf",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 4, Seismology",
+    "reason": "Intercept time 2 h sqrt(v2^2-v1^2)/(v1 v2) with h=15/2 km, v1=3, v2=5 km/s equals 4 s.",
+    "expr": "2*(15/2)*sqrt(5^2-3^2)/(3*5)",
+    "exact": "4"
+  },
+  {
+    "id": "geophys_crossover_distance_km",
+    "source": "https://www.ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/b78f19037066b01c0977aa9dda43b225_ch4.pdf",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 4, Seismology",
+    "reason": "Crossover distance 2 h sqrt((v2+v1)/(v2-v1)) with h=10 km, v1=3, v2=5 km/s is 20 sqrt(2) km. Rounded to 15 decimals; tolerance covers rounding.",
+    "expr": "numeric(20*sqrt(2), digits: 16)",
+    "approx": 28.284271247461902,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys_reflection_time_zero_offset",
+    "source": "https://www.ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/b78f19037066b01c0977aa9dda43b225_ch4.pdf",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 4, Seismology",
+    "reason": "Zero-offset two-way reflection time 2h/v with h=30 km, v=6 km/s equals 10 s.",
+    "expr": "2*30/6",
+    "exact": "10"
+  },
+  {
+    "id": "geophys_reflection_time_offset",
+    "source": "https://www.ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/b78f19037066b01c0977aa9dda43b225_ch4.pdf",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 4, Seismology",
+    "reason": "Reflection path sqrt((2h)^2+x^2)/v with h=30, x=80 km, v=10 km/s equals 10 s.",
+    "expr": "sqrt((2*30)^2+80^2)/10",
+    "exact": "10"
+  },
+  {
+    "id": "geophys_seismic_moment",
+    "source": "https://www.ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/b78f19037066b01c0977aa9dda43b225_ch4.pdf",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 4, Seismology",
+    "reason": "Seismic moment M0=mu A D with mu=3e10 Pa, A=1e8 m2, D=1 m equals 3e18 N m.",
+    "expr": "3*10^10*10^8*1",
+    "exact": "3000000000000000000"
+  },
+  {
+    "id": "geophys_moment_magnitude",
+    "source": "https://www.ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/b78f19037066b01c0977aa9dda43b225_ch4.pdf",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 4, Seismology",
+    "reason": "Mw=(2/3)(log10 M0-9.1); for log10 M0=18 this is (2/3)(89/10)=89/15.",
+    "expr": "(2/3)*(18-91/10)",
+    "exact": "89/15"
+  },
+  {
+    "id": "geophys_normal_incidence_reflection_coefficient",
+    "source": "https://www.ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/b78f19037066b01c0977aa9dda43b225_ch4.pdf",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 4, Seismology",
+    "reason": "Reflection coefficient (Z2-Z1)/(Z2+Z1) with impedances 30 and 10 in common units equals 1/2.",
+    "expr": "(30-10)/(30+10)",
+    "exact": "1/2"
+  }
+]

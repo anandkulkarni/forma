@@ -1,0 +1,453 @@
+[
+  {
+    "id": "prob37_urn_two_red",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 5",
+    "reason": "Choose 2 of 7 red and 1 of 5 blue, divided by all 3-subsets of 12.",
+    "expr": "(21*5)/220",
+    "exact": "21/44"
+  },
+  {
+    "id": "prob37_committee_three_women",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 1",
+    "reason": "Choose 3 of 4 women and 1 of 5 others, divided by all 4-subsets of 9.",
+    "expr": "(4*5)/126",
+    "exact": "10/63"
+  },
+  {
+    "id": "prob37_birthday_five_distinct",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 5",
+    "reason": "Sequentially avoid the previous birthdays among 365 equally likely days. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(365*364*363*362*361/365^5, digits: 16)",
+    "approx": 0.972864426300206,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob37_derangement_seven",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 5",
+    "reason": "Inclusion-exclusion for fixed points among 7 permutations gives the alternating reciprocal-factorial sum.",
+    "expr": "1-1+1/2-1/6+1/24-1/120+1/720-1/5040",
+    "exact": "103/280"
+  },
+  {
+    "id": "prob37_divisible_two_three_seven",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 3",
+    "reason": "Inclusion-exclusion over divisibility by 2, 3, and 7 using reciprocal densities.",
+    "expr": "1/2+1/3+1/7-1/6-1/14-1/21+1/42",
+    "exact": "5/7"
+  },
+  {
+    "id": "prob37_bayes_screening",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 7",
+    "reason": "Bayes' rule with prevalence 1/100, sensitivity 9/10, and false-positive rate 1/20.",
+    "expr": "((1/100)*(9/10))/((1/100)*(9/10)+(99/100)*(1/20))",
+    "exact": "2/13"
+  },
+  {
+    "id": "prob37_total_probability_defect",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 6",
+    "reason": "Condition on the two machines, with weights 3/10 and 7/10 and defect rates 1/50 and 1/20.",
+    "expr": "(3/10)*(1/50)+(7/10)*(1/20)",
+    "exact": "41/1000"
+  },
+  {
+    "id": "prob37_dice_sum_ten_first_odd",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 6",
+    "reason": "Among 18 outcomes with odd first die, only (5,5) sums to 10.",
+    "expr": "1/18",
+    "exact": "1/18"
+  },
+  {
+    "id": "prob37_independent_union",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 7",
+    "reason": "For independent events, add the probabilities and subtract their product.",
+    "expr": "3/8+5/9-(3/8)*(5/9)",
+    "exact": "13/18"
+  },
+  {
+    "id": "prob37_odds_against",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 4",
+    "reason": "Odds against are the complementary probability divided by the event probability 7/12.",
+    "expr": "(5/12)/(7/12)",
+    "exact": "5/7"
+  },
+  {
+    "id": "prob37_multinomial_counts",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 2",
+    "reason": "The multinomial coefficient for counts 4,3,1 is 280; multiply by the corresponding probability powers.",
+    "expr": "280*(1/2)^4*(1/3)^3*(1/6)",
+    "exact": "35/324"
+  },
+  {
+    "id": "prob37_coupon_collector_eight",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 9",
+    "reason": "The expected collection time for 8 types is 8 times the eighth harmonic number.",
+    "expr": "8*(1+1/2+1/3+1/4+1/5+1/6+1/7+1/8)",
+    "exact": "761/35"
+  },
+  {
+    "id": "prob37_hat_match_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 10",
+    "reason": "For 9 hats, the match-indicator variance calculation gives total variance 1.",
+    "expr": "9*(1/9)*(8/9)+9*8*(1/72-1/81)",
+    "exact": "1"
+  },
+  {
+    "id": "prob37_polya_two_red",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 6",
+    "reason": "After a red draw the urn has 4 red among 6, so multiply 3/5 by 4/6.",
+    "expr": "(3/5)*(4/6)",
+    "exact": "2/5"
+  },
+  {
+    "id": "prob37_four_door_switch",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 6",
+    "reason": "The prize is behind another door with probability 3/4; switching uniformly to one of two remaining doors then wins half the time.",
+    "expr": "(3/4)*(1/2)",
+    "exact": "3/8"
+  },
+  {
+    "id": "prob37_binomial_fifteen_six",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 11",
+    "reason": "Binomial probability with 15 trials, success probability 2/5, and exactly 6 successes; the coefficient is 5005.",
+    "expr": "5005*(2/5)^6*(3/5)^9",
+    "exact": "1260971712/6103515625"
+  },
+  {
+    "id": "prob37_binomial_variance_eighteen",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 11",
+    "reason": "Binomial variance is np(1-p) for n=18 and p=3/7.",
+    "expr": "18*(3/7)*(4/7)",
+    "exact": "216/49"
+  },
+  {
+    "id": "prob37_poisson_five_four",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 12",
+    "reason": "Poisson probability e^-5 5^4/4! for mean 5 and count 4. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-5)*625/24, digits: 16)",
+    "approx": 0.175467369767851,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob37_geometric_fourth_trial",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 14",
+    "reason": "Three failures at probability 5/8 precede a success at probability 3/8.",
+    "expr": "(5/8)^3*(3/8)",
+    "exact": "375/4096"
+  },
+  {
+    "id": "prob37_negative_binomial_two_failures",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 14",
+    "reason": "Choose positions of 2 failures among the first 5 trials, then require the fourth success; p=2/3.",
+    "expr": "10*(2/3)^4*(1/3)^2",
+    "exact": "160/729"
+  },
+  {
+    "id": "prob37_hypergeometric_two_special",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 5",
+    "reason": "Choose 2 of 7 special and 3 of 13 ordinary items, divided by all 5-subsets of 20.",
+    "expr": "(21*286)/15504",
+    "exact": "1001/2584"
+  },
+  {
+    "id": "prob37_discrete_uniform_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 10",
+    "reason": "A discrete uniform variable on 24 consecutive values has variance (24^2-1)/12.",
+    "expr": "(24^2-1)/12",
+    "exact": "575/12"
+  },
+  {
+    "id": "prob37_sampling_indicator_covariance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 24",
+    "reason": "Without-replacement indicators from 16 items with success fraction 3/8 have covariance -p(1-p)/15.",
+    "expr": "-((3/8)*(5/8))/15",
+    "exact": "-1/64"
+  },
+  {
+    "id": "prob37_discrete_second_moment",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 9",
+    "reason": "Weight squared values 4,1,16 by probabilities 1/6,1/2,1/3.",
+    "expr": "4*(1/6)+1*(1/2)+16*(1/3)",
+    "exact": "13/2"
+  },
+  {
+    "id": "prob37_affine_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 10",
+    "reason": "Multiplying by 3 multiplies variance 5/4 by 9; the shift does not matter.",
+    "expr": "9*(5/4)",
+    "exact": "45/4"
+  },
+  {
+    "id": "prob37_negative_binomial_mean_failures",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 14",
+    "reason": "Failures before 5 successes with p=5/8 have mean 5(1-p)/p.",
+    "expr": "5*(3/8)/(5/8)",
+    "exact": "3"
+  },
+  {
+    "id": "prob37_uniform_interval_probability",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 17",
+    "reason": "A uniform variable on length 10 falls in a length-3 interval with probability 3/10.",
+    "expr": "3/10",
+    "exact": "3/10"
+  },
+  {
+    "id": "prob37_uniform_variance_eleven",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 17",
+    "reason": "Uniform variance on an interval of length 11 is 11^2/12.",
+    "expr": "121/12",
+    "exact": "121/12"
+  },
+  {
+    "id": "prob37_exponential_median",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 19",
+    "reason": "The median of an exponential with rate 5/4 is log(2) divided by the rate. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((4/5)*log(2), digits: 16)",
+    "approx": 0.554517744447956,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob37_normal_density_peak",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 18",
+    "reason": "A normal density at its mean with standard deviation 3 equals 1/(3 sqrt(2 pi)). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1/(3*sqrt(2*pi)), digits: 16)",
+    "approx": 0.132980760133811,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob37_normal_affine_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 18",
+    "reason": "Scaling a variance-9 normal variable by 4 multiplies its variance by 16.",
+    "expr": "16*9",
+    "exact": "144"
+  },
+  {
+    "id": "prob37_gamma_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20",
+    "reason": "A gamma variable with shape 5 and rate 2 has variance shape/rate^2.",
+    "expr": "5/4",
+    "exact": "5/4"
+  },
+  {
+    "id": "prob37_beta_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20",
+    "reason": "For Beta(3,5), variance is 3*5/((3+5)^2(3+5+1)).",
+    "expr": "15/(64*9)",
+    "exact": "5/192"
+  },
+  {
+    "id": "prob37_cauchy_central_probability",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20",
+    "reason": "Standard Cauchy probability between -1 and 1 is (2/pi) arctan(1). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(2*atan(1)/pi, digits: 16)",
+    "approx": 0.5,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob37_laplace_upper_tail",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20",
+    "reason": "For Laplace scale 2, the upper tail beyond 2 is (1/2)e^-1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-1)/2, digits: 16)",
+    "approx": 0.183939720585721,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob37_rayleigh_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 20",
+    "reason": "A Rayleigh variable with sigma 2 has mean 2 sqrt(pi/2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(2*sqrt(pi/2), digits: 16)",
+    "approx": 2.506628274631001,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob37_covariance_from_moments",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 24",
+    "reason": "Covariance is E[XY]-E[X]E[Y]=15/2-2*3.",
+    "expr": "15/2-2*3",
+    "exact": "3/2"
+  },
+  {
+    "id": "prob37_correlation_from_covariance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 24",
+    "reason": "Correlation divides covariance 6 by standard deviations 2 and 5.",
+    "expr": "6/(2*5)",
+    "exact": "3/5"
+  },
+  {
+    "id": "prob37_tower_conditional_means",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 25",
+    "reason": "Average conditional means 2 and 5 with probabilities 1/3 and 2/3.",
+    "expr": "2*(1/3)+5*(2/3)",
+    "exact": "4"
+  },
+  {
+    "id": "prob37_total_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 25",
+    "reason": "Expected conditional variance 3 plus variance 9/4 of equally likely conditional means 1 and 4.",
+    "expr": "3+9/4",
+    "exact": "21/4"
+  },
+  {
+    "id": "prob37_conditional_normal_mean",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 25",
+    "reason": "With mean 10, sd 5, correlation 3/5, and x one sd above its mean, add (3/5)*5.",
+    "expr": "10+(3/5)*5",
+    "exact": "13"
+  },
+  {
+    "id": "prob37_wald_random_sum",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 23",
+    "reason": "Wald's identity multiplies expected count 7 by expected summand 3/2.",
+    "expr": "7*(3/2)",
+    "exact": "21/2"
+  },
+  {
+    "id": "prob37_variance_sum_covariance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 24",
+    "reason": "Var(X+Y)=4+9+2(-3).",
+    "expr": "4+9+2*(-3)",
+    "exact": "7"
+  },
+  {
+    "id": "prob37_conditional_normal_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 25",
+    "reason": "Conditional variance is 25(1-(3/5)^2).",
+    "expr": "25*(1-(3/5)^2)",
+    "exact": "16"
+  },
+  {
+    "id": "prob37_nested_indicator_covariance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 24",
+    "reason": "If B implies A, covariance is P(B)-P(A)P(B)=1/3-(1/2)(1/3).",
+    "expr": "1/3-(1/2)*(1/3)",
+    "exact": "1/6"
+  },
+  {
+    "id": "prob37_bernoulli_mgf_log_two",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26",
+    "reason": "Bernoulli(3/7) MGF at log 2 is 4/7+(3/7)*2.",
+    "expr": "4/7+6/7",
+    "exact": "10/7"
+  },
+  {
+    "id": "prob37_normal_mgf_third",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26",
+    "reason": "Normal mean 2, variance 9 MGF at 1/3 is exp(2/3+9/(2*9)). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(7/6), digits: 16)",
+    "approx": 3.211270543153561,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob37_uniform_mgf_log_two",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26",
+    "reason": "Uniform(0,4) MGF at log 2 is (2^4-1)/(4 log 2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(15/(4*log(2)), digits: 16)",
+    "approx": 5.410106403333613,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob37_geometric_pgf_half",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 26",
+    "reason": "Geometric trials p=2/5 PGF at s=1/2 is ps/(1-(1-p)s).",
+    "expr": "((2/5)*(1/2))/(1-(3/5)*(1/2))",
+    "exact": "2/7"
+  },
+  {
+    "id": "prob37_chebyshev_bound",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 27",
+    "reason": "Chebyshev bounds deviation 8 with variance 16 by 16/8^2.",
+    "expr": "16/64",
+    "exact": "1/4"
+  },
+  {
+    "id": "prob37_cantelli_bound",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 27",
+    "reason": "Cantelli's one-sided bound with variance 9 and deviation 6 is 9/(9+36).",
+    "expr": "9/(9+36)",
+    "exact": "1/5"
+  },
+  {
+    "id": "prob37_markov_two_step_return",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 32",
+    "reason": "Two-step return is (4/5)^2+(1/5)(3/10).",
+    "expr": "(4/5)^2+(1/5)*(3/10)",
+    "exact": "7/10"
+  },
+  {
+    "id": "prob37_binary_entropy_quarter",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 33",
+    "reason": "Binary entropy at p=1/4, measured in bits. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-((1/4)*log(1/4)+(3/4)*log(3/4))/log(2), digits: 16)",
+    "approx": 0.811278124459133,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob37_bsc_capacity_quarter",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 33",
+    "reason": "Binary symmetric channel capacity at crossover 1/4 is 1 minus binary entropy at 1/4. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1+((1/4)*log(1/4)+(3/4)*log(3/4))/log(2), digits: 16)",
+    "approx": 0.188721875540867,
+    "atol": 1e-14
+  },
+  {
+    "id": "prob37_jensen_square_gap",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Lecture 31",
+    "reason": "For X equally 0 or 4, E[X^2]-(E X)^2=8-4.",
+    "expr": "8-4",
+    "exact": "4"
+  }
+]

@@ -425,6 +425,7 @@ class CliSweepTests(unittest.TestCase):
     def invoke(self, *args, stdin="", code=0):
         proc = subprocess.run(
             [sys.executable, "-m", "forma", *args],
+            check=False,
             text=True,
             encoding="utf8",
             input=stdin,

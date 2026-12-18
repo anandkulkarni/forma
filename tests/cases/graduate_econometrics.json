@@ -1,0 +1,495 @@
+[
+  {
+    "id": "gecon22_wald_estimator",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "Wald ratio: outcome gap 10-4 over take-up gap 5-2.",
+    "expr": "(10-4)/(5-2)",
+    "exact": "2"
+  },
+  {
+    "id": "gecon22_iv_covariance_ratio",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "Just-identified IV is Cov(z,y)/Cov(z,x)=18/6.",
+    "expr": "18/6",
+    "exact": "3"
+  },
+  {
+    "id": "gecon22_reduced_form_first_stage_ratio",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "Reduced form 12/4=3 divided by first stage 6/4=3/2 gives 2.",
+    "expr": "(12/4)/(6/4)",
+    "exact": "2"
+  },
+  {
+    "id": "gecon22_ols_endogeneity_bias",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "OLS plim beta+Cov(x,u)/Var(x)=2+(-3/5).",
+    "expr": "2+(-3)/5",
+    "exact": "7/5"
+  },
+  {
+    "id": "gecon22_iv_exclusion_bias",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "Invalid instrument bias Cov(z,u)/Cov(z,x)=(1/5)/(2/5)=1/2 added to beta=2.",
+    "expr": "2+(1/5)/(2/5)",
+    "exact": "5/2"
+  },
+  {
+    "id": "gecon22_first_stage_f",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "Single excluded instrument: F=(R2/(1-R2))(n-k) with R2=1/5, n-k=100.",
+    "expr": "((1/5)/(1-1/5))*100",
+    "exact": "25"
+  },
+  {
+    "id": "gecon22_first_stage_partial_r2",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "SSR falls 100 to 80, so partial R2=(100-80)/100.",
+    "expr": "(100-80)/100",
+    "exact": "1/5"
+  },
+  {
+    "id": "gecon22_tsls_scalar",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "Scalar 2SLS (x'Pz y)/(x'Pz x) with cross-products 30 and 12.",
+    "expr": "30/12",
+    "exact": "5/2"
+  },
+  {
+    "id": "gecon22_complier_share",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "Complier share is first stage P(D=1|Z=1)-P(D=1|Z=0)=3/5-1/5.",
+    "expr": "3/5-1/5",
+    "exact": "2/5"
+  },
+  {
+    "id": "gecon22_late_itt_ratio",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "LATE=ITT/first stage=(3/10)/(3/5).",
+    "expr": "(3/10)/(3/5)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gecon22_sargan_statistic",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "Sargan J=n*R2 of residuals on instruments: 200*(3/100).",
+    "expr": "200*(3/100)",
+    "exact": "6"
+  },
+  {
+    "id": "gecon22_hausman_variance_difference",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "Hausman variance is Var(IV)-Var(OLS)=9/100-4/100.",
+    "expr": "9/100-4/100",
+    "exact": "1/20"
+  },
+  {
+    "id": "gecon22_hausman_statistic",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "Coefficient gap 3/10 squared over variance difference 1/20.",
+    "expr": "(3/10)^2/(1/20)",
+    "exact": "9/5"
+  },
+  {
+    "id": "gecon22_concentration_parameter",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "Concentration n*pi^2/sigma_v^2=100*(9/100)/(9/100).",
+    "expr": "100*((3/10)^2/(9/100))",
+    "exact": "100"
+  },
+  {
+    "id": "gecon22_anderson_rubin_statistic",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "AR statistic n*g^2/Var(z'u) with g=1/10, variance 1/2, n=200: 200*(1/100)/(1/2).",
+    "expr": "200*((1/10)^2/(1/2))",
+    "exact": "4"
+  },
+  {
+    "id": "gecon22_iv_asymptotic_variance",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 2: Structural Equations Models and IV",
+    "reason": "Scalar IV variance sigma_u^2/(n*Cov(z,x)^2/Var(z)) with values 4, n=100, ratio 1/4: 4/(100/4).",
+    "expr": "4/(100*(1/4))",
+    "exact": "4/25"
+  },
+  {
+    "id": "gecon22_gmm_moment_mean",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 3: Structural Equations Models and GMM",
+    "reason": "Sample moment is the mean of residuals 2,-1,4,3: sum 8 over 4.",
+    "expr": "(2-1+4+3)/4",
+    "exact": "2"
+  },
+  {
+    "id": "gecon22_gmm_jacobian_entry",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 3: Structural Equations Models and GMM",
+    "reason": "For g=z(y-theta*x), derivative wrt theta is -mean(zx)=-(2+4+6)/3.",
+    "expr": "-(2+4+6)/3",
+    "exact": "-4"
+  },
+  {
+    "id": "gecon22_gmm_optimal_weight",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 3: Structural Equations Models and GMM",
+    "reason": "Optimal scalar weight is inverse moment variance 1/(9/4).",
+    "expr": "1/(9/4)",
+    "exact": "4/9"
+  },
+  {
+    "id": "gecon22_gmm_efficient_variance",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 3: Structural Equations Models and GMM",
+    "reason": "Efficient variance 1/(G'Omega^-1 G), G=2, Omega=8: 1/(4/8).",
+    "expr": "1/(2*(1/8)*2)",
+    "exact": "2"
+  },
+  {
+    "id": "gecon22_gmm_sandwich_variance",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 3: Structural Equations Models and GMM",
+    "reason": "Sandwich (G'WG)^-1 G'W Omega W G (G'WG)^-1 with G=1,W=1/2,Omega=3: (1/2)^-1*(3/4)*(1/2)^-1.",
+    "expr": "(1/(1/2))*((1/2)*3*(1/2))*(1/(1/2))",
+    "exact": "3"
+  },
+  {
+    "id": "gecon22_gmm_j_statistic",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 3: Structural Equations Models and GMM",
+    "reason": "J=n*g'Wg with n=100, g=[1/10,-1/5], W=I: 100*(1/100+1/25).",
+    "expr": "100*((1/10)^2+(1/5)^2)",
+    "exact": "5"
+  },
+  {
+    "id": "gecon22_gmm_weighted_average",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 3: Structural Equations Models and GMM",
+    "reason": "Overidentified scalar GMM with weights 1 and 3 on estimates 2 and 4: (2+12)/4.",
+    "expr": "(1*2+3*4)/(1+3)",
+    "exact": "7/2"
+  },
+  {
+    "id": "gecon22_gmm_objective_value",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 3: Structural Equations Models and GMM",
+    "reason": "Objective g'Wg, g=[1/2,1/3], W=diag(4,9): 4/4+9/9.",
+    "expr": "4*(1/2)^2+9*(1/3)^2",
+    "exact": "2"
+  },
+  {
+    "id": "gecon22_euler_beta_from_rate",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 4: Euler Equations, Nonlinear GMM",
+    "reason": "Euler equation with gross return 21/20 and unit growth implies beta=20/21.",
+    "expr": "1/(21/20)",
+    "exact": "20/21"
+  },
+  {
+    "id": "gecon22_euler_moment_residual",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 4: Euler Equations, Nonlinear GMM",
+    "reason": "Moment beta*R*(c'/c)^-gamma-1 with beta=19/20,R=21/20, growth factor term 20/21: product minus 1.",
+    "expr": "(19/20)*(21/20)*(20/21)-1",
+    "exact": "-1/20"
+  },
+  {
+    "id": "gecon22_simulated_gmm_bias_factor",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 3: Structural Equations Models and GMM",
+    "reason": "Simulated GMM variance inflation factor 1+1/S with S=4 simulations.",
+    "expr": "1+1/4",
+    "exact": "5/4"
+  },
+  {
+    "id": "gecon22_minimum_distance_estimate",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 3: Structural Equations Models and GMM",
+    "reason": "MD estimate (H'WH)^-1 H'W pi with H=[1,2], W=I, pi=[3,5]: (3+10)/(1+4).",
+    "expr": "(1*3+2*5)/(1^2+2^2)",
+    "exact": "13/5"
+  },
+  {
+    "id": "gecon22_newey_west_bartlett_weight",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.384 Lectures 2-3: Limit Theorems, OLS, and HAC",
+    "reason": "Bartlett weight at lag 2 with bandwidth 4 is 1-2/(4+1).",
+    "expr": "1-2/(4+1)",
+    "exact": "3/5"
+  },
+  {
+    "id": "gecon22_hac_long_run_variance",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.384 Lectures 2-3: Limit Theorems, OLS, and HAC",
+    "reason": "Long-run variance gamma0+2*w1*gamma1=4+2*(1/2)*1.",
+    "expr": "4+2*(1/2)*1",
+    "exact": "5"
+  },
+  {
+    "id": "gecon22_gmm_two_step_weight_entry",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 3: Structural Equations Models and GMM",
+    "reason": "Two-step weight is inverse of estimated moment covariance diag entry 16/9.",
+    "expr": "1/(16/9)",
+    "exact": "9/16"
+  },
+  {
+    "id": "gecon22_gmm_linear_solve_first",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 3: Structural Equations Models and GMM",
+    "reason": "Linear GMM normal equations [[4,1],[1,3]]theta=[9,7] give theta1=(27-7)/11.",
+    "setup": "A := [[4,1],[1,3]]",
+    "expr": "linearSolve(A,[9,7]).solution[1]",
+    "exact": "20/11"
+  },
+  {
+    "id": "gecon22_gmm_linear_solve_second",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 3: Structural Equations Models and GMM",
+    "reason": "Same normal equations give theta2=(28-9)/11.",
+    "setup": "A := [[4,1],[1,3]]",
+    "expr": "linearSolve(A,[9,7]).solution[2]",
+    "exact": "19/11"
+  },
+  {
+    "id": "gecon22_ar1_mean",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lecture 1: Stationarity, Lag Operator, ARMA",
+    "reason": "AR(1) mean mu/(1-rho)=2/(1-1/2).",
+    "expr": "2/(1-1/2)",
+    "exact": "4"
+  },
+  {
+    "id": "gecon22_ar1_variance",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lecture 1: Stationarity, Lag Operator, ARMA",
+    "reason": "AR(1) variance sigma^2/(1-rho^2)=3/(1-1/4).",
+    "expr": "3/(1-(1/2)^2)",
+    "exact": "4"
+  },
+  {
+    "id": "gecon22_ar1_autocovariance_lag2",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lecture 1: Stationarity, Lag Operator, ARMA",
+    "reason": "Lag-2 autocovariance rho^2*gamma0=(1/4)*8.",
+    "expr": "(1/2)^2*8",
+    "exact": "2"
+  },
+  {
+    "id": "gecon22_ar1_forecast_two_step",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lecture 1: Stationarity, Lag Operator, ARMA",
+    "reason": "Two-step forecast mean+rho^2(y-mean)=4+(1/4)(12-4).",
+    "expr": "4+(1/2)^2*(12-4)",
+    "exact": "6"
+  },
+  {
+    "id": "gecon22_ar1_forecast_error_variance",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lecture 1: Stationarity, Lag Operator, ARMA",
+    "reason": "Two-step forecast error variance sigma^2(1+rho^2)=4*(1+1/4).",
+    "expr": "4*(1+(1/2)^2)",
+    "exact": "5"
+  },
+  {
+    "id": "gecon22_ar1_half_life",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lecture 1: Stationarity, Lag Operator, ARMA",
+    "reason": "Half-life log(1/2)/log(4/5) for rho=4/5. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(1/2)/log(4/5), digits: 16)",
+    "approx": 3.10628371950539,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon22_ma1_variance",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lecture 1: Stationarity, Lag Operator, ARMA",
+    "reason": "MA(1) variance (1+theta^2)sigma^2=(1+1/4)*4.",
+    "expr": "(1+(1/2)^2)*4",
+    "exact": "5"
+  },
+  {
+    "id": "gecon22_ma1_autocorrelation",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lecture 1: Stationarity, Lag Operator, ARMA",
+    "reason": "MA(1) lag-1 autocorrelation theta/(1+theta^2)=(1/2)/(5/4).",
+    "expr": "(1/2)/(1+(1/2)^2)",
+    "exact": "2/5"
+  },
+  {
+    "id": "gecon22_arma_long_run_variance",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lecture 1: Stationarity, Lag Operator, ARMA",
+    "reason": "Long-run variance sigma^2(1+theta)^2/(1-rho)^2=1*(3/2)^2/(1/2)^2.",
+    "expr": "1*(1+1/2)^2/(1-1/2)^2",
+    "exact": "9"
+  },
+  {
+    "id": "gecon22_spectral_density_zero_scaled",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lecture 1: Stationarity, Lag Operator, ARMA",
+    "reason": "2*pi*f(0) equals long-run variance 9 for the ARMA above, so scaled density is 9.",
+    "expr": "(1+1/2)^2/(1-1/2)^2",
+    "exact": "9"
+  },
+  {
+    "id": "gecon22_adf_t_statistic",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lectures 17-20: Unit Roots and Cointegration",
+    "reason": "ADF t ratio coefficient -1/10 over standard error 1/25.",
+    "expr": "(-1/10)/(1/25)",
+    "exact": "-5/2"
+  },
+  {
+    "id": "gecon22_cointegration_residual",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lectures 17-20: Unit Roots and Cointegration",
+    "reason": "Residual y-beta*x=10-(3/2)*6.",
+    "expr": "10-(3/2)*6",
+    "exact": "1"
+  },
+  {
+    "id": "gecon22_ecm_adjustment",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lectures 17-20: Unit Roots and Cointegration",
+    "reason": "Error-correction term alpha*ECT with alpha=-1/4 and ECT=8.",
+    "expr": "(-1/4)*8",
+    "exact": "-2"
+  },
+  {
+    "id": "gecon22_var_impulse_response",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lectures 10-11: VARs",
+    "reason": "VAR(1) impulse at horizon 2 is (A^2)[1,1] for A=[[1/2,1/4],[0,1/3]]: 1/4.",
+    "setup": "A := [[1/2,1/4],[0,1/3]]",
+    "expr": "(A*A)[1,1]",
+    "exact": "1/4"
+  },
+  {
+    "id": "gecon22_granger_f_statistic",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lectures 10-11: VARs",
+    "reason": "Granger F=((SSRr-SSRu)/q)/(SSRu/(n-k))=((110-100)/2)/(100/50).",
+    "expr": "((110-100)/2)/(100/50)",
+    "exact": "5/2"
+  },
+  {
+    "id": "gecon22_kalman_update",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lecture 21: State Space Models, Kalman Filter",
+    "reason": "Posterior mean prior 2 plus gain 3/4 times innovation 8-2.",
+    "expr": "2+(3/4)*(8-2)",
+    "exact": "13/2"
+  },
+  {
+    "id": "gecon22_garch_unconditional_variance",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Lecture 1: Stationarity, Lag Operator, ARMA",
+    "reason": "GARCH(1,1) unconditional variance omega/(1-alpha-beta)=1/(1-1/10-4/5).",
+    "expr": "1/(1-1/10-4/5)",
+    "exact": "10"
+  },
+  {
+    "id": "gecon22_within_demeaned_value",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 8: Linear Panel Data Models",
+    "reason": "Within transform subtracts unit mean: 10-(4+10+16)/3.",
+    "expr": "10-(4+10+16)/3",
+    "exact": "0"
+  },
+  {
+    "id": "gecon22_first_difference_slope",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 8: Linear Panel Data Models",
+    "reason": "FD slope sum(dx*dy)/sum(dx^2)=14/7.",
+    "expr": "14/7",
+    "exact": "2"
+  },
+  {
+    "id": "gecon22_random_effects_theta",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 8: Linear Panel Data Models",
+    "reason": "RE theta=1-sqrt(sigma_e^2/(sigma_e^2+T*sigma_alpha^2)) with variances 4,3 and T=4: 1-sqrt(4/16). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1-sqrt(4/(4+4*3)), digits: 16)",
+    "approx": 0.5,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon22_hausman_panel_statistic",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 8: Linear Panel Data Models",
+    "reason": "Hausman (bFE-bRE)^2/(VarFE-VarRE) with gap 1/5 and variance difference 1/50.",
+    "expr": "(1/5)^2/(1/50)",
+    "exact": "2"
+  },
+  {
+    "id": "gecon22_did_estimate",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 8: Linear Panel Data Models",
+    "reason": "DiD (12-8)-(7-5) treated change minus control change.",
+    "expr": "(12-8)-(7-5)",
+    "exact": "2"
+  },
+  {
+    "id": "gecon22_twfe_residual_df",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 8: Linear Panel Data Models",
+    "reason": "Residual df NT-N-T+1-k with N=20,T=5,k=3: 100-20-5+1-3.",
+    "expr": "20*5-20-5+1-3",
+    "exact": "73"
+  },
+  {
+    "id": "gecon22_first_difference_error_variance",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 8: Linear Panel Data Models",
+    "reason": "FD of iid errors has variance 2*sigma^2=2*9/4.",
+    "expr": "2*(9/4)",
+    "exact": "9/2"
+  },
+  {
+    "id": "gecon22_nickell_bias_approx",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 8: Linear Panel Data Models",
+    "reason": "Nickell bias approximation -(1+rho)/(T-1) with rho=1/2, T=6.",
+    "expr": "-(1+1/2)/(6-1)",
+    "exact": "-3/10"
+  },
+  {
+    "id": "gecon22_arellano_bond_moment_count",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 8: Linear Panel Data Models",
+    "reason": "AB level instruments for T=6: (T-2)(T-1)/2=4*5/2.",
+    "expr": "(6-2)*(6-1)/2",
+    "exact": "10"
+  },
+  {
+    "id": "gecon22_within_r2",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 8: Linear Panel Data Models",
+    "reason": "Within R2=1-SSR/SST within =1-20/80.",
+    "expr": "1-20/80",
+    "exact": "3/4"
+  },
+  {
+    "id": "gecon22_unbalanced_observations",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 8: Linear Panel Data Models",
+    "reason": "Unbalanced panel total observations sum of unit lengths 4+5+3+6.",
+    "expr": "4+5+3+6",
+    "exact": "18"
+  }
+]

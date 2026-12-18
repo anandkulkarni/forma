@@ -1,0 +1,630 @@
+[
+  {
+    "id": "ser33_rational_limit",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "With x=1/n, (6n+11)/(3n-4) becomes (6+11x)/(3-4x), tending to 6/3=2.",
+    "setup": "symbol x: Real",
+    "expr": "limit((6+11*x)/(3-4*x), x, 0)",
+    "exact": "2"
+  },
+  {
+    "id": "ser33_quadratic_ratio_limit",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Divide numerator and denominator by n^2 (x=1/n): (5-3x)/(2+7x^2) tends to 5/2.",
+    "setup": "symbol x: Real",
+    "expr": "limit((5-3*x)/(2+7*x^2), x, 0)",
+    "exact": "5/2"
+  },
+  {
+    "id": "ser33_sqrt_difference_limit",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Rationalizing (sqrt(4+9x)-2)/x gives 9/(sqrt(4+9x)+2), tending to 9/4.",
+    "setup": "symbol x: Real",
+    "expr": "limit((sqrt(4+9*x)-2)/x, x, 0)",
+    "exact": "9/4"
+  },
+  {
+    "id": "ser33_sine_over_n_limit",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "sin(7x)/x = 7*sin(7x)/(7x) tends to 7.",
+    "setup": "symbol x: Real",
+    "expr": "limit(sin(7*x)/x, x, 0)",
+    "exact": "7"
+  },
+  {
+    "id": "ser33_exponential_limit_five",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "(1+5/n)^n tends to e^5, encoded with x=1/n. Approximate value.; atol 1e-14 covers rounding. Allow four floating-point spacings at this magnitude.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(limit((1+5*x)^(1/x), x, 0, side: \"right\"), digits: 16)",
+    "approx": 148.4131591025766,
+    "atol": 1.1e-13
+  },
+  {
+    "id": "ser33_exponential_limit_negative_four",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "(1-4/n)^n tends to e^-4, encoded with x=1/n. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(limit((1-4*x)^(1/x), x, 0, side: \"right\"), digits: 16)",
+    "approx": 0.018315638888734,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_geometric_term_ratio",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Consecutive geometric terms have ratio -3/7.",
+    "expr": "(-3/7)^15/(-3/7)^14",
+    "exact": "-3/7"
+  },
+  {
+    "id": "ser33_arithmetic_forty_first_term",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Arithmetic term a41 = -3 + 40*6 = 237.",
+    "expr": "-3+40*6",
+    "exact": "237"
+  },
+  {
+    "id": "ser33_fibonacci_ratio",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Consecutive Fibonacci numbers 377 and 233 have ratio 377/233.",
+    "expr": "[1,1,2,3,5,8,13,21,34,55,89,144,233,377][14]/[1,1,2,3,5,8,13,21,34,55,89,144,233,377][13]",
+    "exact": "377/233"
+  },
+  {
+    "id": "ser33_recursive_closed_form",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "The recurrence solution 2+7/4^n at n=5 equals 2+7/1024.",
+    "expr": "2+7/4^5",
+    "exact": "2055/1024"
+  },
+  {
+    "id": "ser33_cesaro_harmonic_average",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Cesaro mean of the first 30 harmonic terms is H30/30, evaluated exactly as a fraction.",
+    "expr": "sum(i in 1..30, 1/i)/30",
+    "exact": "9304682830147/69872686884000"
+  },
+  {
+    "id": "ser33_squeeze_bound",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "|cos(n)|/n^2 <= 1/n^2, so at n=9 the squeeze bound is 1/81.",
+    "expr": "1/9^2",
+    "exact": "1/81"
+  },
+  {
+    "id": "ser33_root_sequence_256",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "256^(1/256) evaluated directly. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(256^(1/256), digits: 16)",
+    "approx": 1.021897148654117,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_stirling_ratio_twelve",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "12! divided by sqrt(24 pi)(12/e)^12, Stirling's approximation ratio. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(product(i in 1..12, i)/(sqrt(24*pi)*(12/e)^12), digits: 16)",
+    "approx": 1.006966997496189,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_harmonic_minus_log_200",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "H200 - log(200), approaching the Euler-Mascheroni constant. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sum(i in 1..200, 1/i)-log(200), digits: 16)",
+    "approx": 0.579713581573408,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_ratio_test_cubic_geometric",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "For n^3/4^n the ratio tends to 1/4, encoded as (1+x)^3/4 at x=0.",
+    "setup": "symbol x: Real",
+    "expr": "limit((1+x)^3/4, x, 0)",
+    "exact": "1/4"
+  },
+  {
+    "id": "ser33_ratio_test_exponential_factorial",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "For 5^n/n! the ratio 5/(n+1) tends to 0, encoded with x=1/n.",
+    "setup": "symbol x: Real",
+    "expr": "limit(5*x/(1+x), x, 0)",
+    "exact": "0"
+  },
+  {
+    "id": "ser33_ratio_test_factorial_growth",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "For n!/10^n the ratio at n=20 is 21/10 > 1, and ratios grow, so terms diverge.",
+    "expr": "21/10 > 1",
+    "boolean": true
+  },
+  {
+    "id": "ser33_root_test_rational_power",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "The nth root of (3n/(4n+1))^n is 3n/(4n+1), tending to 3/4.",
+    "setup": "symbol x: Real",
+    "expr": "limit(3/(4+x), x, 0)",
+    "exact": "3/4"
+  },
+  {
+    "id": "ser33_root_test_exponential_limit",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "The nth root of (1+1/n)^(n^2) tends to e, encoded with x=1/n. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(limit((1+x)^(1/x), x, 0, side: \"right\"), digits: 16)",
+    "approx": 2.718281828459045,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_integral_test_tail_p_four",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Integral of t^-4 from 3 to infinity is 1/(3*3^3)=1/81, encoded as a limit.",
+    "setup": "symbol x: Real, t: Real",
+    "expr": "limit(integrate(1/t^4, t, 3, 1/x), x, 0, side: \"right\")",
+    "exact": "1/81"
+  },
+  {
+    "id": "ser33_integral_test_tail_p_three_half",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Integral of t^(-3/2) from 4 to infinity is 2/sqrt(4)=1.",
+    "setup": "symbol x: Real, t: Real",
+    "expr": "limit(integrate(1/t^(3/2), t, 4, 1/x), x, 0, side: \"right\")",
+    "exact": "1"
+  },
+  {
+    "id": "ser33_limit_comparison_cubic",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "(7n+2)/(n^3+1) divided by 1/n^2 tends to 7, so it converges like sum 1/n^2.",
+    "setup": "symbol x: Real",
+    "expr": "limit((7+2*x)/(1+x^3), x, 0)",
+    "exact": "7"
+  },
+  {
+    "id": "ser33_comparison_telescoping_bound",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Partial sum of 1/(n(n+2)) to n=12, a telescoping comparison bound.",
+    "expr": "sum(n in 1..12, 1/(n*(n+2)))",
+    "exact": "123/182"
+  },
+  {
+    "id": "ser33_divergence_nth_term",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "(4n+1)/(2n+3) tends to 2, not zero, so the series diverges by the nth-term test.",
+    "setup": "symbol x: Real",
+    "expr": "limit((4+x)/(2+3*x), x, 0)",
+    "exact": "2"
+  },
+  {
+    "id": "ser33_alternating_error_bound_cube",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Alternating series error after 12 terms of sum (-1)^(n+1)/n^3 is at most 1/13^3.",
+    "expr": "1/13^3",
+    "exact": "1/2197"
+  },
+  {
+    "id": "ser33_alternating_odd_partial_sum",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Leibniz partial sum 1-1/3+1/5-1/7+1/9 evaluated exactly.",
+    "expr": "sum(n in 1..5, (-1)^(n+1)/(2*n-1))",
+    "exact": "263/315"
+  },
+  {
+    "id": "ser33_absolute_geometric_sum",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Sum of (4/9)^n from n=0 is 1/(1-4/9)=9/5.",
+    "expr": "1/(1-abs(-4/9))",
+    "exact": "9/5"
+  },
+  {
+    "id": "ser33_alternating_harmonic_error_thirty",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Alternating harmonic error after 30 terms is at most 1/31.",
+    "expr": "1/31",
+    "exact": "1/31"
+  },
+  {
+    "id": "ser33_raabe_test_inverse_cube",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Raabe quantity n(1-(n/(n+1))^3) tends to 3 > 1, so sum 1/n^3 converges.",
+    "setup": "symbol x: Real",
+    "expr": "limit((1-(1/(1+x))^3)/x, x, 0)",
+    "exact": "3"
+  },
+  {
+    "id": "ser33_geometric_partial_ten",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Finite geometric sum of 7*(2/5)^n for n=0..9 evaluated exactly.",
+    "expr": "sum(n in 0..9, 7*(2/5)^n)",
+    "exact": "22784069/1953125"
+  },
+  {
+    "id": "ser33_arithmetico_geometric_sum",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Sum n/4^n from n=1 is r/(1-r)^2 with r=1/4, giving 4/9.",
+    "expr": "(1/4)/(1-1/4)^2",
+    "exact": "4/9"
+  },
+  {
+    "id": "ser33_square_geometric_sum",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Sum n^2/3^n from n=1 is r(1+r)/(1-r)^3 with r=1/3.",
+    "expr": "(1/3)*(1+1/3)/(1-1/3)^3",
+    "exact": "3/2"
+  },
+  {
+    "id": "ser33_telescoping_log_sum",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Sum log((n+2)/(n+1)) for n=1..12 telescopes to log(14/2)=log(7). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(simplify(sum(n in 1..12, log((n+2)/(n+1)))), digits: 16)",
+    "approx": 1.945910149055313,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_partial_fraction_sum_fifteen",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Partial sum of 1/(n(n+4)) to n=15 evaluated exactly.",
+    "expr": "sum(n in 1..15, 1/(n*(n+4)))",
+    "exact": "86225/186048"
+  },
+  {
+    "id": "ser33_basel_partial_fifteen",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Basel partial sum of 1/n^2 to n=15 evaluated exactly.",
+    "expr": "sum(n in 1..15, 1/n^2)",
+    "exact": "205234915681/129859329600"
+  },
+  {
+    "id": "ser33_zeta_three_partial_twelve",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Partial sum of 1/n^3 to n=12. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sum(n in 1..12, 1/n^3), digits: 16)",
+    "approx": 1.198862004178799,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_reciprocal_factorial_partial",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Sum 1/n! for n=0..9 evaluated exactly, approaching e.",
+    "expr": "sum(n in 0..9, 1/product(i in 1..n, i))",
+    "exact": "98641/36288"
+  },
+  {
+    "id": "ser33_leibniz_pi_partial",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Four times the Leibniz partial sum to n=30 approximates pi. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(4*sum(n in 0..30, (-1)^n/(2*n+1)), digits: 16)",
+    "approx": 3.17384233719075,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_catalan_partial_thirty",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Catalan constant partial sum to n=30. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sum(n in 0..30, (-1)^n/(2*n+1)^2), digits: 16)",
+    "approx": 0.916095565723445,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_binomial_expansion_ninth_power",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Sum C(9,n)(1/4)^n equals (1+1/4)^9 by the binomial theorem.",
+    "expr": "sum(n in 0..9, [1,9,36,84,126,126,84,36,9,1][n+1]*(1/4)^n)",
+    "exact": "1953125/262144"
+  },
+  {
+    "id": "ser33_weighted_geometric_partial",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Partial sum of n/5^n to n=10 evaluated exactly.",
+    "expr": "sum(n in 1..10, n/5^n)",
+    "exact": "610351/1953125"
+  },
+  {
+    "id": "ser33_geometric_scaled_ratio_three_sevenths",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Sum 5*(3/7)^n from n=0 is 5/(1-3/7)=35/4.",
+    "expr": "5/(1-3/7)",
+    "exact": "35/4"
+  },
+  {
+    "id": "ser33_geometric_tail_third",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Tail of sum (1/3)^n from n=5 is (1/243)/(1-1/3)=1/162.",
+    "expr": "(1/243)/(1-1/3)",
+    "exact": "1/162"
+  },
+  {
+    "id": "ser33_harmonic_partial_fifteen",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec36/",
+    "reference": "MIT 18.01 Lecture 36, Infinite Series and Convergence Tests",
+    "reason": "Harmonic partial sum H15 evaluated exactly.",
+    "expr": "sum(n in 1..15, 1/n)",
+    "exact": "1195757/360360"
+  },
+  {
+    "id": "ser33_taylor_sin_seventh_coeff",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37, Taylor Series",
+    "reason": "sin x has x^7 coefficient -1/7!.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sin(x), x, 7), x=0)/5040",
+    "exact": "-1/5040"
+  },
+  {
+    "id": "ser33_taylor_cos_eighth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37, Taylor Series",
+    "reason": "cos x has x^8 coefficient 1/8!.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(cos(x), x, 8), x=0)/40320",
+    "exact": "1/40320"
+  },
+  {
+    "id": "ser33_taylor_log_two_fifth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37, Taylor Series",
+    "reason": "log(1+2x) has x^5 coefficient 2^5/5 = 32/5.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(log(1+2*x), x, 5), x=0)/120",
+    "exact": "32/5"
+  },
+  {
+    "id": "ser33_taylor_sqrt_three_cubic_coeff",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37, Taylor Series",
+    "reason": "sqrt(1+3x) has x^3 coefficient C(1/2,3)*27 = 27/16.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sqrt(1+3*x), x, 3), x=0)/6",
+    "exact": "27/16"
+  },
+  {
+    "id": "ser33_taylor_arctan_two_seventh_coeff",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37, Taylor Series",
+    "reason": "atan(2x) has x^7 coefficient -2^7/7 = -128/7.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(atan(2*x), x, 7), x=0)/5040",
+    "exact": "-128/7"
+  },
+  {
+    "id": "ser33_taylor_geometric_three_sixth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37, Taylor Series",
+    "reason": "1/(1-3x) has x^6 coefficient 3^6 = 729.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/(1-3*x), x, 6), x=0)/720",
+    "exact": "729"
+  },
+  {
+    "id": "ser33_taylor_log_at_third_value",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37, Taylor Series",
+    "reason": "Three terms of log(1+x) at x=1/3: 1/3-1/18+1/81.",
+    "expr": "1/3-(1/3)^2/2+(1/3)^3/3",
+    "exact": "47/162"
+  },
+  {
+    "id": "ser33_taylor_sqrt_at_nine_value",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37, Taylor Series",
+    "reason": "Quadratic Taylor polynomial of sqrt at 9 evaluated at 10: 3+1/6-1/216.",
+    "expr": "3+1/6-1/216",
+    "exact": "683/216"
+  },
+  {
+    "id": "ser33_taylor_exp_remainder_bound",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37, Taylor Series",
+    "reason": "Taylor remainder bound for exp at x=1/3 after degree 5, using e^(1/3)<3/2: (3/2)(1/3)^6/720.",
+    "expr": "(3/2)*(1/3)^6/720",
+    "exact": "1/349920"
+  },
+  {
+    "id": "ser33_taylor_sin_remainder_bound",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37, Taylor Series",
+    "reason": "Sin Taylor remainder at x=1 after degree 7 is at most 1/9!.",
+    "expr": "1/362880",
+    "exact": "1/362880"
+  },
+  {
+    "id": "ser33_power_series_radius_four",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37, Taylor Series",
+    "reason": "Sum (x/4)^n has radius 4, from ratio limit 1/4.",
+    "setup": "symbol x: Real",
+    "expr": "limit(4/(1+x), x, 0)",
+    "exact": "4"
+  },
+  {
+    "id": "ser33_log_series_endpoint_error",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37, Taylor Series",
+    "reason": "Alternating harmonic endpoint error after 40 terms is at most 1/41 < 1/40.",
+    "expr": "1/41 < 1/40",
+    "boolean": true
+  },
+  {
+    "id": "ser33_binomial_two_thirds_quadratic",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec37/",
+    "reference": "MIT 18.01 Lecture 37, Taylor Series",
+    "reason": "(1+x)^(2/3) has x^2 coefficient (2/3)(-1/3)/2 = -1/9.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((1+x)^(2/3), x, 2), x=0)/2",
+    "exact": "-1/9"
+  },
+  {
+    "id": "ser33_fourier_quintic_b1",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Fourier series lecture notes Class 21",
+    "reason": "b1 of x^5 on (-pi,pi) by the coefficient integral. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(x^5*sin(x), x, -pi, pi), digits: 16)",
+    "approx": 40.03400602443053,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_fourier_quintic_b2",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Fourier series lecture notes Class 21",
+    "reason": "b2 of x^5 on (-pi,pi) by the coefficient integral. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(x^5*sin(2*x), x, -pi, pi), digits: 16)",
+    "approx": -55.56106902855564,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_fourier_abs_a2",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Fourier series lecture notes Class 22",
+    "reason": "a2 of |x| vanishes since integral of x cos(2x) over (0,pi) is zero.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(2*integrate(x*cos(2*x), x, 0, pi)/pi)",
+    "exact": "0"
+  },
+  {
+    "id": "ser33_fourier_abs_a5",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Fourier series lecture notes Class 22",
+    "reason": "a5 of |x| by the even-function coefficient integral. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "symbol x: Real",
+    "expr": "numeric(2*simplify(integrate(x*cos(5*x), x, 0, pi))/pi, digits: 16)",
+    "approx": -0.050929581789407,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_fourier_exp_two_constant",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Fourier series lecture notes Class 20",
+    "reason": "Constant term of exp(2x) is its average over (-pi,pi). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/(2*pi))*integrate(exp(2*x), x, -pi, pi), digits: 16)",
+    "approx": 42.61292337424353,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_fourier_exp_two_b1",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Fourier series lecture notes Class 21",
+    "reason": "b1 of exp(2x) by the coefficient integral. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(exp(2*x)*sin(x), x, -pi, pi), digits: 16)",
+    "approx": 34.09033869939483,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_fourier_cos_fifth_power",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Fourier series lecture notes Class 20",
+    "reason": "cos^5 x = (10 cos x + 5 cos 3x + cos 5x)/16, so a5 = 1/16.",
+    "setup": "symbol x: Real",
+    "expr": "(1/pi)*integrate(cos(x)^5*cos(5*x), x, -pi, pi)",
+    "exact": "1/16"
+  },
+  {
+    "id": "ser33_fourier_sin_fourth_constant",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Fourier series lecture notes Class 20",
+    "reason": "Average of sin^4 x over a period is 3/8.",
+    "setup": "symbol x: Real",
+    "expr": "(1/(2*pi))*integrate(sin(x)^4, x, -pi, pi)",
+    "exact": "3/8"
+  },
+  {
+    "id": "ser33_fourier_duty_cycle_third_constant",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Fourier series lecture notes Class 21",
+    "reason": "Pulse equal to 1 on (0,pi/3) has average (pi/3)/(2pi)=1/6.",
+    "setup": "symbol x: Real",
+    "expr": "(1/(2*pi))*integrate(1, x, 0, pi/3)",
+    "exact": "1/6"
+  },
+  {
+    "id": "ser33_fourier_duty_cycle_third_b1",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Fourier series lecture notes Class 21",
+    "reason": "b1 of the pi/3 duty-cycle pulse by the coefficient integral. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "symbol x: Real",
+    "expr": "numeric((1/pi)*integrate(sin(x), x, 0, pi/3), digits: 16)",
+    "approx": 0.159154943091895,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_fourier_parseval_square_partial",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Fourier series lecture notes Class 22",
+    "reason": "Square-wave Parseval partial energy (b1^2+b3^2)/2 = 80/(9 pi^2). Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(80/(9*pi^2), digits: 16)",
+    "approx": 0.900632743487447,
+    "atol": 1e-14
+  },
+  {
+    "id": "ser33_fourier_orthogonality_sin5_cos9",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Fourier series lecture notes Class 20",
+    "reason": "sin(5x) and cos(9x) are orthogonal over (-pi,pi).",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(5*x)*cos(9*x), x, -pi, pi)",
+    "exact": "0"
+  },
+  {
+    "id": "ser33_fourier_dirichlet_midpoint",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Fourier series lecture notes Class 21",
+    "reason": "At a jump from -2 to 4 the Fourier series converges to the midpoint 1.",
+    "expr": "(-2+4)/2",
+    "exact": "1"
+  },
+  {
+    "id": "ser33_fourier_fejer_average",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Fourier series lecture notes Class 22",
+    "reason": "Fejer mean scale 12/(5 pi) for the square-wave partial averages. Approximate value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(12/(5*pi), digits: 16)",
+    "approx": 0.763943726841098,
+    "atol": 1e-14
+  }
+]

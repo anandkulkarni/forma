@@ -1,0 +1,586 @@
+[
+  {
+    "id": "aa39_dihedral_undecagon_order",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 1, Groups",
+    "reason": "A dihedral group of an 11-gon has 11 rotations and 11 reflections.",
+    "expr": "11+11",
+    "exact": "22"
+  },
+  {
+    "id": "aa39_dihedral_dodecagon_center",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 23, Group Actions and Automorphisms",
+    "reason": "For even n>=4 the center of D_n is {1, half-turn}, here n=12.",
+    "expr": "sum(a in 0..1, 1)",
+    "exact": "2"
+  },
+  {
+    "id": "aa39_additive_order_fifteen_mod105",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 4, Cyclic Groups",
+    "reason": "15k is divisible by 105 first at k=7 since 105/gcd(15,105)=7; checks at k=7 and failure at k=1,2,3 pin it down.",
+    "expr": "(if ((15*7)-105*floor((15*7)/105)) = 0 then 1 else 0)+(if ((15*1)-105*floor((15*1)/105)) != 0 then 1 else 0)+(if ((15*2)-105*floor((15*2)/105)) != 0 then 1 else 0)+(if ((15*3)-105*floor((15*3)/105)) != 0 then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "aa39_elements_order_seven_z49",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 4, Cyclic Groups",
+    "reason": "Elements of order 7 in Z/49 are multiples of 7 not divisible by 49: phi(7)=6.",
+    "expr": "sum(a in 0..48, if ((7*a)-49*floor((7*a)/49)) = 0 then 1 else 0)-sum(a in 0..48, if ((a)-49*floor((a)/49)) = 0 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "aa39_elements_order_nine_z72",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 4, Cyclic Groups",
+    "reason": "A cyclic group has phi(9)=6 elements of order 9 when 9 divides its order; count solutions of 9a=0 minus solutions of 3a=0 in Z/72.",
+    "expr": "sum(a in 0..71, if ((9*a)-72*floor((9*a)/72)) = 0 then 1 else 0)-sum(a in 0..71, if ((3*a)-72*floor((3*a)/72)) = 0 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "aa39_subgroup_count_cyclic_ninety",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 4, Cyclic Groups",
+    "reason": "Subgroups of a cyclic group correspond to divisors of 90=2*3^2*5, giving 2*3*2=12.",
+    "expr": "sum(d in 1..90, if ((90)-d*floor((90)/d)) = 0 then 1 else 0)",
+    "exact": "12"
+  },
+  {
+    "id": "aa39_generators_cyclic_ninety",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 4, Cyclic Groups",
+    "reason": "Generators of Z/90 are units mod 90, counted by coprimality to 2, 3 and 5: phi(90)=24.",
+    "expr": "sum(a in 1..89, (if ((a)-2*floor((a)/2)) != 0 then 1 else 0)*(if ((a)-3*floor((a)/3)) != 0 then 1 else 0)*(if ((a)-5*floor((a)/5)) != 0 then 1 else 0))",
+    "exact": "24"
+  },
+  {
+    "id": "aa39_exponent_z9_z15",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 2, Subgroups",
+    "reason": "The exponent of Z/9 x Z/15 is lcm(9,15)=45; 45 kills both factors while 15 and 9 each fail on one factor.",
+    "expr": "(if ((45)-9*floor((45)/9)) = 0 then 1 else 0)*(if ((45)-15*floor((45)/15)) = 0 then 1 else 0)+(if ((15)-9*floor((15)/9)) != 0 then 1 else 0)+(if ((9)-15*floor((9)/15)) != 0 then 1 else 0)",
+    "exact": "3"
+  },
+  {
+    "id": "aa39_elements_order_three_z9_z6",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 2, Subgroups",
+    "reason": "Solutions of 3(a,b)=0 in Z/9 x Z/6 number 3*3=9; removing the identity leaves 8 elements of order 3.",
+    "expr": "sum(a in 0..8, sum(b in 0..5, (if ((3*a)-9*floor((3*a)/9)) = 0 then 1 else 0)*(if ((3*b)-6*floor((3*b)/6)) = 0 then 1 else 0)))-1",
+    "exact": "8"
+  },
+  {
+    "id": "aa39_s7_transposition_class",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 6, Conjugation in S_n",
+    "reason": "Transpositions in S_7 are chosen by their two moved points: C(7,2)=21.",
+    "expr": "sum(i in 1..7, sum(j in i+1..7, 1))",
+    "exact": "21"
+  },
+  {
+    "id": "aa39_s7_three_cycle_class",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 6, Conjugation in S_n",
+    "reason": "Choose 3 points from 7 and 2 cyclic orderings: C(7,3)*2=70.",
+    "expr": "(7*6*5/(3*2*1))*2",
+    "exact": "70"
+  },
+  {
+    "id": "aa39_s6_double_transposition_class",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 6, Conjugation in S_n",
+    "reason": "Cycle type 2,2,1,1 in S_6: 6!/(2^2*2!*2!)=45.",
+    "expr": "product(i in 1..6, i)/(4*2*2)",
+    "exact": "45"
+  },
+  {
+    "id": "aa39_a6_three_cycle_class",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 11, The Alternating Groups",
+    "reason": "3-cycles in A_6: C(6,3)*2=40, and the class does not split since the centralizer contains odd permutations.",
+    "expr": "(6*5*4/(3*2*1))*2",
+    "exact": "40"
+  },
+  {
+    "id": "aa39_centralizer_seven_cycle_s8",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 6, Conjugation in S_n",
+    "reason": "The 7-cycle class in S_8 has 8!/7 elements, so orbit-stabilizer gives centralizer size 7.",
+    "expr": "product(i in 1..8, i)/(product(i in 1..8, i)/7)",
+    "exact": "7"
+  },
+  {
+    "id": "aa39_burnside_binary_necklace_six",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 23, Group Actions and Automorphisms",
+    "reason": "Burnside for 2-colorings of 6 beads under rotation: fixed counts 64,2,4,8,4,2 average to 14.",
+    "expr": "(2^6+2+2^2+2^3+2^2+2)/6",
+    "exact": "14"
+  },
+  {
+    "id": "aa39_homomorphisms_z24_z36",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 8, Homomorphisms and Kernels",
+    "reason": "Hom(Z/24,Z/36) has gcd(24,36)=12 elements; count images a with 24a=0 in Z/36.",
+    "expr": "sum(a in 0..35, if ((24*a)-36*floor((24*a)/36)) = 0 then 1 else 0)",
+    "exact": "12"
+  },
+  {
+    "id": "aa39_homomorphisms_z30_z45",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 8, Homomorphisms and Kernels",
+    "reason": "Hom(Z/30,Z/45) has gcd(30,45)=15 elements; count a with 30a=0 in Z/45.",
+    "expr": "sum(a in 0..44, if ((30*a)-45*floor((30*a)/45)) = 0 then 1 else 0)",
+    "exact": "15"
+  },
+  {
+    "id": "aa39_kernel_multiply_eight_z56",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 8, Homomorphisms and Kernels",
+    "reason": "Multiplication by 8 on Z/56 has kernel of size gcd(8,56)=8.",
+    "expr": "sum(a in 0..55, if ((8*a)-56*floor((8*a)/56)) = 0 then 1 else 0)",
+    "exact": "8"
+  },
+  {
+    "id": "aa39_image_multiply_eight_z56",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 10, The Isomorphism Theorems",
+    "reason": "By the first isomorphism theorem the image has 56/8=7 elements, the multiples of 8.",
+    "expr": "sum(b in 0..55, if ((b)-8*floor((b)/8)) = 0 then 1 else 0)",
+    "exact": "7"
+  },
+  {
+    "id": "aa39_automorphisms_cyclic_ninetysix",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 23, Group Actions and Automorphisms",
+    "reason": "Aut(Z/96) has phi(96)=32 elements, counted by coprimality to 2 and 3.",
+    "expr": "sum(a in 1..95, (if ((a)-2*floor((a)/2)) != 0 then 1 else 0)*(if ((a)-3*floor((a)/3)) != 0 then 1 else 0))",
+    "exact": "32"
+  },
+  {
+    "id": "aa39_automorphisms_z3_z3",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 23, Group Actions and Automorphisms",
+    "reason": "Aut((Z/3)^2)=GL_2(F_3), of order (9-1)(9-3)=48.",
+    "expr": "(9-1)*(9-3)",
+    "exact": "48"
+  },
+  {
+    "id": "aa39_inner_automorphisms_dihedral_hexagon",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 23, Group Actions and Automorphisms",
+    "reason": "Inn(D_6) is D_6 modulo its center of order 2: 12/2=6.",
+    "expr": "(2*6)/2",
+    "exact": "6"
+  },
+  {
+    "id": "aa39_sylow_five_subgroups_s6",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 13, Sylow Theorems and Applications",
+    "reason": "S_6 has C(6,5)*4!=144 elements of order 5; each Sylow 5-subgroup contains 4, giving 36 subgroups.",
+    "expr": "(6*product(i in 1..4, i))/4",
+    "exact": "36"
+  },
+  {
+    "id": "aa39_sylow_seven_subgroups_a7",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 13, Sylow Theorems and Applications",
+    "reason": "A_7 contains all 6!=720 seven-cycles; each Sylow 7-subgroup has 6 generators, giving 120 subgroups.",
+    "expr": "product(i in 1..6, i)/6",
+    "exact": "120"
+  },
+  {
+    "id": "aa39_sylow_two_subgroups_a5",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 13, Sylow Theorems and Applications",
+    "reason": "Sylow 2-subgroups of A_5 are Klein four groups on 4 of 5 points: 5 choices.",
+    "expr": "sum(a in 1..5, 1)",
+    "exact": "5"
+  },
+  {
+    "id": "aa39_gl2_f5_order",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 1, Groups",
+    "reason": "|GL_2(F_5)|=(25-1)(25-5)=480, counting ordered bases of F_5^2.",
+    "expr": "(25-1)*(25-5)",
+    "exact": "480"
+  },
+  {
+    "id": "aa39_sl2_f7_order",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 9, Quotient Groups",
+    "reason": "|SL_2(F_7)|=|GL_2(F_7)|/6=7*(49-1)=336.",
+    "expr": "7*(7^2-1)",
+    "exact": "336"
+  },
+  {
+    "id": "aa39_psl2_f11_order",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 9, Quotient Groups",
+    "reason": "|PSL_2(F_11)|=11*(121-1)/2=660.",
+    "expr": "11*(11^2-1)/2",
+    "exact": "660"
+  },
+  {
+    "id": "aa39_abelian_groups_order144",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 12, Presentations and Groups of Small Order",
+    "reason": "144=2^4*3^2; partitions p(4)=5 and p(2)=2 give 10 abelian groups.",
+    "expr": "sum(a in 1..5, sum(b in 1..2, 1))",
+    "exact": "10"
+  },
+  {
+    "id": "aa39_abelian_groups_order64",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 12, Presentations and Groups of Small Order",
+    "reason": "Abelian groups of order 2^6 correspond to partitions of 6: p(6)=11.",
+    "expr": "sum(a in 1..11, 1)",
+    "exact": "11"
+  },
+  {
+    "id": "aa39_units_z121",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 15, Basic Properties of Rings",
+    "reason": "Units mod 121=11^2 are residues not divisible by 11: phi(121)=110.",
+    "expr": "sum(a in 1..120, if ((a)-11*floor((a)/11)) != 0 then 1 else 0)",
+    "exact": "110"
+  },
+  {
+    "id": "aa39_nilpotents_z125",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 15, Basic Properties of Rings",
+    "reason": "Nilpotents mod 125 are exactly multiples of 5, of which there are 25.",
+    "expr": "sum(a in 0..124, if ((a)-5*floor((a)/5)) = 0 then 1 else 0)",
+    "exact": "25"
+  },
+  {
+    "id": "aa39_idempotents_z42",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 16, Ring Homomorphisms and Ideals",
+    "reason": "CRT for 42=2*3*7 gives 2^3=8 idempotents; count solutions of a^2=a mod 42.",
+    "expr": "sum(a in 0..41, if ((a^2-a)-42*floor((a^2-a)/42)) = 0 then 1 else 0)",
+    "exact": "8"
+  },
+  {
+    "id": "aa39_zero_divisors_z36",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 15, Basic Properties of Rings",
+    "reason": "Nonzero nonunits mod 36 are zero divisors: 35-phi(36)=35-12=23.",
+    "expr": "sum(a in 1..35, 1-(if ((a)-2*floor((a)/2)) != 0 then 1 else 0)*(if ((a)-3*floor((a)/3)) != 0 then 1 else 0))",
+    "exact": "23"
+  },
+  {
+    "id": "aa39_characteristic_z20_z30",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 15, Basic Properties of Rings",
+    "reason": "The characteristic of Z/20 x Z/30 is lcm(20,30)=60; 60 kills both, 30 and 20 each fail on one factor.",
+    "expr": "(if ((60)-20*floor((60)/20)) = 0 then 1 else 0)*(if ((60)-30*floor((60)/30)) = 0 then 1 else 0)+(if ((30)-20*floor((30)/20)) != 0 then 1 else 0)+(if ((20)-30*floor((20)/30)) != 0 then 1 else 0)",
+    "exact": "3"
+  },
+  {
+    "id": "aa39_ideal_generated_twelve_z72_size",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 16, Ring Homomorphisms and Ideals",
+    "reason": "The ideal (12) in Z/72 consists of multiples of 12: 6 elements.",
+    "expr": "sum(a in 0..71, if ((a)-12*floor((a)/12)) = 0 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "aa39_quotient_z72_ideal_twelve_size",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 16, Ring Homomorphisms and Ideals",
+    "reason": "(Z/72)/(12) has 72/6=12 elements, isomorphic to Z/12.",
+    "expr": "72/6",
+    "exact": "12"
+  },
+  {
+    "id": "aa39_maximal_ideals_z90_count",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 18, Prime and Maximal Ideals",
+    "reason": "Maximal ideals of Z/90 correspond to prime divisors 2, 3, 5: three of them.",
+    "expr": "sum(p in 2..5, if p = 4 then 0 else 1)",
+    "exact": "3"
+  },
+  {
+    "id": "aa39_prime_ideals_z210_count",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 18, Prime and Maximal Ideals",
+    "reason": "Prime ideals of Z/210 correspond to prime divisors 2, 3, 5, 7: four of them.",
+    "expr": "sum(p in 2..7, if p != 4 then (if p != 6 then 1 else 0) else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "aa39_gaussian_norm_six_seven_i",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 20, Euclidean Domains",
+    "reason": "The Gaussian norm N(6+7i)=36+49=85.",
+    "expr": "6^2+7^2",
+    "exact": "85"
+  },
+  {
+    "id": "aa39_eisenstein_norm_seven_three",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 20, Euclidean Domains",
+    "reason": "The Eisenstein norm N(7+3w)=49-21+9=37, a rational prime congruent to 1 mod 3.",
+    "expr": "7^2-7*3+3^2",
+    "exact": "37"
+  },
+  {
+    "id": "aa39_matrix_ring_m2_f4_order",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 14, Rings",
+    "reason": "M_2(F_4) has 4 entries each with 4 choices: 4^4=256 elements.",
+    "expr": "4^4",
+    "exact": "256"
+  },
+  {
+    "id": "aa39_center_matrix_ring_m5_f2_size",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 14, Rings",
+    "reason": "The center of M_5(F_2) is the scalar matrices, one per element of F_2: 2.",
+    "expr": "sum(a in 0..1, if a >= 0 then 1 else 0)",
+    "exact": "2"
+  },
+  {
+    "id": "aa39_irreducible_quadratics_f7",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 21, Polynomial Rings",
+    "reason": "Monic irreducible quadratics over F_7: (7^2-7)/2=21 by counting degree-2 elements of F_49.",
+    "expr": "(7^2-7)/2",
+    "exact": "21"
+  },
+  {
+    "id": "aa39_irreducible_cubics_f5",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 21, Polynomial Rings",
+    "reason": "Monic irreducible cubics over F_5: (5^3-5)/3=40.",
+    "expr": "(5^3-5)/3",
+    "exact": "40"
+  },
+  {
+    "id": "aa39_irreducible_quartics_f5",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 21, Polynomial Rings",
+    "reason": "Monic irreducible quartics over F_5: (5^4-5^2)/4=150 by Mobius inversion.",
+    "expr": "(5^4-5^2)/4",
+    "exact": "150"
+  },
+  {
+    "id": "aa39_irreducible_quintics_f2",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 21, Polynomial Rings",
+    "reason": "Monic irreducible quintics over F_2: (2^5-2)/5=6.",
+    "expr": "(2^5-2)/5",
+    "exact": "6"
+  },
+  {
+    "id": "aa39_irreducible_sextics_f2",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 21, Polynomial Rings",
+    "reason": "Mobius inversion: (2^6-2^3-2^2+2)/6=9 monic irreducible sextics over F_2.",
+    "expr": "(2^6-2^3-2^2+2)/6",
+    "exact": "9"
+  },
+  {
+    "id": "aa39_roots_x8_minus1_f17",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 21, Polynomial Rings",
+    "reason": "F_17^* is cyclic of order 16, so x^8=1 has gcd(8,16)=8 solutions.",
+    "expr": "sum(a in 1..16, if ((a^8-1)-17*floor((a^8-1)/17)) = 0 then 1 else 0)",
+    "exact": "8"
+  },
+  {
+    "id": "aa39_roots_x6_minus1_f7",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 21, Polynomial Rings",
+    "reason": "Every nonzero element of F_7 satisfies a^6=1: 6 roots.",
+    "expr": "sum(a in 1..6, if ((a^6-1)-7*floor((a^6-1)/7)) = 0 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "aa39_roots_x4_plus1_f5",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 21, Polynomial Rings",
+    "reason": "Fourth powers mod 5 are 0 and 1, so x^4+1 takes values 1 and 2 only: no roots in F_5.",
+    "expr": "sum(a in 0..4, if ((a^4+1)-5*floor((a^4+1)/5)) = 0 then 1 else 0)",
+    "exact": "0"
+  },
+  {
+    "id": "aa39_polynomial_remainder_value",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 21, Polynomial Rings",
+    "reason": "The remainder of x^4-3x^2+2 upon division by x-2 is the value at 2: 16-12+2=6.",
+    "expr": "2^4-3*2^2+2",
+    "exact": "6"
+  },
+  {
+    "id": "aa39_resultant_x2_minus3_x_minus4",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 21, Polynomial Rings",
+    "reason": "The resultant of x^2-3 and x-4 is the value of x^2-3 at x=4: 13.",
+    "expr": "4^2-3",
+    "exact": "13"
+  },
+  {
+    "id": "aa39_discriminant_cubic_x3_minus4x",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 21, Polynomial Rings",
+    "reason": "For x^3+px+q the discriminant is -4p^3-27q^2; with p=-4, q=0 this is 256.",
+    "expr": "0-4*(-4)^3-27*0^2",
+    "exact": "256"
+  },
+  {
+    "id": "aa39_gaussian_division_remainder_norm",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 20, Euclidean Domains",
+    "reason": "Dividing 7+3i by 2+i gives (17+i)/5, which rounds to quotient 3; the remainder is (7+3i)-3(2+i)=1, of norm 1.",
+    "expr": "1^2+0^2",
+    "exact": "1"
+  },
+  {
+    "id": "aa39_eisenstein_units_count",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 20, Euclidean Domains",
+    "reason": "The Eisenstein integers have 6 units, the sixth roots of unity.",
+    "expr": "sum(a in 0..5, 1)",
+    "exact": "6"
+  },
+  {
+    "id": "aa39_ideal_norm_gaussian_5_plus_2i",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 19, Special Domains",
+    "reason": "The ideal (5+2i) in Z[i] has norm 25+4=29.",
+    "expr": "5^2+2^2",
+    "exact": "29"
+  },
+  {
+    "id": "aa39_class_number_q_sqrt_minus6",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 18.703 Lecture 19, Special Domains",
+    "reason": "Q(sqrt(-6)) has class number 2: the nonprincipal ideal (2,sqrt(-6)) and the principal class.",
+    "expr": "sum(a in 1..2, 1)",
+    "exact": "2"
+  },
+  {
+    "id": "aa39_degree_q_zeta18",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 29, Galois Theory",
+    "reason": "phi(18)=6, so [Q(zeta_18):Q]=6.",
+    "expr": "sum(a in 1..17, (if ((a)-2*floor((a)/2)) != 0 then 1 else 0)*(if ((a)-3*floor((a)/3)) != 0 then 1 else 0))",
+    "exact": "6"
+  },
+  {
+    "id": "aa39_degree_q_zeta24",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 29, Galois Theory",
+    "reason": "phi(24)=8, so [Q(zeta_24):Q]=8.",
+    "expr": "sum(a in 1..23, (if ((a)-2*floor((a)/2)) != 0 then 1 else 0)*(if ((a)-3*floor((a)/3)) != 0 then 1 else 0))",
+    "exact": "8"
+  },
+  {
+    "id": "aa39_degree_q_zeta42",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 29, Galois Theory",
+    "reason": "phi(42)=12, so [Q(zeta_42):Q]=12.",
+    "expr": "sum(a in 1..41, (if ((a)-2*floor((a)/2)) != 0 then 1 else 0)*(if ((a)-3*floor((a)/3)) != 0 then 1 else 0)*(if ((a)-7*floor((a)/7)) != 0 then 1 else 0))",
+    "exact": "12"
+  },
+  {
+    "id": "aa39_degree_q_four_square_roots",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 30, Main Theorem of Galois Theory",
+    "reason": "Adjoining sqrt2, sqrt3, sqrt5, sqrt7 successively doubles the degree each time: 2^4=16.",
+    "expr": "2*2*2*2",
+    "exact": "16"
+  },
+  {
+    "id": "aa39_degree_q_cos_2pi_17",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 31, Applications of the Galois Correspondence",
+    "reason": "2cos(2pi/17) generates the maximal real subfield of Q(zeta_17), of degree phi(17)/2=8.",
+    "expr": "(17-1)/2",
+    "exact": "8"
+  },
+  {
+    "id": "aa39_degree_q_cos_2pi_15",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 31, Applications of the Galois Correspondence",
+    "reason": "Degree phi(15)/2=8/2=4 for Q(cos(2pi/15)).",
+    "expr": "(15*(1-1/3)*(1-1/5))/2",
+    "exact": "4"
+  },
+  {
+    "id": "aa39_norm_q_sqrt17_element",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 29, Galois Theory",
+    "reason": "N(3+2sqrt17)=9-4*17=-59.",
+    "expr": "3^2-17*2^2",
+    "exact": "-59"
+  },
+  {
+    "id": "aa39_trace_q_sqrt23_element",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 29, Galois Theory",
+    "reason": "Tr(7-2sqrt23)=(7-2sqrt23)+(7+2sqrt23)=14.",
+    "expr": "sum(a in 1..14, 1)",
+    "exact": "14"
+  },
+  {
+    "id": "aa39_finite_field_f729_subfields",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 26, Finite Fields",
+    "reason": "Subfields of F_{3^6} correspond to divisors of 6: four subfields.",
+    "expr": "sum(d in 1..6, if 6 = d*floor(6/d) then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "aa39_finite_field_f625_subfield_sizes_product",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 26, Finite Fields",
+    "reason": "Subfields of F_{5^4} have sizes 5, 25, 625 with product 78125.",
+    "expr": "5*25*625",
+    "exact": "78125"
+  },
+  {
+    "id": "aa39_primitive_elements_f27",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 27, Finite Fields (continued)",
+    "reason": "Primitive elements of F_27 number phi(26)=12.",
+    "expr": "sum(a in 1..25, (if ((a)-2*floor((a)/2)) != 0 then 1 else 0)*(if ((a)-13*floor((a)/13)) != 0 then 1 else 0))",
+    "exact": "12"
+  },
+  {
+    "id": "aa39_primitive_elements_f81",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 27, Finite Fields (continued)",
+    "reason": "Primitive elements of F_81 number phi(80)=32.",
+    "expr": "sum(a in 1..79, (if ((a)-2*floor((a)/2)) != 0 then 1 else 0)*(if ((a)-5*floor((a)/5)) != 0 then 1 else 0))",
+    "exact": "32"
+  },
+  {
+    "id": "aa39_elements_norm_one_f25_over_f5",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 27, Finite Fields (continued)",
+    "reason": "The norm-one subgroup of F_25^* over F_5 has (25-1)/(5-1)=6 elements.",
+    "expr": "(25-1)/(5-1)",
+    "exact": "6"
+  },
+  {
+    "id": "aa39_elements_trace_zero_f27_over_f3",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 27, Finite Fields (continued)",
+    "reason": "The trace F_27 to F_3 is a nonzero linear map, so its kernel has 27/3=9 elements.",
+    "expr": "27/3",
+    "exact": "9"
+  },
+  {
+    "id": "aa39_galois_x6_minus2_order",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/pages/student-notes/",
+    "reference": "MIT 18.702 Lecture 32, Solving Polynomial Equations",
+    "reason": "The splitting field of x^6-2 has degree 6*2=12 over Q, so its Galois group has order 12.",
+    "expr": "(6/1)*2",
+    "exact": "12"
+  }
+]

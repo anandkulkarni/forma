@@ -1,0 +1,676 @@
+[
+  {
+    "id": "vcalc31_grad_quartic_x",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/5628908f9b3f6cfe621f9ee38a65d199_18_022007L12.pdf",
+    "reference": "MIT 18.02 Lecture 12, gradient",
+    "reason": "fx=4x^3y^3; at (2,-1) this is 4*8*(-1)=-32.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "subst(grad(x^4*y^3,[x,y])[1],x=2,y=-1)",
+    "exact": "-32"
+  },
+  {
+    "id": "vcalc31_grad_quartic_y",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/5628908f9b3f6cfe621f9ee38a65d199_18_022007L12.pdf",
+    "reference": "MIT 18.02 Lecture 12, gradient",
+    "reason": "fy=3x^4y^2; at (2,-1) this is 3*16*1=48.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "subst(grad(x^4*y^3,[x,y])[2],x=2,y=-1)",
+    "exact": "48"
+  },
+  {
+    "id": "vcalc31_directional_5_12_13",
+    "source": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/de301eb21501d2eef5a9ebcae0b5a333_MIT18_02SC_SupProb2.pdf",
+    "reference": "MIT 18.02SC Supplementary Problems 2D",
+    "reason": "Gradient at (1,2) is (2,18); dot with unit (5/13,12/13) gives 226/13.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "subst(grad(3*x^2-2*x*y+5*y^2,[x,y])[1],x=1,y=2)*(5/13)+subst(grad(3*x^2-2*x*y+5*y^2,[x,y])[2],x=1,y=2)*(12/13)",
+    "exact": "226/13"
+  },
+  {
+    "id": "vcalc31_max_rate_sqrt328",
+    "source": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/de301eb21501d2eef5a9ebcae0b5a333_MIT18_02SC_SupProb2.pdf",
+    "reference": "MIT 18.02SC Supplementary Problems 2D-2",
+    "reason": "Maximum rate is gradient magnitude sqrt(2^2+18^2)=sqrt(328). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "numeric(sqrt(subst(grad(3*x^2-2*x*y+5*y^2,[x,y])[1],x=1,y=2)^2+subst(grad(3*x^2-2*x*y+5*y^2,[x,y])[2],x=1,y=2)^2),digits:16)",
+    "approx": 18.110770276274835,
+    "atol": 1e-14
+  },
+  {
+    "id": "vcalc31_tangent_plane_value",
+    "source": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/de301eb21501d2eef5a9ebcae0b5a333_MIT18_02SC_SupProb2.pdf",
+    "reference": "MIT 18.02SC Supplementary Problems 2B",
+    "reason": "At (2,3), f=12 and gradient=(12,4), so linear value at (21/10,29/10) is 12+12/10-4/10=64/5.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "subst(x^2*y,x=2,y=3)+subst(grad(x^2*y,[x,y])[1],x=2,y=3)*(1/10)+subst(grad(x^2*y,[x,y])[2],x=2,y=3)*(-1/10)",
+    "exact": "64/5"
+  },
+  {
+    "id": "vcalc31_chain_rule_curve",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/5628908f9b3f6cfe621f9ee38a65d199_18_022007L12.pdf",
+    "reference": "MIT 18.02 Lecture 12, chain rule",
+    "reason": "Along (t^2,t^3), f=t^7; derivative at t=2 is 7*2^6=448.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "subst(grad(x^2*y,[x,y])[1],x=4,y=8)*4+subst(grad(x^2*y,[x,y])[2],x=4,y=8)*12",
+    "exact": "448"
+  },
+  {
+    "id": "vcalc31_implicit_slope_ellipse",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/5628908f9b3f6cfe621f9ee38a65d199_18_022007L12.pdf",
+    "reference": "MIT 18.02 Lecture 12, level curves",
+    "reason": "Implicit slope is -(2x+y)/(x+2y); at (2,1) this is -5/4.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "-subst(grad(x^2+x*y+y^2,[x,y])[1],x=2,y=1)/subst(grad(x^2+x*y+y^2,[x,y])[2],x=2,y=1)",
+    "exact": "-5/4"
+  },
+  {
+    "id": "vcalc31_grad_log_linear",
+    "source": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/de301eb21501d2eef5a9ebcae0b5a333_MIT18_02SC_SupProb2.pdf",
+    "reference": "MIT 18.02SC Supplementary Problems 2D-1",
+    "reason": "fx=2/(2x+3y); at (2,1) denominator 7, giving 2/7.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "subst(grad(log(2*x+3*y),[x,y])[1],x=2,y=1)",
+    "exact": "2/7"
+  },
+  {
+    "id": "vcalc31_grad_exp_difference",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/5628908f9b3f6cfe621f9ee38a65d199_18_022007L12.pdf",
+    "reference": "MIT 18.02 Lecture 12, gradient",
+    "reason": "fy=-exp(x-y); at (1,1) this is -1.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "subst(grad(exp(x-y),[x,y])[2],x=1,y=1)",
+    "exact": "-1"
+  },
+  {
+    "id": "vcalc31_hessian_mixed",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/5628908f9b3f6cfe621f9ee38a65d199_18_022007L12.pdf",
+    "reference": "MIT 18.02 Lecture 12, second partials",
+    "reason": "fxy=6x^2y; at (2,3) this is 72.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "subst(hessian(x^3*y^2,[x,y])[1,2],x=2,y=3)",
+    "exact": "72"
+  },
+  {
+    "id": "vcalc31_hessian_determinant_saddle",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/5628908f9b3f6cfe621f9ee38a65d199_18_022007L12.pdf",
+    "reference": "MIT 18.02 Lecture 12, second partials",
+    "reason": "Hessian entries at (1,2) are 6,-12,-12; determinant 6*(-6)-144=-180.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "subst(hessian(x^3-3*x*y^2,[x,y])[1,1],x=1,y=2)*subst(hessian(x^3-3*x*y^2,[x,y])[2,2],x=1,y=2)-subst(hessian(x^3-3*x*y^2,[x,y])[1,2],x=1,y=2)^2",
+    "exact": "-180"
+  },
+  {
+    "id": "vcalc31_laplacian_harmonic_trig",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/5628908f9b3f6cfe621f9ee38a65d199_18_022007L12.pdf",
+    "reference": "MIT 18.02 Lecture 12, partial derivatives",
+    "reason": "Second partials are -sin(x)cosh(y) and +sin(x)cosh(y), summing to zero.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "simplify(diff(sin(x)*cosh(y),x,2)+diff(sin(x)*cosh(y),y,2))",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_directional_3d_237",
+    "source": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/de301eb21501d2eef5a9ebcae0b5a333_MIT18_02SC_SupProb2.pdf",
+    "reference": "MIT 18.02SC Supplementary Problems 2D",
+    "reason": "Gradient of xyz at (1,2,3) is (6,3,2); dot unit (2,3,6)/7 gives 33/7.",
+    "setup": "symbol x: Real\nsymbol y: Real\nsymbol z: Real",
+    "expr": "subst(grad(x*y*z,[x,y,z])[1],x=1,y=2,z=3)*(2/7)+subst(grad(x*y*z,[x,y,z])[2],x=1,y=2,z=3)*(3/7)+subst(grad(x*y*z,[x,y,z])[3],x=1,y=2,z=3)*(6/7)",
+    "exact": "33/7"
+  },
+  {
+    "id": "vcalc31_level_surface_normal_z",
+    "source": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/de301eb21501d2eef5a9ebcae0b5a333_MIT18_02SC_SupProb2.pdf",
+    "reference": "MIT 18.02SC Supplementary Problems 2D-3",
+    "reason": "Gradient z-component is 18z, hence 18 at z=1.",
+    "setup": "symbol x: Real\nsymbol y: Real\nsymbol z: Real",
+    "expr": "subst(grad(x^2+4*y^2+9*z^2,[x,y,z])[3],x=1,y=1,z=1)",
+    "exact": "18"
+  },
+  {
+    "id": "vcalc31_critical_value_quadratic",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/5628908f9b3f6cfe621f9ee38a65d199_18_022007L12.pdf",
+    "reference": "MIT 18.02 Lecture 12, gradient zero",
+    "reason": "Completing squares gives (x-2)^2+2(y+2)^2-12, minimum -12.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "subst(x^2+2*y^2-4*x+8*y,x=2,y=-2)",
+    "exact": "-12"
+  },
+  {
+    "id": "vcalc31_double_monomial_rect",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/05f51f37ac3bb5801af56e6879728f68_multipl_integrls.pdf",
+    "reference": "MIT 18.02 Multiple Integrals notes",
+    "reason": "Separable integral (8/3)(9/2)=12.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(x^2*y,y,0,3),x,0,2)",
+    "exact": "12"
+  },
+  {
+    "id": "vcalc31_double_triangle_x",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/05f51f37ac3bb5801af56e6879728f68_multipl_integrls.pdf",
+    "reference": "MIT 18.02 Multiple Integrals notes",
+    "reason": "Inner length 1-x gives integral x(1-x) from 0 to1 =1/6.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(x,y,0,1-x),x,0,1)",
+    "exact": "1/6"
+  },
+  {
+    "id": "vcalc31_area_under_parabola",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/05f51f37ac3bb5801af56e6879728f68_multipl_integrls.pdf",
+    "reference": "MIT 18.02 Multiple Integrals notes",
+    "reason": "Area under y=x^2 on [0,2] is 8/3.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(1,y,0,x^2),x,0,2)",
+    "exact": "8/3"
+  },
+  {
+    "id": "vcalc31_polar_moment_disk3",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/05f51f37ac3bb5801af56e6879728f68_multipl_integrls.pdf",
+    "reference": "MIT 18.02 Multiple Integrals, polar coordinates",
+    "reason": "Polar Jacobian r gives 2pi*81/4=81pi/2; residual zero.",
+    "setup": "symbol r: Real\nsymbol t: Real",
+    "expr": "simplify(integrate(integrate(r^3,r,0,3),t,0,2*pi)-81*pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_polar_sector_area",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/05f51f37ac3bb5801af56e6879728f68_multipl_integrls.pdf",
+    "reference": "MIT 18.02 Multiple Integrals, polar coordinates",
+    "reason": "Sector area is (pi/3)*2^2/2=2pi/3; residual zero.",
+    "setup": "symbol r: Real\nsymbol t: Real",
+    "expr": "simplify(integrate(integrate(r,r,0,2),t,0,pi/3)-2*pi/3)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_jacobian_linear_map",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/f5bd4e13e41874dfb8ecff3385c9a6eb_18_022007L18.pdf",
+    "reference": "MIT 18.02 Lecture 18, Jacobian",
+    "reason": "Determinant of [[2,1],[1,-3]] is -7.",
+    "setup": "symbol u: Real\nsymbol v: Real",
+    "expr": "jacobian([2*u+v,u-3*v],[u,v])[1,1]*jacobian([2*u+v,u-3*v],[u,v])[2,2]-jacobian([2*u+v,u-3*v],[u,v])[1,2]*jacobian([2*u+v,u-3*v],[u,v])[2,1]",
+    "exact": "-7"
+  },
+  {
+    "id": "vcalc31_jacobian_polar_at5",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/f5bd4e13e41874dfb8ecff3385c9a6eb_18_022007L18.pdf",
+    "reference": "MIT 18.02 Lecture 18, polar Jacobian",
+    "reason": "Polar Jacobian determinant equals r, hence 5 at r=5.",
+    "setup": "symbol r: Real\nsymbol t: Real",
+    "expr": "simplify(subst(jacobian([r*cos(t),r*sin(t)],[r,t])[1,1]*jacobian([r*cos(t),r*sin(t)],[r,t])[2,2]-jacobian([r*cos(t),r*sin(t)],[r,t])[1,2]*jacobian([r*cos(t),r*sin(t)],[r,t])[2,1],r=5))",
+    "exact": "5"
+  },
+  {
+    "id": "vcalc31_ellipse_area_3_2",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/f5bd4e13e41874dfb8ecff3385c9a6eb_18_022007L18.pdf",
+    "reference": "MIT 18.02 Lecture 18, ellipse area",
+    "reason": "Scaling x=3u,y=2v gives Jacobian 6 and unit disk area pi, total 6pi.",
+    "setup": "symbol r: Real\nsymbol t: Real",
+    "expr": "simplify(integrate(integrate(6*r,r,0,1),t,0,2*pi)-6*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_triple_xyz_cube",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/05f51f37ac3bb5801af56e6879728f68_multipl_integrls.pdf",
+    "reference": "MIT 18.02 Multiple Integrals notes",
+    "reason": "Each one-dimensional integral is 1/2, product 1/8.",
+    "setup": "symbol x: Real\nsymbol y: Real\nsymbol z: Real",
+    "expr": "integrate(integrate(integrate(x*y*z,z,0,1),y,0,1),x,0,1)",
+    "exact": "1/8"
+  },
+  {
+    "id": "vcalc31_tetrahedron_volume",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/05f51f37ac3bb5801af56e6879728f68_multipl_integrls.pdf",
+    "reference": "MIT 18.02 Multiple Integrals notes",
+    "reason": "Standard tetrahedron volume is 1/6.",
+    "setup": "symbol x: Real\nsymbol y: Real\nsymbol z: Real",
+    "expr": "integrate(integrate(integrate(1,z,0,1-x-y),y,0,1-x),x,0,1)",
+    "exact": "1/6"
+  },
+  {
+    "id": "vcalc31_cylinder_volume_r2_h5",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/05f51f37ac3bb5801af56e6879728f68_multipl_integrls.pdf",
+    "reference": "MIT 18.02 Multiple Integrals, cylindrical coordinates",
+    "reason": "Volume pi r^2 h=pi*4*5=20pi; residual zero.",
+    "setup": "symbol r: Real\nsymbol t: Real\nsymbol z: Real",
+    "expr": "simplify(integrate(integrate(integrate(r,z,0,5),r,0,2),t,0,2*pi)-20*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_sphere_volume_r2",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/05f51f37ac3bb5801af56e6879728f68_multipl_integrls.pdf",
+    "reference": "MIT 18.02 Multiple Integrals, spherical coordinates",
+    "reason": "Ball volume 4pi*8/3=32pi/3; spherical Jacobian gives same, residual zero.",
+    "setup": "symbol r: Real\nsymbol t: Real\nsymbol z: Real",
+    "expr": "simplify(integrate(integrate(integrate(r^2*sin(t),r,0,2),t,0,pi),z,0,2*pi)-32*pi/3)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_centroid_triangle_x",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/05f51f37ac3bb5801af56e6879728f68_multipl_integrls.pdf",
+    "reference": "MIT 18.02 Multiple Integrals notes",
+    "reason": "First moment 1/6 divided by area 1/2 gives centroid x=1/3.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(x,y,0,1-x),x,0,1)/integrate(integrate(1,y,0,1-x),x,0,1)",
+    "exact": "1/3"
+  },
+  {
+    "id": "vcalc31_average_x_squared_rect",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/05f51f37ac3bb5801af56e6879728f68_multipl_integrls.pdf",
+    "reference": "MIT 18.02 Multiple Integrals notes",
+    "reason": "Average of x^2 over [0,3] is 3; y-dependence absent.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(x^2,y,0,2),x,0,3)/6",
+    "exact": "3"
+  },
+  {
+    "id": "vcalc31_double_exp_unit_square",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/05f51f37ac3bb5801af56e6879728f68_multipl_integrls.pdf",
+    "reference": "MIT 18.02 Multiple Integrals notes",
+    "reason": "Separable integral equals (e-1)^2.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "numeric(integrate(integrate(exp(x+y),y,0,1),x,0,1),digits:16)",
+    "approx": 2.952492442012559,
+    "atol": 1e-14
+  },
+  {
+    "id": "vcalc31_line_parabola_field",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, line integrals in space",
+    "reason": "Parametrization gives integrand t^2+2t^4, integral 1/3+2/5=11/15.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(dot([t^2,t^3],[1,2*t]),t,0,1)",
+    "exact": "11/15"
+  },
+  {
+    "id": "vcalc31_line_circle_radius2_rotation",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, line integrals",
+    "reason": "On radius-2 circle integrand is 4 over angle 2pi, total 8pi.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate(dot([-2*sin(t),2*cos(t)],[-2*sin(t),2*cos(t)]),t,0,2*pi)-8*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_line_helix_vertical_field",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, line integrals in space",
+    "reason": "Integrand is t on [0,3], integral 9/2.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(dot([0,0,t],[-sin(t),cos(t),1]),t,0,3)",
+    "exact": "9/2"
+  },
+  {
+    "id": "vcalc31_scalar_line_segment",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, line integrals",
+    "reason": "f=3t and ds=sqrt(5)dt, integral 3sqrt(5)/2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol t: Real",
+    "expr": "numeric(integrate(3*t*sqrt(5),t,0,1),digits:16)",
+    "approx": 3.354101966249685,
+    "atol": 1e-14
+  },
+  {
+    "id": "vcalc31_arc_length_quarter_circle3",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, line integrals",
+    "reason": "Speed 3 over quarter angle pi/2 gives 3pi/2.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate(3,t,0,pi/2)-3*pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_potential_work_cubic",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, gradient fields",
+    "reason": "Potential difference 2^3*3^2-1=71.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "subst(x^3*y^2,x=2,y=3)-subst(x^3*y^2,x=1,y=1)",
+    "exact": "71"
+  },
+  {
+    "id": "vcalc31_potential_work_exp_cos",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, gradient fields",
+    "reason": "Potential difference exp(1)cos(pi)-1=-e-1.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "numeric(subst(exp(x)*cos(y),x=1,y=pi)-subst(exp(x)*cos(y),x=0,y=0),digits:16)",
+    "approx": -3.718281828459045,
+    "atol": 1e-14
+  },
+  {
+    "id": "vcalc31_conservative_cross_partials",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, gradient fields",
+    "reason": "Nx=2x+2y and My=2x+2y, difference zero.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "simplify(diff(x^2+2*x*y,x)-diff(2*x*y+y^2,y))",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_nonconservative_curl_value",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, curl",
+    "reason": "Curl scalar Nx-My=1-2y, at y=3 equals -5.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "subst(diff(x,x)-diff(y^2,y),y=3)",
+    "exact": "-5"
+  },
+  {
+    "id": "vcalc31_work_constant_field_3d",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, work",
+    "reason": "Constant field dot displacement is 8-5-6=-3.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(dot([2,-1,3],[4,5,-2]),t,0,1)",
+    "exact": "-3"
+  },
+  {
+    "id": "vcalc31_line_diagonal_symmetric",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, line integrals",
+    "reason": "Integrand 2t on [0,2] integrates to 4.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(dot([t,t],[1,1]),t,0,2)",
+    "exact": "4"
+  },
+  {
+    "id": "vcalc31_line_reversed_segment",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, line integrals",
+    "reason": "Reversed parametrization integrand -(2-t) integrates to -2.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(dot([2-t,0],[-1,0]),t,0,2)",
+    "exact": "-2"
+  },
+  {
+    "id": "vcalc31_angle_field_circle",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, gradient fields",
+    "reason": "Angle field dot tangent is 1, integral over 2pi is 2pi.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate(dot([-sin(t),cos(t)],[-sin(t),cos(t)]),t,0,2*pi)-2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_scalar_line_helix",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, line integrals",
+    "reason": "f=t and speed sqrt(2), integral sqrt(2)*2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol t: Real",
+    "expr": "numeric(integrate(t*sqrt(2),t,0,2),digits:16)",
+    "approx": 2.82842712474619,
+    "atol": 1e-14
+  },
+  {
+    "id": "vcalc31_potential_log_radial",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, gradient fields",
+    "reason": "Potential values log(25) and log(1), difference log(25). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "numeric(subst(log(x^2+y^2),x=3,y=4)-subst(log(x^2+y^2),x=1,y=0),digits:16)",
+    "approx": 3.218875824868201,
+    "atol": 1e-14
+  },
+  {
+    "id": "vcalc31_green_cubic_square",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem lectures",
+    "reason": "Curl 3x^2+3y^2 over unit square integrates to 1+1=2.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(diff(x^3,x)-diff(-y^3,y),x,0,1),y,0,1)",
+    "exact": "2"
+  },
+  {
+    "id": "vcalc31_green_rectangle_mixed",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem lectures",
+    "reason": "Curl is x; integral over rectangle is (2)(3)=6.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(diff(x^2,x)-diff(x*y,y),x,0,2),y,0,3)",
+    "exact": "6"
+  },
+  {
+    "id": "vcalc31_green_area_triangle",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem, area",
+    "reason": "Curl of (-y/2,x/2) is1; triangle area is1.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(diff(x/2,x)-diff(-y/2,y),y,0,2-2*x),x,0,1)",
+    "exact": "1"
+  },
+  {
+    "id": "vcalc31_green_flux_quadratic_square2",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem, flux form",
+    "reason": "Divergence 2x+2y over unit square integrates to2.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(diff(x^2,x)+diff(y^2,y),x,0,1),y,0,1)",
+    "exact": "2"
+  },
+  {
+    "id": "vcalc31_green_flux_linear_rect",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem, flux form",
+    "reason": "Divergence 2 times rectangle area6 gives12.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(diff(3*x,x)+diff(-y,y),x,0,2),y,0,3)",
+    "exact": "12"
+  },
+  {
+    "id": "vcalc31_green_circulation_disk2",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem lectures",
+    "reason": "Curl2 times disk area4pi gives8pi.",
+    "setup": "symbol r: Real\nsymbol t: Real",
+    "expr": "simplify(integrate(integrate(2*r,r,0,2),t,0,2*pi)-8*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_green_flux_disk3",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem, flux form",
+    "reason": "Divergence2 times area9pi gives18pi.",
+    "setup": "symbol r: Real\nsymbol t: Real",
+    "expr": "simplify(integrate(integrate(2*r,r,0,3),t,0,2*pi)-18*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_green_annulus_circulation",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem, regions with holes",
+    "reason": "Curl2 times annulus area3pi gives6pi.",
+    "setup": "symbol r: Real\nsymbol t: Real",
+    "expr": "simplify(integrate(integrate(2*r,r,1,2),t,0,2*pi)-6*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_first_moment_rectangle",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem lectures",
+    "reason": "Integral of x over rectangle is2*3=6.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(x,x,0,2),y,0,3)",
+    "exact": "6"
+  },
+  {
+    "id": "vcalc31_polar_moment_unit_disk",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem lectures",
+    "reason": "Polar integral 2pi*1/4=pi/2.",
+    "setup": "symbol r: Real\nsymbol t: Real",
+    "expr": "simplify(integrate(integrate(r^3,r,0,1),t,0,2*pi)-pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_green_triangle_quadratic",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem lectures",
+    "reason": "Curl2x times height1-x integrates to1/3.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(diff(x^2,x),y,0,1-x),x,0,1)",
+    "exact": "1/3"
+  },
+  {
+    "id": "vcalc31_green_flux_half_disk",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem, flux form",
+    "reason": "Divergence2 times half-disk area2pi gives4pi.",
+    "setup": "symbol r: Real\nsymbol t: Real",
+    "expr": "simplify(integrate(integrate(2*r,r,0,2),t,0,pi)-4*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_green_circulation_square2",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem lectures",
+    "reason": "Curl4 times square area4 gives16.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(diff(2*x,x)-diff(-2*y,y),x,0,2),y,0,2)",
+    "exact": "16"
+  },
+  {
+    "id": "vcalc31_green_exp_field_square",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem lectures",
+    "reason": "Curl exp(x) integrated over unit square is e-1.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "numeric(integrate(integrate(diff(exp(x),x),x,0,1),y,0,1),digits:16)",
+    "approx": 1.718281828459045,
+    "atol": 1e-14
+  },
+  {
+    "id": "vcalc31_green_flux_trig_square",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Green's theorem, flux form",
+    "reason": "Divergence cos(x)-sin(y); both terms integrate to pi/2, difference0.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "simplify(integrate(integrate(diff(sin(x),x)+diff(cos(y),y),x,0,pi/2),y,0,pi/2))",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_divergence_quadratic_point",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/318d9231a82dfb003973047ce8919d4d_vect_intgrl_calc.pdf",
+    "reference": "MIT 18.02 Exercises 6C, divergence",
+    "reason": "Divergence2xy+2yz+2zx at(2,1,3)=4+6+12=22.",
+    "setup": "symbol x: Real\nsymbol y: Real\nsymbol z: Real",
+    "expr": "subst(diff(x^2*y,x)+diff(y^2*z,y)+diff(z^2*x,z),x=2,y=1,z=3)",
+    "exact": "22"
+  },
+  {
+    "id": "vcalc31_divergence_scaled_radial",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/318d9231a82dfb003973047ce8919d4d_vect_intgrl_calc.pdf",
+    "reference": "MIT 18.02 Exercises 6C, divergence",
+    "reason": "Each partial is2, divergence6.",
+    "setup": "symbol x: Real\nsymbol y: Real\nsymbol z: Real",
+    "expr": "diff(2*x,x)+diff(2*y,y)+diff(2*z,z)",
+    "exact": "6"
+  },
+  {
+    "id": "vcalc31_divergence_inverse_square",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/318d9231a82dfb003973047ce8919d4d_vect_intgrl_calc.pdf",
+    "reference": "MIT 18.02 Exercises 6C, divergence",
+    "reason": "Inverse-square radial field has divergence0 away from origin.",
+    "setup": "symbol x: Real\nsymbol y: Real\nsymbol z: Real",
+    "expr": "simplify(subst(diff(x/(x^2+y^2+z^2)^(3/2),x)+diff(y/(x^2+y^2+z^2)^(3/2),y)+diff(z/(x^2+y^2+z^2)^(3/2),z),x=2,y=0,z=0))",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_curl_x_cyclic_squares",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, curl",
+    "reason": "Curl x-component -2z, at z=4 equals-8.",
+    "setup": "symbol x: Real\nsymbol y: Real\nsymbol z: Real",
+    "expr": "subst(diff(x^2,y)-diff(z^2,z),z=4)",
+    "exact": "-8"
+  },
+  {
+    "id": "vcalc31_curl_y_cyclic_squares",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, curl",
+    "reason": "Curl y-component -2x, at x=3 equals-6.",
+    "setup": "symbol x: Real\nsymbol y: Real\nsymbol z: Real",
+    "expr": "subst(diff(y^2,z)-diff(x^2,x),x=3)",
+    "exact": "-6"
+  },
+  {
+    "id": "vcalc31_curl_z_cyclic_squares",
+    "source": "https://live.ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e1b2b1051b2cc47f6947779d221ad0e6_lec_week13.pdf",
+    "reference": "MIT 18.02 Lecture 30, curl",
+    "reason": "Curl z-component -2y, at y=5 equals-10.",
+    "setup": "symbol x: Real\nsymbol y: Real\nsymbol z: Real",
+    "expr": "subst(diff(z^2,x)-diff(y^2,y),y=5)",
+    "exact": "-10"
+  },
+  {
+    "id": "vcalc31_divergence_of_curl_cyclic",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/8a71f5e4a22283440a0cfedb9e874469_18_022007L32.pdf",
+    "reference": "MIT 18.02 Lecture 32, divergence of curl",
+    "reason": "Curl is(-y^2,-z^2,-x^2), whose divergence is0.",
+    "setup": "symbol x: Real\nsymbol y: Real\nsymbol z: Real",
+    "expr": "simplify(diff(-y^2,x)+diff(-z^2,y)+diff(-x^2,z))",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_surface_area_tilted_plane",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/318d9231a82dfb003973047ce8919d4d_vect_intgrl_calc.pdf",
+    "reference": "MIT 18.02 Exercises 6B, surface integrals",
+    "reason": "Area factor sqrt(6) times rectangle area6. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "numeric(integrate(integrate(sqrt(6),x,0,2),y,0,3),digits:16)",
+    "approx": 14.696938456699067,
+    "atol": 1e-14
+  },
+  {
+    "id": "vcalc31_flux_upward_rectangle",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/318d9231a82dfb003973047ce8919d4d_vect_intgrl_calc.pdf",
+    "reference": "MIT 18.02 Exercises 6B, flux",
+    "reason": "Upward flux integrand x+y over rectangle integrates to3.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(x+y,x,0,2),y,0,1)",
+    "exact": "3"
+  },
+  {
+    "id": "vcalc31_flux_sphere_radius2_radial",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/318d9231a82dfb003973047ce8919d4d_vect_intgrl_calc.pdf",
+    "reference": "MIT 18.02 Exercises 6C, divergence theorem",
+    "reason": "Divergence3 times ball volume32pi/3 gives32pi.",
+    "setup": "symbol r: Real\nsymbol t: Real\nsymbol z: Real",
+    "expr": "simplify(integrate(integrate(integrate(3*r^2*sin(t),r,0,2),t,0,pi),z,0,2*pi)-32*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_divergence_theorem_cube2",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/318d9231a82dfb003973047ce8919d4d_vect_intgrl_calc.pdf",
+    "reference": "MIT 18.02 Exercises 6C, divergence theorem",
+    "reason": "Integral of2x over cube side2 is4*4=16.",
+    "setup": "symbol x: Real\nsymbol y: Real\nsymbol z: Real",
+    "expr": "integrate(integrate(integrate(diff(x^2,x),z,0,2),y,0,2),x,0,2)",
+    "exact": "16"
+  },
+  {
+    "id": "vcalc31_stokes_square_quadratic",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/8a71f5e4a22283440a0cfedb9e874469_18_022007L32.pdf",
+    "reference": "MIT 18.02 Lecture 32, Stokes theorem",
+    "reason": "Curl z-component2x over square side3 integrates to27.",
+    "setup": "symbol x: Real\nsymbol y: Real",
+    "expr": "integrate(integrate(diff(x^2,x),x,0,3),y,0,3)",
+    "exact": "27"
+  },
+  {
+    "id": "vcalc31_flux_cylinder_radial",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/318d9231a82dfb003973047ce8919d4d_vect_intgrl_calc.pdf",
+    "reference": "MIT 18.02 Exercises 6C, divergence theorem",
+    "reason": "Horizontal radial divergence2 times cylinder volume12pi gives24pi.",
+    "setup": "symbol r: Real\nsymbol t: Real\nsymbol z: Real",
+    "expr": "simplify(integrate(integrate(integrate(2*r,z,0,3),r,0,2),t,0,2*pi)-24*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "vcalc31_surface_scalar_cylinder_side",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/318d9231a82dfb003973047ce8919d4d_vect_intgrl_calc.pdf",
+    "reference": "MIT 18.02 Exercises 6B, surface integrals",
+    "reason": "Radius factor2, integral z dz=9/2 and angle2pi give18pi.",
+    "setup": "symbol t: Real\nsymbol z: Real",
+    "expr": "simplify(integrate(integrate(2*z,z,0,3),t,0,2*pi)-18*pi)",
+    "exact": "0"
+  }
+]

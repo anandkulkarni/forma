@@ -1,0 +1,146 @@
+[
+  {
+    "id": "gat20_hom_product_spheres_total_betti",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, rational Betti numbers and Kuenneth formula",
+    "reason": "Kuenneth gives one rational class for each subset of the three sphere factors S2, S2, S3, hence 2*2*2 classes.",
+    "expr": "2*2*2",
+    "exact": "8"
+  },
+  {
+    "id": "gat20_hom_torus5_h3_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, rational Betti numbers and Kuenneth formula",
+    "reason": "H3 of a 5-torus has a basis indexed by 3-element subsets of the five circle factors, counted by C(5,3).",
+    "expr": "5*4*3/(3*2*1)",
+    "exact": "10"
+  },
+  {
+    "id": "gat20_hom_euler_cp2_times_s3",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, rational Betti numbers and Kuenneth formula",
+    "reason": "Euler characteristic multiplies under products; chi(CP2)=3 and chi(S3)=0, so the product has chi=0.",
+    "expr": "3*0",
+    "exact": "0"
+  },
+  {
+    "id": "gat20_hom_graph_h1_rank_v7_e11",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes",
+    "reason": "A connected graph with 7 vertices and 11 edges has cycle rank E-V+1=5.",
+    "expr": "11-7+1",
+    "exact": "5"
+  },
+  {
+    "id": "gat20_hom_graph_components_v8_forest_e5",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes",
+    "reason": "A forest on 8 vertices with 5 edges has 8-5 connected components.",
+    "expr": "8-5",
+    "exact": "3"
+  },
+  {
+    "id": "gat20_hom_chain_h1_dim_ranks",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes",
+    "reason": "Over a field, if dim C1=5 and the incoming and outgoing differentials have ranks 2 and 1, then dim H1=5-2-1.",
+    "expr": "5-2-1",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_coh_graded_comm_sign_3_3",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ead8820db5a8d9ea280c017f9d6599da_MIT18_905F16_lec33.pdf",
+    "reference": "MIT OCW 18.905 Lecture 33, products and Kuenneth theorem",
+    "reason": "Graded commutativity gives alpha cup beta = (-1)^(3*3) beta cup alpha for degree-3 classes.",
+    "expr": "(-1)^(3*3)",
+    "exact": "-1"
+  },
+  {
+    "id": "gat20_coh_graded_comm_sign_2_5",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ead8820db5a8d9ea280c017f9d6599da_MIT18_905F16_lec33.pdf",
+    "reference": "MIT OCW 18.905 Lecture 33, products and Kuenneth theorem",
+    "reason": "For classes of degrees 2 and 5 the graded-commutativity sign is (-1)^(2*5)=1.",
+    "expr": "(-1)^(2*5)",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_coh_torus6_h4_dim",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ead8820db5a8d9ea280c017f9d6599da_MIT18_905F16_lec33.pdf",
+    "reference": "MIT OCW 18.905 Lecture 33, products and Kuenneth theorem",
+    "reason": "H4(T6) has dimension C(6,4)=15 by the exterior algebra description of torus cohomology.",
+    "expr": "6*5*4*3/(4*3*2*1)",
+    "exact": "15"
+  },
+  {
+    "id": "gat20_ss_cohom_d4_q_shift",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "A cohomological spectral sequence differential d_r has bidegree (r,1-r); for r=4 the second shift is 1-4.",
+    "expr": "1-4",
+    "exact": "-3"
+  },
+  {
+    "id": "gat20_ss_hom_d5_p_shift",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "A homological spectral sequence differential d^r has bidegree (-r,r-1); for r=5 the first shift is -5.",
+    "expr": "0-5",
+    "exact": "-5"
+  },
+  {
+    "id": "gat20_char_cp2_p1_eval",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "For CP2, p1=c1^2-2c2 evaluates to 3^2-2*3=3 on the fundamental class.",
+    "expr": "3^2-2*3",
+    "exact": "3"
+  },
+  {
+    "id": "gat20_char_k3_signature",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "Two negative E8 blocks contribute -16. Each hyperbolic plane contributes zero.",
+    "expr": "2*(-8)+3*(1-1)",
+    "exact": "-16"
+  },
+  {
+    "id": "gat20_char_k3_euler",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "A K3 surface has Betti numbers 1,0,22,0,1, so its Euler characteristic is 1+22+1.",
+    "expr": "1+22+1",
+    "exact": "24"
+  },
+  {
+    "id": "gat20_char_rp4_w2_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "For RP4, w=(1+a)^5 mod 2, so w2 has coefficient C(5,2)=10, which is 0 mod 2.",
+    "expr": "10-2*5",
+    "exact": "0"
+  },
+  {
+    "id": "gat20_char_rp4_w4_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "For RP4, w4 has coefficient C(5,4)=5, which is 1 mod 2.",
+    "expr": "5-2*2",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_char_rp5_w2_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "For RP5, w=(1+a)^6 mod 2, so w2 has coefficient C(6,2)=15, which is 1 mod 2.",
+    "expr": "15-2*7",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_char_bu2_cohom_dim_through6",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "Monomials c1^a c2^b with 2a+4b at most 6 number four with b=0 and two with b=1, total 6.",
+    "expr": "4+2",
+    "exact": "6"
+  }
+]

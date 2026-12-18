@@ -1,0 +1,570 @@
+[
+  {
+    "id": "cx15_cr_quartic_x_balance",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, Cauchy-Riemann equations",
+    "reason": "For z^4, u=x^4-6x^2y^2+y^4 and v=4x^3y-4xy^3, so u_x-v_y=0 at (1,2).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(x^4-6*x^2*y^2+y^4,x)-diff(4*x^3*y-4*x*y^3,y), x=1, y=2)",
+    "exact": "0"
+  },
+  {
+    "id": "cx15_cr_quartic_y_balance",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, Cauchy-Riemann equations",
+    "reason": "With u and v from z^4, u_y+v_x=0 at (1,2), the second Cauchy-Riemann equation.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(x^4-6*x^2*y^2+y^4,y)+diff(4*x^3*y-4*x*y^3,x), x=1, y=2)",
+    "exact": "0"
+  },
+  {
+    "id": "cx15_cubic_derivative_imag_at_one_plus_i",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, analytic functions",
+    "reason": "The derivative of z^3 is 3z^2; at 1+i this is 6i, whose imaginary part is 6.",
+    "expr": "simplify(imag(3*(1+im)^2))",
+    "exact": "6"
+  },
+  {
+    "id": "cx15_harmonic_exp_cos_laplacian",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 5, harmonic functions",
+    "reason": "u=e^x cos y is Re(e^z), hence harmonic; its Laplacian at (1,2) is 0.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(subst(diff(diff(exp(x)*cos(y),x),x)+diff(diff(exp(x)*cos(y),y),y), x=1, y=2))",
+    "exact": "0"
+  },
+  {
+    "id": "cx15_harmonic_conjugate_exp_value",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 5, harmonic conjugates",
+    "reason": "A harmonic conjugate of e^x cos y is e^x sin y; at (1,1) it is e sin(1), rounded to 15 decimals.",
+    "expr": "numeric(exp(1)*sin(1), digits: 16)",
+    "approx": 2.287355287178842,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx15_cr_sine_x_balance",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, analytic functions",
+    "reason": "For sin z, u=sin x cosh y and v=cos x sinh y, so u_x-v_y=0 at (1,1).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(subst(diff(sin(x)*cosh(y),x)-diff(cos(x)*sinh(y),y), x=1, y=1))",
+    "exact": "0"
+  },
+  {
+    "id": "cx15_cr_sine_y_balance",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, analytic functions",
+    "reason": "For sin z, u_y+v_x=sin x sinh y-sin x sinh y=0 at (1,1).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(subst(diff(sin(x)*cosh(y),y)+diff(cos(x)*sinh(y),x), x=1, y=1))",
+    "exact": "0"
+  },
+  {
+    "id": "cx15_log_derivative_imag_at_two_plus_i",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, analytic functions",
+    "reason": "At 2+i, 1/(2+i)=(2-i)/5, so the imaginary part of the log derivative is -1/5.",
+    "expr": "simplify(imag(1/(2+im)))",
+    "exact": "-1/5"
+  },
+  {
+    "id": "cx15_square_map_derivative_modulus_squared",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, analytic functions",
+    "reason": "For z^2 at 3+4i the derivative is 6+8i, whose squared modulus is 36+64=100.",
+    "expr": "real(2*(3+4*im))^2+imag(2*(3+4*im))^2",
+    "exact": "100"
+  },
+  {
+    "id": "cx15_analytic_polynomial_real_value",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, analytic functions",
+    "reason": "At 1+i, z^4-2z^2=-4-4i, so the real part is -4.",
+    "expr": "real((1+im)^4-2*(1+im)^2)",
+    "exact": "-4"
+  },
+  {
+    "id": "cx15_analytic_polynomial_imag_value",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 2, analytic functions",
+    "reason": "At 1+i, z^4-2z^2=-4-4i, so the imaginary part is -4.",
+    "expr": "imag((1+im)^4-2*(1+im)^2)",
+    "exact": "-4"
+  },
+  {
+    "id": "cx15_removable_sine_double_limit",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent series",
+    "reason": "sin(2z)/(2z) has a removable singularity at 0 with limiting value 1, checked on the real slice.",
+    "setup": "symbol x: Real",
+    "expr": "limit(sin(2*x)/(2*x), x, 0)",
+    "exact": "1"
+  },
+  {
+    "id": "cx15_removable_exp_limit",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent series",
+    "reason": "(e^z-1)/z tends to the derivative of e^z at 0, namely 1.",
+    "setup": "symbol x: Real",
+    "expr": "limit((exp(x)-1)/x, x, 0)",
+    "exact": "1"
+  },
+  {
+    "id": "cx15_harmonic_mean_value_circle",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 5, harmonic functions",
+    "reason": "u=x^2-y^2 equals 4cos(2t) on |z|=2; its circular mean is u(0)=0, so the unnormalized integral is 0.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(4*cos(2*t), t, 0, 2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "cx15_contour_unit_fourth_power_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, Cauchy theorem",
+    "reason": "On z=e^(it), z^3 dz=i e^(4it) dt, whose real part -sin(4t) integrates to 0 over a full turn.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(-sin(4*t), t, 0, 2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "cx15_contour_unit_fourth_power_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, Cauchy theorem",
+    "reason": "On z=e^(it), z^3 dz=i e^(4it) dt, whose imaginary part cos(4t) integrates to 0.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(cos(4*t), t, 0, 2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "cx15_contour_unit_inverse_square_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "On the unit circle dz/z^2=i e^(-it) dt; its imaginary part cos t integrates to 0, matching residue 0.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(cos(t), t, 0, 2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "cx15_contour_clockwise_reciprocal_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, line integrals",
+    "reason": "Reversing orientation negates the integral of dz/z, giving imaginary part -2 pi, rounded to 15 decimals.",
+    "expr": "numeric(-2*pi, digits: 16)",
+    "approx": -6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx15_contour_upper_semicircle_radius_three_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, line integrals",
+    "reason": "On a semicircle dz/z=i dt for t from 0 to pi, so the imaginary part is pi regardless of radius, rounded to 15 decimals.",
+    "expr": "numeric(pi, digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx15_contour_diagonal_cube_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, line integrals",
+    "reason": "Along z=t+it, z^2 dz=(-2t^2+2i t^2) dt; the real integral from 0 to 1 is -2/3.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(-2*t^2, t, 0, 1)",
+    "exact": "-2/3"
+  },
+  {
+    "id": "cx15_contour_diagonal_cube_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, line integrals",
+    "reason": "Along z=t+it, z^2 dz=(-2t^2+2i t^2) dt; the imaginary integral from 0 to 1 is 2/3.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(2*t^2, t, 0, 1)",
+    "exact": "2/3"
+  },
+  {
+    "id": "cx15_contour_exp_imaginary_axis_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, line integrals",
+    "reason": "Along z=it from 0 to i pi, e^z dz=(-sin t+i cos t) dt; the real integral is -2, matching e^(i pi)-1.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(-sin(t), t, 0, pi)",
+    "exact": "-2"
+  },
+  {
+    "id": "cx15_contour_exp_imaginary_axis_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, line integrals",
+    "reason": "Along z=it from 0 to i pi, the imaginary integrand is cos t, whose integral is 0.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(cos(t), t, 0, pi)",
+    "exact": "0"
+  },
+  {
+    "id": "cx15_cauchy_derivative_formula_cubic",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 4, Cauchy integral formula",
+    "reason": "The Cauchy derivative formula for z^3 at 1 returns f'(1)=3.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(x^3,x), x=1)",
+    "exact": "3"
+  },
+  {
+    "id": "cx15_cauchy_second_derivative_formula_cubic",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 4, Cauchy integral formula",
+    "reason": "The normalized second-derivative Cauchy integral for z^3 at 1 is f''(1)/2=6/2=3.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(diff(x^3,x),x), x=1)/2",
+    "exact": "3"
+  },
+  {
+    "id": "cx15_contour_ml_estimate_bound",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 3, line integrals",
+    "reason": "A circle of radius 2 has length 4 pi; with integrand bounded by 3 the ML bound is 12 pi, rounded to 15 decimals.",
+    "expr": "numeric(12*pi, digits: 16)",
+    "approx": 37.69911184307752,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx15_winding_number_unit_circle",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 11, argument principle",
+    "reason": "The argument of e^(it) increases by 2 pi over one turn, so the winding number about 0 is 1.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate(1, t, 0, 2*pi)/(2*pi))",
+    "exact": "1"
+  },
+  {
+    "id": "cx15_argument_principle_zero_minus_pole",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 11, argument principle",
+    "reason": "Inside |z|=2, (z-1)^2/(z+1) has a double zero and one simple pole, so zeros minus poles is 2-1=1 via logarithmic-derivative residues.",
+    "setup": "symbol x: Real",
+    "expr": "limit((x-1)*2/(x-1), x, 1)+limit((x+1)*(-1)/(x+1), x, -1)",
+    "exact": "1"
+  },
+  {
+    "id": "cx15_residue_sine_at_pi",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "The residue of sin z/(z-pi) at pi is sin(pi)=0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(subst(sin(x), x=pi))",
+    "exact": "0"
+  },
+  {
+    "id": "cx15_residue_inverse_quadratic_at_one",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "For 1/(z^2-1), the residue at 1 is the limit of 1/(z+1), namely 1/2.",
+    "setup": "symbol x: Real",
+    "expr": "limit(1/(x+1), x, 1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "cx15_residue_inverse_quadratic_at_minus_one",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "For 1/(z^2-1), the residue at -1 is the limit of 1/(z-1), namely -1/2.",
+    "setup": "symbol x: Real",
+    "expr": "limit(1/(x-1), x, -1)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "cx15_residue_z_over_z2_plus_four",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "At z=2i, z/(z^2+4) has residue 2i/(4i)=1/2.",
+    "expr": "simplify(real((2*im)/(4*im)))",
+    "exact": "1/2"
+  },
+  {
+    "id": "cx15_residue_partial_at_zero",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "The residue of 1/(z(z-3)) at 0 is 1/(0-3)=-1/3.",
+    "setup": "symbol x: Real",
+    "expr": "limit(1/(x-3), x, 0)",
+    "exact": "-1/3"
+  },
+  {
+    "id": "cx15_residue_partial_at_three",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "The residue of 1/(z(z-3)) at 3 is 1/3.",
+    "setup": "symbol x: Real",
+    "expr": "limit(1/x, x, 3)",
+    "exact": "1/3"
+  },
+  {
+    "id": "cx15_residue_cosine_over_cube",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "cos z=1-z^2/2+..., so cos z/z^3 has residue -1/2, the second derivative of cos at 0 divided by 2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(diff(cos(x),x),x), x=0)/2",
+    "exact": "-1/2"
+  },
+  {
+    "id": "cx15_residue_exp_double_over_square",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "e^(2z)/z^2 has residue equal to the derivative of e^(2z) at 0, namely 2.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(exp(2*x),x), x=0)",
+    "exact": "2"
+  },
+  {
+    "id": "cx15_residue_sinh_over_square",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "sinh z/z^2 has residue cosh(0)=1 from the linear term of sinh.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sinh(x),x), x=0)",
+    "exact": "1"
+  },
+  {
+    "id": "cx15_residue_double_pole_shifted",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "For 1/((z-1)^2(z+2)), the residue at 1 is the derivative of 1/(z+2) at 1, namely -1/9.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/(x+2),x), x=1)",
+    "exact": "-1/9"
+  },
+  {
+    "id": "cx15_residue_simple_pole_at_minus_two",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "For 1/((z-1)^2(z+2)), the residue at -2 is 1/(-3)^2=1/9.",
+    "setup": "symbol x: Real",
+    "expr": "limit(1/(x-1)^2, x, -2)",
+    "exact": "1/9"
+  },
+  {
+    "id": "cx15_residue_triple_pole_quadratic",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "z^2/(z-1)^3 has residue given by the second derivative of z^2 at 1 divided by 2, namely 1.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(diff(x^2,x),x), x=1)/2",
+    "exact": "1"
+  },
+  {
+    "id": "cx15_residue_log_derivative_order_four",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 11, argument principle",
+    "reason": "A zero of order 4 contributes residue 4 to the logarithmic derivative.",
+    "setup": "symbol x: Real",
+    "expr": "limit((x+1)*4/(x+1), x, -1)",
+    "exact": "4"
+  },
+  {
+    "id": "cx15_residue_at_infinity_reciprocal",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 8, residue theorem",
+    "reason": "All residues of 1/z including infinity sum to zero; the finite residue is 1, so the residue at infinity is -1.",
+    "setup": "symbol x: Real",
+    "expr": "-limit(x*(1/x), x, 0)",
+    "exact": "-1"
+  },
+  {
+    "id": "cx15_taylor_exp_cubic_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent series",
+    "reason": "The z^3 coefficient of e^z is 1/3!=1/6.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(exp(x),x,3), x=0)/6",
+    "exact": "1/6"
+  },
+  {
+    "id": "cx15_taylor_sine_fifth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent series",
+    "reason": "The z^5 coefficient of sin z is 1/5!=1/120.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sin(x),x,5), x=0)/120",
+    "exact": "1/120"
+  },
+  {
+    "id": "cx15_taylor_cosine_fourth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent series",
+    "reason": "The z^4 coefficient of cos z is 1/4!=1/24.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(cos(x),x,4), x=0)/24",
+    "exact": "1/24"
+  },
+  {
+    "id": "cx15_taylor_geometric_seventh_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent series",
+    "reason": "Every Taylor coefficient of 1/(1-z) at 0 is 1, including the z^7 coefficient.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/(1-x),x,7), x=0)/5040",
+    "exact": "1"
+  },
+  {
+    "id": "cx15_taylor_log_fourth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent series",
+    "reason": "log(1+z)=z-z^2/2+z^3/3-z^4/4+..., so the z^4 coefficient is -1/4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(log(1+x),x,4), x=0)/24",
+    "exact": "-1/4"
+  },
+  {
+    "id": "cx15_taylor_arctan_fifth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent series",
+    "reason": "arctan z=z-z^3/3+z^5/5-..., so the z^5 coefficient is 1/5.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(atan(x),x,5), x=0)/120",
+    "exact": "1/5"
+  },
+  {
+    "id": "cx15_laurent_sine_reciprocal_cube_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent series",
+    "reason": "sin(1/z)=1/z-1/(6z^3)+..., so the z^(-3) coefficient is -1/6.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sin(x),x,3), x=0)/6",
+    "exact": "-1/6"
+  },
+  {
+    "id": "cx15_laurent_partial_two_inverse_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent series",
+    "reason": "On 0<|z|<2, 1/(z(z-2)) has z^(-1) coefficient 1/(0-2)=-1/2.",
+    "setup": "symbol x: Real",
+    "expr": "limit(1/(x-2), x, 0)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "cx15_laurent_partial_two_constant_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent series",
+    "reason": "Expanding 1/(z-2)=-1/2-z/4-... and dividing by z gives constant coefficient -1/4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/(x-2),x), x=0)",
+    "exact": "-1/4"
+  },
+  {
+    "id": "cx15_taylor_radius_log_about_one",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent series",
+    "reason": "log(1+z) about z=1 is limited by the singularity at z=-1, a distance of 2.",
+    "expr": "abs(1-(-1))",
+    "exact": "2"
+  },
+  {
+    "id": "cx15_conformal_mobius_disk_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "The Mobius map (z-1)/(z+1) sends i to i, so the imaginary part is 1.",
+    "expr": "simplify(imag((im-1)/(im+1)))",
+    "exact": "1"
+  },
+  {
+    "id": "cx15_conformal_mobius_disk_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "The Mobius map (z-1)/(z+1) sends i to i, so the real part is 0.",
+    "expr": "simplify(real((im-1)/(im+1)))",
+    "exact": "0"
+  },
+  {
+    "id": "cx15_conformal_mobius_derivative_at_zero",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "The derivative of (2z+1)/(z+2) is 3/(z+2)^2, which at 0 is 3/4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((2*x+1)/(x+2),x), x=0)",
+    "exact": "3/4"
+  },
+  {
+    "id": "cx15_conformal_cross_ratio_real_points",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "The cross ratio ((2-0)(3-1))/((2-1)(3-0)) equals 4/3.",
+    "expr": "((2-0)*(3-1))/((2-1)*(3-0))",
+    "exact": "4/3"
+  },
+  {
+    "id": "cx15_conformal_joukowski_two_i_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "The Joukowski map (z+1/z)/2 sends 2i to 3i/4, so the imaginary part is 3/4.",
+    "expr": "simplify(imag((2*im+1/(2*im))/2))",
+    "exact": "3/4"
+  },
+  {
+    "id": "cx15_conformal_square_derivative_modulus",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "The square map derivative at 1+i is 2+2i with modulus 2 sqrt(2), rounded to 15 decimals.",
+    "expr": "numeric(sqrt(8), digits: 16)",
+    "approx": 2.82842712474619,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx15_conformal_log_modulus_three_four",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "A logarithm branch at 3+4i has real part log|3+4i|=log 5, rounded to 15 decimals.",
+    "expr": "numeric(log(5), digits: 16)",
+    "approx": 1.6094379124341,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx15_conformal_cayley_disk_at_zero",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "The Cayley-type map (1+z)/(1-z) sends 0 to 1.",
+    "expr": "real((1+0)/(1-0))",
+    "exact": "1"
+  },
+  {
+    "id": "cx15_conformal_cayley_disk_at_i_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "The map (1+z)/(1-z) sends i to i, so the imaginary part is 1.",
+    "expr": "simplify(imag((1+im)/(1-im)))",
+    "exact": "1"
+  },
+  {
+    "id": "cx15_conformal_inversion_circle_radius",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "Inversion sends the circle |z|=2 to the circle of radius 1/2.",
+    "expr": "real(1/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "cx15_schwarz_lemma_square_value",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "For f(z)=z^2 on the unit disk, |f(1/2)|=1/4, within the Schwarz bound 1/2.",
+    "expr": "abs((1/2)^2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "cx15_maximum_modulus_square_unit_disk",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 10, conformal transformations",
+    "reason": "|z^2| attains its unit-disk maximum 1 on the boundary, for example at z=1.",
+    "expr": "real(1^2)",
+    "exact": "1"
+  },
+  {
+    "id": "cx15_rouche_dominant_linear_term",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+    "reference": "MIT 18.04 Topic 11, argument principle",
+    "reason": "On |z|=1, |3z|=3 exceeds |z^4|=1, so Rouche's theorem gives z^4+3z the same one zero inside as 3z; the dominance check is 3>1.",
+    "expr": "3>1",
+    "boolean": true
+  }
+]

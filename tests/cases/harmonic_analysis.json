@@ -1,0 +1,364 @@
+[
+  {
+    "id": "harm14_ft_box_unit_zero",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Fourier analysis lectures (graduate); convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Transform of indicator of [-1/2,1/2] at xi=0 is its length 1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1,x,-1/2,1/2)",
+    "exact": "1"
+  },
+  {
+    "id": "harm14_ft_box_imag_part_odd",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Fourier analysis lectures (graduate); convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Imaginary part for an even real box is the odd sine integral over a symmetric interval, hence 0.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(pi*x/2),x,-1,1)",
+    "exact": "0"
+  },
+  {
+    "id": "harm14_ft_triangle_zero",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Fourier analysis lectures (graduate); convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Triangle (1-|x|)_+ has transform sinc^2 and value at 0 equal its area 1.",
+    "setup": "symbol x: Real",
+    "expr": "2*integrate(1-x,x,0,1)",
+    "exact": "1"
+  },
+  {
+    "id": "harm14_ft_triangle_at_one",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Fourier analysis lectures (graduate); convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Triangle transform (sin(pi*xi)/(pi*xi))^2 vanishes at xi=1; even cosine integral gives 0.",
+    "setup": "symbol x: Real",
+    "expr": "2*integrate((1-x)*cos(2*pi*x),x,0,1)",
+    "exact": "0"
+  },
+  {
+    "id": "harm14_ft_gaussian_half",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Fourier analysis lectures (graduate); convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "exp(-pi*x^2) is its own transform under this convention; at xi=1/2 value exp(-pi/4). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-pi/4),digits:16)",
+    "approx": 0.455938127765996,
+    "atol": 1e-14
+  },
+  {
+    "id": "harm14_ft_gaussian_one",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Fourier analysis lectures (graduate); convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Self-transformed Gaussian exp(-pi*x^2) at xi=1 equals exp(-pi). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-pi),digits:16)",
+    "approx": 0.043213918263772,
+    "atol": 1e-14
+  },
+  {
+    "id": "harm14_ft_exp_decay_one",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Fourier analysis lectures (graduate); convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "For exp(-2*pi*|x|), transform 2a/(a^2+(2*pi*xi)^2) with a=2*pi gives 1/(2*pi) at xi=1.",
+    "expr": "simplify(2*(2*pi)/((2*pi)^2+(2*pi)^2)-1/(2*pi))",
+    "exact": "0"
+  },
+  {
+    "id": "harm14_ft_exp_decay_two",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Fourier analysis lectures (graduate); convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Same exponential transform 1/(pi*(1+xi^2)) at xi=2 equals 1/(5*pi).",
+    "expr": "simplify(1/(pi*(1+2^2))-1/(5*pi))",
+    "exact": "0"
+  },
+  {
+    "id": "harm14_ft_derivative_multiplier_modulus",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Fourier analysis lectures (graduate); convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Differentiation multiplies by 2*pi*i*xi; at xi=3 modulus is 6*pi.",
+    "expr": "simplify(abs(6*pi*im)-6*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "harm14_ft_shift_quarter_imag",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Fourier analysis lectures (graduate); convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Shift phase exp(-i*pi/2) has imaginary part -sin(pi/2)=-1.",
+    "expr": "simplify(-sin(pi/2)+1)",
+    "exact": "0"
+  },
+  {
+    "id": "harm14_ft_dilation_box_zero",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Fourier analysis lectures (graduate); convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Dilating box by f(2x) halves support to [-1/4,1/4], so transform at 0 is 1/2.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1,x,-1/4,1/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "harm14_ft_modulation_box_peak",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Fourier analysis lectures (graduate); convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Modulating unit box by frequency 3 shifts its transform; at xi=3 it equals unmodulated value at 0, namely 1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(cos(2*pi*(3-3)*x),x,-1/2,1/2)",
+    "exact": "1"
+  },
+  {
+    "id": "harm14_conv_triangle_self_zero",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec19-21.pdf",
+    "reference": "MIT 18.225 Lecture 19-21, Section 6.1-6.3 convolution and Fourier transform (graduate)",
+    "reason": "(Lambda*Lambda)(0)=integral (1-|x|)^2 dx =2/3.",
+    "setup": "symbol x: Real",
+    "expr": "2*integrate((1-x)^2,x,0,1)",
+    "exact": "2/3"
+  },
+  {
+    "id": "harm14_conv_young_four_thirds",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec19-21.pdf",
+    "reference": "MIT 18.225 Lecture 19-21, Section 6.1-6.3 convolution and Fourier transform (graduate)",
+    "reason": "Young: 1/r=1/p+1/q-1; p=q=4/3 gives 1/r=1/2, so r=2.",
+    "expr": "1/(3/4+3/4-1)",
+    "exact": "2"
+  },
+  {
+    "id": "harm14_conv_young_l1_l2",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec19-21.pdf",
+    "reference": "MIT 18.225 Lecture 19-21, Section 6.1-6.3 convolution and Fourier transform (graduate)",
+    "reason": "Young with p=1,q=2 gives 1/r=1+1/2-1=1/2, so r=2.",
+    "expr": "1/(1+1/2-1)",
+    "exact": "2"
+  },
+  {
+    "id": "harm14_conv_young_l2_l2_reciprocal",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec19-21.pdf",
+    "reference": "MIT 18.225 Lecture 19-21, Section 6.1-6.3 convolution and Fourier transform (graduate)",
+    "reason": "Young with p=q=2 gives reciprocal exponent 1/2+1/2-1=0, i.e. r=infinity.",
+    "expr": "1/2+1/2-1",
+    "exact": "0"
+  },
+  {
+    "id": "harm14_conv_young_six_fifths",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec19-21.pdf",
+    "reference": "MIT 18.225 Lecture 19-21, Section 6.1-6.3 convolution and Fourier transform (graduate)",
+    "reason": "Young p=q=6/5: 1/r=5/6+5/6-1=2/3, hence r=3/2.",
+    "expr": "1/(5/6+5/6-1)",
+    "exact": "3/2"
+  },
+  {
+    "id": "harm14_conv_approx_identity_mass",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec19-21.pdf",
+    "reference": "MIT 18.225 Lecture 19-21, Section 6.1-6.3 convolution and Fourier transform (graduate)",
+    "reason": "Approximate identity height 10 on width 1/10 has mass 1.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(10,x,-1/20,1/20)",
+    "exact": "1"
+  },
+  {
+    "id": "harm14_conv_fourier_product_box_quarter",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec19-21.pdf",
+    "reference": "MIT 18.225 Lecture 19-21, Section 6.1-6.3 convolution and Fourier transform (graduate)",
+    "reason": "Convolution multiplies transforms; box[-1,1] transform at 1/4 is 4/pi, squared is 16/pi^2.",
+    "expr": "simplify((4/pi)^2-16/pi^2)",
+    "exact": "0"
+  },
+  {
+    "id": "harm14_plancherel_exp_decay_energy",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec19-21.pdf",
+    "reference": "MIT 18.225 Lecture 19-21, Theorem 6.1.3 Parseval/Plancherel (graduate)",
+    "reason": "exp(-2*pi*|x|) squared integral is 2 integral_0^inf exp(-4*pi*x)=1/(2*pi).",
+    "expr": "simplify(2*(1/(4*pi))-1/(2*pi))",
+    "exact": "0"
+  },
+  {
+    "id": "harm14_plancherel_finite_coefficients",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec19-21.pdf",
+    "reference": "MIT 18.225 Lecture 19-21, Theorem 6.1.3 Parseval/Plancherel (graduate)",
+    "reason": "Coefficients 1/2,1/4,-1/4 have squared sum 1/4+1/16+1/16=3/8.",
+    "expr": "(1/2)^2+(1/4)^2+(-1/4)^2",
+    "exact": "3/8"
+  },
+  {
+    "id": "harm14_plancherel_orthogonal_modes",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec19-21.pdf",
+    "reference": "MIT 18.225 Lecture 19-21, Theorem 6.1.3 Parseval/Plancherel (graduate)",
+    "reason": "Sine and cosine modes on [0,1] are orthogonal; integral sin(2*pi*x)cos(2*pi*x)=0.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(2*pi*x)*cos(2*pi*x),x,0,1)",
+    "exact": "0"
+  },
+  {
+    "id": "harm14_plancherel_cosine_energy",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec19-21.pdf",
+    "reference": "MIT 18.225 Lecture 19-21, Theorem 6.1.3 Parseval/Plancherel (graduate)",
+    "reason": "Integral_0^1 cos(2*pi*x)^2 dx=1/2, the Parseval energy of its two coefficients.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(cos(2*pi*x)^2,x,0,1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "harm14_plancherel_derivative_energy",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec19-21.pdf",
+    "reference": "MIT 18.225 Lecture 19-21, Theorem 6.1.3 Parseval/Plancherel (graduate)",
+    "reason": "Derivative of sin(2*pi*x) has L2 energy integral (2*pi)^2 cos^2 =2*pi^2 on [0,1].",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate((2*pi*cos(2*pi*x))^2,x,0,1)-2*pi^2)",
+    "exact": "0"
+  },
+  {
+    "id": "harm14_plancherel_inner_product_boxes",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec19-21.pdf",
+    "reference": "MIT 18.225 Lecture 19-21, Theorem 6.1.3 Parseval/Plancherel (graduate)",
+    "reason": "Inner product of unit box with box scaled by 3 on same support is 3*1=3, preserved in frequency.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(3,x,-1/2,1/2)",
+    "exact": "3"
+  },
+  {
+    "id": "harm14_plancherel_h1_multiplier_at_zero",
+    "source": "https://ocw.mit.edu/courses/18-156-projection-theory-spring-2025/mit18_156_s25_lec06.pdf",
+    "reference": "MIT 18.156 Projection Theory Lecture 6, Sobolev norms via Plancherel (graduate)",
+    "reason": "H^s weight (1+|xi|^2)^s at xi=0 equals 1 for every s; here s=2.",
+    "expr": "(1+0^2)^2",
+    "exact": "1"
+  },
+  {
+    "id": "harm14_plancherel_h1_weight_unit_frequency",
+    "source": "https://ocw.mit.edu/courses/18-156-projection-theory-spring-2025/mit18_156_s25_lec06.pdf",
+    "reference": "MIT 18.156 Projection Theory Lecture 6, Sobolev norms via Plancherel (graduate)",
+    "reason": "H^1 squared weight 1+(2*pi*xi)^2 at xi=1/(2*pi) equals 2.",
+    "expr": "simplify(1+(2*pi*(1/(2*pi)))^2-2)",
+    "exact": "0"
+  },
+  {
+    "id": "harm14_maximal_indicator_center",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Calderon-Zygmund/Littlewood-Paley lectures; Hardy-Littlewood maximal averages (graduate)",
+    "reason": "Centered maximal of indicator [0,1] at x=1/2 is 1, attained by interval [0,1].",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1,x,0,1)/1",
+    "exact": "1"
+  },
+  {
+    "id": "harm14_maximal_constant_three",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Calderon-Zygmund/Littlewood-Paley lectures; Hardy-Littlewood maximal averages (graduate)",
+    "reason": "Every average of constant function 3 equals 3, so maximal value is 3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(3,x,-2,2)/4",
+    "exact": "3"
+  },
+  {
+    "id": "harm14_maximal_linear_average_symmetric",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Calderon-Zygmund/Littlewood-Paley lectures; Hardy-Littlewood maximal averages (graduate)",
+    "reason": "Average of x over symmetric interval [-1,1] is 0; maximal of |x| there uses endpoint average below.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x,x,-1,1)/2",
+    "exact": "0"
+  },
+  {
+    "id": "harm14_maximal_abs_linear_unit_interval",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Calderon-Zygmund/Littlewood-Paley lectures; Hardy-Littlewood maximal averages (graduate)",
+    "reason": "Average of |x| over [-1,1] is (2*(1/2))/2=1/2.",
+    "setup": "symbol x: Real",
+    "expr": "(2*integrate(x,x,0,1))/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "harm14_maximal_dyadic_grandparent_average",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Calderon-Zygmund/Littlewood-Paley lectures; Hardy-Littlewood maximal averages (graduate)",
+    "reason": "Quarter averages 0,2,4,6 give dyadic grandparent average 12/4=3.",
+    "expr": "(0+2+4+6)/4",
+    "exact": "3"
+  },
+  {
+    "id": "harm14_maximal_strong_p_blowup_p2",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Calderon-Zygmund/Littlewood-Paley lectures; Hardy-Littlewood maximal averages (graduate)",
+    "reason": "Strong-type constant blow-up factor 1/(p-1) at p=2 equals 1 (up to dimensional constant).",
+    "expr": "1/(2-1)",
+    "exact": "1"
+  },
+  {
+    "id": "harm14_maximal_strong_p_blowup_p_four_thirds",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Calderon-Zygmund/Littlewood-Paley lectures; Hardy-Littlewood maximal averages (graduate)",
+    "reason": "Factor 1/(p-1) at p=4/3 equals 3, showing blow-up as p approaches 1.",
+    "expr": "1/(4/3-1)",
+    "exact": "3"
+  },
+  {
+    "id": "harm14_maximal_fractional_exponent",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/pages/lecture-notes",
+    "reference": "MIT 18.156 Differential Analysis II, Calderon-Zygmund/Littlewood-Paley lectures; Hardy-Littlewood maximal averages (graduate)",
+    "reason": "Fractional maximal M_alpha maps L^p to L^q with 1/q=1/p-alpha/n; n=3,alpha=1,p=3/2 gives 1/q=1/3, q=3.",
+    "expr": "1/(2/3-1/3)",
+    "exact": "3"
+  },
+  {
+    "id": "harm14_sobolev_critical_n5_p2",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/section10/",
+    "reference": "MIT 18.155 Differential Analysis, Section 10 Sobolev embedding (graduate)",
+    "reason": "p*=np/(n-p); n=5,p=2 gives 10/3.",
+    "expr": "5*2/(5-2)",
+    "exact": "10/3"
+  },
+  {
+    "id": "harm14_sobolev_critical_n3_p1",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/section10/",
+    "reference": "MIT 18.155 Differential Analysis, Section 10 Sobolev embedding (graduate)",
+    "reason": "p*=np/(n-p); n=3,p=1 gives 3/2.",
+    "expr": "3*1/(3-1)",
+    "exact": "3/2"
+  },
+  {
+    "id": "harm14_sobolev_critical_n6_p3",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/section10/",
+    "reference": "MIT 18.155 Differential Analysis, Section 10 Sobolev embedding (graduate)",
+    "reason": "p*=np/(n-p); n=6,p=3 gives 18/3=6.",
+    "expr": "6*3/(6-3)",
+    "exact": "6"
+  },
+  {
+    "id": "harm14_sobolev_critical_n2_p1",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/section10/",
+    "reference": "MIT 18.155 Differential Analysis, Section 10 Sobolev embedding (graduate)",
+    "reason": "p*=np/(n-p); n=2,p=1 gives 2.",
+    "expr": "2*1/(2-1)",
+    "exact": "2"
+  },
+  {
+    "id": "harm14_sobolev_morrey_n3_p12",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/section10/",
+    "reference": "MIT 18.155 Differential Analysis, Section 10 Sobolev embedding (graduate)",
+    "reason": "Morrey exponent 1-n/p with n=3,p=12 equals 3/4.",
+    "expr": "1-3/12",
+    "exact": "3/4"
+  },
+  {
+    "id": "harm14_sobolev_fractional_critical_n4",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/section10/",
+    "reference": "MIT 18.155 Differential Analysis, Section 10 Sobolev embedding (graduate)",
+    "reason": "W^(s,p) critical q=np/(n-sp); n=4,s=1/2,p=2 gives 8/(4-1)=8/3.",
+    "expr": "4*2/(4-(1/2)*2)",
+    "exact": "8/3"
+  },
+  {
+    "id": "harm14_sobolev_fractional_critical_n3",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/section10/",
+    "reference": "MIT 18.155 Differential Analysis, Section 10 Sobolev embedding (graduate)",
+    "reason": "W^(s,p) critical q=np/(n-sp); n=3,s=1/2,p=2 gives 6/(3-1)=3.",
+    "expr": "3*2/(3-(1/2)*2)",
+    "exact": "3"
+  },
+  {
+    "id": "harm14_sobolev_ck_alpha_exponent",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/section10/",
+    "reference": "MIT 18.155 Differential Analysis, Section 10 Sobolev embedding (graduate)",
+    "reason": "C^(k,alpha) embedding exponent alpha=s-k-n/2; s=5/2,k=1,n=2 gives 1/2.",
+    "expr": "5/2-1-2/2",
+    "exact": "1/2"
+  }
+]

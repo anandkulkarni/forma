@@ -1,0 +1,417 @@
+[
+  {
+    "id": "arithgeom22_j_cm_zero",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.782 Lecture 23, Elliptic Curves and Abelian Varieties",
+    "reason": "For y^2=x^3+1, A=0 so the j numerator vanishes.",
+    "expr": "1728*4*0^3/(4*0^3+27*1^2)",
+    "exact": "0"
+  },
+  {
+    "id": "arithgeom22_discriminant_mordell",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.782 Lecture 23, Elliptic Curves and Abelian Varieties",
+    "reason": "For y^2=x^3-2, Delta=-16(27*(-2)^2).",
+    "expr": "-16*(4*0^3+27*(-2)^2)",
+    "exact": "-1728"
+  },
+  {
+    "id": "arithgeom22_c4_congruent",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.782 Lecture 23, Elliptic Curves and Abelian Varieties",
+    "reason": "c4=-48A; the congruent-number curve y^2=x^3-36x has A=-36.",
+    "expr": "-48*(-36)",
+    "exact": "1728"
+  },
+  {
+    "id": "arithgeom22_c6_invariant",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.782 Lecture 23, Elliptic Curves and Abelian Varieties",
+    "reason": "c6=-864B; for B=166 this is -143424.",
+    "expr": "-864*166",
+    "exact": "-143424"
+  },
+  {
+    "id": "arithgeom22_doubling_slope",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lecture 6, Explicit Formulas for the Group Law",
+    "reason": "Tangent slope at (3,5) on y^2=x^3-2 is (3x^2+A)/(2y) with A=0: 27/10.",
+    "expr": "(3*3^2+0)/(2*5)",
+    "exact": "27/10"
+  },
+  {
+    "id": "arithgeom22_double_point_x",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lecture 6, Explicit Formulas for the Group Law",
+    "reason": "Doubling (3,5) on y^2=x^3-2: x(2P)=lambda^2-2x with lambda=27/10.",
+    "expr": "(27/10)^2-2*3",
+    "exact": "129/100"
+  },
+  {
+    "id": "arithgeom22_double_point_y",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lecture 6, Explicit Formulas for the Group Law",
+    "reason": "y(2P)=lambda(x-x(2P))-y=(27/10)(3-129/100)-5.",
+    "expr": "(27/10)*(3-129/100)-5",
+    "exact": "-383/1000"
+  },
+  {
+    "id": "arithgeom22_triple_point_x",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lecture 6, Explicit Formulas for the Group Law",
+    "reason": "Adding (3,5) and (129/100,-383/1000) on y^2=x^3-2 gives x(3P)=164323/29241 by chord slope 5383/1710.",
+    "expr": "(5383/1710)^2-3-129/100",
+    "exact": "164323/29241"
+  },
+  {
+    "id": "arithgeom22_addition_cm",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lecture 6, Explicit Formulas for the Group Law",
+    "reason": "On y^2=x^3+1, (0,1)+(2,3) has slope 1, so x=1-0-2=-1 (the 2-torsion point).",
+    "expr": "1^2-0-2",
+    "exact": "-1"
+  },
+  {
+    "id": "arithgeom22_inverse_y",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lecture 6, Explicit Formulas for the Group Law",
+    "reason": "The point (2,3) satisfies y^2=x^3+1. Its inverse has negated second coordinate.",
+    "expr": "(-[2,3][2])",
+    "exact": "-3"
+  },
+  {
+    "id": "arithgeom22_psi3_torsion",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.782 Lecture 24, Isogenies and Torsion Points, Nagell-Lutz",
+    "reason": "psi_3=3x^4+6Ax^2+12Bx-A^2; at x=0,A=0,B=1 it vanishes, marking 3-torsion.",
+    "expr": "3*0^4+6*0*0^2+12*1*0-0^2",
+    "exact": "0"
+  },
+  {
+    "id": "arithgeom22_psi3_value",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.782 Lecture 24, Isogenies and Torsion Points, Nagell-Lutz",
+    "reason": "psi_3 at x=2 for y^2=x^3+1 is 3*16+12*2.",
+    "expr": "3*2^4+12*1*2",
+    "exact": "72"
+  },
+  {
+    "id": "arithgeom22_points_mod_five",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "Counting y^2=x^3-x over F5 gives 7 affine points plus infinity.",
+    "expr": "7+1",
+    "exact": "8"
+  },
+  {
+    "id": "arithgeom22_trace_frobenius_five",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "a_p=p+1-#E(Fp); p=5 and #E(F5)=8 for y^2=x^3-x.",
+    "expr": "5+1-8",
+    "exact": "-2"
+  },
+  {
+    "id": "arithgeom22_hasse_bound_29",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "Hasse bound |a_p|<=2sqrt(p) at p=29. Approx via numeric digits 16, atol 1e-14.",
+    "expr": "numeric(2*sqrt(29), digits: 16)",
+    "approx": 10.770329614269007,
+    "atol": 1e-14
+  },
+  {
+    "id": "arithgeom22_points_f25",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "With a_5=-2, alpha^2+beta^2=a^2-2p=-6, so #E(F25)=25+1-(-6).",
+    "expr": "25+1-((-2)^2-2*5)",
+    "exact": "32"
+  },
+  {
+    "id": "arithgeom22_points_f125",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "Power sums s1=-2,s2=-6 and s3=a s2-p s1=22, so #E(F125)=126-22.",
+    "expr": "126-((-2)*(-6)-5*(-2))",
+    "exact": "104"
+  },
+  {
+    "id": "arithgeom22_frobenius_factor_at_one",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "Local polynomial 1-a_p/p+1/p at p=5,a_p=-2 equals #E(F5)/5.",
+    "expr": "1-(-2)/5+1/5",
+    "exact": "8/5"
+  },
+  {
+    "id": "arithgeom22_supersingular_trace",
+    "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec13.pdf",
+    "reference": "MIT 18.783 Lecture 13, Ordinary and Supersingular Elliptic Curves",
+    "reason": "Supersingular in char p iff trace of Frobenius is 0 mod p; here a_7=0 for y^2=x^3-2.",
+    "expr": "0 = 0",
+    "boolean": true
+  },
+  {
+    "id": "arithgeom22_naive_height_fraction",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lectures 12-14, Heights and Descent",
+    "reason": "Naive height h(P)=log max(|num x|,|den x|); x=3/4 gives log 4. Approx via numeric digits 16, atol 1e-14.",
+    "expr": "numeric(log(4), digits: 16)",
+    "approx": 1.386294361119891,
+    "atol": 1e-14
+  },
+  {
+    "id": "arithgeom22_naive_height_triple",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lectures 12-14, Heights and Descent",
+    "reason": "For 3P on y^2=x^3-2, x=164323/29241, so h(3P)=log 164323. Approx via numeric digits 16, atol 1e-14.",
+    "expr": "numeric(log(164323), digits: 16)",
+    "approx": 12.009589282055124,
+    "atol": 1e-14
+  },
+  {
+    "id": "arithgeom22_naive_height_double",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lectures 12-14, Heights and Descent",
+    "reason": "For 2P on y^2=x^3-2, x=129/100, so h(2P)=log 129. Approx via numeric digits 16, atol 1e-14.",
+    "expr": "numeric(log(129), digits: 16)",
+    "approx": 4.859812404361672,
+    "atol": 1e-14
+  },
+  {
+    "id": "arithgeom22_canonical_height_tripling",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lectures 12-14, Heights and Descent",
+    "reason": "Canonical height is quadratic: hhat(3P)=9 hhat(P); with hhat(P)=2/5.",
+    "expr": "9*(2/5)",
+    "exact": "18/5"
+  },
+  {
+    "id": "arithgeom22_parallelogram_law",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lectures 12-14, Heights and Descent",
+    "reason": "hhat(P+Q)+hhat(P-Q)=2hhat(P)+2hhat(Q); with values 5,2,3 the missing term is 10-5.",
+    "expr": "2*2+2*3-5",
+    "exact": "5"
+  },
+  {
+    "id": "arithgeom22_height_pairing_polarization",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lectures 12-14, Heights and Descent",
+    "reason": "Pairing=(hhat(P+Q)-hhat(P)-hhat(Q))/2; values 5,2,3 give 0.",
+    "expr": "(5-2-3)/2",
+    "exact": "0"
+  },
+  {
+    "id": "arithgeom22_regulator_rank_two",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.782 Lecture 25, Mordell-Weil Theorem",
+    "reason": "Regulator is det of height-pairing matrix [[2,1/2],[1/2,3]].",
+    "expr": "2*3-(1/2)^2",
+    "exact": "23/4"
+  },
+  {
+    "id": "arithgeom22_regulator_rank_one",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.782 Lecture 25, Mordell-Weil Theorem",
+    "reason": "Rank-one regulator is the single height entry; stated height 7/3.",
+    "expr": "7/3",
+    "exact": "7/3"
+  },
+  {
+    "id": "arithgeom22_height_matrix_det",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.782 Lecture 25, Mordell-Weil Theorem",
+    "reason": "Det [[4,1],[1,2]] for a height-pairing matrix.",
+    "expr": "4*2-1*1",
+    "exact": "7"
+  },
+  {
+    "id": "arithgeom22_neron_tate_limit_ratio",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lectures 12-14, Heights and Descent",
+    "reason": "hhat(P)=lim h(2^k P)/4^k; a stage with h(4P)=48 contributes 48/16.",
+    "expr": "48/4^2",
+    "exact": "3"
+  },
+  {
+    "id": "arithgeom22_northcott_count",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lectures 12-14, Heights and Descent",
+    "reason": "Denominator 1 allows five integers from -2 through 2. Denominator 2 adds the two odd numerators, making seven reduced fractions.",
+    "expr": "sum(n in -2..2, 1) + sum(n in -2..2, if n/2!=floor(n/2) then 1 else 0)",
+    "exact": "7"
+  },
+  {
+    "id": "arithgeom22_mazur_cyclic_max",
+    "source": "https://math.mit.edu/classes/18.783/2025/LectureSlides1.pdf#page=19",
+    "reference": "MIT 18.783, lecture 1, slide 19, Mazur's torsion theorem",
+    "reason": "The cyclic orders over the rationals are 1 through 10 and 12. The last entry is 12. The group of order 16 in the other family is noncyclic.",
+    "expr": "orders[11]",
+    "exact": "12",
+    "setup": "orders := [1,2,3,4,5,6,7,8,9,10,12]"
+  },
+  {
+    "id": "arithgeom22_mazur_noncyclic_max",
+    "source": "https://math.mit.edu/classes/18.783/2025/LectureSlides1.pdf#page=19",
+    "reference": "MIT 18.783, lecture 1, slide 19, Mazur's torsion theorem",
+    "reason": "Mazur: largest noncyclic rational torsion Z/2xZ/8 has order 16.",
+    "expr": "2*8",
+    "exact": "16"
+  },
+  {
+    "id": "arithgeom22_nagell_lutz_quotient",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.782 Lecture 24, Isogenies and Torsion Points, Nagell-Lutz",
+    "reason": "Nagell-Lutz: y^2 divides Delta for torsion; y^2=x^3+1, Delta=-432, point (2,3): 432/9.",
+    "expr": "432/9",
+    "exact": "48"
+  },
+  {
+    "id": "arithgeom22_selmer_rank_formula",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.782 Lecture 26, Jacobians, Weil-Chatelet and Tate-Shafarevich",
+    "reason": "dim Sel=4=rank+dim E(Q)[2]+dim Sha[2]=rank+2+1, so rank=1.",
+    "expr": "4-2-1",
+    "exact": "1"
+  },
+  {
+    "id": "arithgeom22_descent_map_component",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lectures 12-14, Heights and Descent",
+    "reason": "For y^2=x^3-36x and P=(-3,9), descent component x-(-6)=3.",
+    "expr": "-3-(-6)",
+    "exact": "3"
+  },
+  {
+    "id": "arithgeom22_congruent_number_area",
+    "source": "https://ocw.mit.edu/courses/18-704-seminar-in-algebra-and-number-theory-rational-points-on-elliptic-curves-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 18.704 Lectures 35-36, Congruent Numbers and Elliptic Curves",
+    "reason": "6 is congruent via 3-4-5 triangle of area 3*4/2.",
+    "expr": "3*4/2",
+    "exact": "6"
+  },
+  {
+    "id": "arithgeom22_weak_mordell_weil_size",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.782 Lecture 25, Mordell-Weil Theorem",
+    "reason": "|E(Q)/2E(Q)|=2^(rank+dim E(Q)[2]); rank 2 and full 2-torsion gives 2^4.",
+    "expr": "2^(2+2)",
+    "exact": "16"
+  },
+  {
+    "id": "arithgeom22_regulator_sublattice_index",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.782 Lecture 25, Mordell-Weil Theorem",
+    "reason": "Index-2 sublattice regulator scales by index^2=4; base regulator 3/2.",
+    "expr": "4*(3/2)",
+    "exact": "6"
+  },
+  {
+    "id": "arithgeom22_local_factor_good",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "Good p=5,a_p=-2: L_p(1)^-1=1-a_p/p+1/p=8/5, so L_p(1)=5/8.",
+    "expr": "1/(1-(-2)/5+1/5)",
+    "exact": "5/8"
+  },
+  {
+    "id": "arithgeom22_local_factor_split",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "Split multiplicative at p=11: L_p(1)=(1-1/11)^-1.",
+    "expr": "1/(1-1/11)",
+    "exact": "11/10"
+  },
+  {
+    "id": "arithgeom22_local_factor_nonsplit",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "Nonsplit multiplicative at p=11: L_p(1)=(1+1/11)^-1.",
+    "expr": "1/(1+1/11)",
+    "exact": "11/12"
+  },
+  {
+    "id": "arithgeom22_conductor_cm_curve",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "y^2=x^3-x has conductor 32=2^5 from additive reduction at 2.",
+    "expr": "2^5",
+    "exact": "32"
+  },
+  {
+    "id": "arithgeom22_functional_equation_center",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "Completed L-function relates s and 2-s; center is (s+(2-s))/2 at s=1.",
+    "expr": "(1+(2-1))/2",
+    "exact": "1"
+  },
+  {
+    "id": "arithgeom22_bsd_rank_zero_quotient",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "BSD: L(1)/Omega=(prod c_p)|Sha|/|tors|^2; values 6,9,3 give 54/9.",
+    "expr": "6*9/3^2",
+    "exact": "6"
+  },
+  {
+    "id": "arithgeom22_bsd_11a_quotient",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "11a1: Tamagawa 5, |Sha|=1, torsion order 5, so L(1)/Omega=5/25.",
+    "expr": "5/5^2",
+    "exact": "1/5"
+  },
+  {
+    "id": "arithgeom22_bsd_rank_two_factorial",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "Rank 2 leading coefficient divides by 2!; stated numerator product 12 gives 6.",
+    "expr": "12/2",
+    "exact": "6"
+  },
+  {
+    "id": "arithgeom22_tamagawa_product",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "Tamagawa numbers 2,3,1 at bad primes multiply to 6.",
+    "expr": "2*3*1",
+    "exact": "6"
+  },
+  {
+    "id": "arithgeom22_sha_from_bsd",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "Solve BSD quotient 2=(prod c=2)|Sha|/(tors^2=4) for |Sha|: 2*4/2.",
+    "expr": "2*4/2",
+    "exact": "4"
+  },
+  {
+    "id": "arithgeom22_sha_square_order",
+    "source": "https://ocw.mit.edu/courses/18-782-introduction-to-arithmetic-geometry-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 18.782 Lecture 26, Jacobians, Weil-Chatelet and Tate-Shafarevich",
+    "reason": "Cassels-Tate pairing forces |Sha| to be a square when finite; 9=3^2.",
+    "expr": "9 = 3^2",
+    "boolean": true
+  },
+  {
+    "id": "arithgeom22_sato_tate_cosine",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "Sato-Tate angle has cos theta_p=a_p/(2sqrt(p)); p=5,a_p=-2 gives -1/sqrt(5). Approx via numeric digits 16, atol 1e-14.",
+    "expr": "numeric(-2/(2*sqrt(5)), digits: 16)",
+    "approx": -0.447213595499958,
+    "atol": 1e-14
+  },
+  {
+    "id": "arithgeom22_frobenius_root_modulus",
+    "source": "https://kskedlaya.org/18.785/elliptic.pdf",
+    "reference": "MIT 18.785, L-functions of Elliptic Curves, Sec. 1",
+    "reason": "Frobenius eigenvalues have modulus sqrt(p); p=29. Approx via numeric digits 16, atol 1e-14.",
+    "expr": "numeric(sqrt(29), digits: 16)",
+    "approx": 5.385164807134504,
+    "atol": 1e-14
+  }
+]

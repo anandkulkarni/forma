@@ -1,0 +1,509 @@
+[
+  {
+    "id": "cs_binomial_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Binomial(18,2/9) has mean np=4.",
+    "expr": "18*(2/9)",
+    "exact": "4"
+  },
+  {
+    "id": "cs_binomial_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Binomial variance np(1-p)=18*(2/9)*(7/9)=28/9.",
+    "expr": "18*(2/9)*(7/9)",
+    "exact": "28/9"
+  },
+  {
+    "id": "cs_binomial_skewness",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Binomial skewness (1-2p)/sqrt(np(1-p)) with n=18,p=2/9. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((5/9)/sqrt(28/9), digits: 16)",
+    "approx": 0.314970394174356,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs_poisson_second_moment",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "For Poisson(7/2), E[X^2]=lambda+lambda^2=63/4.",
+    "expr": "7/2+(7/2)^2",
+    "exact": "63/4"
+  },
+  {
+    "id": "cs_poisson_probability_two",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Poisson(7/2) mass at 2 is exp(-7/2)(7/2)^2/2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-7/2)*(7/2)^2/2, digits: 16)",
+    "approx": 0.184958973461701,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs_geometric_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Geometric variance (1-p)/p^2=(3/4)/(1/16)=12.",
+    "expr": "(3/4)/(1/4)^2",
+    "exact": "12"
+  },
+  {
+    "id": "cs_negative_binomial_mean_failures",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Failures before r=5 successes with p=1/2 have mean r(1-p)/p=5.",
+    "expr": "5*(1/2)/(1/2)",
+    "exact": "5"
+  },
+  {
+    "id": "cs_negative_binomial_variance_failures",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "That negative-binomial variance is r(1-p)/p^2=10.",
+    "expr": "5*(1/2)/(1/2)^2",
+    "exact": "10"
+  },
+  {
+    "id": "cs_hypergeometric_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Drawing 10 from 50 with 15 successes gives mean 10*15/50=3.",
+    "expr": "10*15/50",
+    "exact": "3"
+  },
+  {
+    "id": "cs_hypergeometric_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Hypergeometric variance includes finite-population factor 40/49, giving 12/7.",
+    "expr": "10*(3/10)*(7/10)*(40/49)",
+    "exact": "12/7"
+  },
+  {
+    "id": "cs_uniform_interval_probability",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Uniform[2,8] assigns length ratio (6-3)/(8-2)=1/2 to (3,6).",
+    "expr": "(6-3)/(8-2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "cs_exponential_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Exponential rate 2/3 has mean 3/2.",
+    "expr": "1/(2/3)",
+    "exact": "3/2"
+  },
+  {
+    "id": "cs_exponential_survival_three",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Exponential survival at 3 with rate 2/3 is exp(-2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-(2/3)*3), digits: 16)",
+    "approx": 0.135335283236613,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs_gamma_mode",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Gamma(shape 4, scale 2) mode is (shape-1)*scale=6.",
+    "expr": "(4-1)*2",
+    "exact": "6"
+  },
+  {
+    "id": "cs_beta_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Beta(2,5) variance is 10/(7^2*8)=5/196.",
+    "expr": "(2*5)/((2+5)^2*(2+5+1))",
+    "exact": "5/196"
+  },
+  {
+    "id": "cs_normal_linear_transform_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "If Var(X)=4 then Var(2X-1)=4Var(X)=16.",
+    "expr": "2^2*4",
+    "exact": "16"
+  },
+  {
+    "id": "cs_lognormal_mean",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Lognormal with log-mean 0 and log-sd 1/2 has mean exp(1/8). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(1/8), digits: 16)",
+    "approx": 1.133148453066826,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs_student_t_variance",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec06b.pdf",
+    "reference": "MIT 18.05 Class 6, distributions, standardization and CLT",
+    "reason": "Student t with 8 degrees of freedom has variance 8/(8-2)=4/3.",
+    "expr": "8/(8-2)",
+    "exact": "4/3"
+  },
+  {
+    "id": "cs_sample_mean_five",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "Sample mean of 2,4,4,6,9 is 25/5=5.",
+    "expr": "(2+4+4+6+9)/5",
+    "exact": "5"
+  },
+  {
+    "id": "cs_unbiased_sample_variance",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "For 2,4,6, squared deviations sum to 8 and s^2=8/(3-1)=4.",
+    "expr": "((2-4)^2+(4-4)^2+(6-4)^2)/(3-1)",
+    "exact": "4"
+  },
+  {
+    "id": "cs_normal_mle_variance_bias_factor",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 4, maximum likelihood estimation",
+    "reason": "Normal MLE variance divides by n rather than n-1; for n=10 its expectation is 9/10 of sigma^2.",
+    "expr": "(10-1)/10",
+    "exact": "9/10"
+  },
+  {
+    "id": "cs_uniform_mom_endpoint",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "For Uniform[0,theta], method of moments gives theta-hat=2*xbar; xbar=7/2 gives 7.",
+    "expr": "2*(7/2)",
+    "exact": "7"
+  },
+  {
+    "id": "cs_uniform_mle_endpoint",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 4, maximum likelihood estimation",
+    "reason": "For Uniform[0,theta], MLE is sample maximum; max(1,4,9/2)=9/2.",
+    "expr": "9/2",
+    "exact": "9/2"
+  },
+  {
+    "id": "cs_exponential_mle_rate",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 4, maximum likelihood estimation",
+    "reason": "Exponential rate MLE is 1/xbar; xbar=5/2 gives 2/5.",
+    "expr": "1/(5/2)",
+    "exact": "2/5"
+  },
+  {
+    "id": "cs_poisson_mle",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 4, maximum likelihood estimation",
+    "reason": "Poisson MLE is sample mean; observations summing to 27 over 6 give 9/2.",
+    "expr": "27/6",
+    "exact": "9/2"
+  },
+  {
+    "id": "cs_bernoulli_mle",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 4, maximum likelihood estimation",
+    "reason": "Bernoulli MLE is success proportion 14/35=2/5.",
+    "expr": "14/35",
+    "exact": "2/5"
+  },
+  {
+    "id": "cs_fisher_information_bernoulli",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 5, Fisher information and large-sample MLE theory",
+    "reason": "Fisher information for n=20 Bernoulli(p=1/4) is n/(p(1-p))=320/3.",
+    "expr": "20/((1/4)*(3/4))",
+    "exact": "320/3"
+  },
+  {
+    "id": "cs_fisher_information_normal_mean",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 5, Fisher information and large-sample MLE theory",
+    "reason": "Fisher information for normal mean with n=18, sigma^2=9 is n/sigma^2=2.",
+    "expr": "18/9",
+    "exact": "2"
+  },
+  {
+    "id": "cs_cramer_rao_bound_bernoulli",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 5, Fisher information and large-sample MLE theory",
+    "reason": "CRLB is reciprocal Fisher information: p(1-p)/n=(3/16)/20=3/320.",
+    "expr": "((1/4)*(3/4))/20",
+    "exact": "3/320"
+  },
+  {
+    "id": "cs_estimator_mse_bias_variance",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "MSE equals variance plus squared bias: 1/25+(1/10)^2=1/20.",
+    "expr": "1/25+(1/10)^2",
+    "exact": "1/20"
+  },
+  {
+    "id": "cs_standard_error_mean",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "Standard error sigma/sqrt(n)=6/sqrt(36)=1.",
+    "expr": "6/sqrt(36)",
+    "exact": "1"
+  },
+  {
+    "id": "cs_standard_error_proportion",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "Proportion standard error sqrt(p(1-p)/n) for p=2/5,n=50. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sqrt((2/5)*(3/5)/50), digits: 16)",
+    "approx": 0.069282032302755,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs_delta_method_log_mean_variance",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 5, Fisher information and large-sample MLE theory",
+    "reason": "Delta method for log(xbar): approx variance sigma^2/(n mu^2)=16/(25*16)=1/25.",
+    "expr": "16/(25*4^2)",
+    "exact": "1/25"
+  },
+  {
+    "id": "cs_gamma_mom_shape",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "Gamma method-of-moments shape is mean^2/variance=64/16=4.",
+    "expr": "8^2/16",
+    "exact": "4"
+  },
+  {
+    "id": "cs_one_sample_z_statistic",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "z=(xbar-mu0)/(sigma/sqrt(n))=(13-10)/(6/4)=2.",
+    "expr": "(13-10)/(6/sqrt(16))",
+    "exact": "2"
+  },
+  {
+    "id": "cs_one_sample_t_statistic",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "t=(xbar-mu0)/(s/sqrt(n))=(11-10)/(2/5)=5/2.",
+    "expr": "(11-10)/(2/sqrt(25))",
+    "exact": "5/2"
+  },
+  {
+    "id": "cs_pooled_variance_two_sample",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "Pooled variance ((10-1)4+(14-1)9)/(10+14-2)=153/22.",
+    "expr": "((10-1)*4+(14-1)*9)/(10+14-2)",
+    "exact": "153/22"
+  },
+  {
+    "id": "cs_two_sample_t_statistic",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "Equal-variance two-sample t with difference 3, pooled variance 4, n=m=8. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(3/sqrt(4*(1/8+1/8)), digits: 16)",
+    "approx": 3,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs_welch_degrees_freedom",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "Welch df for variance terms 4/5 and 9/10 is (17/10)^2/((4/5)^2/4+(9/10)^2/9)=289/25.",
+    "expr": "(4/5+9/10)^2/((4/5)^2/4+(9/10)^2/9)",
+    "exact": "289/25"
+  },
+  {
+    "id": "cs_chi_square_goodness_of_fit",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "Chi-square GOF sum (O-E)^2/E for O=(12,8),E=(10,10) is 4/5.",
+    "expr": "(12-10)^2/10+(8-10)^2/10",
+    "exact": "4/5"
+  },
+  {
+    "id": "cs_chi_square_independence_statistic",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "For a 2x2 table with all expected counts 15 and observed 20,10,10,20, chi-square is 20/3.",
+    "expr": "4*(20-15)^2/15",
+    "exact": "20/3"
+  },
+  {
+    "id": "cs_two_proportion_z_statistic",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "Pooled two-proportion z: p1=3/5,p2=2/5, pooled p=1/2,n=m=50. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((3/5-2/5)/sqrt((1/2)*(1/2)*(1/50+1/50)), digits: 16)",
+    "approx": 2,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs_paired_t_statistic",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "Paired t with mean difference 3/2, sd of differences 3, n=36 is 3.",
+    "expr": "(3/2)/(3/sqrt(36))",
+    "exact": "3"
+  },
+  {
+    "id": "cs_likelihood_ratio_statistic",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 4, maximum likelihood estimation",
+    "reason": "Likelihood-ratio statistic -2 log(1/8)=6 ln2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-2*log(1/8), digits: 16)",
+    "approx": 4.158883083359671,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs_wald_statistic_squared",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 5, Fisher information and large-sample MLE theory",
+    "reason": "Squared Wald statistic ((5-3)/(1/2))^2=16.",
+    "expr": "((5-3)/(1/2))^2",
+    "exact": "16"
+  },
+  {
+    "id": "cs_confidence_interval_margin",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "Margin z*sigma/sqrt(n) with z=2,sigma=6,n=36 is 2.",
+    "expr": "2*6/sqrt(36)",
+    "exact": "2"
+  },
+  {
+    "id": "cs_anova_f_statistic",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "ANOVA F=(60/2)/(40/20)=15.",
+    "expr": "(60/2)/(40/20)",
+    "exact": "15"
+  },
+  {
+    "id": "cs_score_statistic_proportion",
+    "source": "https://ocw.mit.edu/courses/14-30-introduction-to-statistical-methods-in-economics-spring-2009/pages/lecture-notes/",
+    "reference": "MIT 14.30 Lecture 24, point estimation, confidence intervals and hypothesis testing",
+    "reason": "Score z for p-hat=3/5 vs p0=1/2,n=100 is (1/10)/(1/20)=2.",
+    "expr": "(3/5-1/2)/sqrt((1/2)*(1/2)/100)",
+    "exact": "2"
+  },
+  {
+    "id": "cs_regression_sxx",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 14, normal regression models",
+    "reason": "For x=0,1,2,3, Sxx=sum(x-xbar)^2=5.",
+    "expr": "(0-3/2)^2+(1-3/2)^2+(2-3/2)^2+(3-3/2)^2",
+    "exact": "5"
+  },
+  {
+    "id": "cs_regression_sxy",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 14, normal regression models",
+    "reason": "For the stated data, Sxy=sum(x-xbar)(y-ybar)=8.",
+    "expr": "(0-3/2)*(1-7/2)+(1-3/2)*(3-7/2)+(2-3/2)*(4-7/2)+(3-3/2)*(6-7/2)",
+    "exact": "8"
+  },
+  {
+    "id": "cs_regression_slope_ols",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 14, normal regression models",
+    "reason": "OLS slope Sxy/Sxx=8/5.",
+    "expr": "8/5",
+    "exact": "8/5"
+  },
+  {
+    "id": "cs_regression_prediction_x_four",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 14, normal regression models",
+    "reason": "Fitted value at x=4 is 11/10+(8/5)4=15/2.",
+    "expr": "11/10+(8/5)*4",
+    "exact": "15/2"
+  },
+  {
+    "id": "cs_regression_sse",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 14, normal regression models",
+    "reason": "Residuals are -1/10,3/10,-3/10,1/10, so SSE=1/5.",
+    "expr": "(1/10)^2+(3/10)^2+(3/10)^2+(1/10)^2",
+    "exact": "1/5"
+  },
+  {
+    "id": "cs_regression_sst",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 14, normal regression models",
+    "reason": "Total sum of squares about ybar=7/2 is 13.",
+    "expr": "(1-7/2)^2+(3-7/2)^2+(4-7/2)^2+(6-7/2)^2",
+    "exact": "13"
+  },
+  {
+    "id": "cs_regression_r_squared",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 14, normal regression models",
+    "reason": "R^2=1-SSE/SST=1-(1/5)/13=64/65.",
+    "expr": "1-(1/5)/13",
+    "exact": "64/65"
+  },
+  {
+    "id": "cs_regression_residual_variance",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 14, normal regression models",
+    "reason": "Residual variance estimate SSE/(n-2)=(1/5)/2=1/10.",
+    "expr": "(1/5)/(4-2)",
+    "exact": "1/10"
+  },
+  {
+    "id": "cs_regression_slope_standard_error",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 14, normal regression models",
+    "reason": "Slope standard error sqrt(s^2/Sxx)=sqrt((1/10)/5). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sqrt((1/10)/5), digits: 16)",
+    "approx": 0.14142135623731,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs_regression_slope_t_statistic",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 14, normal regression models",
+    "reason": "Slope t statistic (8/5)/sqrt(1/50)=8 sqrt2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((8/5)/sqrt(1/50), digits: 16)",
+    "approx": 11.313708498984761,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs_regression_correlation",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 14, normal regression models",
+    "reason": "Correlation is positive square root of R^2=64/65. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sqrt(64/65), digits: 16)",
+    "approx": 0.992277876713668,
+    "atol": 1e-14
+  },
+  {
+    "id": "cs_regression_leverage_x_three",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 14, normal regression models",
+    "reason": "Leverage at x=3 is 1/4+(3-3/2)^2/5=7/10.",
+    "expr": "1/4+(3-3/2)^2/5",
+    "exact": "7/10"
+  },
+  {
+    "id": "cs_regression_adjusted_r_squared",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 14, normal regression models",
+    "reason": "Adjusted R^2=1-(1-64/65)(3/2)=127/130.",
+    "expr": "1-(1-64/65)*(3/2)",
+    "exact": "127/130"
+  },
+  {
+    "id": "cs_regression_normal_equations_intercept",
+    "source": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/pages/lecture-notes/",
+    "reference": "MIT 18.443 Lecture 14, normal regression models",
+    "reason": "Normal equations [[4,6],[6,14]]beta=[14,29] give intercept 11/10.",
+    "expr": "linearSolve([[4,6],[6,14]],[14,29]).solution[1]",
+    "exact": "11/10"
+  }
+]

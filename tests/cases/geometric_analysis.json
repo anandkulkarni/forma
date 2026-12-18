@@ -1,0 +1,458 @@
+[
+  {
+    "id": "geoman20_catenoid_neck_gauss_curvature",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "Catenoid Gaussian curvature K=-sech^4(z); at the neck z=0, K=-1.",
+    "expr": "-1/cosh(0)^4",
+    "exact": "-1"
+  },
+  {
+    "id": "geoman20_catenoid_gauss_curvature_z1",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "K=-sech^4(z) at z=1. Approx via numeric digits 16, atol covers 15-decimal rounding.",
+    "expr": "numeric(-1/cosh(1)^4, digits: 16)",
+    "approx": -0.176378447614135,
+    "atol": 1e-14
+  },
+  {
+    "id": "geoman20_scherk_height_origin",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "Scherk graph u=log(cos(y)/cos(x)) gives u(0,0)=log(1)=0.",
+    "expr": "log(cos(0)/cos(0))",
+    "exact": "0"
+  },
+  {
+    "id": "geoman20_scherk_gradient_x_quarter",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lecture 7, minimal surface equation",
+    "reason": "For Scherk u=log(cos y)-log(cos x), u_x=tan(x), so u_x(pi/4)=1.",
+    "expr": "tan(pi/4)",
+    "exact": "1"
+  },
+  {
+    "id": "geoman20_enneper_conformal_factor_r1",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "Enneper induced metric factor (1+r^2)^2 at r=1 equals 4.",
+    "expr": "(1+1^2)^2",
+    "exact": "4"
+  },
+  {
+    "id": "geoman20_enneper_gauss_curvature_origin",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "Enneper K=-4/(1+r^2)^4, so K(0)=-4.",
+    "expr": "-4/(1+0^2)^4",
+    "exact": "-4"
+  },
+  {
+    "id": "geoman20_plane_graph_area_element",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lecture 7, minimal surface equation",
+    "reason": "Graph u=2x+3y has area element sqrt(1+|grad u|^2)=sqrt(14). Approx via numeric digits 16, atol covers 15-decimal rounding.",
+    "expr": "numeric(sqrt(1+2^2+3^2), digits: 16)",
+    "approx": 3.741657386773941,
+    "atol": 1e-14
+  },
+  {
+    "id": "geoman20_linear_graph_mse_residual",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lecture 7, minimal surface equation",
+    "reason": "Minimal graph equation numerator (1+u_y^2)u_xx-2u_xu_yu_xy+(1+u_x^2)u_yy vanishes for linear u=2x+3y since all second derivatives are zero.",
+    "expr": "simplify(diff(diff(2*x+3*y,x),x)+diff(diff(2*x+3*y,y),y))",
+    "exact": "0",
+    "setup": "symbol x: Real, y: Real"
+  },
+  {
+    "id": "geoman20_sphere_mean_curvature_sum_r2",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "Sphere radius R=2 has principal curvatures 1/2,1/2; their sum (H in eq. 2.2 convention) is 1.",
+    "expr": "1/2+1/2",
+    "exact": "1"
+  },
+  {
+    "id": "geoman20_cylinder_mean_curvature_sum_r4",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "Cylinder radius 4 has principal curvatures 1/4 and 0, summing to 1/4, hence not minimal.",
+    "expr": "1/4+0",
+    "exact": "1/4"
+  },
+  {
+    "id": "geoman20_first_variation_sphere_unit_normal",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "First variation -integral H*phi: sphere R=2, H=1, phi=1, area 16pi, giving -16pi. Approx via numeric digits 16, atol covers 15-decimal rounding.",
+    "expr": "numeric(-16*pi, digits: 16)",
+    "approx": -50.26548245743669,
+    "atol": 1e-14
+  },
+  {
+    "id": "geoman20_jacobi_plane_eigenvalue",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "Plane Jacobi operator L=Delta; phi=sin(x)cos(y) satisfies Delta phi+2phi=0, so eigenvalue coefficient is -2; residual form avoids division guards.",
+    "expr": "simplify(diff(diff(sin(x)*cos(y),x),x)+diff(diff(sin(x)*cos(y),y),y)+2*sin(x)*cos(y))",
+    "exact": "0",
+    "setup": "symbol x: Real, y: Real"
+  },
+  {
+    "id": "geoman20_plane_second_fundamental_norm_sq",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "Plane principal curvatures are 0,0 so |A|^2=0 in the Jacobi operator L=Delta+|A|^2.",
+    "expr": "0^2+0^2",
+    "exact": "0"
+  },
+  {
+    "id": "geoman20_catenoid_second_fundamental_norm_sq_neck",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "At catenoid neck principal curvatures are 1 and -1, so |A|^2=2.",
+    "expr": "1^2+(-1)^2",
+    "exact": "2"
+  },
+  {
+    "id": "geoman20_plane_monotonicity_density",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "Monotonicity density of a plane: area in B_3 is 9pi, divided by pi*3^2 gives density 1.",
+    "expr": "(9*pi)/(pi*3^2)",
+    "exact": "1"
+  },
+  {
+    "id": "geoman20_isoperimetric_ratio_circle",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "Unit circle: L^2/(4pi*A)=(2pi)^2/(4pi*pi)=1, equality in isoperimetric inequality.",
+    "expr": "simplify((2*pi)^2/(4*pi*pi))",
+    "exact": "1"
+  },
+  {
+    "id": "geoman20_willmore_sphere_energy",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "Willmore energy integral of (H/2)^2 with H=2/R over sphere area 4piR^2 equals 4pi for any R, here R=2. Approx via numeric digits 16, atol covers 15-decimal rounding.",
+    "expr": "numeric((1/2)^2*16*pi, digits: 16)",
+    "approx": 12.566370614359172,
+    "atol": 1e-14
+  },
+  {
+    "id": "geoman20_catenoid_total_curvature",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "Complete catenoid total curvature integral of K dA equals -4pi. Approx via numeric digits 16, atol covers 15-decimal rounding.",
+    "expr": "numeric(-4*pi, digits: 16)",
+    "approx": -12.566370614359172,
+    "atol": 1e-14
+  },
+  {
+    "id": "geoman20_simons_cone_ambient_dimension",
+    "source": "https://math.mit.edu/documents/uploads/papers/Notices2019-41.pdf",
+    "reference": "Colding-Minicozzi, In Search of Stable Geometric Structures, Sec. 2, eqs. (2.2)-(2.5)",
+    "reason": "Simons cone over S^3 x S^3 is area-minimizing in R^8, the first dimension with singular area-minimizing hypersurfaces.",
+    "expr": "3+3+2",
+    "exact": "8"
+  },
+  {
+    "id": "geoman20_sphere3_ricci_eigenvalue_r2",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "S^3 radius 2: Ric=((n-1)/r^2)g with n=3 gives eigenvalue 2/4=1/2.",
+    "expr": "(3-1)/2^2",
+    "exact": "1/2"
+  },
+  {
+    "id": "geoman20_sphere3_scalar_curvature_r2",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "S^3 radius 2 scalar curvature R=n(n-1)/r^2=6/4=3/2.",
+    "expr": "3*2/2^2",
+    "exact": "3/2"
+  },
+  {
+    "id": "geoman20_sphere3_extinction_time_r2",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "S^3: r(t)^2=r0^2-4t; r0=2 gives extinction T=1.",
+    "expr": "2^2/(2*(3-1))",
+    "exact": "1"
+  },
+  {
+    "id": "geoman20_sphere3_radius_sq_at_t_half",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "S^3 r0=2: r(1/2)^2=4-4*(1/2)=2.",
+    "expr": "2^2-4*(1/2)",
+    "exact": "2"
+  },
+  {
+    "id": "geoman20_einstein_flow_scale_factor",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "Einstein Ric=3g: g(t)=(1-2*3*t)g0; at t=1/12 scale factor is 1/2.",
+    "expr": "1-2*3*(1/12)",
+    "exact": "1/2"
+  },
+  {
+    "id": "geoman20_einstein_negative_expansion",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "Einstein Ric=-2g (hyperbolic type): scale 1-2*(-2)*t at t=1/4 equals 2, flow expands.",
+    "expr": "1-2*(-2)*(1/4)",
+    "exact": "2"
+  },
+  {
+    "id": "geoman20_flat_flow_static_scale",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "Flat Ric=0 gives scale factor 1-0=1 for all t.",
+    "expr": "1-2*0*5",
+    "exact": "1"
+  },
+  {
+    "id": "geoman20_cylinder_s2_factor_shrink_rate",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "Cylinder S^2(r) x R: spherical factor obeys dr^2/dt=-2, so over t=3/2, r^2 drops by 3 from 9 to 6.",
+    "expr": "9-2*(3/2)",
+    "exact": "6"
+  },
+  {
+    "id": "geoman20_scalar_evolution_einstein_rate",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "Scalar evolution d_tR=Delta R+2|Ric|^2; homogeneous Einstein n=3, Ric=2g gives |Ric|^2=3*4=12, rate 24.",
+    "expr": "2*3*2^2",
+    "exact": "24"
+  },
+  {
+    "id": "geoman20_shi_derivative_scaling_order2",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "Shi estimate |nabla^2 Rm|<=C/t^{1+2/2}=C/t^2, exponent 2.",
+    "expr": "1+2/2",
+    "exact": "2"
+  },
+  {
+    "id": "geoman20_yamabe_exponent_n4",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "Yamabe conformal exponent 4/(n-2) at n=4 equals 2.",
+    "expr": "4/(4-2)",
+    "exact": "2"
+  },
+  {
+    "id": "geoman20_yamabe_critical_exponent_n3",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "Critical Sobolev exponent 2n/(n-2) at n=3 equals 6.",
+    "expr": "2*3/(3-2)",
+    "exact": "6"
+  },
+  {
+    "id": "geoman20_kappa_noncollapsed_euclidean_ratio",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "Euclidean volume ratio Vol(B_1)/omega_3 in R^3 with Vol=4pi/3 equals 1. Approx via numeric digits 16, atol covers 15-decimal rounding.",
+    "expr": "numeric((4*pi/3)/(4*pi/3), digits: 16)",
+    "approx": 1.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "geoman20_harnack_quantity_dimension_term",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "Hamilton Harnack quantity includes n/(2t) term; n=3,t=1 gives 3/2.",
+    "expr": "3/(2*1)",
+    "exact": "3/2"
+  },
+  {
+    "id": "geoman20_product_s2_h2_scalar_zero",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "S^2(1) scalar 2 plus H^2 curvature -1 factor scalar -2 gives total 0.",
+    "expr": "2+(-2)",
+    "exact": "0"
+  },
+  {
+    "id": "geoman20_sphere4_extinction_r3",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-966-geometry-of-manifolds-spring-2007/syllabus/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lectures 9-10, connections and curvature; Ricci flow d_t g=-2Ric instance",
+    "reason": "S^4 r0=3: T=r0^2/(2(n-1))=9/6=3/2.",
+    "expr": "3^2/(2*(4-1))",
+    "exact": "3/2"
+  },
+  {
+    "id": "geoman20_sobolev_critical_exponent_n3_p2",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "Critical exponent p*=np/(n-p)=3*2/(3-2)=6.",
+    "expr": "3*2/(3-2)",
+    "exact": "6"
+  },
+  {
+    "id": "geoman20_sobolev_critical_exponent_n4_p2",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "p*=4*2/(4-2)=4 in dimension 4.",
+    "expr": "4*2/(4-2)",
+    "exact": "4"
+  },
+  {
+    "id": "geoman20_morrey_holder_alpha_n2_p4",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "Morrey alpha=1-n/p=1-2/4=1/2 for W^{1,4} in 2D.",
+    "expr": "1-2/4",
+    "exact": "1/2"
+  },
+  {
+    "id": "geoman20_morrey_holder_alpha_n3_p6",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "alpha=1-3/6=1/2 for W^{1,6} in 3D.",
+    "expr": "1-3/6",
+    "exact": "1/2"
+  },
+  {
+    "id": "geoman20_dual_exponent_p4",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/section10/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 10, Sobolev spaces and embedding",
+    "reason": "Dual exponent q with 1/p+1/q=1, p=4 gives q=4/3.",
+    "expr": "4/(4-1)",
+    "exact": "4/3"
+  },
+  {
+    "id": "geoman20_dual_exponent_p3",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/section10/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 10, Sobolev spaces and embedding",
+    "reason": "p=3 dual q=3/2.",
+    "expr": "3/(3-1)",
+    "exact": "3/2"
+  },
+  {
+    "id": "geoman20_poincare_first_eigenvalue_interval_pi",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "First Dirichlet eigenvalue on interval length pi is (pi/L)^2=1, Poincare constant 1.",
+    "expr": "(pi/pi)^2",
+    "exact": "1"
+  },
+  {
+    "id": "geoman20_poincare_constant_length2pi",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "Poincare constant (L/pi)^2 for L=2pi equals 4.",
+    "expr": "(2*pi/pi)^2",
+    "exact": "4"
+  },
+  {
+    "id": "geoman20_trace_exponent_n3_p2",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "Trace W^{1,2}(R^3)->L^q(boundary), q=2(n-1)/(n-2)=4.",
+    "expr": "2*(3-1)/(3-2)",
+    "exact": "4"
+  },
+  {
+    "id": "geoman20_hardy_constant_n3",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "Hardy inequality constant ((n-2)/2)^2 at n=3 equals 1/4.",
+    "expr": "((3-2)/2)^2",
+    "exact": "1/4"
+  },
+  {
+    "id": "geoman20_hardy_constant_n5",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "Hardy constant ((5-2)/2)^2=9/4.",
+    "expr": "((5-2)/2)^2",
+    "exact": "9/4"
+  },
+  {
+    "id": "geoman20_moser_iteration_gain_n3",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "Moser iteration gain chi=n/(n-2)=3 in dimension 3.",
+    "expr": "3/(3-2)",
+    "exact": "3"
+  },
+  {
+    "id": "geoman20_sobolev_scaling_exponent_n3",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "Scaling u_lambda(x)=u(lambda x): L^6 norm in R^3 scales lambda^{-3/6}=lambda^{-1/2}, exponent -1/2.",
+    "expr": "-3/6",
+    "exact": "-1/2"
+  },
+  {
+    "id": "geoman20_rellich_compact_below_critical",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "Rellich compactness W^{1,2} compactly embeds in L^q for q<6 in 3D; q=5 satisfies 5<6.",
+    "expr": "5 < 6",
+    "boolean": true
+  },
+  {
+    "id": "geoman20_critical_embedding_not_compact_threshold",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "At critical q=6 embedding is continuous but not compact; threshold equality 6=6 marks borderline.",
+    "expr": "6 = 6",
+    "boolean": true
+  },
+  {
+    "id": "geoman20_young_inequality_exponents_sum",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/section10/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 10, Sobolev spaces and embedding",
+    "reason": "Young exponents p=4,q=4/3 satisfy 1/p+1/q=1.",
+    "expr": "1/4+3/4",
+    "exact": "1"
+  },
+  {
+    "id": "geoman20_holder_conjugate_check_p6",
+    "source": "https://ocw.mit.edu/courses/18-155-differential-analysis-fall-2004/resources/section10/",
+    "reference": "MIT 18.155 Differential Analysis (graduate), Section 10, Sobolev spaces and embedding",
+    "reason": "p=6 conjugate q=6/5 and 1/6+5/6=1.",
+    "expr": "1/6+5/6",
+    "exact": "1"
+  },
+  {
+    "id": "geoman20_second_order_embedding_n5",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "W^{2,2} in n=5 embeds into L^{10} since 1/q=1/2-2/5=1/10, q=10.",
+    "expr": "1/(1/2-2/5)",
+    "exact": "10"
+  },
+  {
+    "id": "geoman20_embedding_into_holder_w2p_n3",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "W^{2,2}(R^3) embeds into C^{0,alpha}, alpha=2-3/2=1/2.",
+    "expr": "2-3/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "geoman20_campanato_exponent_relation",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "Campanato L^{2,n+2alpha} with n=3, alpha=1/2 gives exponent parameter 3+1=4.",
+    "expr": "3+2*(1/2)",
+    "exact": "4"
+  },
+  {
+    "id": "geoman20_degiorgi_iteration_gain",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Lectures 17-19, Sobolev spaces and embedding",
+    "reason": "De Giorgi level-set iteration exponent 1+2/n at n=4 equals 3/2.",
+    "expr": "1+2/4",
+    "exact": "3/2"
+  }
+]

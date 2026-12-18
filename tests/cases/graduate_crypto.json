@@ -1,0 +1,390 @@
+[
+  {
+    "id": "gcrypto_lat_det_2x2",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 1 (definitions, Minkowski, Gram-Schmidt)",
+    "reason": "Covolume of basis columns (2,1),(1,3) is |det|=|2*3-1*1|=5.",
+    "expr": "2*3-1*1",
+    "exact": "5"
+  },
+  {
+    "id": "gcrypto_lat_det_3x3",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 1 (definitions, Minkowski, Gram-Schmidt)",
+    "reason": "Tridiagonal basis determinant 4*(4*4-1)-1*4=56, the covolume.",
+    "expr": "4*(4*4-1)-4",
+    "exact": "56"
+  },
+  {
+    "id": "gcrypto_lat_gram_covolume",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 1 (definitions, Minkowski, Gram-Schmidt)",
+    "reason": "Gram matrix of (2,0),(1,2) is [[4,2],[2,5]], det 16, covolume sqrt(16)=4.",
+    "expr": "sqrt(4*5-2*2)",
+    "exact": "4"
+  },
+  {
+    "id": "gcrypto_lat_minkowski_bound",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 1 (definitions, Minkowski, Gram-Schmidt)",
+    "reason": "Minkowski first theorem dimension 2: lambda1^2 <= (4/pi)*det; det=5 gives bound 20/pi. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(20/pi, digits: 16)",
+    "approx": 6.366197723675814,
+    "atol": 1e-14
+  },
+  {
+    "id": "gcrypto_lat_hermite_constant_2",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 1 (definitions, Minkowski, Gram-Schmidt)",
+    "reason": "Hermite constant gamma_2=2/sqrt(3), attained by hexagonal lattice. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(2/sqrt(3), digits: 16)",
+    "approx": 1.154700538379252,
+    "atol": 1e-14
+  },
+  {
+    "id": "gcrypto_lat_gs_mu",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 1 (definitions, Minkowski, Gram-Schmidt)",
+    "reason": "Gram-Schmidt mu=<b2,b1>/||b1||^2 for b1=(2,0), b2=(1,2) is 2/4=1/2.",
+    "expr": "(1*2+2*0)/(2^2+0^2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gcrypto_lat_gs_norm_sq",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 1 (definitions, Minkowski, Gram-Schmidt)",
+    "reason": "b2*=(1,2)-(1/2)(2,0)=(0,2), squared norm 4.",
+    "expr": "(1-(1/2)*2)^2+2^2",
+    "exact": "4"
+  },
+  {
+    "id": "gcrypto_lat_size_reduction",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 2 (SVP/CVP, Gauss and LLL)",
+    "reason": "b1=(4,0), b2=(5,1): mu=20/16=5/4 rounds to 1, reduced vector (1,1) squared norm 2.",
+    "expr": "(5-4)^2+1^2",
+    "exact": "2"
+  },
+  {
+    "id": "gcrypto_lat_lovasz_check",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 2 (SVP/CVP, Gauss and LLL)",
+    "reason": "Lovasz delta=3/4, ||b1||^2=16, mu=1/4, ||b2*||^2=1: RHS 1+(1/16)*16=2 < 12, condition fails, swap required.",
+    "expr": "1+(1/4)^2*16 >= (3/4)*16",
+    "boolean": false
+  },
+  {
+    "id": "gcrypto_lat_sis_pigeonhole",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 6 (Ajtai hash, smoothing)",
+    "reason": "SIS m=10 binary inputs, 7^3 outputs: average preimage 2^10/7^3=1024/343>1, collisions exist.",
+    "expr": "2^10/7^3",
+    "exact": "1024/343"
+  },
+  {
+    "id": "gcrypto_lat_sis_norm_bound",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 6 (Ajtai hash, smoothing)",
+    "reason": "Binary SIS solution in dimension m=64 has norm at most sqrt(64)=8.",
+    "expr": "sqrt(64)",
+    "exact": "8"
+  },
+  {
+    "id": "gcrypto_lat_lwe_matrix_entries",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 7 (LWE)",
+    "reason": "LWE m=512 samples, secret dimension n=256: matrix has 512*256=131072 entries.",
+    "expr": "512*256",
+    "exact": "131072"
+  },
+  {
+    "id": "gcrypto_lat_lwe_error_threshold",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 7 (LWE)",
+    "reason": "Decryption modulus q=1024 tolerates error below q/4=256 before rounding fails.",
+    "expr": "1024/4",
+    "exact": "256"
+  },
+  {
+    "id": "gcrypto_lat_ringlwe_coeffs",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 11 (ideal lattices, Ring-SIS, Ring-LWE)",
+    "reason": "Ring-LWE degree n=256, 2-by-2 module matrix: 4*256=1024 coefficients.",
+    "expr": "2^2*256",
+    "exact": "1024"
+  },
+  {
+    "id": "gcrypto_lat_ntru_convolution",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 11 (ideal lattices, Ring-SIS, Ring-LWE)",
+    "reason": "Cyclic convolution mod x^2-1: (1+2x)(3+4x) constant coefficient 1*3+2*4=11.",
+    "expr": "1*3+2*4",
+    "exact": "11"
+  },
+  {
+    "id": "gcrypto_lat_gaussian_variance",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 9 (trapdoors, Gaussian sampling, signatures)",
+    "reason": "Discrete Gaussian parameter s=4 has variance approx s^2/(2*pi)=8/pi. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(8/pi, digits: 16)",
+    "approx": 2.546479089470326,
+    "atol": 1e-14
+  },
+  {
+    "id": "gcrypto_lat_babai_coefficient",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 3 (LLL, Babai approximate CVP)",
+    "reason": "Babai nearest-plane coefficient for projection 17/5 rounds to floor(17/5+1/2)=3.",
+    "expr": "floor(17/5+1/2)",
+    "exact": "3"
+  },
+  {
+    "id": "gcrypto_lat_cvp_distance_sq",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 2 (SVP/CVP, Gauss and LLL)",
+    "reason": "Closest Z^2 point to (7/3,5/4) is (2,1); squared distance (1/3)^2+(1/4)^2=25/144.",
+    "expr": "(7/3-2)^2+(5/4-1)^2",
+    "exact": "25/144"
+  },
+  {
+    "id": "gcrypto_lat_svp_scaled",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 2 (SVP/CVP, Gauss and LLL)",
+    "reason": "In 3Z x 4Z shortest nonzero vector (3,0), lambda_1=3.",
+    "expr": "sqrt(3^2+0^2)",
+    "exact": "3"
+  },
+  {
+    "id": "gcrypto_lat_minkowski_second",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 1 (definitions, Minkowski, Gram-Schmidt)",
+    "reason": "Minkowski second theorem n=2: lambda1*lambda2 <= (4/pi)*det; det=9 gives 36/pi. Approx via numeric(digits:16), 15-decimal rounding, atol 1e-14.",
+    "expr": "numeric(36/pi, digits: 16)",
+    "approx": 11.459155902616464,
+    "atol": 1e-14
+  },
+  {
+    "id": "gcrypto_lat_ajtai_compression",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 6 (Ajtai hash, smoothing)",
+    "reason": "Ajtai hash 1024 input bits to 128 outputs over Z_16 (4 bits each): compression ratio 1024/(128*4)=2.",
+    "expr": "1024/(128*4)",
+    "exact": "2"
+  },
+  {
+    "id": "gcrypto_lat_fhe_noise_mult",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 8 (public-key and fully homomorphic encryption)",
+    "reason": "Toy FHE noise: multiplying ciphertexts noise bound B=8, dimension n=16, bound n*B^2=1024.",
+    "expr": "16*8^2",
+    "exact": "1024"
+  },
+  {
+    "id": "gcrypto_lat_module_ciphertext",
+    "source": "https://people.csail.mit.edu/vinodv/6876-Fall2017/index.html",
+    "reference": "MIT 6.876J Lattices (Fall 2017), Lecture 11 (ideal lattices, Ring-SIS, Ring-LWE)",
+    "reason": "Module-LWE ciphertext k=3 degree 256: u 3*256 coefficients plus v 256, total 1024.",
+    "expr": "3*256+256",
+    "exact": "1024"
+  },
+  {
+    "id": "gcrypto_zk_soundness_40",
+    "source": "https://ocw.mit.edu/courses/6-876j-advanced-topics-in-cryptography-spring-2003/pages/lecture-notes",
+    "reference": "MIT 6.876J Advanced Topics in Cryptography (Spring 2003), Lecture 1 (interactive and zero-knowledge proofs)",
+    "reason": "Soundness 1/2 per round repeated 40 times: error (1/2)^40.",
+    "expr": "(1/2)^40",
+    "exact": "1/1099511627776"
+  },
+  {
+    "id": "gcrypto_zk_3color_rounds",
+    "source": "https://ocw.mit.edu/courses/6-876j-advanced-topics-in-cryptography-spring-2003/pages/lecture-notes",
+    "reference": "MIT 6.876J Advanced Topics in Cryptography (Spring 2003), Lecture 5 (ZK for all of NP)",
+    "reason": "|E|=2 edges per-round cheating 1/2; 10 rounds (1/2)^10=1/1024.",
+    "expr": "(1-1/2)^10",
+    "exact": "1/1024"
+  },
+  {
+    "id": "gcrypto_zk_hamiltonicity_commitments",
+    "source": "https://ocw.mit.edu/courses/6-876j-advanced-topics-in-cryptography-spring-2003/pages/lecture-notes",
+    "reference": "MIT 6.876J Advanced Topics in Cryptography (Spring 2003), Lecture 5 (ZK for all of NP)",
+    "reason": "Blum Hamiltonicity commits all n^2 adjacency entries; n=8 gives 64.",
+    "expr": "8^2",
+    "exact": "64"
+  },
+  {
+    "id": "gcrypto_zk_graph_isomorphism_perms",
+    "source": "https://ocw.mit.edu/courses/6-876j-advanced-topics-in-cryptography-spring-2003/pages/lecture-notes",
+    "reference": "MIT 6.876J Advanced Topics in Cryptography (Spring 2003), Lecture 1 (interactive and zero-knowledge proofs)",
+    "reason": "Graph isomorphism ZK permutes n=5 vertices: 5!=120 permutations.",
+    "expr": "5*4*3*2*1",
+    "exact": "120"
+  },
+  {
+    "id": "gcrypto_zk_schnorr_extraction",
+    "source": "https://ocw.mit.edu/courses/6-876j-advanced-topics-in-cryptography-spring-2003/pages/lecture-notes",
+    "reference": "MIT 6.876J Advanced Topics in Cryptography (Spring 2003), Lecture 4 (ZK proofs of knowledge)",
+    "reason": "Schnorr extraction x=(z1-z2)/(c1-c2)=42/6=7.",
+    "expr": "42/6",
+    "exact": "7"
+  },
+  {
+    "id": "gcrypto_zk_sigma_or_soundness",
+    "source": "https://ocw.mit.edu/courses/6-876j-advanced-topics-in-cryptography-spring-2003/pages/lecture-notes",
+    "reference": "MIT 6.876J Advanced Topics in Cryptography (Spring 2003), Lecture 4 (ZK proofs of knowledge)",
+    "reason": "OR-composition sigma protocols challenge space 16: knowledge error 1/16.",
+    "expr": "1/16",
+    "exact": "1/16"
+  },
+  {
+    "id": "gcrypto_zk_sumcheck_soundness",
+    "source": "https://ocw.mit.edu/courses/6-876j-advanced-topics-in-cryptography-spring-2003/pages/lecture-notes",
+    "reference": "MIT 6.876J Advanced Topics in Cryptography (Spring 2003), Lecture 6 (power and efficiency of ZK)",
+    "reason": "Sumcheck soundness <= v*d/|F|, v=10 d=3 |F|=101: 30/101.",
+    "expr": "10*3/101",
+    "exact": "30/101"
+  },
+  {
+    "id": "gcrypto_zk_sumcheck_messages",
+    "source": "https://ocw.mit.edu/courses/6-876j-advanced-topics-in-cryptography-spring-2003/pages/lecture-notes",
+    "reference": "MIT 6.876J Advanced Topics in Cryptography (Spring 2003), Lecture 6 (power and efficiency of ZK)",
+    "reason": "Each round degree-3 polynomial = 4 field elements; 10 rounds 40.",
+    "expr": "10*(3+1)",
+    "exact": "40"
+  },
+  {
+    "id": "gcrypto_zk_bulletproof_size",
+    "source": "https://ocw.mit.edu/courses/6-876j-advanced-topics-in-cryptography-spring-2003/pages/lecture-notes",
+    "reference": "MIT 6.876J Advanced Topics in Cryptography (Spring 2003), Lecture 8 (communication efficiency for NP arguments)",
+    "reason": "Bulletproofs-style: 2 group elements per round plus 2 scalars: 2*10+2=22 for n=1024.",
+    "expr": "2*10+2",
+    "exact": "22"
+  },
+  {
+    "id": "gcrypto_zk_commitment_openings",
+    "source": "https://ocw.mit.edu/courses/6-876j-advanced-topics-in-cryptography-spring-2003/pages/lecture-notes",
+    "reference": "MIT 6.876J Advanced Topics in Cryptography (Spring 2003), Lecture 5 (ZK for all of NP)",
+    "reason": "Opening one edge reveals 2 colors; 30 rounds 60 openings.",
+    "expr": "30*2",
+    "exact": "60"
+  },
+  {
+    "id": "gcrypto_zk_nizk_crs_size",
+    "source": "https://ocw.mit.edu/courses/6-876j-advanced-topics-in-cryptography-spring-2003/pages/lecture-notes",
+    "reference": "MIT 6.876J Advanced Topics in Cryptography (Spring 2003), Lecture 10 (non-interactive ZK for NP)",
+    "reason": "Toy NIZK CRS circuit size 2^10, 3 elements per gate: 3072.",
+    "expr": "3*2^10",
+    "exact": "3072"
+  },
+  {
+    "id": "gcrypto_zk_challenge_space_256",
+    "source": "https://ocw.mit.edu/courses/6-876j-advanced-topics-in-cryptography-spring-2003/pages/lecture-notes",
+    "reference": "MIT 6.876J Advanced Topics in Cryptography (Spring 2003), Lecture 4 (ZK proofs of knowledge)",
+    "reason": "Challenge space size 256: knowledge error 1/256.",
+    "expr": "1/256",
+    "exact": "1/256"
+  },
+  {
+    "id": "gcrypto_mpc_lagrange_coeff_sum",
+    "source": "https://65610.csail.mit.edu/2026/lec/l13-mpc.pdf",
+    "reference": "MIT 6.5610 Lecture 13 (secure multiparty computation, BGW)",
+    "reason": "Lagrange coefficients at 0 for points 1,2,3 are 3,-3,1, sum 1.",
+    "expr": "3-3+1",
+    "exact": "1"
+  },
+  {
+    "id": "gcrypto_mpc_lagrange_reconstruct",
+    "source": "https://65610.csail.mit.edu/2026/lec/l13-mpc.pdf",
+    "reference": "MIT 6.5610 Lecture 13 (secure multiparty computation, BGW)",
+    "reason": "Shares f(1)=5,f(2)=9,f(3)=17: secret 3*5-3*9+17=5.",
+    "expr": "3*5-3*9+17",
+    "exact": "5"
+  },
+  {
+    "id": "gcrypto_mpc_bgw_semihonest_max",
+    "source": "https://65610.csail.mit.edu/2024/lec/l17-mpc2.pdf",
+    "reference": "MIT 6.5610 Lecture 17 (BGW semi-honest t<n/2, malicious t<n/3)",
+    "reason": "BGW semi-honest t<n/2; n=7 max t=floor((7-1)/2)=3.",
+    "expr": "floor((7-1)/2)",
+    "exact": "3"
+  },
+  {
+    "id": "gcrypto_mpc_bgw_malicious_max",
+    "source": "https://65610.csail.mit.edu/2024/lec/l17-mpc2.pdf",
+    "reference": "MIT 6.5610 Lecture 17 (BGW semi-honest t<n/2, malicious t<n/3)",
+    "reason": "BGW malicious t<n/3; n=7 max t=floor((7-1)/3)=2.",
+    "expr": "floor((7-1)/3)",
+    "exact": "2"
+  },
+  {
+    "id": "gcrypto_mpc_degree_reduction_messages",
+    "source": "https://65610.csail.mit.edu/2024/lec/l17-mpc2.pdf",
+    "reference": "MIT 6.5610 Lecture 17 (BGW semi-honest t<n/2, malicious t<n/3)",
+    "reason": "Degree reduction n=7: each reshares to all, 7*7=49 messages counting self.",
+    "expr": "7*7",
+    "exact": "49"
+  },
+  {
+    "id": "gcrypto_mpc_additive_reconstruct",
+    "source": "https://65610.csail.mit.edu/2026/lec/l13-mpc.pdf",
+    "reference": "MIT 6.5610 Lecture 13 (secure multiparty computation, BGW)",
+    "reason": "Additive sharing secret = sum shares 11+22+9=42.",
+    "expr": "11+22+9",
+    "exact": "42"
+  },
+  {
+    "id": "gcrypto_mpc_yao_circuit_size",
+    "source": "https://65610.csail.mit.edu/2026/lec/l13-mpc.pdf",
+    "reference": "MIT 6.5610 Lecture 13 (secure multiparty computation, BGW)",
+    "reason": "100 AND gates, 16-byte entries: 100*4*16=6400 bytes tables, XOR free.",
+    "expr": "100*4*16",
+    "exact": "6400"
+  },
+  {
+    "id": "gcrypto_mpc_replicated_shares",
+    "source": "https://65610.csail.mit.edu/2024/lec/l17-mpc2.pdf",
+    "reference": "MIT 6.5610 Lecture 17 (BGW semi-honest t<n/2, malicious t<n/3)",
+    "reason": "Replicated sharing n=5 t=2: each party holds C(4,2)=6 shares.",
+    "expr": "(4*3)/(2*1)",
+    "exact": "6"
+  },
+  {
+    "id": "gcrypto_mpc_threshold_decryption",
+    "source": "https://65610.csail.mit.edu/2024/lec/l17-mpc2.pdf",
+    "reference": "MIT 6.5610 Lecture 17 (BGW semi-honest t<n/2, malicious t<n/3)",
+    "reason": "Threshold t=3 of n=5: valid quorums C(5,3)=10.",
+    "expr": "(5*4*3)/(3*2*1)",
+    "exact": "10"
+  },
+  {
+    "id": "gcrypto_mpc_garbled_labels",
+    "source": "https://65610.csail.mit.edu/2026/lec/l13-mpc.pdf",
+    "reference": "MIT 6.5610 Lecture 13 (secure multiparty computation, BGW)",
+    "reason": "2 labels per wire; 250 wires 500 labels.",
+    "expr": "2*250",
+    "exact": "500"
+  },
+  {
+    "id": "gcrypto_mpc_private_average",
+    "source": "https://65610.csail.mit.edu/2026/lec/l13-mpc.pdf",
+    "reference": "MIT 6.5610 Lecture 13 (secure multiparty computation, BGW)",
+    "reason": "Private average: total 300 over 4 parties, average 75.",
+    "expr": "300/4",
+    "exact": "75"
+  },
+  {
+    "id": "gcrypto_mpc_corruption_fraction",
+    "source": "https://65610.csail.mit.edu/2024/lec/l17-mpc2.pdf",
+    "reference": "MIT 6.5610 Lecture 17 (BGW semi-honest t<n/2, malicious t<n/3)",
+    "reason": "n=9 t=4 corrupt: honest fraction (9-4)/9=5/9.",
+    "expr": "(9-4)/9",
+    "exact": "5/9"
+  },
+  {
+    "id": "gcrypto_mpc_vss_fault_margin",
+    "source": "https://65610.csail.mit.edu/2024/lec/l17-mpc2.pdf",
+    "reference": "MIT 6.5610 Lecture 17 (BGW semi-honest t<n/2, malicious t<n/3)",
+    "reason": "n=7 t=2: n-t-1=4 faulty-share margin in Reed-Solomon reconstruction.",
+    "expr": "7-2-1",
+    "exact": "4"
+  }
+]

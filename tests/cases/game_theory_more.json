@@ -1,0 +1,403 @@
+[
+  {
+    "id": "gt35_rubinstein_equal_discount_proposer",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter10_f12.pdf",
+    "reference": "MIT 14.12 Chapter 10, Negotiation §10.3",
+    "reason": "Alternating offers with both discount factors 1/2: proposer share (1-d2)/(1-d1*d2).",
+    "expr": "(1-1/2)/(1-(1/2)*(1/2))",
+    "exact": "2/3"
+  },
+  {
+    "id": "gt35_rubinstein_patient_proposer",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter10_f12.pdf",
+    "reference": "MIT 14.12 Chapter 10, Negotiation §10.3",
+    "reason": "Proposer discount 4/5, responder 1/2: share (1-1/2)/(1-(4/5)(1/2)).",
+    "expr": "(1-1/2)/(1-(4/5)*(1/2))",
+    "exact": "5/6"
+  },
+  {
+    "id": "gt35_rubinstein_patient_responder_share",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter10_f12.pdf",
+    "reference": "MIT 14.12 Chapter 10, Negotiation §10.3",
+    "reason": "Responder share d2(1-d1)/(1-d1*d2) for d1=1/2, d2=4/5.",
+    "expr": "(4/5)*(1-1/2)/(1-(1/2)*(4/5))",
+    "exact": "2/3"
+  },
+  {
+    "id": "gt35_rubinstein_equal_patient",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter10_f12.pdf",
+    "reference": "MIT 14.12 Chapter 10, Negotiation §10.3",
+    "reason": "Equal discount factors d give proposer 1/(1+d); d=9/10.",
+    "expr": "1/(1+9/10)",
+    "exact": "10/19"
+  },
+  {
+    "id": "gt35_nash_bargaining_disagreement",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter10_f12.pdf",
+    "reference": "MIT 14.12 Chapter 10, Negotiation §10.3",
+    "reason": "Surplus 10 over disagreement (2,4) split equally: player 1 gets 2+5.",
+    "expr": "2+(10)/2",
+    "exact": "7"
+  },
+  {
+    "id": "gt35_nash_bargaining_weighted",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter10_f12.pdf",
+    "reference": "MIT 14.12 Chapter 10, Negotiation §10.3",
+    "reason": "Weighted Nash bargaining, weight 2/3, surplus 12, disagreement 1: 1+(2/3)*12.",
+    "expr": "1+(2/3)*12",
+    "exact": "9"
+  },
+  {
+    "id": "gt35_nash_product_maximum",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter10_f12.pdf",
+    "reference": "MIT 14.12 Chapter 10, Negotiation §10.3",
+    "reason": "Frontier x+y=10, disagreement zero: Nash product maximized at x=y=5, product 25.",
+    "expr": "5*5",
+    "exact": "25"
+  },
+  {
+    "id": "gt35_finite_bargaining_three_periods",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter10_f12.pdf",
+    "reference": "MIT 14.12 Chapter 10, Negotiation §10.3",
+    "reason": "Three alternating offers, delta=1/2, last proposer takes all; backward induction leaves first proposer 1-delta^2.",
+    "expr": "1-(1/2)^2",
+    "exact": "3/4"
+  },
+  {
+    "id": "gt35_pretrial_settlement_range_width",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter10_f12.pdf",
+    "reference": "MIT 14.12 Chapter 10, Negotiation §10.2",
+    "reason": "Judgment 100, plaintiff court cost 10, defendant 20: settlement range [90,120] has width 30.",
+    "expr": "(100+20)-(100-10)",
+    "exact": "30"
+  },
+  {
+    "id": "gt35_pretrial_plaintiff_minimum",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter10_f12.pdf",
+    "reference": "MIT 14.12 Chapter 10, Negotiation §10.2",
+    "reason": "Plaintiff accepts at least judgment minus own court cost: 80-15.",
+    "expr": "80-15",
+    "exact": "65"
+  },
+  {
+    "id": "gt35_agenda_majority_threshold",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter10_f12.pdf",
+    "reference": "MIT 14.12 Chapter 10, Negotiation §10.1",
+    "reason": "Binary agenda with 7 voters: a majority is (7+1)/2 votes.",
+    "expr": "(7+1)/2",
+    "exact": "4"
+  },
+  {
+    "id": "gt35_bargaining_delay_cost",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter10_f12.pdf",
+    "reference": "MIT 14.12 Chapter 10, Negotiation §10.3",
+    "reason": "Delaying agreement one period with delta=9/10 destroys 1-delta of the pie.",
+    "expr": "1-9/10",
+    "exact": "1/10"
+  },
+  {
+    "id": "gt35_trust_game_commitment_gain",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter11_f12.pdf",
+    "reference": "MIT 14.12 Chapter 11, Subgame-Perfect Nash Equilibrium §11.1",
+    "reason": "Trustee holding 30: honoring keeps 15, dishonoring with penalty 20 nets 10, so honoring gains 5.",
+    "expr": "15-(30-20)",
+    "exact": "5"
+  },
+  {
+    "id": "gt35_binary_tree_proper_subgames",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter11_f12.pdf",
+    "reference": "MIT 14.12 Chapter 11, Subgame-Perfect Nash Equilibrium §11.1",
+    "reason": "Full binary perfect-information tree of depth 3 has 1+2+4 subgames, 6 of them proper.",
+    "expr": "(1+2+4)-1",
+    "exact": "6"
+  },
+  {
+    "id": "gt35_chance_node_expected_payoff",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter11_f12.pdf",
+    "reference": "MIT 14.12 Chapter 11, Subgame-Perfect Nash Equilibrium §11.1",
+    "reason": "Chance node: payoff 9 with probability 1/3 and 3 with probability 2/3.",
+    "expr": "(1/3)*9+(2/3)*3",
+    "exact": "5"
+  },
+  {
+    "id": "gt35_holdup_investment_net",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter11_f12.pdf",
+    "reference": "MIT 14.12 Chapter 11, Subgame-Perfect Nash Equilibrium §11.1",
+    "reason": "Investment cost 6 creates value 20 split equally ex post: investor nets 10-6.",
+    "expr": "20/2-6",
+    "exact": "4"
+  },
+  {
+    "id": "gt35_backward_induction_terminal_choice",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter11_f12.pdf",
+    "reference": "MIT 14.12 Chapter 11, Subgame-Perfect Nash Equilibrium §11.1",
+    "reason": "At a penultimate node the mover chooses payoff 7 over 4, gaining 3.",
+    "expr": "7-4",
+    "exact": "3"
+  },
+  {
+    "id": "gt35_posterior_low_signal",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter14_f12.pdf",
+    "reference": "MIT 14.12 Chapter 14, Static Games with Incomplete Information §14.1",
+    "reason": "Prior high 1/3, low signal probabilities 1/4 vs 3/4: posterior high is (1/12)/(1/12+1/2).",
+    "expr": "((1/3)*(1/4))/((1/3)*(1/4)+(2/3)*(3/4))",
+    "exact": "1/7"
+  },
+  {
+    "id": "gt35_hiring_expected_productivity",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter14_f12.pdf",
+    "reference": "MIT 14.12 Chapter 14, Static Games with Incomplete Information §14.2",
+    "reason": "Productivity 10 with probability 3/5 and 2 otherwise: expected productivity.",
+    "expr": "(3/5)*10+(2/5)*2",
+    "exact": "34/5"
+  },
+  {
+    "id": "gt35_hiring_prior_threshold",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter14_f12.pdf",
+    "reference": "MIT 14.12 Chapter 14, Static Games with Incomplete Information §14.2",
+    "reason": "Hire if 10p+2(1-p)>=6, i.e. p>=1/2; threshold prior is 1/2.",
+    "expr": "(6-2)/(10-2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gt35_cournot_incomplete_informed_quantity",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter14_f12.pdf",
+    "reference": "MIT 14.12 Chapter 14, Static Games with Incomplete Information §14.2",
+    "reason": "Demand P=100-Q, firm 1 cost 10, firm 2 cost 10 or 40 equally likely (mean 25): q1=(100-20+25)/3.",
+    "expr": "(100-2*10+25)/3",
+    "exact": "35"
+  },
+  {
+    "id": "gt35_cournot_incomplete_low_cost_quantity",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter14_f12.pdf",
+    "reference": "MIT 14.12 Chapter 14, Static Games with Incomplete Information §14.2",
+    "reason": "Low-cost firm 2 (cost 10) best-responds to q1=35: q2=(100-35-10)/2.",
+    "expr": "(100-35-10)/2",
+    "exact": "55/2"
+  },
+  {
+    "id": "gt35_cournot_incomplete_expected_price",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter14_f12.pdf",
+    "reference": "MIT 14.12 Chapter 14, Static Games with Incomplete Information §14.2",
+    "reason": "Quantities: q1=35, q2=55/2 if low cost and 25/2 if high cost; expected price 100-35-(55/2+25/2)/2.",
+    "expr": "100-35-((55/2)+(25/2))/2",
+    "exact": "45"
+  },
+  {
+    "id": "gt35_lemons_expected_value_at_price",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter14_f12.pdf",
+    "reference": "MIT 14.12 Chapter 14, Static Games with Incomplete Information §14.2",
+    "reason": "Quality uniform on [0,100], sellers with q<=40 sell: mean quality 20, buyer value 3/2 times quality is 30.",
+    "expr": "(3/2)*(40/2)",
+    "exact": "30"
+  },
+  {
+    "id": "gt35_insurance_pooled_premium",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter14_f12.pdf",
+    "reference": "MIT 14.12 Chapter 14, Static Games with Incomplete Information §14.2",
+    "reason": "Equal shares of risks 1/2 and 1/10, loss 100: pooled fair premium is mean risk times 100.",
+    "expr": "((1/2)+(1/10))/2*100",
+    "exact": "30"
+  },
+  {
+    "id": "gt35_insurance_low_type_subsidy",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter14_f12.pdf",
+    "reference": "MIT 14.12 Chapter 14, Static Games with Incomplete Information §14.2",
+    "reason": "Low-risk fair premium is 10 but pooled premium is 30, a subsidy of 20.",
+    "expr": "30-(1/10)*100",
+    "exact": "20"
+  },
+  {
+    "id": "gt35_condorcet_jury_three",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter14_f12.pdf",
+    "reference": "MIT 14.12 Chapter 14, Static Games with Incomplete Information §14.1",
+    "reason": "Three voters each correct with probability 2/3: majority correct with probability 3*(4/9)(1/3)+8/27.",
+    "expr": "3*(2/3)^2*(1/3)+(2/3)^3",
+    "exact": "20/27"
+  },
+  {
+    "id": "gt35_inspection_mixed_probability",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter14_f12.pdf",
+    "reference": "MIT 14.12 Chapter 14, Static Games with Incomplete Information §14.2",
+    "reason": "Worker shirking gain 2, penalty 6 if inspected: inspector mixes with probability 2/(2+6) to deter.",
+    "expr": "2/(2+6)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gt35_bayesian_expected_posterior",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter14_f12.pdf",
+    "reference": "MIT 14.12 Chapter 14, Static Games with Incomplete Information §14.1",
+    "reason": "Posterior is 3/5 after a high signal (prob 5/12) and 1/7 after low (prob 7/12); expected posterior equals prior 1/3.",
+    "expr": "(5/12)*(3/5)+(7/12)*(1/7)",
+    "exact": "1/3"
+  },
+  {
+    "id": "gt35_adverse_selection_high_only_premium",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter14_f12.pdf",
+    "reference": "MIT 14.12 Chapter 14, Static Games with Incomplete Information §14.2",
+    "reason": "If only high risks (loss prob 1/2, loss 100) buy, fair premium is 50.",
+    "expr": "(1/2)*100",
+    "exact": "50"
+  },
+  {
+    "id": "gt35_information_value_hiring",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter14_f12.pdf",
+    "reference": "MIT 14.12 Chapter 14, Static Games with Incomplete Information §14.2",
+    "reason": "Wage 6, productivity 10 or 2 equally likely: uninformed profit 0, informed hires only high for expected profit (1/2)(4)=2.",
+    "expr": "(1/2)*(10-6)",
+    "exact": "2"
+  },
+  {
+    "id": "gt35_spence_high_type_utility",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1fHsvKXllxsh-5IVDkYcR0zVKEUACae1-_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 22, Signaling",
+    "reason": "High type at least-cost separating education 2: wage 3 minus cost 2/3.",
+    "expr": "3-2/3",
+    "exact": "7/3"
+  },
+  {
+    "id": "gt35_spence_max_separating_education",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1fHsvKXllxsh-5IVDkYcR0zVKEUACae1-_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 22, Signaling",
+    "reason": "High type participates while 3-e/3>=1, so education up to 6 separates.",
+    "expr": "3*(3-1)",
+    "exact": "6"
+  },
+  {
+    "id": "gt35_spence_pooling_wage",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1fHsvKXllxsh-5IVDkYcR0zVKEUACae1-_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 22, Signaling",
+    "reason": "Prior high 1/4, types 1 and 3: pooling wage is expected productivity.",
+    "expr": "(3/4)*1+(1/4)*3",
+    "exact": "3/2"
+  },
+  {
+    "id": "gt35_semiseparating_low_mix",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1fHsvKXllxsh-5IVDkYcR0zVKEUACae1-_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 22, Signaling",
+    "reason": "Signal costs 3 (low) and 1 (high), wages 2 unsignaled and 2+4/(1+m) signaled: low indifference gives m=1/3.",
+    "expr": "4/(5-2)-1",
+    "exact": "1/3"
+  },
+  {
+    "id": "gt35_semiseparating_signal_wage",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1fHsvKXllxsh-5IVDkYcR0zVKEUACae1-_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 22, Signaling",
+    "reason": "With low mixing m=1/3 and equal priors, posterior high is 3/4 and wage is 2+4*(3/4)=5.",
+    "expr": "2+4*(3/4)",
+    "exact": "5"
+  },
+  {
+    "id": "gt35_warranty_expected_cost_high",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1fHsvKXllxsh-5IVDkYcR0zVKEUACae1-_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 22, Signaling",
+    "reason": "Warranty covering 20 with failure probability 1/10 costs the high-quality seller 2 in expectation.",
+    "expr": "20*(1/10)",
+    "exact": "2"
+  },
+  {
+    "id": "gt35_warranty_expected_cost_low",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1fHsvKXllxsh-5IVDkYcR0zVKEUACae1-_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 22, Signaling",
+    "reason": "Warranty covering 20 with failure probability 1/2 costs the low-quality seller 10 in expectation.",
+    "expr": "20*(1/2)",
+    "exact": "10"
+  },
+  {
+    "id": "gt35_price_signaling_pooling_price",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12_f25_problemset10.pdf",
+    "reference": "MIT 14.12 Problem Set 10, Price signaling",
+    "reason": "Values 6 (low) and 14 (high), equal priors: buyer pays at most expected value 10 in a pooling equilibrium.",
+    "expr": "(6+14)/2",
+    "exact": "10"
+  },
+  {
+    "id": "gt35_cheap_talk_two_cell_threshold",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1_QHQQTy9rOXcj5dmMgh6bFweoZ1FPbES_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 24, Cheap Talk",
+    "reason": "Bias 1/20, two cells: threshold 1/2-2*(1/20).",
+    "expr": "1/2-2*(1/20)",
+    "exact": "2/5"
+  },
+  {
+    "id": "gt35_cheap_talk_two_cell_low_action",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1_QHQQTy9rOXcj5dmMgh6bFweoZ1FPbES_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 24, Cheap Talk",
+    "reason": "Low cell [0,2/5]: receiver action is its midpoint 1/5.",
+    "expr": "(2/5)/2",
+    "exact": "1/5"
+  },
+  {
+    "id": "gt35_cheap_talk_five_cell_first_threshold",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1_QHQQTy9rOXcj5dmMgh6bFweoZ1FPbES_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 24, Cheap Talk",
+    "reason": "Bias 1/100, five cells: first threshold 1/5+2*(1/100)*1*(1-5).",
+    "expr": "1/5+2*(1/100)*(1-5)",
+    "exact": "3/25"
+  },
+  {
+    "id": "gt35_cheap_talk_five_cell_last_threshold",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1_QHQQTy9rOXcj5dmMgh6bFweoZ1FPbES_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 24, Cheap Talk",
+    "reason": "Bias 1/100, five cells: last threshold 4/5+2*(1/100)*4*(4-5).",
+    "expr": "4/5+2*(1/100)*4*(4-5)",
+    "exact": "18/25"
+  },
+  {
+    "id": "gt35_cheap_talk_five_cell_last_action",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1_QHQQTy9rOXcj5dmMgh6bFweoZ1FPbES_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 24, Cheap Talk",
+    "reason": "Last cell [18/25,1]: receiver action is midpoint (18/25+1)/2.",
+    "expr": "(18/25+1)/2",
+    "exact": "43/50"
+  },
+  {
+    "id": "gt35_cheap_talk_babbling_receiver_loss",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1_QHQQTy9rOXcj5dmMgh6bFweoZ1FPbES_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 24, Cheap Talk",
+    "reason": "State uniform on [0,1], action 1/2: expected squared loss is the variance 1/12.",
+    "setup": "symbol x: Real",
+    "expr": "integrate((x-1/2)^2, x, 0, 1)",
+    "exact": "1/12"
+  },
+  {
+    "id": "gt35_cheap_talk_babbling_sender_loss",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1_QHQQTy9rOXcj5dmMgh6bFweoZ1FPbES_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 24, Cheap Talk",
+    "reason": "Bias 1/10, babbling action 1/2: sender loss is variance plus bias squared, 1/12+1/100.",
+    "expr": "1/12+(1/10)^2",
+    "exact": "7/75"
+  },
+  {
+    "id": "gt35_cheap_talk_two_cell_receiver_loss",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1_QHQQTy9rOXcj5dmMgh6bFweoZ1FPbES_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 24, Cheap Talk",
+    "reason": "Two cells, bias 1/20: receiver loss 1/(12*4)+(1/400)*(4-1)/3.",
+    "expr": "1/(12*2^2)+(1/20)^2*(2^2-1)/3",
+    "exact": "7/300"
+  },
+  {
+    "id": "gt35_cheap_talk_two_cell_sender_loss",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1_QHQQTy9rOXcj5dmMgh6bFweoZ1FPbES_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 24, Cheap Talk",
+    "reason": "Sender loss equals receiver loss plus bias squared since mean action equals mean state: 7/300+1/400.",
+    "expr": "7/300+(1/20)^2",
+    "exact": "31/1200"
+  },
+  {
+    "id": "gt35_cheap_talk_interval_length_gap",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1_QHQQTy9rOXcj5dmMgh6bFweoZ1FPbES_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 24, Cheap Talk",
+    "reason": "Adjacent Crawford-Sobel cell lengths differ by 4 times bias; bias 1/20 gives gap 1/5.",
+    "expr": "4*(1/20)",
+    "exact": "1/5"
+  },
+  {
+    "id": "gt35_cheap_talk_welfare_gain_two_cell",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1_QHQQTy9rOXcj5dmMgh6bFweoZ1FPbES_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 24, Cheap Talk",
+    "reason": "Receiver loss falls from babbling 1/12 to two-cell 7/300, a gain of 3/50.",
+    "expr": "1/12-7/300",
+    "exact": "3/50"
+  }
+]

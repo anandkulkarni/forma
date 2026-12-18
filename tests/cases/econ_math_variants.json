@@ -1,0 +1,557 @@
+[
+  {
+    "id": "econ33_cobb_douglas_demand_x_variant",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, consumer preference and choice",
+    "reason": "For u=x^(2/5)y^(3/5), income 90 and px=3, Cobb-Douglas demand spends share 2/5 of income on x, so x=(2/5)*90/3=12.",
+    "expr": "(2/5)*90/3",
+    "exact": "12"
+  },
+  {
+    "id": "econ33_cobb_douglas_demand_y_variant",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, consumer preference and choice",
+    "reason": "For u=x^(2/5)y^(3/5), income 90 and py=4, Cobb-Douglas demand spends share 3/5 of income on y, so y=(3/5)*90/4=27/2.",
+    "expr": "(3/5)*90/4",
+    "exact": "27/2"
+  },
+  {
+    "id": "econ33_cobb_douglas_mrs_variant",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, consumer preference and choice",
+    "reason": "For u=x^(2/5)y^(3/5), MRS=(2y)/(3x). At x=6 and y=9 this is 18/18=1.",
+    "expr": "(2*9)/(3*6)",
+    "exact": "1"
+  },
+  {
+    "id": "econ33_budget_slope_variant",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, consumer preference and choice",
+    "reason": "With px=3 and py=4, the budget line 3x+4y=90 has slope -px/py=-3/4.",
+    "expr": "-3/4",
+    "exact": "-3/4"
+  },
+  {
+    "id": "econ33_quasilinear_demand_x_variant",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, consumer preference and choice",
+    "reason": "For u=8*sqrt(x)+y and px=2 with py=1, tangency gives 4/sqrt(x)=2, hence x=4.",
+    "expr": "(4/2)^2",
+    "exact": "4"
+  },
+  {
+    "id": "econ33_quasilinear_residual_y_variant",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, consumer preference and choice",
+    "reason": "With income 50, px=2 and x=4, residual spending on the numeraire is 50-2*4=42.",
+    "expr": "50-2*4",
+    "exact": "42"
+  },
+  {
+    "id": "econ33_perfect_complements_x_variant",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, consumer preference and choice",
+    "reason": "For u=min(x/2,y/3), efficient bundles satisfy x=2u and y=3u. With prices 2 and 3 and income 65, one utility unit costs 13, so u=5 and x=10.",
+    "expr": "2*(65/(2*2+3*3))",
+    "exact": "10"
+  },
+  {
+    "id": "econ33_perfect_complements_y_variant",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide4.pdf",
+    "reference": "MIT 14.03 Lecture 4, consumer preference and choice",
+    "reason": "For u=min(x/2,y/3), efficient bundles satisfy x=2u and y=3u. With prices 2 and 3 and income 65, u=5 and y=15.",
+    "expr": "3*(65/(2*2+3*3))",
+    "exact": "15"
+  },
+  {
+    "id": "econ33_edgeworth_contract_curve_y",
+    "source": "https://ocw.mit.edu/courses/14-03-microeconomic-theory-and-public-policy-fall-2025/mit14_03_f25_lectureslide12.pdf",
+    "reference": "MIT 14.03 Lecture 12, general equilibrium in a pure exchange economy",
+    "reason": "Totals are X=30 and Y=20. Agent A has uA=sqrt(xA*yA), so MRSA=yA/xA; agent B has uB=xB^(1/3)yB^(2/3), so MRSB=yB/(2xB). At xA=10 and xB=20, equality gives yA/10=(20-yA)/40, hence yA=4.",
+    "expr": "20/5",
+    "exact": "4"
+  },
+  {
+    "id": "econ33_sqrt_lottery_expected_utility",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter2_f12.pdf",
+    "reference": "MIT 14.12 Chapter 2, decision theory and attitudes toward risk",
+    "reason": "With u(w)=sqrt(w), wealth 100 with probability 1/4 and 0 otherwise has expected utility (1/4)*10=5/2.",
+    "expr": "(1/4)*sqrt(100)",
+    "exact": "5/2"
+  },
+  {
+    "id": "econ33_sqrt_lottery_certainty_equivalent",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter2_f12.pdf",
+    "reference": "MIT 14.12 Chapter 2, decision theory and attitudes toward risk",
+    "reason": "The certainty equivalent solves sqrt(CE)=5/2, so CE=25/4.",
+    "expr": "(5/2)^2",
+    "exact": "25/4"
+  },
+  {
+    "id": "econ33_sqrt_lottery_risk_premium",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter2_f12.pdf",
+    "reference": "MIT 14.12 Chapter 2, decision theory and attitudes toward risk",
+    "reason": "Expected wealth is 25 and the certainty equivalent is 25/4, so the risk premium is 25-25/4=75/4.",
+    "expr": "25-25/4",
+    "exact": "75/4"
+  },
+  {
+    "id": "econ33_log_lottery_certainty_equivalent",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter2_f12.pdf",
+    "reference": "MIT 14.12 Chapter 2, decision theory and attitudes toward risk",
+    "reason": "With log utility, wealth e^2 with probability 1/3 and 1 with probability 2/3 has expected utility 2/3. Thus CE=e^(2/3), rounded to 15 decimals; 1e-14 covers rounding.",
+    "expr": "numeric(exp(2/3), digits: 16)",
+    "approx": 1.947734041054676,
+    "atol": 1e-14
+  },
+  {
+    "id": "econ33_fair_insurance_premium_variant",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter2_f12.pdf",
+    "reference": "MIT 14.12 Chapter 2, decision theory and attitudes toward risk",
+    "reason": "A loss of 80 occurs with probability 1/8, so the actuarially fair premium is 80/8=10.",
+    "expr": "(1/8)*80",
+    "exact": "10"
+  },
+  {
+    "id": "econ33_cobb_douglas_output_variant",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_pset5sol.pdf",
+    "reference": "MIT 14.01 Problem Set 5 solutions, monopoly and Cournot competition",
+    "reason": "For Y=2*K^(1/2)L^(1/2), K=16 and L=9 give Y=2*4*3=24.",
+    "expr": "2*sqrt(16)*sqrt(9)",
+    "exact": "24"
+  },
+  {
+    "id": "econ33_marginal_product_labor_variant",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_pset5sol.pdf",
+    "reference": "MIT 14.01 Problem Set 5 solutions, monopoly and Cournot competition",
+    "reason": "For Y=2*K^(1/2)L^(1/2) at Y=24 and L=9, MPL=(1/2)Y/L=24/18=4/3.",
+    "expr": "(1/2)*24/9",
+    "exact": "4/3"
+  },
+  {
+    "id": "econ33_marginal_product_capital_variant",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_pset5sol.pdf",
+    "reference": "MIT 14.01 Problem Set 5 solutions, monopoly and Cournot competition",
+    "reason": "For Y=2*K^(1/2)L^(1/2) at Y=24 and K=16, MPK=(1/2)Y/K=24/32=3/4.",
+    "expr": "(1/2)*24/16",
+    "exact": "3/4"
+  },
+  {
+    "id": "econ33_technical_rate_substitution_variant",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_pset5sol.pdf",
+    "reference": "MIT 14.01 Problem Set 5 solutions, monopoly and Cournot competition",
+    "reason": "The technical rate of substitution is MPL/MPK=(4/3)/(3/4)=16/9 at K=16 and L=9.",
+    "expr": "(4/3)/(3/4)",
+    "exact": "16/9"
+  },
+  {
+    "id": "econ33_cost_minimizing_input_ratio",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_pset5sol.pdf",
+    "reference": "MIT 14.01 Problem Set 5 solutions, monopoly and Cournot competition",
+    "reason": "For Cobb-Douglas shares alpha=1/3 for capital and beta=2/3 for labor, cost minimization gives K/L=(alpha/beta)(w/r). With w=6 and r=2, K/L=3/2.",
+    "expr": "((1/3)/(2/3))*(6/2)",
+    "exact": "3/2"
+  },
+  {
+    "id": "econ33_competitive_supply_quantity_variant",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_pset5sol.pdf",
+    "reference": "MIT 14.01 Problem Set 5 solutions, monopoly and Cournot competition",
+    "reason": "A price-taking firm with MC=4+2q facing price 14 sets 4+2q=14, so q=5.",
+    "expr": "(14-4)/2",
+    "exact": "5"
+  },
+  {
+    "id": "econ33_producer_surplus_variant",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_pset5sol.pdf",
+    "reference": "MIT 14.01 Problem Set 5 solutions, monopoly and Cournot competition",
+    "reason": "At price 14 and MC=4+2q, producer surplus is the integral from q=0 to 5 of 14-(4+2q), which equals 25.",
+    "setup": "symbol q: Real",
+    "expr": "integrate(14-(4+2*q), q, 0, 5)",
+    "exact": "25"
+  },
+  {
+    "id": "econ33_monopoly_quantity_variant",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_pset5sol.pdf",
+    "reference": "MIT 14.01 Problem Set 5 solutions, monopoly and Cournot competition",
+    "reason": "Demand P=30-2Q gives MR=30-4Q. Setting MR equal to MC=6 gives Q=6.",
+    "expr": "(30-6)/4",
+    "exact": "6"
+  },
+  {
+    "id": "econ33_monopoly_price_variant",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_pset5sol.pdf",
+    "reference": "MIT 14.01 Problem Set 5 solutions, monopoly and Cournot competition",
+    "reason": "At monopoly quantity Q=6, demand P=30-2Q gives P=18.",
+    "expr": "30-2*6",
+    "exact": "18"
+  },
+  {
+    "id": "econ33_monopoly_profit_variant",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_pset5sol.pdf",
+    "reference": "MIT 14.01 Problem Set 5 solutions, monopoly and Cournot competition",
+    "reason": "With price 18, marginal cost 6 and quantity 6, monopoly profit is (18-6)*6=72.",
+    "expr": "(18-6)*6",
+    "exact": "72"
+  },
+  {
+    "id": "econ33_monopoly_deadweight_loss_variant",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_pset5sol.pdf",
+    "reference": "MIT 14.01 Problem Set 5 solutions, monopoly and Cournot competition",
+    "reason": "Competition would produce Q=12 where P=MC=6, while monopoly produces 6 at price 18. The lost-surplus triangle is (1/2)*(12-6)*(18-6)=36.",
+    "expr": "(1/2)*(12-6)*(18-6)",
+    "exact": "36"
+  },
+  {
+    "id": "econ33_segmented_monopoly_quantity_one",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_pset5sol.pdf",
+    "reference": "MIT 14.01 Problem Set 5 solutions, monopoly and Cournot competition",
+    "reason": "In market 1, demand P=20-Q gives MR=20-2Q. With MC=4, optimal quantity is 8.",
+    "expr": "(20-4)/2",
+    "exact": "8"
+  },
+  {
+    "id": "econ33_segmented_monopoly_quantity_two",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_pset5sol.pdf",
+    "reference": "MIT 14.01 Problem Set 5 solutions, monopoly and Cournot competition",
+    "reason": "In market 2, demand P=14-2Q gives MR=14-4Q. With MC=4, optimal quantity is 10/4=5/2.",
+    "expr": "(14-4)/4",
+    "exact": "5/2"
+  },
+  {
+    "id": "econ33_two_part_tariff_fixed_fee",
+    "source": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_pset5sol.pdf",
+    "reference": "MIT 14.01 Problem Set 5 solutions, monopoly and Cournot competition",
+    "reason": "With demand P=20-Q and MC=4, efficient quantity is 16 and consumer surplus is (1/2)*(20-4)*16=128, the largest fixed fee a two-part tariff can extract.",
+    "expr": "(1/2)*(20-4)*16",
+    "exact": "128"
+  },
+  {
+    "id": "econ33_cournot_four_firm_quantity",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7, imperfect competition",
+    "reason": "With inverse demand P=28-Q, MC=4 and four symmetric Cournot firms, each produces (28-4)/(4+1)=24/5.",
+    "expr": "(28-4)/(4+1)",
+    "exact": "24/5"
+  },
+  {
+    "id": "econ33_cournot_four_firm_price",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7, imperfect competition",
+    "reason": "Four firms each produce 24/5, so total quantity is 96/5 and price is 28-96/5=44/5.",
+    "expr": "28-4*(24/5)",
+    "exact": "44/5"
+  },
+  {
+    "id": "econ33_stackelberg_leader_quantity_variant",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7, imperfect competition",
+    "reason": "Demand is P=30-Q and MC=6. The follower response is qF=(24-qL)/2; substituting into leader profit gives qL=12.",
+    "expr": "(30-6)/2",
+    "exact": "12"
+  },
+  {
+    "id": "econ33_stackelberg_follower_quantity_variant",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7, imperfect competition",
+    "reason": "With leader quantity 12, the follower best response qF=(24-12)/2 equals 6.",
+    "expr": "(24-12)/2",
+    "exact": "6"
+  },
+  {
+    "id": "econ33_stackelberg_price_variant",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7, imperfect competition",
+    "reason": "Stackelberg quantities 12 and 6 total 18, so demand P=30-Q gives price 12.",
+    "expr": "30-(12+6)",
+    "exact": "12"
+  },
+  {
+    "id": "econ33_repeated_game_critical_discount_variant",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7, imperfect competition",
+    "reason": "With temptation payoff 10, cooperation payoff 7 and punishment payoff 3, grim-trigger cooperation requires delta>=(10-7)/(10-3)=3/7.",
+    "expr": "(10-7)/(10-3)",
+    "exact": "3/7"
+  },
+  {
+    "id": "econ33_first_price_auction_bid_variant",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7, imperfect competition",
+    "reason": "With six bidders and values uniform on [0,35], the symmetric first-price bid is ((6-1)/6)v. At v=35 the bid is 175/6.",
+    "expr": "((6-1)/6)*35",
+    "exact": "175/6"
+  },
+  {
+    "id": "econ33_auction_expected_revenue_uniform",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7, imperfect competition",
+    "reason": "With six bidders and values uniform on [0,35], expected revenue in a standard auction is the expected second-highest value, ((6-1)/(6+1))*35=25.",
+    "expr": "((6-1)/(6+1))*35",
+    "exact": "25"
+  },
+  {
+    "id": "econ33_all_pay_auction_bid_variant",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7, imperfect competition",
+    "reason": "With four bidders and values uniform on [0,1], the symmetric all-pay bid is ((4-1)/4)v^4. At v=1/2 this is 3/64.",
+    "expr": "((4-1)/4)*(1/2)^4",
+    "exact": "3/64"
+  },
+  {
+    "id": "econ33_principal_agent_bonus",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7, imperfect competition",
+    "reason": "Effort costs 9 and raises success probability by 3/4. Incentive compatibility requires a success bonus B with (3/4)B=9, so B=12.",
+    "expr": "9/(3/4)",
+    "exact": "12"
+  },
+  {
+    "id": "econ33_screening_information_rent",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter7_f12.pdf",
+    "reference": "MIT 14.12 Chapter 7, imperfect competition",
+    "reason": "A high type values quality at 20 per unit and a low type at 12. If the low type receives quantity 1/2, the high type information rent is (20-12)*(1/2)=4.",
+    "expr": "(20-12)*(1/2)",
+    "exact": "4"
+  },
+  {
+    "id": "econ33_labor_leisure_hours_variant",
+    "source": "https://ocw.mit.edu/courses/14-64-labor-economics-and-public-policy-fall-2009/71921880dd969cb50a3684c3aa01738c_MIT14_64F09_ps3.pdf",
+    "reference": "MIT 14.64 Problem Set 3, labor demand and schooling",
+    "reason": "Utility is c^(2/3)*leisure^(1/3), time is 24 and there is no nonlabor income. The leisure share of full income implies leisure=8, so hours worked equal 16.",
+    "expr": "24-(1/3)*24",
+    "exact": "16"
+  },
+  {
+    "id": "econ33_mincer_experience_peak",
+    "source": "https://ocw.mit.edu/courses/14-64-labor-economics-and-public-policy-fall-2009/71921880dd969cb50a3684c3aa01738c_MIT14_64F09_ps3.pdf",
+    "reference": "MIT 14.64 Problem Set 3, labor demand and schooling",
+    "reason": "Log wages contain (6/100)experience-(1/1000)experience^2. The derivative vanishes at experience=(6/100)/(2/1000)=30.",
+    "expr": "(6/100)/(2/1000)",
+    "exact": "30"
+  },
+  {
+    "id": "econ33_search_unemployment_rate_variant",
+    "source": "https://ocw.mit.edu/courses/14-64-labor-economics-and-public-policy-fall-2009/71921880dd969cb50a3684c3aa01738c_MIT14_64F09_ps3.pdf",
+    "reference": "MIT 14.64 Problem Set 3, labor demand and schooling",
+    "reason": "With job separation rate 1/50 and job-finding rate 9/50, steady-state unemployment is (1/50)/((1/50)+(9/50))=1/10.",
+    "expr": "(1/50)/((1/50)+(9/50))",
+    "exact": "1/10"
+  },
+  {
+    "id": "econ33_efficiency_wage_premium",
+    "source": "https://ocw.mit.edu/courses/14-64-labor-economics-and-public-policy-fall-2009/71921880dd969cb50a3684c3aa01738c_MIT14_64F09_ps3.pdf",
+    "reference": "MIT 14.64 Problem Set 3, labor demand and schooling",
+    "reason": "Shirking saves effort cost 2 and is detected with probability 1/4. Deterrence requires a wage premium of 2/(1/4)=8 over the outside option.",
+    "expr": "2/(1/4)",
+    "exact": "8"
+  },
+  {
+    "id": "econ33_schooling_log_wage_gap",
+    "source": "https://ocw.mit.edu/courses/14-64-labor-economics-and-public-policy-fall-2009/71921880dd969cb50a3684c3aa01738c_MIT14_64F09_ps3.pdf",
+    "reference": "MIT 14.64 Problem Set 3, labor demand and schooling",
+    "reason": "With continuous discounting and equalized schooling NPVs, ln f(s)-ln f(0)=rs. For r=1/20 and s=4, the log wage gap is 1/5.",
+    "expr": "(1/20)*4",
+    "exact": "1/5"
+  },
+  {
+    "id": "econ33_goods_market_output_variant",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset1_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 1 solutions, goods market",
+    "reason": "Autonomous spending is c0-c1*T+I+G=20-(3/4)*40+30+50=70. With MPC 3/4, equilibrium output is 70/(1-3/4)=280.",
+    "expr": "70/(1-3/4)",
+    "exact": "280"
+  },
+  {
+    "id": "econ33_balanced_budget_multiplier_variant",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset1_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 1 solutions, goods market",
+    "reason": "With MPC 3/4, equal increases in G and T change output by (1-3/4)/(1-3/4)=1 per unit.",
+    "expr": "(1-3/4)/(1-3/4)",
+    "exact": "1"
+  },
+  {
+    "id": "econ33_proportional_tax_multiplier",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset1_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 1 solutions, goods market",
+    "reason": "With MPC 3/4 and proportional tax rate 1/5, the spending multiplier is 1/(1-(3/4)(4/5))=5/2.",
+    "expr": "1/(1-(3/4)*(1-1/5))",
+    "exact": "5/2"
+  },
+  {
+    "id": "econ33_money_market_interest_rate",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow model",
+    "reason": "Real money supply is 100 and money demand is (1/2)Y-500i. At Y=300, equilibrium requires 100=150-500i, so i=1/10.",
+    "expr": "(150-100)/500",
+    "exact": "1/10"
+  },
+  {
+    "id": "econ33_islm_equilibrium_output_variant",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow model",
+    "reason": "The IS curve is Y=400-1000r and the LM curve is r=Y/2000-1/20. Substitution gives Y=450-Y/2, hence Y=300.",
+    "expr": "450/(1+1/2)",
+    "exact": "300"
+  },
+  {
+    "id": "econ33_islm_equilibrium_rate_variant",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow model",
+    "reason": "At Y=300, the LM curve r=Y/2000-1/20 gives r=3/20-1/20=1/10.",
+    "expr": "300/2000-1/20",
+    "exact": "1/10"
+  },
+  {
+    "id": "econ33_phillips_curve_inflation_variant",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow model",
+    "reason": "Expected inflation is 3/100, the Phillips slope is 1/2 and unemployment exceeds its natural rate by 1/50. Inflation is 3/100-(1/2)(1/50)=1/50.",
+    "expr": "3/100-(1/2)*(1/50)",
+    "exact": "1/50"
+  },
+  {
+    "id": "econ33_sacrifice_ratio_variant",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow model",
+    "reason": "With Phillips slope 1/2, reducing inflation by 1/100 requires cumulative excess unemployment of (1/100)/(1/2)=1/50, measured in rate-years.",
+    "expr": "(1/100)/(1/2)",
+    "exact": "1/50"
+  },
+  {
+    "id": "econ33_taylor_rule_rate_variant",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow model",
+    "reason": "The Taylor rule r=1/50+pi+(1/2)(pi-1/50)+(1/2)(output gap), with pi=1/25 and output gap=-1/50, gives r=3/50.",
+    "expr": "1/50+1/25+(1/2)*(1/25-1/50)+(1/2)*(-1/50)",
+    "exact": "3/50"
+  },
+  {
+    "id": "econ33_exact_fisher_real_rate_variant",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow model",
+    "reason": "With nominal rate 11/100 and inflation 3/100, the exact real rate is (111/100)/(103/100)-1=8/103.",
+    "expr": "(1+11/100)/(1+3/100)-1",
+    "exact": "8/103"
+  },
+  {
+    "id": "econ33_money_multiplier_variant",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow model",
+    "reason": "With currency-deposit ratio 1/4 and reserve-deposit ratio 1/10, the money multiplier is (1+1/4)/((1/4)+(1/10))=25/7.",
+    "expr": "(1+1/4)/((1/4)+(1/10))",
+    "exact": "25/7"
+  },
+  {
+    "id": "econ33_quantity_theory_price_variant",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow model",
+    "reason": "The quantity equation MV=PY with M=200, V=3 and Y=120 gives P=600/120=5.",
+    "expr": "200*3/120",
+    "exact": "5"
+  },
+  {
+    "id": "econ33_debt_ratio_next_period",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow model",
+    "reason": "Debt evolves as b_next=((1+r)/(1+g))b-primary surplus. With r=1/20, g=3/100, b=3/5 and surplus 1/100, b_next=6197/10300.",
+    "expr": "((1+1/20)/(1+3/100))*(3/5)-1/100",
+    "exact": "6197/10300"
+  },
+  {
+    "id": "econ33_open_economy_multiplier_variant",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset7_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 7 solutions, open economy",
+    "reason": "With MPC 3/5, investment slope 1/10 and import slope 1/5, the open-economy multiplier is 1/(1-3/5-1/10+1/5)=2.",
+    "expr": "1/(1-3/5-1/10+1/5)",
+    "exact": "2"
+  },
+  {
+    "id": "econ33_solow_steady_consumption_variant",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow model",
+    "reason": "Steady output is 2 and the saving rate is 1/5, so steady consumption is (4/5)*2=8/5.",
+    "expr": "(1-1/5)*2",
+    "exact": "8/5"
+  },
+  {
+    "id": "econ33_solow_transition_capital_variant",
+    "source": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_pset5_solutions.pdf",
+    "reference": "MIT 14.02 Problem Set 5 solutions, IS-LM-PC and Solow model",
+    "reason": "Starting from k=1 with y=1, saving rate 1/5 and depreciation 1/10, next capital is (9/10)*1+(1/5)*1=11/10.",
+    "expr": "(1-1/10)*1+(1/5)*1",
+    "exact": "11/10"
+  },
+  {
+    "id": "econ33_ramsey_consumption_growth_variant",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture11.pdf",
+    "reference": "MIT 14.05 Lecture 11, endogenous technological progress",
+    "reason": "The Ramsey Euler equation gives consumption growth (r-rho)/theta. With r=7/100, rho=1/50 and theta=3, growth is 1/60.",
+    "expr": "(7/100-1/50)/3",
+    "exact": "1/60"
+  },
+  {
+    "id": "econ33_ramsey_steady_capital_variant",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture11.pdf",
+    "reference": "MIT 14.05 Lecture 11, endogenous technological progress",
+    "reason": "With f(k)=k^(1/3), steady state requires (1/3)k^(-2/3)=rho+delta=3/50. Thus k=(50/9)^(3/2), rounded to 15 decimals; 1e-14 covers rounding.",
+    "expr": "numeric((50/9)^(3/2), digits: 16)",
+    "approx": 13.094570021973102,
+    "atol": 1e-14
+  },
+  {
+    "id": "econ33_ak_growth_factor_variant",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture11.pdf",
+    "reference": "MIT 14.05 Lecture 11, endogenous technological progress",
+    "reason": "With log utility, beta=13/14 and gross return 1+A-delta=28/25, the AK balanced-growth factor is beta*(28/25)=26/25.",
+    "expr": "(13/14)*(28/25)",
+    "exact": "26/25"
+  },
+  {
+    "id": "econ33_ak_saving_rate_variant",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture11.pdf",
+    "reference": "MIT 14.05 Lecture 11, endogenous technological progress",
+    "reason": "For log utility in the AK model, the optimal saving rate equals beta. With beta=13/14, the saving rate is 13/14.",
+    "expr": "13/14",
+    "exact": "13/14"
+  },
+  {
+    "id": "econ33_permanent_income_consumption_variant",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture16.pdf",
+    "reference": "MIT 14.05 Lecture 16, permanent-income consumption",
+    "reason": "With r=rho=0 and incomes 60 and 90 over two periods, permanent-income consumption each period is (60+90)/2=75.",
+    "expr": "(60+90)/2",
+    "exact": "75"
+  },
+  {
+    "id": "econ33_permanent_income_saving_variant",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture16.pdf",
+    "reference": "MIT 14.05 Lecture 16, permanent-income consumption",
+    "reason": "First-period income is 60 and permanent-income consumption is 75, so saving is 60-75=-15, meaning borrowing of 15.",
+    "expr": "60-75",
+    "exact": "-15"
+  },
+  {
+    "id": "econ33_lump_sum_transfer_mpc_variant",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture16.pdf",
+    "reference": "MIT 14.05 Lecture 16, permanent-income consumption",
+    "reason": "A one-time transfer of 100 smoothed over 25 periods with r=rho=0 raises consumption by 100/25=4 per period.",
+    "expr": "100/25",
+    "exact": "4"
+  },
+  {
+    "id": "econ33_ricardian_equivalence_saving",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture16.pdf",
+    "reference": "MIT 14.05 Lecture 16, permanent-income consumption",
+    "reason": "A tax cut of 20 today financed by future taxes with present value 22/(1+1/10)=20 leaves lifetime resources unchanged, so private saving rises by 20.",
+    "expr": "22/(1+1/10)",
+    "exact": "20"
+  },
+  {
+    "id": "econ33_research_growth_rate_variant",
+    "source": "https://ocw.mit.edu/courses/14-05-intermediate-macroeconomics-fall-2025/mit14_05_f25_lecture11.pdf",
+    "reference": "MIT 14.05 Lecture 11, endogenous technological progress",
+    "reason": "Technology growth is g=z*L_A. With z=1/500 and research labor L_A=10, g=1/50.",
+    "expr": "(1/500)*10",
+    "exact": "1/50"
+  }
+]

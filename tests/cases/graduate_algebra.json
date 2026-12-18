@@ -1,0 +1,74 @@
+[
+  {
+    "id": "gradalg_galois_zeta8_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "phi(8)=8(1-1/2)=4, so Q(zeta_8) has degree 4 over Q.",
+    "expr": "8*(1-1/2)",
+    "exact": "4"
+  },
+  {
+    "id": "gradalg_galois_zeta9_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "phi(9)=9(1-1/3)=6, so Q(zeta_9) has degree 6 over Q.",
+    "expr": "9*(1-1/3)",
+    "exact": "6"
+  },
+  {
+    "id": "gradalg_sylow_s6_n5",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "S_6 has 6*24=144 elements of order 5, four per Sylow 5-subgroup, so n_5=144/4=36.",
+    "expr": "144/4",
+    "exact": "36"
+  },
+  {
+    "id": "gradalg_tensor_sym3_dim4",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "dim Sym^3(V)=C(6,3)=20 for dim V=4.",
+    "expr": "6*5*4/(3*2*1)",
+    "exact": "20"
+  },
+  {
+    "id": "gradalg_rep_s3_standard_tensor_3cycle",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "Characters multiply under tensor product: (-1)*(-1)=1 on a 3-cycle.",
+    "expr": "(-1)*(-1)",
+    "exact": "1"
+  },
+  {
+    "id": "gradalg_rep_s3_standard_tensor_trivial_mult",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "Inner product with the trivial character: (4+3*0+2*1)/6=1.",
+    "expr": "(4+2)/6",
+    "exact": "1"
+  },
+  {
+    "id": "gradalg_rep_s3_standard_tensor_standard_mult",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "Inner product with the standard character: (4*2+3*0+2*1*(-1))/6=1.",
+    "expr": "(8-2)/6",
+    "exact": "1"
+  },
+  {
+    "id": "gradalg_rep_s4_dims_squared_sum",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "Irreducible dimensions of S_4 are 1,1,2,3,3; squares sum to 1+1+4+9+9=24=|S_4|.",
+    "expr": "1+1+4+9+9",
+    "exact": "24"
+  },
+  {
+    "id": "gradalg_rep_a5_dims_squared_sum",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "Irreducible dimensions of A_5 are 1,3,3,4,5; squares sum to 1+9+9+16+25=60=|A_5|.",
+    "expr": "1+9+9+16+25",
+    "exact": "60"
+  }
+]

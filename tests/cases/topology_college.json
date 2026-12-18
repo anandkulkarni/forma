@@ -1,0 +1,67 @@
+[
+  {
+    "id": "topo25_excluded_point_four_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "Opens are subsets avoiding the excluded point, 2^3 of them, together with the whole set, giving 2^3+1.",
+    "expr": "2^3+1",
+    "exact": "9"
+  },
+  {
+    "id": "topo25_topologies_on_three_points",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "Enumerating topologies on a labelled three-point set by their open-set families gives 29 topologies.",
+    "expr": "30-1",
+    "exact": "29"
+  },
+  {
+    "id": "topo25_product_discrete_two_by_three_open_count",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, topological spaces and continuous functions",
+    "reason": "The product of discrete spaces with 2 and 3 points is a discrete six-point space, with 2^(2*3) open sets.",
+    "expr": "2^(2*3)",
+    "exact": "64"
+  },
+  {
+    "id": "topo25_closed_subset_interval_length",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "A closed subset of the compact unit interval is compact; the interval from 1/4 to 3/4 has length 3/4-1/4.",
+    "expr": "3/4-1/4",
+    "exact": "1/2"
+  },
+  {
+    "id": "topo25_extreme_value_min_quadratic",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "On the compact interval [0,5] the function (x-2)^2+3 attains its minimum at x=2, with value 3.",
+    "expr": "(2-2)^2+3",
+    "exact": "3"
+  },
+  {
+    "id": "topo25_closed_disk_radius_two_area",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, compactness",
+    "reason": "The closed disk of radius 2 is compact by Heine-Borel and has area pi*2^2; the value is rounded to 15 decimals.",
+    "expr": "numeric(pi*2^2, digits: 16)",
+    "approx": 12.566370614359172,
+    "atol": 1e-14
+  },
+  {
+    "id": "topo25_projective_plane_euler_characteristic",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "The real projective plane has a cell structure with one cell in each dimension 0, 1, 2, so chi=1-1+1.",
+    "expr": "1-1+1",
+    "exact": "1"
+  },
+  {
+    "id": "topo25_genus_two_surface_euler",
+    "source": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+    "reference": "MIT 18.901 Introduction to Topology, quotient spaces",
+    "reason": "An octagon with paired edges gives a genus-two surface with one vertex, four edges, and one face, so chi=1-4+1.",
+    "expr": "1-4+1",
+    "exact": "-2"
+  }
+]

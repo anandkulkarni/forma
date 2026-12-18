@@ -1,0 +1,420 @@
+[
+  {
+    "id": "or31_knapsack_binary_optimum",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lecture 10-13, Integer programming, branch and bound, cutting planes",
+    "reason": "Items (value,weight) (10,5),(13,7),(18,9),(7,4), capacity 16. Enumerating feasible subsets, {13,18} weighs 16 and gives 31, beating {10,13,7}=30.",
+    "expr": "13+18",
+    "exact": "31"
+  },
+  {
+    "id": "or31_knapsack_lp_relaxation",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lecture 10-13, Integer programming, branch and bound, cutting planes",
+    "reason": "Fractional knapsack values/weights (12,5),(10,5),(9,6), capacity 12. Take first two fully and 2/6 of third: 12+10+3=25.",
+    "expr": "12+10+(2/6)*9",
+    "exact": "25"
+  },
+  {
+    "id": "or31_knapsack_integrality_gap",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lecture 10-13, Integer programming, branch and bound, cutting planes",
+    "reason": "For (10,5),(13,7),(18,9),(7,4) capacity 16, LP takes weights 9 and 5 fully then 2/7 of the 13-value item, value 222/7; integer optimum is 31, gap 5/7.",
+    "expr": "(18+10+(2/7)*13)-31",
+    "exact": "5/7"
+  },
+  {
+    "id": "or31_branch_bound_prune_by_bound",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lecture 10-13, Integer programming, branch and bound, cutting planes",
+    "reason": "Minimization node lower bound 52 with incumbent 50 cannot improve, so bound at least incumbent prunes the node.",
+    "expr": "52>=50",
+    "boolean": true
+  },
+  {
+    "id": "or31_gomory_cut_coefficient",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lecture 10-13, Integer programming, branch and bound, cutting planes",
+    "reason": "Tableau row coefficient 5/3 has fractional part 5/3-1=2/3, the Gomory cut coefficient.",
+    "expr": "5/3-1",
+    "exact": "2/3"
+  },
+  {
+    "id": "or31_gomory_cut_rhs_fraction",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lecture 10-13, Integer programming, branch and bound, cutting planes",
+    "reason": "Tableau row right side 7/2 has fractional part 7/2-3=1/2, the Gomory cut right side.",
+    "expr": "7/2-3",
+    "exact": "1/2"
+  },
+  {
+    "id": "or31_cover_inequality_slack",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lecture 10-13, Integer programming, branch and bound, cutting planes",
+    "reason": "Cover of three items in capacity allows at most 2 selected; selecting 1 leaves slack 2-1=1 in the cover inequality.",
+    "expr": "(3-1)-1",
+    "exact": "1"
+  },
+  {
+    "id": "or31_set_cover_optimum",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lecture 10-13, Integer programming, branch and bound, cutting planes",
+    "reason": "Universe {1,2,3,4}; sets {1,2} cost5,{3,4} cost6,{1,2,3,4} cost10,{2,3} cost4. Cheapest cover is the cost-10 set versus 5+6=11, so optimum 10.",
+    "expr": "5+6-1",
+    "exact": "10"
+  },
+  {
+    "id": "or31_fixed_charge_total_cost",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lecture 10-13, Integer programming, branch and bound, cutting planes",
+    "reason": "Fixed charge 40 if open plus variable cost 3 per unit for 12 units gives 40+36=76.",
+    "expr": "40+3*12",
+    "exact": "76"
+  },
+  {
+    "id": "or31_big_m_bound_tight",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lecture 10-13, Integer programming, branch and bound, cutting planes",
+    "reason": "Demand at most 37 units, so a tight big-M linking flow to an open binary is M=37; flow 37 with binary 1 has slack 37-37=0.",
+    "expr": "37-37",
+    "exact": "0"
+  },
+  {
+    "id": "or31_binary_expansion_value",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lecture 10-13, Integer programming, branch and bound, cutting planes",
+    "reason": "Binary expansion bits 1,0,1,1 for weights 8,4,2,1 represent 8+0+2+1=11.",
+    "expr": "8+0+2+1",
+    "exact": "11"
+  },
+  {
+    "id": "or31_branching_children_bound_gain",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lecture 10-13, Integer programming, branch and bound, cutting planes",
+    "reason": "Parent LP bound 90 (maximization), children bounds 84 and 81; best child bound improves by 90-84=6.",
+    "expr": "90-84",
+    "exact": "6"
+  },
+  {
+    "id": "or31_lagrangian_bound_value",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lecture 10-13, Integer programming, branch and bound, cutting planes",
+    "reason": "Lagrangian relaxation: subproblem optimum 20 plus multiplier 3 times slack term 4 gives bound 20+12=32.",
+    "expr": "20+3*4",
+    "exact": "32"
+  },
+  {
+    "id": "or31_ip_rounding_loss",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lecture 10-13, Integer programming, branch and bound, cutting planes",
+    "reason": "LP optimum 47/2 rounds down to feasible integer value 21 in this instance; rounding loss is 47/2-21=5/2.",
+    "expr": "47/2-21",
+    "exact": "5/2"
+  },
+  {
+    "id": "or31_game_mixed_row_probability",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 7-8, Game theory, two-person zero-sum and constant-sum games",
+    "reason": "Matrix [[4,1],[2,3]]: row mix p makes column payoffs 2+2p and 3-2p equal, so p=1/4.",
+    "expr": "(3-2)/((4-2)+(3-1))",
+    "exact": "1/4"
+  },
+  {
+    "id": "or31_game_mixed_value",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 7-8, Game theory, two-person zero-sum and constant-sum games",
+    "reason": "Matrix [[4,1],[2,3]] with row mix p=1/4 gives value 2+2*(1/4)=5/2.",
+    "expr": "2+2*(1/4)",
+    "exact": "5/2"
+  },
+  {
+    "id": "or31_game_mixed_column_probability",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 7-8, Game theory, two-person zero-sum and constant-sum games",
+    "reason": "Matrix [[4,1],[2,3]]: column mix q on first column makes row payoffs 1+3q and 3-q equal, so q=1/2.",
+    "expr": "(3-1)/((4-1)+(3-2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "or31_game_matching_pennies_value",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 7-8, Game theory, two-person zero-sum and constant-sum games",
+    "reason": "Matching pennies matrix [[1,-1],[-1,1]] with equal mixes gives expected payoff (1-1-1+1)/4=0.",
+    "expr": "(1-1-1+1)/4",
+    "exact": "0"
+  },
+  {
+    "id": "or31_game_expected_payoff_mixed",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 7-8, Game theory, two-person zero-sum and constant-sum games",
+    "reason": "Row mix (1/3,2/3) against fixed column with payoffs 6 and 3 gives expectation 2+2=4.",
+    "expr": "(1/3)*6+(2/3)*3",
+    "exact": "4"
+  },
+  {
+    "id": "or31_game_best_response_gain",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 7-8, Game theory, two-person zero-sum and constant-sum games",
+    "reason": "Against column mix half-half, row payoffs are (8+2)/2=5 and (4+4)/2=4; best response gain over second row is 1.",
+    "expr": "(8+2)/2-(4+4)/2",
+    "exact": "1"
+  },
+  {
+    "id": "or31_tsp_tour_length",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 15-17, Networks, shortest path, flows, traveling salesman problem",
+    "reason": "Tour edge lengths 4,6,5,7 returning to start sum to 22.",
+    "expr": "4+6+5+7",
+    "exact": "22"
+  },
+  {
+    "id": "or31_tsp_nearest_neighbor_length",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 15-17, Networks, shortest path, flows, traveling salesman problem",
+    "reason": "Nearest-neighbor tour picks edges 2,3,6,9 in sequence, total 20.",
+    "expr": "2+3+6+9",
+    "exact": "20"
+  },
+  {
+    "id": "or31_tsp_two_opt_improvement",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 15-17, Networks, shortest path, flows, traveling salesman problem",
+    "reason": "2-opt replaces edges 9 and 8 with edges 5 and 6, saving (9+8)-(5+6)=6.",
+    "expr": "(9+8)-(5+6)",
+    "exact": "6"
+  },
+  {
+    "id": "or31_tsp_mst_lower_bound_gap",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 15-17, Networks, shortest path, flows, traveling salesman problem",
+    "reason": "MST bound 31 and best tour 38 give optimality gap 38-31=7.",
+    "expr": "38-31",
+    "exact": "7"
+  },
+  {
+    "id": "or31_tsp_one_tree_bound",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 15-17, Networks, shortest path, flows, traveling salesman problem",
+    "reason": "1-tree bound: MST on vertices excluding depot costs 24 plus two cheapest depot edges 3 and 5, total 32.",
+    "expr": "24+3+5",
+    "exact": "32"
+  },
+  {
+    "id": "or31_tsp_degree_bound",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 15-17, Networks, shortest path, flows, traveling salesman problem",
+    "reason": "Two cheapest incident edges per vertex sum to 56; degree bound is half, 28.",
+    "expr": "56/2",
+    "exact": "28"
+  },
+  {
+    "id": "or31_tsp_held_karp_subproblem",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 15-17, Networks, shortest path, flows, traveling salesman problem",
+    "reason": "Held-Karp DP: best path to subset ending at j costs 14 plus final edge 4 gives candidate 18.",
+    "expr": "14+4",
+    "exact": "18"
+  },
+  {
+    "id": "or31_tsp_assignment_relaxation_bound",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 15-17, Networks, shortest path, flows, traveling salesman problem",
+    "reason": "Assignment relaxation picks cycle edges 2,3,4,5 total 14, a lower bound on any tour.",
+    "expr": "2+3+4+5",
+    "exact": "14"
+  },
+  {
+    "id": "or31_tsp_savings_clarke_wright",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 15-17, Networks, shortest path, flows, traveling salesman problem",
+    "reason": "Savings s_ij=d_i0+d_0j-d_ij with depot distances 10 and 12 and direct distance 7 gives saving 15.",
+    "expr": "10+12-7",
+    "exact": "15"
+  },
+  {
+    "id": "or31_tsp_insertion_cost",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 15-17, Networks, shortest path, flows, traveling salesman problem",
+    "reason": "Cheapest insertion of a stop between edges: new edges 4 and 5 replace edge 6, insertion cost 3.",
+    "expr": "4+5-6",
+    "exact": "3"
+  },
+  {
+    "id": "or31_tsp_tour_count_symmetric",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 15-17, Networks, shortest path, flows, traveling salesman problem",
+    "reason": "Distinct symmetric tours on 6 cities: (6-1)!/2=60.",
+    "expr": "(5*4*3*2*1)/2",
+    "exact": "60"
+  },
+  {
+    "id": "or31_vehicle_route_capacity_slack",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 15-17, Networks, shortest path, flows, traveling salesman problem",
+    "reason": "Vehicle capacity 50 with loads 18,14,11 leaves slack 50-43=7.",
+    "expr": "50-(18+14+11)",
+    "exact": "7"
+  },
+  {
+    "id": "or31_tsp_branch_bound_gap_percent_numerator",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 15-17, Networks, shortest path, flows, traveling salesman problem",
+    "reason": "Upper bound 44 and lower bound 40: absolute gap 4 (relative gap 4/40=1/10).",
+    "expr": "(44-40)/40",
+    "exact": "1/10"
+  },
+  {
+    "id": "or31_decision_emv_action",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 18-19, Decision trees and the value of information",
+    "reason": "Action pays 100 with prob 3/5 and 20 with prob 2/5: EMV 60+8=68.",
+    "expr": "(3/5)*100+(2/5)*20",
+    "exact": "68"
+  },
+  {
+    "id": "or31_decision_evpi",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 18-19, Decision trees and the value of information",
+    "reason": "Perfect information expected payoff 80 versus best EMV without information 68 gives EVPI 12.",
+    "expr": "80-68",
+    "exact": "12"
+  },
+  {
+    "id": "or31_decision_evsi",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 18-19, Decision trees and the value of information",
+    "reason": "Sample information raises expected payoff from 68 to 74, so EVSI is 6.",
+    "expr": "74-68",
+    "exact": "6"
+  },
+  {
+    "id": "or31_decision_posterior_bayes",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 18-19, Decision trees and the value of information",
+    "reason": "Prior 1/2, likelihoods 4/5 under state and 1/5 under complement: posterior (1/2*4/5)/(1/2*4/5+1/2*1/5)=4/5.",
+    "expr": "((1/2)*(4/5))/((1/2)*(4/5)+(1/2)*(1/5))",
+    "exact": "4/5"
+  },
+  {
+    "id": "or31_decision_rollback_chance_node",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 18-19, Decision trees and the value of information",
+    "reason": "Chance node outcomes 50 (prob 1/4) and 10 (prob 3/4) roll back to 25/2+15/2=20.",
+    "expr": "(1/4)*50+(3/4)*10",
+    "exact": "20"
+  },
+  {
+    "id": "or31_decision_expected_utility_sqrt",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 18-19, Decision trees and the value of information",
+    "reason": "Utility sqrt of wealth: outcomes 100 and 36 equally likely give expected utility (10+6)/2=8.",
+    "expr": "(10+6)/2",
+    "exact": "8"
+  },
+  {
+    "id": "or31_decision_risk_premium",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 18-19, Decision trees and the value of information",
+    "reason": "Lottery expected value (100+36)/2=68 and certainty equivalent 64 give risk premium 4.",
+    "expr": "(100+36)/2-64",
+    "exact": "4"
+  },
+  {
+    "id": "or31_decision_hurwicz_value",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 18-19, Decision trees and the value of information",
+    "reason": "Hurwicz alpha 3/4 optimism: best 80, worst 20 gives (3/4)*80+(1/4)*20=65.",
+    "expr": "(3/4)*80+(1/4)*20",
+    "exact": "65"
+  },
+  {
+    "id": "or31_decision_laplace_value",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 18-19, Decision trees and the value of information",
+    "reason": "Laplace criterion averages payoffs 30,60,90 over three states: 60.",
+    "expr": "(30+60+90)/3",
+    "exact": "60"
+  },
+  {
+    "id": "or31_decision_maximax_payoff",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 18-19, Decision trees and the value of information",
+    "reason": "The larger of the two best payoffs, 90 and 70, is 90.",
+    "expr": "if best[1] > best[2] then best[1] else best[2]",
+    "exact": "90",
+    "setup": "best := [90,70]"
+  },
+  {
+    "id": "or31_decision_maximin_payoff",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 18-19, Decision trees and the value of information",
+    "reason": "The larger of the two worst payoffs, 10 and 25, is 25.",
+    "expr": "if worst[1] > worst[2] then worst[1] else worst[2]",
+    "exact": "25",
+    "setup": "worst := [10,25]"
+  },
+  {
+    "id": "or31_decision_opportunity_loss",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 18-19, Decision trees and the value of information",
+    "reason": "In a state best payoff 90, chosen action pays 55, opportunity loss 35.",
+    "expr": "90-55",
+    "exact": "35"
+  },
+  {
+    "id": "or31_decision_breakeven_probability",
+    "source": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+    "reference": "MIT 15.053 Lectures 18-19, Decision trees and the value of information",
+    "reason": "Action pays 80 with prob p and -20 otherwise; breakeven 80p-20(1-p)=0 gives p=1/5.",
+    "expr": "20/(80+20)",
+    "exact": "1/5"
+  },
+  {
+    "id": "or31_scheduling_total_completion_spt",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/calendar/",
+    "reference": "MIT 6.046J Lecture 2, Interval scheduling; weighted interval scheduling by dynamic programming",
+    "reason": "SPT order processing times 2,3,6: completion times 2,5,11 sum to 18.",
+    "expr": "2+5+11",
+    "exact": "18"
+  },
+  {
+    "id": "or31_scheduling_mean_flow_time",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/calendar/",
+    "reference": "MIT 6.046J Lecture 2, Interval scheduling; weighted interval scheduling by dynamic programming",
+    "reason": "Completion times 2,5,11 over 3 jobs give mean flow time 18/3=6.",
+    "expr": "(2+5+11)/3",
+    "exact": "6"
+  },
+  {
+    "id": "or31_scheduling_lpt_bound_ratio_m2",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/calendar/",
+    "reference": "MIT 6.046J Lecture 2, Interval scheduling; weighted interval scheduling by dynamic programming",
+    "reason": "LPT guarantee for m=2 machines is 4/3-1/(3*2)=7/6.",
+    "expr": "4/3-1/(3*2)",
+    "exact": "7/6"
+  },
+  {
+    "id": "or31_scheduling_weighted_completion_wspt",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/calendar/",
+    "reference": "MIT 6.046J Lecture 2, Interval scheduling; weighted interval scheduling by dynamic programming",
+    "reason": "WSPT order jobs (p,w)=(3,9),(4,6),(2,2): weighted completion 9*3+6*7+2*9=87.",
+    "expr": "9*3+6*7+2*9",
+    "exact": "87"
+  },
+  {
+    "id": "or31_scheduling_max_lateness_edd",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/calendar/",
+    "reference": "MIT 6.046J Lecture 2, Interval scheduling; weighted interval scheduling by dynamic programming",
+    "reason": "EDD completion times 4,9,15 with due dates 5,10,12: lateness -1,-1,3, maximum 3.",
+    "expr": "15-12",
+    "exact": "3"
+  },
+  {
+    "id": "or31_scheduling_tardiness_total",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/calendar/",
+    "reference": "MIT 6.046J Lecture 2, Interval scheduling; weighted interval scheduling by dynamic programming",
+    "reason": "Completion minus due dates give tardiness 0,2,5 totaling 7.",
+    "expr": "0+2+5",
+    "exact": "7"
+  }
+]

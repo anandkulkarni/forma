@@ -1,0 +1,586 @@
+[
+  {
+    "id": "gfin_heston_feller_margin",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (Heston stochastic-volatility SDE, Ito calculus)",
+    "reason": "Heston/CIR variance dv=kappa(theta-v)dt+xi sqrt(v)dW; Feller margin 2*kappa*theta-xi^2 with kappa=2, theta=1/25, xi=3/10 is 4/25-9/100=7/100>0, so zero is unattainable.",
+    "expr": "2*2*(1/25)-(3/10)^2",
+    "exact": "7/100"
+  },
+  {
+    "id": "gfin_heston_feller_ratio",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (Heston stochastic-volatility SDE, Ito calculus)",
+    "reason": "Dimensionless Feller ratio 2*kappa*theta/xi^2=(4/25)/(9/100)=16/9 for kappa=2, theta=1/25, xi=3/10.",
+    "expr": "(2*2*(1/25))/(3/10)^2",
+    "exact": "16/9"
+  },
+  {
+    "id": "gfin_heston_expected_variance_halflife",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (Heston stochastic-volatility SDE, Ito calculus)",
+    "reason": "E[v_T]=theta+(v0-theta)exp(-kappa T); kappa T=log 2 halves the gap: 1/25+(9/100-1/25)/2=13/200.",
+    "expr": "simplify(1/25+(9/100-1/25)*exp(-log(2)))",
+    "exact": "13/200"
+  },
+  {
+    "id": "gfin_heston_expected_integrated_variance",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (Heston stochastic-volatility SDE, Ito calculus)",
+    "reason": "E[int_0^T v dt]=theta T+(v0-theta)(1-exp(-kappa T))/kappa with theta=0.04,v0=0.09,kappa=2,T=1. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((4/100)+(5/100)*(1-exp(-2))/2, digits: 16)",
+    "approx": 0.061616617919085,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_heston_stationary_variance_of_variance",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (Heston stochastic-volatility SDE, Ito calculus)",
+    "reason": "Stationary Var(v)=theta xi^2/(2 kappa)=(1/25)(9/100)/4=9/10000.",
+    "expr": "(1/25)*(3/10)^2/(2*2)",
+    "exact": "9/10000"
+  },
+  {
+    "id": "gfin_heston_stationary_sd_of_variance",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (Heston stochastic-volatility SDE, Ito calculus)",
+    "reason": "Stationary sd of v is sqrt(9/10000)=3/100.",
+    "expr": "sqrt(9/10000)",
+    "exact": "3/100"
+  },
+  {
+    "id": "gfin_heston_leverage_covariance_rate",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (Heston stochastic-volatility SDE, Ito calculus)",
+    "reason": "Cov(d log S,dv)/dt=rho xi v with rho=-3/5,xi=3/10,v=1/25 gives -9/1250 (leverage effect).",
+    "expr": "(-3/5)*(3/10)*(1/25)",
+    "exact": "-9/1250"
+  },
+  {
+    "id": "gfin_heston_variance_return_beta",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (Heston stochastic-volatility SDE, Ito calculus)",
+    "reason": "Regression of dv on d log S: rho xi v/v=rho xi=(-3/5)(3/10)=-9/50.",
+    "expr": "(-3/5)*(3/10)",
+    "exact": "-9/50"
+  },
+  {
+    "id": "gfin_heston_relative_vol_of_vol",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (Heston stochastic-volatility SDE, Ito calculus)",
+    "reason": "For sigma=sqrt(v), Ito gives diffusion xi/2; relative vol-of-vol (xi/2)/sigma with xi=3/10,sigma=1/5 is 3/4.",
+    "expr": "((3/10)/2)/(1/5)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gfin_heston_log_price_drift",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (Heston stochastic-volatility SDE, Ito calculus)",
+    "reason": "Risk-neutral d log S drift r-v/2 with r=1/20,v=1/25 is 1/20-1/50=3/100.",
+    "expr": "1/20-(1/25)/2",
+    "exact": "3/100"
+  },
+  {
+    "id": "gfin_garch_unconditional_variance",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote9/",
+    "reference": "MIT 18.S096 Lecture 9 (volatility modeling: GARCH/stochastic volatility)",
+    "reason": "GARCH(1,1) unconditional variance omega/(1-alpha-beta)=(1/1000)/(1-1/10-4/5)=1/100.",
+    "expr": "(1/1000)/(1-1/10-4/5)",
+    "exact": "1/100"
+  },
+  {
+    "id": "gfin_garch_persistence",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote9/",
+    "reference": "MIT 18.S096 Lecture 9 (volatility modeling: GARCH/stochastic volatility)",
+    "reason": "GARCH persistence alpha+beta=1/10+4/5=9/10.",
+    "expr": "1/10+4/5",
+    "exact": "9/10"
+  },
+  {
+    "id": "gfin_garch_variance_halflife",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote9/",
+    "reference": "MIT 18.S096 Lecture 9 (volatility modeling: GARCH/stochastic volatility)",
+    "reason": "Variance-shock half-life log(1/2)/log(alpha+beta)=log(1/2)/log(9/10) periods. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(1/2)/log(9/10), digits: 16)",
+    "approx": 6.578813478960585,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_garch_one_step_forecast",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote9/",
+    "reference": "MIT 18.S096 Lecture 9 (volatility modeling: GARCH/stochastic volatility)",
+    "reason": "Forecast omega+alpha r^2+beta v=1/1000+(1/10)(1/10)^2+(4/5)(1/25)=17/500.",
+    "expr": "1/1000+(1/10)*(1/10)^2+(4/5)*(1/25)",
+    "exact": "17/500"
+  },
+  {
+    "id": "gfin_ewma_variance_update",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote9/",
+    "reference": "MIT 18.S096 Lecture 9 (volatility modeling: GARCH/stochastic volatility)",
+    "reason": "EWMA update lambda v+(1-lambda)r^2 with lambda=47/50,v=1/25,r=1/10: 47/1250+3/5000=191/5000.",
+    "expr": "(47/50)*(1/25)+(3/50)*(1/10)^2",
+    "exact": "191/5000"
+  },
+  {
+    "id": "gfin_realized_variance_three_returns",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote9/",
+    "reference": "MIT 18.S096 Lecture 9 (volatility modeling: GARCH/stochastic volatility)",
+    "reason": "Realized variance sums squared returns: (1/100)^2+(2/100)^2+(3/100)^2=14/10000=7/5000.",
+    "expr": "(1/100)^2+(2/100)^2+(3/100)^2",
+    "exact": "7/5000"
+  },
+  {
+    "id": "gfin_bipower_variation_pair",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote9/",
+    "reference": "MIT 18.S096 Lecture 9 (volatility modeling: GARCH/stochastic volatility)",
+    "reason": "Bipower variation (pi/2)|r1||r2| for returns 1/100 and 2/100 equals pi/10000, jump-robust integrated-variance estimator. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((pi/2)*(1/100)*(2/100), digits: 16)",
+    "approx": 0.000314159265359,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_variance_swap_fair_strike",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (Heston stochastic-volatility SDE, Ito calculus)",
+    "reason": "Variance-swap strike E[int v dt]/T, theta=0.04,v0=0.01,kappa=1,T=2: 0.04-0.03(1-exp(-2))/2. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(4/100-(3/100)*(1-exp(-2))/2, digits: 16)",
+    "approx": 0.027030029248549,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_vol_swap_convexity_adjustment",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (Heston stochastic-volatility SDE, Ito calculus)",
+    "reason": "Vol-swap approx sqrt(Kvar)-Var(int v)/(8 Kvar^(3/2)) with Kvar=1/25, Var=1/1000: 1/5-1/64=59/320.",
+    "expr": "sqrt(1/25)-(1/1000)/(8*(1/25)*sqrt(1/25))",
+    "exact": "59/320"
+  },
+  {
+    "id": "gfin_sabr_atm_vol_hagan",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote9/",
+    "reference": "MIT 18.S096 Lecture 9 (volatility modeling: GARCH/stochastic volatility)",
+    "reason": "SABR beta=1 Hagan ATM vol alpha[1+(2-3rho^2)nu^2 T/24], alpha=0.2,rho=-0.3,nu=0.5,T=1. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((1/5)*(1+(2-3*(3/10)^2)*(1/2)^2/24), digits: 16)",
+    "approx": 0.203604166666667,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_sabr_atm_skew_slope",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote9/",
+    "reference": "MIT 18.S096 Lecture 9 (volatility modeling: GARCH/stochastic volatility)",
+    "reason": "SABR beta=1 leading ATM skew d sigma/d log K=-alpha rho nu/2 with alpha=1/5,rho=-3/10,nu=1/2 gives 3/200.",
+    "expr": "-(1/5)*(-3/10)*(1/2)/2",
+    "exact": "3/200"
+  },
+  {
+    "id": "gfin_cir_variance_gamma_shape",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (Heston stochastic-volatility SDE, Ito calculus)",
+    "reason": "Stationary CIR variance is Gamma with shape 2 kappa theta/xi^2; kappa=3,theta=2/75,xi=1/5 gives (12/75)/(1/25)=4.",
+    "expr": "(2*3*(2/75))/(1/5)^2",
+    "exact": "4"
+  },
+  {
+    "id": "gfin_cir_variance_gamma_scale",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (Heston stochastic-volatility SDE, Ito calculus)",
+    "reason": "Stationary Gamma scale xi^2/(2 kappa)=(1/25)/6=1/150; shape 4 times scale recovers theta=2/75.",
+    "expr": "(1/5)^2/(2*3)",
+    "exact": "1/150"
+  },
+  {
+    "id": "gfin_vasicek_b_loading_two_halflives",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (single-factor term structure, Vasicek PDE)",
+    "reason": "Vasicek bond loading B(tau)=(1-exp(-kappa tau))/kappa; kappa=1/2,tau=2 log 2 gives (1-1/2)/(1/2)=1.",
+    "expr": "simplify((1-exp(-(1/2)*(2*log(2))))/(1/2))",
+    "exact": "1"
+  },
+  {
+    "id": "gfin_vasicek_b_loading_quarter",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (single-factor term structure, Vasicek PDE)",
+    "reason": "B(tau) with kappa=2,tau=(log 2)/2: (1-1/2)/2=1/4.",
+    "expr": "simplify((1-exp(-2*(log(2)/2)))/2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gfin_vasicek_log_a_coefficient",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (single-factor term structure, Vasicek PDE)",
+    "reason": "Vasicek log A(tau)=(theta-sigma^2/(2kappa^2))(B-tau)-sigma^2 B^2/(4kappa), kappa=1/2,theta=1/20,sigma=1/50,tau=2, B=2(1-exp(-1)). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((1/20-(1/50)^2/(2*(1/2)^2))*((1-exp(-1))/(1/2)-2)-(1/50)^2*((1-exp(-1))/(1/2))^2/(4*(1/2)), digits: 16)",
+    "approx": -0.036518998131985,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_vasicek_bond_price",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (single-factor term structure, Vasicek PDE)",
+    "reason": "Vasicek zero price exp(log A-B r) at r=3/100 with the preceding kappa=1/2,theta=1/20,sigma=1/50,tau=2 parameters. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp((1/20-(1/50)^2/(2*(1/2)^2))*((1-exp(-1))/(1/2)-2)-(1/50)^2*((1-exp(-1))/(1/2))^2/(4*(1/2))-((1-exp(-1))/(1/2))*(3/100)), digits: 16)",
+    "approx": 0.928257383574226,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_vasicek_yield_two_year",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (single-factor term structure, Vasicek PDE)",
+    "reason": "Yield -log P/tau for the same Vasicek bond, tau=2. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-((1/20-(1/50)^2/(2*(1/2)^2))*((1-exp(-1))/(1/2)-2)-(1/50)^2*((1-exp(-1))/(1/2))^2/(4*(1/2))-((1-exp(-1))/(1/2))*(3/100))/2, digits: 16)",
+    "approx": 0.037223115830849,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_vasicek_forward_rate_halflife",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (single-factor term structure, Vasicek PDE)",
+    "reason": "Vasicek forward f=r e^{-k tau}+theta(1-e^{-k tau})-sigma^2(1-e^{-k tau})^2/(2k^2); e^{-k tau}=1/2,r=3/100,theta=1/20,sigma=1/50,k=1/2 gives 199/5000.",
+    "expr": "(3/100)*(1/2)+(1/20)*(1/2)-((1/50)^2*(1/2)^2)/(2*(1/2)^2)",
+    "exact": "199/5000"
+  },
+  {
+    "id": "gfin_vasicek_long_yield",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (single-factor term structure, Vasicek PDE)",
+    "reason": "Long yield theta-sigma^2/(2kappa^2)=1/20-(1/2500)/(1/2)=1/20-1/1250=123/2500.",
+    "expr": "1/20-(1/50)^2/(2*(1/2)^2)",
+    "exact": "123/2500"
+  },
+  {
+    "id": "gfin_vasicek_stationary_variance",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (single-factor term structure, Vasicek PDE)",
+    "reason": "OU stationary Var(r)=sigma^2/(2kappa)=(1/100)/4=1/400 for sigma=1/10,kappa=2.",
+    "expr": "(1/10)^2/(2*2)",
+    "exact": "1/400"
+  },
+  {
+    "id": "gfin_vasicek_stationary_sd",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (single-factor term structure, Vasicek PDE)",
+    "reason": "OU stationary sd sqrt(1/400)=1/20.",
+    "expr": "sqrt(1/400)",
+    "exact": "1/20"
+  },
+  {
+    "id": "gfin_cir_rate_feller_margin",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (single-factor term structure, Vasicek PDE)",
+    "reason": "CIR short rate Feller margin 2 kappa theta-sigma^2 with kappa=1,theta=1/25,sigma=1/5 is 2/25-1/25=1/25.",
+    "expr": "2*1*(1/25)-(1/5)^2",
+    "exact": "1/25"
+  },
+  {
+    "id": "gfin_cir_rate_stationary_variance",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (single-factor term structure, Vasicek PDE)",
+    "reason": "CIR stationary Var(r)=theta sigma^2/(2kappa)=(1/25)(1/25)/2=1/1250.",
+    "expr": "(1/25)*(1/5)^2/(2*1)",
+    "exact": "1/1250"
+  },
+  {
+    "id": "gfin_cir_b_loading_one_year",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (single-factor term structure, Vasicek PDE)",
+    "reason": "CIR B(tau)=2(e^{gamma tau}-1)/((kappa+gamma)(e^{gamma tau}-1)+2gamma), gamma=sqrt(kappa^2+2sigma^2), kappa=3/5,sigma=2/5,tau=1. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*(exp(sqrt((3/5)^2+2*(2/5)^2))-1)/(((3/5)+sqrt((3/5)^2+2*(2/5)^2))*(exp(sqrt((3/5)^2+2*(2/5)^2))-1)+2*sqrt((3/5)^2+2*(2/5)^2)), digits: 16)",
+    "approx": 0.73744427277126,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_hull_white_b_loading",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (single-factor term structure, Vasicek PDE)",
+    "reason": "Hull-White B(tau)=(1-exp(-kappa tau))/kappa; kappa=1,tau=log 2 gives 1/2.",
+    "expr": "simplify((1-exp(-log(2)))/1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gfin_nelson_siegel_yield_at_lambda",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates)",
+    "reason": "Nelson-Siegel yield b0+b1(1-e^{-x})/x+b2[(1-e^{-x})/x-e^{-x}], x=tau/lambda=1,b0=3/100,b1=-1/100,b2=1/50. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(3/100-(1/100)*(1-exp(-1))+(1/50)*((1-exp(-1))-exp(-1)), digits: 16)",
+    "approx": 0.028963616764857,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_nelson_siegel_forward_at_lambda",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates)",
+    "reason": "Nelson-Siegel forward b0+b1 e^{-x}+b2 x e^{-x} at x=1,b0=3/100,b1=-1/100,b2=1/50. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(3/100-(1/100)*exp(-1)+(1/50)*exp(-1), digits: 16)",
+    "approx": 0.033678794411714,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_forward_rate_from_spots",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates)",
+    "reason": "Forward f=(y2 T2-y1 T1)/(T2-T1) with y1=1/50,T1=1,y2=3/100,T2=3: (9/100-2/100)/2=7/200.",
+    "expr": "((3/100)*3-(1/50)*1)/(3-1)",
+    "exact": "7/200"
+  },
+  {
+    "id": "gfin_discount_ratio_forward_period",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates)",
+    "reason": "P(T2)/P(T1)=exp(-f(T2-T1)) with f=7/200 over 2 years is exp(-7/100). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-(7/200)*2), digits: 16)",
+    "approx": 0.932393819905948,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_par_swap_rate",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates)",
+    "reason": "Par swap rate (1-P_n)/annuity=(1-4/5)/4=1/20.",
+    "expr": "(1-4/5)/4",
+    "exact": "1/20"
+  },
+  {
+    "id": "gfin_dv01_duration_approx",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates)",
+    "reason": "DV01 approx duration*price*1bp=5*(9/10)/10000=9/20000.",
+    "expr": "5*(9/10)/10000",
+    "exact": "9/20000"
+  },
+  {
+    "id": "gfin_convexity_price_change",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates)",
+    "reason": "Convexity term (1/2) C P (dy)^2 with C=30,P=1,dy=1/100 is 30/20000=3/2000.",
+    "expr": "(1/2)*30*1*(1/100)^2",
+    "exact": "3/2000"
+  },
+  {
+    "id": "gfin_hjm_drift_constant_vol",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates)",
+    "reason": "HJM no-arbitrage drift alpha(t,T)=sigma(t,T) int_t^T sigma(t,s)ds; constant sigma=1/100,T-t=5 gives (1/100)(5/100)=1/2000.",
+    "expr": "(1/100)*((1/100)*5)",
+    "exact": "1/2000"
+  },
+  {
+    "id": "gfin_hjm_integrated_vol_exponential",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates)",
+    "reason": "Integrated HJM vol int a exp(-kappa s)ds=a(1-exp(-kappa tau))/kappa; a=1/50,kappa=1/2,tau=2 log 2 gives 1/50.",
+    "expr": "simplify((1/50)*(1-exp(-(1/2)*(2*log(2))))/(1/2))",
+    "exact": "1/50"
+  },
+  {
+    "id": "gfin_bond_risk_premium_single_factor",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (single-factor term structure, Vasicek PDE)",
+    "reason": "Single-factor bond risk premium lambda*B*sigma with lambda=1/5,B=2,sigma=1/100 is 1/250.",
+    "expr": "(1/5)*2*(1/100)",
+    "exact": "1/250"
+  },
+  {
+    "id": "gfin_two_asset_min_variance_weight",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Min-variance w1=(sigma2^2-cov)/(sigma1^2+sigma2^2-2cov), sigma1=1/5,sigma2=3/10,cov=3/250: (39/500)/(53/500)=39/53.",
+    "expr": "((3/10)^2-3/250)/((1/5)^2+(3/10)^2-2*(3/250))",
+    "exact": "39/53"
+  },
+  {
+    "id": "gfin_two_asset_min_variance_value",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Min variance (sigma1^2 sigma2^2-cov^2)/(sigma1^2+sigma2^2-2cov)=216/6625 for sigma1=1/5,sigma2=3/10,cov=3/250.",
+    "expr": "((1/5)^2*(3/10)^2-(3/250)^2)/((1/5)^2+(3/10)^2-2*(3/250))",
+    "exact": "216/6625"
+  },
+  {
+    "id": "gfin_tangency_weight_uncorrelated",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Tangency weights proportional Sigma^{-1}(mu-rf); uncorrelated excess/vol^2 are (3/50)/(1/25)=3/2 and (9/100)/(9/100)=1, so w1=(3/2)/(5/2)=3/5.",
+    "expr": "((3/50)/(1/25))/((3/50)/(1/25)+(9/100)/(9/100))",
+    "exact": "3/5"
+  },
+  {
+    "id": "gfin_tangency_sharpe_uncorrelated",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Max Sharpe sqrt(sum (excess_i/sigma_i)^2) with ratios 3/10 and 3/10 is sqrt(18/100). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt((3/10)^2+(3/10)^2), digits: 16)",
+    "approx": 0.424264068711929,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_capm_beta",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote15/",
+    "reference": "MIT 18.S096 Lecture 15 (factor modeling)",
+    "reason": "Beta=cov(r_i,r_m)/var(r_m)=(3/250)/(1/25)=3/10.",
+    "expr": "(3/250)/(1/25)",
+    "exact": "3/10"
+  },
+  {
+    "id": "gfin_capm_expected_excess",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote15/",
+    "reference": "MIT 18.S096 Lecture 15 (factor modeling)",
+    "reason": "CAPM excess beta times market excess (3/10)(1/20)=3/200.",
+    "expr": "(3/10)*(1/20)",
+    "exact": "3/200"
+  },
+  {
+    "id": "gfin_jensen_alpha",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote15/",
+    "reference": "MIT 18.S096 Lecture 15 (factor modeling)",
+    "reason": "Alpha=excess-beta*market excess=1/25-3/200=1/40.",
+    "expr": "1/25-(3/10)*(1/20)",
+    "exact": "1/40"
+  },
+  {
+    "id": "gfin_factor_model_variance",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote15/",
+    "reference": "MIT 18.S096 Lecture 15 (factor modeling)",
+    "reason": "Single-factor variance beta^2 var(F)+var(eps)=(36/25)(1/25)+1/100=169/2500.",
+    "expr": "(6/5)^2*(1/25)+1/100",
+    "exact": "169/2500"
+  },
+  {
+    "id": "gfin_factor_model_volatility",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote15/",
+    "reference": "MIT 18.S096 Lecture 15 (factor modeling)",
+    "reason": "Factor-model vol sqrt(169/2500)=13/50.",
+    "expr": "sqrt(169/2500)",
+    "exact": "13/50"
+  },
+  {
+    "id": "gfin_equal_weight_diversification_variance",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Equal-weight uncorrelated portfolio variance sigma^2/n=(1/25)/25=1/625 for n=25,sigma=1/5.",
+    "expr": "(1/5)^2/25",
+    "exact": "1/625"
+  },
+  {
+    "id": "gfin_systematic_variance_floor",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Equicorrelated variance floor rho sigma^2=(1/4)(1/25)=1/100 as n grows.",
+    "expr": "(1/4)*(1/5)^2",
+    "exact": "1/100"
+  },
+  {
+    "id": "gfin_black_litterman_posterior_mean_scalar",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Scalar BL posterior precision-weights prior 1/20 (var 1/100) and view 1/10 (var 1/100): mean 3/40.",
+    "expr": "((1/20)/(1/100)+(1/10)/(1/100))/(1/(1/100)+1/(1/100))",
+    "exact": "3/40"
+  },
+  {
+    "id": "gfin_black_litterman_posterior_variance_scalar",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Scalar BL posterior variance 1/(100+100)=1/200 from prior and view precisions 100 each.",
+    "expr": "1/(100+100)",
+    "exact": "1/200"
+  },
+  {
+    "id": "gfin_kelly_fraction",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Kelly fraction excess/sigma^2=(3/100)/(1/25)=3/4.",
+    "expr": "(3/100)/(1/25)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gfin_kelly_growth_rate",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Max log growth r+excess^2/(2 sigma^2)=1/50+(9/10000)/(2/25)=1/32.",
+    "expr": "1/50+(3/100)^2/(2*(1/25))",
+    "exact": "1/32"
+  },
+  {
+    "id": "gfin_merton_risky_fraction",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Merton fraction excess/(gamma sigma^2)=(3/50)/(2/25)=3/4 for gamma=2,sigma^2=1/25.",
+    "expr": "(3/50)/(2*(1/25))",
+    "exact": "3/4"
+  },
+  {
+    "id": "gfin_mean_variance_certainty_equivalent",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Certainty equivalent mu-(gamma/2)var=2/25-(3/2)(1/100)=13/200.",
+    "expr": "2/25-(3/2)*(1/100)",
+    "exact": "13/200"
+  },
+  {
+    "id": "gfin_sharpe_ratio",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Sharpe excess/sigma=(3/50)/(1/5)=3/10.",
+    "expr": "(3/50)/(1/5)",
+    "exact": "3/10"
+  },
+  {
+    "id": "gfin_information_ratio",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote15/",
+    "reference": "MIT 18.S096 Lecture 15 (factor modeling)",
+    "reason": "Information ratio alpha/tracking error=(1/100)/(1/50)=1/2.",
+    "expr": "(1/100)/(1/50)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gfin_risk_parity_inverse_vol_weight",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Two-asset risk-parity (inverse-vol) w1=(1/sigma1)/(1/sigma1+1/sigma2)=5/(5+10/3)=3/5.",
+    "expr": "(1/(1/5))/((1/(1/5))+(1/(3/10)))",
+    "exact": "3/5"
+  },
+  {
+    "id": "gfin_marginal_risk_contribution",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "MRC1=w1(Sigma w)1/sigma_p, uncorrelated w=(3/5,2/5),sigma=(1/5,3/10): numerator 9/625, sigma_p=sqrt(72/2500). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((9/625)/sqrt(72/2500), digits: 16)",
+    "approx": 0.084852813742386,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_component_risk_share",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Component risk share w1(Sigma w)1/var_p=(9/625)/(72/2500)=1/2, equal risk contribution.",
+    "expr": "(9/625)/(72/2500)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gfin_efficient_frontier_variance_target",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Frontier var=var_gmv+(mu-mu_gmv)^2/C with var_gmv=1/625,gap=1/20,C=25/4: 1/625+1/2500=1/500.",
+    "expr": "1/625+(1/20)^2/(25/4)",
+    "exact": "1/500"
+  },
+  {
+    "id": "gfin_sortino_downside_deviation",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Downside deviation sqrt(mean of squared negative returns) for -1/50,1/25,-3/100 is sqrt(13/30000). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(((1/50)^2+(3/100)^2)/3), digits: 16)",
+    "approx": 0.020816659994661,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin_normal_expected_shortfall_99",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+    "reference": "MIT 18.S096 Lecture 14 (portfolio theory, Markowitz mean-variance)",
+    "reason": "Normal ES99 approx sigma phi(z)/(1-alpha)-mu with sigma=1/50,z=233/100,alpha=99/100,mu=1/200, phi the standard normal density. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((1/50)*exp(-(233/100)^2/2)/sqrt(2*pi)/(1/100)-1/200, digits: 16)",
+    "approx": 0.047852970994523,
+    "atol": 1e-14
+  }
+]

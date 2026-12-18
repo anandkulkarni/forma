@@ -1,0 +1,526 @@
+[
+  {
+    "id": "astro35_ra_hours_to_degrees",
+    "source": "https://openstax.org/books/astronomy/pages/2-summary",
+    "reference": "OpenStax Astronomy 2.1, celestial coordinates",
+    "reason": "Earth turns 15 degrees per hour of right ascension, so 5 hours is 75 degrees.",
+    "expr": "5*15",
+    "exact": "75"
+  },
+  {
+    "id": "astro35_hour_angle_three_hours",
+    "source": "https://openstax.org/books/astronomy/pages/2-summary",
+    "reference": "OpenStax Astronomy 2.1, hour angle",
+    "reason": "A 3-hour difference between local sidereal time and right ascension is 3 times 15 degrees.",
+    "expr": "3*15",
+    "exact": "45"
+  },
+  {
+    "id": "astro35_culmination_altitude",
+    "source": "https://openstax.org/books/astronomy/pages/2-summary",
+    "reference": "OpenStax Astronomy 2.1, culmination altitude",
+    "reason": "At latitude 40 degrees a star of declination +20 degrees culminates 20 degrees from the zenith, at altitude 70 degrees.",
+    "expr": "90-abs(40-20)",
+    "exact": "70"
+  },
+  {
+    "id": "astro35_circumpolar_declination_threshold",
+    "source": "https://openstax.org/books/astronomy/pages/2-summary",
+    "reference": "OpenStax Astronomy 2.1, circumpolar stars",
+    "reason": "At latitude 40 degrees north, stars with declination above 90-40=50 degrees never set.",
+    "expr": "90-40",
+    "exact": "50"
+  },
+  {
+    "id": "astro35_earth_rotation_degrees_per_hour",
+    "source": "https://openstax.org/books/astronomy/pages/4-summary",
+    "reference": "OpenStax Astronomy 4.1, Earth rotation",
+    "reason": "Earth rotates through 360 degrees in 24 hours, or 15 degrees per hour.",
+    "expr": "360/24",
+    "exact": "15"
+  },
+  {
+    "id": "astro35_precession_degrees_per_century",
+    "source": "https://openstax.org/books/astronomy/pages/2-summary",
+    "reference": "OpenStax Astronomy 2.1, precession",
+    "reason": "Using the stated approximate rate of one degree per 72 years, a century gives 100/72 degrees.",
+    "expr": "100/72",
+    "exact": "25/18"
+  },
+  {
+    "id": "astro35_zodiac_sign_width",
+    "source": "https://openstax.org/books/astronomy/pages/2-summary",
+    "reference": "OpenStax Astronomy 2.1, zodiac",
+    "reason": "Twelve equal zodiac signs divide the 360-degree ecliptic into 30-degree signs.",
+    "expr": "360/12",
+    "exact": "30"
+  },
+  {
+    "id": "astro35_solar_declination_annual_range",
+    "source": "https://openstax.org/books/astronomy/pages/4-summary",
+    "reference": "OpenStax Astronomy 4.2, seasons and axial tilt",
+    "reason": "Solar declination ranges from -23.5 to +23.5 degrees, a total range of 47 degrees.",
+    "expr": "2*(47/2)",
+    "exact": "47"
+  },
+  {
+    "id": "astro35_noon_altitude_equator_solstice",
+    "source": "https://openstax.org/books/astronomy/pages/4-summary",
+    "reference": "OpenStax Astronomy 4.2, Sun path at solstice",
+    "reason": "At the equator at solstice the noon Sun is 23.5 degrees from the zenith, so its altitude is 66.5 degrees.",
+    "expr": "90-47/2",
+    "exact": "133/2"
+  },
+  {
+    "id": "astro35_moon_illuminated_elongation_60",
+    "source": "https://openstax.org/books/astronomy/pages/4-summary",
+    "reference": "OpenStax Astronomy 4.5, lunar phases",
+    "reason": "The illuminated fraction is (1-cos elongation)/2; at 60 degrees this is (1-1/2)/2.",
+    "expr": "simplify((1-cos(pi/3))/2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "astro35_moon_illuminated_elongation_120",
+    "source": "https://openstax.org/books/astronomy/pages/4-summary",
+    "reference": "OpenStax Astronomy 4.5, lunar phases",
+    "reason": "The illuminated fraction is (1-cos elongation)/2; at 120 degrees this is (1+1/2)/2.",
+    "expr": "simplify((1-cos(2*pi/3))/2)",
+    "exact": "3/4"
+  },
+  {
+    "id": "astro35_lunar_angular_size_closer",
+    "source": "https://openstax.org/books/astronomy/pages/4-summary",
+    "reference": "OpenStax Astronomy 4.5, Moon apparent size",
+    "reason": "Angular size is inversely proportional to distance; at four-fifths the mean distance it is larger by 5/4.",
+    "expr": "1/(4/5)",
+    "exact": "5/4"
+  },
+  {
+    "id": "astro35_eclipse_shadow_area_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/4-summary",
+    "reference": "OpenStax Astronomy 4.7, eclipses",
+    "reason": "If the Moon's apparent radius is 11/10 the Sun's, the covered area ratio is the square, 121/100.",
+    "expr": "(11/10)^2",
+    "exact": "121/100"
+  },
+  {
+    "id": "astro35_solar_to_lunar_tidal_force",
+    "source": "https://openstax.org/books/astronomy/pages/4-summary",
+    "reference": "OpenStax Astronomy 4.6, ocean tides",
+    "reason": "With the stated scaled mass ratio 27,000,000 and distance ratio 1/400, the tidal ratio is mass ratio times distance ratio cubed.",
+    "expr": "27000000*(1/400)^3",
+    "exact": "27/64"
+  },
+  {
+    "id": "astro35_synodic_month_scaled",
+    "source": "https://openstax.org/books/astronomy/pages/4-summary",
+    "reference": "OpenStax Astronomy 4.5, sidereal and synodic months",
+    "reason": "With a scaled 27-day sidereal month and 360-day year, 1/Psyn=1/27-1/360=37/1080, so Psyn=1080/37 days.",
+    "expr": "1/(1/27-1/360)",
+    "exact": "1080/37"
+  },
+  {
+    "id": "astro35_planet_density_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/7-summary",
+    "reference": "OpenStax Astronomy 7.2, planet composition and density",
+    "reason": "Density scales as mass over radius cubed; 8 times the mass and twice the radius give the same density.",
+    "expr": "8/2^3",
+    "exact": "1"
+  },
+  {
+    "id": "astro35_planet_surface_gravity_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/7-summary",
+    "reference": "OpenStax Astronomy 7.2, planetary gravity",
+    "reason": "Surface gravity scales as mass over radius squared; 12/2^2=3.",
+    "expr": "12/2^2",
+    "exact": "3"
+  },
+  {
+    "id": "astro35_planet_escape_velocity_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/7-summary",
+    "reference": "OpenStax Astronomy 7.2, escape velocity",
+    "reason": "Escape velocity scales as sqrt(mass/radius); sqrt(18/2)=3.",
+    "expr": "sqrt(18/2)",
+    "exact": "3"
+  },
+  {
+    "id": "astro35_equilibrium_temperature_albedo",
+    "source": "https://openstax.org/books/astronomy/pages/8-summary",
+    "reference": "OpenStax Astronomy 8.3, planetary energy balance",
+    "reason": "Equilibrium temperature scales as (1-albedo)^(1/4); albedo 15/16 leaves 1/16, whose fourth root is 1/2.",
+    "expr": "(1-15/16)^(1/4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "astro35_atmospheric_scale_height_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/8-summary",
+    "reference": "OpenStax Astronomy 8.3, atmospheres",
+    "reason": "Scale height is proportional to temperature over gravity for fixed composition; doubling T and halving g multiplies it by 4.",
+    "expr": "2/(1/2)",
+    "exact": "4"
+  },
+  {
+    "id": "astro35_halflives_from_remaining_sixteenth",
+    "source": "https://openstax.org/books/astronomy/pages/7-summary",
+    "reference": "OpenStax Astronomy 7.3, radioactive dating",
+    "reason": "A remaining fraction of 1/16 is (1/2)^4, so four half-lives have elapsed.",
+    "expr": "simplify(-log(1/16)/log(2))",
+    "exact": "4"
+  },
+  {
+    "id": "astro35_moon_period_axis_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/12-summary",
+    "reference": "OpenStax Astronomy 12.1, moon systems and Kepler's third law",
+    "reason": "Period scales as semimajor axis to the 3/2 power; (25/4)^(3/2)=125/8.",
+    "expr": "(25/4)^(3/2)",
+    "exact": "125/8"
+  },
+  {
+    "id": "astro35_roche_limit_scaled",
+    "source": "https://openstax.org/books/astronomy/pages/12-summary",
+    "reference": "OpenStax Astronomy 12.5, planetary rings",
+    "reason": "Using the stated fluid Roche factor 2.44 planetary radii, a planet of radius 5 units has Roche limit 12.2 units.",
+    "expr": "(244/100)*5",
+    "exact": "61/5"
+  },
+  {
+    "id": "astro35_asteroid_resonance_axis_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/13-summary",
+    "reference": "OpenStax Astronomy 13.1, asteroids and resonances",
+    "reason": "For a 3:1 period resonance, Kepler's third law gives an axis ratio of (1/3)^(2/3). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((1/3)^(2/3), digits: 16)",
+    "approx": 0.480749856769136,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro35_comet_eccentricity_apsides",
+    "source": "https://openstax.org/books/astronomy/pages/13-summary",
+    "reference": "OpenStax Astronomy 13.3, comets",
+    "reason": "Eccentricity is (Q-q)/(Q+q); with q=1/2 AU and Q=79/2 AU this is 39/40.",
+    "expr": "(79/2-1/2)/(79/2+1/2)",
+    "exact": "39/40"
+  },
+  {
+    "id": "astro35_hohmann_transfer_time_years",
+    "source": "https://openstax.org/books/astronomy/pages/10-summary",
+    "reference": "OpenStax Astronomy 10.3, Mars and interplanetary transfer",
+    "reason": "The transfer takes half the period of the 5/4 AU ellipse, sqrt((5/4)^3)/2 years. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sqrt((5/4)^3)/2, digits: 16)",
+    "approx": 0.698771242968684,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro35_mars_opposition_distance_scaled",
+    "source": "https://openstax.org/books/astronomy/pages/10-summary",
+    "reference": "OpenStax Astronomy 10.3, Mars opposition",
+    "reason": "With Mars at a scaled 3/2 AU, opposition distance from Earth at 1 AU is 1/2 AU.",
+    "expr": "3/2-1",
+    "exact": "1/2"
+  },
+  {
+    "id": "astro35_venus_illuminated_fraction",
+    "source": "https://openstax.org/books/astronomy/pages/10-summary",
+    "reference": "OpenStax Astronomy 10.1, Venus phases",
+    "reason": "The illuminated fraction is (1+cos phase angle)/2; at 60 degrees this is 3/4.",
+    "expr": "simplify((1+cos(pi/3))/2)",
+    "exact": "3/4"
+  },
+  {
+    "id": "astro35_solar_flux_at_scaled_venus",
+    "source": "https://openstax.org/books/astronomy/pages/15-summary",
+    "reference": "OpenStax Astronomy 15.1, solar luminosity and flux",
+    "reason": "Flux follows an inverse-square law; at 7/10 AU the flux relative to Earth is 100/49.",
+    "expr": "1/(7/10)^2",
+    "exact": "100/49"
+  },
+  {
+    "id": "astro35_fusion_mass_energy_fraction",
+    "source": "https://openstax.org/books/astronomy/pages/16-summary",
+    "reference": "OpenStax Astronomy 16.2, mass-energy in fusion",
+    "reason": "About 0.7 percent of the fusing hydrogen mass becomes energy, a fraction of 7/1000.",
+    "expr": "7/1000",
+    "exact": "7/1000"
+  },
+  {
+    "id": "astro35_jeans_mass_scaling",
+    "source": "https://openstax.org/books/astronomy/pages/20-summary",
+    "reference": "OpenStax Astronomy 20.3, star formation and Jeans mass",
+    "reason": "Jeans mass scales as T^(3/2) rho^(-1/2); quadrupling both T and density gives 8/2=4.",
+    "expr": "4^(3/2)/sqrt(4)",
+    "exact": "4"
+  },
+  {
+    "id": "astro35_freefall_time_density_scaling",
+    "source": "https://openstax.org/books/astronomy/pages/20-summary",
+    "reference": "OpenStax Astronomy 20.3, gravitational collapse",
+    "reason": "Free-fall time scales as density^(-1/2); nine times the density gives one-third the time.",
+    "expr": "1/sqrt(9)",
+    "exact": "1/3"
+  },
+  {
+    "id": "astro35_extinction_five_magnitudes_flux",
+    "source": "https://openstax.org/books/astronomy/pages/20-summary",
+    "reference": "OpenStax Astronomy 20.2, interstellar extinction",
+    "reason": "Five magnitudes of extinction reduce flux by a factor of 100, leaving 1/100.",
+    "expr": "100^(-5/5)",
+    "exact": "1/100"
+  },
+  {
+    "id": "astro35_stromgren_radius_scaling",
+    "source": "https://openstax.org/books/astronomy/pages/20-summary",
+    "reference": "OpenStax Astronomy 20.4, H II regions",
+    "reason": "At fixed density the Stromgren radius scales as ionizing photon rate to the 1/3 power; 27 times the rate triples the radius.",
+    "expr": "27^(1/3)",
+    "exact": "3"
+  },
+  {
+    "id": "astro35_transit_depth_radius_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/21-summary",
+    "reference": "OpenStax Astronomy 21.5, exoplanet transits",
+    "reason": "Transit depth is the area ratio (Rp/Rstar)^2; for radius ratio 3/20 the depth is 9/400.",
+    "expr": "(3/20)^2",
+    "exact": "9/400"
+  },
+  {
+    "id": "astro35_rv_semiamplitude_scaling",
+    "source": "https://openstax.org/books/astronomy/pages/21-summary",
+    "reference": "OpenStax Astronomy 21.5, radial-velocity exoplanets",
+    "reason": "At fixed stellar mass, RV semiamplitude scales as planet mass over period^(1/3); 8 times the mass and 8 times the period give 4 times K.",
+    "expr": "8/8^(1/3)",
+    "exact": "4"
+  },
+  {
+    "id": "astro35_direct_imaging_separation_au",
+    "source": "https://openstax.org/books/astronomy/pages/21-summary",
+    "reference": "OpenStax Astronomy 21.5, direct imaging of exoplanets",
+    "reason": "One arcsecond at one parsec spans one AU, so 2 arcseconds at 25 pc is 50 AU.",
+    "expr": "2*25",
+    "exact": "50"
+  },
+  {
+    "id": "astro35_dust_temperature_distance_scaling",
+    "source": "https://openstax.org/books/astronomy/pages/20-summary",
+    "reference": "OpenStax Astronomy 20.2, interstellar dust",
+    "reason": "Dust equilibrium temperature scales as distance^(-1/2); at 16 times the distance it is one-quarter as warm.",
+    "expr": "1/sqrt(16)",
+    "exact": "1/4"
+  },
+  {
+    "id": "astro35_ms_lifetime_ratio_b0_g0",
+    "source": "https://openstax.org/books/astronomy/pages/22-summary",
+    "reference": "OpenStax Astronomy 22.1, main-sequence lifetimes",
+    "reason": "Using the table values 10 million years for B0 and 9 billion years for G0, the ratio is 10/9000.",
+    "expr": "10/9000",
+    "exact": "1/900"
+  },
+  {
+    "id": "astro35_red_giant_luminosity_scaling",
+    "source": "https://openstax.org/books/astronomy/pages/22-summary",
+    "reference": "OpenStax Astronomy 22.1, red giants",
+    "reason": "Luminosity scales as radius squared times temperature to the fourth; 50^2 times (3/5)^4 is 324.",
+    "expr": "50^2*(3/5)^4",
+    "exact": "324"
+  },
+  {
+    "id": "astro35_planetary_nebula_expansion_age_scaled",
+    "source": "https://openstax.org/books/astronomy/pages/22-summary",
+    "reference": "OpenStax Astronomy 22.4, planetary nebulae",
+    "reason": "With stated scaled radius 3 and expansion speed 3/10 per unit time, the expansion age is 10 time units.",
+    "expr": "3/(3/10)",
+    "exact": "10"
+  },
+  {
+    "id": "astro35_white_dwarf_chandrasekhar_fraction",
+    "source": "https://openstax.org/books/astronomy/pages/23-summary",
+    "reference": "OpenStax Astronomy 23.1, white dwarfs",
+    "reason": "A 0.7 solar-mass white dwarf is half the stated 1.4 solar-mass Chandrasekhar limit.",
+    "expr": "(7/10)/(7/5)",
+    "exact": "1/2"
+  },
+  {
+    "id": "astro35_supernova_flux_magnitude_difference",
+    "source": "https://openstax.org/books/astronomy/pages/23-summary",
+    "reference": "OpenStax Astronomy 23.2, supernovae",
+    "reason": "A 15-magnitude difference corresponds to a flux ratio of 100^(15/5)=1,000,000.",
+    "expr": "100^(15/5)",
+    "exact": "1000000"
+  },
+  {
+    "id": "astro35_pulsar_characteristic_age_scaled",
+    "source": "https://openstax.org/books/astronomy/pages/23-summary",
+    "reference": "OpenStax Astronomy 23.4, pulsars",
+    "reason": "Characteristic age is P/(2 Pdot); with stated scaled P=1 and Pdot=1/20000 per year, the age is 10000 years.",
+    "expr": "1/(2*(1/20000))",
+    "exact": "10000"
+  },
+  {
+    "id": "astro35_neutron_star_density_scaling",
+    "source": "https://openstax.org/books/astronomy/pages/23-summary",
+    "reference": "OpenStax Astronomy 23.4, neutron stars",
+    "reason": "At fixed mass, density scales as radius^(-3); shrinking the radius by 1000 raises density by 1000^3.",
+    "expr": "1000^3",
+    "exact": "1000000000"
+  },
+  {
+    "id": "astro35_schwarzschild_radius_25_solar",
+    "source": "https://openstax.org/books/astronomy/pages/24-summary",
+    "reference": "OpenStax Astronomy 24.5, black holes",
+    "reason": "Using the stated approximate 3 km per solar mass, a 25 solar-mass black hole has Schwarzschild radius 75 km.",
+    "expr": "3*25",
+    "exact": "75"
+  },
+  {
+    "id": "astro35_photon_sphere_radius",
+    "source": "https://openstax.org/books/astronomy/pages/24-summary",
+    "reference": "OpenStax Astronomy 24.5, black-hole photon sphere",
+    "reason": "The photon sphere lies at 3/2 Schwarzschild radii; for Rs=30 km this is 45 km.",
+    "expr": "(3/2)*30",
+    "exact": "45"
+  },
+  {
+    "id": "astro35_isco_radius",
+    "source": "https://openstax.org/books/astronomy/pages/24-summary",
+    "reference": "OpenStax Astronomy 24.5, accretion disks and ISCO",
+    "reason": "For a nonrotating black hole the innermost stable circular orbit is at 3 Rs; for Rs=30 km this is 90 km.",
+    "expr": "3*30",
+    "exact": "90"
+  },
+  {
+    "id": "astro35_gravitational_time_dilation_factor",
+    "source": "https://openstax.org/books/astronomy/pages/24-summary",
+    "reference": "OpenStax Astronomy 24.3, tests of general relativity",
+    "reason": "A clock where Rs/r=1/4 ticks at sqrt(1-1/4)=sqrt(3)/2 of the rate far away. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sqrt(1-1/4), digits: 16)",
+    "approx": 0.866025403784439,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro35_accretion_efficiency_isco",
+    "source": "https://openstax.org/books/astronomy/pages/24-summary",
+    "reference": "OpenStax Astronomy 24.5, accretion efficiency",
+    "reason": "The ISCO binding-energy efficiency for a nonrotating black hole is 1-sqrt(8/9), about 5.7 percent. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1-sqrt(8/9), digits: 16)",
+    "approx": 0.057190958417937,
+    "atol": 1e-14
+  },
+  {
+    "id": "astro35_eddington_luminosity_ratio_20_solar",
+    "source": "https://openstax.org/books/astronomy/pages/24-summary",
+    "reference": "OpenStax Astronomy 24.6, Eddington limit",
+    "reason": "Eddington luminosity is proportional to mass, so 20 solar masses give 20 times the one-solar-mass value.",
+    "expr": "20/1",
+    "exact": "20"
+  },
+  {
+    "id": "astro35_core_collapse_density_scaling",
+    "source": "https://openstax.org/books/astronomy/pages/23-summary",
+    "reference": "OpenStax Astronomy 23.2, core collapse",
+    "reason": "At fixed mass, shrinking a core's radius by a factor of 100 raises its density by 100^3.",
+    "expr": "100^3",
+    "exact": "1000000"
+  },
+  {
+    "id": "astro35_type_ia_distance_parsecs",
+    "source": "https://openstax.org/books/astronomy/pages/23-summary",
+    "reference": "OpenStax Astronomy 23.3, Type Ia supernovae as standard candles",
+    "reason": "Distance modulus 11-(-19)=30 gives distance 10 times 10^(30/5) parsecs.",
+    "expr": "10*10^((11-(-19))/5)",
+    "exact": "10000000"
+  },
+  {
+    "id": "astro35_globular_cluster_distance_parsecs",
+    "source": "https://openstax.org/books/astronomy/pages/25-summary",
+    "reference": "OpenStax Astronomy 25.1, globular clusters and distances",
+    "reason": "Distance modulus 17-(-3)=20 gives distance 10 times 10^(20/5) parsecs.",
+    "expr": "10*10^((17-(-3))/5)",
+    "exact": "100000"
+  },
+  {
+    "id": "astro35_faber_jackson_luminosity_ratio",
+    "source": "https://openstax.org/books/astronomy/pages/26-summary",
+    "reference": "OpenStax Astronomy 26.3, Faber-Jackson relation",
+    "reason": "With luminosity proportional to velocity dispersion to the fourth power, a 3/2 dispersion ratio gives 81/16.",
+    "expr": "(3/2)^4",
+    "exact": "81/16"
+  },
+  {
+    "id": "astro35_agn_variability_size_light_days",
+    "source": "https://openstax.org/books/astronomy/pages/27-summary",
+    "reference": "OpenStax Astronomy 27.2, active galaxies and variability",
+    "reason": "A 30-day variability timescale limits the emitting region to about 30 light-days across.",
+    "expr": "30*1",
+    "exact": "30"
+  },
+  {
+    "id": "astro35_quasar_observed_wavelength_z3",
+    "source": "https://openstax.org/books/astronomy/pages/27-summary",
+    "reference": "OpenStax Astronomy 27.1, quasars and redshift",
+    "reason": "Observed wavelength is (1+z) times rest wavelength; at z=3 a 125 nm line appears at 500 nm.",
+    "expr": "(1+3)*125",
+    "exact": "500"
+  },
+  {
+    "id": "astro35_hubble_distance_h75",
+    "source": "https://openstax.org/books/astronomy/pages/26-summary",
+    "reference": "OpenStax Astronomy 26.5, Hubble's law",
+    "reason": "With H0=75 km/s/Mpc, a recession velocity of 6000 km/s implies a distance of 80 Mpc.",
+    "expr": "6000/75",
+    "exact": "80"
+  },
+  {
+    "id": "astro35_scale_factor_z7",
+    "source": "https://openstax.org/books/astronomy/pages/29-summary",
+    "reference": "OpenStax Astronomy 29.2, expanding universe",
+    "reason": "The scale factor at emission is 1/(1+z); at z=7 it was 1/8 of today's.",
+    "expr": "1/(1+7)",
+    "exact": "1/8"
+  },
+  {
+    "id": "astro35_cmb_temperature_z7",
+    "source": "https://openstax.org/books/astronomy/pages/29-summary",
+    "reference": "OpenStax Astronomy 29.4, cosmic microwave background",
+    "reason": "CMB temperature scales as (1+z); with stated present temperature 2.73 K, at z=7 it was 21.84 K.",
+    "expr": "(273/100)*(1+7)",
+    "exact": "546/25"
+  },
+  {
+    "id": "astro35_cosmic_density_parameters_sum",
+    "source": "https://openstax.org/books/astronomy/pages/29-summary",
+    "reference": "OpenStax Astronomy 29.5, contents of the universe",
+    "reason": "The stated rounded density parameters for dark energy, dark matter, and baryons sum to one.",
+    "expr": "68/100+27/100+5/100",
+    "exact": "1"
+  },
+  {
+    "id": "astro35_drake_equation_product",
+    "source": "https://openstax.org/books/astronomy/pages/30-summary",
+    "reference": "OpenStax Astronomy 30.4, Drake equation",
+    "reason": "Multiplying the stated Drake factors 10, 1/2, 1/5, 1, 1/10, 1/100, and 10000 gives 10.",
+    "expr": "10*(1/2)*(1/5)*1*(1/10)*(1/100)*10000",
+    "exact": "10"
+  },
+  {
+    "id": "astro35_interferometer_resolution_ratio",
+    "source": "https://openstax.org/books/astronomy-2e/pages/6-summary",
+    "reference": "OpenStax Astronomy 6.4, interferometry",
+    "reason": "Angular resolution scales as wavelength over baseline; a tenfold baseline at fixed wavelength improves resolution by a factor of ten, a ratio of 1/10.",
+    "expr": "1/10",
+    "exact": "1/10"
+  },
+  {
+    "id": "astro35_ccd_snr_photons",
+    "source": "https://openstax.org/books/astronomy-2e/pages/6-summary",
+    "reference": "OpenStax Astronomy 6.3, detectors and signal-to-noise",
+    "reason": "In the photon-noise limit SNR is sqrt(N); 10000 detected photons give SNR 100.",
+    "expr": "sqrt(10000)",
+    "exact": "100"
+  },
+  {
+    "id": "astro35_spectrograph_resolving_power",
+    "source": "https://openstax.org/books/astronomy-2e/pages/6-summary",
+    "reference": "OpenStax Astronomy 6.3, spectrographs",
+    "reason": "Resolving power is wavelength over resolution element; 500 nm over 0.05 nm is 10000.",
+    "expr": "500/(5/100)",
+    "exact": "10000"
+  }
+]

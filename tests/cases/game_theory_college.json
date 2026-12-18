@@ -1,0 +1,431 @@
+[
+  {
+    "id": "gt25_pd_nash_welfare_loss",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter6_f12.pdf",
+    "reference": "MIT 14.12 Chapter 6, Nash equilibrium",
+    "reason": "Mutual cooperation gives total 2R=6 and mutual defection 2P=2 with R=3,P=1, so the Nash welfare loss is 4.",
+    "expr": "2*3-2*1",
+    "exact": "4"
+  },
+  {
+    "id": "gt25_stag_hunt_mixed_probability",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter6_f12.pdf",
+    "reference": "MIT 14.12 Chapter 6, Nash equilibrium",
+    "reason": "Stag pays 4 against stag and 0 against hare, while hare pays 3 for sure. Indifference 4q=3 gives q=3/4.",
+    "expr": "3/4",
+    "exact": "3/4"
+  },
+  {
+    "id": "gt25_zero_sum_value",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter6_f12.pdf",
+    "reference": "MIT 14.12 Chapter 6, Nash equilibrium",
+    "reason": "At q=3/8 the first row earns 3*(3/8)-5/8=1/2, the value of the zero-sum game.",
+    "expr": "3*(3/8)-5/8",
+    "exact": "1/2"
+  },
+  {
+    "id": "gt25_cournot_four_firm_quantity",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter6_f12.pdf",
+    "reference": "MIT 14.12 Chapter 6, Nash equilibrium",
+    "reason": "With four firms, each produces (100-10)/(4+1)=18 in symmetric Cournot equilibrium.",
+    "expr": "(100-10)/(4+1)",
+    "exact": "18"
+  },
+  {
+    "id": "gt25_bertrand_differentiated_price",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter6_f12.pdf",
+    "reference": "MIT 14.12 Chapter 6, Nash equilibrium",
+    "reason": "Demand q=60-2p+p_other with zero cost gives FOC 60-4p+p_other=0; symmetry yields p=60/3=20.",
+    "expr": "60/3",
+    "exact": "20"
+  },
+  {
+    "id": "gt25_stackelberg_follower_quantity",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter6_f12.pdf",
+    "reference": "MIT 14.12 Chapter 6, Nash equilibrium",
+    "reason": "The follower best-responds to 45 with (90-45)/2=45/2.",
+    "expr": "(90-45)/2",
+    "exact": "45/2"
+  },
+  {
+    "id": "gt25_stackelberg_price",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter6_f12.pdf",
+    "reference": "MIT 14.12 Chapter 6, Nash equilibrium",
+    "reason": "Total output is 45+45/2=135/2, so price is 100-135/2=65/2.",
+    "expr": "100-(45+45/2)",
+    "exact": "65/2"
+  },
+  {
+    "id": "gt25_public_good_social_marginal",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter6_f12.pdf",
+    "reference": "MIT 14.12 Chapter 6, Nash equilibrium",
+    "reason": "Four agents each gain 3/5 per unit contributed at unit cost, so the social marginal net benefit is 4*(3/5)-1=7/5 even though the private margin is negative.",
+    "expr": "4*(3/5)-1",
+    "exact": "7/5"
+  },
+  {
+    "id": "gt25_fpa_two_bidder_bid",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1Mfow2bTHV22NzjCRKWoRQQRRJ-veAGa4_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 18, Auctions",
+    "reason": "Two uniform[0,1] bidders shade to half their value in a first-price auction; value 4/5 bids 2/5.",
+    "expr": "(1/2)*(4/5)",
+    "exact": "2/5"
+  },
+  {
+    "id": "gt25_fpa_four_bidder_bid",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1Mfow2bTHV22NzjCRKWoRQQRRJ-veAGa4_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 18, Auctions",
+    "reason": "With four uniform bidders the bid factor is (n-1)/n=3/4; value 4/5 bids 3/5.",
+    "expr": "(3/4)*(4/5)",
+    "exact": "3/5"
+  },
+  {
+    "id": "gt25_fpa_five_bidder_revenue",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1T6ld7YV-zrU92H6ppVPGmSCAOmOxVZkn_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 19, Revenue equivalence",
+    "reason": "Expected revenue with n=5 uniform[0,1] bidders is (n-1)/(n+1)=2/3 by revenue equivalence.",
+    "expr": "(5-1)/(5+1)",
+    "exact": "2/3"
+  },
+  {
+    "id": "gt25_spa_three_bidder_revenue",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1Mfow2bTHV22NzjCRKWoRQQRRJ-veAGa4_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 18, Auctions",
+    "reason": "Second-price revenue is the second-highest of three uniform[0,1] values, whose mean is 2/(3+1)=1/2.",
+    "expr": "2/(3+1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gt25_spa_two_bidder_revenue_integral",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1Mfow2bTHV22NzjCRKWoRQQRRJ-veAGa4_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 18, Auctions",
+    "reason": "The minimum of two uniform[0,1] values has density 2(1-x); integrating x*2(1-x) over [0,1] gives expected second-price revenue 1/3.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(x*2*(1-x), x, 0, 1)",
+    "exact": "1/3"
+  },
+  {
+    "id": "gt25_expected_max_four_uniform",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1Mfow2bTHV22NzjCRKWoRQQRRJ-veAGa4_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 18, Auctions",
+    "reason": "The maximum of four uniform[0,1] values has density 4x^3, so its mean is the integral of 4x^4, namely 4/5.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(4*x^4, x, 0, 1)",
+    "exact": "4/5"
+  },
+  {
+    "id": "gt25_expected_second_max_four",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1Mfow2bTHV22NzjCRKWoRQQRRJ-veAGa4_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 18, Auctions",
+    "reason": "The second-highest of four uniform[0,1] values is the third order statistic, with mean 3/(4+1)=3/5.",
+    "expr": "3/(4+1)",
+    "exact": "3/5"
+  },
+  {
+    "id": "gt25_all_pay_two_bidder_bid",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1Mfow2bTHV22NzjCRKWoRQQRRJ-veAGa4_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 18, Auctions",
+    "reason": "In a two-bidder all-pay auction with uniform values the equilibrium bid is v^2/2; at v=3/5 this is 9/50.",
+    "expr": "(3/5)^2/2",
+    "exact": "9/50"
+  },
+  {
+    "id": "gt25_all_pay_three_revenue",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1T6ld7YV-zrU92H6ppVPGmSCAOmOxVZkn_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 19, Revenue equivalence",
+    "reason": "Revenue equivalence gives all-pay expected revenue (n-1)/(n+1)=1/2 for n=3 uniform[0,1] bidders.",
+    "expr": "(3-1)/(3+1)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gt25_dutch_three_bidder_bid",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1Mfow2bTHV22NzjCRKWoRQQRRJ-veAGa4_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 18, Auctions",
+    "reason": "A Dutch auction is strategically equivalent to first-price; with three bidders value 9/10 stops the clock at (2/3)*(9/10)=3/5.",
+    "expr": "(2/3)*(9/10)",
+    "exact": "3/5"
+  },
+  {
+    "id": "gt25_optimal_reserve_seller_value",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "With seller value 1/5, the reserve sets virtual value 2r-1 equal to 1/5, so r=3/5.",
+    "expr": "(1+1/5)/2",
+    "exact": "3/5"
+  },
+  {
+    "id": "gt25_spa_reserve_revenue",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1Mfow2bTHV22NzjCRKWoRQQRRJ-veAGa4_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 18, Auctions",
+    "reason": "With reserve 1/2 and two uniform bidders, revenue is 1/2 with probability 1/2 (one above reserve) plus mean minimum 2/3 with probability 1/4 (both above), totaling 5/12.",
+    "expr": "(1/2)*(1/2)+(1/4)*(2/3)",
+    "exact": "5/12"
+  },
+  {
+    "id": "gt25_fpa_shifted_uniform_bid",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1Mfow2bTHV22NzjCRKWoRQQRRJ-veAGa4_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 18, Auctions",
+    "reason": "For values uniform on [2,6] and two bidders, the bid is (v+2)/2; value 5 bids 7/2.",
+    "expr": "(5+2)/2",
+    "exact": "7/2"
+  },
+  {
+    "id": "gt25_winner_curse_conditional_value",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1Mfow2bTHV22NzjCRKWoRQQRRJ-veAGa4_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 18, Auctions",
+    "reason": "Value is the average of two signals; holding signal 8 and winning against a uniform[0,10] rival implies the rival signal averages 4, so conditional expected value is (8+4)/2=6.",
+    "expr": "(8+4)/2",
+    "exact": "6"
+  },
+  {
+    "id": "gt25_vcg_winner_utility",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "The winner with value 10 paying the VCG price 7 keeps utility 3.",
+    "expr": "10-7",
+    "exact": "3"
+  },
+  {
+    "id": "gt25_clarke_pivot_agent1",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "A public good costs 100 with values 60,50,30. Without agent 1 others net 80-100<0 so best is 0; with agent 1 others net -20. The Clarke pivot payment is 0-(-20)=20.",
+    "expr": "0-(50+30-100)",
+    "exact": "20"
+  },
+  {
+    "id": "gt25_clarke_pivot_agent2",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "Without agent 2 others net 90-100=-10 (best 0); with agent 2 others net (60+30)-100=-10, so the pivot payment is 10.",
+    "expr": "0-(60+30-100)",
+    "exact": "10"
+  },
+  {
+    "id": "gt25_clarke_pivot_agent3",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "Without agent 3 the good is still built and others net 10; with agent 3 others also net 10, so agent 3 is not pivotal and pays 0.",
+    "expr": "(60+50-100)-(60+50-100)",
+    "exact": "0"
+  },
+  {
+    "id": "gt25_clarke_total_payments",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "Clarke pivot payments are 20+10+0=30, below the cost 100, illustrating the VCG budget deficit.",
+    "expr": "20+10+0",
+    "exact": "30"
+  },
+  {
+    "id": "gt25_groves_agent1_utility",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "Agent 1 values the public good at 60 and pays the pivot tax 20, for utility 40.",
+    "expr": "60-20",
+    "exact": "40"
+  },
+  {
+    "id": "gt25_virtual_value_uniform10_high",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "For uniform[0,10], virtual value is v-(10-v)=2v-10; at v=8 it equals 6.",
+    "expr": "2*8-10",
+    "exact": "6"
+  },
+  {
+    "id": "gt25_virtual_value_uniform10_low",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "For uniform[0,10], virtual value 2v-10 at v=3 equals -4, so such types are excluded by the optimal mechanism.",
+    "expr": "2*3-10",
+    "exact": "-4"
+  },
+  {
+    "id": "gt25_information_rent_two_bidder",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1T6ld7YV-zrU92H6ppVPGmSCAOmOxVZkn_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 19, Revenue equivalence",
+    "reason": "Type v in a two-bidder uniform[0,1] auction earns rent integral_0^v t dt=v^2/2; at v=4/5 this is 8/25.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(t, t, 0, 4/5)",
+    "exact": "8/25"
+  },
+  {
+    "id": "gt25_envelope_rent_derivative",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/1T6ld7YV-zrU92H6ppVPGmSCAOmOxVZkn_transcript.pdf",
+    "reference": "MIT 14.12 Lecture 19, Revenue equivalence",
+    "reason": "The envelope condition says rent U(v)=v^2/2 has derivative equal to the win probability v; at v=4/5 the derivative is 4/5.",
+    "setup": "symbol v: Real",
+    "expr": "subst(diff(v^2/2, v), v=4/5)",
+    "exact": "4/5"
+  },
+  {
+    "id": "gt25_screening_high_price",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "Types 2 and 5 choose quantities 1 and 2; with low price 1, high-type IC caps the high price at 5*2-(5*1-1)=6.",
+    "expr": "5*2-(5*1-1)",
+    "exact": "6"
+  },
+  {
+    "id": "gt25_screening_low_rent",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "The low type with value 2 per unit buying quantity 1 at price 1 keeps rent 2-1=1.",
+    "expr": "2*1-1",
+    "exact": "1"
+  },
+  {
+    "id": "gt25_bilateral_trade_efficient_gains",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "Buyer and seller values uniform[0,1] give expected efficient gains integral_0^1 (1-s)^2/2 ds=1/6.",
+    "setup": "symbol s: Real",
+    "expr": "integrate((1-s)^2/2, s, 0, 1)",
+    "exact": "1/6"
+  },
+  {
+    "id": "gt25_double_auction_buyer_bid",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "In the Chatterjee-Samuelson linear equilibrium the buyer bids 2v/3+1/12; at v=3/4 the bid is 7/12.",
+    "expr": "2*(3/4)/3+1/12",
+    "exact": "7/12"
+  },
+  {
+    "id": "gt25_double_auction_seller_ask",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "The seller asks 2c/3+1/4 in the linear double-auction equilibrium; at cost c=3/8 the ask is 1/2.",
+    "expr": "2*(3/8)/3+1/4",
+    "exact": "1/2"
+  },
+  {
+    "id": "gt25_double_auction_trade_probability",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "Trade occurs when v-c>=1/4 for independent uniform[0,1] values, an event of probability (3/4)^2/2=9/32.",
+    "expr": "(3/4)^2/2",
+    "exact": "9/32"
+  },
+  {
+    "id": "gt25_payment_identity_quadratic_allocation",
+    "source": "https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/ce4daf120dcb728fc1fb128f6cd3b48f_MIT6_254S10_lec19.pdf",
+    "reference": "MIT 6.254 Lecture 19, Mechanism Design I",
+    "reason": "For allocation q(v)=v^2 on uniform[0,1], the payment identity gives m(v)=v^3-v^3/3=2v^3/3; at v=3/4 this is 9/32.",
+    "expr": "2*(3/4)^3/3",
+    "exact": "9/32"
+  },
+  {
+    "id": "gt25_coop_discounted_value",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter12_f12.pdf",
+    "reference": "MIT 14.12 Chapter 12, Repeated Games",
+    "reason": "Cooperating forever at R=3 with delta=3/4 gives discounted value 3/(1-3/4)=12.",
+    "expr": "3/(1-3/4)",
+    "exact": "12"
+  },
+  {
+    "id": "gt25_deviation_discounted_value",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter12_f12.pdf",
+    "reference": "MIT 14.12 Chapter 12, Repeated Games",
+    "reason": "Deviating gains T=5 once, then punishment P=1 forever discounted: 5+(3/4)*1/(1-3/4)=8.",
+    "expr": "5+(3/4)/(1-3/4)",
+    "exact": "8"
+  },
+  {
+    "id": "gt25_tft_vs_always_defect",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter12_f12.pdf",
+    "reference": "MIT 14.12 Chapter 12, Repeated Games",
+    "reason": "Over 10 undiscounted rounds tit-for-tat against always-defect earns S=0 once then P=1 nine times, total 9.",
+    "expr": "0+9*1",
+    "exact": "9"
+  },
+  {
+    "id": "gt25_always_defect_vs_tft",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter12_f12.pdf",
+    "reference": "MIT 14.12 Chapter 12, Repeated Games",
+    "reason": "Always-defect against tit-for-tat earns T=5 once then P=1 nine times over 10 rounds, total 14.",
+    "expr": "5+9*1",
+    "exact": "14"
+  },
+  {
+    "id": "gt25_finite_repetition_unraveling",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter12_f12.pdf",
+    "reference": "MIT 14.12 Chapter 12, Repeated Games",
+    "reason": "Backward induction unravels a finitely repeated prisoner's dilemma to defection every round; 10 rounds at P=1 total 10.",
+    "expr": "10*1",
+    "exact": "10"
+  },
+  {
+    "id": "gt25_bertrand_collusion_critical_delta",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter12_f12.pdf",
+    "reference": "MIT 14.12 Chapter 12, Repeated Games",
+    "reason": "Colluding Bertrand firms split monopoly profit 100 for 50 each, deviation earns 100 and Nash earns 0, so critical delta is (100-50)/(100-0)=1/2.",
+    "expr": "(100-50)/(100-0)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gt25_cournot_cartel_profit_each",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter13_f12.pdf",
+    "reference": "MIT 14.12 Chapter 13, Implicit Cartels",
+    "reason": "With demand intercept 1 and zero cost, two cartel firms each produce 1/4 at price 1/2, earning 1/8.",
+    "expr": "(1/2)*(1/4)",
+    "exact": "1/8"
+  },
+  {
+    "id": "gt25_cournot_cartel_deviation_quantity",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter13_f12.pdf",
+    "reference": "MIT 14.12 Chapter 13, Implicit Cartels",
+    "reason": "Against a cartel partner producing 1/4, the best response is (1-1/4)/2=3/8.",
+    "expr": "(1-1/4)/2",
+    "exact": "3/8"
+  },
+  {
+    "id": "gt25_cournot_cartel_deviation_profit",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter13_f12.pdf",
+    "reference": "MIT 14.12 Chapter 13, Implicit Cartels",
+    "reason": "Deviation output 3/8 against 1/4 gives price 3/8 and profit 9/64.",
+    "expr": "(3/8)*(3/8)",
+    "exact": "9/64"
+  },
+  {
+    "id": "gt25_cournot_nash_profit_each",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter13_f12.pdf",
+    "reference": "MIT 14.12 Chapter 13, Implicit Cartels",
+    "reason": "Stage-game Cournot Nash output is 1/3 each at price 1/3, profit 1/9 each.",
+    "expr": "(1/3)*(1/3)",
+    "exact": "1/9"
+  },
+  {
+    "id": "gt25_cournot_cartel_critical_delta",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter13_f12.pdf",
+    "reference": "MIT 14.12 Chapter 13, Implicit Cartels",
+    "reason": "Critical delta is (9/64-1/8)/(9/64-1/9)=(1/64)/(17/576)=9/17.",
+    "expr": "(9/64-1/8)/(9/64-1/9)",
+    "exact": "9/17"
+  },
+  {
+    "id": "gt25_cournot_cartel_three_critical_delta",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter13_f12.pdf",
+    "reference": "MIT 14.12 Chapter 13, Implicit Cartels",
+    "reason": "With three firms cartel profit is 1/12, deviation profit 1/9 and Nash profit 1/16, so critical delta is (1/9-1/12)/(1/9-1/16)=4/7.",
+    "expr": "(1/9-1/12)/(1/9-1/16)",
+    "exact": "4/7"
+  },
+  {
+    "id": "gt25_coop_value_patient",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter12_f12.pdf",
+    "reference": "MIT 14.12 Chapter 12, Repeated Games",
+    "reason": "Cooperation at R=3 with delta=9/10 is worth 3/(1-9/10)=30.",
+    "expr": "3/(1-9/10)",
+    "exact": "30"
+  },
+  {
+    "id": "gt25_finite_discounted_coop_sum",
+    "source": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/mit14_12f12_chapter12_f12.pdf",
+    "reference": "MIT 14.12 Chapter 12, Repeated Games",
+    "reason": "Ten rounds of cooperation payoff 3 discounted at delta=1/2 sum to 3*(1-(1/2)^10)/(1-1/2)=3069/512.",
+    "expr": "sum(k in 0..9, 3*(1/2)^k)",
+    "exact": "3069/512"
+  }
+]

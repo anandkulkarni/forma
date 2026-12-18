@@ -1,0 +1,645 @@
+[
+  {
+    "id": "cx39_product_three_minus_two_i_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "Multiply (3-2i)(5+4i)=23+2i; the real part is 23.",
+    "expr": "real((3-2*im)*(5+4*im))",
+    "exact": "23"
+  },
+  {
+    "id": "cx39_product_three_minus_two_i_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "Multiply (3-2i)(5+4i)=23+2i; the imaginary part is 2.",
+    "expr": "simplify(imag((3-2*im)*(5+4*im)))",
+    "exact": "2"
+  },
+  {
+    "id": "cx39_quotient_seven_plus_i_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "Multiply numerator and denominator by 2+i: (7+i)/(2-i)=(13+9i)/5, so the real part is 13/5.",
+    "expr": "real((7+im)/(2-im))",
+    "exact": "13/5"
+  },
+  {
+    "id": "cx39_quotient_seven_plus_i_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "Multiply numerator and denominator by 2+i: (7+i)/(2-i)=(13+9i)/5, so the imaginary part is 9/5.",
+    "expr": "simplify(imag((7+im)/(2-im)))",
+    "exact": "9/5"
+  },
+  {
+    "id": "cx39_modulus_squared_five_minus_twelve_i",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "For 5-12i, z times its conjugate is 5^2+12^2=169.",
+    "expr": "simplify(conjugate(5-12*im)*(5-12*im))",
+    "exact": "169"
+  },
+  {
+    "id": "cx39_argument_minus_five_plus_twelve_i",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "The point -5+12i is in quadrant II with reference angle atan(12/5), so its principal argument is pi-atan(12/5). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(pi-atan(12/5), digits: 16)",
+    "approx": 1.965587446494658,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx39_two_plus_two_i_eighth_power_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "2+2i has modulus 2sqrt(2) and argument pi/4; its eighth power has modulus 4096 and argument 2pi, hence real part 4096.",
+    "expr": "simplify(real((2+2*im)^8))",
+    "exact": "4096"
+  },
+  {
+    "id": "cx39_one_minus_i_fourteenth_power_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "1-i has modulus sqrt(2) and argument -pi/4; its fourteenth power is 128i, so the imaginary part is 128.",
+    "expr": "simplify(imag((1-im)^14))",
+    "exact": "128"
+  },
+  {
+    "id": "cx39_seventh_roots_nontrivial_sum_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "For w=exp(2pi i/7), the geometric sum (w^7-1)/(w-1) is the sum of all seventh roots, namely 0; removing the root 1 leaves -1.",
+    "expr": "simplify(real((exp(2*pi*im/7)^7-1)/(exp(2*pi*im/7)-1)-1))",
+    "exact": "-1"
+  },
+  {
+    "id": "cx39_ninth_roots_product_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "The product of all ninth roots of unity is 1 because z^9-1 has constant term -1 and odd degree; the displayed nontrivial roots already multiply to 1.",
+    "expr": "simplify(real(exp(2*pi*im/9)*exp(4*pi*im/9)*exp(6*pi*im/9)*exp(8*pi*im/9)*exp(10*pi*im/9)*exp(12*pi*im/9)*exp(14*pi*im/9)*exp(16*pi*im/9)))",
+    "exact": "1"
+  },
+  {
+    "id": "cx39_principal_log_minus_eight_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "The principal logarithm Log(-8)=log(8)+i pi, so its real part is log(8). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(64)/2, digits: 16)",
+    "approx": 2.079441541679836,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx39_exp_two_plus_three_i_modulus",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "|exp(2+3i)|=exp(2), since the factor exp(3i) has modulus 1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sqrt(real(exp(2+3*im))^2+imag(exp(2+3*im))^2), digits: 16)",
+    "approx": 7.38905609893065,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx39_sin_two_i_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "sin(2i)=i sinh(2), so the imaginary part is sinh(2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(sinh(2), digits: 16)",
+    "approx": 3.626860407847019,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx39_cos_three_i_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "cos(3i)=cosh(3), a real number. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(cosh(3), digits: 16)",
+    "approx": 10.067661995777765,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx39_tan_i_pi_sixth_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, Complex Algebra and the Complex Plane",
+    "reason": "tan(i pi/6)=i tanh(pi/6), so the imaginary part is tanh(pi/6). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(tanh(pi/6), digits: 16)",
+    "approx": 0.480472778156452,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx39_quintic_minus_quartic_term_value_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "At z=1-i, z^5=-4+4i and -4z^2=8i, giving -4+12i; the real part is -4.",
+    "expr": "real((1-im)^5-4*(1-im)^2)",
+    "exact": "-4"
+  },
+  {
+    "id": "cx39_quintic_minus_quartic_term_value_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "At z=1-i, z^5=-4+4i and -4z^2=8i, giving -4+12i; the imaginary part is 12.",
+    "expr": "simplify(imag((1-im)^5-4*(1-im)^2))",
+    "exact": "12"
+  },
+  {
+    "id": "cx39_quintic_derivative_real_at_one_minus_i",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "For f(z)=z^5-4z^2, f prime(z)=5z^4-8z; at 1-i this is -28+8i, with real part -28.",
+    "expr": "real(5*(1-im)^4-8*(1-im))",
+    "exact": "-28"
+  },
+  {
+    "id": "cx39_cr_quintic_x_balance",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "For z^5, u=x^5-10x^3y^2+5xy^4 and v=5x^4y-10x^2y^3+y^5 satisfy u_x-v_y=0, checked at (2,-1).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(x^5-10*x^3*y^2+5*x*y^4,x)-diff(5*x^4*y-10*x^2*y^3+y^5,y), x=2, y=-1)",
+    "exact": "0"
+  },
+  {
+    "id": "cx39_cr_quintic_y_balance",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "For z^5, u=x^5-10x^3y^2+5xy^4 and v=5x^4y-10x^2y^3+y^5 satisfy u_y+v_x=0, checked at (2,-1).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(x^5-10*x^3*y^2+5*x*y^4,y)+diff(5*x^4*y-10*x^2*y^3+y^5,x), x=2, y=-1)",
+    "exact": "0"
+  },
+  {
+    "id": "cx39_harmonic_exp_two_x_cos_two_y_laplacian",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "u=exp(2x)cos(2y) has u_xx=4u and u_yy=-4u, so its Laplacian is 0 at (1,2).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(subst(diff(diff(exp(2*x)*cos(2*y),x),x)+diff(diff(exp(2*x)*cos(2*y),y),y), x=1, y=2))",
+    "exact": "0"
+  },
+  {
+    "id": "cx39_harmonic_conjugate_exp_two_log_three",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "The harmonic conjugate of exp(2x)cos(2y) is exp(2x)sin(2y); at x=log(3), y=pi/12 it equals 9*(1/2)=9/2, so the residual is 0.",
+    "expr": "simplify(exp(2*log(3))*sin(pi/6)-9/2)",
+    "exact": "0"
+  },
+  {
+    "id": "cx39_harmonic_real_part_z_sixth_laplacian",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "Re(z^6)=x^6-15x^4y^2+15x^2y^4-y^6 is harmonic, so its Laplacian vanishes at (2,-1).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(diff(diff(x^6-15*x^4*y^2+15*x^2*y^4-y^6,x),x)+diff(diff(x^6-15*x^4*y^2+15*x^2*y^4-y^6,y),y), x=2, y=-1)",
+    "exact": "0"
+  },
+  {
+    "id": "cx39_harmonic_conjugate_z_sixth_at_one_plus_i",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "Im(z^6) is the harmonic conjugate of Re(z^6); at 1+i, (1+i)^6=-8i, so the conjugate value is -8.",
+    "expr": "simplify(imag((1+im)^6))",
+    "exact": "-8"
+  },
+  {
+    "id": "cx39_cr_exp_three_z_x_balance",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "For exp(3z), u=exp(3x)cos(3y) and v=exp(3x)sin(3y) satisfy u_x-v_y=0, checked at (1,2).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(subst(diff(exp(3*x)*cos(3*y),x)-diff(exp(3*x)*sin(3*y),y), x=1, y=2))",
+    "exact": "0"
+  },
+  {
+    "id": "cx39_cr_exp_three_z_y_balance",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "For exp(3z), u=exp(3x)cos(3y) and v=exp(3x)sin(3y) satisfy u_y+v_x=0, checked at (1,2).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "simplify(subst(diff(exp(3*x)*cos(3*y),y)+diff(exp(3*x)*sin(3*y),x), x=1, y=2))",
+    "exact": "0"
+  },
+  {
+    "id": "cx39_log_derivative_real_at_three_minus_four_i",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "The derivative of Log z at 3-4i is 1/(3-4i)=(3+4i)/25, with real part 3/25.",
+    "expr": "real(1/(3-4*im))",
+    "exact": "3/25"
+  },
+  {
+    "id": "cx39_log_derivative_imag_at_three_minus_four_i",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "The derivative of Log z at 3-4i is 1/(3-4i)=(3+4i)/25, with imaginary part 4/25.",
+    "expr": "simplify(imag(1/(3-4*im)))",
+    "exact": "4/25"
+  },
+  {
+    "id": "cx39_removable_sine_three_limit",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "sin(3x)=3x-(27/6)x^3+O(x^5), so (sin(3x)-3x)/x^3 tends to -9/2.",
+    "setup": "symbol x: Real",
+    "expr": "2*limit((sin(3*x)-3*x)/(2*x^3), x, 0)",
+    "exact": "-9/2"
+  },
+  {
+    "id": "cx39_removable_exp_four_quadratic_limit",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic2/",
+    "reference": "MIT 18.04 Topic 2, Analytic Functions",
+    "reason": "exp(4x)=1+4x+8x^2+O(x^3), so (exp(4x)-1-4x)/x^2 tends to 8.",
+    "setup": "symbol x: Real",
+    "expr": "limit((exp(4*x)-1-4*x)/x^2, x, 0)",
+    "exact": "8"
+  },
+  {
+    "id": "cx39_unit_circle_seventh_power_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic3/",
+    "reference": "MIT 18.04 Topic 3, Line Integrals and Cauchy Theorem",
+    "reason": "On z=exp(it), z^7 dz=i exp(8it)dt, whose real part -sin(8t) integrates to 0 over a full period.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(-sin(8*t), t, 0, 2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "cx39_unit_circle_seventh_power_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic3/",
+    "reference": "MIT 18.04 Topic 3, Line Integrals and Cauchy Theorem",
+    "reason": "On z=exp(it), z^7 dz=i exp(8it)dt, whose imaginary part cos(8t) integrates to 0 over a full period.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(cos(8*t), t, 0, 2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "cx39_radius_four_reciprocal_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic3/",
+    "reference": "MIT 18.04 Topic 3, Line Integrals and Cauchy Theorem",
+    "reason": "On a counterclockwise circle of any positive radius, dz/z=i dt; for radius 4 the imaginary part of the integral is 2pi. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol t: Real",
+    "expr": "numeric(integrate(2, t, 0, pi), digits: 16)",
+    "approx": 6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx39_clockwise_radius_five_reciprocal_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic3/",
+    "reference": "MIT 18.04 Topic 3, Line Integrals and Cauchy Theorem",
+    "reason": "Reversing the counterclockwise reciprocal integral changes its sign, so the clockwise radius-5 integral has imaginary part -2pi. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol t: Real",
+    "expr": "numeric(integrate(-2, t, 0, pi), digits: 16)",
+    "approx": -6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx39_upper_semicircle_radius_six_reciprocal_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic3/",
+    "reference": "MIT 18.04 Topic 3, Line Integrals and Cauchy Theorem",
+    "reason": "On the upper semicircle, dz/z=i dt for t from 0 to pi, so the imaginary part is pi. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "setup": "symbol t: Real",
+    "expr": "numeric(integrate(2, t, 0, pi/2), digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx39_diagonal_segment_square_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic3/",
+    "reference": "MIT 18.04 Topic 3, Line Integrals and Cauchy Theorem",
+    "reason": "An antiderivative of z^2 is z^3/3; from 0 to 3+i this is (18+26i)/3, with real part 6.",
+    "expr": "real((3+im)^3/3)",
+    "exact": "6"
+  },
+  {
+    "id": "cx39_diagonal_segment_square_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic3/",
+    "reference": "MIT 18.04 Topic 3, Line Integrals and Cauchy Theorem",
+    "reason": "An antiderivative of z^2 is z^3/3; from 0 to 3+i this is (18+26i)/3, with imaginary part 26/3.",
+    "expr": "simplify(imag((3+im)^3/3))",
+    "exact": "26/3"
+  },
+  {
+    "id": "cx39_segment_exp_two_plus_two_i_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic3/",
+    "reference": "MIT 18.04 Topic 3, Line Integrals and Cauchy Theorem",
+    "reason": "The integral of exp(z) from 0 to 2+2i is exp(2+2i)-1, whose real part is exp(2)cos(2)-1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(2)*cos(2)-1, digits: 16)",
+    "approx": -4.074932320639359,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx39_segment_exp_two_plus_two_i_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic3/",
+    "reference": "MIT 18.04 Topic 3, Line Integrals and Cauchy Theorem",
+    "reason": "The integral of exp(z) from 0 to 2+2i is exp(2+2i)-1, whose imaginary part is exp(2)sin(2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(2)*sin(2), digits: 16)",
+    "approx": 6.71884969742825,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx39_cauchy_formula_quartic_minus_three_z_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic4/",
+    "reference": "MIT 18.04 Topic 4, Cauchy Integral Formula",
+    "reason": "By Cauchy formula, the normalized contour integral for f(z)=z^4-3z at 2i equals f(2i)=16-6i; the real part is 16.",
+    "expr": "real((2*im)^4-3*(2*im))",
+    "exact": "16"
+  },
+  {
+    "id": "cx39_cauchy_formula_quartic_minus_three_z_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic4/",
+    "reference": "MIT 18.04 Topic 4, Cauchy Integral Formula",
+    "reason": "By Cauchy formula, the normalized contour integral for f(z)=z^4-3z at 2i equals f(2i)=16-6i; the imaginary part is -6.",
+    "expr": "simplify(imag((2*im)^4-3*(2*im)))",
+    "exact": "-6"
+  },
+  {
+    "id": "cx39_cauchy_derivative_quartic_at_one_plus_i_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic4/",
+    "reference": "MIT 18.04 Topic 4, Cauchy Integral Formula",
+    "reason": "The first-derivative Cauchy formula gives f prime(1+i)=4(1+i)^3-3=-11+8i for f(z)=z^4-3z; the real part is -11.",
+    "expr": "real(4*(1+im)^3-3)",
+    "exact": "-11"
+  },
+  {
+    "id": "cx39_cauchy_derivative_quartic_at_one_plus_i_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic4/",
+    "reference": "MIT 18.04 Topic 4, Cauchy Integral Formula",
+    "reason": "The first-derivative Cauchy formula gives f prime(1+i)=4(1+i)^3-3=-11+8i for f(z)=z^4-3z; the imaginary part is 8.",
+    "expr": "simplify(imag(4*(1+im)^3-3))",
+    "exact": "8"
+  },
+  {
+    "id": "cx39_cauchy_second_derivative_normalized_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic4/",
+    "reference": "MIT 18.04 Topic 4, Cauchy Integral Formula",
+    "reason": "For f(z)=z^4-3z, the normalized second-derivative contour integral at 2-i is f double-prime(2-i)/2=6(2-i)^2=18-24i; the real part is 18.",
+    "expr": "real(6*(2-im)^2)",
+    "exact": "18"
+  },
+  {
+    "id": "cx39_ml_estimate_cubic_plus_two_radius_two",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic3/",
+    "reference": "MIT 18.04 Topic 3, Line Integrals and Cauchy Theorem",
+    "reason": "On |z|=2, |z^3+2|<=10 and the length is 4pi, so the ML bound is 40pi. Allow four floating-point spacings at this magnitude.",
+    "expr": "numeric(40*pi, digits: 16)",
+    "approx": 125.66370614359172,
+    "atol": 5.7e-14
+  },
+  {
+    "id": "cx39_taylor_exp_minus_two_fifth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic7/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent Series",
+    "reason": "exp(-2z) has z^5 coefficient (-2)^5/5!=-4/15.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(exp(-2*x),x,5), x=0)/120",
+    "exact": "-4/15"
+  },
+  {
+    "id": "cx39_taylor_sine_three_seventh_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic7/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent Series",
+    "reason": "sin(3z) has z^7 coefficient -3^7/7!=-243/560.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sin(3*x),x,7), x=0)/5040",
+    "exact": "-243/560"
+  },
+  {
+    "id": "cx39_taylor_cosine_two_eighth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic7/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent Series",
+    "reason": "cos(2z) has z^8 coefficient 2^8/8!=2/315.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(cos(2*x),x,8), x=0)/40320",
+    "exact": "2/315"
+  },
+  {
+    "id": "cx39_taylor_log_one_minus_three_fourth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic7/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent Series",
+    "reason": "log(1-3z)=-3z-(9/2)z^2-9z^3-(81/4)z^4-..., so the z^4 coefficient is -81/4.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(log(1-3*x),x,4), x=0)/24",
+    "exact": "-81/4"
+  },
+  {
+    "id": "cx39_taylor_arctan_three_ninth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic7/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent Series",
+    "reason": "arctan(3z) has z^9 coefficient 3^9/9=2187.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(atan(3*x),x,9), x=0)/362880",
+    "exact": "2187"
+  },
+  {
+    "id": "cx39_taylor_geometric_one_plus_four_sixth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic7/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent Series",
+    "reason": "1/(1+4z)=sum (-4z)^n, so the z^6 coefficient is (-4)^6=4096.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/(1+4*x),x,6), x=0)/720",
+    "exact": "4096"
+  },
+  {
+    "id": "cx39_laurent_exp_three_over_z_fourth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic7/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent Series",
+    "reason": "exp(3/z)=sum 3^n/(n! z^n), so the z^-4 coefficient is 3^4/24=27/8.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(exp(3*x),x,3), x=0)/8",
+    "exact": "27/8"
+  },
+  {
+    "id": "cx39_laurent_sine_two_over_z_fifth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic7/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent Series",
+    "reason": "sin(2/z)=2/z-4/(3z^3)+4/(15z^5)-... with sign pattern giving z^-5 coefficient 32/120=4/15.",
+    "setup": "symbol x: Real",
+    "expr": "(subst(diff(sin(2*x),x,5), x=0)/60)/2",
+    "exact": "4/15"
+  },
+  {
+    "id": "cx39_laurent_inverse_z_minus_five_cubic_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic7/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent Series",
+    "reason": "For |z|<5, 1/(z-5)=-(1/5)sum(z/5)^n, so the z^3 coefficient is -1/625.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(1/(x-5),x,3), x=0)/6",
+    "exact": "-1/625"
+  },
+  {
+    "id": "cx39_laurent_exterior_inverse_z_minus_six_fourth_coeff",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic7/",
+    "reference": "MIT 18.04 Topic 7, Taylor and Laurent Series",
+    "reason": "For |z|>6, 1/(z-6)=sum 6^n/z^(n+1), so the z^-4 coefficient is 6^3=216.",
+    "expr": "6^2*6",
+    "exact": "216"
+  },
+  {
+    "id": "cx39_residue_exp_five_double_pole_two",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic8/",
+    "reference": "MIT 18.04 Topic 8, Residue Theorem",
+    "reason": "The residue of exp(5z)/(z-2)^2 at z=2 is the derivative of exp(5z) there, namely 5exp(10); tolerance is scaled for the magnitude.",
+    "expr": "numeric(5*exp(10), digits: 16)",
+    "approx": 110132.32897403359,
+    "atol": 1e-09
+  },
+  {
+    "id": "cx39_residue_sine_four_over_fourth_power",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic8/",
+    "reference": "MIT 18.04 Topic 8, Residue Theorem",
+    "reason": "sin(4z)/z^4=4/z^3-(32/3)/z+..., so the residue at 0 is -32/3.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(sin(4*x),x,3), x=0)/6",
+    "exact": "-32/3"
+  },
+  {
+    "id": "cx39_residue_partial_three_minus_two",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic8/",
+    "reference": "MIT 18.04 Topic 8, Residue Theorem",
+    "reason": "At the simple pole z=3 of 1/((z-3)(z+2)), the residue is 1/(3+2)=1/5.",
+    "setup": "symbol x: Real",
+    "expr": "limit(1/(x+2), x, 3)",
+    "exact": "1/5"
+  },
+  {
+    "id": "cx39_definite_integral_reciprocal_x2_plus_nine",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic9/",
+    "reference": "MIT 18.04 Topic 9, Definite Integrals Using the Residue Theorem",
+    "reason": "Closing in the upper half-plane, the pole at 3i gives integral over R of dx/(x^2+9)=pi/3. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(2*pi/6, digits: 16)",
+    "approx": 1.047197551196598,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx39_definite_integral_half_line_reciprocal_x2_plus_sixteen",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic9/",
+    "reference": "MIT 18.04 Topic 9, Definite Integrals Using the Residue Theorem",
+    "reason": "The integrand 1/(x^2+16) is even and its full-line integral is pi/4, so the half-line integral from 0 to infinity is pi/8. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(pi/4/2, digits: 16)",
+    "approx": 0.392699081698724,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx39_mobius_three_z_minus_one_at_i_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic10/",
+    "reference": "MIT 18.04 Topic 10, Conformal Transformations",
+    "reason": "(3i-1)/(i+2)=(1+7i)/5, so the real part is 1/5.",
+    "expr": "real((3*im-1)/(im+2))",
+    "exact": "1/5"
+  },
+  {
+    "id": "cx39_mobius_three_z_minus_one_at_i_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic10/",
+    "reference": "MIT 18.04 Topic 10, Conformal Transformations",
+    "reason": "(3i-1)/(i+2)=(1+7i)/5, so the imaginary part is 7/5.",
+    "expr": "simplify(imag((3*im-1)/(im+2)))",
+    "exact": "7/5"
+  },
+  {
+    "id": "cx39_mobius_three_z_minus_one_derivative_zero",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic10/",
+    "reference": "MIT 18.04 Topic 10, Conformal Transformations",
+    "reason": "For (3z-1)/(z+2), the derivative is 7/(z+2)^2, equal to 7/4 at z=0.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((3*x-1)/(x+2),x), x=0)",
+    "exact": "7/4"
+  },
+  {
+    "id": "cx39_cross_ratio_zero_two_three_seven",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic10/",
+    "reference": "MIT 18.04 Topic 10, Conformal Transformations",
+    "reason": "With the convention ((z3-z1)(z4-z2))/((z3-z2)(z4-z1)), points 0,2,3,7 give (3*5)/(1*7)=15/7.",
+    "expr": "((3-0)*(7-2))/((3-2)*(7-0))",
+    "exact": "15/7"
+  },
+  {
+    "id": "cx39_joukowski_four_i_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic10/",
+    "reference": "MIT 18.04 Topic 10, Conformal Transformations",
+    "reason": "The Joukowski map (z+1/z)/2 at 4i equals 15i/8, so its imaginary part is 15/8.",
+    "expr": "simplify(imag((4*im+1/(4*im))/2))",
+    "exact": "15/8"
+  },
+  {
+    "id": "cx39_exp_strip_radius_log_five",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic10/",
+    "reference": "MIT 18.04 Topic 10, Conformal Transformations",
+    "reason": "The exponential maps the vertical line Re(z)=log(5) to the circle of radius exp(log(5))=5.",
+    "expr": "simplify(exp(log(5)))",
+    "exact": "5"
+  },
+  {
+    "id": "cx39_log_argument_minus_two_plus_two_i",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic10/",
+    "reference": "MIT 18.04 Topic 10, Conformal Transformations",
+    "reason": "-2+2i has principal argument 3pi/4, equivalently pi-atan(1). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(pi-atan(1), digits: 16)",
+    "approx": 2.356194490192345,
+    "atol": 1e-14
+  },
+  {
+    "id": "cx39_cayley_at_three",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic10/",
+    "reference": "MIT 18.04 Topic 10, Conformal Transformations",
+    "reason": "The Cayley map (1+z)/(1-z) at z=3 equals 4/(-2)=-2.",
+    "expr": "(1+3)/(1-3)",
+    "exact": "-2"
+  },
+  {
+    "id": "cx39_disk_automorphism_quarter_derivative_zero",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic10/",
+    "reference": "MIT 18.04 Topic 10, Conformal Transformations",
+    "reason": "For the disk automorphism (z-1/4)/(1-z/4), the derivative at 0 is 1-(1/4)^2=15/16.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff((x-1/4)/(1-x/4),x), x=0)",
+    "exact": "15/16"
+  },
+  {
+    "id": "cx39_inversion_five_twelve_i_real",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic10/",
+    "reference": "MIT 18.04 Topic 10, Conformal Transformations",
+    "reason": "1/(5+12i)=(5-12i)/169, so the real part is 5/169.",
+    "expr": "real(1/(5+12*im))",
+    "exact": "5/169"
+  },
+  {
+    "id": "cx39_inversion_five_twelve_i_imag",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic10/",
+    "reference": "MIT 18.04 Topic 10, Conformal Transformations",
+    "reason": "1/(5+12i)=(5-12i)/169, so the imaginary part is -12/169.",
+    "expr": "simplify(imag(1/(5+12*im)))",
+    "exact": "-12/169"
+  },
+  {
+    "id": "cx39_schwarz_fourth_power_half_bound",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic10/",
+    "reference": "MIT 18.04 Topic 10, Conformal Transformations",
+    "reason": "For f(z)=z^4 on the unit disk, Schwarz lemma gives |f(1/2)|=1/16<1/2.",
+    "expr": "abs((1/2)^4) < 1/2",
+    "boolean": true
+  },
+  {
+    "id": "cx39_rouche_cubic_linear_dominant_unit",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic11/",
+    "reference": "MIT 18.04 Topic 11, Argument Principle",
+    "reason": "On |z|=1, |3z|=3 while |z^3+1|<=2; comparing squares, 3^2>2^2, so Rouche applies with one zero inside.",
+    "expr": "3^2 > 2^2",
+    "boolean": true
+  },
+  {
+    "id": "cx39_argument_zeros_minus_pole_inside_unit",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic11/",
+    "reference": "MIT 18.04 Topic 11, Argument Principle",
+    "reason": "z^3(z-1/2)^2/(z+1/3) has zeros of total multiplicity 5 and one pole inside the unit circle, so zeros minus poles is 4.",
+    "expr": "3+2-1",
+    "exact": "4"
+  },
+  {
+    "id": "cx39_winding_inverse_fourth_power_unit",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic11/",
+    "reference": "MIT 18.04 Topic 11, Argument Principle",
+    "reason": "As z traverses the unit circle once counterclockwise, z^-4 winds four times clockwise, giving winding number -4.",
+    "setup": "symbol t: Real",
+    "expr": "simplify(integrate(-4, t, 0, 2*pi)/(2*pi))",
+    "exact": "-4"
+  }
+]

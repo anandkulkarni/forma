@@ -1,0 +1,490 @@
+[
+  {
+    "id": "mbio_allele_frequency_genotype_counts",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "36 AA and 48 Aa among 100 diploids contribute 72+48 of 200 alleles.",
+    "expr": "(2*36+48)/(2*100)",
+    "exact": "3/5"
+  },
+  {
+    "id": "mbio_inbreeding_coefficient_from_heterozygosity",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "F=1-Hobs/Hexp=1-(3/10)/(12/25)=1-5/8.",
+    "expr": "1-(3/10)/(12/25)",
+    "exact": "3/8"
+  },
+  {
+    "id": "mbio_inbred_homozygote_frequency",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "With inbreeding, AA frequency is p^2+Fpq for p=3/5, q=2/5, F=1/4.",
+    "expr": "(3/5)^2+(1/4)*(3/5)*(2/5)",
+    "exact": "21/50"
+  },
+  {
+    "id": "mbio_inbred_heterozygote_frequency",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "Inbreeding scales heterozygotes by 1-F: 2pq(1-F) with p=3/5, F=1/4.",
+    "expr": "2*(3/5)*(2/5)*(1-1/4)",
+    "exact": "9/25"
+  },
+  {
+    "id": "mbio_mean_fitness_selection",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "Mean fitness sums genotype frequencies times fitnesses 1, 9/10, 3/5 at p=3/5.",
+    "expr": "(3/5)^2*1+2*(3/5)*(2/5)*(9/10)+(2/5)^2*(3/5)",
+    "exact": "111/125"
+  },
+  {
+    "id": "mbio_allele_frequency_after_selection",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "p' equals p times marginal fitness of A divided by mean fitness 111/125.",
+    "expr": "(3/5)*((3/5)*1+(2/5)*(9/10))/(111/125)",
+    "exact": "24/37"
+  },
+  {
+    "id": "mbio_selection_allele_frequency_change",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "The selected frequency 24/37 minus the initial 3/5 is the one-generation change.",
+    "expr": "24/37-3/5",
+    "exact": "9/185"
+  },
+  {
+    "id": "mbio_overdominance_equilibrium_frequency",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "Heterozygote advantage equilibrium p*=(wAa-waa)/(2wAa-wAA-waa) with fitnesses 4/5,1,3/5.",
+    "expr": "(1-3/5)/(2*1-4/5-3/5)",
+    "exact": "2/3"
+  },
+  {
+    "id": "mbio_mutation_selection_dominant_balance",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "For a deleterious dominant allele, balance frequency is approximately mu/s.",
+    "expr": "(1/10000)/(1/10)",
+    "exact": "1/1000"
+  },
+  {
+    "id": "mbio_mutation_selection_recessive_balance",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "For a deleterious recessive allele, balance frequency is approximately sqrt(mu/s)=sqrt(1/2500).",
+    "expr": "sqrt((1/10000)/(1/4))",
+    "exact": "1/50"
+  },
+  {
+    "id": "mbio_migration_allele_frequency",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "Migration mixes resident frequency 4/5 with migrant frequency 1/5 at rate 1/10.",
+    "expr": "(1-1/10)*(4/5)+(1/10)*(1/5)",
+    "exact": "37/50"
+  },
+  {
+    "id": "mbio_heterozygosity_decay_drift",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "Heterozygosity is multiplied by 1-1/(2N) each generation; two generations at N=10 from 1/2.",
+    "expr": "(1/2)*(1-1/(2*10))^2",
+    "exact": "361/800"
+  },
+  {
+    "id": "mbio_neutral_fixation_probability",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "A neutral allele fixes with probability equal to its current frequency.",
+    "expr": "3/20",
+    "exact": "3/20"
+  },
+  {
+    "id": "mbio_beneficial_fixation_haldane_approximation",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "Haldane's approximation gives fixation probability about 2s for a new beneficial allele with s=1/50.",
+    "expr": "2*(1/50)",
+    "exact": "1/25"
+  },
+  {
+    "id": "mbio_effective_population_size_harmonic_mean",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "Effective size over three generations is the harmonic mean of 10, 20 and 20.",
+    "expr": "3/(1/10+1/20+1/20)",
+    "exact": "15"
+  },
+  {
+    "id": "mbio_watterson_theta_estimate",
+    "source": "https://ocw.mit.edu/courses/6-877j-computational-evolutionary-biology-fall-2005/ef175aa06c49011c1cd871877becd9c0_lecture4.pdf",
+    "reference": "MIT 6.877J Lecture 4, forces of evolution",
+    "reason": "Watterson's estimator divides segregating sites 11 by a4=1+1/2+1/3=11/6.",
+    "expr": "11/(1+1/2+1/3)",
+    "exact": "6"
+  },
+  {
+    "id": "mbio_jukes_cantor_distance_half",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "JC distance -3/4 ln(1-4f/3) at f=3/8 reduces to (3/4)ln2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-3/4*log(1-4*(3/8)/3), digits: 16)",
+    "approx": 0.519860385419959,
+    "atol": 1e-14
+  },
+  {
+    "id": "mbio_jukes_cantor_distance_quarter_mismatch",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "JC distance at mismatch fraction 1/4 is -3/4 ln(2/3). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-3/4*log(1-4*(1/4)/3), digits: 16)",
+    "approx": 0.304098831081123,
+    "atol": 1e-14
+  },
+  {
+    "id": "mbio_jukes_cantor_same_base_probability",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "P(same)=1/4+3/4 exp(-4 alpha t); when exp(-4 alpha t)=1/2 this is 5/8.",
+    "expr": "1/4+3/4*(1/2)",
+    "exact": "5/8"
+  },
+  {
+    "id": "mbio_jukes_cantor_specific_difference_probability",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "P(specific different base)=1/4-1/4 exp(-4 alpha t)=1/8 when the exponential is 1/2.",
+    "expr": "1/4-1/4*(1/2)",
+    "exact": "1/8"
+  },
+  {
+    "id": "mbio_kimura_two_parameter_distance",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "K2P distance -1/2 ln(1-2P-Q)-1/4 ln(1-2Q) at P=1/8, Q=1/4 has both logarithms ln(1/2). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-1/2*log(1-2*(1/8)-1/4)-1/4*log(1-2*(1/4)), digits: 16)",
+    "approx": 0.519860385419959,
+    "atol": 1e-14
+  },
+  {
+    "id": "mbio_p_distance_alignment",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "18 mismatches in 120 aligned sites give p-distance 3/20.",
+    "expr": "18/120",
+    "exact": "3/20"
+  },
+  {
+    "id": "mbio_upgma_merge_height",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "UPGMA joins a pair at half their distance, 6/5 divided by 2.",
+    "expr": "(6/5)/2",
+    "exact": "3/5"
+  },
+  {
+    "id": "mbio_upgma_weighted_cluster_distance",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "A size-2 cluster at distance 1 and size-3 cluster at distance 6 average to (2+18)/5.",
+    "expr": "(2*1+3*6)/(2+3)",
+    "exact": "4"
+  },
+  {
+    "id": "mbio_neighbor_joining_q_criterion",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "For r=4 taxa, Qij=(r-2)dij-Si-Sj=2*2-9-11.",
+    "expr": "(4-2)*2-9-11",
+    "exact": "-16"
+  },
+  {
+    "id": "mbio_neighbor_joining_limb_length",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "NJ limb length dij/2+(Si-Sj)/(2(r-2)) with dij=2, Si=9, Sj=11, r=4.",
+    "expr": "2/2+(9-11)/(2*(4-2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "mbio_fitch_parsimony_score",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "Site scores 1,2,0,3,1 sum to the tree parsimony score.",
+    "expr": "1+2+0+3+1",
+    "exact": "7"
+  },
+  {
+    "id": "mbio_four_point_internal_branch",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "The internal branch is half the excess of the two larger four-point sums over the smallest pairing sum.",
+    "expr": "((8+8)-(6+6))/2",
+    "exact": "2"
+  },
+  {
+    "id": "mbio_molecular_clock_divergence_time",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "Divergence time is distance divided by twice the per-lineage rate: (1/10)/(2/1000).",
+    "expr": "(1/10)/(2*(1/1000))",
+    "exact": "50"
+  },
+  {
+    "id": "mbio_jukes_cantor_site_likelihood",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "Two independent sites each matching with probability 5/8 give likelihood (5/8)^2.",
+    "expr": "(5/8)^2",
+    "exact": "25/64"
+  },
+  {
+    "id": "mbio_bootstrap_clade_support",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "A clade recovered in 87 of 100 bootstrap replicates has support 87/100.",
+    "expr": "87/100",
+    "exact": "87/100"
+  },
+  {
+    "id": "mbio_unrooted_tree_count_six_taxa",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "Unrooted bifurcating trees on 6 taxa number 1*3*5*7=105, the double factorial (2n-5)!!.",
+    "expr": "1*3*5*7",
+    "exact": "105"
+  },
+  {
+    "id": "mbio_jukes_cantor_gamma_distance",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "JC+Gamma distance 3/4*a*((1-4f/3)^(-1/a)-1) at a=1, f=3/8 equals 3/4. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(3/4*1*((1-4*(3/8)/3)^(-1)-1), digits: 16)",
+    "approx": 0.75,
+    "atol": 1e-14
+  },
+  {
+    "id": "mbio_dn_ds_ratio",
+    "source": "https://ocw.mit.edu/courses/6-096-algorithms-for-computational-biology-spring-2005/500e617100543090b65834cebfa2ae12_lecture9.pdf",
+    "reference": "MIT 6.096 Lecture 9, phylogenetic trees and nucleotide evolution",
+    "reason": "omega=dN/dS=(2/100)/(8/100)=1/4, indicating purifying selection.",
+    "expr": "(2/100)/(8/100)",
+    "exact": "1/4"
+  },
+  {
+    "id": "mbio_michaelis_constant_from_rate_constants",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/2b451e31f182adef4c822abeb8dbe893_lec_35.pdf",
+    "reference": "MIT 5.60 Lecture 35, enzyme catalysis",
+    "reason": "Km=(k-1+kcat)/k1=(30+20)/10 in consistent scaled units.",
+    "expr": "(30+20)/10",
+    "exact": "5"
+  },
+  {
+    "id": "mbio_vmax_from_turnover_number",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/2b451e31f182adef4c822abeb8dbe893_lec_35.pdf",
+    "reference": "MIT 5.60 Lecture 35, enzyme catalysis",
+    "reason": "Vmax=kcat times total enzyme concentration, 40 times 1/4.",
+    "expr": "40*(1/4)",
+    "exact": "10"
+  },
+  {
+    "id": "mbio_michaelis_menten_rate_low_substrate",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/2b451e31f182adef4c822abeb8dbe893_lec_35.pdf",
+    "reference": "MIT 5.60 Lecture 35, enzyme catalysis",
+    "reason": "v=Vmax S/(Km+S)=12*1/(3+1).",
+    "expr": "12*1/(3+1)",
+    "exact": "3"
+  },
+  {
+    "id": "mbio_michaelis_menten_rate_high_substrate",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/2b451e31f182adef4c822abeb8dbe893_lec_35.pdf",
+    "reference": "MIT 5.60 Lecture 35, enzyme catalysis",
+    "reason": "v=12*6/(3+6)=8 at twice Km.",
+    "expr": "12*6/(3+6)",
+    "exact": "8"
+  },
+  {
+    "id": "mbio_competitive_inhibition_apparent_km",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/2b451e31f182adef4c822abeb8dbe893_lec_35.pdf",
+    "reference": "MIT 5.60 Lecture 35, enzyme catalysis",
+    "reason": "Competitive inhibition scales Km by 1+I/Ki=1+2, so apparent Km is 9.",
+    "expr": "3*(1+2)",
+    "exact": "9"
+  },
+  {
+    "id": "mbio_competitive_inhibition_rate",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/2b451e31f182adef4c822abeb8dbe893_lec_35.pdf",
+    "reference": "MIT 5.60 Lecture 35, enzyme catalysis",
+    "reason": "With apparent Km 9, v=12*3/(9+3)=3 at S=3.",
+    "expr": "12*3/(9+3)",
+    "exact": "3"
+  },
+  {
+    "id": "mbio_noncompetitive_apparent_vmax",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/2b451e31f182adef4c822abeb8dbe893_lec_35.pdf",
+    "reference": "MIT 5.60 Lecture 35, enzyme catalysis",
+    "reason": "Pure noncompetitive inhibition divides Vmax by 1+I/Ki=3.",
+    "expr": "12/(1+2)",
+    "exact": "4"
+  },
+  {
+    "id": "mbio_uncompetitive_inhibition_rate",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/2b451e31f182adef4c822abeb8dbe893_lec_35.pdf",
+    "reference": "MIT 5.60 Lecture 35, enzyme catalysis",
+    "reason": "Uncompetitive inhibition divides both Vmax and Km by 3, giving v=4*1/(1+1).",
+    "expr": "(12/3)*1/((3/3)+1)",
+    "exact": "2"
+  },
+  {
+    "id": "mbio_cheng_prusoff_ic50",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/2b451e31f182adef4c822abeb8dbe893_lec_35.pdf",
+    "reference": "MIT 5.60 Lecture 35, enzyme catalysis",
+    "reason": "Cheng-Prusoff: IC50=Ki(1+S/Km)=2(1+9/3)=8.",
+    "expr": "2*(1+9/3)",
+    "exact": "8"
+  },
+  {
+    "id": "mbio_hill_equation_rate",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/2b451e31f182adef4c822abeb8dbe893_lec_35.pdf",
+    "reference": "MIT 5.60 Lecture 35, enzyme catalysis",
+    "reason": "Hill rate Vmax S^2/(K^2+S^2)=20*1/(4+1) for n=2, K=2, S=1.",
+    "expr": "20*1^2/(2^2+1^2)",
+    "exact": "4"
+  },
+  {
+    "id": "mbio_enzyme_substrate_complex_fraction",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/2b451e31f182adef4c822abeb8dbe893_lec_35.pdf",
+    "reference": "MIT 5.60 Lecture 35, enzyme catalysis",
+    "reason": "The bound fraction S/(Km+S) at S=6, Km=3 is 2/3.",
+    "expr": "6/(3+6)",
+    "exact": "2/3"
+  },
+  {
+    "id": "mbio_substrate_inhibition_rate",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/2b451e31f182adef4c822abeb8dbe893_lec_35.pdf",
+    "reference": "MIT 5.60 Lecture 35, enzyme catalysis",
+    "reason": "Substrate inhibition v=Vmax S/(Km+S+S^2/Ki)=24*2/(2+2+4/2).",
+    "expr": "24*2/(2+2+2^2/2)",
+    "exact": "8"
+  },
+  {
+    "id": "mbio_nernst_potential_tenfold_gradient",
+    "source": "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes",
+    "reference": "MIT 9.40 Introduction to Neural Computation, lecture notes",
+    "reason": "With RT/F=25 mV, a tenfold gradient gives 25 ln(10) mV. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(25*log(10), digits: 16)",
+    "approx": 57.564627324851145,
+    "atol": 1e-12
+  },
+  {
+    "id": "mbio_membrane_time_constant",
+    "source": "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes",
+    "reference": "MIT 9.40 Introduction to Neural Computation, lecture notes",
+    "reason": "Membrane time constant tau=Rm Cm; 2 times 10 in consistent units gives 20 ms.",
+    "expr": "2*10",
+    "exact": "20"
+  },
+  {
+    "id": "mbio_leaky_neuron_steady_voltage",
+    "source": "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes",
+    "reference": "MIT 9.40 Introduction to Neural Computation, lecture notes",
+    "reason": "Steady voltage EL+RI=-65+5*2=-55 mV.",
+    "expr": "-65+5*2",
+    "exact": "-55"
+  },
+  {
+    "id": "mbio_integrate_fire_firing_rate",
+    "source": "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes",
+    "reference": "MIT 9.40 Introduction to Neural Computation, lecture notes",
+    "reason": "Rate is 1000/(tau ln2) Hz for tau=10 ms and the same voltage ratio 2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1000/(10*log(2)), digits: 16)",
+    "approx": 144.26950408889635,
+    "atol": 1e-12
+  },
+  {
+    "id": "mbio_sodium_conductance_gating",
+    "source": "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes",
+    "reference": "MIT 9.40 Introduction to Neural Computation, lecture notes",
+    "reason": "gNa=gbar m^3 h=120*(1/2)^3*(1/2)=15/2.",
+    "expr": "120*(1/2)^3*(1/2)",
+    "exact": "15/2"
+  },
+  {
+    "id": "mbio_potassium_conductance_gating",
+    "source": "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes",
+    "reference": "MIT 9.40 Introduction to Neural Computation, lecture notes",
+    "reason": "gK=gbar n^4=36*(1/2)^4=9/4.",
+    "expr": "36*(1/2)^4",
+    "exact": "9/4"
+  },
+  {
+    "id": "mbio_ionic_current_driving_force",
+    "source": "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes",
+    "reference": "MIT 9.40 Introduction to Neural Computation, lecture notes",
+    "reason": "Ionic current g(V-E)=(1/2)(-60+80)=10 in scaled units.",
+    "expr": "(1/2)*(-60-(-80))",
+    "exact": "10"
+  },
+  {
+    "id": "mbio_fitzhugh_nagumo_nullcline_value",
+    "source": "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes",
+    "reference": "MIT 9.40 Introduction to Neural Computation, lecture notes",
+    "reason": "The v-nullcline w=v-v^3/3+I at v=1, I=1/3 gives 1-1/3+1/3=1.",
+    "expr": "1-1^3/3+1/3",
+    "exact": "1"
+  },
+  {
+    "id": "mbio_fitzhugh_nagumo_jacobian_trace",
+    "source": "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes",
+    "reference": "MIT 9.40 Introduction to Neural Computation, lecture notes",
+    "reason": "Jacobian trace is 1-v^2-epsilon b; at v=0, epsilon=1/10, b=4/5 this is 23/25.",
+    "expr": "1-0^2-(1/10)*(4/5)",
+    "exact": "23/25"
+  },
+  {
+    "id": "mbio_fitzhugh_nagumo_jacobian_determinant",
+    "source": "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes",
+    "reference": "MIT 9.40 Introduction to Neural Computation, lecture notes",
+    "reason": "Determinant epsilon(b(1-v^2)+1) at v=0, epsilon=1/10, b=4/5 equals 9/50.",
+    "expr": "(1/10)*((4/5)*(1-0^2)+1)",
+    "exact": "9/50"
+  },
+  {
+    "id": "mbio_morris_lecar_activation_midpoint",
+    "source": "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes",
+    "reference": "MIT 9.40 Introduction to Neural Computation, lecture notes",
+    "reason": "m_inf=(1+tanh((V-V1)/V2))/2 equals 1/2 at V=V1 since tanh(0)=0.",
+    "expr": "(1+tanh(0))/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "mbio_morris_lecar_recovery_steady_state",
+    "source": "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes",
+    "reference": "MIT 9.40 Introduction to Neural Computation, lecture notes",
+    "reason": "w_inf=(1+tanh(1))/2 when (V-V3)/V4=1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric((1+tanh(1))/2, digits: 16)",
+    "approx": 0.880797077977882,
+    "atol": 1e-14
+  },
+  {
+    "id": "mbio_cable_length_constant",
+    "source": "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes",
+    "reference": "MIT 9.40 Introduction to Neural Computation, lecture notes",
+    "reason": "Length constant sqrt(rm/ri)=sqrt(100/4)=5 in scaled units.",
+    "expr": "sqrt(100/4)",
+    "exact": "5"
+  },
+  {
+    "id": "mbio_cable_voltage_attenuation",
+    "source": "https://ocw.mit.edu/courses/9-40-introduction-to-neural-computation-spring-2018/pages/lecture-notes",
+    "reference": "MIT 9.40 Introduction to Neural Computation, lecture notes",
+    "reason": "Voltage decays as exp(-x/lambda); at x/lambda=ln2 the factor is 1/2, checked numerically. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(exp(-log(2)), digits: 16)",
+    "approx": 0.5,
+    "atol": 1e-14
+  }
+]

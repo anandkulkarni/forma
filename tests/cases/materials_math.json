@@ -1,0 +1,287 @@
+[
+  {
+    "id": "mat_bcc_packing_fraction",
+    "source": "https://openstax.org/books/chemistry/pages/10-summary",
+    "reference": "OpenStax Chemistry 10.6, Lattice Structures in Crystalline Solids",
+    "reason": "BCC atoms touch along the body diagonal, sqrt(3) a=4r; two spheres in a^3 give packing pi sqrt(3)/8. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(pi*sqrt(3)/8, digits: 16)",
+    "approx": 0.680174761587832,
+    "atol": 1e-14
+  },
+  {
+    "id": "mat_fcc_crystal_density",
+    "source": "https://openstax.org/books/chemistry/pages/10-summary",
+    "reference": "OpenStax Chemistry 10.6, Lattice Structures in Crystalline Solids",
+    "reason": "Density rho=nM/(N_A a^3) with n=4, M=60 g/mol, N_A=6e23/mol and a=4e-8 cm gives 240/38.4=25/4 g/cm^3.",
+    "expr": "4*60/(6*10^23*(4*10^-8)^3)",
+    "exact": "25/4"
+  },
+  {
+    "id": "mat_bcc_crystal_density",
+    "source": "https://openstax.org/books/chemistry/pages/10-summary",
+    "reference": "OpenStax Chemistry 10.6, Lattice Structures in Crystalline Solids",
+    "reason": "Density rho=nM/(N_A a^3) with n=2, M=90 g/mol, N_A=6e23/mol and a=5e-8 cm gives 180/75=12/5 g/cm^3.",
+    "expr": "2*90/(6*10^23*(5*10^-8)^3)",
+    "exact": "12/5"
+  },
+  {
+    "id": "mat_hcp_ideal_c_over_a",
+    "source": "https://openstax.org/books/chemistry/pages/10-summary",
+    "reference": "OpenStax Chemistry 10.6, Lattice Structures in Crystalline Solids",
+    "reason": "Ideal hexagonal close packing of equal spheres has axial ratio c/a=sqrt(8/3). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(8/3), digits: 16)",
+    "approx": 1.632993161855452,
+    "atol": 1e-14
+  },
+  {
+    "id": "mat_cubic_d110_spacing",
+    "source": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/crystalline-materials/18-x-ray-diffraction-techniques/",
+    "reference": "MIT 3.091SC Session 18, X-Ray Diffraction Techniques (Bragg law and selection rules)",
+    "reason": "Cubic plane spacing d=a/sqrt(h^2+k^2+l^2); for a=4 and (110), d=4/sqrt(2)=2 sqrt(2). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(4/sqrt(1^2+1^2+0^2), digits: 16)",
+    "approx": 2.82842712474619,
+    "atol": 1e-14
+  },
+  {
+    "id": "mat_cubic_d111_spacing",
+    "source": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/crystalline-materials/18-x-ray-diffraction-techniques/",
+    "reference": "MIT 3.091SC Session 18, X-Ray Diffraction Techniques (Bragg law and selection rules)",
+    "reason": "For a=6 and (111), d=6/sqrt(3)=2 sqrt(3). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(6/sqrt(1^2+1^2+1^2), digits: 16)",
+    "approx": 3.464101615137755,
+    "atol": 1e-14
+  },
+  {
+    "id": "mat_bragg_sine_first_order",
+    "source": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/crystalline-materials/18-x-ray-diffraction-techniques/",
+    "reference": "MIT 3.091SC Session 18, X-Ray Diffraction Techniques (Bragg law and selection rules)",
+    "reason": "Bragg law lambda=2 d sin(theta) with lambda=3/2 and d=3 gives sin(theta)=(3/2)/6=1/4.",
+    "expr": "(3/2)/(2*3)",
+    "exact": "1/4"
+  },
+  {
+    "id": "mat_bragg_angle_first_order",
+    "source": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/crystalline-materials/18-x-ray-diffraction-techniques/",
+    "reference": "MIT 3.091SC Session 18, X-Ray Diffraction Techniques (Bragg law and selection rules)",
+    "reason": "Inverting sin(theta)=1/4 gives the first-order Bragg angle asin(1/4) in radians. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(asin(1/4), digits: 16)",
+    "approx": 0.252680255142079,
+    "atol": 1e-14
+  },
+  {
+    "id": "mat_bragg_sine_second_order",
+    "source": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/crystalline-materials/18-x-ray-diffraction-techniques/",
+    "reference": "MIT 3.091SC Session 18, X-Ray Diffraction Techniques (Bragg law and selection rules)",
+    "reason": "Second order obeys 2 lambda=2 d sin(theta); lambda=2 and d=6 give sin(theta)=4/12=1/3.",
+    "expr": "2*2/(2*6)",
+    "exact": "1/3"
+  },
+  {
+    "id": "mat_bragg_max_order",
+    "source": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/crystalline-materials/18-x-ray-diffraction-techniques/",
+    "reference": "MIT 3.091SC Session 18, X-Ray Diffraction Techniques (Bragg law and selection rules)",
+    "reason": "Orders satisfy n<=2d/lambda; d=5 and lambda=3 give floor(10/3)=3 as the highest possible order.",
+    "expr": "floor(2*5/3)",
+    "exact": "3"
+  },
+  {
+    "id": "mat_bandgap_cutoff_wavelength",
+    "source": "https://ocw.mit.edu/courses/3-15-electrical-optical-magnetic-materials-and-devices-fall-2006/a3b94baf512eac5e3272b6f2f9b59467_lecture1.pdf",
+    "reference": "MIT 3.15 Handout 1, Carrier Fundamentals (band gaps, ni, Fermi function)",
+    "reason": "Cutoff wavelength in micrometers is 1.24/Eg(eV); Eg=1.55 eV gives 1.24/1.55=4/5 micrometer.",
+    "expr": "1.24/1.55",
+    "exact": "4/5"
+  },
+  {
+    "id": "mat_bandgap_from_wavelength",
+    "source": "https://ocw.mit.edu/courses/3-15-electrical-optical-magnetic-materials-and-devices-fall-2006/a3b94baf512eac5e3272b6f2f9b59467_lecture1.pdf",
+    "reference": "MIT 3.15 Handout 1, Carrier Fundamentals (band gaps, ni, Fermi function)",
+    "reason": "Inverting lambda=1.24/Eg at lambda=0.62 micrometer gives Eg=1.24/0.62=2 eV.",
+    "expr": "1.24/0.62",
+    "exact": "2"
+  },
+  {
+    "id": "mat_silicon_cutoff_wavelength",
+    "source": "https://ocw.mit.edu/courses/3-15-electrical-optical-magnetic-materials-and-devices-fall-2006/a3b94baf512eac5e3272b6f2f9b59467_lecture1.pdf",
+    "reference": "MIT 3.15 Handout 1, Carrier Fundamentals (band gaps, ni, Fermi function)",
+    "reason": "Silicon Eg=1.12 eV gives cutoff 1.24/1.12 micrometers. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1.24/1.12, digits: 16)",
+    "approx": 1.107142857142857,
+    "atol": 1e-14
+  },
+  {
+    "id": "mat_gaas_cutoff_wavelength",
+    "source": "https://ocw.mit.edu/courses/3-15-electrical-optical-magnetic-materials-and-devices-fall-2006/a3b94baf512eac5e3272b6f2f9b59467_lecture1.pdf",
+    "reference": "MIT 3.15 Handout 1, Carrier Fundamentals (band gaps, ni, Fermi function)",
+    "reason": "GaAs Eg=1.424 eV gives cutoff 1.24/1.424 micrometers. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1.24/1.424, digits: 16)",
+    "approx": 0.870786516853933,
+    "atol": 1e-14
+  },
+  {
+    "id": "mat_thermal_energy_300k_ev",
+    "source": "https://ocw.mit.edu/courses/3-15-electrical-optical-magnetic-materials-and-devices-fall-2006/a3b94baf512eac5e3272b6f2f9b59467_lecture1.pdf",
+    "reference": "MIT 3.15 Handout 1, Carrier Fundamentals (band gaps, ni, Fermi function)",
+    "reason": "kT at 300 K with k=8.617e-5 eV/K is 0.00008617*300=25851/1000000 eV.",
+    "expr": "0.00008617*300",
+    "exact": "25851/1000000"
+  },
+  {
+    "id": "mat_mass_action_hole_density",
+    "source": "https://ocw.mit.edu/courses/3-15-electrical-optical-magnetic-materials-and-devices-fall-2006/a3b94baf512eac5e3272b6f2f9b59467_lecture1.pdf",
+    "reference": "MIT 3.15 Handout 1, Carrier Fundamentals (band gaps, ni, Fermi function)",
+    "reason": "Mass action np=ni^2 with ni=1e10/cm^3 and n=1e16/cm^3 gives p=1e20/1e16=10000/cm^3.",
+    "expr": "(10^10)^2/10^16",
+    "exact": "10000"
+  },
+  {
+    "id": "mat_fick_flux_down_gradient",
+    "source": "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/j4m0Ye5Qgcg_transcript.pdf",
+    "reference": "MIT 3.091 Lecture 35, Diffusion (Fick first and second laws)",
+    "reason": "Fick first law J=-D dc/dx with D=3 and gradient dc/dx=-4 gives J=12 in consistent units.",
+    "expr": "-3*(-4)",
+    "exact": "12"
+  },
+  {
+    "id": "mat_fick_steady_membrane_flux",
+    "source": "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/j4m0Ye5Qgcg_transcript.pdf",
+    "reference": "MIT 3.091 Lecture 35, Diffusion (Fick first and second laws)",
+    "reason": "Steady flux through a slab is D(c1-c2)/L; D=2, c1-c2=9 and L=6 give 3.",
+    "expr": "2*(11-2)/6",
+    "exact": "3"
+  },
+  {
+    "id": "mat_diffusion_length_scaled",
+    "source": "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/j4m0Ye5Qgcg_transcript.pdf",
+    "reference": "MIT 3.091 Lecture 35, Diffusion (Fick first and second laws)",
+    "reason": "Diffusion length sqrt(Dt) with Dt=9/1000000 gives 3/1000 in consistent length units.",
+    "expr": "sqrt(9/1000000)",
+    "exact": "3/1000"
+  },
+  {
+    "id": "mat_diffusion_time_scale",
+    "source": "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/j4m0Ye5Qgcg_transcript.pdf",
+    "reference": "MIT 3.091 Lecture 35, Diffusion (Fick first and second laws)",
+    "reason": "The time scale L^2/D with L=1/100 and D=1/1000000 is (1/10000)/(1/1000000)=100.",
+    "expr": "(1/100)^2/(1/1000000)",
+    "exact": "100"
+  },
+  {
+    "id": "mat_einstein_diffusivity_scaled",
+    "source": "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/j4m0Ye5Qgcg_transcript.pdf",
+    "reference": "MIT 3.091 Lecture 35, Diffusion (Fick first and second laws)",
+    "reason": "Stokes-Einstein D=kT/(6 pi eta r); with kT=6, eta=1 and r=1 in scaled units, D=1/pi. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(6/(6*pi*1*1), digits: 16)",
+    "approx": 0.318309886183791,
+    "atol": 1e-14
+  },
+  {
+    "id": "mat_random_walk_mean_square",
+    "source": "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/j4m0Ye5Qgcg_transcript.pdf",
+    "reference": "MIT 3.091 Lecture 35, Diffusion (Fick first and second laws)",
+    "reason": "One-dimensional diffusion gives mean square displacement 2Dt; D=3 and t=6 give 36.",
+    "expr": "2*3*6",
+    "exact": "36"
+  },
+  {
+    "id": "mat_fick_second_law_curvature",
+    "source": "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/j4m0Ye5Qgcg_transcript.pdf",
+    "reference": "MIT 3.091 Lecture 35, Diffusion (Fick first and second laws)",
+    "reason": "For c=exp(-x^2/(4Dt)) with D=2 and t=3, c''(0)=-1/(2Dt)=-1/12, so Fick second law gives dc/dt=D c''=-1/6 at the center; this case checks c''(0).",
+    "expr": "subst(diff(exp(-x^2/(4*2*3)), x, 2), x = 0)",
+    "exact": "-1/12",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "mat_arrhenius_rate_scaled",
+    "source": "https://openstax.org/books/chemistry-atoms-first/pages/17-5-collision-theory",
+    "reference": "OpenStax Chemistry: Atoms First 17.5, Collision Theory, eq. 17.91 (Arrhenius)",
+    "reason": "Arrhenius k=A exp(-Ea/(RT)); A=5 and Ea/(RT)=2 give k=5 exp(-2). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(5*exp(-2), digits: 16)",
+    "approx": 0.676676416183064,
+    "atol": 1e-14
+  },
+  {
+    "id": "mat_arrhenius_ratio_e_fold",
+    "source": "https://openstax.org/books/chemistry-atoms-first/pages/17-5-collision-theory",
+    "reference": "OpenStax Chemistry: Atoms First 17.5, Collision Theory, eq. 17.91 (Arrhenius)",
+    "reason": "The ratio k2/k1=exp((Ea/R)(1/T1-1/T2)); Ea/R=600 K, T1=300 K and T2=600 K make the exponent 1, so the ratio is e. Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(600*(1/300-1/600)), digits: 16)",
+    "approx": 2.718281828459045,
+    "atol": 1e-14
+  },
+  {
+    "id": "mat_activation_energy_from_slope",
+    "source": "https://openstax.org/books/chemistry-atoms-first/pages/17-5-collision-theory",
+    "reference": "OpenStax Chemistry: Atoms First 17.5, Collision Theory, eq. 17.91 (Arrhenius)",
+    "reason": "A plot of ln k against 1/T has slope -Ea/R; slope=-10000 K and R=8.314 give Ea=83140 J/mol.",
+    "expr": "10000*8.314",
+    "exact": "83140"
+  },
+  {
+    "id": "mat_arrhenius_log_rate",
+    "source": "https://openstax.org/books/chemistry-atoms-first/pages/17-5-collision-theory",
+    "reference": "OpenStax Chemistry: Atoms First 17.5, Collision Theory, eq. 17.91 (Arrhenius)",
+    "reason": "ln k=ln A-Ea/(RT); ln A=5 and Ea/(RT)=2 give ln k=3.",
+    "expr": "simplify(log(exp(5))-2)",
+    "exact": "3"
+  },
+  {
+    "id": "mat_diffusion_arrhenius_ratio",
+    "source": "https://openstax.org/books/chemistry-atoms-first/pages/17-5-collision-theory",
+    "reference": "OpenStax Chemistry: Atoms First 17.5, Collision Theory, eq. 17.91 (Arrhenius)",
+    "reason": "Diffusivity follows the same Arrhenius form; an exponent change of 2 between temperatures gives ratio exp(2). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(1200*(1/300-1/600)), digits: 16)",
+    "approx": 7.38905609893065,
+    "atol": 1e-14
+  },
+  {
+    "id": "mat_arrhenius_ten_degree_ratio",
+    "source": "https://openstax.org/books/chemistry-atoms-first/pages/17-5-collision-theory",
+    "reference": "OpenStax Chemistry: Atoms First 17.5, Collision Theory, eq. 17.91 (Arrhenius)",
+    "reason": "With Ea/R=5000 K, warming from 300 K to 310 K multiplies k by exp(5000(1/300-1/310)). Rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(5000*(1/300-1/310)), digits: 16)",
+    "approx": 1.711952288735852,
+    "atol": 1e-14
+  },
+  {
+    "id": "mat_lever_alpha_fraction",
+    "source": "https://ocw.mit.edu/courses/3-00-thermodynamics-of-materials-fall-2002/9d835a85570038b811fc002f2e8e5060_lecture_29_oneside.PDF",
+    "reference": "MIT 3.00 Lecture 29, eq. 29.2 (lever rule)",
+    "reason": "Lever rule f_alpha=(C_beta-C0)/(C_beta-C_alpha); C_alpha=20, C0=50 and C_beta=80 give 30/60=1/2.",
+    "expr": "(80-50)/(80-20)",
+    "exact": "1/2"
+  },
+  {
+    "id": "mat_lever_beta_fraction",
+    "source": "https://ocw.mit.edu/courses/3-00-thermodynamics-of-materials-fall-2002/9d835a85570038b811fc002f2e8e5060_lecture_29_oneside.PDF",
+    "reference": "MIT 3.00 Lecture 29, eq. 29.2 (lever rule)",
+    "reason": "Lever rule f_beta=(C0-C_alpha)/(C_beta-C_alpha); C_alpha=10, C0=25 and C_beta=70 give 15/60=1/4.",
+    "expr": "(25-10)/(70-10)",
+    "exact": "1/4"
+  },
+  {
+    "id": "mat_lever_alpha_mass",
+    "source": "https://ocw.mit.edu/courses/3-00-thermodynamics-of-materials-fall-2002/9d835a85570038b811fc002f2e8e5060_lecture_29_oneside.PDF",
+    "reference": "MIT 3.00 Lecture 29, eq. 29.2 (lever rule)",
+    "reason": "With f_alpha=(90-60)/(90-30)=1/2, a 200 g alloy contains 100 g of alpha phase.",
+    "expr": "200*(90-60)/(90-30)",
+    "exact": "100"
+  },
+  {
+    "id": "mat_lever_overall_composition",
+    "source": "https://ocw.mit.edu/courses/3-00-thermodynamics-of-materials-fall-2002/9d835a85570038b811fc002f2e8e5060_lecture_29_oneside.PDF",
+    "reference": "MIT 3.00 Lecture 29, eq. 29.2 (lever rule)",
+    "reason": "Mass balance C0=f_alpha C_alpha+f_beta C_beta with fractions 1/3 and 2/3 at compositions 15 and 75 gives 55.",
+    "expr": "(1/3)*15+(2/3)*75",
+    "exact": "55"
+  },
+  {
+    "id": "mat_gibbs_phase_rule_binary",
+    "source": "https://ocw.mit.edu/courses/3-00-thermodynamics-of-materials-fall-2002/9d835a85570038b811fc002f2e8e5060_lecture_29_oneside.PDF",
+    "reference": "MIT 3.00 Lecture 29, eq. 29.2 (lever rule)",
+    "reason": "Gibbs phase rule F=C-P+2 for a binary two-phase equilibrium gives F=2-2+2=2 degrees of freedom.",
+    "expr": "2-2+2",
+    "exact": "2"
+  }
+]

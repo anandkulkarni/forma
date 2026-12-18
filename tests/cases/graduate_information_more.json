@@ -1,0 +1,542 @@
+[
+  {
+    "id": "ginfo2_exponential_rate2_entropy_nats",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 1.3, differential entropy",
+    "reason": "Exponential rate 2 has entropy 1-ln(2) nats. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1-log(2), digits: 16)",
+    "approx": 0.306852819440055,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_laplace_b2_entropy_nats",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 1.3, differential entropy",
+    "reason": "Laplace scale b=2 has entropy ln(2eb)=ln(4)+1 nats. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(4)+1, digits: 16)",
+    "approx": 2.386294361119891,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_gaussian_var4_entropy_bits",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 1.3, differential entropy",
+    "reason": "Gaussian variance 4 has entropy (1/2)log2(2*pi*e*4) bits. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(2*pi*e*4)/(2*log(2)), digits: 16)",
+    "approx": 3.047095585180641,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_gaussian_zero_entropy_variance",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 1.3, differential entropy",
+    "reason": "Variance 1/(2*pi*e) makes (1/2)log2(2*pi*e*sigma^2)=0 bits.",
+    "expr": "simplify(log(2*pi*e*(1/(2*pi*e)))/(2*log(2)))",
+    "exact": "0"
+  },
+  {
+    "id": "ginfo2_gaussian_diag_cov_4_9_entropy",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 1.3, differential entropy",
+    "reason": "Independent Gaussian coordinates with variances 4 and 9 have entropy (1/2)log2((2*pi*e)^2*36) bits. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log((2*pi*e)^2*36)/(2*log(2)), digits: 16)",
+    "approx": 6.679153671082438,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_gaussian_correlated_rho_three_fifths_entropy",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 1.3, differential entropy",
+    "reason": "Unit variances and correlation 3/5 give determinant 16/25 in the bivariate Gaussian entropy formula. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log((2*pi*e)^2*(16/25))/(2*log(2)), digits: 16)",
+    "approx": 3.77226307547392,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_uniform_width4_entropy_power",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 1.3, differential entropy",
+    "reason": "Entropy power exp(2h)/(2*pi*e) for width-4 uniform, h=ln4, equals 8/(pi*e). Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(8/(pi*e), digits: 16)",
+    "approx": 0.936797304389107,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_de_bruijn_gaussian_var4",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 4.3, local divergence and Fisher information",
+    "reason": "De Bruijn derivative at zero is J/2; Gaussian variance 4 gives J=1/4, hence 1/8 nat per unit added variance.",
+    "expr": "(1/4)/2",
+    "exact": "1/8"
+  },
+  {
+    "id": "ginfo2_stam_gaussian_variances_3_5",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 4.3, local divergence and Fisher information",
+    "reason": "For independent Gaussian summands variances 3 and 5, Fisher information of the sum is 1/(3+5)=1/8.",
+    "expr": "1/(3+5)",
+    "exact": "1/8"
+  },
+  {
+    "id": "ginfo2_cramer_rao_gaussian_mean_n25",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 4.3, local divergence and Fisher information",
+    "reason": "Estimating a Gaussian mean with variance 9 from 25 samples has Cramer-Rao bound 9/25.",
+    "expr": "9/25",
+    "exact": "9/25"
+  },
+  {
+    "id": "ginfo2_gaussian_mmse_var4_noise1",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 17, Gaussian channels",
+    "reason": "Posterior variance for signal variance 4 observed in unit-variance noise is 4*1/(4+1)=4/5.",
+    "expr": "4*1/(4+1)",
+    "exact": "4/5"
+  },
+  {
+    "id": "ginfo2_i_mmse_derivative_snr3",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 17, Gaussian channels",
+    "reason": "I-MMSE derivative is one half the MMSE; unit signal at SNR 3 has MMSE 1/4, giving derivative 1/8 nat per unit SNR.",
+    "expr": "(1/2)*(1/(1+3))",
+    "exact": "1/8"
+  },
+  {
+    "id": "ginfo2_gaussian_mi_rho_three_fifths",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 1.3, differential entropy",
+    "reason": "Jointly Gaussian correlation 3/5 gives mutual information -(1/2)log2(1-9/25) bits. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-log(1-9/25)/(2*log(2)), digits: 16)",
+    "approx": 0.321928094887362,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_parallel_gaussian_mi_snr_3_8",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 17, Gaussian channels",
+    "reason": "Parallel Gaussian mutual informations at SNRs 3 and 8 sum to (1/2)(log2(4)+log2(9)) bits. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((log(4)+log(9))/(2*log(2)), digits: 16)",
+    "approx": 2.584962500721156,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_waterfilling_noises_1_4_power5_capacity",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 17, Gaussian channels",
+    "reason": "Noise powers 1 and 4 with total power 5 water-fill at level 5, allocations 4 and 1, capacity (1/2)(log2(5)+log2(5/4)). Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((log(5)+log(5/4))/(2*log(2)), digits: 16)",
+    "approx": 1.321928094887362,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_colored_noise_eigenvalues_1_9_capacity",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 17, Gaussian channels",
+    "reason": "Colored-noise eigenvalues 1 and 9 with power 6 water-fill only the first mode, capacity (1/2)log2(7) bits. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(1+6)/(2*log(2)), digits: 16)",
+    "approx": 1.403677461028802,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_mimo_waterfilling_gains_3_8_capacity",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 17, Gaussian channels",
+    "reason": "MIMO eigen-gains 3 and 8, unit noise, total power 5 give water level 131/48 and capacity (1/2)sum log2(g_i*nu). Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((log(3*131/48)+log(8*131/48))/(2*log(2)), digits: 16)",
+    "approx": 3.740941751176872,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_fading_jensen_gap_snr_0_15",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 17, Gaussian channels",
+    "reason": "SNR equally 0 or 15 has mean capacity 1 bit; Jensen gap versus SNR 15/2 is (1/2)log2(17/2)-1. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(17/2)/(2*log(2))-1, digits: 16)",
+    "approx": 0.54373142062517,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_bsc_dispersion_p_tenth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 20, channel dispersion and strong converse",
+    "reason": "BSC dispersion at crossover 1/10 is p(1-p)[log2((1-p)/p)]^2 bits^2. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((1/10)*(9/10)*(log(9)/log(2))^2, digits: 16)",
+    "approx": 0.904358206329214,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_bec_dispersion_erasure_quarter",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 20, channel dispersion and strong converse",
+    "reason": "BEC dispersion at erasure probability 1/4 is (1/4)(3/4)=3/16 bits^2.",
+    "expr": "(1/4)*(3/4)",
+    "exact": "3/16"
+  },
+  {
+    "id": "ginfo2_awgn_dispersion_snr3",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 20, channel dispersion and strong converse",
+    "reason": "AWGN dispersion at SNR 3 is (1-(1+3)^-2)/(2(ln2)^2) bits^2. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((1-(1+3)^(-2))/(2*log(2)^2), digits: 16)",
+    "approx": 0.975641709846379,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_bsc_normal_approx_rate_n100_eps_tenth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 20, channel dispersion and strong converse",
+    "reason": "Normal approximation at n=100, error 1/10: C-sqrt(V/n)Q^-1(1/10)+(log2 n)/(2n), Q^-1(1/10)=1.2815515655446004. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((1-(-((1/10)*log(1/10)+(9/10)*log(9/10))/log(2)))-sqrt((9/100)*(log(9)/log(2))^2/100)*1.2815515655446004+log(100)/(200*log(2)), digits: 16)",
+    "approx": 0.442351016911871,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_awgn_normal_approx_rate_n1000_snr3",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 20, channel dispersion and strong converse",
+    "reason": "Normal approximation at n=1000, SNR 3, error 1/1000: C-sqrt(V/n)Q^-1(1/1000)+(log2 n)/(2n), Q^-1=3.090232306167813. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(4)/(2*log(2))-sqrt(((1-(1+3)^(-2))/(2*log(2)^2))/1000)*3.090232306167813+log(1000)/(2000*log(2)), digits: 16)",
+    "approx": 0.908458670599124,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_gaussian_source_varentropy_bits",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 20, channel dispersion and strong converse",
+    "reason": "Scalar Gaussian varentropy is 1/2 nat^2, i.e. 1/(2(ln2)^2) bits^2. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1/(2*log(2)^2), digits: 16)",
+    "approx": 1.040684490502804,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_gallager_e0_rho1_bsc_tenth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 15 and 22, achievability and error exponents",
+    "reason": "Gallager E0(1) for BSC crossover 1/10 is 1-log2(1+2sqrt(p(1-p))). Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1-log(1+2*sqrt((1/10)*(9/10)))/log(2), digits: 16)",
+    "approx": 0.321928094887362,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_gallager_e0_rho_half_bsc_tenth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 15 and 22, achievability and error exponents",
+    "reason": "Gallager E0(1/2) for BSC crossover 1/10 from -log2 sum_y[sum_x (1/2)P(y|x)^(2/3)]^(3/2). Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-log(2*((1/2)*((9/10)^(2/3)+(1/10)^(2/3)))^(3/2))/log(2), digits: 16)",
+    "approx": 0.202045259719766,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_random_coding_exponent_rho1_rate_quarter",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 15 and 22, achievability and error exponents",
+    "reason": "At rho=1 and rate 1/4, BSC(1/10) random-coding exponent candidate is E0(1)-1/4. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1-log(1+2*sqrt((1/10)*(9/10)))/log(2)-1/4, digits: 16)",
+    "approx": 0.071928094887362,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_bhattacharyya_distance_bsc_tenth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 15 and 22, achievability and error exponents",
+    "reason": "Bhattacharyya coefficient between BSC output laws is 2sqrt(p(1-p)); distance is -log2 of it at p=1/10. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-log(2*sqrt((1/10)*(9/10)))/log(2), digits: 16)",
+    "approx": 0.736965594166206,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_stein_exponent_bern_fifth_vs_half",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 10-13, binary hypothesis testing",
+    "reason": "Stein exponent D(Bern(1/5)||Bern(1/2)) in bits. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(((1/5)*log((1/5)/(1/2))+(4/5)*log((4/5)/(1/2)))/log(2), digits: 16)",
+    "approx": 0.278071905112638,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_reverse_stein_exponent_half_vs_fifth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 10-13, binary hypothesis testing",
+    "reason": "Reverse Stein exponent D(Bern(1/2)||Bern(1/5)) in bits. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(((1/2)*log((1/2)/(1/5))+(1/2)*log((1/2)/(4/5)))/log(2), digits: 16)",
+    "approx": 0.321928094887362,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_hellinger_affinity_bern_quarter_half",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 10-13, binary hypothesis testing",
+    "reason": "Hellinger affinity sqrt(1/8)+sqrt(3/8) for Bern(1/4) versus Bern(1/2). Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(1/8)+sqrt(3/8), digits: 16)",
+    "approx": 0.965925826289068,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_renyi_half_bern_quarter_half",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 10-13, binary hypothesis testing",
+    "reason": "Renyi divergence of order 1/2 is -2log2 of the Hellinger affinity. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-2*log(sqrt(1/8)+sqrt(3/8))/log(2), digits: 16)",
+    "approx": 0.100031373047009,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_chi_square_bern_quarter_half",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 10-13, binary hypothesis testing",
+    "reason": "Chi-square divergence Bern(1/4) from Bern(1/2) is 2*(1/4)^2/(1/2)=1/4.",
+    "expr": "2*(1/4)^2/(1/2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "ginfo2_renyi2_bern_quarter_half",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 10-13, binary hypothesis testing",
+    "reason": "Renyi divergence order 2 is log2(1+chi-square)=log2(5/4) bits. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(5/4)/log(2), digits: 16)",
+    "approx": 0.321928094887362,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_pinsker_tv_bound_bern_quarter_half",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 10-13, binary hypothesis testing",
+    "reason": "Pinsker bound sqrt(D_nats/2) for Bern(1/4) versus Bern(1/2). Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt((((1/4)*log((1/4)/(1/2))+(3/4)*log((3/4)/(1/2))))/2), digits: 16)",
+    "approx": 0.255746002843776,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_bretagnolle_huber_tv_bound",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 10-13, binary hypothesis testing",
+    "reason": "Bretagnolle-Huber bound sqrt(1-exp(-D_nats)) for Bern(1/4) versus Bern(1/2). Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(1-exp(-((1/4)*log((1/4)/(1/2))+(3/4)*log((3/4)/(1/2))))), digits: 16)",
+    "approx": 0.350167566599676,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_sprt_upper_threshold_alpha_beta_hundredth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 10-13, binary hypothesis testing",
+    "reason": "Wald SPRT upper log-likelihood threshold log((1-beta)/alpha) at alpha=beta=1/100 is log(99) nats. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(99), digits: 16)",
+    "approx": 4.59511985013459,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_sprt_expected_sample_size_bern",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 10-13, binary hypothesis testing",
+    "reason": "Wald ASN approximation numerator (98/100)log(99) divided by D_nats(Bern(1/4)||Bern(1/2)). Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(((98/100)*log(99))/((1/4)*log((1/4)/(1/2))+(3/4)*log((3/4)/(1/2))), digits: 16)",
+    "approx": 34.425100264919536,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_local_divergence_bernoulli_quarter_step",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 4.3, local divergence and Fisher information",
+    "reason": "Local divergence (1/2)J delta^2 for Bernoulli p=1/4, J=16/3, delta=3/100 gives 3/1250 nat.",
+    "expr": "(1/2)*(16/3)*(3/100)^2",
+    "exact": "3/1250"
+  },
+  {
+    "id": "ginfo2_hoeffding_tradeoff_slope_bern",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 10-13, binary hypothesis testing",
+    "reason": "Hoeffding tradeoff at tilted Bern(2/5) between Bern(1/5) and Bern(1/2): exponent pair sum D(2/5||1/5)+D(2/5||1/2) bits. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((((2/5)*log((2/5)/(1/5))+(3/5)*log((3/5)/(4/5)))+((2/5)*log((2/5)/(1/2))+(3/5)*log((3/5)/(1/2))))/log(2), digits: 16)",
+    "approx": 0.180026905978025,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_rcu_bound_exponent_n50_gap_tenth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 15 and 22, achievability and error exponents",
+    "reason": "Random-coding union bound exponent scale 2^(-n(C-R)) at n=50 and gap 1/10 bit equals 2^-5, evaluated as exp(-5ln2). Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-5*log(2)), digits: 16)",
+    "approx": 0.03125,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_soft_covering_rate_gap_n100",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 15 and 22, achievability and error exponents",
+    "reason": "Soft-covering excess-rate scale (log2 n)/n at n=100 is log2(100)/100 bits. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(100)/(100*log(2)), digits: 16)",
+    "approx": 0.066438561897747,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_markov_entropy_rate_asymmetric",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 5.5, entropy rate",
+    "reason": "Chain transitions (9/10,1/10),(1/2,1/2) has stationary (5/6,1/6); entropy rate (5/6)h(1/10)+1/6. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((5/6)*(-((1/10)*log(1/10)+(9/10)*log(9/10))/log(2))+1/6, digits: 16)",
+    "approx": 0.557496327991068,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_markov_entropy_rate_flip_fifth",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 5.5, entropy rate",
+    "reason": "Symmetric two-state chain with flip probability 1/5 has entropy rate h(1/5). Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-((1/5)*log(1/5)+(4/5)*log(4/5))/log(2), digits: 16)",
+    "approx": 0.721928094887362,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_gaussian_ar1_entropy_rate_innovation3",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 5.5, entropy rate",
+    "reason": "Gaussian AR(1) entropy rate depends on innovation variance 3: (1/2)log2(2*pi*e*3). Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(2*pi*e*3)/(2*log(2)), digits: 16)",
+    "approx": 2.839576835541219,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_colored_gaussian_entropy_rate_eigs_1_9",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 5.5, entropy rate",
+    "reason": "Two-sample colored Gaussian entropy per sample with covariance eigenvalues 1 and 9 is (1/4)log2((2*pi*e)^2*9). Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log((2*pi*e)^2*9)/(4*log(2)), digits: 16)",
+    "approx": 2.839576835541219,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_arithmetic_coding_interval_width",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 9, universal compression",
+    "reason": "Arithmetic-coding interval width multiplies symbol probabilities 1/2,1/4,1/2 to 1/16.",
+    "expr": "(1/2)*(1/4)*(1/2)",
+    "exact": "1/16"
+  },
+  {
+    "id": "ginfo2_arithmetic_coding_length_bound",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 9, universal compression",
+    "reason": "Sequence probability 1/16 gives arithmetic code length at most -log2(1/16)+2=6 bits.",
+    "expr": "simplify(log(16)/log(2))+2",
+    "exact": "6"
+  },
+  {
+    "id": "ginfo2_kt_predictive_probability_3_of_10",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 9, universal compression",
+    "reason": "Krichevsky-Trofimov predictive probability after 3 ones in 10 trials is (3+1/2)/(10+1)=7/22.",
+    "expr": "(3+1/2)/(10+1)",
+    "exact": "7/22"
+  },
+  {
+    "id": "ginfo2_kt_sequence_probability_2_of_4",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 9, universal compression",
+    "reason": "KT probability of a specified sequence with 2 ones in 4 trials is Beta(5/2,5/2)/Beta(1/2,1/2)=3/128.",
+    "expr": "3/128",
+    "exact": "3/128"
+  },
+  {
+    "id": "ginfo2_kt_code_length_2_of_4",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 9, universal compression",
+    "reason": "KT code length for that sequence is -log2(3/128)=log2(128/3) bits. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(128/3)/log(2), digits: 16)",
+    "approx": 5.415037499278844,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_universal_redundancy_half_log_n100",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 9, universal compression",
+    "reason": "Leading universal-coding redundancy scale (1/2)log2(n) at n=100 is log2(10) bits total. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(100)/(2*log(2)), digits: 16)",
+    "approx": 3.321928094887362,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_shannon_fano_elias_length_p_three_tenths",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 6, variable-length lossless compression",
+    "reason": "Shannon-Fano-Elias length ceil(-log2(3/10))+1 equals 3 bits.",
+    "expr": "floor(-log(3/10)/log(2))+2",
+    "exact": "3"
+  },
+  {
+    "id": "ginfo2_elias_gamma_length_13",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 6, variable-length lossless compression",
+    "reason": "Elias gamma length for 13 is 2*floor(log2(13))+1=7 bits.",
+    "expr": "2*floor(log(13)/log(2))+1",
+    "exact": "7"
+  },
+  {
+    "id": "ginfo2_golomb_parameter_geometric_half",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 6, variable-length lossless compression",
+    "reason": "For geometric success probability 1/2, optimal Golomb parameter ceil(-ln2/ln(1/2))=1.",
+    "expr": "simplify(-log(2)/log(1/2))",
+    "exact": "1"
+  },
+  {
+    "id": "ginfo2_lz78_phrase_rate_bound_c64_n1024",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 9, universal compression",
+    "reason": "LZ78 rate scale c log2(c)/n at c=64 phrases and n=1024 symbols is 64*6/1024=3/8 bit per symbol, evaluated via log. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(64*log(64)/(1024*log(2)), digits: 16)",
+    "approx": 0.375,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_hexagonal_lattice_second_moment",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 18, lattice codes",
+    "reason": "Hexagonal lattice normalized second moment is 5/(36sqrt(3)). Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(5/(36*sqrt(3)), digits: 16)",
+    "approx": 0.080187537387448,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_hexagonal_shaping_gain_db",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 18, lattice codes",
+    "reason": "Shaping gain of hexagonal over cubic lattice is 10log10((1/12)/(5/(36sqrt(3)))) dB. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(10*log((1/12)/(5/(36*sqrt(3))))/log(10), digits: 16)",
+    "approx": 0.167118777434747,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_feedback_schalkwijk_kailath_exponent_scale",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 21, feedback and directed information",
+    "reason": "Schalkwijk-Kailath doubly exponential scale: log2(log2(1/Pe)) at Pe=2^-64 equals 6, via nested logs. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(log(2^64)/log(2))/log(2), digits: 16)",
+    "approx": 6,
+    "atol": 1e-14
+  },
+  {
+    "id": "ginfo2_directed_information_deterministic_feedback",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 21, feedback and directed information",
+    "reason": "With X1 fair, Y1=X1, X2=Y1, directed information I(X1;Y1)+I(X2;Y2|Y1) for Y2=X2 is 1+0=1 bit.",
+    "expr": "1+0",
+    "exact": "1"
+  },
+  {
+    "id": "ginfo2_separation_gaussian_distortion_bandwidth2",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25.3, lossy joint source-channel coding",
+    "reason": "Source variance 4, two AWGN uses at SNR 3 give total rate 2 bits, so R(D)=(1/2)log2(4/D)=2 yields D=1/4.",
+    "expr": "4/2^(2*2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "ginfo2_source_channel_separation_rate_gap",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/",
+    "reference": "MIT 6.441 Lecture Notes Ch. 25.3, lossy joint source-channel coding",
+    "reason": "Gaussian source variance 9 at distortion 1 needs (1/2)log2(9) bits; gap over one AWGN use at SNR 3 (1 bit) is that minus 1. Independently derived value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(9)/(2*log(2))-1, digits: 16)",
+    "approx": 0.584962500721156,
+    "atol": 1e-14
+  }
+]

@@ -1,0 +1,379 @@
+[
+  {
+    "id": "aac21_orbit_stabilizer_s5_point",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701 Algebra I, group actions",
+    "reason": "S5 acts transitively on 5 points; stabilizer S4 has order 24, orbit size 120/24=5.",
+    "expr": "120/24",
+    "exact": "5"
+  },
+  {
+    "id": "aac21_burnside_necklace_4_beads_2_colors",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701, group actions/Burnside",
+    "reason": "Binary necklaces length4: (2^4+2+2^2+2)/4=6.",
+    "expr": "(2^4+2+2^2+2)/4",
+    "exact": "6"
+  },
+  {
+    "id": "aac21_burnside_square_3_colors",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701, group actions/Burnside",
+    "reason": "Colorings of square vertices 3 colors up to rotation: (81+3+9+3)/4=24.",
+    "expr": "(3^4+3+3^2+3)/4",
+    "exact": "24"
+  },
+  {
+    "id": "aac21_semidirect_z7_z3_order",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701, semidirect products",
+    "reason": "Nonabelian group order21 =7*3.",
+    "expr": "7*3",
+    "exact": "21"
+  },
+  {
+    "id": "aac21_sylow7_subgroups_order21",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701, Sylow theorems",
+    "reason": "A Sylow count divides 3 and is 1 modulo 7. Only 1 satisfies both tests.",
+    "expr": "sum(n in 1..3, if (3/n=floor(3/n)) and ((n-1)/7=floor((n-1)/7)) then n else 0)",
+    "exact": "1"
+  },
+  {
+    "id": "aac21_elements_order7_in_s7",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701, permutation groups",
+    "reason": "7-cycles in S7: 7!/7=720.",
+    "expr": "product(i in 1..7, i)/7",
+    "exact": "720"
+  },
+  {
+    "id": "aac21_conjugacy_class_5cycle_s5",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701, conjugacy classes",
+    "reason": "5-cycles: 5!/5=24.",
+    "expr": "product(i in 1..5, i)/5",
+    "exact": "24"
+  },
+  {
+    "id": "aac21_free_abelian_rank_torsion_index",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701, finitely generated abelian groups",
+    "reason": "Z^2 x Z/6 has rank2; torsion order6; rank+torsion=8.",
+    "expr": "2+6",
+    "exact": "8"
+  },
+  {
+    "id": "aac21_abelian_groups_order_360_count",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701, classification of finite abelian groups",
+    "reason": "360=2^3*3^2*5; p3*p2*p1=3*2*1=6.",
+    "expr": "3*2*1",
+    "exact": "6"
+  },
+  {
+    "id": "aac21_homomorphisms_z12_to_z18_count",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701, homomorphisms of cyclic groups",
+    "reason": "Hom(Z/12,Z/18) has gcd(12,18)=6 elements, counted by 12a=0 mod18.",
+    "expr": "sum(a in 0..17, if ((12*a)-18*floor((12*a)/18)) = 0 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "aac21_homomorphisms_z20_to_z30_count",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701, homomorphisms of cyclic groups",
+    "reason": "Count gcd(20,30)=10 via 20a=0 mod30.",
+    "expr": "sum(a in 0..29, if ((20*a)-30*floor((20*a)/30)) = 0 then 1 else 0)",
+    "exact": "10"
+  },
+  {
+    "id": "aac21_automorphisms_z2_z4_count",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701, automorphisms",
+    "reason": "Image of the order-4 generator has 4 choices; image of the independent order-2 generator then has 2 choices, giving 8 automorphisms.",
+    "expr": "2*4",
+    "exact": "8"
+  },
+  {
+    "id": "aac21_gl3_f2_order",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701, general linear groups",
+    "reason": "|GL3(F2)|=(8-1)(8-2)(8-4)=168.",
+    "expr": "(2^3-1)*(2^3-2)*(2^3-4)",
+    "exact": "168"
+  },
+  {
+    "id": "aac21_sl2_f5_order",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701, special linear groups",
+    "reason": "|SL2(F5)|=5*(25-1)=120.",
+    "expr": "5*(5^2-1)",
+    "exact": "120"
+  },
+  {
+    "id": "aac21_psl2_f7_order",
+    "source": "https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_full_lec.pdf",
+    "reference": "MIT 18.701, projective linear groups",
+    "reason": "|PSL2(F7)|=7*(49-1)/2=168.",
+    "expr": "7*(7^2-1)/2",
+    "exact": "168"
+  },
+  {
+    "id": "aac21_polynomial_division_remainder_value",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702 Algebra II, polynomial rings",
+    "reason": "x^3-2x+5 divided by x-1 remainder f(1)=4.",
+    "expr": "1-2+5",
+    "exact": "4"
+  },
+  {
+    "id": "aac21_irreducible_quadratics_f3_count",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, finite fields/polynomials",
+    "reason": "Count (3^2-3)/2=3 monic irreducible quadratics over F3.",
+    "expr": "(3^2-3)/2",
+    "exact": "3"
+  },
+  {
+    "id": "aac21_irreducible_cubics_f2_count",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, finite fields/polynomials",
+    "reason": "(2^3-2)/3=2 monic irreducible cubics over F2.",
+    "expr": "(2^3-2)/3",
+    "exact": "2"
+  },
+  {
+    "id": "aac21_irreducible_quartics_f2_count",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, finite fields/polynomials",
+    "reason": "(16-4-2+? Mobius) (2^4-2^2)/4=3.",
+    "expr": "(2^4-2^2)/4",
+    "exact": "3"
+  },
+  {
+    "id": "aac21_crt_z60_product_size",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, Chinese remainder theorem",
+    "reason": "Z/60 iso Z/4xZ/3xZ/5 sizes product60.",
+    "expr": "4*3*5",
+    "exact": "60"
+  },
+  {
+    "id": "aac21_nilradical_z72_size",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, nilpotents",
+    "reason": "Nilpotents mod72 are multiples of6: 12 elements.",
+    "expr": "sum(a in 0..71, if ((a)-6*floor((a)/6)) = 0 then 1 else 0)",
+    "exact": "12"
+  },
+  {
+    "id": "aac21_jacobson_radical_z36_size",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, maximal ideals",
+    "reason": "Intersection maximal ideals (2),(3) in Z/36 is multiples of6:6 elements.",
+    "expr": "sum(a in 0..35, if ((a)-6*floor((a)/6)) = 0 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "aac21_units_polynomial_ring_f5_count",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, polynomial rings",
+    "reason": "Units of F5[x] are nonzero constants:4.",
+    "expr": "5-1",
+    "exact": "4"
+  },
+  {
+    "id": "aac21_eisenstein_prime_7_splits_check",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, quadratic integer rings",
+    "reason": "7= (3+omega?) norm a^2-ab+b^2 with a=3,b=1 gives7, so splits; value7.",
+    "expr": "3^2-3*1+1^2",
+    "exact": "7"
+  },
+  {
+    "id": "aac21_ideal_norm_gaussian_2_plus_i",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, ideals in quadratic rings",
+    "reason": "Norm of ideal (2+i) equals |N(2+i)|=5.",
+    "expr": "2^2+1^2",
+    "exact": "5"
+  },
+  {
+    "id": "aac21_localization_z_at_2_units_mod_check",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, localization",
+    "reason": "In Z_(2), 3 is unit; 3*5=15 odd check residue mod2 =1.",
+    "expr": "((3*5)-2*floor((3*5)/2))",
+    "exact": "1"
+  },
+  {
+    "id": "aac21_fraction_field_polynomial_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, field of fractions",
+    "reason": "Degree of (x^3+1)/(x^2-1) as rational function numerator minus denominator=1.",
+    "expr": "3-2",
+    "exact": "1"
+  },
+  {
+    "id": "aac21_degree_q_cuberoot2",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, field extensions",
+    "reason": "Eisenstein at 2 makes x^3-2 the minimal polynomial. For this monic cubic its third derivative is 3!, which divided by 2! recovers the degree 3.",
+    "expr": "subst(diff(x^3-2,x,3),x=0)/2",
+    "exact": "3",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "aac21_degree_q_zeta12",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, cyclotomic fields",
+    "reason": "phi(12)=4.",
+    "expr": "12*(1-1/2)*(1-1/3)",
+    "exact": "4"
+  },
+  {
+    "id": "aac21_norm_q_sqrt5_3_plus_2sqrt5",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, norm and trace",
+    "reason": "N(3+2sqrt5)=9-20=-11.",
+    "expr": "3^2-5*2^2",
+    "exact": "-11"
+  },
+  {
+    "id": "aac21_trace_q_sqrt7_4_minus_sqrt7",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, norm and trace",
+    "reason": "Trace(4-sqrt7)=8.",
+    "expr": "4+4",
+    "exact": "8"
+  },
+  {
+    "id": "aac21_finite_field_f64_subfields_count",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, finite fields",
+    "reason": "Subfields of F_{2^6} correspond divisors of6:4.",
+    "expr": "sum(d in 1..6, if ((6)-d*floor((6)/d)) = 0 then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "aac21_finite_field_f81_subfield_sizes_product",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, finite fields",
+    "reason": "Subfields F3,F9,F81 product exponents? sizes 3*9*81=2187.",
+    "expr": "3*9*81",
+    "exact": "2187"
+  },
+  {
+    "id": "aac21_primitive_elements_f9_count",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, finite fields",
+    "reason": "In a cyclic group of order 8 the exponents coprime to 8 are 1, 3, 5 and 7.",
+    "expr": "sum(i in 1..8, if i/2 != floor(i/2) then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "aac21_elements_norm_one_f9",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, finite fields/norm",
+    "reason": "Norm-one elements in F9*: (9-1)/(3-1)=4.",
+    "expr": "(9-1)/(3-1)",
+    "exact": "4"
+  },
+  {
+    "id": "aac21_separable_degree_x3_minus_x_f2_roots",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, separable extensions",
+    "reason": "Over F2, x^3-x=x(x+1)^2, so the distinct roots in F2 are 0 and 1: count 2 (repeated root shows inseparability of the factor).",
+    "expr": "sum(a in 0..1, if ((a^3-a)-2*floor((a^3-a)/2)) = 0 then 1 else 0)",
+    "exact": "2"
+  },
+  {
+    "id": "aac21_inseparable_polynomial_derivative_zero",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, inseparable extensions",
+    "reason": "Derivative of x^2-t in char2 is0; coefficient check 2 mod2=0.",
+    "expr": "((2)-2*floor((2)/2))",
+    "exact": "0"
+  },
+  {
+    "id": "aac21_nonconstructible_heptagon_phi7",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, constructible numbers",
+    "reason": "phi(7)=6 not power2; value6.",
+    "expr": "7-1",
+    "exact": "6"
+  },
+  {
+    "id": "aac21_degree_q_cos_2pi_7",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, cyclotomic fields",
+    "reason": "Degree 2cos(2pi/7) is phi(7)/2=3.",
+    "expr": "(7-1)/2",
+    "exact": "3"
+  },
+  {
+    "id": "aac21_degree_q_cos_2pi_9",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, cyclotomic fields",
+    "reason": "phi(9)/2=3.",
+    "expr": "(9-3)/2",
+    "exact": "3"
+  },
+  {
+    "id": "aac21_galois_x4_minus3_order",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702 Lecture29-30, Galois theory",
+    "reason": "Splitting field Q(4th root3,i) degree8.",
+    "expr": "4*2",
+    "exact": "8"
+  },
+  {
+    "id": "aac21_galois_x5_minus2_order",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, Galois groups",
+    "reason": "Gal x^5-2 is Frobenius group order20.",
+    "expr": "5*4",
+    "exact": "20"
+  },
+  {
+    "id": "aac21_galois_cyclotomic_16_order",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, cyclotomic Galois group",
+    "reason": "phi(16)=8.",
+    "expr": "16/2",
+    "exact": "8"
+  },
+  {
+    "id": "aac21_intermediate_fields_sqrt2_sqrt3_count",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702 Lecture30, Galois correspondence",
+    "reason": "V4 has5 subgroups, so5 intermediate fields incl endpoints.",
+    "expr": "1+3+1",
+    "exact": "5"
+  },
+  {
+    "id": "aac21_intermediate_fields_cyclotomic17_count",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702, 17-gon/Galois correspondence",
+    "reason": "The cyclic group of order 16 has one subgroup for each divisor 1, 2, 4, 8, 16.",
+    "expr": "sum(i in 1..16, if 16/i=floor(16/i) then 1 else 0)",
+    "exact": "5"
+  },
+  {
+    "id": "aac21_discriminant_cubic_x3_minus3x_minus1",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702 Lecture33, discriminant",
+    "reason": "For a depressed cubic the discriminant is -4p^3-27q^2. With p=-3 and q=-1 this is 108-27=81.",
+    "expr": "-4*(-3)^3-27*(-1)^2",
+    "exact": "81"
+  },
+  {
+    "id": "aac21_galois_x3_minus2_intermediate_count",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_full_lec.pdf",
+    "reference": "MIT 18.702 Lecture30, Galois correspondence",
+    "reason": "S3 subgroups:1,3 order2,1 order3,whole=6 intermediate fields.",
+    "expr": "1+3+1+1",
+    "exact": "6"
+  }
+]

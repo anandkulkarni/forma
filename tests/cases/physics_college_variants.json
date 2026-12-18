@@ -1,0 +1,521 @@
+[
+  {
+    "id": "phys37_average_velocity",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 3.1 Position, Displacement, and Average Velocity",
+    "reason": "Average velocity is displacement over elapsed time: (47-11)/6=6 m/s.",
+    "expr": "(47-11)/6",
+    "exact": "6"
+  },
+  {
+    "id": "phys37_constant_acceleration_displacement",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 3.4 Motion with Constant Acceleration",
+    "reason": "Displacement v0*t+(1/2)*a*t^2=5*4+(1/2)*3*16=44 m.",
+    "expr": "5*4+(1/2)*3*4^2",
+    "exact": "44"
+  },
+  {
+    "id": "phys37_final_speed_from_distance",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 3.4 Motion with Constant Acceleration",
+    "reason": "v=sqrt(v0^2+2*a*dx)=sqrt(25+2*4*18)=sqrt(169)=13 m/s.",
+    "expr": "sqrt(5^2+2*4*18)",
+    "exact": "13"
+  },
+  {
+    "id": "phys37_stopping_distance",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 3.4 Motion with Constant Acceleration",
+    "reason": "Stopping distance v^2/(2*a)=12^2/(2*6)=12 m.",
+    "expr": "12^2/(2*6)",
+    "exact": "12"
+  },
+  {
+    "id": "phys37_free_fall_distance_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 3.5 Free Fall",
+    "reason": "With scaled g=10 m/s^2 stated, distance (1/2)*g*t^2=(1/2)*10*9=45 m.",
+    "expr": "(1/2)*10*3^2",
+    "exact": "45"
+  },
+  {
+    "id": "phys37_free_fall_time_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 3.5 Free Fall",
+    "reason": "With scaled g=10 m/s^2 stated, t=sqrt(2*h/g)=sqrt(80/10)=sqrt(8) s, rounded to 15 decimals.",
+    "expr": "numeric(sqrt(2*40/10), digits: 16)",
+    "approx": 2.82842712474619,
+    "atol": 1e-14
+  },
+  {
+    "id": "phys37_projectile_range",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 4.3 Projectile Motion",
+    "reason": "Range v^2*sin(2*theta)/g with v=40 m/s, theta=pi/6, scaled g=10: 160*sin(pi/3) m. Allow four floating-point spacings at this magnitude.",
+    "expr": "numeric(40^2*sin(pi/3)/10, digits: 16)",
+    "approx": 138.56406460551017,
+    "atol": 1.1e-13
+  },
+  {
+    "id": "phys37_projectile_max_height",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 4.3 Projectile Motion",
+    "reason": "Maximum height (v*sin(theta))^2/(2*g)=(20*(1/2))^2/20=5 m with scaled g=10.",
+    "expr": "(20*sin(pi/6))^2/(2*10)",
+    "exact": "5"
+  },
+  {
+    "id": "phys37_projectile_flight_time",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 4.3 Projectile Motion",
+    "reason": "Flight time 2*v*sin(theta)/g=2*20*(1/2)/10=2 s with scaled g=10.",
+    "expr": "2*20*sin(pi/6)/10",
+    "exact": "2"
+  },
+  {
+    "id": "phys37_velocity_component_x",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 4.1 Displacement and Velocity Vectors",
+    "reason": "Horizontal component v*cos(theta)=50*cos(pi/3)=50*(1/2)=25 m/s.",
+    "expr": "50*cos(pi/3)",
+    "exact": "25"
+  },
+  {
+    "id": "phys37_velocity_component_y",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 4.1 Displacement and Velocity Vectors",
+    "reason": "Vertical component v*sin(theta)=50*sin(pi/3) m/s, rounded to 15 decimals.",
+    "expr": "numeric(50*sin(pi/3), digits: 16)",
+    "approx": 43.30127018922193,
+    "atol": 1e-14
+  },
+  {
+    "id": "phys37_upstream_travel_time",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/4-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 4.5 Relative Motion in One and Two Dimensions",
+    "reason": "Upstream ground speed is 10-2=8 m/s, so 120 m takes 120/8=15 s.",
+    "expr": "120/(10-2)",
+    "exact": "15"
+  },
+  {
+    "id": "phys37_round_trip_average_speed",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 3.2 Instantaneous Velocity and Speed",
+    "reason": "Equal distances at 30 and 60 m/s give harmonic-mean average speed 2*30*60/(30+60)=40 m/s.",
+    "expr": "2*30*60/(30+60)",
+    "exact": "40"
+  },
+  {
+    "id": "phys37_instantaneous_velocity_derivative",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/3-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 3.2 Instantaneous Velocity and Speed",
+    "reason": "For x(t)=2*t^3-5*t, v(t)=6*t^2-5, so v(2)=24-5=19 m/s.",
+    "setup": "symbol t: Real",
+    "expr": "subst(diff(2*t^3-5*t, t), t = 2)",
+    "exact": "19"
+  },
+  {
+    "id": "phys37_net_force",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 5.3 Newton's Second Law",
+    "reason": "Net force F=m*a=6*4=24 N.",
+    "expr": "6*4",
+    "exact": "24"
+  },
+  {
+    "id": "phys37_weight_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 5.5 Mass and Weight",
+    "reason": "With scaled g=10 m/s^2 stated, weight m*g=7*10=70 N.",
+    "expr": "7*10",
+    "exact": "70"
+  },
+  {
+    "id": "phys37_normal_on_incline",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 5.7 Drawing Free-Body Diagrams",
+    "reason": "Normal force m*g*cos(theta)=10*10*cos(pi/3)=50 N with scaled g=10.",
+    "expr": "10*10*cos(pi/3)",
+    "exact": "50"
+  },
+  {
+    "id": "phys37_max_static_friction",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/6-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 6.1 Friction",
+    "reason": "Maximum static friction mu_s*N=(2/5)*50=20 N.",
+    "expr": "(2/5)*50",
+    "exact": "20"
+  },
+  {
+    "id": "phys37_kinetic_friction_acceleration",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/6-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 6.1 Friction",
+    "reason": "Kinetic-friction deceleration mu_k*g=(3/10)*10=3 m/s^2 with scaled g=10.",
+    "expr": "(3/10)*10",
+    "exact": "3"
+  },
+  {
+    "id": "phys37_atwood_acceleration",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 5.7 Drawing Free-Body Diagrams",
+    "reason": "Atwood acceleration (m2-m1)*g/(m1+m2)=(7-3)*10/10=4 m/s^2 with scaled g=10.",
+    "expr": "(7-3)*10/(3+7)",
+    "exact": "4"
+  },
+  {
+    "id": "phys37_atwood_tension",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 5.7 Drawing Free-Body Diagrams",
+    "reason": "Atwood tension 2*m1*m2*g/(m1+m2)=2*3*7*10/10=42 N with scaled g=10.",
+    "expr": "2*3*7*10/(3+7)",
+    "exact": "42"
+  },
+  {
+    "id": "phys37_elevator_normal_force",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 5.3 Newton's Second Law",
+    "reason": "Apparent weight m*(g+a)=5*(10+2)=60 N with scaled g=10.",
+    "expr": "5*(10+2)",
+    "exact": "60"
+  },
+  {
+    "id": "phys37_centripetal_acceleration",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/6-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 6.2 Centripetal Force",
+    "reason": "Centripetal acceleration v^2/r=10^2/5=20 m/s^2.",
+    "expr": "10^2/5",
+    "exact": "20"
+  },
+  {
+    "id": "phys37_centripetal_force",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/6-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 6.2 Centripetal Force",
+    "reason": "Centripetal force m*v^2/r=2*6^2/4=18 N.",
+    "expr": "2*6^2/4",
+    "exact": "18"
+  },
+  {
+    "id": "phys37_banked_curve_tangent",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/6-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 6.2 Centripetal Force",
+    "reason": "Frictionless banking needs tan(theta)=v^2/(r*g)=20^2/(40*10)=1 with scaled g=10.",
+    "expr": "20^2/(40*10)",
+    "exact": "1"
+  },
+  {
+    "id": "phys37_conical_pendulum_period",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/6-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 6.2 Centripetal Force",
+    "reason": "Period 2*pi*sqrt(L*cos(theta)/g)=2*pi*sqrt(20*(1/2)/10)=2*pi s with scaled g=10, rounded to 15 decimals.",
+    "expr": "numeric(2*pi*sqrt(20*cos(pi/3)/10), digits: 16)",
+    "approx": 6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "phys37_static_friction_angle_check",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/6-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 6.1 Friction",
+    "reason": "Slipping is avoided when tan(theta)=3/10 is below mu_s=2/5, so the comparison is true.",
+    "expr": "(3/10)<(2/5)",
+    "boolean": true
+  },
+  {
+    "id": "phys37_work_at_angle",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 7.1 Work",
+    "reason": "Work F*d*cos(theta)=50*6*cos(pi/3)=150 J.",
+    "expr": "50*6*cos(pi/3)",
+    "exact": "150"
+  },
+  {
+    "id": "phys37_speed_from_work",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 7.3 Work-Energy Theorem",
+    "reason": "Final speed sqrt(v0^2+2*W/m)=sqrt(9+2*40/2)=sqrt(49)=7 m/s.",
+    "expr": "sqrt(3^2+2*40/2)",
+    "exact": "7"
+  },
+  {
+    "id": "phys37_spring_potential_energy",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/8-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 8.1 Potential Energy of a System",
+    "reason": "Spring potential energy (1/2)*k*x^2=(1/2)*200*(3/10)^2=9 J.",
+    "expr": "(1/2)*200*(3/10)^2",
+    "exact": "9"
+  },
+  {
+    "id": "phys37_spring_work",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 7.1 Work",
+    "reason": "Spring work (1/2)*k*(x1^2-x2^2)=(1/2)*100*((1/2)^2-(3/10)^2)=8 J.",
+    "expr": "(1/2)*100*((1/2)^2-(3/10)^2)",
+    "exact": "8"
+  },
+  {
+    "id": "phys37_gravitational_potential_energy",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/8-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 8.1 Potential Energy of a System",
+    "reason": "Gravitational potential energy m*g*h=3*10*7=210 J with scaled g=10.",
+    "expr": "3*10*7",
+    "exact": "210"
+  },
+  {
+    "id": "phys37_average_power",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 7.4 Power",
+    "reason": "Average power W/t=900/15=60 W.",
+    "expr": "900/15",
+    "exact": "60"
+  },
+  {
+    "id": "phys37_instantaneous_power",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 7.4 Power",
+    "reason": "Power F*v=40*5=200 W for force along the velocity.",
+    "expr": "40*5",
+    "exact": "200"
+  },
+  {
+    "id": "phys37_efficiency",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 7.4 Power",
+    "reason": "Efficiency is useful output over input: 360/450=4/5.",
+    "expr": "360/450",
+    "exact": "4/5"
+  },
+  {
+    "id": "phys37_conservative_work_potential_drop",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/8-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 8.2 Conservative and Non-Conservative Forces",
+    "reason": "For U(x)=x^2, work from x=1 to x=3 is -(U(3)-U(1))=-(9-1)=-8 J.",
+    "expr": "-(3^2-1^2)",
+    "exact": "-8"
+  },
+  {
+    "id": "phys37_pendulum_max_speed",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/8-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 8.3 Conservation of Energy",
+    "reason": "Maximum speed sqrt(2*g*L*(1-cos(theta)))=sqrt(2*10*2*(1-1/2))=sqrt(20) m/s with scaled g=10, rounded to 15 decimals.",
+    "expr": "numeric(sqrt(2*10*2*(1-cos(pi/3))), digits: 16)",
+    "approx": 4.47213595499958,
+    "atol": 1e-14
+  },
+  {
+    "id": "phys37_friction_work",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/8-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 8.2 Conservative and Non-Conservative Forces",
+    "reason": "Friction work -mu_k*m*g*d=-(1/5)*5*10*4=-40 J with scaled g=10.",
+    "expr": "-(1/5)*5*10*4",
+    "exact": "-40"
+  },
+  {
+    "id": "phys37_lifting_power",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 7.4 Power",
+    "reason": "Lifting power m*g*v=8*10*(3/2)=120 W with scaled g=10.",
+    "expr": "8*10*(3/2)",
+    "exact": "120"
+  },
+  {
+    "id": "phys37_momentum",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.2 Impulse and Collisions",
+    "reason": "Momentum p=m*v=6*7=42 kg*m/s.",
+    "expr": "6*7",
+    "exact": "42"
+  },
+  {
+    "id": "phys37_impulse",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.2 Impulse and Collisions",
+    "reason": "Impulse F*dt=25*(4/5)=20 N*s.",
+    "expr": "25*(4/5)",
+    "exact": "20"
+  },
+  {
+    "id": "phys37_average_collision_force",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.2 Impulse and Collisions",
+    "reason": "Average force is momentum change over time: (30-(-10))/2=20 N.",
+    "expr": "(30-(-10))/2",
+    "exact": "20"
+  },
+  {
+    "id": "phys37_elastic_collision_v2",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.5 Types of Collisions",
+    "reason": "Elastic collision: v2'=2*m1/(m1+m2)*v1=6/4*8=12 m/s with the target at rest.",
+    "expr": "2*3/(3+1)*8",
+    "exact": "12"
+  },
+  {
+    "id": "phys37_inelastic_stick_velocity",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.5 Types of Collisions",
+    "reason": "Momentum conservation for sticking masses: (2*9+4*0)/(2+4)=3 m/s.",
+    "expr": "(2*9+4*0)/(2+4)",
+    "exact": "3"
+  },
+  {
+    "id": "phys37_inelastic_kinetic_loss",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.5 Types of Collisions",
+    "reason": "Kinetic energy falls from (1/2)*2*9^2=81 J to (1/2)*6*3^2=27 J, a loss of 54 J.",
+    "expr": "(1/2)*2*9^2-(1/2)*6*3^2",
+    "exact": "54"
+  },
+  {
+    "id": "phys37_center_of_mass_position",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.6 Center of Mass",
+    "reason": "Center of mass (2*0+3*10)/(2+3)=6 m.",
+    "expr": "(2*0+3*10)/(2+3)",
+    "exact": "6"
+  },
+  {
+    "id": "phys37_center_of_mass_velocity",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.6 Center of Mass",
+    "reason": "Center-of-mass velocity (2*6+3*(-4))/(2+3)=0 m/s.",
+    "expr": "(2*6+3*(-4))/(2+3)",
+    "exact": "0"
+  },
+  {
+    "id": "phys37_rocket_delta_v",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.7 Rocket Propulsion",
+    "reason": "Rocket equation delta-v=v_e*ln(m0/mf)=200*ln(2) m/s. Allow four floating-point spacings at this magnitude.",
+    "expr": "numeric(200*log(2), digits: 16)",
+    "approx": 138.62943611198907,
+    "atol": 1.1e-13
+  },
+  {
+    "id": "phys37_recoil_speed",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.3 Conservation of Linear Momentum",
+    "reason": "Recoil speed balances bullet momentum: ((1/50)*400)/4=2 m/s.",
+    "expr": "((1/50)*400)/4",
+    "exact": "2"
+  },
+  {
+    "id": "phys37_coefficient_restitution",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.5 Types of Collisions",
+    "reason": "Restitution is separation speed over approach speed: (9-3)/(10-(-2))=1/2.",
+    "expr": "(9-3)/(10-(-2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "phys37_momentum_magnitude_2d",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.3 Conservation of Linear Momentum",
+    "reason": "Perpendicular momentum components 12 and 5 give magnitude sqrt(12^2+5^2)=13 kg*m/s.",
+    "expr": "sqrt(12^2+5^2)",
+    "exact": "13"
+  },
+  {
+    "id": "phys37_rocket_thrust",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 9.7 Rocket Propulsion",
+    "reason": "Thrust v_e*(dm/dt)=500*(2/5)=200 N.",
+    "expr": "500*(2/5)",
+    "exact": "200"
+  },
+  {
+    "id": "phys37_torque_at_angle",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/12-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 12.1 Conditions for Static Equilibrium",
+    "reason": "Torque r*F*sin(theta)=3*20*sin(pi/6)=30 N*m.",
+    "expr": "3*20*sin(pi/6)",
+    "exact": "30"
+  },
+  {
+    "id": "phys37_lever_balance_force",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/12-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 12.2 Examples of Static Equilibrium",
+    "reason": "Torque balance gives F2=F1*d1/d2=60*2/3=40 N.",
+    "expr": "60*2/3",
+    "exact": "40"
+  },
+  {
+    "id": "phys37_stress",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/12-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 12.3 Stress, Strain, and Elastic Modulus",
+    "reason": "Stress F/A=1000/(1/100)=100000 Pa.",
+    "expr": "1000/(1/100)",
+    "exact": "100000"
+  },
+  {
+    "id": "phys37_strain",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/12-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 12.3 Stress, Strain, and Elastic Modulus",
+    "reason": "Strain is extension over length: (3/1000)/(3/2)=1/500.",
+    "expr": "(3/1000)/(3/2)",
+    "exact": "1/500"
+  },
+  {
+    "id": "phys37_young_modulus",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/12-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 12.3 Stress, Strain, and Elastic Modulus",
+    "reason": "Young's modulus is stress over strain: (2*10^8)/(1/1000)=200000000000 Pa.",
+    "expr": "(2*10^8)/(1/1000)",
+    "exact": "200000000000"
+  },
+  {
+    "id": "phys37_bulk_modulus",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/12-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 12.3 Stress, Strain, and Elastic Modulus",
+    "reason": "Bulk modulus is pressure change over fractional volume change: (5*10^6)/(1/100)=500000000 Pa.",
+    "expr": "(5*10^6)/(1/100)",
+    "exact": "500000000"
+  },
+  {
+    "id": "phys37_rod_elongation",
+    "source": "https://openstax.org/books/university-physics-volume-1/pages/12-summary",
+    "reference": "OpenStax University Physics Vol. 1, Section 12.4 Elasticity and Plasticity",
+    "reason": "Elongation F*L/(A*Y)=1000*2/((1/100)*2*10^8)=1/1000 m.",
+    "expr": "1000*2/((1/100)*2*10^8)",
+    "exact": "1/1000"
+  },
+  {
+    "id": "phys37_time_dilation",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 5.3 Time Dilation",
+    "reason": "Dilated interval gamma*proper time=(5/4)*8=10 s at beta=3/5.",
+    "expr": "(5/4)*8",
+    "exact": "10"
+  },
+  {
+    "id": "phys37_length_contraction",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 5.4 Length Contraction",
+    "reason": "Contracted length L0/gamma=20/(5/4)=16 m at beta=3/5.",
+    "expr": "20/(5/4)",
+    "exact": "16"
+  },
+  {
+    "id": "phys37_velocity_addition",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 5.6 Relativistic Velocity Transformation",
+    "reason": "Adding beta=1/2 and beta=1/2 gives (1/2+1/2)/(1+1/4)=4/5, in units of c.",
+    "expr": "((1/2)+(1/2))/(1+(1/2)*(1/2))",
+    "exact": "4/5"
+  },
+  {
+    "id": "phys37_relativistic_momentum_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 5.8 Relativistic Momentum",
+    "reason": "With scaled c=1 stated, p=gamma*m*v=(5/4)*2*(3/5)=3/2.",
+    "expr": "(5/4)*2*(3/5)",
+    "exact": "3/2"
+  },
+  {
+    "id": "phys37_relativistic_kinetic_scaled",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/5-summary",
+    "reference": "OpenStax University Physics Vol. 3, Section 5.9 Relativistic Energy",
+    "reason": "With scaled c=1 stated, K=(gamma-1)*m*c^2=(1/4)*4=1 at beta=3/5.",
+    "expr": "((5/4)-1)*4*1^2",
+    "exact": "1"
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "galg24_mod_hom_cyclic_12_18",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "A map Z/12 to Z/18 is determined by an element y of Z/18 with 12y=0; there are gcd(12,18)=6 such elements.",
+    "expr": "sum(i in 0..17, if 12*i-18*floor(12*i/18)=0 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_mod_annihilator_submodule_size",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "Elements of Z/36 annihilated by 6 are the multiples of 6, six in number.",
+    "expr": "sum(i in 0..35, if 6*i-36*floor(6*i/36)=0 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_mod_presentation_cokernel_order",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "The cokernel of the presentation matrix [[2,1],[0,3]] over Z has order |det| = 6.",
+    "expr": "2*3-1*0",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_mod_cartan_det_a2_quiver",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "The Cartan matrix of the A_2 path algebra is triangular with ones on the diagonal, so its determinant is 1.",
+    "expr": "1*1-0*1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_mod_path_algebra_a3_dim",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "Paths in 1->2->3: three vertices, two arrows, one path of length two, giving dimension 3+2+1.",
+    "expr": "3+2+1",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_hom_tor1_8_12_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Tor_1(Z/8,Z/12) is Z/gcd(8,12)=Z/4, with 4 elements.",
+    "expr": "sum(i in 0..11, if 8*i-12*floor(8*i/12)=0 then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "galg24_hom_tor1_9_15_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Tor_1(Z/9,Z/15) is Z/gcd(9,15)=Z/3, with 3 elements.",
+    "expr": "sum(i in 0..14, if 9*i-15*floor(9*i/15)=0 then 1 else 0)",
+    "exact": "3"
+  },
+  {
+    "id": "galg24_hom_chain_euler_characteristic",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "A complex with term dimensions 2,5,3 in degrees 0,1,2 has Euler characteristic 2-5+3.",
+    "expr": "2-5+3",
+    "exact": "0"
+  },
+  {
+    "id": "galg24_cat_coproduct_finset_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "The coproduct (disjoint union) of a 3-set and a 5-set has 3+5 elements.",
+    "expr": "3+5",
+    "exact": "8"
+  },
+  {
+    "id": "galg24_cat_pullback_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "With fibers of sizes 2,1 over the two points and 2,2 on the other side, the pullback has 2*2+1*2 elements.",
+    "expr": "2*2+1*2",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_cat_pushout_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "Gluing a 3-set and a 4-set along a common 2-set gives 3+4-2 elements.",
+    "expr": "3+4-2",
+    "exact": "5"
+  },
+  {
+    "id": "galg24_cat_free_forgetful_adjunction_count",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "Homomorphisms from the free group on 2 generators to a group of order 6 number 6^2, by the free-forgetful adjunction.",
+    "expr": "6^2",
+    "exact": "36"
+  },
+  {
+    "id": "galg24_cat_product_adjunction_count",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "Maps from a 2-set into a product of a 3-set and a 5-set number (3*5)^2 by the diagonal-product adjunction.",
+    "expr": "(3*5)^2",
+    "exact": "225"
+  },
+  {
+    "id": "galg24_cat_biproduct_end_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "End of a biproduct k^2 + k^3 is End(k^5), of dimension 5^2.",
+    "expr": "5^2",
+    "exact": "25"
+  }
+]

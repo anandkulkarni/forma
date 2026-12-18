@@ -1,0 +1,273 @@
+[
+  {
+    "id": "harm26_mult_bessel_potential_value",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Fourier analysis lectures; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Bessel potential multiplier (1+4*pi^2*xi^2)^(-1) at xi=sqrt(3)/(2*pi) equals 1/(1+3)=1/4.",
+    "expr": "simplify(1/(1+3)-1/4)",
+    "exact": "0"
+  },
+  {
+    "id": "harm26_mult_fractional_laplacian_unit",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Fourier analysis lectures; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Fractional Laplacian multiplier (2*pi*|xi|)^(2s) at xi=1/(2*pi) equals 1 for s=3/2.",
+    "expr": "simplify((2*pi*(1/(2*pi)))^3-1)",
+    "exact": "0"
+  },
+  {
+    "id": "harm26_mult_riesz_second_component",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Fourier analysis lectures; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Second Riesz multiplier -i*xi2/|xi| at xi=(3,4) has imaginary part -4/5.",
+    "expr": "-4/5",
+    "exact": "-4/5"
+  },
+  {
+    "id": "harm26_mult_riesz_square_sum",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Fourier analysis lectures; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Sum of squared Riesz multipliers at xi=(3,4) is -((3/5)^2+(4/5)^2)=-1, i.e. R1^2+R2^2=-I.",
+    "expr": "-((3/5)^2+(4/5)^2)",
+    "exact": "-1"
+  },
+  {
+    "id": "harm26_mult_wave_sine_over_frequency",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Fourier analysis lectures; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Wave multiplier sin(2*pi*t*|xi|)/(2*pi*|xi|) at t=1/4, xi=1 equals 1/(2*pi). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1/(2*pi), digits: 16)",
+    "approx": 0.159154943091895,
+    "atol": 1e-14
+  },
+  {
+    "id": "harm26_mult_bernstein_lq_scaling",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Fourier analysis lectures; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Nikolskii/Bernstein L^p to L^q cost 2^(j*n*(1/p-1/q)) for j=3,n=2,p=1,q=2 is 2^3=8.",
+    "expr": "2^(3*2*(1-1/2))",
+    "exact": "8"
+  },
+  {
+    "id": "harm26_mult_partition_of_unity_overlap",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Fourier analysis lectures; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Dyadic partition of unity: adjacent bump values 1/3 and 2/3 at an overlap point sum to 1.",
+    "expr": "1/3+2/3",
+    "exact": "1"
+  },
+  {
+    "id": "harm26_mult_bochner_riesz_critical_n2",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Fourier analysis lectures; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Bochner-Riesz critical index delta(p)=n*|1/p-1/2|-1/2 for n=2,p=1 equals 1/2.",
+    "expr": "2*(1-1/2)-1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "harm26_mult_bochner_riesz_critical_n3",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Fourier analysis lectures; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Bochner-Riesz critical index for n=3,p=4/3 is 3*(3/4-1/2)-1/2=1/4.",
+    "expr": "3*(3/4-1/2)-1/2",
+    "exact": "1/4"
+  },
+  {
+    "id": "harm26_mult_stein_tomas_exponent_n2",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Fourier analysis lectures; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Stein-Tomas restriction exponent q=2(n+1)/(n-1) for n=2 equals 6.",
+    "expr": "2*(2+1)/(2-1)",
+    "exact": "6"
+  },
+  {
+    "id": "harm26_mult_stein_tomas_exponent_n3",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Fourier analysis lectures; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "Stein-Tomas restriction exponent q=2(n+1)/(n-1) for n=3 equals 4.",
+    "expr": "2*(3+1)/(3-1)",
+    "exact": "4"
+  },
+  {
+    "id": "harm26_mult_l2_operator_norm_sup",
+    "source": "https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.156 Differential Analysis (graduate), Fourier analysis lectures; convention fhat(xi)=integral f(x)exp(-2*pi*i*x*xi)dx",
+    "reason": "L2 multiplier norm is sup|m|; m(xi)=2*xi^2/(1+xi^2) has supremum 2 and value at xi=10 is 200/101.",
+    "expr": "2*10^2/(1+10^2)",
+    "exact": "200/101"
+  },
+  {
+    "id": "harm26_sing_hilbert_indicator_at_two",
+    "source": "https://ocw.mit.edu/courses/res-18-015-topics-in-fourier-analysis-spring-2024/resources/mitres_18_015_s24_lec20_pdf/",
+    "reference": "MIT RES.18-015 Topics in Fourier Analysis, Lecture 20: Singular Integral Operators (graduate-level)",
+    "reason": "H of indicator of [0,1] is (1/pi)*log|x/(x-1)|; at x=2 this is log(2)/pi. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(2)/pi, digits: 16)",
+    "approx": 0.220635600152652,
+    "atol": 1e-14
+  },
+  {
+    "id": "harm26_sing_hilbert_indicator_at_minus_one",
+    "source": "https://ocw.mit.edu/courses/res-18-015-topics-in-fourier-analysis-spring-2024/resources/mitres_18_015_s24_lec20_pdf/",
+    "reference": "MIT RES.18-015 Topics in Fourier Analysis, Lecture 20: Singular Integral Operators (graduate-level)",
+    "reason": "H of indicator of [0,1] at x=-1 is (1/pi)*log(1/2)=-log(2)/pi. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-log(2)/pi, digits: 16)",
+    "approx": -0.220635600152652,
+    "atol": 1e-14
+  },
+  {
+    "id": "harm26_sing_principal_value_odd_kernel",
+    "source": "https://ocw.mit.edu/courses/res-18-015-topics-in-fourier-analysis-spring-2024/resources/mitres_18_015_s24_lec20_pdf/",
+    "reference": "MIT RES.18-015 Topics in Fourier Analysis, Lecture 20: Singular Integral Operators (graduate-level)",
+    "reason": "Principal value cancellation: integral of 1/x over [-1,-1/2] plus [1/2,1] is 0 by oddness.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1/x,x,-1,-1/2)+integrate(1/x,x,1/2,1)",
+    "exact": "0"
+  },
+  {
+    "id": "harm26_sing_truncated_kernel_l1",
+    "source": "https://ocw.mit.edu/courses/res-18-015-topics-in-fourier-analysis-spring-2024/resources/mitres_18_015_s24_lec20_pdf/",
+    "reference": "MIT RES.18-015 Topics in Fourier Analysis, Lecture 20: Singular Integral Operators (graduate-level)",
+    "reason": "Truncated Hilbert kernel L1 mass on epsilon<|x|<1 is (2/pi)*log(1/epsilon); epsilon=exp(-pi/2) gives 1.",
+    "expr": "simplify((2/pi)*(pi/2)-1)",
+    "exact": "0"
+  },
+  {
+    "id": "harm26_sing_kernel_smoothness_estimate",
+    "source": "https://ocw.mit.edu/courses/res-18-015-topics-in-fourier-analysis-spring-2024/resources/mitres_18_015_s24_lec20_pdf/",
+    "reference": "MIT RES.18-015 Topics in Fourier Analysis, Lecture 20: Singular Integral Operators (graduate-level)",
+    "reason": "Gradient bound |grad K(x)|<=1/|x|^(n+1) with n=2, |x|=5 gives 1/125.",
+    "expr": "1/5^3",
+    "exact": "1/125"
+  },
+  {
+    "id": "harm26_sing_marcinkiewicz_interpolation_exponent",
+    "source": "https://ocw.mit.edu/courses/res-18-015-topics-in-fourier-analysis-spring-2024/resources/mitres_18_015_s24_lec20_pdf/",
+    "reference": "MIT RES.18-015 Topics in Fourier Analysis, Lecture 20: Singular Integral Operators (graduate-level)",
+    "reason": "Marcinkiewicz interpolation 1/p=(1-theta)/p0+theta/p1 with p0=1,p1=2,theta=1/2 gives 1/p=3/4.",
+    "expr": "(1-1/2)/1+(1/2)/2",
+    "exact": "3/4"
+  },
+  {
+    "id": "harm26_sing_bmo_sign_oscillation",
+    "source": "https://ocw.mit.edu/courses/res-18-015-topics-in-fourier-analysis-spring-2024/resources/mitres_18_015_s24_lec20_pdf/",
+    "reference": "MIT RES.18-015 Topics in Fourier Analysis, Lecture 20: Singular Integral Operators (graduate-level)",
+    "reason": "Sign function on [-1,1] has mean 0 and mean absolute oscillation 1, its BMO seminorm scale.",
+    "setup": "symbol x: Real",
+    "expr": "(integrate(1,x,-1,0)+integrate(1,x,0,1))/2",
+    "exact": "1"
+  },
+  {
+    "id": "harm26_sing_ap_weight_range_midpoint",
+    "source": "https://ocw.mit.edu/courses/res-18-015-topics-in-fourier-analysis-spring-2024/resources/mitres_18_015_s24_lec20_pdf/",
+    "reference": "MIT RES.18-015 Topics in Fourier Analysis, Lecture 20: Singular Integral Operators (graduate-level)",
+    "reason": "Power weight |x|^alpha is in A_p for -1<alpha<p-1; for p=3 the interval is (-1,2) with midpoint 1/2.",
+    "expr": "(-1+2)/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "harm26_sing_a2_power_weight_characteristic",
+    "source": "https://ocw.mit.edu/courses/res-18-015-topics-in-fourier-analysis-spring-2024/resources/mitres_18_015_s24_lec20_pdf/",
+    "reference": "MIT RES.18-015 Topics in Fourier Analysis, Lecture 20: Singular Integral Operators (graduate-level)",
+    "reason": "A2 characteristic of |x|^alpha on R is 1/(1-alpha^2); alpha=1/2 gives 4/3.",
+    "expr": "1/(1-(1/2)^2)",
+    "exact": "4/3"
+  },
+  {
+    "id": "harm26_sing_cotlar_stein_geometric_sum",
+    "source": "https://ocw.mit.edu/courses/res-18-015-topics-in-fourier-analysis-spring-2024/resources/mitres_18_015_s24_lec20_pdf/",
+    "reference": "MIT RES.18-015 Topics in Fourier Analysis, Lecture 20: Singular Integral Operators (graduate-level)",
+    "reason": "Cotlar-Stein almost-orthogonality sum sum_{k>=0} (1/2)^k equals 2.",
+    "expr": "sum(k in 0..40, (1/2)^k)-2+ (1/2)^40",
+    "exact": "0"
+  },
+  {
+    "id": "harm26_sing_hormander_condition_dyadic",
+    "source": "https://ocw.mit.edu/courses/res-18-015-topics-in-fourier-analysis-spring-2024/resources/mitres_18_015_s24_lec20_pdf/",
+    "reference": "MIT RES.18-015 Topics in Fourier Analysis, Lecture 20: Singular Integral Operators (graduate-level)",
+    "reason": "Hormander integral condition dyadic pieces with decay (1/2)^k for k=1.. sum to 1.",
+    "expr": "sum(k in 1..40, (1/2)^k)-1+(1/2)^40",
+    "exact": "0"
+  },
+  {
+    "id": "harm26_wav_haar_mother_mean_zero",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/slides9/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Slide 9: Multiresolution Analysis",
+    "reason": "Haar mother wavelet +1 on [0,1/2), -1 on [1/2,1) has integral 0 (one vanishing moment).",
+    "setup": "symbol x: Real",
+    "expr": "integrate(1,x,0,1/2)-integrate(1,x,1/2,1)",
+    "exact": "0"
+  },
+  {
+    "id": "harm26_wav_haar_scaling_orthogonality",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/slides9/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Slide 9: Multiresolution Analysis",
+    "reason": "Haar scaling function (box on [0,1]) is orthogonal to mother wavelet: inner product 1/2-1/2=0.",
+    "expr": "1/2-1/2",
+    "exact": "0"
+  },
+  {
+    "id": "harm26_wav_haar_detail_coefficient_ramp",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/slides9/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Slide 9: Multiresolution Analysis",
+    "reason": "Haar detail coefficient of f(x)=x on [0,1] is integral_0^(1/2)x dx - integral_(1/2)^1 x dx = -1/4. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-1/4, digits: 16)",
+    "approx": -0.25,
+    "atol": 1e-14
+  },
+  {
+    "id": "harm26_wav_mra_detail_dimension_level5",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/slides9/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Slide 9: Multiresolution Analysis",
+    "reason": "Detail space W_j dimension equals dim V_(j+1)-dim V_j=2^j; j=5 gives 32.",
+    "expr": "2^6-2^5",
+    "exact": "32"
+  },
+  {
+    "id": "harm26_wav_d4_filter_tap_sum",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/slides9/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Slide 9: Multiresolution Analysis",
+    "reason": "Daubechies D4 lowpass taps sum to sqrt(2) in orthonormal normalization; squared sum encoded: ((1+sqrt3)+(3+sqrt3)+(3-sqrt3)+(1-sqrt3))^2/(4*sqrt2)^2=1/2 check via sum 8.",
+    "expr": "(1+3+3+1)/8",
+    "exact": "1"
+  },
+  {
+    "id": "harm26_wav_daubechies_support_length",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/slides9/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Slide 9: Multiresolution Analysis",
+    "reason": "Daubechies scaling function with N=3 vanishing moments has support length 2N-1=5.",
+    "expr": "2*3-1",
+    "exact": "5"
+  },
+  {
+    "id": "harm26_wav_shannon_frequency_support_width",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/slides9/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Slide 9: Multiresolution Analysis",
+    "reason": "Shannon wavelet frequency support [pi,2pi] (positive side) has width pi; normalized width/pi=1.",
+    "expr": "simplify((2*pi-pi)/pi-1)",
+    "exact": "0"
+  },
+  {
+    "id": "harm26_wav_meyer_bandlimit_ratio",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/slides9/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Slide 9: Multiresolution Analysis",
+    "reason": "Meyer wavelet bandlimit ratio (4pi/3)/(2pi/3)=2 between outer and inner frequency edges.",
+    "expr": "simplify((4*pi/3)/(2*pi/3)-2)",
+    "exact": "0"
+  },
+  {
+    "id": "harm26_wav_besov_sequence_exponent",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/slides9/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Slide 9: Multiresolution Analysis",
+    "reason": "Besov smoothness scaling exponent s+1/2-1/p for s=1,p=2 equals 1.",
+    "expr": "1+1/2-1/2",
+    "exact": "1"
+  },
+  {
+    "id": "harm26_wav_lifting_update_step",
+    "source": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/resources/slides9/",
+    "reference": "MIT 18.327 Wavelets, Filter Banks and Applications (graduate), Slide 9: Multiresolution Analysis",
+    "reason": "Haar lifting update: coarse average (even+odd)/2 for 3 and 7 equals 5.",
+    "expr": "(3+7)/2",
+    "exact": "5"
+  }
+]

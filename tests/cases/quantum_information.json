@@ -1,0 +1,401 @@
+[
+  {
+    "id": "qi_product_state_entanglement_entropy",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "A product pure state has reduced eigenvalues 1,0, so entanglement entropy is 0.",
+    "expr": "simplify(-(1*log(1))/log(2))",
+    "exact": "0"
+  },
+  {
+    "id": "qi_schmidt_three_quarter_entanglement_entropy",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "Schmidt probabilities 3/4 and 1/4 give binary entropy h(1/4). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-(3/4*log(3/4)+1/4*log(1/4))/log(2), digits: 16)",
+    "approx": 0.811278124459133,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_schmidt_nine_twentyfifth_entanglement_entropy",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "Schmidt probabilities 9/25 and 16/25 give the stated binary entropy. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-(9/25*log(9/25)+16/25*log(16/25))/log(2), digits: 16)",
+    "approx": 0.942683189255492,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_two_bell_pairs_entanglement_entropy",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "Two Bell pairs have four reduced eigenvalues 1/4, hence entropy 2 ebits.",
+    "expr": "simplify(-(4*(1/4*log(1/4)))/log(2))",
+    "exact": "2"
+  },
+  {
+    "id": "qi_ghz_one_party_entanglement_entropy",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "Tracing two GHZ qubits leaves eigenvalues 1/2,1/2, so one-party entropy is 1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-(1/2*log(1/2)+1/2*log(1/2))/log(2), digits: 16)",
+    "approx": 1,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_w_state_one_party_entanglement_entropy",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "A W-state one-party reduction has eigenvalues 2/3 and 1/3, giving h(1/3). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-(2/3*log(2/3)+1/3*log(1/3))/log(2), digits: 16)",
+    "approx": 0.91829583405449,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_concurrence_schmidt_sqrt_three_half",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "For Schmidt amplitudes sqrt(3)/2 and 1/2, concurrence 2ab equals sqrt(3)/2. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(2*(sqrt(3)/2)*(1/2), digits: 16)",
+    "approx": 0.866025403784439,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_bell_negativity",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "Bell partial transpose eigenvalues are 1/2,1/2,1/2,-1/2; negativity=(2-1)/2=1/2.",
+    "expr": "((3*(1/2)+abs(-1/2))-1)/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "qi_schmidt_negativity_three_four_five",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "Partial-transpose eigenvalues 9/25,16/25,12/25,-12/25 have trace norm 49/25, so negativity is 12/25.",
+    "expr": "(((9+16+12+12)/25)-1)/2",
+    "exact": "12/25"
+  },
+  {
+    "id": "qi_bell_log_negativity",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "Log-negativity is log2 of partial-transpose trace norm 2, hence 1.",
+    "expr": "simplify(log(2)/log(2))",
+    "exact": "1"
+  },
+  {
+    "id": "qi_schmidt_log_negativity_three_four_five",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "The partial-transpose trace norm is 49/25, so log-negativity is log2(49/25). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(49/25)/log(2), digits: 16)",
+    "approx": 0.970853654340484,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_bell_reduced_purity",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "Bell reduced purity is (1/2)^2+(1/2)^2=1/2.",
+    "expr": "(1/2)^2+(1/2)^2",
+    "exact": "1/2"
+  },
+  {
+    "id": "qi_schmidt_reduced_purity_three_quarter",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "Reduced eigenvalues 3/4,1/4 give purity 9/16+1/16=5/8.",
+    "expr": "(3/4)^2+(1/4)^2",
+    "exact": "5/8"
+  },
+  {
+    "id": "qi_schmidt_linear_entropy_three_quarter",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "Linear entropy 1-purity with purity 5/8 equals 3/8.",
+    "expr": "1-((3/4)^2+(1/4)^2)",
+    "exact": "3/8"
+  },
+  {
+    "id": "qi_schmidt_renyi_two_entropy_three_quarter",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "Renyi-2 entropy is -log2(purity)=-log2(5/8)=log2(8/5). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(8/5)/log(2), digits: 16)",
+    "approx": 0.678071905112638,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_schmidt_participation_ratio_three_quarter",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_17/",
+    "reference": "MIT MAS.865J Lecture 17 (entanglement resources and measures)",
+    "reason": "Participation ratio 1/purity with purity 5/8 equals 8/5.",
+    "expr": "1/((3/4)^2+(1/4)^2)",
+    "exact": "8/5"
+  },
+  {
+    "id": "qi_depolarizing_output_purity_quarter",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "A pure input under p=1/4 depolarizing has output eigenvalues 7/8,1/8 and purity 25/32.",
+    "expr": "(7/8)^2+(1/8)^2",
+    "exact": "25/32"
+  },
+  {
+    "id": "qi_depolarizing_output_entropy_quarter",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "Output eigenvalues 7/8,1/8 give entropy h(1/8). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-(7/8*log(7/8)+1/8*log(1/8))/log(2), digits: 16)",
+    "approx": 0.543564443199596,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_depolarizing_entanglement_fidelity_quarter",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "Entanglement fidelity 1-3p/4 at p=1/4 equals 13/16.",
+    "expr": "1-3*(1/4)/4",
+    "exact": "13/16"
+  },
+  {
+    "id": "qi_depolarizing_average_gate_fidelity_quarter",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "For a qubit F_avg=(2F_e+1)/3; F_e=13/16 gives 7/8.",
+    "expr": "(2*(13/16)+1)/3",
+    "exact": "7/8"
+  },
+  {
+    "id": "qi_phase_flip_coherence_factor_tenth",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "Phase-flip probability q=1/10 multiplies coherences by 1-2q=4/5.",
+    "expr": "1-2*(1/10)",
+    "exact": "4/5"
+  },
+  {
+    "id": "qi_phase_flip_plus_output_entropy_tenth",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "Dephased |+> has eigenvalues 9/10,1/10, hence entropy h(1/10). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-(9/10*log(9/10)+1/10*log(1/10))/log(2), digits: 16)",
+    "approx": 0.468995593589281,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_amplitude_damping_excited_survival",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "Amplitude damping gamma=9/25 leaves excited population 1-gamma=16/25.",
+    "expr": "1-9/25",
+    "exact": "16/25"
+  },
+  {
+    "id": "qi_amplitude_damping_coherence_factor",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "Amplitude damping gamma=9/25 multiplies coherence by sqrt(1-gamma)=4/5.",
+    "expr": "simplify(sqrt(1-9/25))",
+    "exact": "4/5"
+  },
+  {
+    "id": "qi_amplitude_damping_excited_output_entropy",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "Gamma=1/9 sends |1> to eigenvalues 8/9,1/9, with entropy h(1/9). The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-(8/9*log(8/9)+1/9*log(1/9))/log(2), digits: 16)",
+    "approx": 0.503258334775646,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_erasure_channel_entanglement_assisted_capacity_quarter",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_15/",
+    "reference": "MIT MAS.865J Lecture 15 (Holevo and HSW theorems)",
+    "reason": "Entanglement-assisted classical capacity of erasure channel is 2(1-e)=3/2 at e=1/4.",
+    "expr": "2*(1-1/4)",
+    "exact": "3/2"
+  },
+  {
+    "id": "qi_phase_flip_quantum_capacity_tenth",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_16/",
+    "reference": "MIT MAS.865J Lecture 16 (quantum channels and distillable entanglement)",
+    "reason": "Dephasing quantum capacity 1-h(q) at q=1/10 is the stated value. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1+(1/10*log(1/10)+9/10*log(9/10))/log(2), digits: 16)",
+    "approx": 0.531004406410719,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_depolarizing_choi_entropy_quarter",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "Depolarizing p=1/4 Choi eigenvalues 13/16,1/16,1/16,1/16 give the stated entropy. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-(13/16*log(13/16)+1/16*log(1/16)+1/16*log(1/16)+1/16*log(1/16))/log(2), digits: 16)",
+    "approx": 0.993392729010363,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_depolarizing_choi_purity_quarter",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "Choi purity (13/16)^2+3(1/16)^2 equals 43/64.",
+    "expr": "(13/16)^2+3*(1/16)^2",
+    "exact": "43/64"
+  },
+  {
+    "id": "qi_depolarizing_trace_distance_quarter",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "Output diag(7/8,1/8) versus ideal diag(1,0) has trace distance 1/8.",
+    "expr": "(abs(7/8-1)+abs(1/8-0))/2",
+    "exact": "1/8"
+  },
+  {
+    "id": "qi_depolarizing_output_fidelity_quarter",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "Squared Uhlmann fidelity with the pure input is its output population 7/8.",
+    "expr": "(1-1/4)+1/4*(1/2)",
+    "exact": "7/8"
+  },
+  {
+    "id": "qi_amplitude_damping_kraus_completeness_excited",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "For gamma=9/25, excited Kraus completeness entry is (1-gamma)+gamma=1.",
+    "expr": "(1-9/25)+9/25",
+    "exact": "1"
+  },
+  {
+    "id": "qi_pauli_channel_bloch_shrink_x",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_1/",
+    "reference": "MIT MAS.865J Lecture 1 (quantum operations and operator-sum representation)",
+    "reason": "Pauli probabilities py=pz=1/12 shrink x Bloch component by 1-2(py+pz)=2/3.",
+    "expr": "1-2*(1/12+1/12)",
+    "exact": "2/3"
+  },
+  {
+    "id": "qi_shor_nine_code_space_dimension",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_4/",
+    "reference": "MIT MAS.865J Lecture 4 (stabilizer quantum codes)",
+    "reason": "Eight independent stabilizers on nine qubits leave dimension 2^(9-8)=2.",
+    "expr": "2^(9-8)",
+    "exact": "2"
+  },
+  {
+    "id": "qi_steane_weight_one_pauli_error_count",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_4/",
+    "reference": "MIT MAS.865J Lecture 4 (stabilizer quantum codes)",
+    "reason": "Weight at most one Pauli errors count 1+3*7=22 including identity.",
+    "expr": "1+3*7",
+    "exact": "22"
+  },
+  {
+    "id": "qi_five_qubit_perfect_code_error_count",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_4/",
+    "reference": "MIT MAS.865J Lecture 4 (stabilizer quantum codes)",
+    "reason": "[[5,1,3]] has 1+3*5=16 weight-at-most-one Pauli errors, saturating 16 syndromes.",
+    "expr": "1+3*5",
+    "exact": "16"
+  },
+  {
+    "id": "qi_distance_five_correctable_errors",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_2/",
+    "reference": "MIT MAS.865J Lecture 2 (quantum error correction criteria and examples)",
+    "reason": "Distance 5 corrects floor((5-1)/2)=2 errors.",
+    "expr": "floor((5-1)/2)",
+    "exact": "2"
+  },
+  {
+    "id": "qi_surface_code_distance_five_ancilla_qubits",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_4/",
+    "reference": "MIT MAS.865J Lecture 4 (stabilizer quantum codes)",
+    "reason": "Rotated surface code distance 5 uses d^2-1=24 syndrome ancillas.",
+    "expr": "5^2-1",
+    "exact": "24"
+  },
+  {
+    "id": "qi_surface_code_distance_five_minimum_failing_weight",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_4/",
+    "reference": "MIT MAS.865J Lecture 4 (stabilizer quantum codes)",
+    "reason": "Minimum failing weight at distance 5 is (d+1)/2=3.",
+    "expr": "(5+1)/2",
+    "exact": "3"
+  },
+  {
+    "id": "qi_css_logical_qubit_count_steane",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_3/",
+    "reference": "MIT MAS.865J Lecture 3 (Calderbank-Shor-Steane codes)",
+    "reason": "CSS count k=k1+k2-n with k1=k2=4 and n=7 gives 1 logical qubit.",
+    "expr": "4+4-7",
+    "exact": "1"
+  },
+  {
+    "id": "qi_quantum_singleton_slack_steane",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_3/",
+    "reference": "MIT MAS.865J Lecture 3 (Calderbank-Shor-Steane codes)",
+    "reason": "For [[7,1,3]], Singleton slack (n-k)-2(d-1)=6-4=2.",
+    "expr": "(7-1)-2*(3-1)",
+    "exact": "2"
+  },
+  {
+    "id": "qi_five_qubit_hamming_bound_syndrome_count",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_4/",
+    "reference": "MIT MAS.865J Lecture 4 (stabilizer quantum codes)",
+    "reason": "[[5,1,3]] has 2^(n-k)=2^4=16 syndromes.",
+    "expr": "2^(5-1)",
+    "exact": "16"
+  },
+  {
+    "id": "qi_threshold_recursion_logical_error_example",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_2/",
+    "reference": "MIT MAS.865J Lecture 2 (quantum error correction criteria and examples)",
+    "reason": "Quadratic suppression C p^2 with C=100 and p=1/1000 gives 1/10000.",
+    "expr": "100*(1/1000)^2",
+    "exact": "1/10000"
+  },
+  {
+    "id": "qi_holevo_identical_state_ensemble",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_15/",
+    "reference": "MIT MAS.865J Lecture 15 (Holevo and HSW theorems)",
+    "reason": "Identical ensemble states give chi=S(rho)-S(rho)=0.",
+    "expr": "3/4-3/4",
+    "exact": "0"
+  },
+  {
+    "id": "qi_holevo_zero_plus_ensemble",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_15/",
+    "reference": "MIT MAS.865J Lecture 15 (Holevo and HSW theorems)",
+    "reason": "Equal |0>,|+> average eigenvalues (1+/-1/sqrt(2))/2; pure-state terms vanish, giving their entropy. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-((1+1/sqrt(2))/2*log((1+1/sqrt(2))/2)+(1-1/sqrt(2))/2*log((1-1/sqrt(2))/2))/log(2), digits: 16)",
+    "approx": 0.600876036692856,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_holevo_mixed_state_ensemble",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_15/",
+    "reference": "MIT MAS.865J Lecture 15 (Holevo and HSW theorems)",
+    "reason": "Equal I/2 and |0><0| ensemble: average entropy h(1/4), mean state entropy 1/2, difference is stated. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(-(3/4*log(3/4)+1/4*log(1/4))/log(2)-1/2, digits: 16)",
+    "approx": 0.311278124459133,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_phase_flip_classical_capacity_quarter",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_15/",
+    "reference": "MIT MAS.865J Lecture 15 (Holevo and HSW theorems)",
+    "reason": "Dephasing classical capacity 1-h(q) at q=1/4 is the stated value. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(1+(1/4*log(1/4)+3/4*log(3/4))/log(2), digits: 16)",
+    "approx": 0.188721875540867,
+    "atol": 1e-14
+  },
+  {
+    "id": "qi_holevo_bound_five_qubits",
+    "source": "https://ocw.mit.edu/courses/mas-865j-quantum-information-science-spring-2006/resources/lecture_15/",
+    "reference": "MIT MAS.865J Lecture 15 (Holevo and HSW theorems)",
+    "reason": "Holevo bound for five unassisted qubits is log2(2^5)=5 accessible classical bits.",
+    "expr": "simplify(log(2^5)/log(2))",
+    "exact": "5"
+  }
+]

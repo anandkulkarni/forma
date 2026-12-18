@@ -1,0 +1,386 @@
+[
+  {
+    "id": "gdyn_saddle_trace_minus2_3",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "For diag(-2,3), trace is the sum of eigenvalues -2+3=1; opposite signs give a hyperbolic saddle.",
+    "expr": "-2+3",
+    "exact": "1"
+  },
+  {
+    "id": "gdyn_saddle_det_minus2_3",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "For diag(-2,3), determinant is (-2)(3)=-6; negative determinant in 2D signals eigenvalues of opposite sign.",
+    "expr": "(-2)*3",
+    "exact": "-6"
+  },
+  {
+    "id": "gdyn_saddle_matrix_trace",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "Matrix [[0,1],[2,-1]] has trace 0+(-1)=-1, equal to eigenvalue sum 1+(-2).",
+    "expr": "[[0,1],[2,-1]][1,1]+[[0,1],[2,-1]][2,2]",
+    "exact": "-1"
+  },
+  {
+    "id": "gdyn_saddle_matrix_det",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "Matrix [[0,1],[2,-1]] has determinant 0*(-1)-1*2=-2, equal to eigenvalue product 1*(-2).",
+    "expr": "0*(-1)-1*2",
+    "exact": "-2"
+  },
+  {
+    "id": "gdyn_stable_manifold_slope_eig_minus2",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "For the stable eigenvector (1,-2), the first component of Av is -2, agreeing with the slope and the eigenvalue.",
+    "expr": "([[0,1],[2,-1]]*[1,-2])[1]",
+    "exact": "-2"
+  },
+  {
+    "id": "gdyn_cat_map_det",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "Arnold cat matrix determinant is 2*1-1*1=1, so the toral automorphism preserves area.",
+    "expr": "2*1-1*1",
+    "exact": "1"
+  },
+  {
+    "id": "gdyn_cat_map_expanding_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "Cat-map eigenvalues solve lambda^2-3lambda+1=0; expanding root is (3+sqrt(5))/2. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((3+sqrt(5))/2, digits: 16)",
+    "approx": 2.618033988749895,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn_cat_map_contracting_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "Cat-map eigenvalues solve lambda^2-3lambda+1=0; contracting root is (3-sqrt(5))/2, inside unit circle. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((3-sqrt(5))/2, digits: 16)",
+    "approx": 0.381966011250105,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn_cat_map_eigenvalue_product",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "Product ((3+sqrt5)/2)((3-sqrt5)/2)=(9-5)/4=1, matching determinant one.",
+    "expr": "simplify(((3+sqrt(5))/2)*((3-sqrt(5))/2))",
+    "exact": "1"
+  },
+  {
+    "id": "gdyn_cat_map_lyapunov_exponent",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "Positive Lyapunov exponent of cat map is log of expanding eigenvalue (3+sqrt5)/2. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log((3+sqrt(5))/2), digits: 16)",
+    "approx": 0.962423650119207,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn_cat_map_fixed_points_count",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "Fixed points on torus count |det(A-I)|; A-I=[[1,1],[1,0]] has determinant -1, absolute value 1.",
+    "expr": "abs(1*0-1*1)",
+    "exact": "1"
+  },
+  {
+    "id": "gdyn_cat_map_period2_points_count",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "A^2=[[5,3],[3,2]]; points of period dividing 2 count |det(A^2-I)|=|4*1-3*3|=5.",
+    "expr": "abs(4*1-3*3)",
+    "exact": "5"
+  },
+  {
+    "id": "gdyn_cat_map_period3_points_count",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "A^3=[[13,8],[8,5]]; points of period dividing 3 count |det(A^3-I)|=|12*4-8*8|=16.",
+    "expr": "abs(12*4-8*8)",
+    "exact": "16"
+  },
+  {
+    "id": "gdyn_henon_jacobian_det",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "Henon map (1-(7/5)x^2+y,(3/10)x) has Jacobian determinant -(3/10), constant area contraction factor.",
+    "expr": "-(3/10)",
+    "exact": "-3/10"
+  },
+  {
+    "id": "gdyn_henon_fixed_point_x",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "Henon fixed point with a=7/5,b=3/10 solves 14x^2+7x-10=0; positive root is (-7+sqrt(609))/28. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((-7+sqrt(609))/28, digits: 16)",
+    "approx": 0.631354477089505,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn_stable_manifold_parabola_coeff",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "For x'=-x, y'=2y+x^2, invariant graph y=a x^2 requires -2a=2a+1, hence a=-1/4.",
+    "expr": "-1/4",
+    "exact": "-1/4"
+  },
+  {
+    "id": "gdyn_kaplan_yorke_dimension",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec15-16.pdf",
+    "reference": "MIT 12.006J Lectures 15-16, Poincare sections and Floquet stability",
+    "reason": "For Lyapunov exponents 9/10,0,-1457/100, Kaplan-Yorke dimension is 2+(9/10)/(1457/100)=2+90/1457. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2+90/1457, digits: 16)",
+    "approx": 2.061770761839396,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn_rotation_average_cos",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "Irrational rotation average of cos(2 pi x) equals its period integral, which is 0.",
+    "expr": "simplify(integrate(cos(2*pi*x), x, 0, 1))",
+    "exact": "0",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "gdyn_rotation_average_sin_squared",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "Irrational rotation average of sin^2(2 pi x) equals integral over one period, 1/2.",
+    "expr": "simplify(integrate(sin(2*pi*x)^2, x, 0, 1))",
+    "exact": "1/2",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "gdyn_doubling_preimage_measure_quarter",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "Preimage of [0,1/4] under doubling map is two intervals of length 1/8, total measure 1/4, confirming invariance.",
+    "expr": "2*(1/8)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gdyn_logistic_r4_invariant_mean",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "Logistic map at r=4 has invariant density 1/(pi sqrt(x(1-x))); substituting x=sin^2(theta) gives mean integral_0^(pi/2) (2/pi) sin^2(theta) d theta=1/2.",
+    "expr": "simplify(integrate((2/pi)*sin(t)^2, t, 0, pi/2))",
+    "exact": "1/2",
+    "setup": "symbol t: Real"
+  },
+  {
+    "id": "gdyn_logistic_r4_invariant_second_moment",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "With x=sin^2(theta) under arcsine invariant law, E[x^2]=(2/pi) integral sin^4(theta) d theta over quarter period =3/8.",
+    "expr": "simplify(integrate((2/pi)*sin(t)^4, t, 0, pi/2))",
+    "exact": "3/8",
+    "setup": "symbol t: Real"
+  },
+  {
+    "id": "gdyn_logistic_r4_invariant_variance",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "Arcsine invariant law for logistic r=4 has E[x^2]=3/8 and mean 1/2, so variance is 3/8-1/4=1/8.",
+    "expr": "3/8-(1/2)^2",
+    "exact": "1/8"
+  },
+  {
+    "id": "gdyn_gauss_digit_one_frequency",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "Gauss-Kuzmin frequency of continued-fraction digit 1 is log2(4/3), from Gauss measure of (1/2,1). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(4/3)/log(2), digits: 16)",
+    "approx": 0.415037499278844,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn_gauss_digit_two_frequency",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "Gauss-Kuzmin frequency of digit 2 is log2(9/8), from Gauss measure of (1/3,1/2). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(9/8)/log(2), digits: 16)",
+    "approx": 0.169925001442312,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn_gauss_digit_three_frequency",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "Gauss-Kuzmin frequency of digit 3 is log2(16/15), from Gauss measure of (1/4,1/3). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(16/15)/log(2), digits: 16)",
+    "approx": 0.093109404391481,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn_gauss_measure_half_interval",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "Gauss measure of [0,1/2] is (1/ln2) integral_0^(1/2) dx/(1+x)=log2(3/2). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(3/2)/log(2), digits: 16)",
+    "approx": 0.584962500721156,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn_gauss_density_normalization",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "Gauss density 1/((1+x)ln2) on (0,1) integrates to ln2/ln2=1.",
+    "expr": "simplify(integrate(1/((1+x)*log(2)), x, 0, 1))",
+    "exact": "1",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "gdyn_bernoulli_shift_entropy_bits",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "Fair Bernoulli shift has metric entropy log2(2)=1 bit per step for generating partition. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(2)/log(2), digits: 16)",
+    "approx": 1.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn_markov_stationary_first",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/c6f2ad74afb7a27a6bfbb7984bf3e062_MIT18_445S15_lecture3.pdf",
+    "reference": "MIT 18.445 Lecture 3, ergodic theorem for Markov chains",
+    "reason": "Chain [[9/10,1/10],[1/2,1/2]] stationary pi satisfies pi1/10=pi2/2 and pi1+pi2=1, giving pi1=5/6.",
+    "expr": "5/6",
+    "exact": "5/6"
+  },
+  {
+    "id": "gdyn_markov_ergodic_average_reward",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/c6f2ad74afb7a27a6bfbb7984bf3e062_MIT18_445S15_lecture3.pdf",
+    "reference": "MIT 18.445 Lecture 3, ergodic theorem for Markov chains",
+    "reason": "For reward f=(0,10) and stationary pi=(5/6,1/6), ergodic average is pi dot f=10/6=5/3.",
+    "expr": "(5/6)*0+(1/6)*10",
+    "exact": "5/3"
+  },
+  {
+    "id": "gdyn_markov_mean_return_time_first",
+    "source": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/c6f2ad74afb7a27a6bfbb7984bf3e062_MIT18_445S15_lecture3.pdf",
+    "reference": "MIT 18.445 Lecture 3, ergodic theorem for Markov chains",
+    "reason": "Kac formula: mean return time to state with stationary mass 5/6 is reciprocal 6/5.",
+    "expr": "1/(5/6)",
+    "exact": "6/5"
+  },
+  {
+    "id": "gdyn_periodic_orbit_average",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "Periodic orbit values 1,2,4,8 repeat; Birkhoff average over one period is (1+2+4+8)/4=15/4.",
+    "expr": "(1+2+4+8)/4",
+    "exact": "15/4"
+  },
+  {
+    "id": "gdyn_doubling_mixing_correlation_cos",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "For doubling map, integral cos(2 pi x) cos(4 pi x) dx over unit interval is 0, one-step correlation of first Fourier mode vanishes.",
+    "expr": "simplify(integrate(cos(2*pi*x)*cos(4*pi*x), x, 0, 1))",
+    "exact": "0",
+    "setup": "symbol x: Real"
+  },
+  {
+    "id": "gdyn_contraction_time_average_limit",
+    "source": "https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/pages/lecture-slides/",
+    "reference": "MIT 18.175 Lecture 34, Birkhoff ergodic theorem",
+    "reason": "Orbit x_n=(1/2)^n of contraction has Cesaro average tending to fixed-point value 0; finite geometric sum divided by n vanishes in limit, encoded by sum bound value at n=10 below 1/5 check via exact sum/10.",
+    "expr": "sum(k in 0..9, (1/2)^k)/10",
+    "exact": "1023/5120"
+  },
+  {
+    "id": "gdyn_saddle_node_unstable_derivative_mu4",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec2-3.pdf",
+    "reference": "MIT 12.006J Lectures 2-3, Section 2 bifurcations in one dimension",
+    "reason": "For x'=4-x^2 derivative -2x at unstable fixed point x=-2 equals 4.",
+    "expr": "-2*(-2)",
+    "exact": "4"
+  },
+  {
+    "id": "gdyn_saddle_node_separation_mu9",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec2-3.pdf",
+    "reference": "MIT 12.006J Lectures 2-3, Section 2 bifurcations in one dimension",
+    "reason": "Saddle-node x'=9-x^2 fixed points +-3 are separated by 6, scaling as 2 sqrt(mu).",
+    "expr": "3-(-3)",
+    "exact": "6"
+  },
+  {
+    "id": "gdyn_transcritical_branch_derivative_mu3",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec2-3.pdf",
+    "reference": "MIT 12.006J Lectures 2-3, Section 2 bifurcations in one dimension",
+    "reason": "For x'=3x-x^2 derivative 3-2x at branch x=3 equals -3, so nonzero branch is stable.",
+    "expr": "3-2*3",
+    "exact": "-3"
+  },
+  {
+    "id": "gdyn_pitchfork_branch_derivative_mu4",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec2-3.pdf",
+    "reference": "MIT 12.006J Lectures 2-3, Section 2 bifurcations in one dimension",
+    "reason": "Pitchfork derivative mu-3x^2 at mu=4,x^2=4 equals 4-12=-8, branches stable with twice origin rate magnitude.",
+    "expr": "4-3*4",
+    "exact": "-8"
+  },
+  {
+    "id": "gdyn_hopf_radial_derivative_mu9",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec10-11.pdf",
+    "reference": "MIT 12.006J Lectures 10-11, Sections 1.1-1.4 bifurcations in two dimensions",
+    "reason": "Hopf radial derivative mu-3r^2 at mu=9,r=3 equals 9-27=-18, limit cycle radially stable.",
+    "expr": "9-3*9",
+    "exact": "-18"
+  },
+  {
+    "id": "gdyn_hopf_jacobian_trace",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec10-11.pdf",
+    "reference": "MIT 12.006J Lectures 10-11, Sections 1.1-1.4 bifurcations in two dimensions",
+    "reason": "Hopf Jacobian [[mu,-omega],[omega,mu]] with mu=1/2,omega=3 has trace 2mu=1.",
+    "expr": "2*(1/2)",
+    "exact": "1"
+  },
+  {
+    "id": "gdyn_hopf_jacobian_det",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec10-11.pdf",
+    "reference": "MIT 12.006J Lectures 10-11, Sections 1.1-1.4 bifurcations in two dimensions",
+    "reason": "Hopf Jacobian [[1/2,-3],[3,1/2]] determinant is mu^2+omega^2=1/4+9=37/4.",
+    "expr": "(1/2)^2+3^2",
+    "exact": "37/4"
+  },
+  {
+    "id": "gdyn_fold_of_cycles_radius",
+    "source": "https://ocw.mit.edu/courses/12-006j-nonlinear-dynamics-chaos-fall-2022/mit12_006jf22_lec10-11.pdf",
+    "reference": "MIT 12.006J Lectures 10-11, Sections 1.1-1.4 bifurcations in two dimensions",
+    "reason": "Saddle-node of cycles radial form r'=mu-(r-2)^2 at mu=1 has cycles r=1 and r=3; outer radius 3.",
+    "expr": "2+sqrt(1)",
+    "exact": "3"
+  },
+  {
+    "id": "gdyn_cusp_discriminant_fold",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2014/pages/lecture-notes",
+    "reference": "MIT 18.385J graduate lecture notes, baby normal forms and Hopf bifurcations",
+    "reason": "Cusp normal form x^3+a x+b with a=-3,b=2 has discriminant 4a^3+27b^2=-108+108=0, a fold.",
+    "expr": "4*(-3)^3+27*2^2",
+    "exact": "0"
+  },
+  {
+    "id": "gdyn_imperfect_pitchfork_fold_mu",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2014/pages/lecture-notes",
+    "reference": "MIT 18.385J graduate lecture notes, baby normal forms and Hopf bifurcations",
+    "reason": "Imperfect pitchfork h+mu x-x^3 fold at x=1 requires derivative mu-3x^2=0, so mu=3.",
+    "expr": "3*1^2",
+    "exact": "3"
+  },
+  {
+    "id": "gdyn_imperfect_pitchfork_fold_h",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2014/pages/lecture-notes",
+    "reference": "MIT 18.385J graduate lecture notes, baby normal forms and Hopf bifurcations",
+    "reason": "At imperfect pitchfork fold x=1,mu=3, equilibrium equation h+3-1=0 gives h=-2 (sign convention h+mu x-x^3).",
+    "expr": "-(3*1-1^3)",
+    "exact": "-2"
+  }
+]

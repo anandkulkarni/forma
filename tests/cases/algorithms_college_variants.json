@@ -1,0 +1,571 @@
+[
+  {
+    "id": "alg35_flow_mincut_value",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ba74f89434fc261d9366ebf136c04b52_MIT6_046JS15_Recitation7.pdf",
+    "reference": "MIT 6.046J Recitation 7: network flow and matching",
+    "reason": "Network s->a 10, s->b 6, a->b 2, a->t 7, b->t 9. Cut {s,a} has capacity 6+2+7=15, and sending 9 through a plus 6 from s to b achieves 15, so max flow is 15.",
+    "expr": "6+2+7",
+    "exact": "15"
+  },
+  {
+    "id": "alg35_flow_residual_capacity_total",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec11-12.pdf",
+    "reference": "MIT 18.200 Lectures 11-12: network flows and matching",
+    "reason": "An edge of capacity 12 carrying flow 5 has forward residual capacity 7 and backward residual capacity 5, totaling 12.",
+    "expr": "(12-5)+5",
+    "exact": "12"
+  },
+  {
+    "id": "alg35_flow_augmenting_bottleneck",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ba74f89434fc261d9366ebf136c04b52_MIT6_046JS15_Recitation7.pdf",
+    "reference": "MIT 6.046J Recitation 7: network flow and matching",
+    "reason": "Residual capacities along an augmenting path are 9, 4, 7, 6; the bottleneck is their minimum, 4.",
+    "expr": "((((9)+(4)-abs((9)-(4)))/2)+(((7)+(6)-abs((7)-(6)))/2)-abs((((9)+(4)-abs((9)-(4)))/2)-(((7)+(6)-abs((7)-(6)))/2)))/2",
+    "exact": "4"
+  },
+  {
+    "id": "alg35_flow_edmonds_karp_augmentation_scale",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ba74f89434fc261d9366ebf136c04b52_MIT6_046JS15_Recitation7.pdf",
+    "reference": "MIT 6.046J Recitation 7: network flow and matching",
+    "reason": "Edmonds-Karp uses O(VE) augmentations; for V=18 and E=47 the VE scale is 846.",
+    "expr": "18*47",
+    "exact": "846"
+  },
+  {
+    "id": "alg35_flow_edmonds_karp_time_scale",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ba74f89434fc261d9366ebf136c04b52_MIT6_046JS15_Recitation7.pdf",
+    "reference": "MIT 6.046J Recitation 7: network flow and matching",
+    "reason": "Edmonds-Karp runs in O(VE^2); for V=18 and E=47 the VE^2 scale is 39762.",
+    "expr": "18*47^2",
+    "exact": "39762"
+  },
+  {
+    "id": "alg35_flow_konig_independent_set",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ba74f89434fc261d9366ebf136c04b52_MIT6_046JS15_Recitation7.pdf",
+    "reference": "MIT 6.046J Recitation 7: network flow and matching",
+    "reason": "A bipartite graph with parts of sizes 5 and 6 has maximum matching size 4. By Konig's theorem minimum vertex cover is 4, so maximum independent set has 11-4=7 vertices.",
+    "expr": "5+6-4",
+    "exact": "7"
+  },
+  {
+    "id": "alg35_flow_hall_deficiency_unmatched",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec11-12.pdf",
+    "reference": "MIT 18.200 Lectures 11-12: network flows and matching",
+    "reason": "Nine left vertices include five whose neighbor set has size 3, while the other four have distinct private neighbors outside that set. A matching matches 3+4=7 left vertices, leaving 2 unmatched.",
+    "expr": "5-3",
+    "exact": "2"
+  },
+  {
+    "id": "alg35_flow_menger_edge_disjoint_paths",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec11-12.pdf",
+    "reference": "MIT 18.200 Lectures 11-12: network flows and matching",
+    "reason": "A unit-capacity network has minimum s-t edge cut consisting of edges of capacities 2 and 4 in the scaled cut calculation, total 6; by max-flow min-cut/Menger there are 6 units of edge-disjoint flow in the corresponding unit expansion.",
+    "expr": "2+4",
+    "exact": "6"
+  },
+  {
+    "id": "alg35_flow_vertex_splitting_vertices",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec11-12.pdf",
+    "reference": "MIT 18.200 Lectures 11-12: network flows and matching",
+    "reason": "Vertex-disjoint paths are reduced to edge-disjoint paths by splitting each of 12 internal vertices of a 14-vertex graph, adding 12 vertices for 26 total.",
+    "expr": "14+12",
+    "exact": "26"
+  },
+  {
+    "id": "alg35_flow_lower_bound_residual",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec11-12.pdf",
+    "reference": "MIT 18.200 Lectures 11-12: network flows and matching",
+    "reason": "An edge with lower bound 3 and capacity 10 becomes a residual edge of capacity 10-3=7 in the circulation reduction.",
+    "expr": "10-3",
+    "exact": "7"
+  },
+  {
+    "id": "alg35_flow_project_selection_profit",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec11-12.pdf",
+    "reference": "MIT 18.200 Lectures 11-12: network flows and matching",
+    "reason": "Selecting two prerequisite-closed projects earns 8+5 and pays costs 4+6; the closure/min-cut optimum for this instance is net profit 3.",
+    "expr": "8+5-4-6",
+    "exact": "3"
+  },
+  {
+    "id": "alg35_flow_bmatching_supply_demand",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ba74f89434fc261d9366ebf136c04b52_MIT6_046JS15_Recitation7.pdf",
+    "reference": "MIT 6.046J Recitation 7: network flow and matching",
+    "reason": "Complete bipartite b-matching has left supplies totaling 3+2+4=9 and right demands totaling 8, so demand limits the maximum flow to 8.",
+    "expr": "((3+2+4)+(8)-abs((3+2+4)-(8)))/2",
+    "exact": "8"
+  },
+  {
+    "id": "alg35_flow_image_segmentation_mincut",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec11-12.pdf",
+    "reference": "MIT 18.200 Lectures 11-12: network flows and matching",
+    "reason": "Two adjacent pixels cost 2+3 if both foreground, 4+1 if both background, and 10 if separated including boundary penalty 7; the minimum cut cost is 5.",
+    "expr": "((2+3)+(4+1)-abs((2+3)-(4+1)))/2",
+    "exact": "5"
+  },
+  {
+    "id": "alg35_flow_circulation_demand_balance",
+    "source": "https://live.ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec11-12.pdf",
+    "reference": "MIT 18.200 Lectures 11-12: network flows and matching",
+    "reason": "Lower bounds force 11 units into a node and 4 units out, so its circulation demand is 11-4=7 units of net inflow to balance.",
+    "expr": "11-4",
+    "exact": "7"
+  },
+  {
+    "id": "alg35_approx_vertex_cover_ratio",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 6.046J Lecture 18: polynomial-time approximations",
+    "reason": "The matching-based vertex-cover algorithm picks both endpoints of 6 disjoint matching edges, returning 12 vertices, while any cover needs at least 6; the ratio bound is 2.",
+    "expr": "(2*6)/6",
+    "exact": "2"
+  },
+  {
+    "id": "alg35_approx_set_cover_log_factor_100",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 6.046J Lecture 18: polynomial-time approximations",
+    "reason": "For a universe of 100 elements, the greedy set-cover guarantee stated in the lecture is ln(100)+1. The absolute tolerance covers rounding of the reference and the numerical result.",
+    "expr": "numeric(log(100)+1, digits: 16)",
+    "approx": 5.605170185988092,
+    "atol": 1e-14
+  },
+  {
+    "id": "alg35_approx_partition_ptas_bound",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 6.046J Lecture 18: polynomial-time approximations",
+    "reason": "A partition PTAS with epsilon=1/10 guarantees a larger side at most (11/10)*50=55 when the optimum larger side is 50.",
+    "expr": "(11/10)*50",
+    "exact": "55"
+  },
+  {
+    "id": "alg35_approx_lpt_makespan_ratio",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 6.046J Lecture 18: polynomial-time approximations",
+    "reason": "LPT schedules jobs 8,7,6,5,4 on two machines with loads 17 and 13, makespan 17; the optimum is 15 from loads 8+7 and 6+5+4, giving ratio 17/15.",
+    "expr": "17/15",
+    "exact": "17/15"
+  },
+  {
+    "id": "alg35_approx_christofides_bound",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 6.046J Lecture 18: polynomial-time approximations",
+    "reason": "Christofides' algorithm is a 3/2-approximation for metric TSP, so an optimum tour of length 80 gives a guaranteed bound of 120.",
+    "expr": "(3/2)*80",
+    "exact": "120"
+  },
+  {
+    "id": "alg35_approx_kcenter_gonzalez_bound",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 6.046J Lecture 18: polynomial-time approximations",
+    "reason": "The farthest-point k-center algorithm is a 2-approximation; with optimum radius 9 its guaranteed radius bound is 18.",
+    "expr": "2*9",
+    "exact": "18"
+  },
+  {
+    "id": "alg35_approx_knapsack_fptas_scale",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 6.046J Lecture 18: polynomial-time approximations",
+    "reason": "In the knapsack FPTAS scaling K=epsilon*Pmax/n, epsilon=1/5, Pmax=100, and n=20 give K=1.",
+    "expr": "(1/5)*100/20",
+    "exact": "1"
+  },
+  {
+    "id": "alg35_lp_duality_gap_zero",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/lecture-notes/",
+    "reference": "MIT 6.046J lecture notes: linear programming and duality",
+    "reason": "A primal feasible solution and dual feasible solution both have objective value 38, so weak duality certifies optimality and the duality gap is 0.",
+    "expr": "38-38",
+    "exact": "0"
+  },
+  {
+    "id": "alg35_lp_basic_nonbasic_variables",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/lecture-notes/",
+    "reference": "MIT 6.046J lecture notes: linear programming",
+    "reason": "A standard-form LP with 19 variables and 7 equality constraints has 7 basic variables at a basic feasible solution and 12 nonbasic variables.",
+    "expr": "19-7",
+    "exact": "12"
+  },
+  {
+    "id": "alg35_lp_simplex_ratio_test",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/lecture-notes/",
+    "reference": "MIT 6.046J lecture notes: linear programming",
+    "reason": "Simplex ratio-test values are 18/3=6, 20/5=4, and 27/3=9; the minimum ratio is 4.",
+    "expr": "((((18/3)+(20/5)-abs((18/3)-(20/5)))/2)+(27/3)-abs((((18/3)+(20/5)-abs((18/3)-(20/5)))/2)-(27/3)))/2",
+    "exact": "4"
+  },
+  {
+    "id": "alg35_np_3sat_vertex_cover_vertices",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lecture 24: NP-completeness",
+    "reason": "The standard 3-SAT to vertex-cover reduction uses 2 vertices per variable and 3 per clause; 12 variables and 20 clauses give 84 vertices.",
+    "expr": "2*12+3*20",
+    "exact": "84"
+  },
+  {
+    "id": "alg35_np_subset_sum_table_cells",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 20 and 24: knapsack DP and NP-completeness",
+    "reason": "Subset-sum DP over 18 items and target sum 450 has (18+1)*(450+1)=8569 table cells, illustrating pseudo-polynomial time.",
+    "expr": "(18+1)*(450+1)",
+    "exact": "8569"
+  },
+  {
+    "id": "alg35_online_paging_randomized_ratio",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/lecture-notes/",
+    "reference": "MIT 6.046J Lecture 12: competitive analysis",
+    "reason": "Randomized marking for paging with cache size 4 has competitive ratio H_4=1+1/2+1/3+1/4=25/12.",
+    "expr": "sum(i in 1..4, 1/i)",
+    "exact": "25/12"
+  },
+  {
+    "id": "alg35_online_ski_rental_ratio",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/lecture-notes/",
+    "reference": "MIT 6.046J Lecture 12: competitive analysis",
+    "reason": "With rent 1 per day and purchase price 10, renting 9 days then buying costs 19 in the worst case versus optimum 10, a ratio of 19/10.",
+    "expr": "19/10",
+    "exact": "19/10"
+  },
+  {
+    "id": "alg35_graph_kosaraju_transpose_storage",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "Kosaraju's algorithm stores the transpose of a directed graph with 28 vertices and 73 edges, using 28+73=101 adjacency entries in the vertex-plus-edge model.",
+    "expr": "28+73",
+    "exact": "101"
+  },
+  {
+    "id": "alg35_graph_twosat_implication_size",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "A 2-SAT instance with 14 variables and 31 clauses has 28 literal vertices and 62 implication edges, 90 total.",
+    "expr": "2*14+2*31",
+    "exact": "90"
+  },
+  {
+    "id": "alg35_graph_twosat_same_scc_unsat",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "If x and its negation receive the same SCC label, here both label 7 from 3+4 and 2+5, the 2-SAT instance is unsatisfiable.",
+    "expr": "(3+4)=(2+5)",
+    "boolean": true
+  },
+  {
+    "id": "alg35_graph_dag_longest_path_weight",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "In a DAG, candidate source-sink path weights are 4+7+3+9=23 and 6+5+8=19; topological DP selects the maximum 23.",
+    "expr": "((4+7+3+9)+(6+5+8)+abs((4+7+3+9)-(6+5+8)))/2",
+    "exact": "23"
+  },
+  {
+    "id": "alg35_graph_dag_path_count_fibonacci",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "Path counts in a layered DAG satisfy consecutive sums 1,2,3,5,8; the sink has 5+3=8 source-sink paths.",
+    "expr": "5+3",
+    "exact": "8"
+  },
+  {
+    "id": "alg35_graph_euler_hierholzer_adjacency_scans",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "Hierholzer's algorithm scans each undirected edge from both endpoints; with 64 edges this is 128 adjacency inspections.",
+    "expr": "2*64",
+    "exact": "128"
+  },
+  {
+    "id": "alg35_graph_bridges_cycles_trees",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "A connected graph formed from cycles of lengths 6 and 8 plus tree edges has 19 edges total; the 14 cycle edges are not bridges, leaving 5 bridges.",
+    "expr": "19-(6+8)",
+    "exact": "5"
+  },
+  {
+    "id": "alg35_graph_path_articulation_points",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "Every internal vertex of a 12-vertex path is an articulation point, giving 10 articulation points.",
+    "expr": "12-2",
+    "exact": "10"
+  },
+  {
+    "id": "alg35_graph_boruvka_phases_1000",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "Boruvka's algorithm at least halves the number of components per phase, so 1000 vertices need ceil(log2(1000))=10 phases.",
+    "expr": "ceil(log(1000)/log(2))",
+    "exact": "10"
+  },
+  {
+    "id": "alg35_graph_mst_sensitivity_slack",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "A non-MST edge of weight 13 forms a cycle whose maximum tree edge weighs 9; it must drop by more than the slack 13-9=4 to force entry.",
+    "expr": "13-9",
+    "exact": "4"
+  },
+  {
+    "id": "alg35_graph_second_best_mst_weight",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "An MST weighs 42. The best swap adds a non-tree edge of weight 13 and removes a tree edge of weight 9, giving a second-best spanning tree of weight 46.",
+    "expr": "42+13-9",
+    "exact": "46"
+  },
+  {
+    "id": "alg35_graph_johnson_reduced_cost",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "Johnson reweighting with edge weight -2 and potentials h(u)=5, h(v)=1 gives reduced cost -2+5-1=2, which is nonnegative.",
+    "expr": "-2+5-1",
+    "exact": "2"
+  },
+  {
+    "id": "alg35_graph_apsp_repeated_squaring_rounds",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/lecture-notes/",
+    "reference": "MIT 6.046J Lectures 6-7: all-pairs shortest paths",
+    "reason": "Repeated squaring doubles the allowed path length each round; reaching paths of up to 28 edges needs ceil(log2(28))=5 squarings.",
+    "expr": "ceil(log(28)/log(2))",
+    "exact": "5"
+  },
+  {
+    "id": "alg35_graph_transitive_closure_bitset_words",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "Bitset transitive closure for 130 vertices stores ceil(130/64)=3 sixty-four-bit words per row, for 390 words total.",
+    "expr": "130*(-floor(-130/64))",
+    "exact": "390"
+  },
+  {
+    "id": "alg35_dp_parenthesization_maximum",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/665523227a175e9e9ce26ea8d3e5b51c_MIT6_006S20_lec17.pdf",
+    "reference": "MIT 6.006 Lecture 17: dynamic programming III",
+    "reason": "Parenthesizing 6+5*4+3, the best split is (6+5)*(4+3)=77, larger than the other parenthesizations.",
+    "expr": "(6+5)*(4+3)",
+    "exact": "77"
+  },
+  {
+    "id": "alg35_dp_parenthesization_minimum_negative",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/665523227a175e9e9ce26ea8d3e5b51c_MIT6_006S20_lec17.pdf",
+    "reference": "MIT 6.006 Lecture 17: dynamic programming III",
+    "reason": "For 5+(-2)*4+(-3), DP tracks both minima and maxima; the minimum parenthesization value is -6.",
+    "expr": "5+(-2)*4+(-3)",
+    "exact": "-6"
+  },
+  {
+    "id": "alg35_dp_piano_fingering_transitions",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/665523227a175e9e9ce26ea8d3e5b51c_MIT6_006S20_lec17.pdf",
+    "reference": "MIT 6.006 Lecture 17: dynamic programming III",
+    "reason": "Piano fingering with 40 notes and 5 fingers has 40*5 states and 5 transitions per state, for 1000 transition evaluations.",
+    "expr": "40*5*5",
+    "exact": "1000"
+  },
+  {
+    "id": "alg35_dp_guitar_fingering_transitions",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/665523227a175e9e9ce26ea8d3e5b51c_MIT6_006S20_lec17.pdf",
+    "reference": "MIT 6.006 Lecture 17: dynamic programming III",
+    "reason": "Guitar fingering with 4 fingers and 6 strings has 24 finger-string states per note; over 30 notes, transitions number 30*24^2=17280.",
+    "expr": "30*(4*6)^2",
+    "exact": "17280"
+  },
+  {
+    "id": "alg35_dp_tree_vertex_cover_star",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lecture 21: structural DP on trees",
+    "reason": "For a star with center and 8 leaves, tree DP compares taking the center (cost 1) with taking all leaves (cost 8), so minimum vertex cover is 1.",
+    "expr": "((1)+(8)-abs((1)-(8)))/2",
+    "exact": "1"
+  },
+  {
+    "id": "alg35_dp_tree_independent_set_path",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lecture 21: structural DP on trees",
+    "reason": "A path on 10 vertices has maximum independent set size ceil(10/2)=5.",
+    "expr": "-floor(-10/2)",
+    "exact": "5"
+  },
+  {
+    "id": "alg35_dp_bitmask_tsp_transitions",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 20-21: knapsack and structural DP",
+    "reason": "Held-Karp TSP DP for 12 cities evaluates on the order of n^2 2^n transitions, here 12^2*2^12=589824.",
+    "expr": "12^2*2^12",
+    "exact": "589824"
+  },
+  {
+    "id": "alg35_dp_affine_gap_alignment_states",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lecture 19: dynamic programming and sequence alignment",
+    "reason": "Affine-gap alignment of lengths 20 and 17 uses three DP matrices of size 21 by 18, totaling 1134 states.",
+    "expr": "3*(20+1)*(17+1)",
+    "exact": "1134"
+  },
+  {
+    "id": "alg35_dp_text_justification_badness",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lecture 20: text justification and knapsack",
+    "reason": "A line of width 20 containing word widths 5,6,4 and two spaces has slack 3, so cubic badness is 27.",
+    "expr": "(20-(5+6+4+2))^3",
+    "exact": "27"
+  },
+  {
+    "id": "alg35_dp_weighted_interval_predecessor",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/lecture-notes/",
+    "reference": "MIT 6.046J Lectures 2-3: interval scheduling and dynamic programming",
+    "reason": "Jobs finish at 2,4,6,9. For a job starting at 7, the first three are compatible predecessors, so p(j)=3.",
+    "expr": "1+1+1+0",
+    "exact": "3"
+  },
+  {
+    "id": "alg35_dp_meet_in_middle_subset_sums",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lecture 20: knapsack dynamic programming",
+    "reason": "Meet-in-the-middle subset sum with 34 items enumerates 2^17 subset sums in each half, 262144 total.",
+    "expr": "2*2^17",
+    "exact": "262144"
+  },
+  {
+    "id": "alg35_dp_longest_bitonic_peak",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 19-20: dynamic programming",
+    "reason": "For 1,3,5,4,2, at the peak the increasing DP length is 3 and decreasing DP length is 3; counting the peak once gives bitonic length 5.",
+    "expr": "3+3-1",
+    "exact": "5"
+  },
+  {
+    "id": "alg35_dp_box_stacking_transitions",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 19-20: dynamic programming",
+    "reason": "Nine boxes with 3 orientations each give 27 DP states; checking all ordered pairs gives 729 transitions.",
+    "expr": "(9*3)^2",
+    "exact": "729"
+  },
+  {
+    "id": "alg35_dp_alignment_score",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lecture 19: dynamic programming and sequence alignment",
+    "reason": "An alignment with 4 matches scoring 5, one mismatch scoring -2, and two gaps scoring -3 each has total score 12.",
+    "expr": "4*5-2-2*3",
+    "exact": "12"
+  },
+  {
+    "id": "alg35_ds_veb_cluster_size",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/lecture-notes/",
+    "reference": "MIT 6.046J Lecture 15: van Emde Boas data structure",
+    "reason": "A van Emde Boas structure for universe size 65536 has cluster size sqrt(65536)=256.",
+    "expr": "sqrt(65536)",
+    "exact": "256"
+  },
+  {
+    "id": "alg35_ds_veb_recursion_depth",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/lecture-notes/",
+    "reference": "MIT 6.046J Lecture 15: van Emde Boas data structure",
+    "reason": "For universe size 2^64, van Emde Boas recursion depth is log2(log2(2^64))=6.",
+    "expr": "simplify(log(log(2^64)/log(2))/log(2))",
+    "exact": "6"
+  },
+  {
+    "id": "alg35_randomized_bst_root_rank_probability",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 6.046J Lectures 8-9: randomized algorithms",
+    "reason": "In a randomized BST built from 100 distinct keys, the root rank is uniform; the probability it lies from 41 through 60 is 20/100=1/5.",
+    "expr": "20/100",
+    "exact": "1/5"
+  },
+  {
+    "id": "alg35_ds_splay_potential_ranks",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/83b82d45beb3776da72b7f3e1b3f42df_MIT6_046JS12_lec11.pdf",
+    "reference": "MIT 6.046J Lecture 11: amortized analysis",
+    "reason": "Splay-tree potential sums log2 of subtree sizes; sizes 8,4,2 contribute 3+2+1=6.",
+    "expr": "simplify(log(8)/log(2)+log(4)/log(2)+log(2)/log(2))",
+    "exact": "6"
+  },
+  {
+    "id": "alg35_ds_fibonacci_heap_potential",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/83b82d45beb3776da72b7f3e1b3f42df_MIT6_046JS12_lec11.pdf",
+    "reference": "MIT 6.046J Lecture 11: amortized analysis",
+    "reason": "Fibonacci-heap potential is trees plus twice marked nodes; 13 trees and 5 marked nodes give potential 23.",
+    "expr": "13+2*5",
+    "exact": "23"
+  },
+  {
+    "id": "alg35_ds_union_find_rank_height",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/lecture-notes/",
+    "reference": "MIT 6.046J lecture notes: disjoint-set union",
+    "reason": "Union by rank on 128 elements bounds tree height by log2(128)=7.",
+    "expr": "simplify(log(128)/log(2))",
+    "exact": "7"
+  },
+  {
+    "id": "alg35_ds_binary_lifting_entries",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "Binary lifting for 100000 nodes uses 17 levels, since floor(log2(100000))+1=17, for 1700000 table entries.",
+    "expr": "100000*(floor(log(100000)/log(2))+1)",
+    "exact": "1700000"
+  },
+  {
+    "id": "alg35_ds_sparse_table_entries",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 11-17: graph search, topological sort, and shortest paths",
+    "reason": "A sparse table for RMQ on 1024 elements has 11 levels in the full rectangular model, totaling 11264 entries.",
+    "expr": "1024*(simplify(log(1024)/log(2))+1)",
+    "exact": "11264"
+  },
+  {
+    "id": "alg35_ds_persistent_segment_tree_nodes",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 3-4: balanced binary search trees",
+    "reason": "Each persistent segment-tree update on 1024 leaves creates 11 new nodes along a root-to-leaf path; 500 updates create 5500 nodes.",
+    "expr": "500*(simplify(log(1024)/log(2))+1)",
+    "exact": "5500"
+  },
+  {
+    "id": "alg35_ds_sqrt_decomposition_query_work",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 3-4: search data structures",
+    "reason": "Sqrt decomposition on 10000 elements with block size 100 touches 100 full blocks and at most 200 edge elements in the stated model, for 300 operations.",
+    "expr": "10000/100+2*100",
+    "exact": "300"
+  },
+  {
+    "id": "alg35_ds_mo_algorithm_block_size",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 3-4: search data structures",
+    "reason": "Mo's algorithm block size n/sqrt(q) for n=10000 and q=10000 is 100.",
+    "expr": "10000/sqrt(10000)",
+    "exact": "100"
+  },
+  {
+    "id": "alg35_ds_wavelet_tree_levels",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lectures 3-4: search data structures",
+    "reason": "A wavelet tree over an alphabet of 256 symbols has log2(256)=8 levels.",
+    "expr": "simplify(log(256)/log(2))",
+    "exact": "8"
+  },
+  {
+    "id": "alg35_ds_suffix_automaton_max_states",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lecture 6: hashing and string matching",
+    "reason": "A suffix automaton for a string of length 50 has at most 2*50-1=99 states.",
+    "expr": "2*50-1",
+    "exact": "99"
+  },
+  {
+    "id": "alg35_ds_kmp_automaton_entries",
+    "source": "https://courses.csail.mit.edu/6.006/fall10/notes.shtml",
+    "reference": "MIT 6.006 Lecture 6: hashing and string matching",
+    "reason": "A KMP automaton for pattern length 12 over a 26-letter alphabet has 13 states and 338 state-symbol transitions.",
+    "expr": "(12+1)*26",
+    "exact": "338"
+  },
+  {
+    "id": "alg35_randomized_polynomial_identity_bound",
+    "source": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/pages/lecture-notes/",
+    "reference": "MIT 6.046J Lectures 8-9: randomized algorithms",
+    "reason": "A nonzero degree-19 polynomial over a field of size 1000003 has at most 19 roots, so one random evaluation errs with probability at most 19/1000003.",
+    "expr": "19/1000003",
+    "exact": "19/1000003"
+  }
+]

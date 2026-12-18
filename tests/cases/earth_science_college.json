@@ -1,0 +1,558 @@
+[
+  {
+    "id": "earth25_plate_rate_mm_yr",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lectures 13-15 Plate Tectonics",
+    "reason": "75 km in 3 Myr is 75000/3000000 m/yr = 25 mm/yr.",
+    "expr": "75000/3000000*1000",
+    "exact": "25"
+  },
+  {
+    "id": "earth25_seafloor_age_myr",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 18 Oceanic Crust Formation",
+    "reason": "Crust 500 km from a ridge spreading at 25 mm/yr is 500000/(0.025) yr = 20 Myr old.",
+    "expr": "500000/(25/1000)/1000000",
+    "exact": "20"
+  },
+  {
+    "id": "earth25_magnetic_stripe_width_km",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lectures 13-15 Plate Tectonics",
+    "reason": "At 20 mm/yr for 0.5 Myr a polarity stripe is 0.02*500000 m = 10 km wide.",
+    "expr": "20/1000*500000/1000",
+    "exact": "10"
+  },
+  {
+    "id": "earth25_daughter_parent_one_halflife",
+    "source": "https://ocw.mit.edu/courses/12-002-physics-and-chemistry-of-the-terrestrial-planets-fall-2008/9dbdeb955dc26890d9317e140ee46fc0_MIT12_002f08_lec5_6.pdf",
+    "reference": "MIT 12.002 Physics and Chemistry of the Terrestrial Planets (undergraduate), Lectures 5-6 Geochronology",
+    "reason": "D/N = exp(lambda t)-1; at one half-life exp(lambda t)=2, so D/N=1.",
+    "expr": "2^1-1",
+    "exact": "1"
+  },
+  {
+    "id": "earth25_decay_constant_u238_per_gyr",
+    "source": "https://ocw.mit.edu/courses/12-002-physics-and-chemistry-of-the-terrestrial-planets-fall-2008/9dbdeb955dc26890d9317e140ee46fc0_MIT12_002f08_lec5_6.pdf",
+    "reference": "MIT 12.002 Physics and Chemistry of the Terrestrial Planets (undergraduate), Lectures 5-6 Geochronology",
+    "reason": "With half-life 4.5 Gyr, lambda = ln2/4.5 per Gyr. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(log(2)/(9/2), digits: 16)",
+    "approx": 0.154032706791099,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_age_from_daughter_ratio",
+    "source": "https://ocw.mit.edu/courses/12-002-physics-and-chemistry-of-the-terrestrial-planets-fall-2008/9dbdeb955dc26890d9317e140ee46fc0_MIT12_002f08_lec5_6.pdf",
+    "reference": "MIT 12.002 Physics and Chemistry of the Terrestrial Planets (undergraduate), Lectures 5-6 Geochronology",
+    "reason": "D/N=3 means exp(lambda t)=4, two half-lives; with half-life 5/4 units the age is 5/2 units.",
+    "expr": "simplify((5/4)*log(4)/log(2))",
+    "exact": "5/2"
+  },
+  {
+    "id": "earth25_geothermal_temperature_depth",
+    "source": "https://ocw.mit.edu/courses/12-002-physics-and-chemistry-of-the-terrestrial-planets-fall-2008/fd0d6023f5948e7a8197e283c0c7244a_MIT12_002f08_lec13.pdf",
+    "reference": "MIT 12.002 (undergraduate), Lecture 13 Planets as Heat Engines",
+    "reason": "Surface 15 C plus a 25 C/km gradient over 4 km gives 115 C.",
+    "expr": "15+25*4",
+    "exact": "115"
+  },
+  {
+    "id": "earth25_lithostatic_pressure_mpa",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 8 Rock Structure and Deformation",
+    "reason": "rho g z with rho=2700 kg/m^3, scaled g=10 m/s^2, z=10 km gives 270 MPa.",
+    "expr": "2700*10*10000/1000000",
+    "exact": "270"
+  },
+  {
+    "id": "earth25_isostatic_root_km",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 17 Continental Crust Formation",
+    "reason": "Airy root r = h rho_c/(rho_m-rho_c) = 3*2700/(3300-2700) = 27/2 km.",
+    "expr": "3*2700/(3300-2700)",
+    "exact": "27/2"
+  },
+  {
+    "id": "earth25_fault_slip_rate_mm_yr",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 8 Rock Structure and Deformation",
+    "reason": "120 m offset in 6000 yr is 0.02 m/yr = 20 mm/yr.",
+    "expr": "120/6000*1000",
+    "exact": "20"
+  },
+  {
+    "id": "earth25_quake_energy_ratio_m7_m5",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 19 Earthquakes",
+    "reason": "Energy scales as 10^(1.5 M), so M7/M5 = 10^(1.5*2) = 1000.",
+    "expr": "10^(3*(7-5)/2)",
+    "exact": "1000"
+  },
+  {
+    "id": "earth25_moment_magnitude_from_m0",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 19 Earthquakes",
+    "reason": "Mw = (2/3)(log10 M0 - 9.1); for M0=10^18 N m this is (2/3)(18-9.1). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric((2/3)*(18-91/10), digits: 16)",
+    "approx": 5.933333333333334,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_fault_throw_dip30",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 8 Rock Structure and Deformation",
+    "reason": "Vertical throw = slip sin(dip) = 10 sin(pi/6) = 5 m.",
+    "expr": "10*sin(pi/6)",
+    "exact": "5"
+  },
+  {
+    "id": "earth25_fault_heave_dip60",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 8 Rock Structure and Deformation",
+    "reason": "Horizontal heave = slip cos(dip) = 10 cos(pi/3) = 5 m.",
+    "expr": "10*cos(pi/3)",
+    "exact": "5"
+  },
+  {
+    "id": "earth25_true_thickness_outcrop",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 24 Introduction to Geologic Mapping",
+    "reason": "True thickness = outcrop width sin(dip) = 100 sin(pi/6) = 50 m on flat ground.",
+    "expr": "100*sin(pi/6)",
+    "exact": "50"
+  },
+  {
+    "id": "earth25_apparent_dip_tangent",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 24 Introduction to Geologic Mapping",
+    "reason": "tan(apparent dip) = tan(true dip) sin(angle between strike and section) = tan(pi/3) sin(pi/6). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(tan(pi/3)*sin(pi/6), digits: 16)",
+    "approx": 0.866025403784438,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_stream_gradient_m_per_km",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 28 Rivers",
+    "reason": "A 200 m drop over 8 km is a gradient of 25 m/km.",
+    "expr": "200/8",
+    "exact": "25"
+  },
+  {
+    "id": "earth25_sedimentation_rate_m_per_myr",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 6 Sedimentary Rocks",
+    "reason": "30 m of sediment in 2 Myr accumulates at 15 m/Myr.",
+    "expr": "30/2",
+    "exact": "15"
+  },
+  {
+    "id": "earth25_mineral_density_g_cm3",
+    "source": "https://ocw.mit.edu/courses/12-001-introduction-to-geology-fall-2013/pages/lecture-notes-and-slides/",
+    "reference": "MIT 12.001 Introduction to Geology (undergraduate), lecture notes Lecture 3 Introduction to Minerals",
+    "reason": "A 53/2 g sample occupying 10 cm^3 has density 53/20 g/cm^3, quartz-like.",
+    "expr": "(53/2)/10",
+    "exact": "53/20"
+  },
+  {
+    "id": "earth25_uniform_sphere_moi_factor",
+    "source": "https://ocw.mit.edu/courses/12-002-physics-and-chemistry-of-the-terrestrial-planets-fall-2008/b4ec0c696a4dfa462b7afee9af9dbba8_MIT12_002f08_Lec08.pdf",
+    "reference": "MIT 12.002 (undergraduate), Lecture 8 Mass and Moment of Inertia",
+    "reason": "A uniform sphere has I/(M R^2) = 2/5, above Earth's 0.3308; the excess is 2/5-0.3308. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(2/5-3308/10000, digits: 16)",
+    "approx": 0.0692,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_salinity_mixing",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8 Ocean Circulation",
+    "reason": "Mixing equal volumes of salinity 35 and 33 water gives salinity 34.",
+    "expr": "(35+33)/2",
+    "exact": "34"
+  },
+  {
+    "id": "earth25_sigma_theta_density_anomaly",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8 Ocean Circulation",
+    "reason": "Sigma-theta is density minus 1000; 1027.5 kg/m^3 gives 55/2.",
+    "expr": "2055/2-1000",
+    "exact": "55/2"
+  },
+  {
+    "id": "earth25_ocean_pressure_1000m_dbar",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 3 Hydrostatic balance and lapse rate",
+    "reason": "With scaled rho=1000 kg/m^3 and g=10, pressure at 1000 m is rho g z = 10^7 Pa = 1000 dbar.",
+    "expr": "1000*10*1000/10000",
+    "exact": "1000"
+  },
+  {
+    "id": "earth25_reduced_gravity_two_layer",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8 Ocean Circulation",
+    "reason": "Reduced gravity g' = g drho/rho with scaled g=10, drho=2, rho=1025 gives 20/1025. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(10*2/1025, digits: 16)",
+    "approx": 0.019512195121951,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_thermocline_gradient_c_per_m",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8 Ocean Circulation",
+    "reason": "Temperature falling 12 C over 200 m gives a gradient magnitude of 3/50 C/m.",
+    "expr": "12/200",
+    "exact": "3/50"
+  },
+  {
+    "id": "earth25_ocean_residence_time_years",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9 Ocean Circulation",
+    "reason": "A reservoir of 600 units with throughput 2 units/yr has residence time 300 yr.",
+    "expr": "600/2",
+    "exact": "300"
+  },
+  {
+    "id": "earth25_sverdrup_transport_sv",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8 Ocean Circulation",
+    "reason": "A transport of 30 x 10^6 m^3/s is 30 Sv, since 1 Sv = 10^6 m^3/s.",
+    "expr": "30*1000000/1000000",
+    "exact": "30"
+  },
+  {
+    "id": "earth25_tidal_range_m",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9 Ocean Circulation",
+    "reason": "High water 9/2 m minus low water 1/2 m gives a 4 m tidal range.",
+    "expr": "9/2-1/2",
+    "exact": "4"
+  },
+  {
+    "id": "earth25_shoaling_amplitude_ratio",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9 Ocean Circulation",
+    "reason": "Green's law amplitude scales as depth^(-1/4); from 16 m to 1 m depth the factor is 16^(1/4)=2, written via exp/log. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(exp(log(16)/4), digits: 16)",
+    "approx": 2.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_redfield_carbon_from_phosphorus",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9 Ocean Circulation",
+    "reason": "Redfield C:P = 106:1, so 3 units of phosphorus correspond to 318 units of carbon.",
+    "expr": "106*3",
+    "exact": "318"
+  },
+  {
+    "id": "earth25_redfield_oxygen_demand",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9 Ocean Circulation",
+    "reason": "Redfield O2:C = 138:106; remineralizing 53 carbon units demands 69 oxygen units.",
+    "expr": "138*53/106",
+    "exact": "69"
+  },
+  {
+    "id": "earth25_ph_from_hydrogen_ion",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9 Ocean Circulation",
+    "reason": "pH = -log10[H+]; [H+]=10^(-8.1) mol/kg gives pH 8.1, computed as -log(10^(-81/10))/log(10). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(-log(10^(-81/10))/log(10), digits: 16)",
+    "approx": 8.1,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_oxygen_saturation_fraction",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9 Ocean Circulation",
+    "reason": "Measured oxygen 240 of saturation 300 umol/kg is 4/5 saturated.",
+    "expr": "240/300",
+    "exact": "4/5"
+  },
+  {
+    "id": "earth25_mixed_layer_heat_content_scaled",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8 Ocean Circulation",
+    "reason": "Scaled heat content rho cp h dT with rho cp=4, h=50 m, dT=3 gives 600 scaled units.",
+    "expr": "4*50*3",
+    "exact": "600"
+  },
+  {
+    "id": "earth25_upwelling_velocity_m_per_day",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8 Ocean Circulation",
+    "reason": "Ekman divergence lifting water 30 m in 60 days gives 1/2 m/day.",
+    "expr": "30/60",
+    "exact": "1/2"
+  },
+  {
+    "id": "earth25_gyre_transport_streamfunction_diff",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8 Ocean Circulation",
+    "reason": "Transport between streamlines 45 Sv and 12 Sv is 33 Sv.",
+    "expr": "45-12",
+    "exact": "33"
+  },
+  {
+    "id": "earth25_thermal_wind_shear_scaled",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 6 Geostrophic balance",
+    "reason": "Thermal-wind shear du/dz = -(g/(f rho0)) drho/dy; scaled g=10, f=1/10000, rho0=1000, drho/dy=-1/500000 gives 1/5000 per metre. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(-(10/((1/10000)*1000))*(-1/500000), digits: 16)",
+    "approx": 0.0002,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_steric_sea_level_rise_m",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8 Ocean Circulation",
+    "reason": "Thermal expansion alpha=2x10^-4/K over h=1000 m warmed 1/2 K raises sea level alpha h dT = 1/10 m. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric((2/10000)*1000*(1/2), digits: 16)",
+    "approx": 0.1,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_freshwater_salinity_drop",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8 Ocean Circulation",
+    "reason": "Adding freshwater fraction 1/35 to salinity-35 water dilutes salinity by about 35/36, to 1225/36.",
+    "expr": "35/(1+1/35)",
+    "exact": "1225/36"
+  },
+  {
+    "id": "earth25_mean_ocean_depth_km",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 8 Ocean Circulation",
+    "reason": "Volume 1350 million km^3 over area 360 million km^2 gives mean depth 15/4 km.",
+    "expr": "1350/360",
+    "exact": "15/4"
+  },
+  {
+    "id": "earth25_basin_flushing_time_years",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9 Ocean Circulation",
+    "reason": "A basin volume of 900 units flushed at 3 units/yr renews in 300 yr.",
+    "expr": "900/3",
+    "exact": "300"
+  },
+  {
+    "id": "earth25_stokes_settling_speed_scaled",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9 Ocean Circulation",
+    "reason": "Stokes speed (2/9) drho g r^2/mu with scaled drho=1000, g=10, r=1/1000 m, mu=1/1000 gives 20/9 scaled units. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric((2/9)*1000*10*(1/1000)^2/(1/1000), digits: 16)",
+    "approx": 2.222222222222222,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_sound_speed_mackenzie_term",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9 Ocean Circulation",
+    "reason": "A linearized sound speed 1449 + 4T with T=10 C gives 1489 m/s..; atol covers rounding. Allow four floating-point spacings at this magnitude.",
+    "expr": "numeric(1449+4*10, digits: 16)",
+    "approx": 1489.0,
+    "atol": 9.1e-13
+  },
+  {
+    "id": "earth25_wave_period_from_wavelength_speed",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 9 Ocean Circulation",
+    "reason": "A 120 m wave traveling at 12 m/s has period 10 s.",
+    "expr": "120/12",
+    "exact": "10"
+  },
+  {
+    "id": "earth25_dry_adiabatic_lapse_rate",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 3 Hydrostatic balance and lapse rate",
+    "reason": "Gamma_d = g/cp with scaled g=10 m/s^2 and cp=1000 J/(kg K) is 1/100 K/m = 10 K/km.",
+    "expr": "10/1000*1000",
+    "exact": "10"
+  },
+  {
+    "id": "earth25_scale_height_km",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 3 Hydrostatic balance and lapse rate",
+    "reason": "Scale height H = RT/g with R=287, T=280, scaled g=10 gives 8036 m = 8.036 km. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(287*280/10/1000, digits: 16)",
+    "approx": 8.036,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_potential_temperature_factor",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/c4eb5cf86e6f9f4840f520a3e578efcf_homework4.pdf",
+    "reference": "MIT 12.003 (undergraduate), Problem set 4 Convection and moist processes",
+    "reason": "theta = T (p0/p)^kappa; scaled kappa=2/7 and p0/p=2 gives factor 2^(2/7). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(2^(2/7), digits: 16)",
+    "approx": 1.219013654204475,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_clausius_clapeyron_ratio_10k",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/c4eb5cf86e6f9f4840f520a3e578efcf_homework4.pdf",
+    "reference": "MIT 12.003 (undergraduate), Problem set 4 Convection and moist processes",
+    "reason": "Saturation vapor pressure roughly doubles per 10 K; with rate 7/100 per K the factor is exp(7/10). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(exp(7/100*10), digits: 16)",
+    "approx": 2.013752707470477,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_relative_humidity_percent",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/c4eb5cf86e6f9f4840f520a3e578efcf_homework4.pdf",
+    "reference": "MIT 12.003 (undergraduate), Problem set 4 Convection and moist processes",
+    "reason": "Vapor pressure 12 hPa against saturation 20 hPa is 60 percent relative humidity.",
+    "expr": "12/20*100",
+    "exact": "60"
+  },
+  {
+    "id": "earth25_mixing_ratio_g_per_kg",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/c4eb5cf86e6f9f4840f520a3e578efcf_homework4.pdf",
+    "reference": "MIT 12.003 (undergraduate), Problem set 4 Convection and moist processes",
+    "reason": "Mixing ratio 0.622 e/(p-e) with e=10, p=1010 hPa scaled: 622/1000*10/1000 kg/kg = 311/50 g/kg approx by formula values.",
+    "expr": "(622/1000)*(10/1000)*1000",
+    "exact": "311/50"
+  },
+  {
+    "id": "earth25_virtual_temperature_factor",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/c4eb5cf86e6f9f4840f520a3e578efcf_homework4.pdf",
+    "reference": "MIT 12.003 (undergraduate), Problem set 4 Convection and moist processes",
+    "reason": "Tv = T(1+0.61 q); q=1/50 gives factor 1+61/10000. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(1+(61/100)*(1/50), digits: 16)",
+    "approx": 1.0122,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_air_density_ideal_gas",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 3 Hydrostatic balance and lapse rate",
+    "reason": "rho = p/(RT) with p=100000 Pa, R=287, T=300 gives density in kg/m^3. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(100000/(287*300), digits: 16)",
+    "approx": 1.16144018583043,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_coriolis_f_lat45_scaled",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 6 Geostrophic balance",
+    "reason": "f = 2 Omega sin(lat); scaled Omega=1/10000 s^-1 at 45 degrees gives sqrt(2)/10000. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(2*(1/10000)*sin(pi/4), digits: 16)",
+    "approx": 0.000141421356237,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_inertial_period_lat45_hours",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 6 Geostrophic balance",
+    "reason": "Inertial period 2pi/f with scaled f=sqrt(2)/10000 s^-1, in hours. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(2*pi/(sqrt(2)/10000)/3600, digits: 16)",
+    "approx": 12.34134149488435,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_relative_vorticity_shear",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 6 Atmospheric circulation",
+    "reason": "Shear vorticity -du/dy with u falling 20 m/s over 1000 km gives 20/1000000 = 1/50000 s^-1.",
+    "expr": "20/1000000",
+    "exact": "1/50000"
+  },
+  {
+    "id": "earth25_continuity_vertical_velocity",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 6 Atmospheric circulation",
+    "reason": "Divergence 1/100000 s^-1 over depth 10000 m implies vertical velocity magnitude 1/10 m/s by continuity.",
+    "expr": "(1/100000)*10000",
+    "exact": "1/10"
+  },
+  {
+    "id": "earth25_cape_parcel_scaled",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/c4eb5cf86e6f9f4840f520a3e578efcf_homework4.pdf",
+    "reference": "MIT 12.003 (undergraduate), Problem set 4 Convection and moist processes",
+    "reason": "CAPE approx g (dT/T) dz with scaled g=10, dT/T=1/100, dz=5000 m gives 500 J/kg.",
+    "expr": "10*(1/100)*5000",
+    "exact": "500"
+  },
+  {
+    "id": "earth25_lifted_index_c",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/c4eb5cf86e6f9f4840f520a3e578efcf_homework4.pdf",
+    "reference": "MIT 12.003 (undergraduate), Problem set 4 Convection and moist processes",
+    "reason": "Lifted index = T_env - T_parcel at 500 hPa = -8 - (-4) = -4 C, unstable.",
+    "expr": "-8-(-4)",
+    "exact": "-4"
+  },
+  {
+    "id": "earth25_precipitable_water_mm",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/c4eb5cf86e6f9f4840f520a3e578efcf_homework4.pdf",
+    "reference": "MIT 12.003 (undergraduate), Problem set 4 Convection and moist processes",
+    "reason": "Mean mixing ratio 1/100 over a 10000 kg/m^2 column gives 100 kg/m^2 = 100 mm precipitable water scaled.",
+    "expr": "(1/100)*10000",
+    "exact": "100"
+  },
+  {
+    "id": "earth25_rain_accumulation_mm",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/c4eb5cf86e6f9f4840f520a3e578efcf_homework4.pdf",
+    "reference": "MIT 12.003 (undergraduate), Problem set 4 Convection and moist processes",
+    "reason": "Rain at 5 mm/h for 6 h accumulates 30 mm.",
+    "expr": "5*6",
+    "exact": "30"
+  },
+  {
+    "id": "earth25_environmental_lapse_unstable",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 3 Hydrostatic balance and lapse rate",
+    "reason": "An environmental lapse rate of 12 K/km exceeds the dry adiabatic 10 K/km, so the layer is absolutely unstable: 12 > 10.",
+    "expr": "12 > 10",
+    "boolean": true
+  },
+  {
+    "id": "earth25_tropopause_temperature_c",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 3 Hydrostatic balance and lapse rate",
+    "reason": "Surface 15 C with 13/2 K/km lapse over 12 km gives 15-78 = -63 C.",
+    "expr": "15-(13/2)*12",
+    "exact": "-63"
+  },
+  {
+    "id": "earth25_ozone_column_dobson_scaled",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 6 Atmospheric circulation",
+    "reason": "A 3 mm pure-ozone layer at STP is 300 Dobson units, since 1 DU = 0.01 mm.",
+    "expr": "3/(1/100)",
+    "exact": "300"
+  },
+  {
+    "id": "earth25_solar_zenith_cos_factor",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 2 Emission temperatures and greenhouse models",
+    "reason": "Insolation on a horizontal surface scales as cos(zenith); at pi/3 the factor is 1/2, via exp/log check exp(log(1/2)). Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(exp(log(cos(pi/3))), digits: 16)",
+    "approx": 0.5,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_thermal_wind_shear_atmosphere",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 6 Geostrophic balance",
+    "reason": "Geostrophic wind increasing 30 m/s over 5000 m gives thermal-wind shear 3/500 s^-1.",
+    "expr": "30/5000",
+    "exact": "3/500"
+  },
+  {
+    "id": "earth25_gradient_wind_correction_factor",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 6 Geostrophic balance",
+    "reason": "Cyclonic gradient wind is reduced by factor 1/(1+Ro); Rossby number 1/4 gives 4/5. Rounded to 15 decimals; atol covers rounding.",
+    "expr": "numeric(1/(1+1/4), digits: 16)",
+    "approx": 0.8,
+    "atol": 1e-14
+  },
+  {
+    "id": "earth25_hadley_cell_mass_flux_scaled",
+    "source": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/problem-sets/",
+    "reference": "MIT 12.003 Atmosphere, Ocean and Climate Dynamics (undergraduate), problem sets Problem set 6 Atmospheric circulation",
+    "reason": "Mass flux rho v A scaled with rho=1, v=2, A=15 gives 30 scaled units.",
+    "expr": "1*2*15",
+    "exact": "30"
+  }
+]

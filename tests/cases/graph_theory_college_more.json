@@ -1,0 +1,381 @@
+[
+  {
+    "id": "g33_planar_faces_18_31",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Section 3.1, Theorem 4",
+    "reason": "Euler's formula f=2-v+e with v=18 and e=31 gives 15 faces.",
+    "expr": "2-18+31",
+    "exact": "15"
+  },
+  {
+    "id": "g33_planar_edges_14_9",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Section 3.1, Theorem 4",
+    "reason": "Euler's formula e=v+f-2 with v=14 and f=9 gives 21 edges.",
+    "expr": "14+9-2",
+    "exact": "21"
+  },
+  {
+    "id": "g33_planar_vertices_27_11",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Section 3.1, Theorem 4",
+    "reason": "Euler's formula v=e-f+2 with e=27 and f=11 gives 18 vertices.",
+    "expr": "27-11+2",
+    "exact": "18"
+  },
+  {
+    "id": "g33_planar_components_20_24_9",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Section 3.1, Theorem 4",
+    "reason": "For c components v-e+f=1+c; 20-24+9=5, so c=4.",
+    "expr": "20-24+9-1",
+    "exact": "4"
+  },
+  {
+    "id": "g33_planar_max_edges_16",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Section 3.1",
+    "reason": "A simple planar graph on 16 vertices has at most 3*16-6=42 edges.",
+    "expr": "3*16-6",
+    "exact": "42"
+  },
+  {
+    "id": "g33_planar_min_vertices_33_edges",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Section 3.1",
+    "reason": "The bound 33<=3v-6 gives v>=13, and 13 is attainable as the threshold.",
+    "expr": "(33+6)/3",
+    "exact": "13"
+  },
+  {
+    "id": "g33_bipartite_planar_max_edges_18",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Sections 1.2 and 3.1",
+    "reason": "A bipartite planar simple graph has girth at least 4, so e<=2v-4=32 for v=18.",
+    "expr": "2*18-4",
+    "exact": "32"
+  },
+  {
+    "id": "g33_girth5_planar_max_edges_17",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Section 3.1",
+    "reason": "With girth at least 5, e<=5(v-2)/3; for v=17 this is 25.",
+    "expr": "5*(17-2)/3",
+    "exact": "25"
+  },
+  {
+    "id": "g33_triangulation_faces_12",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Section 3.1, Theorem 4",
+    "reason": "A planar triangulation on 12 vertices has e=30, hence f=2-12+30=20.",
+    "expr": "2-12+(3*12-6)",
+    "exact": "20"
+  },
+  {
+    "id": "g33_dual_vertices_15_26",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Section 3.1",
+    "reason": "The original has f=2-15+26=13 faces, so its dual has 13 vertices.",
+    "expr": "2-15+26",
+    "exact": "13"
+  },
+  {
+    "id": "g33_face_degree_sum_29",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Section 3.1",
+    "reason": "Each of 29 edges borders two face sides, so face degrees sum to 58.",
+    "expr": "2*29",
+    "exact": "58"
+  },
+  {
+    "id": "g33_average_face_degree_35_14",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Section 3.1",
+    "reason": "Average face degree is 2e/f=70/14=5.",
+    "expr": "2*35/14",
+    "exact": "5"
+  },
+  {
+    "id": "g33_planar_min_degree_bound_20",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Section 3.1",
+    "reason": "Average degree is at most 2(3*20-6)/20=5.4, so some vertex has degree at most 5.",
+    "expr": "floor(2*(3*20-6)/20)",
+    "exact": "5"
+  },
+  {
+    "id": "g33_k34_planar_excess",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Sections 1.2 and 3.1",
+    "reason": "K3,4 has 12 edges but the bipartite planar bound on 7 vertices is 10, an excess of 2.",
+    "expr": "3*4-(2*7-4)",
+    "exact": "2"
+  },
+  {
+    "id": "g33_grid45_trail_cover",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Corollary 4",
+    "reason": "The 4 by 5 grid has ten odd-degree boundary non-corner vertices, so five trails are necessary and sufficient.",
+    "expr": "(2*3+2*2)/2",
+    "exact": "5"
+  },
+  {
+    "id": "g33_hamilton_cycles_k8",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/spring08/latex-macros/figures/graphs.pdf",
+    "reference": "MIT 6.042 Graph Theory, Section 6",
+    "reason": "Distinct Hamiltonian cycles in K8 up to rotation and reversal number (8-1)!/2=2520.",
+    "expr": "7*6*5*4*3*2*1/2",
+    "exact": "2520"
+  },
+  {
+    "id": "g33_regular_tournament9_cyclic_triples",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Section 2",
+    "reason": "A regular tournament on 9 vertices has C(9,3)-9*C(4,2)=84-54=30 cyclic triples.",
+    "expr": "84-9*6",
+    "exact": "30"
+  },
+  {
+    "id": "g33_tournament18_max_outdegree_lower",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/archive/spring05/notes/graphs/graphs2.pdf",
+    "reference": "MIT 6.042 Graph Theory II, Section 2, Theorem 3",
+    "reason": "Average outdegree is 17/2, so the maximum outdegree is at least its ceiling, 9.",
+    "expr": "ceil(17/2)",
+    "exact": "9"
+  },
+  {
+    "id": "g33_grid36_hamilton_path_edges",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/spring08/latex-macros/figures/graphs.pdf",
+    "reference": "MIT 6.042 Graph Theory, Section 6",
+    "reason": "A Hamiltonian path through all 18 vertices of a 3 by 6 grid uses 17 edges.",
+    "expr": "3*6-1",
+    "exact": "17"
+  },
+  {
+    "id": "g33_tau_path17",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 2",
+    "reason": "Complementarity alpha+tau=17 and alpha=9 give vertex-cover number 8.",
+    "expr": "17-ceil(17/2)",
+    "exact": "8"
+  },
+  {
+    "id": "g33_alpha_cycle17",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 2",
+    "reason": "An odd cycle C17 has independence number floor(17/2)=8.",
+    "expr": "floor(17/2)",
+    "exact": "8"
+  },
+  {
+    "id": "g33_tau_cycle17",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 2",
+    "reason": "Complementarity on C17 gives tau=17-8=9.",
+    "expr": "17-floor(17/2)",
+    "exact": "9"
+  },
+  {
+    "id": "g33_domination_path17",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 2",
+    "reason": "Each vertex dominates at most three path vertices and a periodic choice attains ceil(17/3)=6.",
+    "expr": "ceil(17/3)",
+    "exact": "6"
+  },
+  {
+    "id": "g33_edge_cover_cycle17",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec12.pdf",
+    "reference": "MIT 6.1200J Lecture 12, Section 1",
+    "reason": "Gallai's identity gives edge-cover size 17-8=9 for C17.",
+    "expr": "17-8",
+    "exact": "9"
+  },
+  {
+    "id": "g33_caro_wei_degrees1234",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 2",
+    "reason": "The Caro-Wei bound sums 1/(d+1) over degrees 1,2,3,4, giving 77/60.",
+    "setup": "d := [1,2,3,4]",
+    "expr": "sum(i in 1..4, 1/(d[i]+1))",
+    "exact": "77/60"
+  },
+  {
+    "id": "g33_mantel19",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 3, Theorem 3.2",
+    "reason": "Mantel's theorem bounds triangle-free edges on 19 vertices by floor(19^2/4)=90.",
+    "expr": "floor(19^2/4)",
+    "exact": "90"
+  },
+  {
+    "id": "g33_turan_k4free18",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 3, Theorem 3.3",
+    "reason": "The balanced tripartite Turan graph with parts 6,6,6 has C(18,2)-3*C(6,2)=108 edges.",
+    "expr": "153-3*15",
+    "exact": "108"
+  },
+  {
+    "id": "g33_turan_k5free20",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 3, Theorem 3.3",
+    "reason": "The balanced 4-partite Turan graph with parts of 5 has C(20,2)-4*C(5,2)=150 edges.",
+    "expr": "190-4*10",
+    "exact": "150"
+  },
+  {
+    "id": "g33_turan_k4free17",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 3, Theorem 3.3",
+    "reason": "Parts 6,6,5 give C(17,2)-C(6,2)-C(6,2)-C(5,2)=96 edges.",
+    "expr": "136-15-15-10",
+    "exact": "96"
+  },
+  {
+    "id": "g33_triangle_forcing_edges16",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 3, Theorem 3.2",
+    "reason": "More than 16^2/4=64 edges force a triangle, so 65 edges suffice.",
+    "expr": "16^2/4+1",
+    "exact": "65"
+  },
+  {
+    "id": "g33_ramsey_recurrence_3_6_upper",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 3",
+    "reason": "The recurrence bound gives R(3,6)<=R(2,6)+R(3,5)=6+14=20.",
+    "expr": "6+14",
+    "exact": "20"
+  },
+  {
+    "id": "g33_expected_mono_triangles_k7",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 3",
+    "reason": "Each of C(7,3)=35 triangles is monochromatic with probability 1/4, so the expectation is 35/4.",
+    "expr": "35/4",
+    "exact": "35/4"
+  },
+  {
+    "id": "g33_expected_mono_k4_k9",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 3",
+    "reason": "Each of C(9,4)=126 four-sets is monochromatic with probability 1/32, giving 63/16.",
+    "expr": "126/32",
+    "exact": "63/16"
+  },
+  {
+    "id": "g33_expected_edges_g20_quarter",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 3",
+    "reason": "G(20,1/4) has C(20,2)/4=95/2 expected edges.",
+    "expr": "190/4",
+    "exact": "95/2"
+  },
+  {
+    "id": "g33_expected_triangles_g10_half",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 3",
+    "reason": "Each of C(10,3)=120 triples forms a triangle with probability 1/8, giving 15.",
+    "expr": "120/8",
+    "exact": "15"
+  },
+  {
+    "id": "g33_expected_isolated_g8_half",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 3",
+    "reason": "A given vertex is isolated with probability (1/2)^7, so 8 vertices give expectation 1/16.",
+    "expr": "8/128",
+    "exact": "1/16"
+  },
+  {
+    "id": "g33_k22free_bound13",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 3",
+    "reason": "The Kovari-Sos-Turan bound n/2*(1+sqrt(4n-3)) at n=13 equals 52.",
+    "expr": "13*(1+7)/2",
+    "exact": "52"
+  },
+  {
+    "id": "g33_triangle_free_neighbor_degree17",
+    "source": "https://math.mit.edu/classes/18.095/lect10/notes.pdf",
+    "reference": "MIT 18.095 Lecture 10, Section 3, Theorem 3.2",
+    "reason": "For an edge in a triangle-free graph on 17 vertices, endpoint degrees sum to at most 17; if one is 9 the other is at most 8.",
+    "expr": "17-9",
+    "exact": "8"
+  },
+  {
+    "id": "g33_components_lower_23_14",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/spring08/latex-macros/figures/graphs.pdf",
+    "reference": "MIT 6.042 Graph Theory, Section 2.1, Theorem 1",
+    "reason": "A graph with 23 vertices and 14 edges has at least 23-14=9 components.",
+    "expr": "23-14",
+    "exact": "9"
+  },
+  {
+    "id": "g33_connected_min_edges19",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/spring08/latex-macros/figures/graphs.pdf",
+    "reference": "MIT 6.042 Graph Theory, Section 2.1, Corollary 2",
+    "reason": "A connected graph on 19 vertices has at least 18 edges.",
+    "expr": "19-1",
+    "exact": "18"
+  },
+  {
+    "id": "g33_cyclomatic_31_20_3",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Sections 2 and 4",
+    "reason": "The cycle rank e-v+c is 31-20+3=14.",
+    "expr": "31-20+3",
+    "exact": "14"
+  },
+  {
+    "id": "g33_spanning_forest_edges20_3",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Section 4, Theorem 5",
+    "reason": "A spanning forest of a 20-vertex graph with 3 components has 20-3=17 edges.",
+    "expr": "20-3",
+    "exact": "17"
+  },
+  {
+    "id": "g33_cut_vertices_path17",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec13.pdf",
+    "reference": "MIT 6.1200J Lecture 13, Section 2",
+    "reason": "The 15 internal vertices of P17 are exactly its cut vertices.",
+    "expr": "17-2",
+    "exact": "15"
+  },
+  {
+    "id": "g33_degree_sequence_edges",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/spring08/latex-macros/figures/graphs.pdf",
+    "reference": "MIT 6.042 Graph Theory, Section 1.1",
+    "reason": "Degrees 5,4,4,3,3,2,1 sum to 22, so the graph has 11 edges.",
+    "setup": "d := [5,4,4,3,3,2,1]",
+    "expr": "sum(i in 1..7, d[i])/2",
+    "exact": "11"
+  },
+  {
+    "id": "g33_odd_degree_count_sequence",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/spring08/latex-macros/figures/graphs.pdf",
+    "reference": "MIT 6.042 Graph Theory, Section 1.1",
+    "reason": "The sequence 4,3,3,2,2,1,1 has four odd entries, an even count as required.",
+    "setup": "d := [4,3,3,2,2,1,1]",
+    "expr": "sum(i in 1..7, if d[i]=3 then 1 else (if d[i]=1 then 1 else 0))",
+    "exact": "4"
+  },
+  {
+    "id": "g33_complement_degree14_5",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/spring08/latex-macros/figures/graphs.pdf",
+    "reference": "MIT 6.042 Graph Theory, Section 1.1",
+    "reason": "In a 14-vertex graph a vertex of degree 5 has complement degree 13-5=8.",
+    "expr": "14-1-5",
+    "exact": "8"
+  },
+  {
+    "id": "g33_regular18_degree5_edges",
+    "source": "https://courses.csail.mit.edu/6.042/past-devel/spring08/latex-macros/figures/graphs.pdf",
+    "reference": "MIT 6.042 Graph Theory, Section 1.1",
+    "reason": "An 18-vertex 5-regular graph has 18*5/2=45 edges.",
+    "expr": "18*5/2",
+    "exact": "45"
+  }
+]

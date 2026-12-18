@@ -1,0 +1,266 @@
+[
+  {
+    "id": "galg28_gl3_f2_order",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec35.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 35, Galois theory in finite fields",
+    "reason": "A basis of F_2^3 can be chosen in (8-1)(8-2)(8-4) ways, giving |GL_3(F_2)|.",
+    "expr": "(8-1)*(8-2)*(8-4)",
+    "exact": "168"
+  },
+  {
+    "id": "galg28_sl2_f7_order",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec35.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 35, Galois theory in finite fields",
+    "reason": "|GL_2(F_7)|=(49-1)(49-7) and determinant maps onto F_7^*, so divide by 6.",
+    "expr": "(49-1)*(49-7)/6",
+    "exact": "336"
+  },
+  {
+    "id": "galg28_psl2_f11_order",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec35.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 35, Galois theory in finite fields",
+    "reason": "|SL_2(F_11)|=11(11^2-1); quotienting by the center {+-I} halves it.",
+    "expr": "11*(121-1)/2",
+    "exact": "660"
+  },
+  {
+    "id": "galg28_aut_c18_order",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec29.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 29, Galois theory",
+    "reason": "Automorphisms of C_18 send a generator to a unit modulo 18; units are prime to 2 and 3.",
+    "expr": "sum(i in 0..17, if (i-2*floor(i/2))*(i-3*floor(i/3))>0 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "galg28_c36_twelve_torsion_count",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec29.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 29, Galois theory",
+    "reason": "In Z/36 the equation 12x=0 has gcd(12,36)=12 solutions.",
+    "expr": "sum(i in 0..35, if 12*i-36*floor(12*i/36)=0 then 1 else 0)",
+    "exact": "12"
+  },
+  {
+    "id": "galg28_c48_generators",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec29.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 29, Galois theory",
+    "reason": "Generators of C_48 are units modulo 48, i.e. residues prime to 2 and 3; there are phi(48)=16.",
+    "expr": "sum(i in 0..47, if (i-2*floor(i/2))*(i-3*floor(i/3))>0 then 1 else 0)",
+    "exact": "16"
+  },
+  {
+    "id": "galg28_s7_three_cycles",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, main theorem of Galois theory",
+    "reason": "Choose the support in C(7,3) ways and then one of two cyclic orientations.",
+    "expr": "7*6*5/6*2",
+    "exact": "70"
+  },
+  {
+    "id": "galg28_s8_double_transpositions",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, main theorem of Galois theory",
+    "reason": "Choose the four moved points in C(8,4)=70 ways and pair them in 3 ways, giving 210 double transpositions in S_8.",
+    "expr": "70*3",
+    "exact": "210"
+  },
+  {
+    "id": "galg28_a6_order",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, main theorem of Galois theory",
+    "reason": "A_6 is the index-two kernel of the sign map on S_6, so its order is 6!/2.",
+    "expr": "720/2",
+    "exact": "360"
+  },
+  {
+    "id": "galg28_heisenberg_mod5_classes",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec29.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 29, Galois theory",
+    "reason": "For the mod-5 Heisenberg group, 5 central elements are singleton classes and the 120 noncentral elements form classes of size 5.",
+    "expr": "5+120/5",
+    "exact": "29"
+  },
+  {
+    "id": "galg28_square_three_colorings_d4",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec29.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 29, Galois theory",
+    "reason": "Burnside for D_4 on 3-colorings of a square: fixed counts sum to 81+3+9+3+27+9+27+9, divided by 8.",
+    "expr": "(81+3+9+3+27+9+27+9)/8",
+    "exact": "21"
+  },
+  {
+    "id": "galg28_binary_necklaces_length6",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec29.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 29, Galois theory",
+    "reason": "Burnside for cyclic rotations of binary necklaces of length 6 gives (64+8+2*4+2*2)/6.",
+    "expr": "(64+8+2*4+2*2)/6",
+    "exact": "14"
+  },
+  {
+    "id": "galg28_finite_field_2_12_subfields",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec35.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 35, Galois theory in finite fields",
+    "reason": "Subfields of F_{2^12} over F_2 correspond to divisors of 12, of which there are six.",
+    "expr": "sum(i in 1..12, if 12-i*floor(12/i)=0 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "galg28_finite_field_27_primitive_elements",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec35.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 35, Galois theory in finite fields",
+    "reason": "Primitive elements of F_{3^6} generate the cyclic group of order 728; phi(728)=288.",
+    "expr": "728/2*6/7*12/13",
+    "exact": "288"
+  },
+  {
+    "id": "galg28_norm_quadratic_sqrt5",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec29.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 29, Galois theory",
+    "reason": "The norm from Q(sqrt(5)) sends 3+2sqrt(5) to (3+2sqrt(5))(3-2sqrt(5))=9-20.",
+    "expr": "9-20",
+    "exact": "-11"
+  },
+  {
+    "id": "galg28_discriminant_x3_minus2",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, main theorem of Galois theory",
+    "reason": "For x^3+ax+b the discriminant is -(4a^3+27b^2); with a=0,b=-2 this is -27*4.",
+    "expr": "-27*4",
+    "exact": "-108"
+  },
+  {
+    "id": "galg28_units_z36",
+    "source": "https://math.mit.edu/~miguel73/comm_algebra_fall24/Summary_of_lectures.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, lecture summaries, localization and dimension",
+    "reason": "Units modulo 36 are residues prime to 2 and 3; phi(36)=12.",
+    "expr": "sum(i in 0..35, if (i-2*floor(i/2))*(i-3*floor(i/3))>0 then 1 else 0)",
+    "exact": "12"
+  },
+  {
+    "id": "galg28_zero_divisors_z36",
+    "source": "https://math.mit.edu/~miguel73/comm_algebra_fall24/Summary_of_lectures.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, lecture summaries, localization and dimension",
+    "reason": "Nonzero nonunits in Z/36 number 36-1-phi(36)=23.",
+    "expr": "36-1-12",
+    "exact": "23"
+  },
+  {
+    "id": "galg28_idempotents_z60",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides13.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 13, Artinian rings and length",
+    "reason": "By CRT, Z/60 is a product over its three prime-power factors, giving 2^3 idempotents; counted directly by x^2=x mod 60.",
+    "expr": "sum(i in 0..59, if (i*i-i)-60*floor((i*i-i)/60)=0 then 1 else 0)",
+    "exact": "8"
+  },
+  {
+    "id": "galg28_nilpotents_z72",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides13.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 13, Artinian rings and length",
+    "reason": "Nilpotents modulo 72 are multiples of both primes 2 and 3, i.e. multiples of 6.",
+    "expr": "sum(i in 0..71, if i-6*floor(i/6)=0 then 1 else 0)",
+    "exact": "12"
+  },
+  {
+    "id": "galg28_ideals_z360",
+    "source": "https://math.mit.edu/~miguel73/comm_algebra_fall24/Summary_of_lectures.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, lecture summaries, localization and dimension",
+    "reason": "Ideals of Z/360 correspond to divisors of 360=2^3*3^2*5, numbering 4*3*2.",
+    "expr": "4*3*2",
+    "exact": "24"
+  },
+  {
+    "id": "galg28_monic_irreducible_cubics_f2",
+    "source": "https://math.mit.edu/~miguel73/comm_algebra_fall24/Summary_of_lectures.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, lecture summaries, localization and dimension",
+    "reason": "Monic irreducible cubics over F_2 number (2^3-2)/3.",
+    "expr": "(8-2)/3",
+    "exact": "2"
+  },
+  {
+    "id": "galg28_monic_irreducible_quartics_f2",
+    "source": "https://math.mit.edu/~miguel73/comm_algebra_fall24/Summary_of_lectures.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, lecture summaries, localization and dimension",
+    "reason": "Monic irreducible quartics over F_2 number (2^4-2^2)/4 by Möbius inversion.",
+    "expr": "(16-4)/4",
+    "exact": "3"
+  },
+  {
+    "id": "galg28_gaussian_norm_2_plus_3i",
+    "source": "https://math.mit.edu/~miguel73/comm_algebra_fall24/Summary_of_lectures.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, lecture summaries, localization and dimension",
+    "reason": "The Gaussian norm N(a+bi)=a^2+b^2 gives N(2+3i)=4+9.",
+    "expr": "4+9",
+    "exact": "13"
+  },
+  {
+    "id": "galg28_eisenstein_norm_4_plus_omega",
+    "source": "https://math.mit.edu/~miguel73/comm_algebra_fall24/Summary_of_lectures.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, lecture summaries, localization and dimension",
+    "reason": "For Eisenstein integers N(a+b omega)=a^2-ab+b^2, so N(4+omega)=16-4+1.",
+    "expr": "16-4+1",
+    "exact": "13"
+  },
+  {
+    "id": "galg28_regular_local_embedding_minus_dim",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides14.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 14, Krull height theorem",
+    "reason": "k[x,y] localized at (x,y) has dimension 2 and embedding dimension dim m/m^2=2, so their difference is 0.",
+    "expr": "2-2",
+    "exact": "0"
+  },
+  {
+    "id": "galg28_koszul_betti_sum_3vars",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides14.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 14, Krull height theorem",
+    "reason": "The Koszul resolution of k over k[x,y,z] has Betti numbers 1,3,3,1 summing to 8.",
+    "expr": "1+3+3+1",
+    "exact": "8"
+  },
+  {
+    "id": "galg28_hom_z18_z24_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Ext and Tor, resolutions",
+    "reason": "Hom(Z/18,Z/24) has gcd(18,24)=6 elements, counted by solutions of 18y=0 in Z/24.",
+    "expr": "sum(i in 0..23, if 18*i-24*floor(18*i/24)=0 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "galg28_chain_euler_2_5_4_1",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Ext and Tor, resolutions",
+    "reason": "The Euler characteristic of a complex with dimensions 2,5,4,1 is 2-5+4-1.",
+    "expr": "2-5+4-1",
+    "exact": "0"
+  },
+  {
+    "id": "galg28_smith_largest_invariant_6_10_15",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "For diag(6,10,15), determinantal divisors are 1, gcd(60,90,150)=30, and 900, giving invariant factors 1,30,30.",
+    "expr": "900/30",
+    "exact": "30"
+  },
+  {
+    "id": "galg28_presentation_42_24_cokernel_order",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "The cokernel of the matrix [[4,2],[2,4]] has order |det|=16-4=12.",
+    "expr": "16-4",
+    "exact": "12"
+  },
+  {
+    "id": "galg28_cartan_det_a3",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Ext and Tor, resolutions",
+    "reason": "The Cartan matrix of type A_3 has determinant 4, following the recurrence d_n=2d_{n-1}-d_{n-2}.",
+    "expr": "2*3-2",
+    "exact": "4"
+  },
+  {
+    "id": "galg28_path_algebra_a4_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "The A_4 quiver has 4 vertices, 3 arrows, 2 paths of length two, and 1 of length three, so its path algebra has dimension 10.",
+    "expr": "4+3+2+1",
+    "exact": "10"
+  }
+]

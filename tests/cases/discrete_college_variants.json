@@ -1,0 +1,498 @@
+[
+  {
+    "id": "dc3_divisor_count_360",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, divisibility",
+    "reason": "360=2^3*3^2*5, so the divisor count is (3+1)(2+1)(1+1)=24; the sum counts each divisor once.",
+    "expr": "sum(i in 1..360, if 360-i*floor(360/i)=0 then 1 else 0)",
+    "exact": "24"
+  },
+  {
+    "id": "dc3_divisor_sum_120",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, divisibility",
+    "reason": "120=2^3*3*5 and sigma is multiplicative: (1+2+4+8)(1+3)(1+5)=360.",
+    "expr": "sum(i in 1..120, if 120-i*floor(120/i)=0 then i else 0)",
+    "exact": "360"
+  },
+  {
+    "id": "dc3_totient_72",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, Euler's theorem",
+    "reason": "72=2^3*3^2, so phi(72)=72(1-1/2)(1-1/3)=24.",
+    "expr": "72*(1-1/2)*(1-1/3)",
+    "exact": "24"
+  },
+  {
+    "id": "dc3_totient_105",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, Euler's theorem",
+    "reason": "105=3*5*7, so phi(105)=105(2/3)(4/5)(6/7)=48.",
+    "expr": "105*(2/3)*(4/5)*(6/7)",
+    "exact": "48"
+  },
+  {
+    "id": "dc3_linear_congruence_solutions",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, modular arithmetic",
+    "reason": "6x=12 (mod 18) reduces to x=2 (mod 3), giving six residues modulo 18.",
+    "expr": "sum(x in 0..17, if 6*x-18*floor(6*x/18)=12 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "dc3_square_roots_one_mod24",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, modular arithmetic",
+    "reason": "Checking residues 0..23, x^2=1 (mod 24) for x=1,5,7,11,13,17,19,23: eight solutions.",
+    "expr": "sum(x in 0..23, if x^2-24*floor(x^2/24)=1 then 1 else 0)",
+    "exact": "8"
+  },
+  {
+    "id": "dc3_crt_solution_count_35",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, modular arithmetic",
+    "reason": "Moduli 5 and 7 are coprime, so the two congruences have exactly one solution modulo 35.",
+    "expr": "sum(x in 0..34, if (x-5*floor(x/5)=2) and (x-7*floor(x/7)=3) then 1 else 0)",
+    "exact": "1"
+  },
+  {
+    "id": "dc3_crt_solution_value_35",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, modular arithmetic",
+    "reason": "17 is 2 mod 5 and 3 mod 7, and CRT uniqueness makes it the only solution below 35.",
+    "expr": "sum(x in 0..34, if (x-5*floor(x/5)=2) and (x-7*floor(x/7)=3) then x else 0)",
+    "exact": "17"
+  },
+  {
+    "id": "dc3_inverse_17_mod43",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, modular arithmetic",
+    "reason": "17*38=646=15*43+1, so 38 is the inverse of 17 modulo 43.",
+    "expr": "sum(x in 1..42, if 17*x-43*floor(17*x/43)=1 then x else 0)",
+    "exact": "38"
+  },
+  {
+    "id": "dc3_fermat_7_pow12_mod13",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, Fermat's little theorem",
+    "reason": "13 is prime and does not divide 7, so 7^12=1 (mod 13).",
+    "expr": "7^12-13*floor(7^12/13)",
+    "exact": "1"
+  },
+  {
+    "id": "dc3_euler_5_pow6_mod18",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, Euler's theorem",
+    "reason": "gcd(5,18)=1 and phi(18)=6, so 5^6=1 (mod 18).",
+    "expr": "5^6-18*floor(5^6/18)",
+    "exact": "1"
+  },
+  {
+    "id": "dc3_wilson_10_factorial_mod11",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, primes",
+    "reason": "Wilson's theorem gives 10!=-1=10 (mod 11).",
+    "expr": "product(i in 1..10,i)-11*floor(product(i in 1..10,i)/11)",
+    "exact": "10"
+  },
+  {
+    "id": "dc3_binomial_10_3_mod7",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, modular arithmetic",
+    "reason": "C(10,3)=120 and 120=17*7+1, so the residue is 1.",
+    "expr": "120-7*floor(120/7)",
+    "exact": "1"
+  },
+  {
+    "id": "dc3_prime_count_50",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, primes",
+    "reason": "A prime has exactly two divisors; counting such i up to 50 gives pi(50)=15.",
+    "expr": "sum(i in 2..50, if sum(d in 1..i, if i-d*floor(i/d)=0 then 1 else 0)=2 then 1 else 0)",
+    "exact": "15"
+  },
+  {
+    "id": "dc3_prime_sum_30",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, primes",
+    "reason": "The primes up to 30 are 2,3,5,7,11,13,17,19,23,29, summing to 129.",
+    "expr": "sum(i in 2..30, if sum(d in 1..i, if i-d*floor(i/d)=0 then 1 else 0)=2 then i else 0)",
+    "exact": "129"
+  },
+  {
+    "id": "dc3_poker_full_house",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Ch. 11, counting practice: poker hands",
+    "reason": "Choose the triple rank and suits, then the pair rank and suits: 13*C(4,3)*12*C(4,2)=3744.",
+    "expr": "13*(product(i in 2..4,i)/product(i in 1..3,i))*12*(product(i in 3..4,i)/product(i in 1..2,i))",
+    "exact": "3744"
+  },
+  {
+    "id": "dc3_poker_two_pair",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Ch. 11, counting practice: poker hands",
+    "reason": "Choose two pair ranks, suits for each pair, then the kicker rank and suit: C(13,2)*C(4,2)^2*11*4.",
+    "expr": "(product(i in 12..13,i)/product(i in 1..2,i))*(product(i in 3..4,i)/product(i in 1..2,i))^2*11*4",
+    "exact": "123552"
+  },
+  {
+    "id": "dc3_nonattacking_rooks_6x6",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Ch. 11.5, counting subsets",
+    "reason": "Choose 4 of 6 rows and 4 of 6 columns, then match them in 4! ways.",
+    "expr": "(product(i in 3..6,i)/product(i in 1..4,i))^2*product(i in 1..4,i)",
+    "exact": "5400"
+  },
+  {
+    "id": "dc3_lattice_paths_through_point",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Ch. 11.5, counting subsets",
+    "reason": "Paths to (3,2) number C(5,2); paths onward to (7,4) number C(6,2); multiply.",
+    "expr": "(product(i in 4..5,i)/product(i in 1..2,i))*(product(i in 5..6,i)/product(i in 1..2,i))",
+    "exact": "150"
+  },
+  {
+    "id": "dc3_ternary_strings_all_symbols",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Ch. 11.8, inclusion-exclusion",
+    "reason": "Inclusion-exclusion over missing symbols: 3^8-3*2^8+3=5796.",
+    "expr": "3^8-3*2^8+3",
+    "exact": "5796"
+  },
+  {
+    "id": "dc3_committee_at_least_two_special",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Ch. 11.8, inclusion-exclusion",
+    "reason": "Subtract committees with none or exactly one of the 4 special members from C(15,5).",
+    "expr": "(product(i in 11..15,i)/product(i in 1..5,i))-(product(i in 7..11,i)/product(i in 1..5,i))-4*(product(i in 8..11,i)/product(i in 1..4,i))",
+    "exact": "1221"
+  },
+  {
+    "id": "dc3_bookkeeper_arrangements",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Ch. 11.4, division rule",
+    "reason": "BOOKKEEPER has 10 letters with o,k repeated twice and e three times: 10!/(2!2!3!).",
+    "expr": "product(i in 1..10,i)/(2*2*6)",
+    "exact": "151200"
+  },
+  {
+    "id": "dc3_bounded_solutions_four_vars",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Ch. 11.8, inclusion-exclusion",
+    "reason": "Stars and bars with inclusion-exclusion for variables exceeding 7: C(21,3)-4*C(13,3)+6*C(5,3).",
+    "expr": "(product(i in 19..21,i)/product(i in 1..3,i))-4*(product(i in 11..13,i)/product(i in 1..3,i))+6*(product(i in 3..5,i)/product(i in 1..3,i))",
+    "exact": "246"
+  },
+  {
+    "id": "dc3_onto_functions_seven_to_five",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Ch. 11.8, inclusion-exclusion",
+    "reason": "Inclusion-exclusion over missed codomain values gives 5!*S(7,5)=16800.",
+    "expr": "5^7-5*4^7+10*3^7-10*2^7+5",
+    "exact": "16800"
+  },
+  {
+    "id": "dc3_subsets_size_multiple_of_three",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Ch. 11.5, counting subsets",
+    "reason": "Sum C(9,k) for k=0,3,6,9: 1+84+84+1=170.",
+    "expr": "1+(product(i in 7..9,i)/product(i in 1..3,i))+(product(i in 4..9,i)/product(i in 1..6,i))+1",
+    "exact": "170"
+  },
+  {
+    "id": "dc3_divisible_by_4_6_9_to_200",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Ch. 11.8, inclusion-exclusion",
+    "reason": "Floor counts for 4,6,9 minus pairwise lcm counts 12,18,36 plus the triple lcm 36 count.",
+    "expr": "floor(200/4)+floor(200/6)+floor(200/9)-floor(200/12)-floor(200/18)-floor(200/36)+floor(200/36)",
+    "exact": "78"
+  },
+  {
+    "id": "dc3_tournament_edges_twelve",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap06/",
+    "reference": "MIT 6.042J Ch. 6.2, tournament graphs",
+    "reason": "A tournament on 12 vertices has one directed edge per pair: C(12,2)=66.",
+    "expr": "product(i in 11..12,i)/product(i in 1..2,i)",
+    "exact": "66"
+  },
+  {
+    "id": "dc3_four_regular_vertex_count",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/",
+    "reference": "MIT 6.042J Ch. 5.1, definitions",
+    "reason": "Handshaking: 4|V|=2*30, so |V|=15.",
+    "expr": "2*30/4",
+    "exact": "15"
+  },
+  {
+    "id": "dc3_complete_bipartite_6_9_edges",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/",
+    "reference": "MIT 6.042J Ch. 5.1, definitions",
+    "reason": "K(6,9) joins every left vertex to every right vertex: 6*9=54 edges.",
+    "expr": "6*9",
+    "exact": "54"
+  },
+  {
+    "id": "dc3_complement_edges_eleven",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/",
+    "reference": "MIT 6.042J Ch. 5.1, definitions",
+    "reason": "K11 has 55 edges; removing the graph's 40 leaves 15 complement edges.",
+    "expr": "11*10/2-40",
+    "exact": "15"
+  },
+  {
+    "id": "dc3_odd_degree_vertices_example",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/",
+    "reference": "MIT 6.042J Ch. 5.6, Euler tours",
+    "reason": "Degrees 3,3,3,3,2,2 contain four odd entries, so no Euler circuit exists.",
+    "expr": "sum(i in 1..6, if [3,3,3,3,2,2][i]-2*floor([3,3,3,3,2,2][i]/2)=1 then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "dc3_planar_faces_18_42",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/",
+    "reference": "MIT 6.042J Ch. 5.8, planar graphs",
+    "reason": "Euler's formula: F=2-V+E=2-18+42=26 faces.",
+    "expr": "2-18+42",
+    "exact": "26"
+  },
+  {
+    "id": "dc3_complete_graph_k5_six_colorings",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/",
+    "reference": "MIT 6.042J Ch. 5.3, coloring",
+    "reason": "Color K5's vertices in turn with 6,5,4,3,2 choices: 720.",
+    "expr": "product(i in 2..6,i)",
+    "exact": "720"
+  },
+  {
+    "id": "dc3_spanning_trees_k7",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/",
+    "reference": "MIT 6.042J Ch. 5.7, trees",
+    "reason": "Cayley's formula gives 7^(7-2)=16807 spanning trees of K7.",
+    "expr": "7^5",
+    "exact": "16807"
+  },
+  {
+    "id": "dc3_spanning_trees_k2_5",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/",
+    "reference": "MIT 6.042J Ch. 5.7, trees",
+    "reason": "K(m,n) has m^(n-1)n^(m-1) spanning trees; for K(2,5) this is 2^4*5=80.",
+    "expr": "2^4*5",
+    "exact": "80"
+  },
+  {
+    "id": "dc3_walks_length_three_c4",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/",
+    "reference": "MIT 6.042J Ch. 5.4, getting from A to B",
+    "reason": "The (1,2) entry of A^3 counts length-3 walks on C4 from vertex 1 to vertex 2: four walks.",
+    "expr": "([[0,1,0,1],[1,0,1,0],[0,1,0,1],[1,0,1,0]]*[[0,1,0,1],[1,0,1,0],[0,1,0,1],[1,0,1,0]]*[[0,1,0,1],[1,0,1,0],[0,1,0,1],[1,0,1,0]])[1,2]",
+    "exact": "4"
+  },
+  {
+    "id": "dc3_independent_sets_c8",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/",
+    "reference": "MIT 6.042J Ch. 5.3, coloring",
+    "reason": "Independent sets of C8 number F7+F9=13+34=47 (Lucas number L8).",
+    "expr": "13+34",
+    "exact": "47"
+  },
+  {
+    "id": "dc3_vertex_cover_path_nine",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/",
+    "reference": "MIT 6.042J Ch. 5.2, matching problems",
+    "reason": "A minimum vertex cover of P9 has floor(9/2)=4 vertices, matching the maximum matching size.",
+    "expr": "floor(9/2)",
+    "exact": "4"
+  },
+  {
+    "id": "dc3_stirling_8_3",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap07/",
+    "reference": "MIT 6.042J Ch. 7, equivalence relations",
+    "reason": "S(8,3)=(3^8-3*2^8+3)/6=966 partitions of eight elements into three blocks.",
+    "expr": "(3^8-3*2^8+3)/6",
+    "exact": "966"
+  },
+  {
+    "id": "dc3_largest_antichain_boolean_seven",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap07/",
+    "reference": "MIT 6.042J Ch. 7, partial orders",
+    "reason": "By Sperner's theorem the largest antichain in B7 is the middle layer C(7,3)=35.",
+    "expr": "product(i in 5..7,i)/product(i in 1..3,i)",
+    "exact": "35"
+  },
+  {
+    "id": "dc3_maximal_chains_boolean_four",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap07/",
+    "reference": "MIT 6.042J Ch. 7, partial orders",
+    "reason": "A maximal chain in B4 adds one of the four elements at each step: 4!=24 chains.",
+    "expr": "product(i in 1..4,i)",
+    "exact": "24"
+  },
+  {
+    "id": "dc3_equivalence_class_mod11_range",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap07/",
+    "reference": "MIT 6.042J Ch. 7, equivalence relations",
+    "reason": "Residue 4 modulo 11 occurs at 4,15,...,103 within 0..109: ten values.",
+    "expr": "sum(i in 0..109, if i-11*floor(i/11)=4 then 1 else 0)",
+    "exact": "10"
+  },
+  {
+    "id": "dc3_reachable_pairs_dag",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap06/",
+    "reference": "MIT 6.042J Ch. 6.1, definitions",
+    "reason": "In the diamond DAG with a tail, reachable ordered pairs per source are 4,2,2,1, totaling 9.",
+    "expr": "4+2+2+1",
+    "exact": "9"
+  },
+  {
+    "id": "dc3_divisor_lattice_meet_join_sum",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap07/",
+    "reference": "MIT 6.042J Ch. 7, partial orders",
+    "reason": "In the divisor lattice, meet is gcd and join is lcm: gcd(84,90)=6 and lcm=84*90/6=1260.",
+    "expr": "6+84*90/6",
+    "exact": "1266"
+  },
+  {
+    "id": "dc3_mobius_30",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a608e339ab265c79de46c7c3830a49cb_MIT6_042JF10_chap04.pdf",
+    "reference": "MIT 6.042J Ch. 4, primes",
+    "reason": "30=2*3*5 is a product of three distinct primes, so mu(30)=(-1)^3=-1.",
+    "expr": "(-1)^3",
+    "exact": "-1"
+  },
+  {
+    "id": "dc3_order_ideals_grid_2x3",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap07/",
+    "reference": "MIT 6.042J Ch. 7, partial orders",
+    "reason": "Ideals of the 2x3 grid poset correspond to monotone paths, counted by C(5,2)=10.",
+    "expr": "product(i in 4..5,i)/product(i in 1..2,i)",
+    "exact": "10"
+  },
+  {
+    "id": "dc3_linear_extensions_two_chains",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap07/",
+    "reference": "MIT 6.042J Ch. 7, partial orders",
+    "reason": "Interleaving chains of lengths 4 and 2: choose the positions of the shorter chain, C(6,2)=15.",
+    "expr": "product(i in 5..6,i)/product(i in 1..2,i)",
+    "exact": "15"
+  },
+  {
+    "id": "dc3_linear_recurrence_distinct_roots",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/18b5495f7408055f9679e3afebb108ab_MIT6_042JF10_chap10.pdf",
+    "reference": "MIT 6.042J Ch. 10.3, linear recurrences",
+    "reason": "a(n)=3*2^n-2 satisfies a(0)=1, a(1)=4 and the recurrence; a(6)=190.",
+    "expr": "3*2^6-2",
+    "exact": "190"
+  },
+  {
+    "id": "dc3_linear_recurrence_repeated_root",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/18b5495f7408055f9679e3afebb108ab_MIT6_042JF10_chap10.pdf",
+    "reference": "MIT 6.042J Ch. 10.3, linear recurrences",
+    "reason": "With repeated root 2, a(n)=(1+2n)2^n fits a(0)=1, a(1)=6; a(5)=352.",
+    "expr": "(1+2*5)*2^5",
+    "exact": "352"
+  },
+  {
+    "id": "dc3_nonhomogeneous_recurrence_value",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/18b5495f7408055f9679e3afebb108ab_MIT6_042JF10_chap10.pdf",
+    "reference": "MIT 6.042J Ch. 10.3, linear recurrences",
+    "reason": "a(n)=3^(n+1)-2^(n+1) satisfies a(n)=2a(n-1)+3^n with a(0)=1; a(5)=665.",
+    "expr": "3^6-2^6",
+    "exact": "665"
+  },
+  {
+    "id": "dc3_mergesort_comparisons_16",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/18b5495f7408055f9679e3afebb108ab_MIT6_042JF10_chap10.pdf",
+    "reference": "MIT 6.042J Ch. 10.2, merge sort",
+    "reason": "T(n)=2T(n/2)+n-1 gives T(16)=16*4-15=49 comparisons.",
+    "expr": "16*4-15",
+    "exact": "49"
+  },
+  {
+    "id": "dc3_binary_search_worst_1000",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/18b5495f7408055f9679e3afebb108ab_MIT6_042JF10_chap10.pdf",
+    "reference": "MIT 6.042J Ch. 10.4, divide-and-conquer recurrences",
+    "reason": "Worst-case probes for 1000 sorted items: ceil(log2(1001))=10.",
+    "expr": "ceil(log(1001)/log(2))",
+    "exact": "10"
+  },
+  {
+    "id": "dc3_fibonacci_square_sum_ten",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/18b5495f7408055f9679e3afebb108ab_MIT6_042JF10_chap10.pdf",
+    "reference": "MIT 6.042J Ch. 10.3, linear recurrences",
+    "reason": "F1^2+...+F10^2=F10*F11=55*89=4895.",
+    "expr": "55*89",
+    "exact": "4895"
+  },
+  {
+    "id": "dc3_cassini_identity_f10",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/18b5495f7408055f9679e3afebb108ab_MIT6_042JF10_chap10.pdf",
+    "reference": "MIT 6.042J Ch. 10.3, linear recurrences",
+    "reason": "Cassini: F11*F9-F10^2=89*34-55^2=1.",
+    "expr": "89*34-55^2",
+    "exact": "1"
+  },
+  {
+    "id": "dc3_gf_coefficient_inverse_cube",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap12/",
+    "reference": "MIT 6.042J Ch. 12.4, extracting coefficients",
+    "reason": "1/(1-x)^3 has x^7 coefficient C(7+2,2)=36.",
+    "expr": "product(i in 8..9,i)/product(i in 1..2,i)",
+    "exact": "36"
+  },
+  {
+    "id": "dc3_gf_coefficient_inverse_square_scaled",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap12/",
+    "reference": "MIT 6.042J Ch. 12.4, extracting coefficients",
+    "reason": "1/(1-2x)^2=sum (n+1)2^n x^n, so the x^10 coefficient is 11*2^10.",
+    "expr": "11*2^10",
+    "exact": "11264"
+  },
+  {
+    "id": "dc3_three_dice_sum_twelve",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap12/",
+    "reference": "MIT 6.042J Ch. 12.6, counting with generating functions",
+    "reason": "The x^12 coefficient of (x+...+x^6)^3 counts ordered triples summing to 12: 25.",
+    "expr": "sum(a in 1..6, sum(b in 1..6, sum(c in 1..6, if a+b+c=12 then 1 else 0)))",
+    "exact": "25"
+  },
+  {
+    "id": "dc3_coin_ways_1_2_5_twenty",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap12/",
+    "reference": "MIT 6.042J Ch. 12.6, counting with generating functions",
+    "reason": "Choose nickels and dimes with 5a+2b<=20; ones fill the rest. Counting such pairs gives the coin ways.",
+    "expr": "sum(a in 0..4, sum(b in 0..10, if 5*a+2*b<=20 then 1 else 0))",
+    "exact": "29"
+  },
+  {
+    "id": "dc3_catalan_seven",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap12/",
+    "reference": "MIT 6.042J Ch. 12.6, counting with generating functions",
+    "reason": "C7=C(14,7)/8=429.",
+    "expr": "(product(i in 8..14,i)/product(i in 1..7,i))/8",
+    "exact": "429"
+  },
+  {
+    "id": "dc3_motzkin_six",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/18b5495f7408055f9679e3afebb108ab_MIT6_042JF10_chap10.pdf",
+    "reference": "MIT 6.042J Ch. 10.3, linear recurrences",
+    "reason": "Motzkin recurrence 8*M6=13*M5+15*M4=13*21+15*9, so M6=51.",
+    "expr": "(13*21+15*9)/8",
+    "exact": "51"
+  },
+  {
+    "id": "dc3_eulerian_6_2",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+    "reference": "MIT 6.042J Ch. 11.8, inclusion-exclusion",
+    "reason": "Eulerian A(6,2)=3^6-7*2^6+21*1^6=302 by inclusion-exclusion.",
+    "expr": "3^6-7*2^6+21",
+    "exact": "302"
+  },
+  {
+    "id": "dc3_compositions_twelve_1_2_3",
+    "source": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/18b5495f7408055f9679e3afebb108ab_MIT6_042JF10_chap10.pdf",
+    "reference": "MIT 6.042J Ch. 10.3, linear recurrences",
+    "reason": "Compositions with parts 1,2,3 obey a(n)=a(n-1)+a(n-2)+a(n-3); a(12)=504+274+149=927.",
+    "expr": "504+274+149",
+    "exact": "927"
+  }
+]

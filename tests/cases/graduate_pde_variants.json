@@ -1,0 +1,475 @@
+[
+  {
+    "id": "gpde28_elliptic_quintic_harmonic",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 1-2 (harmonic functions)",
+    "reason": "Re(z^5)=x^5-10x^3y^2+5xy^4 has second derivatives summing to zero.",
+    "expr": "simplify(diff(u(x,y),x,2)+diff(u(x,y),y,2))",
+    "setup": "symbol x: Real, y: Real; u(x,y) := x^5-10*x^3*y^2+5*x*y^4",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_elliptic_exponential_mode_three",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 1-2 (harmonic functions)",
+    "reason": "For exp(3x)cos(3y), u_xx=9u and u_yy=-9u.",
+    "expr": "simplify(diff(u(x,y),x,2)+diff(u(x,y),y,2))",
+    "setup": "symbol x: Real, y: Real; u(x,y) := exp(3*x)*cos(3*y)",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_elliptic_poisson_cubic_source",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Session 7 (elliptic PDE)",
+    "reason": "u=x^3y gives Delta u=6xy, so the residual Delta u-6xy is zero.",
+    "expr": "simplify(diff(u(x,y),x,2)+diff(u(x,y),y,2)-6*x*y)",
+    "setup": "symbol x: Real, y: Real; u(x,y) := x^3*y",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_elliptic_helmholtz_mode_twentyfive",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 22-24 (Fourier analysis in PDE)",
+    "reason": "sin(3x)cos(4y) has Laplacian eigenvalue -(3^2+4^2)=-25.",
+    "expr": "simplify(diff(u(x,y),x,2)+diff(u(x,y),y,2)+25*u(x,y))",
+    "setup": "symbol x: Real, y: Real; u(x,y) := sin(3*x)*cos(4*y)",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_elliptic_biharmonic_quartic",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Session 6 (Schauder estimate)",
+    "reason": "Delta(x^4)=12x^2 and Delta^2(x^4)=24, hence Delta^2u-24=0.",
+    "expr": "simplify(diff(u(x,y),x,4)+2*diff(diff(u(x,y),x,2),y,2)+diff(u(x,y),y,4)-24)",
+    "setup": "symbol x: Real, y: Real; u(x,y) := x^4",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_elliptic_monge_ampere_determinant",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Session 13 (nonlinear elliptic PDE)",
+    "reason": "The Hessian of (x^2+2y^2)/2 is diag(1,2), whose determinant is 2.",
+    "expr": "diff(u(x,y),x,2)*diff(u(x,y),y,2)-diff(diff(u(x,y),x),y)^2",
+    "setup": "symbol x: Real, y: Real; u(x,y) := (x^2+2*y^2)/2",
+    "exact": "2"
+  },
+  {
+    "id": "gpde28_elliptic_p_laplacian_flux_derivative",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Session 13 (nonlinear elliptic PDE)",
+    "reason": "For p=4 and u=x^2, |u'|^(p-2)u'=8x^3 for x>0; its derivative at x=1 is 24.",
+    "expr": "subst(diff(8*x^3,x),x=1)",
+    "setup": "symbol x: Real",
+    "exact": "24"
+  },
+  {
+    "id": "gpde28_elliptic_screened_poisson_multiplier",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 22-24 (Fourier analysis in PDE)",
+    "reason": "A mode with |xi|^2=16 under (9-Delta)^-1 is multiplied by 1/(9+16)=1/25.",
+    "expr": "1/(9+16)",
+    "exact": "1/25"
+  },
+  {
+    "id": "gpde28_elliptic_rectangle_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Session 7 (elliptic Dirichlet problem)",
+    "reason": "On a 2-by-3 rectangle, mode (2,1) has eigenvalue pi^2((2/2)^2+(1/3)^2)=10pi^2/9.",
+    "expr": "simplify(pi^2*((2/2)^2+(1/3)^2)-10*pi^2/9)",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_elliptic_neumann_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Session 7 (elliptic Dirichlet problem)",
+    "reason": "The second Neumann mode on length 2 is cos(pi x), with eigenvalue pi^2.",
+    "expr": "simplify(pi^2-pi^2)",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_elliptic_annulus_capacity",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 1-2 (harmonic functions)",
+    "reason": "For radii 1 and 4, capacity 2pi/log(4)=pi/log(2); numeric value rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(pi/log(2), digits: 16)",
+    "approx": 4.532360141827194,
+    "atol": 1e-14
+  },
+  {
+    "id": "gpde28_elliptic_mean_value_radius_three",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 1-2 (harmonic functions)",
+    "reason": "x^2-y^2 on radius 3 is 9cos(2t), whose circular mean is zero.",
+    "expr": "simplify(integrate(9*cos(2*t),t,0,2*pi)/(2*pi))",
+    "setup": "symbol t: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_elliptic_minimal_graph_plane",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 16-17 (minimal graphs)",
+    "reason": "An affine graph has zero Hessian, so every term in the minimal-surface operator vanishes.",
+    "expr": "simplify((1+diff(u(x,y),y)^2)*diff(u(x,y),x,2)-2*diff(u(x,y),x)*diff(u(x,y),y)*diff(diff(u(x,y),x),y)+(1+diff(u(x,y),x)^2)*diff(u(x,y),y,2))",
+    "setup": "symbol x: Real, y: Real; u(x,y) := 2*x-3*y+1",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_elliptic_barrier_quadratic_laplacian",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Session 15 (barriers)",
+    "reason": "The barrier 1-x^2-y^2 has Laplacian -4, a strict supersolution sign for -Delta.",
+    "expr": "simplify(diff(u(x,y),x,2)+diff(u(x,y),y,2)+4)",
+    "setup": "symbol x: Real, y: Real; u(x,y) := 1-x^2-y^2",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_parabolic_heat_mode_four",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (parabolic problems)",
+    "reason": "exp(-16t)sin(4x) satisfies u_t=u_xx because both sides equal -16u.",
+    "expr": "simplify(diff(u(x,t),t)-diff(u(x,t),x,2))",
+    "setup": "symbol x: Real, t: Real; u(x,t) := exp(-16*t)*sin(4*x)",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_parabolic_heat_neumann_mode_two",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (parabolic problems)",
+    "reason": "exp(-4t)cos(2x) satisfies the heat equation and has zero spatial derivative at x=0.",
+    "expr": "simplify(diff(u(x,t),t)-diff(u(x,t),x,2))",
+    "setup": "symbol x: Real, t: Real; u(x,t) := exp(-4*t)*cos(2*x)",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_parabolic_anisotropic_mode",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (parabolic problems)",
+    "reason": "With diffusivities 1 and 4, mode sin(x)sin(2y) decays at rate 1+4*4=17.",
+    "expr": "simplify(diff(u(x,y,t),t)-diff(u(x,y,t),x,2)-4*diff(u(x,y,t),y,2))",
+    "setup": "symbol x: Real, y: Real, t: Real; u(x,y,t) := exp(-17*t)*sin(x)*sin(2*y)",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_parabolic_convection_mode",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (parabolic problems)",
+    "reason": "For u_t+3u_x=u_xx, a sine mode shifted at speed 3 and damped at rate 4 is exact.",
+    "expr": "simplify(diff(u(x,t),t)+3*diff(u(x,t),x)-diff(u(x,t),x,2))",
+    "setup": "symbol x: Real, t: Real; u(x,t) := exp(-4*t)*sin(2*(x-3*t))",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_parabolic_heat_kernel_peak_one",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (parabolic problems)",
+    "reason": "The 1D heat kernel peak at t=1 is 1/sqrt(4pi)=1/(2sqrt(pi)); rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(1/(2*sqrt(pi)), digits: 16)",
+    "approx": 0.282094791773878,
+    "atol": 1e-14
+  },
+  {
+    "id": "gpde28_parabolic_duhamel_constant_mode",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (parabolic problems)",
+    "reason": "For modal forcing 1 and eigenvalue 9, Duhamel gives (1-exp(-9t))/9; at exp(-9t)=1/2 this is 1/18.",
+    "expr": "integrate(exp(-9*((log(2)/9)-s)),s,0,log(2)/9)",
+    "setup": "symbol s: Real",
+    "exact": "1/18"
+  },
+  {
+    "id": "gpde28_parabolic_energy_decay_rate",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (parabolic problems)",
+    "reason": "If E=(pi/2)exp(-18t), then E'(0)=-9pi.",
+    "expr": "simplify(subst(diff((pi/2)*exp(-18*t),t),t=0)+9*pi)",
+    "setup": "symbol t: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_parabolic_smoothing_gradient_factor",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (parabolic problems)",
+    "reason": "Mode 4 at t=1/4 has gradient factor 4exp(-4)=4/e^4; rounded to 15 decimals, atol 1e-14.",
+    "expr": "numeric(4/exp(4), digits: 16)",
+    "approx": 0.073262555554937,
+    "atol": 1e-14
+  },
+  {
+    "id": "gpde28_parabolic_fisher_speed",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (parabolic problems)",
+    "reason": "Fisher-KPP with D=2 and r=8 has minimum speed 2sqrt(Dr)=8.",
+    "expr": "2*sqrt(2*8)",
+    "exact": "8"
+  },
+  {
+    "id": "gpde28_parabolic_front_width",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (parabolic problems)",
+    "reason": "Reaction-diffusion width sqrt(D/r)=sqrt(8/2)=2.",
+    "expr": "sqrt(8/2)",
+    "exact": "2"
+  },
+  {
+    "id": "gpde28_parabolic_stefan_interface",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (parabolic problems)",
+    "reason": "A similarity interface 2lambda sqrt(t) with lambda=1/4 and t=9 is at 3/2.",
+    "expr": "2*(1/4)*sqrt(9)",
+    "exact": "3/2"
+  },
+  {
+    "id": "gpde28_parabolic_similarity_mass_exponent",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (parabolic problems)",
+    "reason": "In 2D heat similarity variables, amplitude t^-1 times area scale t gives mass exponent 0.",
+    "expr": "-1+1",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_hyperbolic_wave_mode_speed_four",
+    "source": "https://ocw.mit.edu/courses/18-306-advanced-partial-differential-equations-with-applications-fall-2009/resources/mit18_306f09_lec20/",
+    "reference": "MIT 18.306 Advanced PDE, Lecture 20 (hyperbolic systems, wave equation, shocks)",
+    "reason": "cos(4t)sin(x) solves u_tt=16u_xx.",
+    "expr": "simplify(diff(u(x,t),t,2)-16*diff(u(x,t),x,2))",
+    "setup": "symbol x: Real, t: Real; u(x,t) := cos(4*t)*sin(x)",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_hyperbolic_traveling_cubic_wave",
+    "source": "https://ocw.mit.edu/courses/18-306-advanced-partial-differential-equations-with-applications-fall-2009/resources/mit18_306f09_lec20/",
+    "reference": "MIT 18.306 Advanced PDE, Lecture 20 (hyperbolic systems, wave equation, shocks)",
+    "reason": "Any profile of x-2t solves u_tt=4u_xx; here the profile is cubic.",
+    "expr": "simplify(diff(u(x,t),t,2)-4*diff(u(x,t),x,2))",
+    "setup": "symbol x: Real, t: Real; u(x,t) := (x-2*t)^3",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_hyperbolic_dalembert_cubic",
+    "source": "https://ocw.mit.edu/courses/18-306-advanced-partial-differential-equations-with-applications-fall-2009/resources/mit18_306f09_lec20/",
+    "reference": "MIT 18.306 Advanced PDE, Lecture 20 (hyperbolic systems, wave equation, shocks)",
+    "reason": "d'Alembert with f=x^3, zero velocity, c=1 at x=1,t=2 gives ((3)^3+(-1)^3)/2=13.",
+    "expr": "((1+2)^3+(1-2)^3)/2",
+    "exact": "13"
+  },
+  {
+    "id": "gpde28_hyperbolic_wave_energy_mode",
+    "source": "https://ocw.mit.edu/courses/18-306-advanced-partial-differential-equations-with-applications-fall-2009/resources/mit18_306f09_lec20/",
+    "reference": "MIT 18.306 Advanced PDE, Lecture 20 (hyperbolic systems, wave equation, shocks)",
+    "reason": "For u=cos(t)sin(x) on [0,pi], total energy integral (u_t^2+u_x^2)/2 equals pi/4 for all t; at t=0 integrand cos^2(x)/2.",
+    "expr": "simplify(integrate(cos(x)^2/2,x,0,pi)-pi/4)",
+    "setup": "symbol x: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_hyperbolic_domain_dependence",
+    "source": "https://ocw.mit.edu/courses/18-306-advanced-partial-differential-equations-with-applications-fall-2009/resources/mit18_306f09_lec20/",
+    "reference": "MIT 18.306 Advanced PDE, Lecture 20 (hyperbolic systems, wave equation, shocks)",
+    "reason": "Speed 4 over time 3 gives dependence half-width 12 and full width 24.",
+    "expr": "2*4*3",
+    "exact": "24"
+  },
+  {
+    "id": "gpde28_hyperbolic_klein_gordon_frequency",
+    "source": "https://ocw.mit.edu/courses/18-306-advanced-partial-differential-equations-with-applications-fall-2009/resources/mit18_306f09_lec20/",
+    "reference": "MIT 18.306 Advanced PDE, Lecture 20 (hyperbolic systems, wave equation, shocks)",
+    "reason": "Dispersion omega=sqrt(c^2k^2+m^2) with c=2,k=3,m=8 gives sqrt(36+64)=10.",
+    "expr": "sqrt((2*3)^2+8^2)",
+    "exact": "10"
+  },
+  {
+    "id": "gpde28_hyperbolic_transport_value",
+    "source": "https://ocw.mit.edu/courses/18-306-advanced-partial-differential-equations-with-applications-fall-2009/resources/mit18_306f09_lec20/",
+    "reference": "MIT 18.306 Advanced PDE, Lecture 20 (hyperbolic systems, wave equation, shocks)",
+    "reason": "Transport at speed -1 carries initial x^2 to (x+t)^2; at x=2,t=3 value 25.",
+    "expr": "(2+3)^2",
+    "exact": "25"
+  },
+  {
+    "id": "gpde28_hyperbolic_burgers_shock_speed",
+    "source": "https://ocw.mit.edu/courses/18-306-advanced-partial-differential-equations-with-applications-fall-2009/resources/mit18_306f09_lec20/",
+    "reference": "MIT 18.306 Advanced PDE, Lecture 20 (hyperbolic systems, wave equation, shocks)",
+    "reason": "Rankine-Hugoniot for Burgers states 4 and 0 gives ((8)-(0))/(4-0)=2.",
+    "expr": "((4^2/2)-(0^2/2))/(4-0)",
+    "exact": "2"
+  },
+  {
+    "id": "gpde28_hyperbolic_burgers_entropy",
+    "source": "https://ocw.mit.edu/courses/18-306-advanced-partial-differential-equations-with-applications-fall-2009/resources/mit18_306f09_lec20/",
+    "reference": "MIT 18.306 Advanced PDE, Lecture 20 (hyperbolic systems, wave equation, shocks)",
+    "reason": "Lax entropy requires left speed 4 greater than shock speed 2 greater than right speed 0.",
+    "expr": "(4-2)*(2-0) > 0",
+    "boolean": true
+  },
+  {
+    "id": "gpde28_hyperbolic_shallow_water_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/18-306-advanced-partial-differential-equations-with-applications-fall-2009/resources/mit18_306f09_lec20/",
+    "reference": "MIT 18.306 Advanced PDE, Lecture 20 (hyperbolic systems, wave equation, shocks)",
+    "reason": "Shallow-water eigenvalues u+-sqrt(gh); u=2 and sqrt(gh)=5 give fast eigenvalue 7.",
+    "expr": "2+sqrt(25)",
+    "exact": "7"
+  },
+  {
+    "id": "gpde28_hyperbolic_acoustic_invariant",
+    "source": "https://ocw.mit.edu/courses/18-306-advanced-partial-differential-equations-with-applications-fall-2009/resources/mit18_306f09_lec20/",
+    "reference": "MIT 18.306 Advanced PDE, Lecture 20 (hyperbolic systems, wave equation, shocks)",
+    "reason": "For acoustics with c=3, invariant u+3p with u=4,p=2 equals 10.",
+    "expr": "4+3*2",
+    "exact": "10"
+  },
+  {
+    "id": "gpde28_dispersive_schrodinger_plane_wave",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 31-34 (nonlinear Schrodinger equation)",
+    "reason": "For u=exp(i(2x-4t)), iu_t+u_xx=4u-4u=0 in complex form; real residual encoded by frequency minus k^2.",
+    "expr": "4-2^2",
+    "exact": "0"
+  },
+  {
+    "id": "gpde28_dispersive_schrodinger_group_velocity",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 31-34 (nonlinear Schrodinger equation)",
+    "reason": "Schrodinger dispersion omega=k^2 has group velocity 2k, equal 6 at k=3.",
+    "expr": "subst(diff(x^2,x),x=3)",
+    "setup": "symbol x: Real",
+    "exact": "6"
+  },
+  {
+    "id": "gpde28_dispersive_schrodinger_phase_velocity",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 31-34 (nonlinear Schrodinger equation)",
+    "reason": "Phase velocity omega/k=k, equal 3 at k=3.",
+    "expr": "3^2/3",
+    "exact": "3"
+  },
+  {
+    "id": "gpde28_dispersive_momentum_mode",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 31-34 (nonlinear Schrodinger equation)",
+    "reason": "Momentum sum k|a_k|^2 for k=1,2 with weights 9/25,16/25 equals 41/25.",
+    "expr": "1*(9/25)+2*(16/25)",
+    "exact": "41/25"
+  },
+  {
+    "id": "gpde28_dispersive_energy_mode",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 31-34 (nonlinear Schrodinger equation)",
+    "reason": "Energy sum k^2|a_k|^2 for k=1,2 with weights 9/25,16/25 equals 73/25.",
+    "expr": "1*(9/25)+4*(16/25)",
+    "exact": "73/25"
+  },
+  {
+    "id": "gpde28_dispersive_strichartz_exponent_2d",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 29-30 (Strichartz inequality)",
+    "reason": "In 2D, admissible pair q=4 gives 2/q+2/r=1, so r=4.",
+    "expr": "2/(1-2/4)",
+    "exact": "4"
+  },
+  {
+    "id": "gpde28_dispersive_strichartz_exponent_3d",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 29-30 (Strichartz inequality)",
+    "reason": "In 3D, q=2 gives 2/q+3/r=3/2, so r=6.",
+    "expr": "3/(3/2-2/2)",
+    "exact": "6"
+  },
+  {
+    "id": "gpde28_dispersive_critical_power_3d",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 31-34 (nonlinear Schrodinger equation)",
+    "reason": "Mass-critical NLS power in 3D is 1+4/3=7/3.",
+    "expr": "1+4/3",
+    "exact": "7/3"
+  },
+  {
+    "id": "gpde28_dispersive_energy_critical_power_3d",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 31-34 (nonlinear Schrodinger equation)",
+    "reason": "Energy-critical NLS power in 3D is 1+4/(3-2)=5.",
+    "expr": "1+4/(3-2)",
+    "exact": "5"
+  },
+  {
+    "id": "gpde28_dispersive_kdv_dispersion",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 31-34 (nonlinear Schrodinger equation)",
+    "reason": "Linear KdV dispersion omega=-k^3 gives omega=-27 at k=3.",
+    "expr": "-(3^3)",
+    "exact": "-27"
+  },
+  {
+    "id": "gpde28_dispersive_kdv_group_velocity",
+    "source": "https://ocw.mit.edu/courses/mathematics/18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016/calendar/",
+    "reference": "MIT 18.156 Differential Analysis II, Sessions 31-34 (nonlinear Schrodinger equation)",
+    "reason": "KdV group velocity -3k^2 equals -27 at k=3.",
+    "expr": "subst(diff(-x^3,x),x=3)",
+    "setup": "symbol x: Real",
+    "exact": "-27"
+  },
+  {
+    "id": "gpde28_numerical_laplacian_stencil_quadratic",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/resources/lec12_notes/",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 4 (finite differences for elliptic equations)",
+    "reason": "Centered second difference of x^2 with h=1/2 at 0 is ((1/4)-0+(1/4))/(1/4)=2.",
+    "expr": "(((1/2)^2)-2*0+((-1/2)^2))/(1/2)^2",
+    "exact": "2"
+  },
+  {
+    "id": "gpde28_numerical_laplacian_stencil_quartic_error",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/resources/lec12_notes/",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 4 (finite differences for elliptic equations)",
+    "reason": "Centered second difference of x^4 at 0 with h=1/2 equals 2h^2=1/2, the truncation error since u''=0.",
+    "expr": "(((1/2)^4)-2*0+((-1/2)^4))/(1/2)^2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gpde28_numerical_five_point_laplacian",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/resources/lec12_notes/",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 4 (finite differences for elliptic equations)",
+    "reason": "Five-point Laplacian of x^2+y^2 with h=1 at origin equals 4.",
+    "expr": "((1+0)+(1+0)+(0+1)+(0+1)-4*0)/1",
+    "exact": "4"
+  },
+  {
+    "id": "gpde28_numerical_ftcs_diffusion_number",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (parabolic stability)",
+    "reason": "r=D dt/h^2 with D=1, dt=1/64, h=1/4 equals 1/4.",
+    "expr": "(1/64)/(1/4)^2",
+    "exact": "1/4"
+  },
+  {
+    "id": "gpde28_numerical_implicit_euler_amplification",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (implicit time marching)",
+    "reason": "Implicit Euler heat amplification 1/(1+lambda dt) with lambda=16, dt=1/4 equals 1/5.",
+    "expr": "1/(1+16*(1/4))",
+    "exact": "1/5"
+  },
+  {
+    "id": "gpde28_numerical_crank_nicolson_amplification",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/6f02243dbad2edddbca94cbe8bdce5f1_lec5_notes.pdf",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 5 (parabolic stability)",
+    "reason": "Crank-Nicolson factor (1-z/2)/(1+z/2) at z=6 equals -1/2.",
+    "expr": "(1-6/2)/(1+6/2)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "gpde28_numerical_lax_friedrichs_viscosity",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/resources/lec12_notes/",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lecture 12 (conservation-law schemes)",
+    "reason": "Lax-Friedrichs numerical viscosity h^2/(2dt) with h=1/2, dt=1/4 equals 1/2.",
+    "expr": "(1/2)^2/(2*(1/4))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gpde28_numerical_poisson_load_entry",
+    "source": "https://ocw.mit.edu/courses/16-920j-numerical-methods-for-partial-differential-equations-sma-5212-spring-2003/resources/lec4/",
+    "reference": "MIT 16.920J Numerical Methods for PDEs, Lectures 15-17 (Poisson discretization)",
+    "reason": "Load pairing of unit source with tent hat of base 1 and height 1 is area 1/2.",
+    "expr": "integrate(2*x,x,0,1/2)+integrate(2-2*x,x,1/2,1)",
+    "setup": "symbol x: Real",
+    "exact": "1/2"
+  }
+]

@@ -1,0 +1,520 @@
+[
+  {
+    "id": "cv22_proj_u",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 2",
+    "reason": "Pinhole u=fx*X/Z+cx=800*(1/4)+320=520.",
+    "expr": "800*(1/4)+320",
+    "exact": "520"
+  },
+  {
+    "id": "cv22_proj_v",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 2",
+    "reason": "Pinhole v=fy*Y/Z+cy=600*(-1/2)+240=-60.",
+    "expr": "600*(-1/2)+240",
+    "exact": "-60"
+  },
+  {
+    "id": "cv22_norm_x",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 5",
+    "reason": "Normalized x=(u-cx)/fx=(520-320)/800=1/4.",
+    "expr": "(520-320)/800",
+    "exact": "1/4"
+  },
+  {
+    "id": "cv22_norm_y",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 5",
+    "reason": "Normalized y=(v-cy)/fy=(390-240)/600=1/4.",
+    "expr": "(390-240)/600",
+    "exact": "1/4"
+  },
+  {
+    "id": "cv22_skew_u",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 5",
+    "reason": "With skew s=10, u=fx*x+s*y+cx=800/4+10/2+320=525.",
+    "expr": "800*(1/4)+10*(1/2)+320",
+    "exact": "525"
+  },
+  {
+    "id": "cv22_aspect_ratio",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 5",
+    "reason": "Pixel aspect fx/fy=800/600=4/3.",
+    "expr": "800/600",
+    "exact": "4/3"
+  },
+  {
+    "id": "cv22_fov_tan_half",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 2",
+    "reason": "tan(half-FOV)=(W/2)/fx=640/800=4/5.",
+    "expr": "640/800",
+    "exact": "4/5"
+  },
+  {
+    "id": "cv22_fov_angle",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 2",
+    "reason": "Horizontal FOV=2*atan(4/5); approx rounded to 15 decimals, atol 1e-14 covers rounding.",
+    "expr": "numeric(2*atan(4/5), digits: 16)",
+    "approx": 1.349481884447105,
+    "atol": 1e-14
+  },
+  {
+    "id": "cv22_ray_norm",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 2",
+    "reason": "Ray direction (1,2,2) has norm sqrt(1+4+4)=3.",
+    "expr": "sqrt(1^2+2^2+2^2)",
+    "exact": "3"
+  },
+  {
+    "id": "cv22_ray_angle_cos",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 2",
+    "reason": "Rays (1,0,1),(0,1,1): cos=1/(sqrt2*sqrt2)=1/2.",
+    "expr": "dot([1,0,1],[0,1,1])/(sqrt(2)*sqrt(2))",
+    "exact": "1/2"
+  },
+  {
+    "id": "cv22_homography_u",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 14",
+    "reason": "H=diag(2,2,1) plus translation (10,20): u=2*30+10=70.",
+    "expr": "([[2,0,10],[0,2,20],[0,0,1]]*[30,40,1])[1]",
+    "exact": "70"
+  },
+  {
+    "id": "cv22_homography_v",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 14",
+    "reason": "Same homography: v=2*40+20=100.",
+    "expr": "([[2,0,10],[0,2,20],[0,0,1]]*[30,40,1])[2]",
+    "exact": "100"
+  },
+  {
+    "id": "cv22_homography_divide",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 14",
+    "reason": "Projective H with h31=1/100 maps x=100 to u=100/(1+100/100)=50 after homogeneous divide.",
+    "expr": "100/(1+(1/100)*100)",
+    "exact": "50"
+  },
+  {
+    "id": "cv22_vanishing_point_u",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 5",
+    "reason": "Direction (1,0,1) vanishing point u=cx+fx*1/1=1120.",
+    "expr": "320+800*1/1",
+    "exact": "1120"
+  },
+  {
+    "id": "cv22_vanishing_point_v",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 5",
+    "reason": "Direction (0,1,2) vanishing point v=cy+fy*1/2=540.",
+    "expr": "240+600*(1/2)",
+    "exact": "540"
+  },
+  {
+    "id": "cv22_essential_line_y",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "E=[(1,0,0)]x for R=I; l'=E*(1/4,1/3,1) has second component -1.",
+    "expr": "([[0,0,0],[0,0,-1],[0,1,0]]*[1/4,1/3,1])[2]",
+    "exact": "-1"
+  },
+  {
+    "id": "cv22_essential_line_z",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "Same epipolar line l'=E*x has third component y=1/3.",
+    "expr": "([[0,0,0],[0,0,-1],[0,1,0]]*[1/4,1/3,1])[3]",
+    "exact": "1/3"
+  },
+  {
+    "id": "cv22_epipolar_constraint",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "x'=(1/4,1/3,1) satisfies x'^T E x=-1/3+1/3=0 for x=(1/4,1/3,1).",
+    "expr": "dot([1/4,1/3,1],[[0,0,0],[0,0,-1],[0,1,0]]*[1/4,1/3,1])",
+    "exact": "0"
+  },
+  {
+    "id": "cv22_rectified_epipolar",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "Rectified F=[[0,0,0],[0,0,-1],[0,1,0]]: x'=(440,390,1),x=(520,390,1) gives -390+390=0, same scanline.",
+    "expr": "dot([440,390,1],[[0,0,0],[0,0,-1],[0,1,0]]*[520,390,1])",
+    "exact": "0"
+  },
+  {
+    "id": "cv22_proj_matrix_entry",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 17",
+    "reason": "P=K[I|t], t=(1,2,3): P[1,4]=fx*1+cx*3=800+960=1760.",
+    "expr": "800*1+320*3",
+    "exact": "1760"
+  },
+  {
+    "id": "cv22_radial_distortion_x",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 5",
+    "reason": "r^2=(3/10)^2+(4/10)^2=1/4, k1=-1/5: x_d=(3/10)(1-1/20)=57/200.",
+    "expr": "(3/10)*(1+(-1/5)*(1/4))",
+    "exact": "57/200"
+  },
+  {
+    "id": "cv22_radial_factor",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 5",
+    "reason": "Distortion factor 1+k1*r^2+k2*r^4 with k1=-1/5,k2=1/10,r^2=1/4: 1-1/20+1/160=153/160.",
+    "expr": "1+(-1/5)*(1/4)+(1/10)*(1/16)",
+    "exact": "153/160"
+  },
+  {
+    "id": "cv22_stereo_depth_geom",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "Stereo Z=fB/d=800*(1/2)/80=5.",
+    "expr": "800*(1/2)/80",
+    "exact": "5"
+  },
+  {
+    "id": "cv22_stereo_disparity_geom",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "Disparity d=fB/Z=800*(1/2)/5=80.",
+    "expr": "800*(1/2)/5",
+    "exact": "80"
+  },
+  {
+    "id": "cv22_brightness_constraint",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 4",
+    "reason": "Brightness constancy Ix*u+Iy*v+It=3*2+4*(-1)-2=0.",
+    "expr": "3*2+4*(-1)-2",
+    "exact": "0"
+  },
+  {
+    "id": "cv22_normal_flow_speed",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 4",
+    "reason": "Normal flow magnitude |It|/|grad I|=10/5=2 for gradient (3,4).",
+    "expr": "10/sqrt(3^2+4^2)",
+    "exact": "2"
+  },
+  {
+    "id": "cv22_normal_flow_u",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 4",
+    "reason": "Normal flow u=-It*Ix/|grad|^2=10*3/25=6/5 (It=-10).",
+    "expr": "10*3/25",
+    "exact": "6/5"
+  },
+  {
+    "id": "cv22_normal_flow_v",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 4",
+    "reason": "Normal flow v=-It*Iy/|grad|^2=10*4/25=8/5 (It=-10).",
+    "expr": "10*4/25",
+    "exact": "8/5"
+  },
+  {
+    "id": "cv22_lk_u",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 4",
+    "reason": "Lucas-Kanade normal equations [[5,1],[1,3]]w=(11,7) give u=(33-7)/14=13/7.",
+    "expr": "linearSolve([[5,1],[1,3]],[11,7]).solution[1]",
+    "exact": "13/7"
+  },
+  {
+    "id": "cv22_lk_v",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 4",
+    "reason": "Same system gives v=(35-11)/14=12/7.",
+    "expr": "linearSolve([[5,1],[1,3]],[11,7]).solution[2]",
+    "exact": "12/7"
+  },
+  {
+    "id": "cv22_structure_tensor_det",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 4",
+    "reason": "Structure tensor [[5,1],[1,3]] determinant=15-1=14; positive, so corner-like (aperture resolved).",
+    "expr": "5*3-1*1",
+    "exact": "14"
+  },
+  {
+    "id": "cv22_motion_field_u_trans",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 2",
+    "reason": "Translational motion field u=f*U/Z-x*W/Z=800*1/4-200*1/4=150.",
+    "expr": "800*1/4-200*1/4",
+    "exact": "150"
+  },
+  {
+    "id": "cv22_motion_field_v_trans",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 2",
+    "reason": "v=f*V/Z-y*W/Z=600*(-1)/2-100*2/2=-400.",
+    "expr": "600*(-1)/2-100*2/2",
+    "exact": "-400"
+  },
+  {
+    "id": "cv22_motion_field_u_rot",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 2",
+    "reason": "Rotational flow u=-(f+x^2/f)*omega_y with x=0,f=800,omega_y=1/100 gives -8 (normalized coords f=1: -(1+0)/100 scaled).",
+    "expr": "-(800+0)*(1/100)",
+    "exact": "-8"
+  },
+  {
+    "id": "cv22_foe_x",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 3",
+    "reason": "Focus of expansion x0=f*U/W=800*1/2=400.",
+    "expr": "800*1/2",
+    "exact": "400"
+  },
+  {
+    "id": "cv22_foe_y",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 3",
+    "reason": "Focus of expansion y0=f*V/W=600*(-1)/4=-150.",
+    "expr": "600*(-1)/4",
+    "exact": "-150"
+  },
+  {
+    "id": "cv22_ttc_from_divergence",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 3",
+    "reason": "Divergence of flow =2/TTC; TTC=5 gives divergence 2/5.",
+    "expr": "2/5",
+    "exact": "2/5"
+  },
+  {
+    "id": "cv22_flow_divergence",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 2",
+    "reason": "u=2x, v=3y (scaled): divergence du/dx+dv/dy=2+3=5.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "diff(2*x,x)+diff(3*y,y)",
+    "exact": "5"
+  },
+  {
+    "id": "cv22_flow_curl",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 2",
+    "reason": "u=-3y, v=2x: curl dv/dx-du/dy=2-(-3)=5.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "diff(2*x,x)-diff(-3*y,y)",
+    "exact": "5"
+  },
+  {
+    "id": "cv22_horn_schunck_update",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 4",
+    "reason": "HS update u=ubar-Ix(Ix*ubar+Iy*vbar+It)/(alpha^2+Ix^2+Iy^2); ubar=1,Ix=3,Iy=4,It=-10,alpha^2=25: 1-3*(3-10)/50=71/50.",
+    "expr": "1-3*(3*1+4*0-10)/(25+9+16)",
+    "exact": "71/50"
+  },
+  {
+    "id": "cv22_smoothness_energy",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 4",
+    "reason": "Smoothness |grad u|^2+|grad v|^2 with gradients (1,2),(2,-1): 1+4+4+1=10.",
+    "expr": "1^2+2^2+2^2+(-1)^2",
+    "exact": "10"
+  },
+  {
+    "id": "cv22_warp_ssd",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 4",
+    "reason": "Warping SSD over residuals 1,-2,2: 1+4+4=9.",
+    "expr": "1^2+(-2)^2+2^2",
+    "exact": "9"
+  },
+  {
+    "id": "cv22_subpixel_parabola",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 4",
+    "reason": "Parabolic peak offset (f(-1)-f(1))/(2(f(-1)-2f(0)+f(1))) with values 1,3,2: (1-2)/(2*(1-6+2))=1/6.",
+    "expr": "(1-2)/(2*(1-6+2))",
+    "exact": "1/6"
+  },
+  {
+    "id": "cv22_gd_step",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 4",
+    "reason": "Gradient step on (1/2)(u-3)^2 from u=0, lr=1/4: u=0-(1/4)(-3)=3/4.",
+    "expr": "0-(1/4)*(0-3)",
+    "exact": "3/4"
+  },
+  {
+    "id": "cv22_aperture_rank",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 4",
+    "reason": "Single gradient (3,4): structure tensor [[9,12],[12,16]] determinant 144-144=0, rank 1 (aperture problem).",
+    "expr": "9*16-12*12",
+    "exact": "0"
+  },
+  {
+    "id": "cv22_triangulation_depth",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "Rectified triangulation Z=fB/(u-u')=800*1/(520-440)=10.",
+    "expr": "800*1/(520-440)",
+    "exact": "10"
+  },
+  {
+    "id": "cv22_triangulation_x",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "X=(u-cx)Z/f=(520-320)*10/800=5/2.",
+    "expr": "(520-320)*10/800",
+    "exact": "5/2"
+  },
+  {
+    "id": "cv22_triangulation_y",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "Y=(v-cy)Z/fy=(390-240)*10/600=5/2.",
+    "expr": "(390-240)*10/600",
+    "exact": "5/2"
+  },
+  {
+    "id": "cv22_depth_uncertainty",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "Depth sigma_Z=Z^2/(fB)*sigma_d=100/800*1/2=1/16.",
+    "expr": "100/800*(1/2)",
+    "exact": "1/16"
+  },
+  {
+    "id": "cv22_reprojection_error_sq",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "Reprojection residual (3,4) px: squared error 9+16=25.",
+    "expr": "3^2+4^2",
+    "exact": "25"
+  },
+  {
+    "id": "cv22_bundle_residual_mean",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 22",
+    "reason": "Mean squared residual over 2 points with errors 25 and 0: 25/2.",
+    "expr": "(25+0)/2",
+    "exact": "25/2"
+  },
+  {
+    "id": "cv22_gauss_newton_step",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 22",
+    "reason": "GN step for residual r=2, Jacobian J=4: delta=-(J^T J)^-1 J^T r=-8/16=-1/2.",
+    "expr": "-(4*2)/(4*4)",
+    "exact": "-1/2"
+  },
+  {
+    "id": "cv22_lm_damped_step",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 22",
+    "reason": "LM step -(J^2+lambda)^-1 J r with J=4,r=2,lambda=16: -8/32=-1/4.",
+    "expr": "-(4*2)/(16+16)",
+    "exact": "-1/4"
+  },
+  {
+    "id": "cv22_dlt_equations",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "Camera DLT: 6 point correspondences give 12 equations for 11 dof.",
+    "expr": "6*2",
+    "exact": "12"
+  },
+  {
+    "id": "cv22_fundamental_dof",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "Fundamental matrix dof: 9 entries - scale - rank constraint = 7.",
+    "expr": "9-1-1",
+    "exact": "7"
+  },
+  {
+    "id": "cv22_ransac_iterations",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 19",
+    "reason": "RANSAC N=log(1-p)/log(1-w^s), p=99/100,w=1/2,s=2: log(1/100)/log(3/4); approx 15 decimals, atol 1e-14.",
+    "expr": "numeric(log(1/100)/log(3/4), digits: 16)",
+    "approx": 16.007845559302186,
+    "atol": 1e-14
+  },
+  {
+    "id": "cv22_sampson_distance_sq",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "Sampson squared distance (x'^TFx)^2/((Fx)_1^2+(Fx)_2^2+(F^Tx')_1^2+(F^Tx')_2^2)=36/(1+4+1+3)=4.",
+    "expr": "36/(1+4+1+3)",
+    "exact": "4"
+  },
+  {
+    "id": "cv22_plane_point_x",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 21",
+    "reason": "Point on plane lambda*ray first coordinate 6*(1/4)=3/2.",
+    "expr": "6*(1/4)",
+    "exact": "3/2"
+  },
+  {
+    "id": "cv22_irradiance",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 6",
+    "reason": "Lambertian I=rho*(n.s)=4/5 * (3/5) =12/25 for aligned unit vectors scaled.",
+    "expr": "(4/5)*(3/5)",
+    "exact": "12/25"
+  },
+  {
+    "id": "cv22_surface_gradient_p",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 7",
+    "reason": "Depth z=2x+3y: p=dz/dx=2 (gradient space).",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "diff(2*x+3*y,x)",
+    "exact": "2"
+  },
+  {
+    "id": "cv22_integrability",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 7",
+    "reason": "p=2x, q=2y: integrability residual dp/dy-dq/dx=0-0=0.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "diff(2*x,y)-diff(2*y,x)",
+    "exact": "0"
+  },
+  {
+    "id": "cv22_tsdf_fusion",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 22",
+    "reason": "TSDF weighted average (2*1+1*(-1))/(2+1)=1/3.",
+    "expr": "(2*1+1*(-1))/(2+1)",
+    "exact": "1/3"
+  },
+  {
+    "id": "cv22_icp_point_plane",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 19",
+    "reason": "Point-to-plane residual n.(p-q)=(0,0,1).(1,2,3)=3.",
+    "expr": "dot([0,0,1],[1,2,3])",
+    "exact": "3"
+  },
+  {
+    "id": "cv22_procrustes_scale",
+    "source": "https://ocw.mit.edu/courses/6-801-machine-vision-fall-2020/pages/lecture-notes/",
+    "reference": "MIT 6.801/6.868 Machine Vision (graduate version), Lecture 19",
+    "reason": "Similarity scale = sum |y|^2/sum |x|^2 style ratio 50/25=2 for doubled point set.",
+    "expr": "50/25",
+    "exact": "2"
+  }
+]
