@@ -134,7 +134,7 @@ curve := plot([sin(x), cos(x)], x in interval(0, 2*pi))
 save(curve + labels(title: "Two waves"), "waves.svg")
 ```
 
-There is no GUI dependency. The optional renderer handles formula plots, parametric paths, heatmaps, contours, surfaces and layered table plots. Use `line()`, `points()`, `facet("run")`, `labels(...)` and `scale(y: "log")`. Sampling splits paths at known domain exclusions. Some discontinuities or symbolic domains cannot be isolated. A chart has no proof status.
+There is no GUI dependency. The optional renderer handles formula plots (with optional constant `color`), parametric paths, heatmaps, contours, surfaces (masking guarded/excluded regions) and layered table plots (including single-variable `histogram`). Use `line()`, `points()`, `bars()`, `band(...)`, `histogram(...)`, `facet("run")`, `labels(...)`, `scale(y: "log")` and `theme("paper"|"minimal"|"classic")`. Sampling splits paths at known domain exclusions and discloses unresolved refinement gaps when the adaptive budget runs out. Some periodic discontinuities or symbolic domains cannot be isolated. A chart has no proof status.
 
 ## Verification
 

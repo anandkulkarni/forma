@@ -45,3 +45,65 @@ class GraphicsTests(unittest.TestCase):
                 path = Path(folder, "chart." + ext)
                 s.submit(f'save(chart,"{path.as_posix()}")')
                 self.assertTrue(path.read_bytes().startswith(signature))
+
+    def test_refinement_gap_disclosure(self):
+        # High-frequency oscillation exhausts adaptive refinement budget and reports gaps > 0.
+        s = Session()
+        fig = s.submit("symbol x: Real; plot(sin(5000*x), x in interval(0, 1))")
+        x, domain = fig.domains[0]
+        paths, gaps = segments(fig.data, x.term, domain, None)
+        self.assertGreater(len(paths), 0)
+        self.assertGreater(gaps, 0)
+
+    @unittest.skipUnless(find_spec("matplotlib"), "requires the plots extra")
+    def test_single_var_histogram_guarded_fields_and_themes(self):
+        with TemporaryDirectory() as folder:
+            out = []
+            s = Session(output_dir=folder, output=out.append)
+            # Single-variable table histogram without y mapping.
+            s.submit(
+                'tbl := table(v: [1, 2, 2, 3, 3, 3, 4], g: ["A", "A", "B", "A", "B", "B", "A"]); '
+                'h := plot(tbl, x: "v", color: col("g")) + histogram(bins: 4) + theme("minimal"); '
+                "display(h)"
+            )
+            self.assertTrue(any("v / count" in line for line in out))
+            # Missing y with non-histogram geometry raises E_ARG at render time.
+            with self.assertRaisesRegex(FormaError, "E_ARG"):
+                s.submit('display(plot(tbl, x: "v") + points())')
+
+            # Guarded 2D field plots mask excluded regions and disclose omitted samples in gaps.
+            out.clear()
+            s.submit(
+                "symbol x: Real, y: Real; "
+                "f := heatmap(sqrt(1 - x^2 - y^2), x in interval(-1, 1), y in interval(-1, 1)); "
+                "display(f)"
+            )
+            self.assertEqual(len(out), 1)
+            self.assertNotIn("gaps 0", out[0])
+
+            # Contour with pole guard 1/(x^2 + y^2) and classic theme + formula constant color.
+            out.clear()
+            s.submit(
+                "c := contour(1/(x^2 + y^2), x in interval(-1, 1), y in interval(-1, 1)) "
+                '+ theme("classic"); '
+                'save(c, "' + Path(folder, "pole.svg").as_posix() + '")'
+            )
+            self.assertTrue(Path(folder, "pole.svg").exists())
+
+            # Constant color on formula plot; col(...) on formula plot rejected.
+            s.submit(
+                'save(plot(sin(x), x in interval(0, 1), color: "crimson"), "'
+                + Path(folder, "red.svg").as_posix()
+                + '")'
+            )
+            self.assertTrue(Path(folder, "red.svg").exists())
+            with self.assertRaisesRegex(FormaError, "E_TYPE"):
+                s.submit('plot(sin(x), x in interval(0, 1), color: col("g"))')
+
+            # Completely invalid 2D field domain raises E_DOMAIN.
+            with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+                s.submit(
+                    'save(heatmap(log(-1 - x^2 - y^2), x in interval(0, 1), y in interval(0, 1)), "'
+                    + Path(folder, "empty.svg").as_posix()
+                    + '")'
+                )
