@@ -1,0 +1,614 @@
+[
+  {
+    "id": "gee_crlb_gaussian_mean_fisher",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "n=25 observations, noise variance 4: Fisher information n/sigma^2=25/4.",
+    "expr": "25/4",
+    "exact": "25/4"
+  },
+  {
+    "id": "gee_crlb_gaussian_mean_variance",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "CRLB for a Gaussian mean is sigma^2/n=4/25.",
+    "expr": "4/25",
+    "exact": "4/25"
+  },
+  {
+    "id": "gee_crlb_gaussian_mean_std",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "Square root of the variance bound 4/25 is 2/5.",
+    "expr": "sqrt(4/25)",
+    "exact": "2/5"
+  },
+  {
+    "id": "gee_crlb_bernoulli_fisher",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "Bernoulli p=1/4, n=48: I=n/(p(1-p))=48/(3/16)=256.",
+    "expr": "48/((1/4)*(3/4))",
+    "exact": "256"
+  },
+  {
+    "id": "gee_crlb_bernoulli_variance",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "Reciprocal of Fisher information 256 is 1/256.",
+    "expr": "1/256",
+    "exact": "1/256"
+  },
+  {
+    "id": "gee_crlb_poisson_fisher",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "Poisson rate 9, n=16: I=n/lambda=16/9.",
+    "expr": "16/9",
+    "exact": "16/9"
+  },
+  {
+    "id": "gee_crlb_poisson_variance",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "CRLB lambda/n=9/16.",
+    "expr": "9/16",
+    "exact": "9/16"
+  },
+  {
+    "id": "gee_crlb_exponential_rate_fisher",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "Exponential rate 2, n=20: I=n/lambda^2=20/4=5.",
+    "expr": "20/2^2",
+    "exact": "5"
+  },
+  {
+    "id": "gee_crlb_exponential_rate_variance",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "Reciprocal of I=5 is 1/5.",
+    "expr": "1/5",
+    "exact": "1/5"
+  },
+  {
+    "id": "gee_crlb_exponential_mean_fisher",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "Exponential mean theta=3, n=12: I=n/theta^2=12/9=4/3.",
+    "expr": "12/3^2",
+    "exact": "4/3"
+  },
+  {
+    "id": "gee_crlb_exponential_mean_variance",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "CRLB theta^2/n=9/12=3/4.",
+    "expr": "3^2/12",
+    "exact": "3/4"
+  },
+  {
+    "id": "gee_crlb_gaussian_variance_fisher",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "Variance parameter v=6, n=18: I=n/(2v^2)=18/72=1/4.",
+    "expr": "18/(2*6^2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gee_crlb_gaussian_variance_bound",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "Reciprocal of I=1/4 is 4.",
+    "expr": "1/(1/4)",
+    "exact": "4"
+  },
+  {
+    "id": "gee_crlb_linear_model_fisher",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "y=theta*h+w, h=(1,2,2), sigma^2=3: I=||h||^2/sigma^2=9/3=3.",
+    "expr": "(1^2+2^2+2^2)/3",
+    "exact": "3"
+  },
+  {
+    "id": "gee_crlb_linear_model_variance",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "Reciprocal of I=3 is 1/3.",
+    "expr": "1/3",
+    "exact": "1/3"
+  },
+  {
+    "id": "gee_crlb_sinusoid_frequency",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "Frequency CRLB 12 sigma^2/(A^2 N(N^2-1)) with sigma^2=10,A=2,N=5 gives 120/480=1/4.",
+    "expr": "12*10/(2^2*5*(5^2-1))",
+    "exact": "1/4"
+  },
+  {
+    "id": "gee_crlb_transformed_parameter",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "For g=theta^2 at theta=3 with I=9, bound is (g')^2/I=36/9=4.",
+    "expr": "(2*3)^2/9",
+    "exact": "4"
+  },
+  {
+    "id": "gee_crlb_efficiency_ratio",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "Efficiency is CRLB divided by estimator variance: (1/25)/(1/20)=4/5.",
+    "expr": "(1/25)/(1/20)",
+    "exact": "4/5"
+  },
+  {
+    "id": "gee_crlb_fisher_matrix_trace",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "Inverse of diag(4,9) has trace 1/4+1/9=13/36.",
+    "expr": "1/4+1/9",
+    "exact": "13/36"
+  },
+  {
+    "id": "gee_crlb_biased_estimator",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/resources/lecture_20/",
+    "reference": "MIT 2.160 Lecture 20, Cramer-Rao lower bound (graduate)",
+    "reason": "Biased bound (1+b')^2/I with b'=1/5 and I=9 is (36/25)/9=4/25.",
+    "expr": "(1+1/5)^2/9",
+    "exact": "4/25"
+  },
+  {
+    "id": "gee_det_uniform_false_alarm",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/1fa5d68047e9e5503c638ab141eb89ae_rec4.pdf",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests and ROC (graduate)",
+    "reason": "H0 uniform[-1,1], decide H1 above 0: Pf=1/2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gee_det_uniform_detection",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/1fa5d68047e9e5503c638ab141eb89ae_rec4.pdf",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests and ROC (graduate)",
+    "reason": "H1 uniform[0,2], decide H1 above 0: Pd=1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gee_det_uniform_threshold_one_pf",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/1fa5d68047e9e5503c638ab141eb89ae_rec4.pdf",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests and ROC (graduate)",
+    "reason": "Threshold 1 under H0 uniform[-1,1] gives Pf=0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gee_det_uniform_threshold_one_pd",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/1fa5d68047e9e5503c638ab141eb89ae_rec4.pdf",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests and ROC (graduate)",
+    "reason": "Threshold 1 under H1 uniform[0,2] gives Pd=(2-1)/2=1/2.",
+    "expr": "(2-1)/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gee_det_uniform_randomized_pf",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/1fa5d68047e9e5503c638ab141eb89ae_rec4.pdf",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests and ROC (graduate)",
+    "reason": "Randomizing equally between thresholds 0 and 1 averages Pf: (1/2+0)/2=1/4.",
+    "expr": "(1/2+0)/2",
+    "exact": "1/4"
+  },
+  {
+    "id": "gee_det_uniform_randomized_pd",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/1fa5d68047e9e5503c638ab141eb89ae_rec4.pdf",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests and ROC (graduate)",
+    "reason": "Randomizing equally between thresholds 0 and 1 averages Pd: (1+1/2)/2=3/4.",
+    "expr": "(1+1/2)/2",
+    "exact": "3/4"
+  },
+  {
+    "id": "gee_det_uniform_auc",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/1fa5d68047e9e5503c638ab141eb89ae_rec4.pdf",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests and ROC (graduate)",
+    "reason": "AUC=P(Y1>Y0) for U[0,2] vs U[-1,1] is 1-1/8=7/8.",
+    "expr": "1-1/8",
+    "exact": "7/8"
+  },
+  {
+    "id": "gee_det_deflection_coefficient",
+    "source": "https://ocw.mit.edu/courses/6-450-principles-of-digital-communications-i-fall-2006/f6c75b427b022503f5c605db7de4d46f_book_8.pdf",
+    "reference": "MIT 6.450 Ch. 8, detection, eqs. 8.30-8.32 (graduate)",
+    "reason": "Deflection (mu1-mu0)^2/sigma^2 with separation 3 and variance 9/4 is 9/(9/4)=4.",
+    "expr": "3^2/(9/4)",
+    "exact": "4"
+  },
+  {
+    "id": "gee_det_gaussian_false_alarm_q2",
+    "source": "https://ocw.mit.edu/courses/6-450-principles-of-digital-communications-i-fall-2006/f6c75b427b022503f5c605db7de4d46f_book_8.pdf",
+    "reference": "MIT 6.450 Ch. 8, detection, eqs. 8.30-8.32 (graduate)",
+    "reason": "Standardized threshold 2 gives Pf=Q(2), evaluated as a Gaussian tail integral.",
+    "setup": "symbol t: Real",
+    "expr": "numeric(1/2-integrate(exp(-t^2/2), t, 0, 2)/sqrt(2*pi), digits: 16)",
+    "approx": 0.022750131948179,
+    "atol": 1e-06
+  },
+  {
+    "id": "gee_det_gaussian_detection_shift",
+    "source": "https://ocw.mit.edu/courses/6-450-principles-of-digital-communications-i-fall-2006/f6c75b427b022503f5c605db7de4d46f_book_8.pdf",
+    "reference": "MIT 6.450 Ch. 8, detection, eqs. 8.30-8.32 (graduate)",
+    "reason": "Separation d'=2 and standardized threshold 1 give Pd=Q(1-2)=Q(-1)=Phi(1).",
+    "setup": "symbol t: Real",
+    "expr": "numeric(1/2+integrate(exp(-t^2/2), t, 0, 1)/sqrt(2*pi), digits: 16)",
+    "approx": 0.841344746068543,
+    "atol": 1e-06
+  },
+  {
+    "id": "gee_det_gaussian_auc",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/1fa5d68047e9e5503c638ab141eb89ae_rec4.pdf",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests and ROC (graduate)",
+    "reason": "AUC for d'=2 is Phi(d'/sqrt(2))=Phi(sqrt(2)).",
+    "setup": "symbol t: Real",
+    "expr": "numeric(1/2+integrate(exp(-t^2/2), t, 0, sqrt(2))/sqrt(2*pi), digits: 16)",
+    "approx": 0.921350396474858,
+    "atol": 1e-06
+  },
+  {
+    "id": "gee_det_likelihood_ratio_gaussian",
+    "source": "https://ocw.mit.edu/courses/6-450-principles-of-digital-communications-i-fall-2006/f6c75b427b022503f5c605db7de4d46f_book_8.pdf",
+    "reference": "MIT 6.450 Ch. 8, detection, eqs. 8.30-8.32 (graduate)",
+    "reason": "Means 0 vs 2, unit variance, y=3/2: log LR=2y-2=1, so LR=e.",
+    "expr": "numeric(exp(2*(3/2)-2), digits: 16)",
+    "approx": 2.718281828459045,
+    "atol": 1e-14
+  },
+  {
+    "id": "gee_det_map_threshold_priors",
+    "source": "https://ocw.mit.edu/courses/6-450-principles-of-digital-communications-i-fall-2006/f6c75b427b022503f5c605db7de4d46f_book_8.pdf",
+    "reference": "MIT 6.450 Ch. 8, detection, eqs. 8.30-8.32 (graduate)",
+    "reason": "MAP threshold A/2+(sigma^2/A)ln(p0/p1) with A=2,sigma^2=1,p0/p1=3 is 1+ln(3)/2.",
+    "expr": "numeric(1+log(3)/2, digits: 16)",
+    "approx": 1.549306144334055,
+    "atol": 1e-14
+  },
+  {
+    "id": "gee_det_bayes_risk",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/1fa5d68047e9e5503c638ab141eb89ae_rec4.pdf",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests and ROC (graduate)",
+    "reason": "Risk p0*Cfa*Pf+p1*Cmiss*Pmiss with p0=3/4,p1=1/4,Cfa=2,Cmiss=8,Pf=1/10,Pmiss=1/5 equals 3/20+2/5=11/20.",
+    "expr": "(3/4)*2*(1/10)+(1/4)*8*(1/5)",
+    "exact": "11/20"
+  },
+  {
+    "id": "gee_det_total_error_probability",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/1fa5d68047e9e5503c638ab141eb89ae_rec4.pdf",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests and ROC (graduate)",
+    "reason": "Pe=p0 Pf+p1(1-Pd) with p0=2/3,p1=1/3,Pf=1/20,Pd=9/10 equals 1/30+1/30=1/15.",
+    "expr": "(2/3)*(1/20)+(1/3)*(1-9/10)",
+    "exact": "1/15"
+  },
+  {
+    "id": "gee_det_bhattacharyya_gaussian",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/1fa5d68047e9e5503c638ab141eb89ae_rec4.pdf",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests and ROC (graduate)",
+    "reason": "Equal-variance Gaussian means separated by 2, unit variance: Bhattacharyya distance d^2/8=1/2, coefficient exp(-1/2).",
+    "expr": "numeric(exp(-2^2/8), digits: 16)",
+    "approx": 0.606530659712633,
+    "atol": 1e-14
+  },
+  {
+    "id": "gee_det_chernoff_bernoulli",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/1fa5d68047e9e5503c638ab141eb89ae_rec4.pdf",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests and ROC (graduate)",
+    "reason": "Chernoff exponent between Bernoulli(1/2) and Bernoulli(1/4) at s=1/2 is -ln(sqrt(1/8)+sqrt(3/8)).",
+    "expr": "numeric(-log(sqrt(1/8)+sqrt(3/8)), digits: 16)",
+    "approx": 0.034668232097537,
+    "atol": 1e-14
+  },
+  {
+    "id": "gee_det_matched_filter_snr",
+    "source": "https://ocw.mit.edu/courses/6-450-principles-of-digital-communications-i-fall-2006/f6c75b427b022503f5c605db7de4d46f_book_8.pdf",
+    "reference": "MIT 6.450 Ch. 8, detection, eqs. 8.30-8.32 (graduate)",
+    "reason": "Matched-filter output SNR is signal energy over N0/2 convention here: E=6, noise variance 3/2 gives 4.",
+    "expr": "6/(3/2)",
+    "exact": "4"
+  },
+  {
+    "id": "gee_det_energy_detector_mean",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/1fa5d68047e9e5503c638ab141eb89ae_rec4.pdf",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests and ROC (graduate)",
+    "reason": "Energy statistic with 8 complex samples under H0, unit noise power, has mean 8.",
+    "expr": "8*1",
+    "exact": "8"
+  },
+  {
+    "id": "gee_det_energy_detector_variance",
+    "source": "https://ocw.mit.edu/courses/6-432-stochastic-processes-detection-and-estimation-spring-2004/1fa5d68047e9e5503c638ab141eb89ae_rec4.pdf",
+    "reference": "MIT 6.432 Recitation 4, binary hypothesis tests and ROC (graduate)",
+    "reason": "Sum of 8 independent unit-mean exponential energies has variance 8.",
+    "expr": "8*1^2",
+    "exact": "8"
+  },
+  {
+    "id": "gee_kalman_gain_equal_variances",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "K=P/(P+R)=5/(5+5)=1/2.",
+    "expr": "5/(5+5)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gee_kalman_gain_prior_dominant",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "K=9/(9+3)=3/4.",
+    "expr": "9/(9+3)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gee_kalman_posterior_covariance",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "Posterior (1-K)P with K=3/4,P=9 is 9/4.",
+    "expr": "(1-3/4)*9",
+    "exact": "9/4"
+  },
+  {
+    "id": "gee_kalman_prediction_covariance",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "Prediction A^2 P+Q with A=2,P=3/4,Q=1 is 4.",
+    "expr": "2^2*(3/4)+1",
+    "exact": "4"
+  },
+  {
+    "id": "gee_kalman_prediction_estimate",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "Prediction A*x with A=3/2,x=4 is 6.",
+    "expr": "(3/2)*4",
+    "exact": "6"
+  },
+  {
+    "id": "gee_kalman_update_estimate",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "Update x+K(y-x)=2+(3/4)(6-2)=5.",
+    "expr": "2+(3/4)*(6-2)",
+    "exact": "5"
+  },
+  {
+    "id": "gee_kalman_innovation_variance",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "Innovation variance H^2 P+R with H=2,P=3,R=4 is 16.",
+    "expr": "2^2*3+4",
+    "exact": "16"
+  },
+  {
+    "id": "gee_kalman_gain_scaled_measurement",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "K=PH/(H^2 P+R)=6/16=3/8 for H=2,P=3,R=4.",
+    "expr": "3*2/(2^2*3+4)",
+    "exact": "3/8"
+  },
+  {
+    "id": "gee_kalman_normalized_innovation",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "Innovation 4 with variance 16 gives normalized squared innovation 16/16=1.",
+    "expr": "4^2/16",
+    "exact": "1"
+  },
+  {
+    "id": "gee_kalman_vector_gain_first",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "P=diag(4,1),H=(1,0),R=4: first gain component 4/(4+4)=1/2.",
+    "expr": "4/(4+4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gee_kalman_vector_gain_second",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "P=diag(4,1),H=(1,0): second gain component is 0.",
+    "expr": "0/(4+4)",
+    "exact": "0"
+  },
+  {
+    "id": "gee_kalman_sum_measurement_gain",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "P=diag(3,1),H=(1,1),R=4: innovation variance 8, first gain 3/8.",
+    "expr": "3/(3+1+4)",
+    "exact": "3/8"
+  },
+  {
+    "id": "gee_kalman_joseph_covariance",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "Joseph form (1-K)^2 P+K^2 R with K=3/4,P=9,R=3 is 9/16+27/16=9/4.",
+    "expr": "(1-3/4)^2*9+(3/4)^2*3",
+    "exact": "9/4"
+  },
+  {
+    "id": "gee_kalman_steady_state_gain",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "Random walk steady prior P=4,R=12 gives K=4/16=1/4.",
+    "expr": "4/(4+12)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gee_kalman_steady_state_posterior",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "Steady posterior (1-1/4)*4=3, and Q=1 restores prior 4.",
+    "expr": "(1-1/4)*4",
+    "exact": "3"
+  },
+  {
+    "id": "gee_kalman_information_update",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "Information Y=1/P=1/4 plus H^2/R=1/12 gives 1/3.",
+    "expr": "1/4+1/12",
+    "exact": "1/3"
+  },
+  {
+    "id": "gee_kalman_continuous_riccati_steady",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/825d8851ab6950cebfab991c3e435f90_lecture_7.pdf",
+    "reference": "MIT 2.160 Lecture 7, Riccati equation eq. (62), algebraic Riccati eq. (67) (graduate)",
+    "reason": "0=2FP-P^2/R+Q with F=-1,R=1,Q=3 is solved by P=1; residual shown.",
+    "expr": "2*(-1)*1-1^2/1+3",
+    "exact": "0"
+  },
+  {
+    "id": "gee_kalman_continuous_gain",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/825d8851ab6950cebfab991c3e435f90_lecture_7.pdf",
+    "reference": "MIT 2.160 Lecture 7, Riccati equation eq. (62), algebraic Riccati eq. (67) (graduate)",
+    "reason": "Continuous gain K=PH/R with P=1,H=1,R=1 is 1.",
+    "expr": "1*1/1",
+    "exact": "1"
+  },
+  {
+    "id": "gee_kalman_continuous_integrator_steady",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/825d8851ab6950cebfab991c3e435f90_lecture_7.pdf",
+    "reference": "MIT 2.160 Lecture 7, Riccati equation eq. (62), algebraic Riccati eq. (67) (graduate)",
+    "reason": "F=0,Q=4,R=1: steady P=sqrt(QR)=2.",
+    "expr": "sqrt(4*1)",
+    "exact": "2"
+  },
+  {
+    "id": "gee_kalman_alpha_beta_velocity_gain",
+    "source": "https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/5374ca7c1c6c42d50e1a59807d00f438_lecture_6.pdf",
+    "reference": "MIT 2.160 Lecture 6, Kalman gain eq. (38), covariance update eq. (41) (graduate)",
+    "reason": "Alpha-beta tracker with alpha=1/2 and dt=2: beta gain alpha^2/(2-alpha)/dt=1/12.",
+    "expr": "((1/2)^2/(2-1/2))/2",
+    "exact": "1/12"
+  },
+  {
+    "id": "gee_mimo_capacity_two_modes",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8e4e5b0e4e03de903e9a6642de80fffe_MIT6_441S10_lec18.pdf",
+    "reference": "MIT 6.441 Lecture 18, parallel Gaussian channels and water-filling (graduate)",
+    "reason": "Mode SNRs 3 and 1: C=log2(4)+log2(2)=3 bits.",
+    "expr": "simplify(log(1+3)/log(2)+log(1+1)/log(2))",
+    "exact": "3"
+  },
+  {
+    "id": "gee_mimo_capacity_four_modes",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8e4e5b0e4e03de903e9a6642de80fffe_MIT6_441S10_lec18.pdf",
+    "reference": "MIT 6.441 Lecture 18, parallel Gaussian channels and water-filling (graduate)",
+    "reason": "Four modes each SNR 3: C=4 log2(4)=8 bits.",
+    "expr": "simplify(4*log(1+3)/log(2))",
+    "exact": "8"
+  },
+  {
+    "id": "gee_mimo_waterfilling_level",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8e4e5b0e4e03de903e9a6642de80fffe_MIT6_441S10_lec18.pdf",
+    "reference": "MIT 6.441 Lecture 18, parallel Gaussian channels and water-filling (graduate)",
+    "reason": "Noise levels 1 and 3, total power 6: water level (6+1+3)/2=5.",
+    "expr": "(6+1+3)/2",
+    "exact": "5"
+  },
+  {
+    "id": "gee_mimo_waterfilling_first_power",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8e4e5b0e4e03de903e9a6642de80fffe_MIT6_441S10_lec18.pdf",
+    "reference": "MIT 6.441 Lecture 18, parallel Gaussian channels and water-filling (graduate)",
+    "reason": "Water level 5 minus noise 1 allocates power 4.",
+    "expr": "5-1",
+    "exact": "4"
+  },
+  {
+    "id": "gee_mimo_waterfilling_second_power",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8e4e5b0e4e03de903e9a6642de80fffe_MIT6_441S10_lec18.pdf",
+    "reference": "MIT 6.441 Lecture 18, parallel Gaussian channels and water-filling (graduate)",
+    "reason": "Water level 5 minus noise 3 allocates power 2.",
+    "expr": "5-3",
+    "exact": "2"
+  },
+  {
+    "id": "gee_mimo_uniform_power_capacity",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8e4e5b0e4e03de903e9a6642de80fffe_MIT6_441S10_lec18.pdf",
+    "reference": "MIT 6.441 Lecture 18, parallel Gaussian channels and water-filling (graduate)",
+    "reason": "No transmit CSI, 2 antennas, total SNR factor 6 split equally over identity channel: 2 log2(1+3)=4.",
+    "expr": "simplify(2*log(1+6/2)/log(2))",
+    "exact": "4"
+  },
+  {
+    "id": "gee_mimo_multiplexing_gain",
+    "source": "https://ocw.mit.edu/courses/18-996-random-matrix-theory-and-its-applications-spring-2004/ee8a6d0c5242a039c2bb9132a37ba716_scag_capacity.pdf",
+    "reference": "MIT 18.996, MIMO fading AWGN channel capacity (graduate)",
+    "reason": "min(Mt,Mr)=min(4,3)=3 spatial streams.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gee_mimo_diversity_order",
+    "source": "https://ocw.mit.edu/courses/18-996-random-matrix-theory-and-its-applications-spring-2004/ee8a6d0c5242a039c2bb9132a37ba716_scag_capacity.pdf",
+    "reference": "MIT 18.996, MIMO fading AWGN channel capacity (graduate)",
+    "reason": "DMT diversity at r=1 for 4x3 is (4-1)(3-1)=6.",
+    "expr": "(4-1)*(3-1)",
+    "exact": "6"
+  },
+  {
+    "id": "gee_mimo_beamforming_gain",
+    "source": "https://ocw.mit.edu/courses/18-996-random-matrix-theory-and-its-applications-spring-2004/ee8a6d0c5242a039c2bb9132a37ba716_scag_capacity.pdf",
+    "reference": "MIT 18.996, MIMO fading AWGN channel capacity (graduate)",
+    "reason": "Coherent beamforming over 4 transmit antennas gives array gain 4.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "gee_mimo_simo_capacity",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8e4e5b0e4e03de903e9a6642de80fffe_MIT6_441S10_lec18.pdf",
+    "reference": "MIT 6.441 Lecture 18, parallel Gaussian channels and water-filling (graduate)",
+    "reason": "SIMO with channel norm squared 7 and unit SNR factor: log2(1+7)=3.",
+    "expr": "simplify(log(1+7)/log(2))",
+    "exact": "3"
+  },
+  {
+    "id": "gee_mimo_condition_number",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8e4e5b0e4e03de903e9a6642de80fffe_MIT6_441S10_lec18.pdf",
+    "reference": "MIT 6.441 Lecture 18, parallel Gaussian channels and water-filling (graduate)",
+    "reason": "Singular values 6 and 2 give condition number 3.",
+    "expr": "6/2",
+    "exact": "3"
+  },
+  {
+    "id": "gee_mimo_frobenius_norm_squared",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8e4e5b0e4e03de903e9a6642de80fffe_MIT6_441S10_lec18.pdf",
+    "reference": "MIT 6.441 Lecture 18, parallel Gaussian channels and water-filling (graduate)",
+    "reason": "H entries 1,2,2,0: squared Frobenius norm 1+4+4=9.",
+    "expr": "1^2+2^2+2^2+0^2",
+    "exact": "9"
+  },
+  {
+    "id": "gee_mimo_gram_determinant",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8e4e5b0e4e03de903e9a6642de80fffe_MIT6_441S10_lec18.pdf",
+    "reference": "MIT 6.441 Lecture 18, parallel Gaussian channels and water-filling (graduate)",
+    "reason": "H=diag(2,3): det(H H^T)=(2*3)^2=36.",
+    "expr": "(2*3)^2",
+    "exact": "36"
+  },
+  {
+    "id": "gee_mimo_outage_rayleigh",
+    "source": "https://ocw.mit.edu/courses/18-996-random-matrix-theory-and-its-applications-spring-2004/ee8a6d0c5242a039c2bb9132a37ba716_scag_capacity.pdf",
+    "reference": "MIT 18.996, MIMO fading AWGN channel capacity (graduate)",
+    "reason": "Exponential SNR mean 4, threshold 2: outage 1-exp(-2/4)=1-exp(-1/2).",
+    "expr": "numeric(1-exp(-2/4), digits: 16)",
+    "approx": 0.393469340287367,
+    "atol": 1e-14
+  },
+  {
+    "id": "gee_mimo_mmse_sinr",
+    "source": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/8e4e5b0e4e03de903e9a6642de80fffe_MIT6_441S10_lec18.pdf",
+    "reference": "MIT 6.441 Lecture 18, parallel Gaussian channels and water-filling (graduate)",
+    "reason": "MMSE SINR with channel gain 3 and interference-plus-noise 2 is 3/2 in linear units; in dB 10 log10(3/2).",
+    "expr": "numeric(10*log(3/2)/log(10), digits: 16)",
+    "approx": 1.760912590556812,
+    "atol": 1e-14
+  }
+]

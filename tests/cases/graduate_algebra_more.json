@@ -1,0 +1,602 @@
+[
+  {
+    "id": "galg24_mod_length_cyclic_sum",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "Length is additive over direct sums and ell(Z/2^a)=a, so the length is 1+2+3.",
+    "expr": "1+2+3",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_mod_length_truncated_poly",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "k[x]/(x^5) has composition factors spanned successively by 1,x,x^2,x^3,x^4, hence length 5.",
+    "expr": "sum(i in 0..4, 1)",
+    "exact": "5"
+  },
+  {
+    "id": "galg24_mod_socle_dim_truncated",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "In k[x]/(x^4) the socle is the annihilator of x, spanned by x^3 alone, so its dimension is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_mod_top_dim_truncated",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "For M=k[x]/(x^4), M/rad(M) is the one-dimensional residue field k.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_mod_length_matrix_algebra",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "The regular module over M_2(k) is two copies of the simple column module k^2, so its length is 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "galg24_mod_end_simple_schur_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "By Schur's lemma over an algebraically closed field, End of the simple M_2(k)-module k^2 is k, of dimension 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_mod_end_cyclic_cardinality",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "End_Z(Z/12) is Z/12 acting by multiplication, so it has 12 elements.",
+    "expr": "12",
+    "exact": "12"
+  },
+  {
+    "id": "galg24_mod_hom_cyclic_12_18",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "A map Z/12 to Z/18 is determined by an element y of Z/18 with 12y=0; there are gcd(12,18)=6 such elements.",
+    "expr": "sum(i in 0..17, if 12*i-18*floor(12*i/18)=0 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_mod_hom_direct_sum_cardinality",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "Hom out of a direct sum is the product: |Hom(Z/8,Z/6)|*|Hom(Z/12,Z/6)| = 2*6.",
+    "expr": "2*6",
+    "exact": "12"
+  },
+  {
+    "id": "galg24_mod_annihilator_submodule_size",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "Elements of Z/36 annihilated by 6 are the multiples of 6, six in number.",
+    "expr": "sum(i in 0..35, if 6*i-36*floor(6*i/36)=0 then 1 else 0)",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_mod_elements_order_dividing_four",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "Solutions of 4x=0 number 4 in Z/8 and gcd(4,6)=2 in Z/6, hence 4*2 in the direct sum.",
+    "expr": "4*2",
+    "exact": "8"
+  },
+  {
+    "id": "galg24_mod_rank_mixed",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "Rank counts only the free part: Z^3 plus torsion has rank 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "galg24_mod_torsion_cardinality_mixed",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "The torsion subgroup of Z^2 + Z/6 + Z/10 is Z/6 + Z/10, of order 6*10.",
+    "expr": "6*10",
+    "exact": "60"
+  },
+  {
+    "id": "galg24_mod_min_generators_invariant",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "For Z/6+Z/10+Z/15 each prime 2,3,5 occurs in exactly two summands, so dim M/pM is at most 2 and the minimum number of generators is 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "galg24_mod_presentation_cokernel_order",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "The cokernel of the presentation matrix [[2,1],[0,3]] over Z has order |det| = 6.",
+    "expr": "2*3-1*0",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_mod_smith_largest_invariant",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "For [[2,4],[6,8]] the gcd of entries is 2 and |det|=8, so the invariant factors are 2 and 4; the largest is 4.",
+    "expr": "8/2",
+    "exact": "4"
+  },
+  {
+    "id": "galg24_mod_projective_cover_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "Over the local algebra k[x]/(x^3) the projective cover of the simple module is the algebra itself, of dimension 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "galg24_mod_injective_envelope_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "k[x]/(x^3) is self-injective (Frobenius), so the injective envelope of its simple module is the algebra, of dimension 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "galg24_mod_radical_dim_triangular2",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "The Jacobson radical of upper triangular 2x2 matrices is the strictly upper triangular part, spanned by E_12, of dimension 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_mod_semisimple_quotient_dim_triangular3",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "Modulo its radical, upper triangular 3x3 matrices become the diagonal algebra k^3, of dimension 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "galg24_mod_number_of_simples_blocks",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec03.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 3, composition series and Jacobson radical",
+    "reason": "k, M_2(k), and k[x]/(x^2) are three blocks, each contributing one simple module.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "galg24_mod_cartan_det_truncated3",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "The Cartan matrix of k[x]/(x^3) is the 1x1 matrix [3], since the projective cover has three copies of the simple; its determinant is 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "galg24_mod_cartan_det_a2_quiver",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "The Cartan matrix of the A_2 path algebra is triangular with ones on the diagonal, so its determinant is 1.",
+    "expr": "1*1-0*1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_mod_path_algebra_a3_dim",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "Paths in 1->2->3: three vertices, two arrows, one path of length two, giving dimension 3+2+1.",
+    "expr": "3+2+1",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_mod_path_algebra_kronecker_dim",
+    "source": "https://live.ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_notes_by_pavel_etingof.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Etingof notes, Rings, Ideals, and Modules",
+    "reason": "The Kronecker quiver has two vertices and two arrows and no longer paths, so its path algebra has dimension 2+2.",
+    "expr": "2+2",
+    "exact": "4"
+  },
+  {
+    "id": "galg24_hom_ext1_z4_z6_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Ext^1(Z/4,Z/6) is Z/6 modulo 4*(Z/6); 4*(Z/6) has 3 elements, so the quotient has 6/3 elements.",
+    "expr": "6/3",
+    "exact": "2"
+  },
+  {
+    "id": "galg24_hom_ext1_z6_z_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "From 0->Z--6->Z->Z/6->0, Ext^1(Z/6,Z) is Z/6, with 6 elements.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_hom_ext1_into_injective_size",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Q/Z is injective as a Z-module, so Ext^1(Z/6,Q/Z)=0, a group with 1 element.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_hom_tor1_8_12_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Tor_1(Z/8,Z/12) is Z/gcd(8,12)=Z/4, with 4 elements.",
+    "expr": "sum(i in 0..11, if 8*i-12*floor(8*i/12)=0 then 1 else 0)",
+    "exact": "4"
+  },
+  {
+    "id": "galg24_hom_tor1_9_15_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Tor_1(Z/9,Z/15) is Z/gcd(9,15)=Z/3, with 3 elements.",
+    "expr": "sum(i in 0..14, if 9*i-15*floor(9*i/15)=0 then 1 else 0)",
+    "exact": "3"
+  },
+  {
+    "id": "galg24_hom_tensor_8_12_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Z/8 tensor Z/12 is Z/gcd(8,12)=Z/4, with 4 elements.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "galg24_hom_ext2_over_z_vanishes",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Z has global dimension 1, so Ext^2(Z/5,Z)=0, a group with 1 element.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_hom_projective_dim_z6_over_z",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Z/6 has the length-one free resolution 0->Z--6->Z->Z/6->0 and is not projective, so its projective dimension is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_hom_injective_dim_q_over_z",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Q is divisible, hence injective over Z, so its injective dimension is 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "galg24_hom_global_dim_z",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Subgroups of free abelian groups are free, giving global dimension 1 for Z, attained by Z/6.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_hom_global_dim_field",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Every module over a field is free, so the global dimension is 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "galg24_hom_global_dim_poly2",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "By the Hilbert syzygy theorem, k[x,y] has global dimension 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "galg24_hom_projective_dim_residue_poly2",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "The Koszul resolution of k over k[x,y] has length 2 and Ext^2(k,k) is nonzero, so the projective dimension is 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "galg24_hom_koszul_betti2_poly3",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "In the Koszul resolution over k[x,y,z], the second term has rank equal to the number of pairs of variables, 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "galg24_hom_koszul_euler_poly3",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "The alternating sum of Koszul ranks over three variables is 1-3+3-1.",
+    "expr": "1-3+3-1",
+    "exact": "0"
+  },
+  {
+    "id": "galg24_hom_ext3_residue_poly3_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Ext^3(k,k) over k[x,y,z] is one-dimensional, dual to the top Koszul term.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_hom_ext1_truncated2_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "The periodic resolution of k over k[x]/(x^2) gives Ext^1(k,k) of dimension 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_hom_ext2_truncated2_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Periodicity of the resolution over k[x]/(x^2) gives Ext^2(k,k) of dimension 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_hom_tor2_truncated2_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Tensoring the periodic resolution with k gives Tor_2(k,k) of dimension 1 over k[x]/(x^2).",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_hom_group_cohomology_h2_c6",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/pages/syllabus/",
+    "reference": "MIT 18.706 Noncommutative Algebra, syllabus, homological algebra and group (co)homology",
+    "reason": "H^2(C_6,Z) is Z/6 for a cyclic group, so it has 6 elements.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_hom_group_cohomology_h1_c6_size",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/pages/syllabus/",
+    "reference": "MIT 18.706 Noncommutative Algebra, syllabus, homological algebra and group (co)homology",
+    "reason": "H^1(C_6,Z)=Hom(C_6,Z)=0, a group with 1 element.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_hom_tate_h0_c6_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/pages/syllabus/",
+    "reference": "MIT 18.706 Noncommutative Algebra, syllabus, homological algebra and group (co)homology",
+    "reason": "Tate cohomology H^0(C_6,Z) is Z/6Z, with 6 elements.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_hom_group_homology_h1_c6",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/pages/syllabus/",
+    "reference": "MIT 18.706 Noncommutative Algebra, syllabus, homological algebra and group (co)homology",
+    "reason": "H_1(C_6,Z) is the abelianization C_6, with 6 elements.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_hom_chain_euler_characteristic",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "A complex with term dimensions 2,5,3 in degrees 0,1,2 has Euler characteristic 2-5+3.",
+    "expr": "2-5+3",
+    "exact": "0"
+  },
+  {
+    "id": "galg24_hom_homology_dim_rank_count",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "For C_1=k^4 with incoming rank 1 and outgoing rank 1, dim H_1 = 4-1-1.",
+    "expr": "4-1-1",
+    "exact": "2"
+  },
+  {
+    "id": "galg24_cat_hom_finset_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec07.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 7, Categories and Morita Equivalence",
+    "reason": "Maps from a 3-element set to a 4-element set number 4^3.",
+    "expr": "4^3",
+    "exact": "64"
+  },
+  {
+    "id": "galg24_cat_hom_opposite_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec07.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 7, Categories and Morita Equivalence",
+    "reason": "Hom in the opposite category from a 3-set to a 4-set is Hom(4-set,3-set), with 3^4 elements.",
+    "expr": "3^4",
+    "exact": "81"
+  },
+  {
+    "id": "galg24_cat_yoneda_natural_transformations",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec07.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 7, Categories and Morita Equivalence",
+    "reason": "By Yoneda, natural transformations from Hom(-,X) to F correspond to elements of F(X); if F(X) has 7 elements there are 7.",
+    "expr": "7",
+    "exact": "7"
+  },
+  {
+    "id": "galg24_cat_automorphisms_cyclic_module",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec07.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 7, Categories and Morita Equivalence",
+    "reason": "Automorphisms of Z/6 as a module are units modulo 6, namely 1 and 5: two in number.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "galg24_cat_product_finset_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "The product of a 3-element and a 5-element set has 3*5 elements.",
+    "expr": "3*5",
+    "exact": "15"
+  },
+  {
+    "id": "galg24_cat_coproduct_finset_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "The coproduct (disjoint union) of a 3-set and a 5-set has 3+5 elements.",
+    "expr": "3+5",
+    "exact": "8"
+  },
+  {
+    "id": "galg24_cat_exponential_finset_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "The exponential object 2^5 in FinSet, functions from a 5-set to a 2-set, has 2^5 elements.",
+    "expr": "2^5",
+    "exact": "32"
+  },
+  {
+    "id": "galg24_cat_pullback_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "With fibers of sizes 2,1 over the two points and 2,2 on the other side, the pullback has 2*2+1*2 elements.",
+    "expr": "2*2+1*2",
+    "exact": "6"
+  },
+  {
+    "id": "galg24_cat_pushout_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "Gluing a 3-set and a 4-set along a common 2-set gives 3+4-2 elements.",
+    "expr": "3+4-2",
+    "exact": "5"
+  },
+  {
+    "id": "galg24_cat_equalizer_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "The equalizer of two maps on a 5-element set agreeing at exactly 2 points has 2 elements.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "galg24_cat_coequalizer_cardinality",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "Identifying two disjoint pairs among 6 elements leaves 6-2 equivalence classes.",
+    "expr": "6-2",
+    "exact": "4"
+  },
+  {
+    "id": "galg24_cat_terminal_hom_count",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "There is exactly one morphism from any object to a terminal object.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_cat_initial_hom_count",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "There is exactly one morphism from an initial object to any object.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_cat_morita_end_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec07.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 7, Categories and Morita Equivalence",
+    "reason": "M_3(k)=End_k(k^3) is Morita equivalent to k and has dimension 3^2.",
+    "expr": "3^2",
+    "exact": "9"
+  },
+  {
+    "id": "galg24_cat_morita_simples_invariant",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec07.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 7, Categories and Morita Equivalence",
+    "reason": "Morita equivalence preserves the number of simples; M_2(k) x k has two blocks, hence 2 simples.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "galg24_cat_center_matrix_algebra_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec07.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 7, Categories and Morita Equivalence",
+    "reason": "The center of M_4(k) is the scalar matrices, of dimension 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_cat_center_triangular_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec07.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 7, Categories and Morita Equivalence",
+    "reason": "A matrix commuting with all upper triangular 2x2 matrices is scalar, so the center has dimension 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_cat_tensor_hom_adjunction_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "Hom(V tensor W,U) with dimensions 2,3,4 has dimension 2*3*4, matching Hom(V,Hom(W,U)) by tensor-hom adjunction.",
+    "expr": "2*3*4",
+    "exact": "24"
+  },
+  {
+    "id": "galg24_cat_free_forgetful_adjunction_count",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "Homomorphisms from the free group on 2 generators to a group of order 6 number 6^2, by the free-forgetful adjunction.",
+    "expr": "6^2",
+    "exact": "36"
+  },
+  {
+    "id": "galg24_cat_product_adjunction_count",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "Maps from a 2-set into a product of a 3-set and a 5-set number (3*5)^2 by the diagonal-product adjunction.",
+    "expr": "(3*5)^2",
+    "exact": "225"
+  },
+  {
+    "id": "galg24_cat_yoneda_representable_nat_count",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec07.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 7, Categories and Morita Equivalence",
+    "reason": "Yoneda gives Nat(Hom(-,A),Hom(-,B)) = Hom(A,B); for |A|=3, |B|=4 this has 4^3 elements.",
+    "expr": "4^3",
+    "exact": "64"
+  },
+  {
+    "id": "galg24_cat_kernel_dim_abelian",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "In an abelian category, a map k^5 to k^3 of rank 2 has kernel of dimension 5-2.",
+    "expr": "5-2",
+    "exact": "3"
+  },
+  {
+    "id": "galg24_cat_cokernel_dim_abelian",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "A map into k^3 of rank 2 has cokernel of dimension 3-2.",
+    "expr": "3-2",
+    "exact": "1"
+  },
+  {
+    "id": "galg24_cat_biproduct_end_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec09.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 9, adjoint functors and abelian categories",
+    "reason": "End of a biproduct k^2 + k^3 is End(k^5), of dimension 5^2.",
+    "expr": "5^2",
+    "exact": "25"
+  },
+  {
+    "id": "galg24_cat_derived_hom_shift_ext2_dim",
+    "source": "https://ocw.mit.edu/courses/18-706-noncommutative-algebra-spring-2023/mit18_706_s23_lec10.pdf",
+    "reference": "MIT 18.706 Noncommutative Algebra, Lecture 10, Exts and Tors, Resolutions",
+    "reason": "Hom in the derived category from k to k[2] over k[x,y,z] is Ext^2(k,k), of dimension equal to the number of variable pairs, 3.",
+    "expr": "3",
+    "exact": "3"
+  }
+]

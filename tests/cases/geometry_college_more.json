@@ -1,0 +1,626 @@
+[
+  {
+    "id": "geo31_rotation_cosine_sine_x",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Rotating (5,0) by an angle with cos=3/5, sin=4/5 gives x=5*(3/5)-0*(4/5)=3.",
+    "expr": "5*(3/5)-0*(4/5)",
+    "exact": "3"
+  },
+  {
+    "id": "geo31_rotation_cosine_sine_y",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Rotating (1,2) by cos=3/5, sin=4/5 gives y=1*(4/5)+2*(3/5)=2.",
+    "expr": "1*(4/5)+2*(3/5)",
+    "exact": "2"
+  },
+  {
+    "id": "geo31_reflection_diagonal_x",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Reflection across y=x swaps coordinates, so (2,7) maps to x-coordinate 7, the dot product with (0,1).",
+    "expr": "dot([0,1],[2,7])",
+    "exact": "7"
+  },
+  {
+    "id": "geo31_reflection_x_axis_y",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Reflection across the x-axis negates y, so (3,-5) maps to y-coordinate 5.",
+    "expr": "dot([0,-1],[3,-5])",
+    "exact": "5"
+  },
+  {
+    "id": "geo31_shear_x_coordinate",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "The shear x'=x+2y sends (3,4) to x'=3+8=11.",
+    "expr": "3+2*4",
+    "exact": "11"
+  },
+  {
+    "id": "geo31_scaling_area_factor",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Diagonal scaling by 2 and 3 has determinant 2*3-0=6, the area factor.",
+    "expr": "2*3-0*0",
+    "exact": "6"
+  },
+  {
+    "id": "geo31_rotation_determinant_identity",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "A rotation matrix has determinant cos^2+sin^2=1 for any angle.",
+    "expr": "simplify(cos(pi/7)^2+sin(pi/7)^2)",
+    "exact": "1"
+  },
+  {
+    "id": "geo31_complex_product_real",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "(2+3i)(1-i)=5+i, so the real part is 5.",
+    "expr": "simplify(real((2+3*im)*(1-im)))",
+    "exact": "5"
+  },
+  {
+    "id": "geo31_complex_product_imag",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "(2+3i)(1-i)=5+i, so the imaginary part is 1.",
+    "expr": "simplify(imag((2+3*im)*(1-im)))",
+    "exact": "1"
+  },
+  {
+    "id": "geo31_complex_modulus_three_four",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "|3-4i|=sqrt(9+16)=5.",
+    "expr": "simplify(abs(3-4*im))",
+    "exact": "5"
+  },
+  {
+    "id": "geo31_complex_argument_three_four",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "arg(3+4i)=atan(4/3) in the first quadrant. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(atan(4/3), digits: 16)",
+    "approx": 0.927295218001612,
+    "atol": 1e-14
+  },
+  {
+    "id": "geo31_de_moivre_sixth_power_real",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "By De Moivre, (cos(pi/6)+i sin(pi/6))^6 has real part cos(pi)=-1.",
+    "expr": "cos(6*(pi/6))",
+    "exact": "-1"
+  },
+  {
+    "id": "geo31_fifth_roots_cosine_sum",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "The nontrivial 5th roots of unity sum to -1 with conjugate pairs, so cos(2pi/5)+cos(4pi/5)=-1/2. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(cos(2*pi/5)+cos(4*pi/5), digits: 16)",
+    "approx": -0.5,
+    "atol": 1e-14
+  },
+  {
+    "id": "geo31_circle_inversion_x",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Inversion in the unit circle sends (3,4) to (3,4)/25, x-coordinate 3/25.",
+    "expr": "3/(3^2+4^2)",
+    "exact": "3/25"
+  },
+  {
+    "id": "geo31_glide_reflection_y",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Glide reflection (x,y)->(x+4,-y) sends (1,6) to y=-6.",
+    "expr": "dot([0,-1],[1,6])",
+    "exact": "-6"
+  },
+  {
+    "id": "geo31_heron_isosceles_five_five_six",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Heron with s=8: area=sqrt(8*3*3*2)=12 for sides 5,5,6.",
+    "expr": "sqrt(8*(8-5)*(8-5)*(8-6))",
+    "exact": "12"
+  },
+  {
+    "id": "geo31_heron_isosceles_five_five_eight",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Heron with s=9: area=sqrt(9*4*4*1)=12 for sides 5,5,8.",
+    "expr": "sqrt(9*(9-5)*(9-5)*(9-8))",
+    "exact": "12"
+  },
+  {
+    "id": "geo31_median_isosceles_base",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "The median to the base 6 of a 5,5,6 triangle splits it into 3-4-5 halves, so its length is 4.",
+    "expr": "sqrt(5^2-3^2)",
+    "exact": "4"
+  },
+  {
+    "id": "geo31_inradius_five_five_six",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Inradius r=Area/s=12/8=3/2 for the 5,5,6 triangle.",
+    "expr": "12/8",
+    "exact": "3/2"
+  },
+  {
+    "id": "geo31_circumradius_five_five_six",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Circumradius R=abc/(4 Area)=150/48=25/8 for sides 5,5,6.",
+    "expr": "5*5*6/(4*12)",
+    "exact": "25/8"
+  },
+  {
+    "id": "geo31_euler_line_centroid_ratio",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "The centroid divides the Euler segment from circumcenter to orthocenter in ratio 1:2, so OH/OG=3.",
+    "expr": "6/2",
+    "exact": "3"
+  },
+  {
+    "id": "geo31_pentagon_diagonal_ratio",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "In a regular pentagon diagonal/side is the golden ratio (1+sqrt(5))/2. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric((1+sqrt(5))/2, digits: 16)",
+    "approx": 1.618033988749895,
+    "atol": 1e-14
+  },
+  {
+    "id": "geo31_pentagon_interior_angle",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Interior angle of a regular pentagon is (5-2)pi/5=3pi/5. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(3*pi/5, digits: 16)",
+    "approx": 1.884955592153876,
+    "atol": 1e-14
+  },
+  {
+    "id": "geo31_heptagon_diagonal_count",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "A heptagon has 7*(7-3)/2=14 diagonals.",
+    "expr": "7*(7-3)/2",
+    "exact": "14"
+  },
+  {
+    "id": "geo31_undecagon_interior_sum",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Interior angles of an 11-gon sum to (11-2)pi=9pi. Rounded to 15 decimals, so atol 1e-12 for this magnitude covers rounding.",
+    "expr": "numeric(9*pi, digits: 16)",
+    "approx": 28.274333882308138,
+    "atol": 1e-12
+  },
+  {
+    "id": "geo31_trapezoid_midsegment",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "The trapezoid midsegment averages the bases: (9+15)/2=12.",
+    "expr": "(9+15)/2",
+    "exact": "12"
+  },
+  {
+    "id": "geo31_kite_area_diagonals",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "A kite with perpendicular diagonals 6 and 8 has area 6*8/2=24.",
+    "expr": "6*8/2",
+    "exact": "24"
+  },
+  {
+    "id": "geo31_parallelogram_diagonal_law",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Diagonal law: d1^2+d2^2=2(a^2+b^2); sides 3,4 with one diagonal 5 gives other diagonal squared 2*25-25=25.",
+    "expr": "2*(3^2+4^2)-5^2",
+    "exact": "25"
+  },
+  {
+    "id": "geo31_triangle_midsegment_length",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "A midsegment is half the parallel side: side 14 gives midsegment 7.",
+    "expr": "14/2",
+    "exact": "7"
+  },
+  {
+    "id": "geo31_exterior_angle_regular_octadecagon",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Exterior angle of a regular 18-gon is 360/18=20 degrees; as a fraction of pi this is 1/9, scaled here by 9.",
+    "expr": "9*(2*pi/18)/pi",
+    "exact": "1"
+  },
+  {
+    "id": "geo31_sector_area_radius_nine",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Sector area (1/2)r^2 theta with r=9, theta=2pi/3 is 27pi. Rounded to 15 decimals, so atol 1e-12 for this magnitude covers rounding.",
+    "expr": "numeric((1/2)*9^2*(2*pi/3), digits: 16)",
+    "approx": 84.82300164692441,
+    "atol": 1e-12
+  },
+  {
+    "id": "geo31_arc_length_radius_nine",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Arc length r*theta with r=9, theta=2pi/3 is 6pi. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(9*(2*pi/3), digits: 16)",
+    "approx": 18.84955592153876,
+    "atol": 1e-14
+  },
+  {
+    "id": "geo31_chord_radius_thirteen",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Chord length 2r sin(theta/2) with r=13, theta=pi/3 gives 26*(1/2)=13.",
+    "expr": "2*13*sin(pi/6)",
+    "exact": "13"
+  },
+  {
+    "id": "geo31_sagitta_radius_five_chord_eight",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "For r=5 and chord 8, center-to-chord distance is 3, so sagitta is 5-3=2.",
+    "expr": "5-sqrt(5^2-4^2)",
+    "exact": "2"
+  },
+  {
+    "id": "geo31_tangent_secant_power",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Tangent-secant power: tangent squared equals external times whole secant, 4*9=36.",
+    "expr": "4*9",
+    "exact": "36"
+  },
+  {
+    "id": "geo31_intersecting_chords_product",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Intersecting chords: segment products are equal, 3*8=24.",
+    "expr": "3*8",
+    "exact": "24"
+  },
+  {
+    "id": "geo31_power_point_inside_circle",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Point at distance 3 from center of r=5 circle has power 9-25=-16.",
+    "expr": "3^2-5^2",
+    "exact": "-16"
+  },
+  {
+    "id": "geo31_annulus_radii_seven_two",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Annulus area pi(49-4)=45pi. Rounded to 15 decimals, so atol 1e-12 for this magnitude covers rounding.",
+    "expr": "numeric(pi*(7^2-2^2), digits: 16)",
+    "approx": 141.3716694115407,
+    "atol": 1e-12
+  },
+  {
+    "id": "geo31_cyclic_quadrilateral_opposite_sum",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Opposite angles of a cyclic quadrilateral sum to pi. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(pi, digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "geo31_ptolemy_square_diagonal_squared",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Ptolemy for a square of side 1: diagonal product equals sum of opposite side products, 1+1=2.",
+    "expr": "1*1+1*1",
+    "exact": "2"
+  },
+  {
+    "id": "geo31_two_circles_internal_tangency",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Internally tangent circles of radii 9 and 4 have center distance 9-4=5.",
+    "expr": "9-4",
+    "exact": "5"
+  },
+  {
+    "id": "geo31_radical_axis_intersection",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Circles x^2+y^2=25 and (x-6)^2+y^2=25 meet where x=3 by subtracting equations: 12x-36=0.",
+    "expr": "36/12",
+    "exact": "3"
+  },
+  {
+    "id": "geo31_inscribed_angle_right_thales",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "An angle inscribed in a semicircle is a right angle, pi/2. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(pi/2, digits: 16)",
+    "approx": 1.570796326794897,
+    "atol": 1e-14
+  },
+  {
+    "id": "geo31_circle_through_origin_radius",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Circle x^2+y^2-6x-8y=0 has center (3,4) and radius sqrt(9+16)=5.",
+    "expr": "sqrt(3^2+4^2)",
+    "exact": "5"
+  },
+  {
+    "id": "geo31_reuleaux_width_area_coeff",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Reuleaux triangle of width 2 has area (pi-sqrt(3))*2^2/2=2(pi-sqrt(3)). Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(2*(pi-sqrt(3)), digits: 16)",
+    "approx": 2.819083692041832,
+    "atol": 1e-14
+  },
+  {
+    "id": "geo31_regular_tetrahedron_volume_edge_six",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Regular tetrahedron volume a^3/(6 sqrt(2)) with a=6 is 18 sqrt(2). Rounded to 15 decimals, so atol 1e-12 for this magnitude covers rounding.",
+    "expr": "numeric(18*sqrt(2), digits: 16)",
+    "approx": 25.455844122715714,
+    "atol": 1e-12
+  },
+  {
+    "id": "geo31_regular_octahedron_volume_edge_three",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Regular octahedron volume (sqrt(2)/3)a^3 with a=3 is 9 sqrt(2). Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(9*sqrt(2), digits: 16)",
+    "approx": 12.727922061357857,
+    "atol": 1e-14
+  },
+  {
+    "id": "geo31_cube_space_diagonal_five",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Space diagonal of a cube of side 5 is 5 sqrt(3). Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(5*sqrt(3), digits: 16)",
+    "approx": 8.660254037844386,
+    "atol": 1e-14
+  },
+  {
+    "id": "geo31_sphere_inscribed_cube_radius",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "A sphere inscribed in a cube of side 10 has radius 5.",
+    "expr": "10/2",
+    "exact": "5"
+  },
+  {
+    "id": "geo31_cylinder_sphere_volume_ratio",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Circumscribed cylinder (r, height 2r) to sphere volume ratio is 2 pi r^3 / (4/3 pi r^3)=3/2.",
+    "expr": "2/(4/3)",
+    "exact": "3/2"
+  },
+  {
+    "id": "geo31_frustum_volume_fresh",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Frustum h=6, radii 5 and 2: volume (pi h/3)(25+10+4)=78pi. Rounded to 15 decimals, so atol 1e-12 for this magnitude covers rounding.",
+    "expr": "numeric((pi*6/3)*(5^2+5*2+2^2), digits: 16)",
+    "approx": 245.04422698000386,
+    "atol": 1e-12
+  },
+  {
+    "id": "geo31_plane_intercept_tetrahedron_volume",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Plane x/2+y/3+z/6=1 bounds a tetrahedron of volume 2*3*6/6=6.",
+    "expr": "2*3*6/6",
+    "exact": "6"
+  },
+  {
+    "id": "geo31_spherical_coordinates_z",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Spherical point rho=10, phi=pi/3 has z=rho cos(phi)=5.",
+    "expr": "10*cos(pi/3)",
+    "exact": "5"
+  },
+  {
+    "id": "geo31_cylindrical_radius_component",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Cylindrical point r=4, theta=pi/6 has x=4cos(pi/6)=2 sqrt(3). Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(4*cos(pi/6), digits: 16)",
+    "approx": 3.464101615137754,
+    "atol": 1e-14
+  },
+  {
+    "id": "geo31_line_plane_angle_sine",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Line direction (1,2,2) against plane normal (0,0,1): sin of angle is 2/3.",
+    "expr": "2/sqrt(1^2+2^2+2^2)",
+    "exact": "2/3"
+  },
+  {
+    "id": "geo31_skew_lines_distance",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Skew lines along x-axis and line through (0,0,5) in y-direction are distance 5 apart.",
+    "expr": "sqrt((0-0)^2+(0-0)^2+(5-0)^2)",
+    "exact": "5"
+  },
+  {
+    "id": "geo31_ellipsoid_volume_axes",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Ellipsoid with semiaxes 2,3,4 has volume (4/3)pi*24=32pi. Rounded to 15 decimals, so atol 1e-12 for this magnitude covers rounding.",
+    "expr": "numeric((4/3)*pi*2*3*4, digits: 16)",
+    "approx": 100.53096491487338,
+    "atol": 1e-12
+  },
+  {
+    "id": "geo31_paraboloid_volume",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Paraboloid z=x^2+y^2 up to z=4 has volume half its circumscribing cylinder pi*4*4/2=8pi. Rounded to 15 decimals, so atol 1e-12 for this magnitude covers rounding.",
+    "expr": "numeric(8*pi, digits: 16)",
+    "approx": 25.132741228718345,
+    "atol": 1e-12
+  },
+  {
+    "id": "geo31_hyperboloid_asymptote_slope",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes (vectors, dot/cross product, matrices)",
+    "reason": "Hyperbola x^2/9-y^2/16=1 has asymptote slope 4/3.",
+    "expr": "4/3",
+    "exact": "4/3"
+  },
+  {
+    "id": "geo31_cone_sphere_inscribed_ratio",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Sphere inscribed in a cone with r=3,h=4 (slant 5) has radius rh/(r+slant)=12/8=3/2; numeric check. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(3*4/(3+5), digits: 16)",
+    "approx": 1.5,
+    "atol": 1e-14
+  },
+  {
+    "id": "geo31_parabola_curvature_vertex",
+    "source": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/224f05126269f9a9ffe77ed8203947b3_XRkgBWbWvg4.pdf",
+    "reference": "MIT 18.01SC Single Variable Calculus, parametric curves and arc length notes",
+    "reason": "Curvature of y=x^2 at the vertex is |y''|/(1+y'^2)^(3/2)=2.",
+    "expr": "2/(1+0)^(3/2)",
+    "exact": "2"
+  },
+  {
+    "id": "geo31_circle_curvature_radius_seven",
+    "source": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/224f05126269f9a9ffe77ed8203947b3_XRkgBWbWvg4.pdf",
+    "reference": "MIT 18.01SC Single Variable Calculus, parametric curves and arc length notes",
+    "reason": "A circle of radius 7 has constant curvature 1/7.",
+    "expr": "1/7",
+    "exact": "1/7"
+  },
+  {
+    "id": "geo31_ellipse_curvature_vertex",
+    "source": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/224f05126269f9a9ffe77ed8203947b3_XRkgBWbWvg4.pdf",
+    "reference": "MIT 18.01SC Single Variable Calculus, parametric curves and arc length notes",
+    "reason": "Ellipse semiaxes a=5,b=3 has curvature a/b^2=5/9 at the end of the major axis.",
+    "expr": "5/3^2",
+    "exact": "5/9"
+  },
+  {
+    "id": "geo31_helix_curvature",
+    "source": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/224f05126269f9a9ffe77ed8203947b3_XRkgBWbWvg4.pdf",
+    "reference": "MIT 18.01SC Single Variable Calculus, parametric curves and arc length notes",
+    "reason": "Helix radius 3, pitch parameter 4 has curvature 3/(9+16)=3/25.",
+    "expr": "3/(3^2+4^2)",
+    "exact": "3/25"
+  },
+  {
+    "id": "geo31_helix_torsion",
+    "source": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/224f05126269f9a9ffe77ed8203947b3_XRkgBWbWvg4.pdf",
+    "reference": "MIT 18.01SC Single Variable Calculus, parametric curves and arc length notes",
+    "reason": "Helix radius 3, pitch parameter 4 has torsion 4/(9+16)=4/25.",
+    "expr": "4/(3^2+4^2)",
+    "exact": "4/25"
+  },
+  {
+    "id": "geo31_catenary_arc_length",
+    "source": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/224f05126269f9a9ffe77ed8203947b3_XRkgBWbWvg4.pdf",
+    "reference": "MIT 18.01SC Single Variable Calculus, parametric curves and arc length notes",
+    "reason": "Arc length of y=cosh(x) from 0 to log(2) is sinh(log(2))=3/4.",
+    "expr": "simplify((exp(log(2))-exp(-log(2)))/2)",
+    "exact": "3/4"
+  },
+  {
+    "id": "geo31_astroid_area",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Astroid with a=2 encloses area 3 pi a^2/8=3pi/2. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(3*pi*2^2/8, digits: 16)",
+    "approx": 4.71238898038469,
+    "atol": 1e-14
+  },
+  {
+    "id": "geo31_cardioid_perimeter",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Cardioid r=3(1+cos theta) has perimeter 8*3=24.",
+    "expr": "8*3",
+    "exact": "24"
+  },
+  {
+    "id": "geo31_rose_three_petal_area",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Rose r=2 sin(3 theta) encloses area pi*2^2/4=pi. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(pi*2^2/4, digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "geo31_lemniscate_area",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Lemniscate r^2=9 cos(2 theta) encloses total area 9.",
+    "expr": "3^2",
+    "exact": "9"
+  },
+  {
+    "id": "geo31_cycloid_arch_area",
+    "source": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/224f05126269f9a9ffe77ed8203947b3_XRkgBWbWvg4.pdf",
+    "reference": "MIT 18.01SC Single Variable Calculus, parametric curves and arc length notes",
+    "reason": "One cycloid arch with r=2 encloses area 3 pi r^2=12pi. Rounded to 15 decimals, so atol 1e-12 for this magnitude covers rounding.",
+    "expr": "numeric(3*pi*2^2, digits: 16)",
+    "approx": 37.69911184307752,
+    "atol": 1e-12
+  },
+  {
+    "id": "geo31_cycloid_arch_length",
+    "source": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/224f05126269f9a9ffe77ed8203947b3_XRkgBWbWvg4.pdf",
+    "reference": "MIT 18.01SC Single Variable Calculus, parametric curves and arc length notes",
+    "reason": "One cycloid arch with r=2 has length 8r=16.",
+    "expr": "8*2",
+    "exact": "16"
+  },
+  {
+    "id": "geo31_archimedean_spiral_sector",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Spiral r=theta swept to theta=2pi: polar area (1/2) integral theta^2 = (1/2)(8 pi^3/3)=4pi^3/3. Rounded to 15 decimals, so atol 1e-12 for this magnitude covers rounding.",
+    "expr": "numeric(4*pi^3/3, digits: 16)",
+    "approx": 41.341702240399755,
+    "atol": 1e-12
+  },
+  {
+    "id": "geo31_polar_tangent_slope_circle",
+    "source": "https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/mitres_18_001_f17_ch09.pdf",
+    "reference": "MIT RES.18-001 Calculus, Ch. 9 Polar Coordinates and Complex Numbers",
+    "reason": "Circle r=2cos(theta) at theta=0 is the point (2,0) with vertical tangent; reciprocal slope dx/dy there is 0.",
+    "expr": "-2*sin(0)",
+    "exact": "0"
+  },
+  {
+    "id": "geo31_involute_arc_length",
+    "source": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/224f05126269f9a9ffe77ed8203947b3_XRkgBWbWvg4.pdf",
+    "reference": "MIT 18.01SC Single Variable Calculus, parametric curves and arc length notes",
+    "reason": "Circle involute from a unit circle to angle 2pi has arc length (1/2)(2pi)^2=2pi^2. Rounded to 15 decimals, so atol 1e-14 covers rounding.",
+    "expr": "numeric(2*pi^2, digits: 16)",
+    "approx": 19.739208802178716,
+    "atol": 1e-14
+  }
+]

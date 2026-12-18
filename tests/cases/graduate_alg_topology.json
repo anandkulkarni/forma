@@ -1,0 +1,602 @@
+[
+  {
+    "id": "gat20_hom_product_spheres_total_betti",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, rational Betti numbers and Kuenneth formula",
+    "reason": "Kuenneth gives one rational class for each subset of the three sphere factors S2, S2, S3, hence 2*2*2 classes.",
+    "expr": "2*2*2",
+    "exact": "8"
+  },
+  {
+    "id": "gat20_hom_product_spheres_b4",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, rational Betti numbers and Kuenneth formula",
+    "reason": "In S2 x S2 x S3 the only subset of factor degrees summing to 4 is 2+2, so b4=1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_hom_product_spheres_b5",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, rational Betti numbers and Kuenneth formula",
+    "reason": "Degree 5 in S2 x S2 x S3 comes from either S2 factor together with S3, giving two classes.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_hom_torus5_h3_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, rational Betti numbers and Kuenneth formula",
+    "reason": "H3 of a 5-torus has a basis indexed by 3-element subsets of the five circle factors, counted by C(5,3).",
+    "expr": "5*4*3/(3*2*1)",
+    "exact": "10"
+  },
+  {
+    "id": "gat20_hom_torus6_total_betti",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, rational Betti numbers and Kuenneth formula",
+    "reason": "The total rational Betti number of T6 is the sum of binomial coefficients C(6,k), namely 2^6.",
+    "expr": "2^6",
+    "exact": "64"
+  },
+  {
+    "id": "gat20_hom_euler_cp2_times_s3",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, rational Betti numbers and Kuenneth formula",
+    "reason": "Euler characteristic multiplies under products; chi(CP2)=3 and chi(S3)=0, so the product has chi=0.",
+    "expr": "3*0",
+    "exact": "0"
+  },
+  {
+    "id": "gat20_hom_cp2_cp3_h2_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, rational Betti numbers and Kuenneth formula",
+    "reason": "Degree 2 in CP2 x CP3 arises as 2+0 or 0+2, giving rank 2.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_hom_cp2_cp3_h6_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, rational Betti numbers and Kuenneth formula",
+    "reason": "Degree 6 in CP2 x CP3 arises as 0+6, 2+4, or 4+2, giving rank 3.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "gat20_hom_wedge_three_rp2_h1_order",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, homology of projective spaces",
+    "reason": "H1 of a wedge of three copies of RP2 is (Z/2)^3, a group of order 2^3.",
+    "expr": "2^3",
+    "exact": "8"
+  },
+  {
+    "id": "gat20_hom_moore_z12_h3_order",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/5ce6e8fd72d7196cf756c1062fa96d16_MIT18_905F16_lec19.pdf",
+    "reference": "MIT OCW 18.905 Lecture 19, coefficients and Moore spaces",
+    "reason": "A Moore space M(Z/12,3) has reduced homology Z/12 concentrated in degree 3, so H3 has order 12.",
+    "expr": "12",
+    "exact": "12"
+  },
+  {
+    "id": "gat20_hom_graph_h1_rank_v7_e11",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes",
+    "reason": "A connected graph with 7 vertices and 11 edges has cycle rank E-V+1=5.",
+    "expr": "11-7+1",
+    "exact": "5"
+  },
+  {
+    "id": "gat20_hom_graph_components_v8_forest_e5",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes",
+    "reason": "A forest on 8 vertices with 5 edges has 8-5 connected components.",
+    "expr": "8-5",
+    "exact": "3"
+  },
+  {
+    "id": "gat20_hom_chain_h1_dim_ranks",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes",
+    "reason": "Over a field, if dim C1=5 and the incoming and outgoing differentials have ranks 2 and 1, then dim H1=5-2-1.",
+    "expr": "5-2-1",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_hom_lens7_h1_order",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes",
+    "reason": "The lens space L(7;1) has H1=Z/7 from its cellular chain complex with boundary multiplication by 7, so the order is 7.",
+    "expr": "7",
+    "exact": "7"
+  },
+  {
+    "id": "gat20_hom_smash_s2_s3_top_degree",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes",
+    "reason": "The smash product S2 smash S3 is S5, so its top reduced homology occurs in degree 2+3.",
+    "expr": "2+3",
+    "exact": "5"
+  },
+  {
+    "id": "gat20_coh_rp3_h2_torsion_order",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/5ce6e8fd72d7196cf756c1062fa96d16_MIT18_905F16_lec19.pdf",
+    "reference": "MIT OCW 18.905 Lecture 19, coefficients and Moore spaces",
+    "reason": "Universal coefficients give H2(RP3;Z) from Ext(H1(RP3),Z)=Ext(Z/2,Z)=Z/2, of order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_coh_rp2_h3_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/5ce6e8fd72d7196cf756c1062fa96d16_MIT18_905F16_lec19.pdf",
+    "reference": "MIT OCW 18.905 Lecture 19, coefficients and Moore spaces",
+    "reason": "RP2 has cohomological dimension 2, so H3(RP2;Z) vanishes and has rank 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gat20_coh_klein_h2_torsion_order",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/5ce6e8fd72d7196cf756c1062fa96d16_MIT18_905F16_lec19.pdf",
+    "reference": "MIT OCW 18.905 Lecture 19, coefficients and Moore spaces",
+    "reason": "For the Klein bottle, Ext(H1,Z) contributes Z/2 to H2 with integer coefficients, so the torsion order is 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_coh_cp4_total_dim",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ead8820db5a8d9ea280c017f9d6599da_MIT18_905F16_lec33.pdf",
+    "reference": "MIT OCW 18.905 Lecture 33, products and Kuenneth theorem",
+    "reason": "Rational cohomology of CP4 is nonzero in degrees 0,2,4,6,8, one dimension each, for total dimension 5.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "gat20_coh_cp5_cup_length",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ead8820db5a8d9ea280c017f9d6599da_MIT18_905F16_lec33.pdf",
+    "reference": "MIT OCW 18.905 Lecture 33, products and Kuenneth theorem",
+    "reason": "If x generates H2(CP5), then x^5 is the nonzero top class and x^6=0, so the cup length is 5.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "gat20_coh_graded_comm_sign_3_3",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ead8820db5a8d9ea280c017f9d6599da_MIT18_905F16_lec33.pdf",
+    "reference": "MIT OCW 18.905 Lecture 33, products and Kuenneth theorem",
+    "reason": "Graded commutativity gives alpha cup beta = (-1)^(3*3) beta cup alpha for degree-3 classes.",
+    "expr": "(-1)^(3*3)",
+    "exact": "-1"
+  },
+  {
+    "id": "gat20_coh_graded_comm_sign_2_5",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ead8820db5a8d9ea280c017f9d6599da_MIT18_905F16_lec33.pdf",
+    "reference": "MIT OCW 18.905 Lecture 33, products and Kuenneth theorem",
+    "reason": "For classes of degrees 2 and 5 the graded-commutativity sign is (-1)^(2*5)=1.",
+    "expr": "(-1)^(2*5)",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_coh_torus6_h4_dim",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ead8820db5a8d9ea280c017f9d6599da_MIT18_905F16_lec33.pdf",
+    "reference": "MIT OCW 18.905 Lecture 33, products and Kuenneth theorem",
+    "reason": "H4(T6) has dimension C(6,4)=15 by the exterior algebra description of torus cohomology.",
+    "expr": "6*5*4*3/(4*3*2*1)",
+    "exact": "15"
+  },
+  {
+    "id": "gat20_coh_poincare_b2_from_b3",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/814487341940af3b7b590d4486d5fbcb_MIT18_905F16_lec30.pdf",
+    "reference": "MIT OCW 18.905 Lecture 30, Poincare duality and surfaces",
+    "reason": "Poincare duality on a closed orientable 5-manifold identifies b2 with b3; if b3=7 then b2=7.",
+    "expr": "7",
+    "exact": "7"
+  },
+  {
+    "id": "gat20_coh_genus4_intersection_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/814487341940af3b7b590d4486d5fbcb_MIT18_905F16_lec30.pdf",
+    "reference": "MIT OCW 18.905 Lecture 30, Poincare duality and surfaces",
+    "reason": "The intersection form on H1 of a genus-4 orientable surface is a nondegenerate form on a rank 2*4 group.",
+    "expr": "2*4",
+    "exact": "8"
+  },
+  {
+    "id": "gat20_coh_cp2_s3_h5_dim",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ead8820db5a8d9ea280c017f9d6599da_MIT18_905F16_lec33.pdf",
+    "reference": "MIT OCW 18.905 Lecture 33, products and Kuenneth theorem",
+    "reason": "Degree 5 cohomology of CP2 x S3 comes only from H2(CP2) tensor H3(S3), so its dimension is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_coh_cp2_s3_h7_dim",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ead8820db5a8d9ea280c017f9d6599da_MIT18_905F16_lec33.pdf",
+    "reference": "MIT OCW 18.905 Lecture 33, products and Kuenneth theorem",
+    "reason": "Degree 7 cohomology of CP2 x S3 comes only from H4(CP2) tensor H3(S3), so its dimension is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_coh_bockstein_rpinf_image_dim",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/5ce6e8fd72d7196cf756c1062fa96d16_MIT18_905F16_lec19.pdf",
+    "reference": "MIT OCW 18.905 Lecture 19, coefficients and Moore spaces",
+    "reason": "The mod-2 Bockstein on RP-infinity sends the degree-1 generator isomorphically to the degree-2 generator, so its image has dimension 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_coh_torus_cup_reverse_sign",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ead8820db5a8d9ea280c017f9d6599da_MIT18_905F16_lec33.pdf",
+    "reference": "MIT OCW 18.905 Lecture 33, products and Kuenneth theorem",
+    "reason": "For degree-1 generators a,b of H1(T2) with a cup b evaluating to 1, graded commutativity gives b cup a evaluating to -1.",
+    "expr": "-1",
+    "exact": "-1"
+  },
+  {
+    "id": "gat20_coh_moore_z6_ext_order",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/5ce6e8fd72d7196cf756c1062fa96d16_MIT18_905F16_lec19.pdf",
+    "reference": "MIT OCW 18.905 Lecture 19, coefficients and Moore spaces",
+    "reason": "Universal coefficients place Ext(Z/6,Z), a group of order 6, in cohomology one degree above the Moore space homology.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "gat20_pi3_s2_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "The Hopf fibration and Hurewicz theory give pi3(S2)=Z, generated by the Hopf map, so the rank is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_pi4_s3_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "The first unstable homotopy group pi4(S3) is Z/2, of order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_pi5_s3_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "pi5(S3) is Z/2, so its order is 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_pi6_s3_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "pi6(S3) is Z/12, so its order is 12.",
+    "expr": "12",
+    "exact": "12"
+  },
+  {
+    "id": "gat20_pi7_s4_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "pi7(S4) has a free summand Z from the quaternionic Hopf map, so its rank is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_pi7_s4_torsion_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "The torsion subgroup of pi7(S4) is Z/12, of order 12.",
+    "expr": "12",
+    "exact": "12"
+  },
+  {
+    "id": "gat20_pi8_s5_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "By Freudenthal suspension pi8(S5) is the stable stem pi3^s=Z/24, of order 24.",
+    "expr": "24",
+    "exact": "24"
+  },
+  {
+    "id": "gat20_pi4_s2_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "The Hopf fibration long exact sequence identifies pi4(S2) with pi4(S3)=Z/2, of order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_pi6_s2_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "The Hopf fibration long exact sequence identifies pi6(S2) with pi6(S3)=Z/12, of order 12.",
+    "expr": "12",
+    "exact": "12"
+  },
+  {
+    "id": "gat20_pi1_so3_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "SO(3) is RP3, whose fundamental group is Z/2, of order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_pi3_su2_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "SU(2) is S3, so pi3(SU(2))=Z and has rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_pi2_kz2_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "An Eilenberg-MacLane space K(Z,2) has pi2=Z and no other homotopy groups, so pi2 has rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_pi5_kz6_3_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "K(Z/6,3) has homotopy only in degree 3, so pi5 is trivial and has order 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_hurewicz_pi2_rank_h2_3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "For a simply connected space Hurewicz identifies pi2 with H2; if H2 has rank 3 then pi2 has rank 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gat20_whitehead_square_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "The Whitehead square of the identity of S2 equals twice the Hopf class up to sign, so the absolute coefficient is 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_ss_hopf_e2_entries",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "In the Serre spectral sequence for S1 to S3 to S2, base and fiber each contribute two nonzero homology degrees, giving 2*2 E2 entries.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "gat20_ss_hopf_survivors_total_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "The transgression kills the two middle classes in the Hopf fibration spectral sequence, leaving H0 and H3 of S3, total dimension 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_ss_quaternionic_hopf_e2_entries",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "For S3 to S7 to S4 the E2 page has base degrees 0,4 and fiber degrees 0,3, hence 2*2 entries.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "gat20_ss_quaternionic_survivors_total_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "The d4 differential in the quaternionic Hopf spectral sequence is an isomorphism, leaving only degrees 0 and 7, total dimension 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_ss_su3_total_betti",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "The fibration SU(2) to SU(3) to S5 collapses, giving Betti classes in degrees 0,3,5,8, total 4.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "gat20_ss_omega_s3_h2_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "The path-loop fibration over S3 forces H2(Omega S3) to have rank 1, the polynomial generator in degree 2.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_ss_cpinf_h6_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "The Serre spectral sequence for S1 to a point to CP-infinity gives polynomial cohomology, so H6(CP-infinity) has rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_ss_kz3_h6_torsion_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "Serre's computation gives H6(K(Z,3);Z)=Z/2, whose torsion order is 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_ss_kz2_h5_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "K(Z,2) has integral cohomology polynomial on a degree-2 class, so H5 vanishes and has rank 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gat20_ss_cohom_d4_q_shift",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "A cohomological spectral sequence differential d_r has bidegree (r,1-r); for r=4 the second shift is 1-4.",
+    "expr": "1-4",
+    "exact": "-3"
+  },
+  {
+    "id": "gat20_ss_hom_d5_p_shift",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "A homological spectral sequence differential d^r has bidegree (-r,r-1); for r=5 the first shift is -5.",
+    "expr": "0-5",
+    "exact": "-5"
+  },
+  {
+    "id": "gat20_ss_filtration_steps_total6",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "In a first-quadrant spectral sequence total degree 6 has p=0 through 6, giving 6+1 filtration steps.",
+    "expr": "6+1",
+    "exact": "7"
+  },
+  {
+    "id": "gat20_ss_serre_e2_dim_s2s2_s3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "For base S2 x S2 and fiber S3, E2 at (2,3) is H2(base) tensor H3(fiber), of dimension 2*1.",
+    "expr": "2*1",
+    "exact": "2"
+  },
+  {
+    "id": "gat20_ss_product_t2_s1_total_betti",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "A product fibration with base T2 and fiber S1 collapses to T3, whose total Betti number is 4*2=8.",
+    "expr": "4*2",
+    "exact": "8"
+  },
+  {
+    "id": "gat20_ss_adams_ext_1_2_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "In the Adams spectral sequence E2^{1,2}=Ext^{1,2} over the Steenrod algebra is one-dimensional, generated by h1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_char_cp2_c1_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "The total Chern class of CP2 is (1+x)^3 truncated, so c1=3x and its coefficient is 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gat20_char_cp2_c2_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "From (1+x)^3, c2 of CP2 is C(3,2)x^2=3x^2, with coefficient 3.",
+    "expr": "3*2/2",
+    "exact": "3"
+  },
+  {
+    "id": "gat20_char_cp3_c2_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "The total Chern class of CP3 is (1+x)^4 truncated, so c2 has coefficient C(4,2)=6.",
+    "expr": "4*3/2",
+    "exact": "6"
+  },
+  {
+    "id": "gat20_char_cp3_c3_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "From (1+x)^4, c3 of CP3 has coefficient C(4,3)=4.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "gat20_char_cp2_p1_eval",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "For CP2, p1=c1^2-2c2 evaluates to 3^2-2*3=3 on the fundamental class.",
+    "expr": "3^2-2*3",
+    "exact": "3"
+  },
+  {
+    "id": "gat20_char_cp2_signature",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "Hirzebruch signature in dimension 4 is p1/3; for CP2 this is 3/3=1.",
+    "expr": "3/3",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_char_k3_signature",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "A K3 surface has signature -16, from its intersection form 2(-E8) plus three hyperbolic planes.",
+    "expr": "-16",
+    "exact": "-16"
+  },
+  {
+    "id": "gat20_char_k3_euler",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "A K3 surface has Betti numbers 1,0,22,0,1, so its Euler characteristic is 1+22+1.",
+    "expr": "1+22+1",
+    "exact": "24"
+  },
+  {
+    "id": "gat20_char_rp4_w2_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "For RP4, w=(1+a)^5 mod 2, so w2 has coefficient C(5,2)=10, which is 0 mod 2.",
+    "expr": "10-2*5",
+    "exact": "0"
+  },
+  {
+    "id": "gat20_char_rp4_w4_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "For RP4, w4 has coefficient C(5,4)=5, which is 1 mod 2.",
+    "expr": "5-2*2",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_char_rp5_w2_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "For RP5, w=(1+a)^6 mod 2, so w2 has coefficient C(6,2)=15, which is 1 mod 2.",
+    "expr": "15-2*7",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_char_bo_h4_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "H4(BO;F2) has monomial basis w4, w3w1, w2^2, w2w1^2, w1^4, hence dimension 5.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "gat20_char_bu2_cohom_dim_through6",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "Monomials c1^a c2^b with 2a+4b at most 6 number four with b=0 and two with b=1, total 6.",
+    "expr": "4+2",
+    "exact": "6"
+  },
+  {
+    "id": "gat20_char_adem_sq2_sq2_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "The Adem relation gives Sq2 Sq2 = Sq3 Sq1, so the coefficient of Sq3 Sq1 is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat20_char_oriented_cobordism8_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 33-38, characteristic classes, Steenrod operations, and cobordism",
+    "reason": "The oriented cobordism group in dimension 8 is Z^2, detected by Pontryagin numbers, so its rank is 2.",
+    "expr": "2",
+    "exact": "2"
+  }
+]

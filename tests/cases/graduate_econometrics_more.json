@@ -1,0 +1,619 @@
+[
+  {
+    "id": "gecon38_logit_choice_probability",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "Logit share for utilities 1, 0, -1: exp(1) over the sum of exponentiated utilities. Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(1)/(exp(1)+exp(0)+exp(-1)), digits: 16)",
+    "approx": 0.665240955774822,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_logit_odds_ratio",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "A logit coefficient of 5/4 multiplies the odds by exp(5/4). Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(5/4), digits: 16)",
+    "approx": 3.490342957461841,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_logit_marginal_effect",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "Logit marginal effect p(1-p)beta at p=3/10, beta=2.",
+    "expr": "(3/10)*(7/10)*2",
+    "exact": "21/50"
+  },
+  {
+    "id": "gecon38_binary_choice_log_likelihood",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "Three successes and two failures at p=7/10 give 3 log(7/10)+2 log(3/10). Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(3*log(7/10)+2*log(3/10), digits: 16)",
+    "approx": -3.477970440468069,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_probit_marginal_effect_zero",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "Probit marginal effect at index zero is beta times the standard normal density at zero, beta=3. Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(3/sqrt(2*pi), digits: 16)",
+    "approx": 1.196826841204298,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_multinomial_logit_share",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "Exponentiated utilities 3, 5, 7 give the second alternative share 5/15=1/3.",
+    "expr": "5/(3+5+7)",
+    "exact": "1/3"
+  },
+  {
+    "id": "gecon38_iia_odds_ratio",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "IIA: the odds between the first two alternatives are 2/3 regardless of the third.",
+    "expr": "(2/10)/(3/10)",
+    "exact": "2/3"
+  },
+  {
+    "id": "gecon38_nested_logit_inclusive_value",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "Inclusive value of a nest with exponentiated utilities 2 and 3 is log(5). Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(2+3), digits: 16)",
+    "approx": 1.6094379124341,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_logsum_consumer_surplus",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "Log-sum surplus with price coefficient 2 and exponentiated utilities 4 and 5 is log(9)/2. Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(4+5)/2, digits: 16)",
+    "approx": 1.09861228866811,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_poisson_conditional_mean",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "Poisson regression mean exp(x beta) at index 3/4. Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(3/4), digits: 16)",
+    "approx": 2.117000016612675,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_poisson_pmf_two",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "Poisson probability of 2 events at mean 3 is exp(-3) 3^2/2. Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-3)*3^2/2, digits: 16)",
+    "approx": 0.224041807655388,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_negative_binomial_variance",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "NB2 variance mu+mu^2/r at mu=6, r=3.",
+    "expr": "6+6^2/3",
+    "exact": "18"
+  },
+  {
+    "id": "gecon38_tobit_mean_at_zero",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "Tobit mean at latent mean zero and sigma=2 is sigma/sqrt(2 pi)=sqrt(2/pi); encoded as an exact residual.",
+    "expr": "simplify(2/sqrt(2*pi)-sqrt(2/pi))",
+    "exact": "0"
+  },
+  {
+    "id": "gecon38_truncated_normal_mean",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "Truncated normal mean mu+sigma lambda at mu=10, sigma=8, inverse Mills ratio 1/4.",
+    "expr": "10+8*(1/4)",
+    "exact": "12"
+  },
+  {
+    "id": "gecon38_heckman_imr_at_zero",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "Inverse Mills ratio at zero is phi(0)/Phi(0)=sqrt(2/pi); encoded as an exact residual.",
+    "expr": "simplify((1/sqrt(2*pi))/(1/2)-sqrt(2/pi))",
+    "exact": "0"
+  },
+  {
+    "id": "gecon38_selection_outcome_mean",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "Heckman outcome mean 5+rho sigma lambda with rho=1/2, sigma=4, lambda=1/4.",
+    "expr": "5+(1/2)*4*(1/4)",
+    "exact": "11/2"
+  },
+  {
+    "id": "gecon38_quantile_check_positive",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 8-9: quantile regression and distributional methods",
+    "reason": "Check loss at tau=3/4 for residual 2 is tau times the residual.",
+    "expr": "(3/4)*2",
+    "exact": "3/2"
+  },
+  {
+    "id": "gecon38_quantile_check_negative",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 8-9: quantile regression and distributional methods",
+    "reason": "Check loss at tau=3/4 for residual -2 is (1-tau) times its absolute value.",
+    "expr": "(1-3/4)*abs(-2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gecon38_quantile_sparsity",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 8-9: quantile regression and distributional methods",
+    "reason": "Sparsity is the reciprocal of the conditional density at the quantile, here 1/(1/5).",
+    "expr": "1/(1/5)",
+    "exact": "5"
+  },
+  {
+    "id": "gecon38_quantile_asymptotic_variance",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 8-9: quantile regression and distributional methods",
+    "reason": "Median asymptotic variance tau(1-tau)/(n f^2) at tau=1/2, n=100, f=1/5.",
+    "expr": "((1/2)*(1/2))/(100*(1/5)^2)",
+    "exact": "1/16"
+  },
+  {
+    "id": "gecon38_ordered_logit_interval_probability",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 2-5: discrete choice, censoring, sample selection",
+    "reason": "Ordered logit category probability is the difference of adjacent cumulative probabilities 7/10-2/5.",
+    "expr": "7/10-2/5",
+    "exact": "3/10"
+  },
+  {
+    "id": "gecon38_duration_hazard_rate",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 8-9: quantile regression and distributional methods",
+    "reason": "Hazard is density over survival: (7/200)/(7/10).",
+    "expr": "(7/200)/(7/10)",
+    "exact": "1/20"
+  },
+  {
+    "id": "gecon38_exponential_survival",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 8-9: quantile regression and distributional methods",
+    "reason": "Exponential survival at hazard 3/4 after time 2 is exp(-3/2). Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-(3/4)*2), digits: 16)",
+    "approx": 0.22313016014843,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_weibull_hazard",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 8-9: quantile regression and distributional methods",
+    "reason": "Weibull hazard (k/lambda)(t/lambda)^(k-1) at k=2, lambda=4, t=2.",
+    "expr": "(2/4)*((2/4)^(2-1))",
+    "exact": "1/4"
+  },
+  {
+    "id": "gecon38_cox_hazard_ratio",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 8-9: quantile regression and distributional methods",
+    "reason": "Cox proportional hazards ratio for a coefficient of 3/4 is exp(3/4). Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(3/4), digits: 16)",
+    "approx": 2.117000016612675,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_epanechnikov_kernel_value",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 16-17: nonparametric estimation",
+    "reason": "Epanechnikov kernel (3/4)(1-u^2) at u=1/2.",
+    "expr": "(3/4)*(1-(1/2)^2)",
+    "exact": "9/16"
+  },
+  {
+    "id": "gecon38_nadaraya_watson_average",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 16-17: nonparametric estimation",
+    "reason": "Kernel-weighted average with weights 2,1,1 and outcomes 10,4,8.",
+    "expr": "(2*10+1*4+1*8)/(2+1+1)",
+    "exact": "8"
+  },
+  {
+    "id": "gecon38_local_linear_bias",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 16-17: nonparametric estimation",
+    "reason": "Local linear bias (h^2/2) mu2 f'' at h=1/2, mu2=1/5, f''=10.",
+    "expr": "((1/2)^2/2)*(1/5)*10",
+    "exact": "1/4"
+  },
+  {
+    "id": "gecon38_kernel_regression_variance",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 16-17: nonparametric estimation",
+    "reason": "NW variance R(K) sigma^2/(n h f) at R=3/5, sigma^2=5, n=100, h=1/10, f=2.",
+    "expr": "((3/5)*5)/(100*(1/10)*2)",
+    "exact": "3/20"
+  },
+  {
+    "id": "gecon38_optimal_bandwidth_exponent",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 16-17: nonparametric estimation",
+    "reason": "Optimal bandwidth rate exponent 1/(2s+d) at smoothness s=2, dimension d=1.",
+    "expr": "1/(2*2+1)",
+    "exact": "1/5"
+  },
+  {
+    "id": "gecon38_nonparametric_mse_exponent",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 16-17: nonparametric estimation",
+    "reason": "Minimax MSE rate exponent 2s/(2s+d) at s=2, d=1.",
+    "expr": "(2*2)/(2*2+1)",
+    "exact": "4/5"
+  },
+  {
+    "id": "gecon38_kde_bias",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 16-17: nonparametric estimation",
+    "reason": "KDE bias (h^2/2) mu2 f'' at h=1/2, mu2=1/5, f''=-10.",
+    "expr": "((1/2)^2/2)*(1/5)*(-10)",
+    "exact": "-1/4"
+  },
+  {
+    "id": "gecon38_kde_variance",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 16-17: nonparametric estimation",
+    "reason": "KDE variance R(K) f/(n h) at R=3/5, f=2, n=100, h=1/10.",
+    "expr": "((3/5)*2)/(100*(1/10))",
+    "exact": "3/25"
+  },
+  {
+    "id": "gecon38_silverman_bandwidth",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 16-17: nonparametric estimation",
+    "reason": "Silverman rule 0.9 sigma n^(-1/5) at sigma=2, n=32. Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((9/10)*2*32^(-1/5), digits: 16)",
+    "approx": 0.9,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_tensor_basis_count",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 18-20: semiparametric estimation and treatment effects",
+    "reason": "Tensor-product basis with 4 functions per dimension in 2 dimensions has (4+1)^2 terms including constants.",
+    "expr": "(4+1)^2",
+    "exact": "25"
+  },
+  {
+    "id": "gecon38_cubic_spline_df",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 18-20: semiparametric estimation and treatment effects",
+    "reason": "Cubic regression spline degrees of freedom: 7 interior knots plus degree 3.",
+    "expr": "7+3",
+    "exact": "10"
+  },
+  {
+    "id": "gecon38_robinson_residual_slope",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 18-20: semiparametric estimation and treatment effects",
+    "reason": "Partially linear Robinson slope: residual covariance 21 over residual variance 14.",
+    "expr": "21/14",
+    "exact": "3/2"
+  },
+  {
+    "id": "gecon38_dml_plr_theta",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 18-20: semiparametric estimation and treatment effects",
+    "reason": "DML partially linear theta: score numerator 35 over denominator 20.",
+    "expr": "35/20",
+    "exact": "7/4"
+  },
+  {
+    "id": "gecon38_dml_crossfit_average",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 18-20: semiparametric estimation and treatment effects",
+    "reason": "Cross-fitted estimate averages fold estimates 2, 3, 4, 5.",
+    "expr": "(2+3+4+5)/4",
+    "exact": "7/2"
+  },
+  {
+    "id": "gecon38_ipw_pseudo_outcome_difference",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 18-20: semiparametric estimation and treatment effects",
+    "reason": "IPW pseudo-outcomes 12/(3/5) treated and 6/(2/5) control differ by 5.",
+    "expr": "12/(3/5)-6/(2/5)",
+    "exact": "5"
+  },
+  {
+    "id": "gecon38_aipw_treated_pseudo_outcome",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 18-20: semiparametric estimation and treatment effects",
+    "reason": "AIPW treated pseudo-outcome mu1+(Y-mu1)/e at mu1=4, Y=12, e=1/2.",
+    "expr": "4+(12-4)/(1/2)",
+    "exact": "20"
+  },
+  {
+    "id": "gecon38_overlap_weight_treated",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 18-20: semiparametric estimation and treatment effects",
+    "reason": "Overlap weight for a treated unit is 1-e at e=1/4.",
+    "expr": "1-1/4",
+    "exact": "3/4"
+  },
+  {
+    "id": "gecon38_att_control_weight",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 18-20: semiparametric estimation and treatment effects",
+    "reason": "ATT weight for a control unit is e/(1-e) at e=3/10.",
+    "expr": "(3/10)/(7/10)",
+    "exact": "3/7"
+  },
+  {
+    "id": "gecon38_sharp_rdd_jump",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 18-20: semiparametric estimation and treatment effects",
+    "reason": "Sharp RDD effect is the outcome jump 14-9 at the cutoff.",
+    "expr": "14-9",
+    "exact": "5"
+  },
+  {
+    "id": "gecon38_fuzzy_rdd_ratio",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 18-20: semiparametric estimation and treatment effects",
+    "reason": "Fuzzy RDD Wald ratio: outcome jump 5 over treatment jump 4/5-1/5.",
+    "expr": "(14-9)/((4/5)-(1/5))",
+    "exact": "25/3"
+  },
+  {
+    "id": "gecon38_synthetic_control_outcome",
+    "source": "https://ocw.mit.edu/courses/14-385-nonlinear-econometric-analysis-fall-2007/pages/syllabus/",
+    "reference": "MIT 14.385 Lectures 18-20: semiparametric estimation and treatment effects",
+    "reason": "Synthetic control outcome with donor weights 1/4, 3/4 and outcomes 8, 12.",
+    "expr": "(1/4)*8+(3/4)*12",
+    "exact": "11"
+  },
+  {
+    "id": "gecon38_lasso_soft_threshold",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 11: inference for high-dimensional sparse models",
+    "reason": "Lasso soft-thresholding of z=-7/2 at penalty 1 gives -(7/2-1).",
+    "expr": "-(abs(-7/2)-1)",
+    "exact": "-5/2"
+  },
+  {
+    "id": "gecon38_ridge_shrinkage_factor",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 11: inference for high-dimensional sparse models",
+    "reason": "Ridge shrinkage d/(d+lambda) at singular value squared 16 and lambda=4.",
+    "expr": "16/(16+4)",
+    "exact": "4/5"
+  },
+  {
+    "id": "gecon38_bootstrap_mean_variance",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 5: bootstrapping",
+    "reason": "Bootstrap variance of the mean is sample variance over n: (25/4)/100.",
+    "expr": "(25/4)/100",
+    "exact": "1/16"
+  },
+  {
+    "id": "gecon38_bootstrap_unique_fraction",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/resources/lecture-notes/",
+    "reference": "MIT 14.382 Lecture 5: bootstrapping",
+    "reason": "Expected fraction of distinct observations in a bootstrap resample of size 10 is 1-(9/10)^10. Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1-(1-1/10)^10, digits: 16)",
+    "approx": 0.6513215599,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_periodogram_ordinate",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lectures 4-5: spectrum and spectrum estimation",
+    "reason": "Periodogram (1/(2 pi T))|DFT|^2 at T=10 with DFT components 3 and 4. Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((3^2+4^2)/(2*pi*10), digits: 16)",
+    "approx": 0.397887357729738,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_smoothed_spectrum_average",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lectures 4-5: spectrum and spectrum estimation",
+    "reason": "Daniell-smoothed spectrum averages ordinates 2, 5, 8.",
+    "expr": "(2+5+8)/3",
+    "exact": "5"
+  },
+  {
+    "id": "gecon38_aic_model_difference",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lecture 5: spectrum estimation and information criteria",
+    "reason": "AIC difference T log(RSS1/RSS2)+2(k1-k2) at T=100, RSS ratio 9/10, k difference 2. Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(100*log(9/10)+2*(5-3), digits: 16)",
+    "approx": -6.53605156578263,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_bic_penalty_difference",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lecture 5: spectrum estimation and information criteria",
+    "reason": "BIC penalty difference (k1-k2) log T at k difference 2, T=100. Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((5-3)*log(100), digits: 16)",
+    "approx": 9.210340371976184,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_factor_variance_share",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lectures 14-15: factor models",
+    "reason": "First factor share of total variance with eigenvalues 36, 9, 5.",
+    "expr": "36/(36+9+5)",
+    "exact": "18/25"
+  },
+  {
+    "id": "gecon38_pca_residual_variance_share",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lectures 14-15: factor models",
+    "reason": "Residual variance share after one component with eigenvalues 36, 9, 5.",
+    "expr": "(9+5)/(36+9+5)",
+    "exact": "7/25"
+  },
+  {
+    "id": "gecon38_structural_var_cholesky_entry",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lectures 12-13: structural VARs",
+    "reason": "Cholesky impact L21=cov/L11 with covariance 10 and L11=4.",
+    "expr": "10/4",
+    "exact": "5/2"
+  },
+  {
+    "id": "gecon38_local_projection_slope",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lectures 10-11: VARs",
+    "reason": "Local-projection coefficient: covariance 24 over shock variance 16.",
+    "expr": "24/16",
+    "exact": "3/2"
+  },
+  {
+    "id": "gecon38_cumulative_impulse_response",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lectures 10-11: VARs",
+    "reason": "Cumulative impulse response 1+1/2+1/4+1/8.",
+    "expr": "1+1/2+1/4+1/8",
+    "exact": "15/8"
+  },
+  {
+    "id": "gecon38_forecast_combination_weight",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lectures 10-11: VARs",
+    "reason": "Inverse-MSE forecast weight (1/4)/((1/4)+(1/9)) for MSEs 4 and 9.",
+    "expr": "(1/4)/((1/4)+(1/9))",
+    "exact": "9/13"
+  },
+  {
+    "id": "gecon38_diebold_mariano_statistic",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lectures 2-3: limit theorems, OLS, and HAC",
+    "reason": "DM statistic: mean loss difference 1/5 over standard error (2/5)/sqrt(100).",
+    "expr": "(1/5)/((2/5)/sqrt(100))",
+    "exact": "5"
+  },
+  {
+    "id": "gecon38_chow_break_f_statistic",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lecture 19: breaks and cointegration",
+    "reason": "Chow F ((120-100)/4)/(100/80) for a known break date.",
+    "expr": "((120-100)/4)/(100/80)",
+    "exact": "4"
+  },
+  {
+    "id": "gecon38_local_to_unity_parameter",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lectures 17-18: unit roots and non-stationarity",
+    "reason": "Local-to-unity parameter c=T(rho-1) at T=200, rho=99/100.",
+    "expr": "200*((99/100)-1)",
+    "exact": "-2"
+  },
+  {
+    "id": "gecon38_kpss_statistic",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lectures 17-18: unit roots and non-stationarity",
+    "reason": "KPSS statistic: partial-sum squares 50 over T^2 times long-run variance 1/2 at T=100.",
+    "expr": "50/(100^2*(1/2))",
+    "exact": "1/100"
+  },
+  {
+    "id": "gecon38_johansen_trace_statistic",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lecture 20: cointegration",
+    "reason": "Johansen trace statistic -T[log(1-1/2)+log(1-1/5)] at T=100. Target rounded to 15 decimals; atol 1e-12 covers rounding at this magnitude.",
+    "expr": "numeric(-100*(log(1-1/2)+log(1-1/5)), digits: 16)",
+    "approx": 91.6290731874155,
+    "atol": 1e-12
+  },
+  {
+    "id": "gecon38_johansen_max_eigenvalue_statistic",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lecture 20: cointegration",
+    "reason": "Johansen max-eigenvalue statistic -T log(1-1/2) at T=100. Target rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-100*log(1-1/2), digits: 16)",
+    "approx": 69.31471805599453,
+    "atol": 1e-14
+  },
+  {
+    "id": "gecon38_vecm_long_run_entry",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lecture 20: cointegration",
+    "reason": "VECM long-run matrix entry alpha2 beta2 with alpha2=1/2, beta2=-2.",
+    "expr": "(1/2)*(-2)",
+    "exact": "-1"
+  },
+  {
+    "id": "gecon38_bayes_posterior_mean",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lectures 23-24: Bayesian approach",
+    "reason": "Normal-normal posterior mean: precision-weighted average of prior mean 2 (precision 1/4) and data mean 6 (precision 1).",
+    "expr": "((1/4)*2+1*6)/((1/4)+1)",
+    "exact": "26/5"
+  },
+  {
+    "id": "gecon38_metropolis_hastings_acceptance",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lecture 25: MCMC, Metropolis-Hastings",
+    "reason": "MH acceptance min(1, r) at ratio r=1/4, written via the absolute-value formula.",
+    "expr": "(1+1/4-abs(1-1/4))/2",
+    "exact": "1/4"
+  },
+  {
+    "id": "gecon38_gibbs_conditional_variance",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lecture 26: MCMC, Gibbs sampling",
+    "reason": "Bivariate normal conditional variance sigma^2(1-rho^2) at sigma^2=9, rho=1/2.",
+    "expr": "9*(1-(1/2)^2)",
+    "exact": "27/4"
+  },
+  {
+    "id": "gecon38_importance_sampling_ess",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lectures 23-24: Bayesian approach",
+    "reason": "Effective sample size (sum w)^2/sum w^2 for weights 1, 2, 3.",
+    "expr": "(1+2+3)^2/(1^2+2^2+3^2)",
+    "exact": "18/7"
+  },
+  {
+    "id": "gecon38_mcmc_mcse",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lectures 25-26: MCMC",
+    "reason": "Monte Carlo standard error: posterior sd 6/5 over sqrt(ESS) with ESS=144.",
+    "expr": "(6/5)/sqrt(144)",
+    "exact": "1/10"
+  },
+  {
+    "id": "gecon38_kalman_smoother_gain",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lecture 21: filtering, state space, Kalman filter",
+    "reason": "Rauch-Tung-Striebel smoother gain P_filt A/P_pred at P_filt=3/4, A=1/2, P_pred=3/2.",
+    "expr": "((3/4)*(1/2))/(3/2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gecon38_arch_lm_statistic",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lecture 1: stationarity, lag operator, ARMA",
+    "reason": "ARCH LM statistic T R^2 at T=300, R^2=1/50.",
+    "expr": "300*(1/50)",
+    "exact": "6"
+  },
+  {
+    "id": "gecon38_garch_variance_forecast",
+    "source": "https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/pages/lecture-notes/",
+    "reference": "MIT 14.384 Time Series Analysis Lecture 1: stationarity, lag operator, ARMA",
+    "reason": "GARCH(1,1) one-step variance omega+alpha eps^2+beta sigma^2 at 1/10, 1/5, 4, 7/10, 2.",
+    "expr": "1/10+(1/5)*4+(7/10)*2",
+    "exact": "23/10"
+  }
+]

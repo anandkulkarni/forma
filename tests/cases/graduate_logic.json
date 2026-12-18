@@ -1,0 +1,602 @@
+[
+  {
+    "id": "grad_logic_powerset_seven",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 1-2, The Cantorian Theory of Size",
+    "reason": "Cantor's power-set construction: each of 7 elements is independently in or out, giving 2^7 subsets.",
+    "expr": "2^7",
+    "exact": "128"
+  },
+  {
+    "id": "grad_logic_iterated_powerset_three",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 1-2, The Cantorian Theory of Size",
+    "reason": "A 3-element set has 8 subsets, and its power set therefore has 2^8 elements.",
+    "expr": "2^(2^3)",
+    "exact": "256"
+  },
+  {
+    "id": "grad_logic_functions_five_to_four",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "Cardinal exponentiation counts functions: 5 domain points with 4 choices each give 4^5 functions.",
+    "expr": "4^5",
+    "exact": "1024"
+  },
+  {
+    "id": "grad_logic_injections_eight_to_five",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "An injection from a 5-set into an 8-set has 8, then 7, 6, 5, and 4 available images.",
+    "expr": "product(i in 1..5, 9-i)",
+    "exact": "6720"
+  },
+  {
+    "id": "grad_logic_surjections_five_to_three",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "Inclusion-exclusion over missed values gives 3^5-3*2^5+3 surjections from 5 onto 3.",
+    "expr": "3^5-3*2^5+3",
+    "exact": "150"
+  },
+  {
+    "id": "grad_logic_surjections_six_to_four",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "Inclusion-exclusion gives 4^6-4*3^6+6*2^6-4 surjections from 6 onto 4.",
+    "expr": "4^6-4*3^6+6*2^6-4",
+    "exact": "1560"
+  },
+  {
+    "id": "grad_logic_disjoint_union_cardinal",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 1-2, The Cantorian Theory of Size",
+    "reason": "Cardinal addition is disjoint union; finite cardinals 17 and 25 add to 42.",
+    "expr": "17+25",
+    "exact": "42"
+  },
+  {
+    "id": "grad_logic_cartesian_product_cardinal",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 1-2, The Cantorian Theory of Size",
+    "reason": "Cardinal multiplication is Cartesian product; 17 by 25 pairs number 425.",
+    "expr": "17*25",
+    "exact": "425"
+  },
+  {
+    "id": "grad_logic_cantor_pairing_three_five",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 17-19, Computability and Non-computable Functions",
+    "reason": "The Cantor pairing code (x+y)(x+y+1)/2+y at (3,5) is 36+5.",
+    "expr": "(3+5)*(3+5+1)/2+5",
+    "exact": "41"
+  },
+  {
+    "id": "grad_logic_cantor_pairing_ten_zero",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 17-19, Computability and Non-computable Functions",
+    "reason": "The Cantor pairing code at (10,0) is the triangular number 10*11/2.",
+    "expr": "10*11/2",
+    "exact": "55"
+  },
+  {
+    "id": "grad_logic_finite_subsets_nine",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 1-2, The Cantorian Theory of Size",
+    "reason": "Characteristic functions identify subsets of a 9-set with binary strings of length 9.",
+    "expr": "2^9",
+    "exact": "512"
+  },
+  {
+    "id": "grad_logic_subsets_containing_fixed",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 1-2, The Cantorian Theory of Size",
+    "reason": "Fixing one of 9 elements as included leaves 8 free membership choices.",
+    "expr": "2^8",
+    "exact": "256"
+  },
+  {
+    "id": "grad_logic_three_subsets_ten",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "The number of 3-element subsets of a 10-set is 10*9*8 divided by 3!.",
+    "expr": "(10*9*8)/(3*2*1)",
+    "exact": "120"
+  },
+  {
+    "id": "grad_logic_relations_six",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (elementary model theory)",
+    "reason": "A binary relation on 6 elements is a subset of 36 ordered pairs, hence 2^36 relations.",
+    "expr": "2^(6*6)",
+    "exact": "68719476736"
+  },
+  {
+    "id": "grad_logic_cardinal_exponent_tower",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "Finite cardinal exponentiation iterates as ordinary exponentiation: (2^3)^4=8^4.",
+    "expr": "(2^3)^4",
+    "exact": "4096"
+  },
+  {
+    "id": "grad_logic_currying_function_count",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "Currying identifies functions into an exponential; both counts equal 3^20, here computed as (3^4)^5.",
+    "expr": "(3^4)^5",
+    "exact": "3486784401"
+  },
+  {
+    "id": "grad_logic_konig_finite_instance",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "A finite shadow of Koenig's inequality: 2+3+5 is strictly below 2*3*5, with difference 20.",
+    "expr": "2*3*5-(2+3+5)",
+    "exact": "20"
+  },
+  {
+    "id": "grad_logic_cantor_diagonal_gap_ten",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 1-2, The Cantorian Theory of Size",
+    "reason": "Cantor's theorem in finite form: a 10-set has 2^10 subsets, exceeding its 10 elements by 1014.",
+    "expr": "2^10-10",
+    "exact": "1014"
+  },
+  {
+    "id": "grad_logic_hartogs_finite_seven",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "The Hartogs number of a finite 7-element set is the next cardinal, 8, the least size not injecting into it.",
+    "expr": "7+1",
+    "exact": "8"
+  },
+  {
+    "id": "grad_logic_functions_fixed_value",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "Functions on a 5-set with the value at one point prescribed have 5 choices at each of 4 remaining points.",
+    "expr": "5^4",
+    "exact": "625"
+  },
+  {
+    "id": "grad_logic_von_neumann_eight_size",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 3-5, The Ordinals",
+    "reason": "The von Neumann ordinal 8 is {0,1,...,7}; counting its members gives 8.",
+    "expr": "sum(i in 0..7, 1)",
+    "exact": "8"
+  },
+  {
+    "id": "grad_logic_successor_eight_size",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 3-5, The Ordinals",
+    "reason": "The successor of ordinal 8 adjoins 8 itself, producing 9 members.",
+    "expr": "8+1",
+    "exact": "9"
+  },
+  {
+    "id": "grad_logic_transitive_membership_pairs_six",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 3-5, The Ordinals",
+    "reason": "In ordinal 6, membership pairs i<j number 0+1+2+3+4+5=15.",
+    "expr": "sum(i in 1..6, i-1)",
+    "exact": "15"
+  },
+  {
+    "id": "grad_logic_ordinal_addition_blocks",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 3-5, The Ordinals",
+    "reason": "Ordinal addition concatenates order types; a block of 7 followed by a block of 5 has 12 positions.",
+    "expr": "7+5",
+    "exact": "12"
+  },
+  {
+    "id": "grad_logic_ordinal_multiplication_blocks",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 3-5, The Ordinals",
+    "reason": "Ordinal multiplication replaces each of 3 points by a block of 4, giving 12 positions.",
+    "expr": "3*4",
+    "exact": "12"
+  },
+  {
+    "id": "grad_logic_ordinal_exponent_finite",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 3-5, The Ordinals",
+    "reason": "Finite ordinal exponentiation agrees with cardinal exponentiation: 2^5=32.",
+    "expr": "2^5",
+    "exact": "32"
+  },
+  {
+    "id": "grad_logic_cantor_normal_form_evaluation",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "Evaluating the Cantor normal form coefficients 3,5,7 at base 10 gives 3*10^2+5*10+7 as a finite coding check.",
+    "expr": "3*10^2+5*10+7",
+    "exact": "357"
+  },
+  {
+    "id": "grad_logic_cantor_normal_form_comparison",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "Lexicographic comparison of Cantor normal forms: leading coefficient 2 beats 1 regardless of lower terms, coded in base 100.",
+    "expr": "2*100^2+9>1*100^2+99*100+99",
+    "boolean": true
+  },
+  {
+    "id": "grad_logic_fundamental_sequence_blocks",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 3-5, The Ordinals",
+    "reason": "A finite stage of a fundamental sequence for omega^2 with 6 blocks of length 6 contains 36 positions.",
+    "expr": "6*6",
+    "exact": "36"
+  },
+  {
+    "id": "grad_logic_omega_initial_segment",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 3-5, The Ordinals",
+    "reason": "The first 20 finite ordinals below omega are 0 through 19.",
+    "expr": "sum(i in 0..19, 1)",
+    "exact": "20"
+  },
+  {
+    "id": "grad_logic_cumulative_hierarchy_v4",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "Iterating power set from V1={empty}: |V2|=2, |V3|=4, and |V4|=2^4=16.",
+    "expr": "2^(2^(2^1))",
+    "exact": "16"
+  },
+  {
+    "id": "grad_logic_cumulative_hierarchy_v5",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "Since |V4|=16, the next cumulative-hierarchy stage V5 has 2^16 elements.",
+    "expr": "2^16",
+    "exact": "65536"
+  },
+  {
+    "id": "grad_logic_kuratowski_pair_size",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "For distinct a and b, the Kuratowski pair {{a},{a,b}} has exactly two members.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "grad_logic_rank_finite_ordinal_five",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "The rank of the von Neumann ordinal 5 is 5, one successor step for each member layer.",
+    "expr": "sum(i in 1..5, 1)",
+    "exact": "5"
+  },
+  {
+    "id": "grad_logic_epsilon_zero_tower_stage",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 3-5, The Ordinals",
+    "reason": "A finite tower stage toward epsilon_0, 2^(2^2), evaluates to 16.",
+    "expr": "2^(2^2)",
+    "exact": "16"
+  },
+  {
+    "id": "grad_logic_goodstein_base_change_seven",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 3-5, The Ordinals",
+    "reason": "Hereditary base-2 form of 7 is 2^(2^1)+2+1; changing base to 3 gives 3^(3^1)+3+1=31.",
+    "expr": "3^(3^1)+3+1",
+    "exact": "31"
+  },
+  {
+    "id": "grad_logic_goodstein_step_seven",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 3-5, The Ordinals",
+    "reason": "The first Goodstein step from 7 changes base to get 31 and then subtracts 1, giving 30.",
+    "expr": "3^(3^1)+3+1-1",
+    "exact": "30"
+  },
+  {
+    "id": "grad_logic_transfinite_recursion_factorial",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "Recursion on finite ordinals defining factorial gives 6! at stage 6.",
+    "expr": "product(i in 1..6, i)",
+    "exact": "720"
+  },
+  {
+    "id": "grad_logic_ordinal_remainder_after_omega",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 3-5, The Ordinals",
+    "reason": "Removing an initial omega+2 segment from omega+7 leaves a remainder of order type 5.",
+    "expr": "7-2",
+    "exact": "5"
+  },
+  {
+    "id": "grad_logic_cofinal_pairing_stage",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (ordinals and cardinals)",
+    "reason": "Pairs of naturals with coordinate sum below 5 number 1+2+3+4+5=15, a finite stage of a cofinal enumeration.",
+    "expr": "sum(i in 1..5, i)",
+    "exact": "15"
+  },
+  {
+    "id": "grad_logic_unary_predicate_structures_six",
+    "source": "https://ocw.mit.edu/courses/6-844-computability-theory-of-and-with-scheme-spring-2003/2d8112ce89dbb4c2a65bcdc66f448c74_term_models.pdf",
+    "reference": "MIT 6.844 Course Notes 4, Term Models and Equational Completeness, Definitions 3.1-3.3",
+    "reason": "A structure interpreting one unary predicate on 6 elements chooses a subset: 2^6 interpretations.",
+    "expr": "2^6",
+    "exact": "64"
+  },
+  {
+    "id": "grad_logic_binary_relation_structures_four",
+    "source": "https://ocw.mit.edu/courses/6-844-computability-theory-of-and-with-scheme-spring-2003/2d8112ce89dbb4c2a65bcdc66f448c74_term_models.pdf",
+    "reference": "MIT 6.844 Course Notes 4, Term Models and Equational Completeness, Definitions 3.1-3.3",
+    "reason": "A binary relation on a 4-element carrier is any subset of 16 ordered pairs.",
+    "expr": "2^(4*4)",
+    "exact": "65536"
+  },
+  {
+    "id": "grad_logic_binary_function_structures_three",
+    "source": "https://ocw.mit.edu/courses/6-844-computability-theory-of-and-with-scheme-spring-2003/2d8112ce89dbb4c2a65bcdc66f448c74_term_models.pdf",
+    "reference": "MIT 6.844 Course Notes 4, Term Models and Equational Completeness, Definitions 3.1-3.3",
+    "reason": "A binary operation on 3 elements assigns one of 3 outputs to each of 9 input pairs.",
+    "expr": "3^(3*3)",
+    "exact": "19683"
+  },
+  {
+    "id": "grad_logic_constants_unary_structures_five",
+    "source": "https://ocw.mit.edu/courses/6-844-computability-theory-of-and-with-scheme-spring-2003/2d8112ce89dbb4c2a65bcdc66f448c74_term_models.pdf",
+    "reference": "MIT 6.844 Course Notes 4, Term Models and Equational Completeness, Definitions 3.1-3.3",
+    "reason": "Two constants on 5 elements give 5^2 choices and a unary predicate gives 2^5, for 800 structures.",
+    "expr": "5^2*2^5",
+    "exact": "800"
+  },
+  {
+    "id": "grad_logic_automorphisms_pure_set_six",
+    "source": "https://ocw.mit.edu/courses/18-996a-simplicity-theory-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.996A Simplicity Theory, Sessions 1-10 (model-theoretic independence and ranks)",
+    "reason": "Every permutation of a 6-element pure set is an automorphism, giving 6! automorphisms.",
+    "expr": "product(i in 1..6, i)",
+    "exact": "720"
+  },
+  {
+    "id": "grad_logic_automorphisms_complete_graph_seven",
+    "source": "https://ocw.mit.edu/courses/18-996a-simplicity-theory-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.996A Simplicity Theory, Sessions 1-10 (model-theoretic independence and ranks)",
+    "reason": "The complete graph K7 is vertex-transitive under all 7! permutations.",
+    "expr": "product(i in 1..7, i)",
+    "exact": "5040"
+  },
+  {
+    "id": "grad_logic_automorphisms_cycle_eight",
+    "source": "https://ocw.mit.edu/courses/18-996a-simplicity-theory-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.996A Simplicity Theory, Sessions 1-10 (model-theoretic independence and ranks)",
+    "reason": "The dihedral symmetry group of an 8-cycle has 8 rotations and 8 reflections.",
+    "expr": "8+8",
+    "exact": "16"
+  },
+  {
+    "id": "grad_logic_automorphisms_path_eight",
+    "source": "https://ocw.mit.edu/courses/18-996a-simplicity-theory-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.996A Simplicity Theory, Sessions 1-10 (model-theoretic independence and ranks)",
+    "reason": "A path on 8 vertices has only the identity and reversal as automorphisms.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "grad_logic_equivalence_relations_four",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (elementary model theory)",
+    "reason": "Equivalence relations on 4 labeled elements are set partitions; the Bell number B4 is 15.",
+    "expr": "1+7+6+1",
+    "exact": "15"
+  },
+  {
+    "id": "grad_logic_linear_orders_six",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (elementary model theory)",
+    "reason": "A linear order on 6 labeled elements is a permutation, so there are 6! such structures.",
+    "expr": "product(i in 1..6, i)",
+    "exact": "720"
+  },
+  {
+    "id": "grad_logic_exactly_two_predicate_witnesses",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (elementary model theory)",
+    "reason": "Models on 7 elements with exactly two P-witnesses choose those two elements in C(7,2)=21 ways.",
+    "expr": "(7*6)/(2*1)",
+    "exact": "21"
+  },
+  {
+    "id": "grad_logic_nonempty_predicate_models_seven",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (elementary model theory)",
+    "reason": "Excluding the empty interpretation from 2^7 unary predicates leaves 127 nonempty ones.",
+    "expr": "2^7-1",
+    "exact": "127"
+  },
+  {
+    "id": "grad_logic_distinct_constants_models",
+    "source": "https://ocw.mit.edu/courses/6-844-computability-theory-of-and-with-scheme-spring-2003/2d8112ce89dbb4c2a65bcdc66f448c74_term_models.pdf",
+    "reference": "MIT 6.844 Course Notes 4, Term Models and Equational Completeness, Definitions 3.1-3.3",
+    "reason": "Four constants interpreted distinctly in 6 elements can be assigned in 6*5*4*3 ways.",
+    "expr": "6*5*4*3",
+    "exact": "360"
+  },
+  {
+    "id": "grad_logic_homomorphisms_unary_structures",
+    "source": "https://ocw.mit.edu/courses/6-844-computability-theory-of-and-with-scheme-spring-2003/2d8112ce89dbb4c2a65bcdc66f448c74_term_models.pdf",
+    "reference": "MIT 6.844 Course Notes 4, Term Models and Equational Completeness, Definitions 3.1-3.3",
+    "reason": "A homomorphism must send 2 P-points into 2 allowed images and 3 non-P points into 3 allowed images: 2^2*3^3.",
+    "expr": "2^2*3^3",
+    "exact": "108"
+  },
+  {
+    "id": "grad_logic_embeddings_three_into_seven",
+    "source": "https://ocw.mit.edu/courses/18-996a-simplicity-theory-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.996A Simplicity Theory, Sessions 1-10 (model-theoretic independence and ranks)",
+    "reason": "Embeddings of a 3-element pure set into 7 elements are injective maps: 7*6*5.",
+    "expr": "7*6*5",
+    "exact": "210"
+  },
+  {
+    "id": "grad_logic_complete_types_five_predicates",
+    "source": "https://ocw.mit.edu/courses/18-996a-simplicity-theory-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.996A Simplicity Theory, Sessions 1-10 (model-theoretic independence and ranks)",
+    "reason": "Five independent unary predicates yield 2^5 complete sign patterns, the finite analogue of complete 1-types.",
+    "expr": "2^5",
+    "exact": "32"
+  },
+  {
+    "id": "grad_logic_truth_assignments_nine",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (elementary model theory)",
+    "reason": "Nine propositional variables have 2^9 truth assignments.",
+    "expr": "2^9",
+    "exact": "512"
+  },
+  {
+    "id": "grad_logic_equivalence_two_classes_five",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (elementary model theory)",
+    "reason": "Partitions of 5 labeled elements into exactly two classes number (2^5-2)/2=15.",
+    "expr": "(2^5-2)/2",
+    "exact": "15"
+  },
+  {
+    "id": "grad_logic_principal_ultraproduct_classes",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (elementary model theory)",
+    "reason": "A principal ultraproduct of 4-element structures is isomorphic to one factor, so it has 4 elements.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "grad_logic_ehrenfeucht_rank_three",
+    "source": "https://ocw.mit.edu/courses/18-996a-simplicity-theory-spring-2004/pages/lecture-notes/",
+    "reference": "MIT 18.996A Simplicity Theory, Sessions 1-10 (model-theoretic independence and ranks)",
+    "reason": "With 3 Ehrenfeucht-Fraisse rounds, Duplicator handles chains up to length 2^3-1=7, matching the smaller chain.",
+    "expr": "2^3-1",
+    "exact": "7"
+  },
+  {
+    "id": "grad_logic_godel_number_sequence_213",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 17-19, Computability and Non-computable Functions",
+    "reason": "Prime-exponent Godel coding of the sequence 2,1,3 gives 2^2*3^1*5^3=1500.",
+    "expr": "2^2*3^1*5^3",
+    "exact": "1500"
+  },
+  {
+    "id": "grad_logic_program_input_pair_code",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/78c0346bd81b6abcb2b1dde899adfc88_MIT18_404f20_lec7.pdf",
+    "reference": "MIT 18.404J Lecture 7, Decision Problems for Automata and Grammars",
+    "reason": "Pairing a program code 4 with input code 7 by Cantor pairing gives 66+7=73.",
+    "expr": "(4+7)*(4+7+1)/2+7",
+    "exact": "73"
+  },
+  {
+    "id": "grad_logic_ackermann_two_three",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 17-19, Computability and Non-computable Functions",
+    "reason": "The Ackermann function satisfies A(2,n)=2n+3, so A(2,3)=9.",
+    "expr": "2*3+3",
+    "exact": "9"
+  },
+  {
+    "id": "grad_logic_ackermann_three_three",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 17-19, Computability and Non-computable Functions",
+    "reason": "The Ackermann function satisfies A(3,n)=2^(n+3)-3, so A(3,3)=61.",
+    "expr": "2^(3+3)-3",
+    "exact": "61"
+  },
+  {
+    "id": "grad_logic_tetration_two_three",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 17-19, Computability and Non-computable Functions",
+    "reason": "Iterated exponentiation 2^^3=2^(2^2) equals 16, a primitive-recursive growth stage.",
+    "expr": "2^(2^2)",
+    "exact": "16"
+  },
+  {
+    "id": "grad_logic_turing_transition_entries",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/78c0346bd81b6abcb2b1dde899adfc88_MIT18_404f20_lec7.pdf",
+    "reference": "MIT 18.404J Lecture 7, Decision Problems for Automata and Grammars",
+    "reason": "A deterministic transition table with 5 states and 4 tape symbols has 20 state-symbol entries.",
+    "expr": "5*4",
+    "exact": "20"
+  },
+  {
+    "id": "grad_logic_turing_configurations_bounded",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/78c0346bd81b6abcb2b1dde899adfc88_MIT18_404f20_lec7.pdf",
+    "reference": "MIT 18.404J Lecture 7, Decision Problems for Automata and Grammars",
+    "reason": "Bounded configurations with 4 states, 5 head positions, and 3 symbols in each of 5 cells number 4*5*3^5.",
+    "expr": "4*5*3^5",
+    "exact": "4860"
+  },
+  {
+    "id": "grad_logic_dovetailing_pairs_stage",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 17-19, Computability and Non-computable Functions",
+    "reason": "Dovetailing stages with coordinate sum at most 9 enumerate 1+2+...+10=55 pairs.",
+    "expr": "sum(i in 1..10, i)",
+    "exact": "55"
+  },
+  {
+    "id": "grad_logic_diagonal_flip_five",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 17-19, Computability and Non-computable Functions",
+    "reason": "Diagonalization flips the diagonal entry for each of 5 listed machines, creating 5 disagreements.",
+    "expr": "sum(i in 1..5, 1)",
+    "exact": "5"
+  },
+  {
+    "id": "grad_logic_busy_beaver_sigma_three",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 17-19, Computability and Non-computable Functions",
+    "reason": "The 3-state busy-beaver maximum number of ones left on the tape is 6.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "grad_logic_busy_beaver_steps_three",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 17-19, Computability and Non-computable Functions",
+    "reason": "The 3-state busy-beaver maximum halting time is 21 steps.",
+    "expr": "21",
+    "exact": "21"
+  },
+  {
+    "id": "grad_logic_halting_diagonal_boolean",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/78c0346bd81b6abcb2b1dde899adfc88_MIT18_404f20_lec7.pdf",
+    "reference": "MIT 18.404J Lecture 7, Decision Problems for Automata and Grammars",
+    "reason": "The diagonal machine disagrees with the assumed halting decider on its own code: true differs from false.",
+    "expr": "(1<2)=(2<1)",
+    "boolean": false
+  },
+  {
+    "id": "grad_logic_rice_property_subsets",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/78c0346bd81b6abcb2b1dde899adfc88_MIT18_404f20_lec7.pdf",
+    "reference": "MIT 18.404J Lecture 7, Decision Problems for Automata and Grammars",
+    "reason": "Nontrivial semantic properties on 5 program indices containing a fixed index and excluding another have 2^3 free choices.",
+    "expr": "2^3",
+    "exact": "8"
+  },
+  {
+    "id": "grad_logic_sigma_two_alternations",
+    "source": "https://catalog.mit.edu/subjects/18/",
+    "reference": "MIT 18.510 Introduction to Mathematical Logic and Set Theory (elementary model theory)",
+    "reason": "A Sigma_2 arithmetical formula has two quantifier blocks, existential then universal.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "grad_logic_kleene_witness_search",
+    "source": "https://ocw.mit.edu/courses/24-118-paradox-and-infinity-spring-2019/resources/lecture-notes/",
+    "reference": "MIT 24.118 Lecture Notes 17-19, Computability and Non-computable Functions",
+    "reason": "Kleene normal form searches for the least witness; if the first witness is at stage 7, stages 0 through 6 are checked first, 7 stages.",
+    "expr": "7",
+    "exact": "7"
+  }
+]

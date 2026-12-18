@@ -1,0 +1,610 @@
+[
+  {
+    "id": "mech23_resultant_magnitude",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 2, forces and equilibrium",
+    "reason": "Resultant of perpendicular 6 and 8 force components is sqrt(36+64)=10.",
+    "expr": "sqrt(6^2+8^2)",
+    "exact": "10"
+  },
+  {
+    "id": "mech23_force_component_x",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 2, forces and equilibrium",
+    "reason": "A 50 force with direction cosine 3/5 has x-component 50*3/5=30.",
+    "expr": "50*3/5",
+    "exact": "30"
+  },
+  {
+    "id": "mech23_force_component_y",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 2, forces and equilibrium",
+    "reason": "A 50 force with direction sine 4/5 has y-component 50*4/5=40.",
+    "expr": "50*4/5",
+    "exact": "40"
+  },
+  {
+    "id": "mech23_moment_force_distance",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 1, forces and moments",
+    "reason": "Moment is force times perpendicular distance: 120*(3/2)=180.",
+    "expr": "120*3/2",
+    "exact": "180"
+  },
+  {
+    "id": "mech23_couple_moment",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 1, forces and moments",
+    "reason": "A couple of two 40 forces separated by 3 has moment 40*3=120.",
+    "expr": "40*3",
+    "exact": "120"
+  },
+  {
+    "id": "mech23_beam_reaction_right",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 2, equilibrium equations",
+    "reason": "Moment equilibrium about the left support of a span-6 beam with load 90 at distance 2 gives right reaction 90*2/6=30.",
+    "expr": "90*2/6",
+    "exact": "30"
+  },
+  {
+    "id": "mech23_beam_reaction_left",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 2, equilibrium equations",
+    "reason": "The left reaction carries the complementary share 90*(6-2)/6=60.",
+    "expr": "90*(6-2)/6",
+    "exact": "60"
+  },
+  {
+    "id": "mech23_uniform_load_reaction",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 5, shear and bending moment",
+    "reason": "Each support of a simply supported beam under uniform load w=12 over span 5 carries wL/2=30.",
+    "expr": "12*5/2",
+    "exact": "30"
+  },
+  {
+    "id": "mech23_central_load_max_moment",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 5, shear and bending moment",
+    "reason": "Central point load 80 on span 4 gives maximum moment PL/4=80.",
+    "expr": "80*4/4",
+    "exact": "80"
+  },
+  {
+    "id": "mech23_uniform_load_max_moment",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 5, shear and bending moment",
+    "reason": "Uniform load w=16 on span 6 gives maximum moment wL^2/8=16*36/8=72.",
+    "expr": "16*6^2/8",
+    "exact": "72"
+  },
+  {
+    "id": "mech23_truss_diagonal_force",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 3, planar trusses",
+    "reason": "A diagonal with vertical direction sine 4/5 balancing a downward joint load 60 carries compression -60/(4/5)=-75.",
+    "expr": "-60*5/4",
+    "exact": "-75"
+  },
+  {
+    "id": "mech23_truss_horizontal_component",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 3, planar trusses",
+    "reason": "The horizontal component of a 75 diagonal force with direction cosine 3/5 is 45.",
+    "expr": "75*3/5",
+    "exact": "45"
+  },
+  {
+    "id": "mech23_limiting_friction",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 4, friction",
+    "reason": "Limiting static friction is mu_s*N=(3/10)*200=60.",
+    "expr": "3/10*200",
+    "exact": "60"
+  },
+  {
+    "id": "mech23_friction_angle",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 4, friction",
+    "reason": "Friction angle phi satisfies tan(phi)=mu_s=3/10, so phi=atan(3/10). Approx value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(atan(3/10), digits: 16)",
+    "approx": 0.291456794477867,
+    "atol": 1e-14
+  },
+  {
+    "id": "mech23_incline_normal_force",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 4, friction",
+    "reason": "Weight 100 on an incline with cos=4/5 gives normal force 100*4/5=80.",
+    "expr": "100*4/5",
+    "exact": "80"
+  },
+  {
+    "id": "mech23_incline_downslope_component",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 4, friction",
+    "reason": "Weight 100 on an incline with sin=3/5 gives downslope component 100*3/5=60.",
+    "expr": "100*3/5",
+    "exact": "60"
+  },
+  {
+    "id": "mech23_required_friction_coefficient",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 4, friction",
+    "reason": "Holding on the incline needs mu>=tan(theta)=(3/5)/(4/5)=3/4.",
+    "expr": "(3/5)/(4/5)",
+    "exact": "3/4"
+  },
+  {
+    "id": "mech23_belt_friction_ratio",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 4, friction",
+    "reason": "Capstan ratio T2/T1=exp(mu*beta) with mu=1/4 and wrap angle beta=2 gives exp(1/2). Approx value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(1/4*2), digits: 16)",
+    "approx": 1.648721270700128,
+    "atol": 1e-14
+  },
+  {
+    "id": "mech23_composite_centroid_x",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 2, equilibrium and centroids",
+    "reason": "Composite centroid x=(12*1+8*4)/(12+8)=44/20=11/5.",
+    "expr": "(12*1+8*4)/(12+8)",
+    "exact": "11/5"
+  },
+  {
+    "id": "mech23_triangle_centroid_height",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 2, equilibrium and centroids",
+    "reason": "A triangle centroid lies one third of height 9 above the base: 3.",
+    "expr": "9/3",
+    "exact": "3"
+  },
+  {
+    "id": "mech23_semicircle_centroid",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 2, equilibrium and centroids",
+    "reason": "Semicircle radius 3 centroid from the diameter is 4r/(3pi)=4/pi. Approx value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(4/pi, digits: 16)",
+    "approx": 1.273239544735163,
+    "atol": 1e-14
+  },
+  {
+    "id": "mech23_rectangle_second_moment",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 20, pure bending",
+    "reason": "Rectangle b=6,h=4 centroidal second moment bh^3/12=6*64/12=32.",
+    "expr": "6*4^3/12",
+    "exact": "32"
+  },
+  {
+    "id": "mech23_parallel_axis_second_moment",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 20, pure bending",
+    "reason": "Parallel-axis transfer adds A*d^2=24*4=96 to centroidal 32, giving 128.",
+    "expr": "32+24*2^2",
+    "exact": "128"
+  },
+  {
+    "id": "mech23_circle_polar_moment",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 24, torsion",
+    "reason": "Solid circle radius 2 polar second moment pi*r^4/2=8*pi. Approx value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(pi*2^4/2, digits: 16)",
+    "approx": 25.132741228718345,
+    "atol": 1e-14
+  },
+  {
+    "id": "mech23_radius_of_gyration",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 20, pure bending",
+    "reason": "Radius of gyration sqrt(I/A)=sqrt(128/32)=2.",
+    "expr": "sqrt(128/32)",
+    "exact": "2"
+  },
+  {
+    "id": "mech23_const_accel_velocity",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, particle kinematics",
+    "reason": "v=v0+a*t=5+3*4=17.",
+    "expr": "5+3*4",
+    "exact": "17"
+  },
+  {
+    "id": "mech23_const_accel_displacement",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, particle kinematics",
+    "reason": "Displacement v0*t+a*t^2/2=5*4+3*16/2=44.",
+    "expr": "5*4+3*4^2/2",
+    "exact": "44"
+  },
+  {
+    "id": "mech23_velocity_distance_relation",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, particle kinematics",
+    "reason": "v=sqrt(v0^2+2*a*s)=sqrt(25+144)=13.",
+    "expr": "sqrt(5^2+2*6*12)",
+    "exact": "13"
+  },
+  {
+    "id": "mech23_projectile_range",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, particle kinematics",
+    "reason": "With g=10, speed 20 and sin(2theta)=4/5, range=v^2*sin(2theta)/g=32.",
+    "expr": "20^2*(4/5)/10",
+    "exact": "32"
+  },
+  {
+    "id": "mech23_projectile_max_height",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, particle kinematics",
+    "reason": "Vertical launch component 20*(3/5)=12 with g=10 gives height 12^2/(2*10)=36/5.",
+    "expr": "(20*3/5)^2/(2*10)",
+    "exact": "36/5"
+  },
+  {
+    "id": "mech23_normal_acceleration",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, curvilinear kinematics",
+    "reason": "Normal acceleration v^2/r=12^2/6=24.",
+    "expr": "12^2/6",
+    "exact": "24"
+  },
+  {
+    "id": "mech23_tangential_acceleration",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, rigid-body kinematics",
+    "reason": "Tangential acceleration r*alpha=3*4=12.",
+    "expr": "3*4",
+    "exact": "12"
+  },
+  {
+    "id": "mech23_angular_velocity_const_alpha",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, rigid-body kinematics",
+    "reason": "omega=omega0+alpha*t=2+3*5=17.",
+    "expr": "2+3*5",
+    "exact": "17"
+  },
+  {
+    "id": "mech23_newton_acceleration",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, Newton second law",
+    "reason": "a=F/m=90/15=6.",
+    "expr": "90/15",
+    "exact": "6"
+  },
+  {
+    "id": "mech23_atwood_acceleration",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, Newton second law",
+    "reason": "Atwood acceleration (5-3)*10/(5+3)=5/2 with g=10.",
+    "expr": "(5-3)*10/(5+3)",
+    "exact": "5/2"
+  },
+  {
+    "id": "mech23_incline_sliding_acceleration",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, friction dynamics",
+    "reason": "a=g(sin(theta)-mu*cos(theta))=10*(3/5-(1/4)*(4/5))=4.",
+    "expr": "10*(3/5-1/4*4/5)",
+    "exact": "4"
+  },
+  {
+    "id": "mech23_linear_momentum",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, linear momentum",
+    "reason": "Momentum m*v=12*7=84.",
+    "expr": "12*7",
+    "exact": "84"
+  },
+  {
+    "id": "mech23_impulse_average_force",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, impulse-momentum",
+    "reason": "Impulse of average force 30 over time 4 is 120.",
+    "expr": "30*4",
+    "exact": "120"
+  },
+  {
+    "id": "mech23_elastic_collision_velocity",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, collisions",
+    "reason": "Elastic collision: mass 3 at speed 8 hitting stationary mass 1 leaves at (3-1)/(3+1)*8=4.",
+    "expr": "(3-1)/(3+1)*8",
+    "exact": "4"
+  },
+  {
+    "id": "mech23_inelastic_collision_velocity",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, collisions",
+    "reason": "Perfectly inelastic collision conserves momentum: (3*8)/(3+1)=6.",
+    "expr": "3*8/(3+1)",
+    "exact": "6"
+  },
+  {
+    "id": "mech23_kinetic_energy",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, work-energy",
+    "reason": "Kinetic energy m*v^2/2=10*36/2=180.",
+    "expr": "10*6^2/2",
+    "exact": "180"
+  },
+  {
+    "id": "mech23_work_angled_force",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, work-energy",
+    "reason": "Work F*d*cos(theta)=50*6*(3/5)=180.",
+    "expr": "50*6*3/5",
+    "exact": "180"
+  },
+  {
+    "id": "mech23_spring_potential_energy",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, work-energy",
+    "reason": "Spring energy k*x^2/2=200*(3/2)^2/2=225.",
+    "expr": "200*(3/2)^2/2",
+    "exact": "225"
+  },
+  {
+    "id": "mech23_rotational_kinetic_energy",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Lecture 9, kinetics of rigid bodies",
+    "reason": "Rotational kinetic energy I*omega^2/2=6*16/2=48.",
+    "expr": "6*4^2/2",
+    "exact": "48"
+  },
+  {
+    "id": "mech23_rod_moment_of_inertia_center",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Lecture 11, moments of inertia",
+    "reason": "Thin rod mass 12 length 2 about center: M*L^2/12=4.",
+    "expr": "12*2^2/12",
+    "exact": "4"
+  },
+  {
+    "id": "mech23_rod_moment_of_inertia_end",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Lecture 11, moments of inertia",
+    "reason": "Thin rod mass 12 length 2 about an end: M*L^2/3=16.",
+    "expr": "12*2^2/3",
+    "exact": "16"
+  },
+  {
+    "id": "mech23_rolling_cylinder_acceleration",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Lecture 12, rolling rigid bodies",
+    "reason": "Solid cylinder rolling without slipping: a=g*sin(theta)/(1+1/2)=10*(3/5)/(3/2)=4.",
+    "expr": "10*(3/5)/(3/2)",
+    "exact": "4"
+  },
+  {
+    "id": "mech23_pendulum_period",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, oscillations",
+    "reason": "Small-angle period 2*pi*sqrt(L/g) with L=5/2 and g=10 equals pi. Approx value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(2*pi*sqrt((5/2)/10), digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "mech23_spring_mass_natural_frequency",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, oscillations",
+    "reason": "Natural frequency sqrt(k/m)=sqrt(200/8)=5.",
+    "expr": "sqrt(200/8)",
+    "exact": "5"
+  },
+  {
+    "id": "mech23_damping_ratio",
+    "source": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/resources/lecture-notes/",
+    "reference": "MIT 2.003J Dynamics and Control I, oscillations",
+    "reason": "Damping ratio c/(2*sqrt(k*m))=10/(2*sqrt(100*4))=1/4.",
+    "expr": "10/(2*sqrt(100*4))",
+    "exact": "1/4"
+  },
+  {
+    "id": "mech23_axial_stress",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 12, multiaxial stress",
+    "reason": "Axial stress P/A=480/12=40 in consistent scaled units.",
+    "expr": "480/12",
+    "exact": "40"
+  },
+  {
+    "id": "mech23_axial_strain",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 14, strain",
+    "reason": "Axial strain elongation/length=(1/5)/10=1/50.",
+    "expr": "(1/5)/10",
+    "exact": "1/50"
+  },
+  {
+    "id": "mech23_youngs_modulus",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 8, uniaxial loading and material properties",
+    "reason": "E=stress/strain=40/(1/50)=2000 in scaled units.",
+    "expr": "40/(1/50)",
+    "exact": "2000"
+  },
+  {
+    "id": "mech23_axial_elongation",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 7, force-deformation relationships",
+    "reason": "Elongation P*L/(A*E)=480*10/(12*2000)=1/5.",
+    "expr": "480*10/(12*2000)",
+    "exact": "1/5"
+  },
+  {
+    "id": "mech23_thermal_strain",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 15, stress-strain-temperature",
+    "reason": "Free thermal strain alpha*deltaT=(1/1000)*50=1/20 in scaled units.",
+    "expr": "1/1000*50",
+    "exact": "1/20"
+  },
+  {
+    "id": "mech23_constrained_thermal_stress",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 15, stress-strain-temperature",
+    "reason": "Fully constrained thermal stress magnitude E*alpha*deltaT=2000*(1/20)=100.",
+    "expr": "2000*1/20",
+    "exact": "100"
+  },
+  {
+    "id": "mech23_poisson_lateral_strain",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 14, multiaxial strain",
+    "reason": "Lateral strain -nu*axial strain=-(3/10)*(1/50)=-3/500.",
+    "expr": "-3/10*1/50",
+    "exact": "-3/500"
+  },
+  {
+    "id": "mech23_shear_modulus_from_young",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 14, multiaxial stress-strain",
+    "reason": "G=E/(2(1+nu)) with E=2600 and nu=3/10 gives 2600/(13/5)=1000.",
+    "expr": "2600/(2*(1+3/10))",
+    "exact": "1000"
+  },
+  {
+    "id": "mech23_bulk_modulus_from_young",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 14, multiaxial stress-strain",
+    "reason": "K=E/(3(1-2nu)) with E=2400 and nu=1/4 gives 2400/(3/2)=1600.",
+    "expr": "2400/(3*(1-2*1/4))",
+    "exact": "1600"
+  },
+  {
+    "id": "mech23_principal_stress_max",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 16, principal stress",
+    "reason": "Mean stress 50 plus Mohr radius sqrt(30^2+40^2)=50 gives principal maximum 100.",
+    "expr": "(80+20)/2+sqrt(((80-20)/2)^2+40^2)",
+    "exact": "100"
+  },
+  {
+    "id": "mech23_principal_stress_min",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 16, principal stress",
+    "reason": "Mean stress 50 minus Mohr radius 50 gives principal minimum 0.",
+    "expr": "(80+20)/2-sqrt(((80-20)/2)^2+40^2)",
+    "exact": "0"
+  },
+  {
+    "id": "mech23_max_inplane_shear_stress",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 16, principal stress",
+    "reason": "Maximum in-plane shear is the Mohr radius sqrt(30^2+40^2)=50.",
+    "expr": "sqrt(((80-20)/2)^2+40^2)",
+    "exact": "50"
+  },
+  {
+    "id": "mech23_von_mises_biaxial",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 18, failure of materials",
+    "reason": "Von Mises stress for sx=50, sy=-50, tau=0 is sqrt(50^2-50*(-50)+(-50)^2)=sqrt(7500). Approx value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(50^2-50*(-50)+(-50)^2), digits: 16)",
+    "approx": 86.60254037844386,
+    "atol": 1e-14
+  },
+  {
+    "id": "mech23_thin_cylinder_hoop_stress",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 15, thin-walled pressure vessels",
+    "reason": "Hoop stress p*r/t=6*10/2=30.",
+    "expr": "6*10/2",
+    "exact": "30"
+  },
+  {
+    "id": "mech23_thin_cylinder_longitudinal_stress",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 15, thin-walled pressure vessels",
+    "reason": "Longitudinal stress p*r/(2t)=6*10/4=15.",
+    "expr": "6*10/(2*2)",
+    "exact": "15"
+  },
+  {
+    "id": "mech23_thin_sphere_stress",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 15, thin-walled pressure vessels",
+    "reason": "Spherical vessel membrane stress p*r/(2t)=8*10/4=20.",
+    "expr": "8*10/(2*2)",
+    "exact": "20"
+  },
+  {
+    "id": "mech23_torsion_shear_stress",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 24, torsion",
+    "reason": "Torsional shear T*r/J=600*2/30=40 in scaled units.",
+    "expr": "600*2/30",
+    "exact": "40"
+  },
+  {
+    "id": "mech23_angle_of_twist",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 24, torsion",
+    "reason": "Angle of twist T*L/(G*J)=600*5/(1000*30)=1/10 radian.",
+    "expr": "600*5/(1000*30)",
+    "exact": "1/10"
+  },
+  {
+    "id": "mech23_bending_stress",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 20, pure bending",
+    "reason": "Bending stress M*y/I=900*2/60=30 in scaled units.",
+    "expr": "900*2/60",
+    "exact": "30"
+  },
+  {
+    "id": "mech23_rectangle_section_modulus",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 20, pure bending",
+    "reason": "Rectangle section modulus b*h^2/6=3*16/6=8.",
+    "expr": "3*4^2/6",
+    "exact": "8"
+  },
+  {
+    "id": "mech23_cantilever_tip_deflection",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 22, beam deflection",
+    "reason": "Cantilever tip deflection P*L^3/(3EI)=30*8/(3*2000*2)=1/50 in scaled units.",
+    "expr": "30*2^3/(3*2000*2)",
+    "exact": "1/50"
+  },
+  {
+    "id": "mech23_simply_supported_center_deflection",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 22, beam deflection",
+    "reason": "Center deflection P*L^3/(48EI)=480*8/(48*2000*2)=1/50 in scaled units.",
+    "expr": "480*2^3/(48*2000*2)",
+    "exact": "1/50"
+  },
+  {
+    "id": "mech23_euler_buckling_load",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 21, moment-curvature and stability",
+    "reason": "Euler load pi^2*E*I/(K*L)^2 with E=2000,I=2,K*L=10 gives 40*pi^2. Approx value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(pi^2*2000*2/10^2, digits: 16)",
+    "approx": 394.78417604357435,
+    "atol": 1e-14
+  },
+  {
+    "id": "mech23_strain_energy_density",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 26, energy methods",
+    "reason": "Elastic strain-energy density sigma^2/(2E)=40^2/(4000)=2/5.",
+    "expr": "40^2/(2*2000)",
+    "exact": "2/5"
+  },
+  {
+    "id": "mech23_true_strain",
+    "source": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+    "reference": "MIT 2.001 Lecture 8, uniaxial loading and material properties",
+    "reason": "True strain log(1+engineering strain)=log(11/10) for engineering strain 1/10. Approx value rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(log(11/10), digits: 16)",
+    "approx": 0.095310179804325,
+    "atol": 1e-14
+  }
+]

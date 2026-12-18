@@ -1,0 +1,616 @@
+[
+  {
+    "id": "geophys2_free_air_correction_500m",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.7",
+    "reason": "Free-air correction is 0.3086 mGal per metre; at 500 m it is 154.3 mGal.",
+    "expr": "(3086/10000)*500",
+    "exact": "1543/10"
+  },
+  {
+    "id": "geophys2_bouguer_slab_100m",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.7",
+    "reason": "Bouguer slab correction 0.0419*rho*h mGal with rho=2.67 g/cm3 and h=100 m.",
+    "expr": "(419/10000)*(267/100)*100",
+    "exact": "111873/10000"
+  },
+  {
+    "id": "geophys2_gravity_altitude_ratio_64km",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.2",
+    "reason": "Inverse-square gravity at R=6400 km, h=64 km gives (6400/6464)^2=(100/101)^2.",
+    "expr": "(6400/6464)^2",
+    "exact": "10000/10201"
+  },
+  {
+    "id": "geophys2_gravity_uniform_sphere_half_radius",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.2",
+    "reason": "Inside a uniform sphere g grows linearly with r, so at r=R/2 it is half the surface value.",
+    "expr": "(1/2)",
+    "exact": "1/2"
+  },
+  {
+    "id": "geophys2_escape_velocity_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.1",
+    "reason": "Escape speed sqrt(2 g R) with scaled g=10 m/s2 and R=5,000,000 m is sqrt(10^8)=10000 m/s.",
+    "expr": "sqrt(2*10*5000000)",
+    "exact": "10000"
+  },
+  {
+    "id": "geophys2_orbital_velocity_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.1",
+    "reason": "Circular orbital speed sqrt(g R) with g=10 and R=6,400,000 m. Rounded to 15 decimals; stated atol covers rounding at this magnitude.",
+    "expr": "numeric(sqrt(10*6400000), digits: 16)",
+    "approx": 8000.0,
+    "atol": 1e-11
+  },
+  {
+    "id": "geophys2_kepler_period_ratio_fourfold_axis",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.1",
+    "reason": "Kepler's third law: period scales as a^(3/2), so a fourfold axis gives 8 times the period.",
+    "expr": "4^(3/2)",
+    "exact": "8"
+  },
+  {
+    "id": "geophys2_moment_inertia_uniform_minus_earth",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.2",
+    "reason": "Uniform sphere factor 2/5 minus Earth's measured 0.3308 shows central mass concentration.",
+    "expr": "2/5-3308/10000",
+    "exact": "173/2500"
+  },
+  {
+    "id": "geophys2_j2_from_moment_difference",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.2",
+    "reason": "J2=(C-A)/(M a^2); scaled values C-A=1083, M a^2=1,000,000 give 0.001083.",
+    "expr": "1083/1000000",
+    "exact": "1083/1000000"
+  },
+  {
+    "id": "geophys2_earth_flattening_approx",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.1",
+    "reason": "Flattening (a-b)/a with a=6378 km and b=6357 km is 21/6378=7/2126.",
+    "expr": "(6378-6357)/6378",
+    "exact": "7/2126"
+  },
+  {
+    "id": "geophys2_geoid_undulation_from_potential",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.1",
+    "reason": "Geoid undulation N=T/g; T=98 m2/s2 and g=9.8 m/s2 give 10 m.",
+    "expr": "98/(98/10)",
+    "exact": "10"
+  },
+  {
+    "id": "geophys2_spherical_harmonic_coefficients_degree10",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.5",
+    "reason": "A degree-l spherical harmonic expansion has (l+1)^2 coefficients; l=10 gives 121.",
+    "expr": "(10+1)^2",
+    "exact": "121"
+  },
+  {
+    "id": "geophys2_upward_continuation_attenuation_ln2",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.5",
+    "reason": "Upward continuation attenuates as exp(-k z); with k z=ln 2 the factor is 1/2.",
+    "expr": "simplify(exp(-log(2)))",
+    "exact": "1/2"
+  },
+  {
+    "id": "geophys2_anomaly_wavelength_from_wavenumber",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.6",
+    "reason": "Wavelength lambda=2 pi/k with k=1/50 per km gives 100 pi km. Rounded to 15 decimals; stated atol covers rounding at this magnitude.",
+    "expr": "numeric(2*pi/(1/50), digits: 16)",
+    "approx": 314.1592653589793,
+    "atol": 1e-12
+  },
+  {
+    "id": "geophys2_airy_root_thickness",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.8",
+    "reason": "Airy root r=h rho_c/(rho_m-rho_c)=5*2.8/(3.3-2.8)=28 km.",
+    "expr": "5*(28/10)/((33/10)-(28/10))",
+    "exact": "28"
+  },
+  {
+    "id": "geophys2_pratt_density_deficit_ratio",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.8",
+    "reason": "Pratt compensation: density deficit fraction for 5 km elevation over 100 km compensation depth is 5/105=1/21.",
+    "expr": "5/(100+5)",
+    "exact": "1/21"
+  },
+  {
+    "id": "geophys2_isostatic_mass_balance_ratio",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.8",
+    "reason": "Equal mass columns: root/elevation ratio rho_c/(rho_m-rho_c)=2.8/0.5=28/5.",
+    "expr": "(28/10)/((33/10)-(28/10))",
+    "exact": "28/5"
+  },
+  {
+    "id": "geophys2_flexural_rigidity_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.9",
+    "reason": "Flexural rigidity D=E h^3/(12(1-nu^2)); scaled E=120, h=2, nu=1/2 gives 120*8/(12*3/4)=320/3.",
+    "expr": "120*2^3/(12*(1-(1/2)^2))",
+    "exact": "320/3"
+  },
+  {
+    "id": "geophys2_flexural_wavelength_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.9",
+    "reason": "Flexural wavelength 2 pi (D/(drho g))^(1/4) with scaled D=40000, drho g=10 gives 2 pi * 4000^(1/4). Rounded to 15 decimals; stated atol covers rounding at this magnitude.",
+    "expr": "numeric(2*pi*(40000/10)^(1/4), digits: 16)",
+    "approx": 49.96833358219134,
+    "atol": 1e-12
+  },
+  {
+    "id": "geophys2_sphere_anomaly_max_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.6",
+    "reason": "Peak anomaly of a buried sphere G dM/z^2 with scaled G dM=800 and z=20 gives 2 units.",
+    "expr": "800/20^2",
+    "exact": "2"
+  },
+  {
+    "id": "geophys2_sphere_anomaly_half_width_ratio",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.6",
+    "reason": "For a sphere anomaly the half-width/depth ratio is sqrt(2^(2/3)-1). Rounded to 15 decimals; stated atol covers rounding at this magnitude.",
+    "expr": "numeric(sqrt(2^(2/3)-1), digits: 16)",
+    "approx": 0.76642093654088,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys2_eotvos_correction_eastward",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.7",
+    "reason": "Eotvos correction about 7.5 V cos(lat) sin(heading) mGal; V=10 m/s eastward at the equator gives 75 mGal.",
+    "expr": "(75/10)*10*cos(0)*sin(pi/2)",
+    "exact": "75"
+  },
+  {
+    "id": "geophys2_normal_gravity_pole_equator_ratio",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.1",
+    "reason": "Normal gravity about 983 Gal at poles versus 978 Gal at equator, ratio 983/978.",
+    "expr": "983/978",
+    "exact": "983/978"
+  },
+  {
+    "id": "geophys2_centrifugal_acceleration_equator_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.1",
+    "reason": "Centrifugal acceleration omega^2 R scaled by 1000, omega=7.2921e-5 /s, R=6,378,000 m. Rounded to 15 decimals; stated atol covers rounding at this magnitude.",
+    "expr": "numeric(1000*(72921/1000000000)^2*6378000, digits: 16)",
+    "approx": 33.914837953098,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys2_tidal_acceleration_distance_scaling",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 2, Earth's Gravitational Field \u00a72.1",
+    "reason": "Tidal acceleration scales as 1/d^3, so doubling distance reduces it to 1/8.",
+    "expr": "1/2^3",
+    "exact": "1/8"
+  },
+  {
+    "id": "geophys2_dipole_pole_equator_ratio",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.4",
+    "reason": "A centered dipole field at the pole is twice its equatorial value at the same radius.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "geophys2_dipole_radial_falloff_double_radius",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.4",
+    "reason": "Dipole field falls as 1/r^3, so at twice the radius it is 1/8.",
+    "expr": "1/2^3",
+    "exact": "1/8"
+  },
+  {
+    "id": "geophys2_dipole_inclination_latitude45_degrees",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.4",
+    "reason": "Dipole inclination tan I=2 tan(lat); at latitude 45 degrees I=atan(2) in degrees. Rounded to 15 decimals; stated atol covers rounding at this magnitude.",
+    "expr": "numeric(atan(2)*180/pi, digits: 16)",
+    "approx": 63.43494882292201,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys2_paleolatitude_from_inclination60",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.14",
+    "reason": "Paleolatitude from tan(lat)=tan(I)/2 with I=60 degrees gives atan(sqrt(3)/2) in degrees. Rounded to 15 decimals; stated atol covers rounding at this magnitude.",
+    "expr": "numeric(atan(tan(pi/3)/2)*180/pi, digits: 16)",
+    "approx": 40.893394649130904,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys2_horizontal_intensity_from_total",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.1",
+    "reason": "Horizontal intensity H=F cos I; F=50000 nT and I=60 degrees give 25000 nT.",
+    "expr": "50000*cos(pi/3)",
+    "exact": "25000"
+  },
+  {
+    "id": "geophys2_vertical_intensity_from_total",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.1",
+    "reason": "Vertical intensity Z=F sin I; F=50000 nT and I=60 degrees give 25000 sqrt(3) nT. Rounded to 15 decimals; stated atol covers rounding at this magnitude.",
+    "expr": "numeric(50000*sin(pi/3), digits: 16)",
+    "approx": 43301.27018922193,
+    "atol": 1e-09
+  },
+  {
+    "id": "geophys2_total_intensity_pythagorean",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.1",
+    "reason": "Total intensity sqrt(H^2+Z^2) with H=30000 and Z=40000 nT is 50000 nT.",
+    "expr": "sqrt(30000^2+40000^2)",
+    "exact": "50000"
+  },
+  {
+    "id": "geophys2_declination_north_component",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.1",
+    "reason": "North component X=H cos D; H=20000 nT and declination 60 degrees give 10000 nT.",
+    "expr": "20000*cos(pi/3)",
+    "exact": "10000"
+  },
+  {
+    "id": "geophys2_declination_east_component",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.1",
+    "reason": "East component Y=H sin D; H=20000 nT and declination 60 degrees give 10000 sqrt(3) nT. Rounded to 15 decimals; stated atol covers rounding at this magnitude.",
+    "expr": "numeric(20000*sin(pi/3), digits: 16)",
+    "approx": 17320.508075688773,
+    "atol": 1e-10
+  },
+  {
+    "id": "geophys2_dipole_moment_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.4",
+    "reason": "Equatorial dipole field B=(mu0/4pi) m/R^3; in scaled units m=B R^3 with B=3 and R=2 gives 24.",
+    "expr": "3*2^3",
+    "exact": "24"
+  },
+  {
+    "id": "geophys2_magnetic_pressure_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.9",
+    "reason": "Magnetic pressure B^2/(2 mu0) in scaled units with B=6 and mu0=2 gives 9.",
+    "expr": "6^2/(2*2)",
+    "exact": "9"
+  },
+  {
+    "id": "geophys2_secular_variation_rate",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.8",
+    "reason": "Field changing 500 nT over 25 years has secular variation 20 nT per year.",
+    "expr": "500/25",
+    "exact": "20"
+  },
+  {
+    "id": "geophys2_half_spreading_rate_anomaly",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.17",
+    "reason": "A magnetic anomaly 60 km from the ridge formed 2 Myr ago implies half-spreading 30 km/Myr.",
+    "expr": "60/2",
+    "exact": "30"
+  },
+  {
+    "id": "geophys2_full_spreading_rate",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.17",
+    "reason": "Full spreading rate is twice the 30 km/Myr half rate, 60 km/Myr.",
+    "expr": "2*30",
+    "exact": "60"
+  },
+  {
+    "id": "geophys2_seafloor_age_from_distance",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.17",
+    "reason": "Age=distance/half-rate=150 km/(30 km/Myr)=5 Myr.",
+    "expr": "150/30",
+    "exact": "5"
+  },
+  {
+    "id": "geophys2_magnetic_reynolds_number_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.9",
+    "reason": "Magnetic Reynolds number Rm=mu0 sigma L v; scaled factors 2*5*10*3 give 300.",
+    "expr": "2*5*10*3",
+    "exact": "300"
+  },
+  {
+    "id": "geophys2_magnetic_diffusion_time_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.9",
+    "reason": "Magnetic diffusion time L^2/eta with L=100 and eta=25 scaled units is 400.",
+    "expr": "100^2/25",
+    "exact": "400"
+  },
+  {
+    "id": "geophys2_skin_depth_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.3",
+    "reason": "Skin depth sqrt(2/(mu sigma omega)) with scaled mu sigma omega=8 gives 1/2. Rounded to 15 decimals; stated atol covers rounding at this magnitude.",
+    "expr": "numeric(sqrt(2/8), digits: 16)",
+    "approx": 0.5,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys2_curie_depth_from_gradient",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.10",
+    "reason": "Curie temperature 580 C with gradient 29 C/km gives Curie depth 20 km.",
+    "expr": "580/29",
+    "exact": "20"
+  },
+  {
+    "id": "geophys2_magnetization_susceptibility",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.11",
+    "reason": "Induced magnetization M=chi H with chi=1/50 and H=40 A/m gives 4/5 A/m.",
+    "expr": "(1/50)*40",
+    "exact": "4/5"
+  },
+  {
+    "id": "geophys2_konigsberger_ratio",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.12",
+    "reason": "Konigsberger ratio Q=remanent/induced magnetization=6/2=3.",
+    "expr": "6/2",
+    "exact": "3"
+  },
+  {
+    "id": "geophys2_gauss_coefficient_power_degree1",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.6",
+    "reason": "Degree-1 power proportional to 2*(g^2+h^2); scaled g=3,h=4 gives 50.",
+    "expr": "2*(3^2+4^2)",
+    "exact": "50"
+  },
+  {
+    "id": "geophys2_downward_continuation_amplification",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.7",
+    "reason": "Downward continuation amplifies degree l by (R/(R-d))^(l+2); R=64,d=... scaled ratio 64/63, l=8. Rounded to 15 decimals; stated atol covers rounding at this magnitude.",
+    "expr": "numeric((64/63)^(8+2), digits: 16)",
+    "approx": 1.170561525124884,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys2_anomaly_attenuation_height",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.7",
+    "reason": "Potential-field anomaly attenuates as exp(-k z); k z=ln 4 gives factor 1/4.",
+    "expr": "simplify(exp(-log(4)))",
+    "exact": "1/4"
+  },
+  {
+    "id": "geophys2_reversal_frequency_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 3, Magnetic Field of the Earth \u00a73.15",
+    "reason": "Ten reversals in 5 Myr is a mean frequency of 2 reversals per Myr.",
+    "expr": "10/5",
+    "exact": "2"
+  },
+  {
+    "id": "geophys2_conductive_heat_flow",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.2",
+    "reason": "Conductive heat flow q=k dT/dz with k=3 W/mK and gradient 1/50 K/m is 3/50 W/m2.",
+    "expr": "3*(1/50)",
+    "exact": "3/50"
+  },
+  {
+    "id": "geophys2_geothermal_gradient_from_heat_flow",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.2",
+    "reason": "Gradient q/k with q=3/50 W/m2 and k=3 W/mK is 1/50 K/m, i.e. 20 K/km scaled by 1000.",
+    "expr": "1000*((3/50)/3)",
+    "exact": "20"
+  },
+  {
+    "id": "geophys2_temperature_at_depth_gradient",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.2",
+    "reason": "Temperature rise gradient*depth=25 K/km times 40 km is 1000 K.",
+    "expr": "25*40",
+    "exact": "1000"
+  },
+  {
+    "id": "geophys2_thermal_diffusivity_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.2",
+    "reason": "Thermal diffusivity kappa=k/(rho cp); scaled k=3, rho cp=3,000,000 gives 1/1,000,000 m2/s.",
+    "expr": "3/3000000",
+    "exact": "1/1000000"
+  },
+  {
+    "id": "geophys2_diffusion_length_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.2",
+    "reason": "Diffusion length sqrt(kappa t) with kappa=1/1000000 and t=10^10 s is 100 m.",
+    "expr": "sqrt((1/1000000)*10000000000)",
+    "exact": "100"
+  },
+  {
+    "id": "geophys2_halfspace_heat_flow_age_ratio",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.3",
+    "reason": "Half-space cooling heat flow scales as 1/sqrt(age); quadrupling age halves heat flow.",
+    "expr": "1/sqrt(4)",
+    "exact": "1/2"
+  },
+  {
+    "id": "geophys2_oceanic_subsidence_age_ratio",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.3",
+    "reason": "Oceanic subsidence scales as sqrt(age); age 100 Myr versus 25 Myr gives twice the subsidence.",
+    "expr": "sqrt(100/25)",
+    "exact": "2"
+  },
+  {
+    "id": "geophys2_lithosphere_thickness_scaling",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.4",
+    "reason": "Thermal plate thickness grows as sqrt(kappa t); ninefold time gives threefold thickness.",
+    "expr": "sqrt(9)",
+    "exact": "3"
+  },
+  {
+    "id": "geophys2_rayleigh_number_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.1",
+    "reason": "Rayleigh number Ra=alpha g dT d^3/(kappa nu) in scaled units: numerator 2*10*5*1000, denominator 1*1, gives 100000.",
+    "expr": "(2*10*5*1000)/(1*1)",
+    "exact": "100000"
+  },
+  {
+    "id": "geophys2_nusselt_number_definition",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.1",
+    "reason": "Nusselt number is convective/conductive heat flux; 240/80=3.",
+    "expr": "240/80",
+    "exact": "3"
+  },
+  {
+    "id": "geophys2_peclet_number_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.1",
+    "reason": "Peclet number v L/kappa with scaled v=2,L=50,kappa=1 gives 100.",
+    "expr": "2*50/1",
+    "exact": "100"
+  },
+  {
+    "id": "geophys2_maxwell_relaxation_time",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.5",
+    "reason": "Maxwell time eta/mu with eta=10^21 and mu=10^11 scaled gives 10^10 s.",
+    "expr": "10^21/10^11",
+    "exact": "10000000000"
+  },
+  {
+    "id": "geophys2_viscosity_from_strain_rate",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.5",
+    "reason": "Viscosity stress/strain-rate; scaled stress 100 and strain rate 1/1000000 give 10^8.",
+    "expr": "100/(1/1000000)",
+    "exact": "100000000"
+  },
+  {
+    "id": "geophys2_arrhenius_viscosity_ratio",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.5",
+    "reason": "Arrhenius factor exp(Q/R*(1/T2-1/T1)) with scaled exponent ln 2 gives ratio 2; encoded via exp(log 2). Rounded to 15 decimals; stated atol covers rounding at this magnitude.",
+    "expr": "numeric(simplify(exp(log(2))), digits: 16)",
+    "approx": 2.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys2_radiogenic_heat_production_column",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.1",
+    "reason": "Crustal heat production A*h with A=2 scaled units and h=35 km gives 70.",
+    "expr": "2*35",
+    "exact": "70"
+  },
+  {
+    "id": "geophys2_radioactive_remaining_three_half_lives",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.1",
+    "reason": "After three half-lives the remaining fraction is (1/2)^3=1/8.",
+    "expr": "(1/2)^3",
+    "exact": "1/8"
+  },
+  {
+    "id": "geophys2_parent_daughter_ratio_age",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.1",
+    "reason": "Daughter/parent ratio 3 means three quarters decayed, i.e. two half-lives; log2(1+3)=2.",
+    "expr": "simplify(log(1+3)/log(2))",
+    "exact": "2"
+  },
+  {
+    "id": "geophys2_adiabatic_gradient_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.2",
+    "reason": "Adiabatic gradient alpha g T/cp with alpha=3/100000,g=10,T=1600,cp=1200, scaled by 1000 to K/km. Rounded to 15 decimals; stated atol covers rounding at this magnitude.",
+    "expr": "numeric(1000*((3/100000)*10*1600/1200), digits: 16)",
+    "approx": 0.4,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys2_clapeyron_depth_shift_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.6",
+    "reason": "Phase-boundary depth shift dP/(rho g) with scaled dP=300 and rho g=30 gives 10 km.",
+    "expr": "300/30",
+    "exact": "10"
+  },
+  {
+    "id": "geophys2_stokes_sinking_velocity_scaled",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.6",
+    "reason": "Stokes velocity 2 drho g a^2/(9 eta) in scaled units 2*9*10*1/(9*10)=2.",
+    "expr": "2*9*10*1^2/(9*10)",
+    "exact": "2"
+  },
+  {
+    "id": "geophys2_mantle_overturn_time",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.6",
+    "reason": "Overturn time depth/velocity=2900 km/(29 km/Myr)=100 Myr.",
+    "expr": "2900/29",
+    "exact": "100"
+  },
+  {
+    "id": "geophys2_euler_pole_plate_velocity",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.6",
+    "reason": "Plate speed omega R sin(delta); scaled omega R=100 mm/yr and delta=30 degrees gives 50 mm/yr. Rounded to 15 decimals; stated atol covers rounding at this magnitude.",
+    "expr": "numeric(100*sin(pi/6), digits: 16)",
+    "approx": 50.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "geophys2_slab_dip_depth_from_distance",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.6",
+    "reason": "Slab depth distance*tan(dip); 200 km at 45 degree dip reaches 200 km depth.",
+    "expr": "200*tan(pi/4)",
+    "exact": "200"
+  },
+  {
+    "id": "geophys2_elastic_thickness_from_flexure_ratio",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.5",
+    "reason": "Flexural rigidity scales as h^3, so doubling elastic thickness multiplies rigidity by 8.",
+    "expr": "2^3",
+    "exact": "8"
+  },
+  {
+    "id": "geophys2_global_heat_loss_ocean_fraction",
+    "source": "https://ocw.mit.edu/courses/12-201-essentials-of-geophysics-fall-2004/pages/lecture-notes/",
+    "reference": "MIT 12.201 Essentials of Geophysics, Chapter 5, Geodynamics \u00a75.1",
+    "reason": "Oceanic heat loss 30 TW of 42 TW total is fraction 30/42=5/7.",
+    "expr": "30/42",
+    "exact": "5/7"
+  }
+]

@@ -1,0 +1,605 @@
+[
+  {
+    "id": "fin29_port_expected_return",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Weights 3/5 and 2/5 on expected returns 12% and 4% average to 8.8%.",
+    "expr": "(3/5)*(12/100)+(2/5)*(4/100)",
+    "exact": "11/125"
+  },
+  {
+    "id": "fin29_port_variance_uncorrelated",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Equal weights, volatilities 20% and 10%, zero correlation: variance is the weighted sum of variances.",
+    "expr": "(1/2)^2*(20/100)^2+(1/2)^2*(10/100)^2",
+    "exact": "1/80"
+  },
+  {
+    "id": "fin29_port_variance_correlated",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Weights 3/5,2/5, volatilities 20%,10%, correlation 1/2 gives covariance 1/100; add the cross term.",
+    "expr": "(3/5)^2*(20/100)^2+(2/5)^2*(10/100)^2+2*(3/5)*(2/5)*(1/100)",
+    "exact": "13/625"
+  },
+  {
+    "id": "fin29_port_std_dev",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Standard deviation is the square root of the correlated-portfolio variance 13/625.",
+    "expr": "numeric(sqrt(13/625), digits: 16)",
+    "approx": 0.14422205101856,
+    "atol": 1e-14
+  },
+  {
+    "id": "fin29_min_variance_weight",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Uncorrelated assets with variances 4/100 and 1/100: minimum-variance weight on asset 1 is var2/(var1+var2).",
+    "expr": "(1/100)/((4/100)+(1/100))",
+    "exact": "1/5"
+  },
+  {
+    "id": "fin29_min_variance_value",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Weights 1/5 and 4/5 on uncorrelated variances 4/100 and 1/100 give variance 1/125.",
+    "expr": "(1/5)^2*(4/100)+(4/5)^2*(1/100)",
+    "exact": "1/125"
+  },
+  {
+    "id": "fin29_diversified_idio_variance",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Equal weighting 25 assets divides idiosyncratic variance 4/100 by 25.",
+    "expr": "(4/100)/25",
+    "exact": "1/625"
+  },
+  {
+    "id": "fin29_total_variance_decomp",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Beta 6/5 with market variance (15/100)^2 plus idiosyncratic variance 1/100.",
+    "expr": "(6/5)^2*(15/100)^2+1/100",
+    "exact": "53/1250"
+  },
+  {
+    "id": "fin29_r_squared_systematic",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Systematic variance (6/5)^2*(15/100)^2 divided by total variance 53/1250.",
+    "expr": "((6/5)^2*(15/100)^2)/(53/1250)",
+    "exact": "81/106"
+  },
+  {
+    "id": "fin29_port_beta_weighted",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Portfolio beta is the weighted average: 7/10 of beta 6/5 plus 3/10 of beta 2/5.",
+    "expr": "(7/10)*(6/5)+(3/10)*(2/5)",
+    "exact": "24/25"
+  },
+  {
+    "id": "fin29_jensen_alpha",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Actual 14% minus CAPM benchmark 3% + (11/10)*(11%-3%) leaves alpha 2.2%.",
+    "expr": "14/100-(3/100+(11/10)*(11/100-3/100))",
+    "exact": "11/500"
+  },
+  {
+    "id": "fin29_treynor_ratio",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Excess return 9% per unit beta 3/2 is 6%.",
+    "expr": "(12/100-3/100)/(3/2)",
+    "exact": "3/50"
+  },
+  {
+    "id": "fin29_information_ratio",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Alpha 2% divided by tracking error 4% is 1/2.",
+    "expr": "(2/100)/(4/100)",
+    "exact": "1/2"
+  },
+  {
+    "id": "fin29_optimal_risky_weight",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Mean-variance weight: excess return 6% over risk aversion 3 times variance 4/100.",
+    "expr": "(6/100)/(3*(4/100))",
+    "exact": "1/2"
+  },
+  {
+    "id": "fin29_complete_portfolio_return",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 6 (Portfolio Theory) / Recitation 7 (CAPM)",
+    "reason": "Half in the risky asset: 3% risk-free plus half the 6% excess return.",
+    "expr": "3/100+(1/2)*(6/100)",
+    "exact": "3/50"
+  },
+  {
+    "id": "fin29_npv_three_year",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "Three annual inflows of 500 discounted at 10% minus the 1000 outlay.",
+    "expr": "-1000+500/(11/10)+500/(11/10)^2+500/(11/10)^3",
+    "exact": "324000/1331"
+  },
+  {
+    "id": "fin29_profitability_index",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "Present value of inflows 660/(11/10)=600 over the 500 outlay.",
+    "expr": "(660/(11/10))/500",
+    "exact": "6/5"
+  },
+  {
+    "id": "fin29_irr_one_period",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "One-period IRR solves 1000(1+r)=1150, so r=15%.",
+    "expr": "1150/1000-1",
+    "exact": "3/20"
+  },
+  {
+    "id": "fin29_irr_two_period",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "Two-period IRR solves (1+r)^2=1210/1000.",
+    "expr": "numeric(sqrt(1210/1000)-1, digits: 16)",
+    "approx": 0.1,
+    "atol": 1e-14
+  },
+  {
+    "id": "fin29_payback_fractional",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "Inflows 400 per year recover 1000 after 2 years plus 200/400 of year 3.",
+    "expr": "2+(1000-800)/400",
+    "exact": "5/2"
+  },
+  {
+    "id": "fin29_discounted_payback",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "Discounted inflows are 500 in each of years 1 and 2; a 750 outlay is recovered halfway through year 2.",
+    "expr": "1+(750-500)/500",
+    "exact": "3/2"
+  },
+  {
+    "id": "fin29_equivalent_annual_cost",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "A present cost of 1000 spread over a two-year 10% annuity: divide by the annuity factor.",
+    "expr": "1000/((1-(10/11)^2)/(10/100))",
+    "exact": "12100/21"
+  },
+  {
+    "id": "fin29_after_tax_salvage",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "Sale at 300 with book value 200 and 25% tax on the gain leaves 275.",
+    "expr": "300-(25/100)*(300-200)",
+    "exact": "275"
+  },
+  {
+    "id": "fin29_depreciation_tax_shield",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "Depreciation 200 at a 30% tax rate shields 60 of tax.",
+    "expr": "200*(30/100)",
+    "exact": "60"
+  },
+  {
+    "id": "fin29_operating_cash_flow",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "EBIT 400 after 25% tax plus back depreciation 100.",
+    "expr": "400*(1-25/100)+100",
+    "exact": "400"
+  },
+  {
+    "id": "fin29_incremental_cash_flow",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "Incremental margin 200 less depreciation 50, taxed at 20%, plus depreciation back.",
+    "expr": "(200-50)*(1-20/100)+50",
+    "exact": "170"
+  },
+  {
+    "id": "fin29_working_capital_recovery_pv",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "Working capital 200 recovered in year 2 discounted at 10%.",
+    "expr": "200/(11/10)^2",
+    "exact": "20000/121"
+  },
+  {
+    "id": "fin29_breakeven_annual_cashflow",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "Level three-year cash flow whose 10% present value equals the 1000 outlay.",
+    "expr": "1000/((1-(10/11)^3)/(10/100))",
+    "exact": "133100/331"
+  },
+  {
+    "id": "fin29_mirr_two_year",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "Inflows 500 compounded one year plus 500 give terminal 1050 on 1000 over two years.",
+    "expr": "numeric(sqrt(1050/1000)-1, digits: 16)",
+    "approx": 0.02469507659596,
+    "atol": 1e-14
+  },
+  {
+    "id": "fin29_incremental_npv_choice",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 8 (Capital Budgeting)",
+    "reason": "Incremental project: pay 100 now, receive 121 in one year, discount 10%.",
+    "expr": "-100+121/(11/10)",
+    "exact": "10"
+  },
+  {
+    "id": "fin29_wacc_mit_example",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "Debt weight 1/4 at 7% after 40% tax plus equity weight 3/4 at 12% gives 10.05%.",
+    "expr": "(1/4)*(1-40/100)*(7/100)+(3/4)*(12/100)",
+    "exact": "201/2000"
+  },
+  {
+    "id": "fin29_after_tax_cost_debt",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "Pre-tax debt cost 8% with a 25% tax rate is 6% after tax.",
+    "expr": "(8/100)*(1-25/100)",
+    "exact": "3/50"
+  },
+  {
+    "id": "fin29_cost_equity_capm",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "Risk-free 4% plus beta 5/4 times a 6% market risk premium.",
+    "expr": "4/100+(5/4)*(6/100)",
+    "exact": "23/200"
+  },
+  {
+    "id": "fin29_unlever_beta",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "Equity beta 6/5 with equity share 2/3 unlevers to asset beta 4/5 (riskless debt).",
+    "expr": "(6/5)*(2/3)",
+    "exact": "4/5"
+  },
+  {
+    "id": "fin29_relever_beta",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "Asset beta 4/5 relevered at debt-to-equity 1 doubles to 8/5.",
+    "expr": "(4/5)*(1+1)",
+    "exact": "8/5"
+  },
+  {
+    "id": "fin29_asset_beta_weighted",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "Asset beta weights debt beta 1/5 at 2/5 and equity beta 13/10 at 3/5.",
+    "expr": "(2/5)*(1/5)+(3/5)*(13/10)",
+    "exact": "43/50"
+  },
+  {
+    "id": "fin29_mm_value_with_tax",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "Modigliani-Miller with tax: unlevered value 1000 plus tax rate 30% times debt 400.",
+    "expr": "1000+(30/100)*400",
+    "exact": "1120"
+  },
+  {
+    "id": "fin29_pv_tax_shield_permanent",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "Permanent debt 800 at a 25% tax rate has tax-shield value tD=200.",
+    "expr": "(25/100)*800",
+    "exact": "200"
+  },
+  {
+    "id": "fin29_annual_tax_shield",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "Annual shield is tax rate times interest: 30% of 5% on debt 1000.",
+    "expr": "(30/100)*(5/100)*1000",
+    "exact": "15"
+  },
+  {
+    "id": "fin29_apv_components",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "All-equity value 900 plus PV of tax shield 150 minus expected distress cost 30.",
+    "expr": "900+150-30",
+    "exact": "1020"
+  },
+  {
+    "id": "fin29_mm_cost_equity",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "MM proposition II: asset return 10% plus D/E 1/2 times the 5% spread over debt cost.",
+    "expr": "10/100+(1/2)*(10/100-5/100)",
+    "exact": "1/8"
+  },
+  {
+    "id": "fin29_wacc_no_tax_mm",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "No taxes: debt weight 2/5 at 5% and equity weight 3/5 at 10%+(2/3)*5% returns the 10% asset return.",
+    "expr": "(2/5)*(5/100)+(3/5)*(10/100+(2/3)*(5/100))",
+    "exact": "1/10"
+  },
+  {
+    "id": "fin29_debt_ratio_from_de",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "Debt-to-equity 1/4 converts to debt-to-value (1/4)/(5/4)=1/5.",
+    "expr": "(1/4)/(1+1/4)",
+    "exact": "1/5"
+  },
+  {
+    "id": "fin29_equity_value_residual",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "Firm value 1500 less debt 450 leaves equity value 1050.",
+    "expr": "1500-450",
+    "exact": "1050"
+  },
+  {
+    "id": "fin29_expected_distress_cost",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/51227cf624ebb0b4043c743d84e1335d_lec14awaccapv.pdf",
+    "reference": "MIT 15.402 Lecture 14 (WACC and APV)",
+    "reason": "Distress probability 5% times distress cost 400 is an expected cost of 20.",
+    "expr": "(5/100)*400",
+    "exact": "20"
+  },
+  {
+    "id": "fin29_free_cash_flow_firm",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "EBIT 500 after 20% tax, plus depreciation 80, less capex 120 and working-capital increase 30.",
+    "expr": "500*(1-20/100)+80-120-30",
+    "exact": "330"
+  },
+  {
+    "id": "fin29_free_cash_flow_equity",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "Net income 300 plus depreciation 80, less capex 120 and working capital 30, plus net borrowing 50.",
+    "expr": "300+80-120-30+50",
+    "exact": "280"
+  },
+  {
+    "id": "fin29_net_working_capital",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "Current assets 450 less current liabilities 180.",
+    "expr": "450-180",
+    "exact": "270"
+  },
+  {
+    "id": "fin29_change_in_nwc",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "Net working capital rises from 260 to 320, an increase of 60.",
+    "expr": "320-260",
+    "exact": "60"
+  },
+  {
+    "id": "fin29_current_ratio",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "Current assets 520 over current liabilities 260.",
+    "expr": "520/260",
+    "exact": "2"
+  },
+  {
+    "id": "fin29_quick_ratio",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "Current assets 600 less inventory 180, over current liabilities 280.",
+    "expr": "(600-180)/280",
+    "exact": "3/2"
+  },
+  {
+    "id": "fin29_cash_ratio",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "Cash 75 over current liabilities 250.",
+    "expr": "75/250",
+    "exact": "3/10"
+  },
+  {
+    "id": "fin29_inventory_turnover",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "Cost of goods sold 1260 over average inventory 180 turns 7 times.",
+    "expr": "1260/180",
+    "exact": "7"
+  },
+  {
+    "id": "fin29_days_sales_inventory",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "365 days divided by inventory turnover 7.",
+    "expr": "365/7",
+    "exact": "365/7"
+  },
+  {
+    "id": "fin29_receivables_turnover",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "Sales 1440 over average receivables 180 turn 8 times.",
+    "expr": "1440/180",
+    "exact": "8"
+  },
+  {
+    "id": "fin29_days_sales_outstanding",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "365 days divided by receivables turnover 8.",
+    "expr": "365/8",
+    "exact": "365/8"
+  },
+  {
+    "id": "fin29_days_payables_outstanding",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "Payables 180 over COGS 900 times 365 days is 73 days.",
+    "expr": "(180/900)*365",
+    "exact": "73"
+  },
+  {
+    "id": "fin29_cash_conversion_cycle",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "Inventory days 60 plus receivable days 45 minus payable days 30.",
+    "expr": "60+45-30",
+    "exact": "75"
+  },
+  {
+    "id": "fin29_dupont_roe",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "Margin 8% times asset turnover 3/2 times leverage 2 gives ROE 24%.",
+    "expr": "(8/100)*(3/2)*2",
+    "exact": "6/25"
+  },
+  {
+    "id": "fin29_roic",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation: free cash flows, ratios, terminal value)",
+    "reason": "NOPAT 360 over invested capital 3000 is a 12% return.",
+    "expr": "360/3000",
+    "exact": "3/25"
+  },
+  {
+    "id": "fin29_total_payout_yield",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/02138a4d70fb48f2af680c82548dca8d_lec11apayoutpolicy.pdf",
+    "reference": "MIT 15.402 Lecture 11 (Dividend and Payout Policy)",
+    "reason": "Dividends 40 plus buybacks 60 over market capitalization 2000 is a 5% payout yield.",
+    "expr": "(40+60)/2000",
+    "exact": "1/20"
+  },
+  {
+    "id": "fin29_buyback_shares_repurchased",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/02138a4d70fb48f2af680c82548dca8d_lec11apayoutpolicy.pdf",
+    "reference": "MIT 15.402 Lecture 11 (Dividend and Payout Policy)",
+    "reason": "Spending 500 at price 25 repurchases 20 shares (millions).",
+    "expr": "500/25",
+    "exact": "20"
+  },
+  {
+    "id": "fin29_shares_after_buyback",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/02138a4d70fb48f2af680c82548dca8d_lec11apayoutpolicy.pdf",
+    "reference": "MIT 15.402 Lecture 11 (Dividend and Payout Policy)",
+    "reason": "100 shares less 500/25 repurchased leaves 80 shares.",
+    "expr": "100-500/25",
+    "exact": "80"
+  },
+  {
+    "id": "fin29_ex_dividend_price",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/02138a4d70fb48f2af680c82548dca8d_lec11apayoutpolicy.pdf",
+    "reference": "MIT 15.402 Lecture 11 (Dividend and Payout Policy)",
+    "reason": "In perfect markets the price falls by the dividend: 52 less 2.",
+    "expr": "52-2",
+    "exact": "50"
+  },
+  {
+    "id": "fin29_after_tax_dividend",
+    "source": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/02138a4d70fb48f2af680c82548dca8d_lec11apayoutpolicy.pdf",
+    "reference": "MIT 15.402 Lecture 11 (Dividend and Payout Policy)",
+    "reason": "Dividend 250 taxed at 15% leaves 425/2 after tax.",
+    "expr": "250*(1-15/100)",
+    "exact": "425/2"
+  },
+  {
+    "id": "fin29_enterprise_value",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation)",
+    "reason": "Market cap 1200 plus debt 400 less cash 150 gives enterprise value 1450.",
+    "expr": "1200+400-150",
+    "exact": "1450"
+  },
+  {
+    "id": "fin29_ev_ebitda_multiple",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation)",
+    "reason": "Enterprise value 1800 over EBITDA 240 is 15/2.",
+    "expr": "1800/240",
+    "exact": "15/2"
+  },
+  {
+    "id": "fin29_price_to_book",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation)",
+    "reason": "Price 84 over book value per share 24 is 7/2.",
+    "expr": "84/24",
+    "exact": "7/2"
+  },
+  {
+    "id": "fin29_price_to_sales",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation)",
+    "reason": "Market cap 1320 over sales 800 is 33/20.",
+    "expr": "1320/800",
+    "exact": "33/20"
+  },
+  {
+    "id": "fin29_fcf_yield",
+    "source": "https://ocw.mit.edu/courses/15-414-financial-management-summer-2003/resources/lec7_firm_valuation2/",
+    "reference": "MIT 15.414 Lecture 7 (Firm Valuation)",
+    "reason": "Free cash flow 112 over market cap 1600 is a 7% yield.",
+    "expr": "112/1600",
+    "exact": "7/100"
+  },
+  {
+    "id": "fin29_forward_fx_parity",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 4 (Forward and Futures Contracts)",
+    "reason": "Covered parity: spot 6/5 scaled by (1+5%)/(1+2%) gives 21/17.",
+    "expr": "(6/5)*(105/100)/(102/100)",
+    "exact": "21/17"
+  },
+  {
+    "id": "fin29_futures_initial_margin",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 4 (Forward and Futures Contracts)",
+    "reason": "Initial margin 8% of a 75000 contract value is 6000.",
+    "expr": "(8/100)*75000",
+    "exact": "6000"
+  },
+  {
+    "id": "fin29_futures_short_profit",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 4 (Forward and Futures Contracts)",
+    "reason": "Short futures gain 5 per unit on 500 units.",
+    "expr": "(80-75)*500",
+    "exact": "2500"
+  },
+  {
+    "id": "fin29_futures_basis",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 4 (Forward and Futures Contracts)",
+    "reason": "Basis is spot 123 less futures 120.",
+    "expr": "123-120",
+    "exact": "3"
+  },
+  {
+    "id": "fin29_hedge_ratio",
+    "source": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/recitations/",
+    "reference": "MIT 15.401 Recitation 4 (Forward and Futures Contracts)",
+    "reason": "Minimum-variance hedge ratio: correlation 4/5 times spot volatility 20/100 over futures volatility 25/100.",
+    "expr": "(4/5)*(20/100)/(25/100)",
+    "exact": "16/25"
+  }
+]

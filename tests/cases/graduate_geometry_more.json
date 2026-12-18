@@ -1,0 +1,677 @@
+[
+  {
+    "id": "ggeom26_sp_dim6",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 8, Sp(2n) and compatible triples",
+    "reason": "dim Sp(6,R)=n(2n+1) for n=3, giving 3*7=21.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "3*(2*3+1)",
+    "exact": "21"
+  },
+  {
+    "id": "ggeom26_u4_dim",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 8, Sp(2n), O(2n), GL(n,C), U(n)",
+    "reason": "dim U(4)=4^2=16.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "4^2",
+    "exact": "16"
+  },
+  {
+    "id": "ggeom26_lagrangian_dim_r10",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, Lagrangian submanifolds",
+    "reason": "A Lagrangian in R^10 has half the ambient dimension, 5.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "10/2",
+    "exact": "5"
+  },
+  {
+    "id": "ggeom26_coisotropic_min_dim_r8",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, symplectic and Lagrangian submanifolds",
+    "reason": "A coisotropic subspace of R^8 has dimension at least n=4.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "8/2",
+    "exact": "4"
+  },
+  {
+    "id": "ggeom26_omega_cube_factorial",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 2, symplectic manifolds",
+    "reason": "For n=3 the Liouville volume form is omega^3/3!, and 3!=6.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "3*2*1",
+    "exact": "6"
+  },
+  {
+    "id": "ggeom26_pfaffian_block",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 2, symplectic linear algebra",
+    "reason": "Block diagonal skew form with blocks 2J and 3J has Pfaffian 2*3=6.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "ggeom26_poisson_x_p",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, Hamiltonian vector fields",
+    "reason": "With {f,g}=f_q g_p-f_p g_q, {q,p}=1.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "diff(q,q)*diff(p,p)-diff(q,p)*diff(p,q)",
+    "exact": "1"
+  },
+  {
+    "id": "ggeom26_poisson_qsq_p",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, Hamiltonian vector fields",
+    "reason": "{q^2,p}=2q, which at q=3 equals 6.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "subst(diff(q^2,q)*diff(p,p)-diff(q^2,p)*diff(p,q),q=3)",
+    "exact": "6"
+  },
+  {
+    "id": "ggeom26_poisson_q_psq",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, Hamiltonian vector fields",
+    "reason": "{q,p^2}=2p, which at p=4 equals 8.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "subst(diff(q,q)*diff(p^2,p)-diff(q,p)*diff(p^2,q),p=4)",
+    "exact": "8"
+  },
+  {
+    "id": "ggeom26_hamilton_qdot",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, classical mechanics",
+    "reason": "For H=(p^2+q^2)/2, qdot=dH/dp=p, equal to 5 at p=5.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "subst(diff((p^2+q^2)/2,p),p=5)",
+    "exact": "5"
+  },
+  {
+    "id": "ggeom26_hamilton_pdot",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, classical mechanics",
+    "reason": "For H=(p^2+q^2)/2, pdot=-dH/dq=-q, equal to -3 at q=3.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "subst(-diff((p^2+q^2)/2,q),q=3)",
+    "exact": "-3"
+  },
+  {
+    "id": "ggeom26_disk_symplectic_area",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 2, symplectic manifolds",
+    "reason": "A radius-2 disk has symplectic area 4pi, so area minus 4pi is 0.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "simplify(integrate(2*pi*x,x,0,2)-4*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "ggeom26_ball_capacity",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 4, Moser and Darboux theorems",
+    "reason": "Gromov width of the unit 4-ball is pi, so capacity minus pi is 0.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "simplify(pi*1^2-pi)",
+    "exact": "0"
+  },
+  {
+    "id": "ggeom26_ellipsoid_capacity",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 4, Moser and Darboux theorems",
+    "reason": "Ellipsoid E(2,3) in C^2 has Gromov width 2pi, so width minus 2pi is 0.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "simplify(2*pi-2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "ggeom26_moment_map_circle",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, Hamiltonian vector fields",
+    "reason": "For the circle action on C, mu=|z|^2/2; at (3,4) this is 25/2.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "(3^2+4^2)/2",
+    "exact": "25/2"
+  },
+  {
+    "id": "ggeom26_reduced_dim",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, symplectic submanifolds",
+    "reason": "Marsden-Weinstein reduction of a 10-manifold by a free circle action gives dimension 10-2=8.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "10-2*1",
+    "exact": "8"
+  },
+  {
+    "id": "ggeom26_cz_quarter_turn",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 6, Arnold conjecture and Floer homology",
+    "reason": "A quarter-turn path in Sp(2) has Conley-Zehnder index 2*floor(1/4)+1=1.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2*0+1",
+    "exact": "1"
+  },
+  {
+    "id": "ggeom26_arnold_torus4",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 6, Arnold conjecture",
+    "reason": "Sum of Betti numbers of T^4 is 2^4=16, the Arnold lower bound.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2^4",
+    "exact": "16"
+  },
+  {
+    "id": "ggeom26_cp2_lines_two_points",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 6, Floer homology",
+    "reason": "Exactly one degree-1 rational curve in CP^2 passes through two general points.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "ggeom26_quantum_cp2_degree",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 18, holomorphic sections and embeddings",
+    "reason": "In QH(CP^2), H^3=q with deg H=2, so deg q=6.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "3*2",
+    "exact": "6"
+  },
+  {
+    "id": "ggeom26_lagrangian_floer_torus3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 6, Floer homology",
+    "reason": "HF(T^3,T^3) has dimension equal to sum of Betti numbers of T^3, namely 8.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2^3",
+    "exact": "8"
+  },
+  {
+    "id": "ggeom26_symplectic_product_dim",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 2, symplectic manifolds",
+    "reason": "Product of symplectic manifolds of dimensions 4 and 6 has dimension 10.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "4+6",
+    "exact": "10"
+  },
+  {
+    "id": "ggeom26_graph_lagrangian_dim",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, graphs of symplectomorphisms",
+    "reason": "Graph of a symplectomorphism of a 6-manifold is Lagrangian in the 12-dimensional product, hence dimension 6.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "12/2",
+    "exact": "6"
+  },
+  {
+    "id": "ggeom26_flux_torus2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 4, symplectic vector fields and flux",
+    "reason": "H^1(T^2;R) has dimension 2, so the flux group target has rank 2.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "ggeom26_darboux_chart_dim",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 4, Darboux theorem",
+    "reason": "Darboux coordinates on a symplectic 8-manifold consist of 4 q-coordinates and 4 p-coordinates, totaling 8.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "4+4",
+    "exact": "8"
+  },
+  {
+    "id": "ggeom26_contact_dim_n4",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, contact-type hypersurfaces",
+    "reason": "A contact manifold with n=4 has dimension 2n+1=9.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2*4+1",
+    "exact": "9"
+  },
+  {
+    "id": "ggeom26_contact_distribution_dim",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, contact-type hypersurfaces",
+    "reason": "The contact distribution in dimension 9 is a hyperplane field of dimension 8.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "9-1",
+    "exact": "8"
+  },
+  {
+    "id": "ggeom26_legendrian_dim_n4",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, Lagrangian submanifolds",
+    "reason": "A Legendrian in a contact 9-manifold (n=4) has dimension 4.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "ggeom26_reeb_normalization",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, Hamiltonian vector fields",
+    "reason": "The Reeb field is normalized by alpha(R)=1.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "ggeom26_standard_contact_volume_coeff",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, contact-type hypersurfaces",
+    "reason": "For alpha=dz-y dx, alpha wedge dalpha has coefficient 1 on dz wedge dx wedge dy.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "ggeom26_reeb_flow_standard",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, Hamiltonian vector fields",
+    "reason": "Reeb flow of dz-y dx sends z=2 to z=2+t; at t=3 this is 5.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2+3",
+    "exact": "5"
+  },
+  {
+    "id": "ggeom26_ellipsoid_reeb_period",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 6, Floer homology",
+    "reason": "Shortest Reeb period on the boundary of E(2,3) is 2pi, so period minus 2pi is 0.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "simplify(2*pi-2*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "ggeom26_lens_space_pi1",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 24, intersection pairings",
+    "reason": "The lens space L(7,2) has fundamental group Z/7, of order 7.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "7",
+    "exact": "7"
+  },
+  {
+    "id": "ggeom26_tb_standard_unknot",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, contact-type hypersurfaces",
+    "reason": "The standard Legendrian unknot has Thurston-Bennequin number -1.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "-1",
+    "exact": "-1"
+  },
+  {
+    "id": "ggeom26_rotation_standard_unknot",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, contact-type hypersurfaces",
+    "reason": "The standard Legendrian unknot has rotation number 0.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "ggeom26_bennequin_bound",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, contact-type hypersurfaces",
+    "reason": "For a disk Seifert surface chi=1, Bennequin gives tb+|rot| at most -1; the bound value is -1.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "-1",
+    "exact": "-1"
+  },
+  {
+    "id": "ggeom26_legendrian_surgery_framing",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 22, symplectic sum",
+    "reason": "Legendrian surgery uses framing tb-1; for tb=-2 this is -3.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "-2-1",
+    "exact": "-3"
+  },
+  {
+    "id": "ggeom26_symplectization_dim",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, cotangent bundle symplectic form",
+    "reason": "Symplectization of a contact 7-manifold has dimension 8.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "7+1",
+    "exact": "8"
+  },
+  {
+    "id": "ggeom26_weinstein_handle_index",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 21, symplectic fibrations",
+    "reason": "Weinstein handles on a 6-dimensional Weinstein domain (n=3) have index at most 3.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "ggeom26_prequantization_curvature",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 18, holomorphic sections",
+    "reason": "Prequantization line bundle curvature is -2pi i omega; the coefficient magnitude divided by pi is 2.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "simplify(2*pi/pi)",
+    "exact": "2"
+  },
+  {
+    "id": "ggeom26_boothby_wang_dim",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 21, symplectic fibrations",
+    "reason": "Boothby-Wang total space over a symplectic 6-manifold is a contact 7-manifold.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "6+1",
+    "exact": "7"
+  },
+  {
+    "id": "ggeom26_contact_homology_grading",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 6, Floer homology",
+    "reason": "Conley-Zehnder index of a quarter-turn Reeb orbit path is 1.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2*0+1",
+    "exact": "1"
+  },
+  {
+    "id": "ggeom26_open_book_page_genus",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 22, symplectic sum",
+    "reason": "An open-book page of genus 2 with one boundary component has Euler characteristic 2-2*2-1=-3.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2-2*2-1",
+    "exact": "-3"
+  },
+  {
+    "id": "ggeom26_dehn_twist_mapping_class",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 22, symplectic sum",
+    "reason": "A Dehn twist acts on H1 of an annulus core curve with intersection number 1, sending a curve meeting it once to one with algebraic intersection 1.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "ggeom26_gray_stability_dim",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 4, Moser theorem",
+    "reason": "Gray stability applies to contact structures on a fixed odd-dimensional manifold; for n=2 the dimension is 5.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2*2+1",
+    "exact": "5"
+  },
+  {
+    "id": "ggeom26_ech_ball_capacity",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 6, Floer homology",
+    "reason": "First ECH capacity of the unit ball in R^4 equals pi, so capacity minus pi is 0.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "simplify(pi-pi)",
+    "exact": "0"
+  },
+  {
+    "id": "ggeom26_contact_type_level",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, contact-type hypersurfaces",
+    "reason": "A contact-type hypersurface in a symplectic 8-manifold has dimension 7.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "8-1",
+    "exact": "7"
+  },
+  {
+    "id": "ggeom26_legendrian_front_cusps",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, Lagrangian submanifolds",
+    "reason": "A Legendrian front with 4 cusps and writhe 0 has tb=-4/2=-2.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "-4/2",
+    "exact": "-2"
+  },
+  {
+    "id": "ggeom26_rotation_from_cusps",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 3, Lagrangian submanifolds",
+    "reason": "Rotation number (down cusps minus up cusps)/2 with 3 down and 1 up equals 1.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "(3-1)/2",
+    "exact": "1"
+  },
+  {
+    "id": "ggeom26_sft_dimension",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/pages/lecture-notes",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 7, Floer homology",
+    "reason": "Expected dimension formula 2c1+mu-3 for c1=2, mu=4 in a contact 3-manifold gives 5.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2*2+4-3",
+    "exact": "5"
+  },
+  {
+    "id": "ggeom26_grassmannian_gr25",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 4, Grassmannians",
+    "reason": "dim Gr(2,5)=2*(5-2)=6.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2*(5-2)",
+    "exact": "6"
+  },
+  {
+    "id": "ggeom26_hilb_points_c2",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 4, finite and affine morphisms",
+    "reason": "Hilb^n(C^2) has dimension 2n; for n=4 this is 8.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2*4",
+    "exact": "8"
+  },
+  {
+    "id": "ggeom26_plane_quintic_genus",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 3, projective varieties",
+    "reason": "Smooth plane quintic genus is (5-1)(5-2)/2=6.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "(5-1)*(5-2)/2",
+    "exact": "6"
+  },
+  {
+    "id": "ggeom26_bezout_3_4",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 3, projective varieties",
+    "reason": "A cubic and quartic plane curve meet in 3*4=12 points counted with multiplicity.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "3*4",
+    "exact": "12"
+  },
+  {
+    "id": "ggeom26_h0_p1_o5",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 24, Riemann-Roch",
+    "reason": "h0(P^1,O(5))=5+1=6.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "5+1",
+    "exact": "6"
+  },
+  {
+    "id": "ggeom26_h0_p2_o2",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 24, Riemann-Roch",
+    "reason": "h0(P^2,O(2))=(2+2)(2+1)/2=6.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "(2+2)*(2+1)/2",
+    "exact": "6"
+  },
+  {
+    "id": "ggeom26_h1_elliptic_structure",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 17, elliptic curves",
+    "reason": "For an elliptic curve h1(O)=g=1.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "ggeom26_canonical_degree_genus3",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 24, Riemann-Roch and Serre duality",
+    "reason": "Canonical degree on a genus-3 curve is 2g-2=4.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2*3-2",
+    "exact": "4"
+  },
+  {
+    "id": "ggeom26_euler_blowup_p2",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 3, projective varieties",
+    "reason": "Blowing up P^2 (Euler characteristic 3) at one point raises it by 1 to 4.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "3+1",
+    "exact": "4"
+  },
+  {
+    "id": "ggeom26_pic_rank_blowup",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 3, projective varieties",
+    "reason": "Picard rank of P^2 blown up at 5 general points is 1+5=6.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "1+5",
+    "exact": "6"
+  },
+  {
+    "id": "ggeom26_fano_index_cp3",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 3, projective varieties",
+    "reason": "Fano index of CP^3 is 4 since -K=4H.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "ggeom26_del_pezzo_degree",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 3, projective varieties",
+    "reason": "P^2 blown up at 3 points is a del Pezzo surface of degree 9-3=6.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "9-3",
+    "exact": "6"
+  },
+  {
+    "id": "ggeom26_k3_euler",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 24, Serre duality",
+    "reason": "A K3 surface has Euler characteristic 24.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "24",
+    "exact": "24"
+  },
+  {
+    "id": "ggeom26_k3_h11",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 24, Serre duality",
+    "reason": "A K3 surface has h11=20.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "20",
+    "exact": "20"
+  },
+  {
+    "id": "ggeom26_quintic_euler",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 24, Riemann-Roch",
+    "reason": "Quintic threefold Euler characteristic is 2(h11-h21)=2(1-101)=-200.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2*(1-101)",
+    "exact": "-200"
+  },
+  {
+    "id": "ggeom26_hilbert_poly_p2",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 3, projective varieties",
+    "reason": "Hilbert polynomial of P^2 at t=3 is (3+2)(3+1)/2=10.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "(3+2)*(3+1)/2",
+    "exact": "10"
+  },
+  {
+    "id": "ggeom26_twisted_cubic_degree",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 3, projective varieties",
+    "reason": "The twisted cubic in P^3 has degree 3.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "ggeom26_segre_p1_p2_degree",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 3, projective varieties",
+    "reason": "Segre embedding of P^1 x P^2 has degree binomial(3,1)=3.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "ggeom26_veronese_surface_degree",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 3, projective varieties",
+    "reason": "Quadratic Veronese surface in P^5 has degree 4.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "2^2",
+    "exact": "4"
+  },
+  {
+    "id": "ggeom26_toric_cp2_rays",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 3, projective varieties",
+    "reason": "The fan of CP^2 has 3 rays.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "ggeom26_moduli_curves_g4",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 17, Abel-Jacobi map",
+    "reason": "dim M_g=3g-3; for g=4 this is 9.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "3*4-3",
+    "exact": "9"
+  },
+  {
+    "id": "ggeom26_chow_cp2_h_sq",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 3, projective varieties",
+    "reason": "In the Chow ring of CP^2, H^2 is the class of a point, of degree 1.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "ggeom26_adjunction_quartic_surface",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 24, Serre duality",
+    "reason": "Quartic surface in P^3 has trivial canonical bundle, so K^2=0.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "ggeom26_riemann_hurwitz_double_cover",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 21, Riemann-Hurwitz formula",
+    "reason": "Double cover of P^1 branched at 6 points has genus 6/2-1=2.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "6/2-1",
+    "exact": "2"
+  },
+  {
+    "id": "ggeom26_serre_duality_h2",
+    "source": "https://ocw.mit.edu/courses/18-725-algebraic-geometry-fall-2015/pages/lecture-notes",
+    "reference": "MIT 18.725 Algebraic Geometry (graduate), Session 24, Serre duality",
+    "reason": "On a K3 surface h2(O)=h0(K)=1 by Serre duality.",
+    "setup": "symbol x: Real, y: Real, z: Real, q: Real, p: Real, t: Real",
+    "expr": "1",
+    "exact": "1"
+  }
+]

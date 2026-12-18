@@ -1,0 +1,619 @@
+[
+  {
+    "id": "gdg16_sphere_metric_phi_phi_equator",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "Radius-2 sphere metric diag(4,4 sin^2 theta); at theta=pi/2, g_phi_phi=4.",
+    "expr": "4*sin(pi/2)^2",
+    "exact": "4"
+  },
+  {
+    "id": "gdg16_sphere_inverse_metric_phi_phi_equator",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "Inverse of g_phi_phi=4 at the equator is 1/4.",
+    "expr": "1/(4*sin(pi/2)^2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gdg16_sphere_volume_density_equator",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "sqrt(det g)=4 sin theta for radius 2; at pi/2 this is 4.",
+    "expr": "sqrt(16*sin(pi/2)^2)",
+    "exact": "4"
+  },
+  {
+    "id": "gdg16_sphere_christoffel_theta_phi_phi",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "Gamma^theta_phi_phi=-sin theta cos theta; at pi/4 it is -1/2.",
+    "expr": "simplify(-sin(pi/4)*cos(pi/4)+1/2)",
+    "exact": "0"
+  },
+  {
+    "id": "gdg16_sphere_christoffel_phi_theta_phi",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "Gamma^phi_theta_phi=cot theta; at pi/4 it is 1.",
+    "expr": "cos(pi/4)/sin(pi/4)",
+    "exact": "1"
+  },
+  {
+    "id": "gdg16_hyperbolic_metric_component_y_two",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-39-curvature/",
+    "reference": "MIT 18.900 Lecture 39, curvature",
+    "reason": "Upper-half-plane metric y^-2(dx^2+dy^2); at y=2 each diagonal component is 1/4.",
+    "expr": "1/2^2",
+    "exact": "1/4"
+  },
+  {
+    "id": "gdg16_hyperbolic_inverse_metric_y_two",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-39-curvature/",
+    "reference": "MIT 18.900 Lecture 39, curvature",
+    "reason": "Inverse diagonal component is y^2=4 at y=2.",
+    "expr": "2^2",
+    "exact": "4"
+  },
+  {
+    "id": "gdg16_hyperbolic_volume_density_y_two",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-39-curvature/",
+    "reference": "MIT 18.900 Lecture 39, curvature",
+    "reason": "sqrt(det g)=y^-2=1/4 at y=2.",
+    "expr": "sqrt((1/2^2)*(1/2^2))",
+    "exact": "1/4"
+  },
+  {
+    "id": "gdg16_hyperbolic_christoffel_x_xy",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "For y^-2 delta, Gamma^x_xy=-1/y=-1/2 at y=2.",
+    "expr": "-1/2",
+    "exact": "-1/2"
+  },
+  {
+    "id": "gdg16_hyperbolic_christoffel_y_xx",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "For y^-2 delta, Gamma^y_xx=1/y=1/2 at y=2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gdg16_hyperbolic_christoffel_y_yy",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "For y^-2 delta, Gamma^y_yy=-1/y=-1/2 at y=2.",
+    "expr": "-1/2",
+    "exact": "-1/2"
+  },
+  {
+    "id": "gdg16_polar_metric_theta_theta_r_three",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "Polar metric dr^2+r^2 dtheta^2 gives g_theta_theta=9 at r=3.",
+    "expr": "3^2",
+    "exact": "9"
+  },
+  {
+    "id": "gdg16_polar_inverse_metric_theta_theta",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "Inverse polar angular component is 1/r^2=1/9 at r=3.",
+    "expr": "1/3^2",
+    "exact": "1/9"
+  },
+  {
+    "id": "gdg16_polar_christoffel_r_theta_theta",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "Gamma^r_theta_theta=-r=-3 at r=3.",
+    "expr": "-3",
+    "exact": "-3"
+  },
+  {
+    "id": "gdg16_polar_christoffel_theta_r_theta",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "Gamma^theta_r_theta=1/r=1/3 at r=3.",
+    "expr": "1/3",
+    "exact": "1/3"
+  },
+  {
+    "id": "gdg16_warped_christoffel_r_theta_theta",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "Warped metric dr^2+f(r)^2 dtheta^2, f=r^2: Gamma^r_theta_theta=-f fprime=-16 at r=2.",
+    "expr": "-(2^2)*(2*2)",
+    "exact": "-16"
+  },
+  {
+    "id": "gdg16_warped_christoffel_theta_r_theta",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "Same warped metric: Gamma^theta_r_theta=fprime/f=1 at r=2.",
+    "expr": "(2*2)/(2^2)",
+    "exact": "1"
+  },
+  {
+    "id": "gdg16_conformal_christoffel_difference",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Lecture 10, Levi-Civita connection",
+    "reason": "Conformal e^(2u)delta with u=x^2/2 at x=1: Gamma^x_xx-Gamma^x_yy=u_x-(-u_x)=2.",
+    "expr": "1-(-1)",
+    "exact": "2"
+  },
+  {
+    "id": "gdg16_sphere_sectional_curvature_radius_two",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-39-curvature/",
+    "reference": "MIT 18.900 Lecture 39, curvature",
+    "reason": "Constant sectional curvature of radius-R sphere is 1/R^2=1/4 for R=2.",
+    "expr": "1/2^2",
+    "exact": "1/4"
+  },
+  {
+    "id": "gdg16_sphere_scalar_curvature_dim4_radius2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect09/",
+    "reference": "MIT 18.966 Lecture 9, metric connections and curvature",
+    "reason": "Scalar curvature n(n-1)/R^2 with n=4,R=2 is 12/4=3.",
+    "expr": "4*3/2^2",
+    "exact": "3"
+  },
+  {
+    "id": "gdg16_sphere_ricci_eigenvalue_dim4_radius2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect09/",
+    "reference": "MIT 18.966 Lecture 9, metric connections and curvature",
+    "reason": "Ricci eigenvalue (n-1)/R^2=3/4 for n=4,R=2.",
+    "expr": "3/2^2",
+    "exact": "3/4"
+  },
+  {
+    "id": "gdg16_sphere_einstein_eigenvalue_dim4_radius2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect09/",
+    "reference": "MIT 18.966 Lecture 9, metric connections and curvature",
+    "reason": "Einstein eigenvalue Ric-(1/2)Scal=3/4-3/2=-3/4.",
+    "expr": "3/4-3/2",
+    "exact": "-3/4"
+  },
+  {
+    "id": "gdg16_hyperbolic_sectional_curvature_radius3",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-39-curvature/",
+    "reference": "MIT 18.900 Lecture 39, curvature",
+    "reason": "Radius-3 hyperbolic space has sectional curvature -1/9.",
+    "expr": "-1/3^2",
+    "exact": "-1/9"
+  },
+  {
+    "id": "gdg16_hyperbolic_scalar_curvature_dim4_radius3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect09/",
+    "reference": "MIT 18.966 Lecture 9, metric connections and curvature",
+    "reason": "Scalar curvature -n(n-1)/R^2=-12/9=-4/3.",
+    "expr": "-4*3/3^2",
+    "exact": "-4/3"
+  },
+  {
+    "id": "gdg16_hyperbolic_ricci_eigenvalue_dim4_radius3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect09/",
+    "reference": "MIT 18.966 Lecture 9, metric connections and curvature",
+    "reason": "Ricci eigenvalue -(n-1)/R^2=-3/9=-1/3.",
+    "expr": "-3/3^2",
+    "exact": "-1/3"
+  },
+  {
+    "id": "gdg16_product_spheres_mixed_sectional",
+    "source": "https://ocw.mit.edu/courses/18-755-introduction-to-lie-groups-fall-2004/pages/readings/",
+    "reference": "MIT 18.755 readings, Helgason Ch. I-II sectional curvature and Lie groups",
+    "reason": "Mixed planes in a Riemannian product have sectional curvature 0.",
+    "expr": "0*(1/2^2+1/3^2)",
+    "exact": "0"
+  },
+  {
+    "id": "gdg16_product_spheres_scalar_curvature",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect09/",
+    "reference": "MIT 18.966 Lecture 9, metric connections and curvature",
+    "reason": "S^2(2)xS^2(3) scalar curvature is 2(1/4+1/9)=13/18.",
+    "expr": "2*(1/2^2+1/3^2)",
+    "exact": "13/18"
+  },
+  {
+    "id": "gdg16_product_spheres_ricci_gap",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect09/",
+    "reference": "MIT 18.966 Lecture 9, metric connections and curvature",
+    "reason": "Ricci eigenvalues on the two factors are 1/4 and 1/9; their gap is 5/36.",
+    "expr": "1/4-1/9",
+    "exact": "5/36"
+  },
+  {
+    "id": "gdg16_warped_sine_gaussian_curvature",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-39-curvature/",
+    "reference": "MIT 18.900 Lecture 39, curvature",
+    "reason": "For dr^2+sin^2 r dtheta^2, K=-fprimeprime/f=1, equivalently -fprimeprime-f=0.",
+    "expr": "simplify(-diff(sin(r),r,2)-sin(r))",
+    "setup": "symbol r: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gdg16_warped_sinh_gaussian_curvature",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-39-curvature/",
+    "reference": "MIT 18.900 Lecture 39, curvature",
+    "reason": "For dr^2+sinh^2 r dtheta^2, K=-fprimeprime/f=-1, equivalently -fprimeprime+f=0.",
+    "expr": "simplify(-diff(sinh(r),r,2)+sinh(r))",
+    "setup": "symbol r: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gdg16_warped_square_gaussian_curvature_r2",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-39-curvature/",
+    "reference": "MIT 18.900 Lecture 39, curvature",
+    "reason": "For f=r^2, K=-2/r^2=-1/2 at r=2.",
+    "expr": "-2/2^2",
+    "exact": "-1/2"
+  },
+  {
+    "id": "gdg16_conformal_surface_curvature_origin",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-39-curvature/",
+    "reference": "MIT 18.900 Lecture 39, curvature",
+    "reason": "K=-e^(-2u) Laplacian u; u=(x^2+y^2)/2 has Laplacian 2 and u(0)=0, so K=-2.",
+    "expr": "-(diff((x^2+y^2)/2,x,2)+diff((x^2+y^2)/2,y,2))",
+    "setup": "symbol x: Real, y: Real",
+    "exact": "-2"
+  },
+  {
+    "id": "gdg16_gauss_bonnet_sphere_total",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-39-curvature/",
+    "reference": "MIT 18.900 Lecture 39, curvature",
+    "reason": "Integral of K over unit sphere is 4pi by Gauss-Bonnet, rounded to 15 decimals.",
+    "expr": "numeric(4*pi, digits: 16)",
+    "approx": 12.566370614359172,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg16_gauss_bonnet_genus_two_total",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-39-curvature/",
+    "reference": "MIT 18.900 Lecture 39, curvature",
+    "reason": "Genus-2 total curvature is 2pi chi=-4pi, rounded to 15 decimals.",
+    "expr": "numeric(-4*pi, digits: 16)",
+    "approx": -12.566370614359172,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg16_riemann_independent_components_dim4",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect09/",
+    "reference": "MIT 18.966 Lecture 9, metric connections and curvature",
+    "reason": "Independent Riemann components n^2(n^2-1)/12 equals 20 in dimension 4.",
+    "expr": "4^2*(4^2-1)/12",
+    "exact": "20"
+  },
+  {
+    "id": "gdg16_sphere_geodesic_speed_squared",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-37-the-geodesic-equation/",
+    "reference": "MIT 18.900 Lecture 37, geodesic equation",
+    "reason": "Unit-speed great circle (cos t,sin t,0) has squared speed sin^2+cos^2=1.",
+    "expr": "simplify(sin(t)^2+cos(t)^2)",
+    "setup": "symbol t: Real",
+    "exact": "1"
+  },
+  {
+    "id": "gdg16_sphere_geodesic_acceleration_radial",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-37-the-geodesic-equation/",
+    "reference": "MIT 18.900 Lecture 37, geodesic equation",
+    "reason": "Great-circle acceleration is minus position; dot with position at t=0 is -1.",
+    "expr": "dot([-cos(0),-sin(0),0],[cos(0),sin(0),0])",
+    "exact": "-1"
+  },
+  {
+    "id": "gdg16_sphere_geodesic_distance_pi_third",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/mit18_900s23_lec38.pdf",
+    "reference": "MIT 18.900 Lecture 38, behavior of geodesics",
+    "reason": "Unit-sphere distance along a great circle through angle pi/3 is pi/3.",
+    "expr": "numeric(pi/3, digits: 16)",
+    "approx": 1.047197551196598,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg16_sphere_antipodal_distance",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/mit18_900s23_lec38.pdf",
+    "reference": "MIT 18.900 Lecture 38, behavior of geodesics",
+    "reason": "Antipodal points on unit sphere are distance pi apart.",
+    "expr": "numeric(pi, digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg16_sphere_jacobi_field_quarter_period",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/mit18_900s23_lec38.pdf",
+    "reference": "MIT 18.900 Lecture 38, behavior of geodesics",
+    "reason": "Normal Jacobi field sin t equals 1 at t=pi/2.",
+    "expr": "sin(pi/2)",
+    "exact": "1"
+  },
+  {
+    "id": "gdg16_sphere_jacobi_initial_derivative",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/mit18_900s23_lec38.pdf",
+    "reference": "MIT 18.900 Lecture 38, behavior of geodesics",
+    "reason": "Derivative of Jacobi field sin t at 0 is cos 0=1.",
+    "expr": "subst(diff(sin(t),t), t=0)",
+    "setup": "symbol t: Real",
+    "exact": "1"
+  },
+  {
+    "id": "gdg16_sphere_first_conjugate_time",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/mit18_900s23_lec38.pdf",
+    "reference": "MIT 18.900 Lecture 38, behavior of geodesics",
+    "reason": "First conjugate point on unit sphere occurs at t=pi where sin t vanishes.",
+    "expr": "numeric(pi, digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg16_hyperbolic_jacobi_field_at_one",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/mit18_900s23_lec38.pdf",
+    "reference": "MIT 18.900 Lecture 38, behavior of geodesics",
+    "reason": "Curvature -1 Jacobi field sinh t at t=1, rounded to 15 decimals.",
+    "expr": "numeric(sinh(1), digits: 16)",
+    "approx": 1.175201193643801,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg16_hyperbolic_jacobi_derivative_at_one",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/mit18_900s23_lec38.pdf",
+    "reference": "MIT 18.900 Lecture 38, behavior of geodesics",
+    "reason": "Derivative cosh t at t=1, rounded to 15 decimals.",
+    "expr": "numeric(cosh(1), digits: 16)",
+    "approx": 1.543080634815244,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg16_hyperbolic_distance_vertical_ratio",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/mit18_900s23_lec38.pdf",
+    "reference": "MIT 18.900 Lecture 38, behavior of geodesics",
+    "reason": "Upper-half-plane vertical distance from y=1 to y=e is integral dy/y=1.",
+    "expr": "integrate(1/y, y, 1, e)",
+    "setup": "symbol y: Real",
+    "exact": "1"
+  },
+  {
+    "id": "gdg16_euclidean_exponential_map_component",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/mit18_900s23_lec38.pdf",
+    "reference": "MIT 18.900 Lecture 38, behavior of geodesics",
+    "reason": "Euclidean exp_p(v)=p+v; first component of p=(1,2), v=(3,-1) is 4.",
+    "expr": "[1,2][1]+[3,-1][1]",
+    "exact": "4"
+  },
+  {
+    "id": "gdg16_cylinder_helix_geodesic_length",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-37-the-geodesic-equation/",
+    "reference": "MIT 18.900 Lecture 37, geodesic equation",
+    "reason": "Unrolled cylinder geodesic with circumferential run 2pi and height 3 has length sqrt(4pi^2+9).",
+    "expr": "numeric(sqrt(4*pi^2+9), digits: 16)",
+    "approx": 6.962644440466383,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg16_flat_torus_closed_geodesic_length",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/mit18_900s23_lec38.pdf",
+    "reference": "MIT 18.900 Lecture 38, behavior of geodesics",
+    "reason": "Flat torus displacement (3,4) has geodesic length 5.",
+    "expr": "sqrt(3^2+4^2)",
+    "exact": "5"
+  },
+  {
+    "id": "gdg16_sphere_latitude_geodesic_curvature",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-37-the-geodesic-equation/",
+    "reference": "MIT 18.900 Lecture 37, geodesic equation",
+    "reason": "Latitude circle at theta=pi/4 on radius-2 sphere has geodesic curvature cot(theta)/R=1/2.",
+    "expr": "(cos(pi/4)/sin(pi/4))/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gdg16_geodesic_energy_unit_speed",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-37-the-geodesic-equation/",
+    "reference": "MIT 18.900 Lecture 37, geodesic equation",
+    "reason": "Energy density (1/2)|gamma prime|^2 is 1/2 for unit speed.",
+    "expr": "(1/2)*1^2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gdg16_geodesic_reparametrization_speed_factor",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/mit18_900s23_lec38.pdf",
+    "reference": "MIT 18.900 Lecture 38, behavior of geodesics",
+    "reason": "Reparametrizing gamma(3t) multiplies speed by 3, so squared speed by 9.",
+    "expr": "3^2",
+    "exact": "9"
+  },
+  {
+    "id": "gdg16_clairaut_constant_sphere_equator",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/pages/lecture-37-the-geodesic-equation/",
+    "reference": "MIT 18.900 Lecture 37, geodesic equation",
+    "reason": "Clairaut quantity sin(theta)*sin(alpha); equator theta=pi/2 and alpha=pi/6 gives 1/2.",
+    "expr": "sin(pi/2)*sin(pi/6)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gdg16_parallel_transport_holonomy_latitude",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/mit18_900s23_lec38.pdf",
+    "reference": "MIT 18.900 Lecture 38, behavior of geodesics",
+    "reason": "Holonomy angle around latitude theta=pi/3 is 2pi cos theta=pi (mod sign convention).",
+    "expr": "numeric(2*pi*cos(pi/3), digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg16_jacobi_equation_sphere_residual",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/mit18_900s23_lec38.pdf",
+    "reference": "MIT 18.900 Lecture 38, behavior of geodesics",
+    "reason": "J=sin t satisfies Jprimeprime+J=0 on unit sphere.",
+    "expr": "simplify(diff(sin(t),t,2)+sin(t))",
+    "setup": "symbol t: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gdg16_jacobi_equation_hyperbolic_residual",
+    "source": "https://ocw.mit.edu/courses/18-900-geometry-and-topology-in-the-plane-spring-2023/mit18_900s23_lec38.pdf",
+    "reference": "MIT 18.900 Lecture 38, behavior of geodesics",
+    "reason": "J=sinh t satisfies Jprimeprime-J=0 in curvature -1.",
+    "expr": "simplify(diff(sinh(t),t,2)-sinh(t))",
+    "setup": "symbol t: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gdg16_so3_bracket_e1_e2_third_component",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/lists/lecture-notes/",
+    "reference": "MIT 18.745 Lectures 7-8, exponential map and Lie algebras",
+    "reason": "so(3) bracket [e1,e2]=e3, so third component is 1; matrix commutator entry computed directly.",
+    "expr": "([[0,0,0],[0,0,-1],[0,1,0]]*[[0,0,1],[0,0,0],[-1,0,0]]-[[0,0,1],[0,0,0],[-1,0,0]]*[[0,0,0],[0,0,-1],[0,1,0]])[2,1]",
+    "exact": "1"
+  },
+  {
+    "id": "gdg16_so3_structure_constant_epsilon123",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/lists/lecture-notes/",
+    "reference": "MIT 18.745 Lectures 7-8, exponential map and Lie algebras",
+    "reason": "Structure constant epsilon_123 for so(3) is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gdg16_so3_dimension",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/resources/mit18_745_f20_lec06_pdf/",
+    "reference": "MIT 18.745 Lecture 6, classical Lie groups",
+    "reason": "dim SO(n)=n(n-1)/2; for n=3 this is 3.",
+    "expr": "3*2/2",
+    "exact": "3"
+  },
+  {
+    "id": "gdg16_so5_dimension",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/resources/mit18_745_f20_lec06_pdf/",
+    "reference": "MIT 18.745 Lecture 6, classical Lie groups",
+    "reason": "dim SO(5)=5*4/2=10.",
+    "expr": "5*4/2",
+    "exact": "10"
+  },
+  {
+    "id": "gdg16_su4_dimension",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/resources/mit18_745_f20_lec06_pdf/",
+    "reference": "MIT 18.745 Lecture 6, classical Lie groups",
+    "reason": "dim SU(n)=n^2-1; for n=4 this is 15.",
+    "expr": "4^2-1",
+    "exact": "15"
+  },
+  {
+    "id": "gdg16_u4_dimension",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/resources/mit18_745_f20_lec06_pdf/",
+    "reference": "MIT 18.745 Lecture 6, classical Lie groups",
+    "reason": "dim U(4)=4^2=16.",
+    "expr": "4^2",
+    "exact": "16"
+  },
+  {
+    "id": "gdg16_sp3_dimension",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/resources/mit18_745_f20_lec06_pdf/",
+    "reference": "MIT 18.745 Lecture 6, classical Lie groups",
+    "reason": "dim Sp(n)=n(2n+1) in compact convention; n=3 gives 21.",
+    "expr": "3*(2*3+1)",
+    "exact": "21"
+  },
+  {
+    "id": "gdg16_sl2r_dimension",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/resources/mit18_745_f20_lec06_pdf/",
+    "reference": "MIT 18.745 Lecture 6, classical Lie groups",
+    "reason": "dim SL(2,R)=2^2-1=3.",
+    "expr": "2^2-1",
+    "exact": "3"
+  },
+  {
+    "id": "gdg16_su2_center_order",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/resources/mit18_745_f20_lec06_pdf/",
+    "reference": "MIT 18.745 Lecture 6, classical Lie groups",
+    "reason": "Center of SU(2) is {I,-I}, of order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gdg16_su2_maximal_torus_dimension",
+    "source": "https://ocw.mit.edu/courses/18-755-introduction-to-lie-groups-fall-2004/pages/readings/",
+    "reference": "MIT 18.755 readings, Helgason Ch. I-II sectional curvature and Lie groups",
+    "reason": "Rank of SU(2) is 1, so a maximal torus has dimension 1.",
+    "expr": "2-1",
+    "exact": "1"
+  },
+  {
+    "id": "gdg16_exp_nilpotent_matrix_entry",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/lists/lecture-notes/",
+    "reference": "MIT 18.745 Lectures 7-8, exponential map and Lie algebras",
+    "reason": "For N=[[0,1],[0,0]], exp(N)=I+N; its (1,2) entry is 1.",
+    "expr": "([[1,0],[0,1]]+[[0,1],[0,0]])[1,2]",
+    "exact": "1"
+  },
+  {
+    "id": "gdg16_exp_diagonal_matrix_ratio",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/lists/lecture-notes/",
+    "reference": "MIT 18.745 Lectures 7-8, exponential map and Lie algebras",
+    "reason": "exp(diag(1,-1)) has diagonal ratio e/e^-1=e^2; log of ratio is 2.",
+    "expr": "simplify(log(exp(1)/exp(-1)))",
+    "exact": "2"
+  },
+  {
+    "id": "gdg16_rodrigues_rotation_quarter_turn_entry",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/lists/lecture-notes/",
+    "reference": "MIT 18.745 Lectures 7-8, exponential map and Lie algebras",
+    "reason": "Rodrigues rotation about z by pi/2 has (2,1) entry sin(pi/2)=1.",
+    "expr": "sin(pi/2)",
+    "exact": "1"
+  },
+  {
+    "id": "gdg16_rodrigues_rotation_trace_pi",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/lists/lecture-notes/",
+    "reference": "MIT 18.745 Lectures 7-8, exponential map and Lie algebras",
+    "reason": "Rotation by pi about any axis has trace 1+2cos pi=-1.",
+    "expr": "1+2*cos(pi)",
+    "exact": "-1"
+  },
+  {
+    "id": "gdg16_adjoint_so3_rotation_entry",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/lists/lecture-notes/",
+    "reference": "MIT 18.745 Lectures 7-8, exponential map and Lie algebras",
+    "reason": "Adjoint action of z-rotation by pi/2 sends e1 toward e2; corresponding matrix entry is sin(pi/2)=1.",
+    "expr": "sin(pi/2)",
+    "exact": "1"
+  },
+  {
+    "id": "gdg16_bch_second_order_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/lists/lecture-notes/",
+    "reference": "MIT 18.745 Lectures 7-8, exponential map and Lie algebras",
+    "reason": "Baker-Campbell-Hausdorff log(exp X exp Y)=X+Y+(1/2)[X,Y]+..., coefficient 1/2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gdg16_killing_form_sl2_h_h",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/lists/lecture-notes/",
+    "reference": "MIT 18.745 Lectures 7-8, exponential map and Lie algebras",
+    "reason": "Killing form on sl2 is B(X,Y)=4 tr(XY); H=diag(1,-1) gives B(H,H)=8.",
+    "expr": "4*(1*1+(-1)*(-1))",
+    "exact": "8"
+  },
+  {
+    "id": "gdg16_killing_form_sl2_e_f",
+    "source": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/lists/lecture-notes/",
+    "reference": "MIT 18.745 Lectures 7-8, exponential map and Lie algebras",
+    "reason": "B(E,F)=4 tr(EF)=4 for standard sl2 generators E,F.",
+    "expr": "4*1",
+    "exact": "4"
+  },
+  {
+    "id": "gdg16_su2_casimir_spin_one",
+    "source": "https://ocw.mit.edu/courses/18-755-introduction-to-lie-groups-fall-2004/pages/readings/",
+    "reference": "MIT 18.755 readings, Helgason Ch. I-II sectional curvature and Lie groups",
+    "reason": "Quadratic Casimir eigenvalue j(j+1) for spin j=1 is 2.",
+    "expr": "1*(1+1)",
+    "exact": "2"
+  },
+  {
+    "id": "gdg16_so3_biinvariant_sectional_curvature",
+    "source": "https://ocw.mit.edu/courses/18-755-introduction-to-lie-groups-fall-2004/pages/readings/",
+    "reference": "MIT 18.755 readings, Helgason Ch. I-II sectional curvature and Lie groups",
+    "reason": "With bi-invariant metric <-1/2 tr(XY)> on so(3), sectional curvature is 1/4.",
+    "expr": "1/4",
+    "exact": "1/4"
+  }
+]

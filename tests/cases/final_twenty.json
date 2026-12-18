@@ -1,0 +1,172 @@
+[
+  {
+    "id": "final20_taylor_exp_limit",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/readings/",
+    "reference": "MIT 18.01 Session 37, Taylor's series",
+    "reason": "exp(11x)=1+11x+121x^2/2+O(x^3), so the quotient tends to 121/2.",
+    "setup": "symbol x: Real",
+    "expr": "limit((exp(11*x)-1-11*x)/x^2, x, 0)",
+    "exact": "121/2"
+  },
+  {
+    "id": "final20_sine_thirteen_integral",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/readings/",
+    "reference": "MIT 18.01 Session 26, trigonometric integrals",
+    "reason": "An antiderivative is -cos(13x)/13; endpoint values give 1/13+1/13=2/13.",
+    "setup": "symbol x: Real",
+    "expr": "integrate(sin(13*x), x, 0, pi/13)",
+    "exact": "2/13"
+  },
+  {
+    "id": "final20_log_quadratic_derivative",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/readings/",
+    "reference": "MIT 18.01 Sessions 4 and 6, chain rule and logarithm",
+    "reason": "The derivative is 2x/(1+x^2), which at x=3 is 6/10=3/5.",
+    "setup": "symbol x: Real",
+    "expr": "subst(diff(log(1+x^2), x), x=3)",
+    "exact": "3/5"
+  },
+  {
+    "id": "final20_linear_system_first",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06, systems of equations",
+    "reason": "Substituting x=5 and y=-2 gives 55-8=47 and 15-14=1, and the determinant 65 is nonzero, so x=5 uniquely.",
+    "setup": "A := [[11,4],[3,7]]",
+    "expr": "linearSolve(A,[47,1]).solution[1]",
+    "exact": "5"
+  },
+  {
+    "id": "final20_projection_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "reference": "MIT 18.06, orthogonality and projections",
+    "reason": "The projection coefficient is dot([11,4],[5,-2])/dot([5,-2],[5,-2])=(55-8)/(25+4)=47/29.",
+    "expr": "dot([11,4],[5,-2])/dot([5,-2],[5,-2])",
+    "exact": "47/29"
+  },
+  {
+    "id": "final20_bayes_screening",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Session 7, Bayes' formula",
+    "reason": "With prior 3/100, sensitivity 97/100 and false-positive rate 4/100, Bayes gives 291/(291+388)=3/7.",
+    "expr": "(3/100*97/100)/((3/100*97/100)+(97/100*4/100))",
+    "exact": "3/7"
+  },
+  {
+    "id": "final20_binomial_variance",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Session 11, binomial random variables",
+    "reason": "For n=47 and p=3/11, np(1-p)=47*(3/11)*(8/11)=1128/121.",
+    "expr": "47*(3/11)*(8/11)",
+    "exact": "1128/121"
+  },
+  {
+    "id": "final20_poisson_mean_event",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Session 12, Poisson random variables",
+    "reason": "For rate 13, P(X=13)=exp(-13)*13^13/13!, independently evaluated and rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-13)*13^13/product(i in 1..13, i), digits: 16)",
+    "approx": 0.109939814248411,
+    "atol": 1e-14
+  },
+  {
+    "id": "final20_uniform_entropy_bits",
+    "source": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/pages/lecture-notes/",
+    "reference": "MIT 18.600 Session 33, entropy",
+    "reason": "A uniform distribution on 16384=2^14 outcomes has entropy log2(16384)=14 bits.",
+    "expr": "simplify(log(16384)/log(2))",
+    "exact": "14"
+  },
+  {
+    "id": "final20_modular_power",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 09, modular arithmetic, Sections 9.6-9.7",
+    "reason": "Repeated squaring modulo 101 gives 17^13 congruent to 65, so subtracting 101*floor(17^13/101) leaves 65.",
+    "expr": "17^13-101*floor(17^13/101)",
+    "exact": "65"
+  },
+  {
+    "id": "final20_complex_norm_square",
+    "source": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+    "reference": "MIT 18.04 Topic 1, complex algebra",
+    "reason": "(5+12i)(5-12i)=25+144=169, the squared modulus.",
+    "expr": "simplify((5+12*im)*(5-12*im))",
+    "exact": "169"
+  },
+  {
+    "id": "final20_logistic_value",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 8, autonomous equations",
+    "reason": "The logistic solution 100/(1+9exp(-17/10)) was independently evaluated and rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(100/(1+9*exp(-17/10)), digits: 16)",
+    "approx": 37.8193124762628,
+    "atol": 1e-14
+  },
+  {
+    "id": "final20_fourier_sine_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 20, Fourier series",
+    "reason": "For f(x)=x on [-pi,pi], b7=(1/pi) integral x sin(7x) dx =2/7; the encoded residual is therefore 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(x*sin(7*x), x, -pi, pi)/pi-2/7)",
+    "exact": "0"
+  },
+  {
+    "id": "final20_exponential_integral_laplace",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 26, Laplace transform basic properties",
+    "reason": "The integral of exp(-11x) from 0 to 1 is (1-exp(-11))/11, so the encoded residual is 0.",
+    "setup": "symbol x: Real",
+    "expr": "simplify(integrate(exp(-11*x), x, 0, 1)-(1-exp(-11))/11)",
+    "exact": "0"
+  },
+  {
+    "id": "final20_heat_eigenvalue_ratio",
+    "source": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/lecture-notes/",
+    "reference": "MIT 18.03 Lecture 20, Fourier series; heat eigenmodes",
+    "reason": "On length 5 the seventh Dirichlet heat eigenvalue is (7pi/5)^2; dividing by pi^2 gives 49/25.",
+    "expr": "simplify(((7*pi)/5)^2/pi^2)",
+    "exact": "49/25"
+  },
+  {
+    "id": "final20_cayley_spanning_trees",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lecture 13, connectivity and trees, Sections 12.7-12.9",
+    "reason": "Cayley's formula gives 11^(11-2)=11^9=2357947691 spanning trees of K11.",
+    "expr": "11^9",
+    "exact": "2357947691"
+  },
+  {
+    "id": "final20_catalan_twelve",
+    "source": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/pages/readings/",
+    "reference": "MIT 6.1200J Lectures 16-17, counting techniques",
+    "reason": "Catalan C12=binomial(24,12)/13; the product is binomial(24,12), giving 208012.",
+    "expr": "product(i in 1..12, (12+i)/i)/13",
+    "exact": "208012"
+  },
+  {
+    "id": "final20_newton_sqrt_step",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/readings/",
+    "reference": "MIT 18.01 Session 13, Newton's method",
+    "reason": "One Newton step for sqrt(2027) from 45 is (45+2027/45)/2=2026/45.",
+    "expr": "(45+2027/45)/2",
+    "exact": "2026/45"
+  },
+  {
+    "id": "final20_gradient_component",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/pages/lecture-notes/",
+    "reference": "MIT 18.02 Lecture 12, gradient",
+    "reason": "For f=11x^2+6xy+13y^2, f_x=22x+6y, which at (2,-1) is 44-6=38.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "subst(grad(11*x^2+6*x*y+13*y^2, [x,y])[1], x=2, y=-1)",
+    "exact": "38"
+  },
+  {
+    "id": "final20_sqrt_2027_value",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/readings/",
+    "reference": "MIT 18.01 Session 13, Newton's method",
+    "reason": "sqrt(2027) was independently evaluated at high precision and rounded to 15 decimals; atol 1e-14 covers rounding, and it checks the Newton step case against the true root.",
+    "expr": "numeric(sqrt(2027), digits: 16)",
+    "approx": 45.02221673796171,
+    "atol": 1e-14
+  }
+]

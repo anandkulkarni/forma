@@ -1,0 +1,602 @@
+[
+  {
+    "id": "gat36_hom_s2_s4_total_betti",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ead8820db5a8d9ea280c017f9d6599da_MIT18_905F16_lec33.pdf",
+    "reference": "MIT OCW 18.905 Lecture 33, products and Kuenneth theorem",
+    "reason": "Each sphere has total Betti number 2, and Kuenneth multiplies total Betti numbers for a product.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "gat36_hom_s2_s4_b3_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ead8820db5a8d9ea280c017f9d6599da_MIT18_905F16_lec33.pdf",
+    "reference": "MIT OCW 18.905 Lecture 33, products and Kuenneth theorem",
+    "reason": "The product has rational homology only in degrees 0, 2, 4, and 6, so the degree-3 rank is 0.",
+    "expr": "1-1",
+    "exact": "0"
+  },
+  {
+    "id": "gat36_hom_torus7_b3_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, rational Betti numbers and Kuenneth formula",
+    "reason": "For a 7-torus the third Betti number is the binomial coefficient C(7,3).",
+    "expr": "7*6*5/(3*2*1)",
+    "exact": "35"
+  },
+  {
+    "id": "gat36_hom_torus7_total_betti",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, rational Betti numbers and Kuenneth formula",
+    "reason": "The Betti numbers of a 7-torus are the binomial coefficients C(7,k), whose sum is 2^7.",
+    "expr": "2^7",
+    "exact": "128"
+  },
+  {
+    "id": "gat36_hom_cp6_total_dim",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, homology of projective spaces",
+    "reason": "CP^6 has one rational homology class in each even degree 0 through 12, giving 7 classes.",
+    "expr": "sum(i in 0..6, 1)",
+    "exact": "7"
+  },
+  {
+    "id": "gat36_coh_cp6_cup_length",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, homology of projective spaces",
+    "reason": "The degree-2 generator x of H*(CP^6) satisfies x^6 nonzero and x^7 zero, so the cup length is 6.",
+    "expr": "12/2",
+    "exact": "6"
+  },
+  {
+    "id": "gat36_hom_hp3_total_betti",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes",
+    "reason": "HP^3 has one cell in each dimension 0, 4, 8, and 12, hence total Betti number 4.",
+    "expr": "sum(i in 0..3, 1)",
+    "exact": "4"
+  },
+  {
+    "id": "gat36_hom_hp3_b8_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes",
+    "reason": "The 8-cell of HP^3 contributes a single rational class in degree 8.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_coh_rp9_mod2_total_dim",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, homology of projective spaces",
+    "reason": "Mod 2 cohomology of RP^9 is polynomial truncated in degree 9, with one class in each degree 0 through 9.",
+    "expr": "sum(i in 0..9, 1)",
+    "exact": "10"
+  },
+  {
+    "id": "gat36_hom_rp9_h9_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, homology of projective spaces",
+    "reason": "RP^9 is orientable since 9 is odd, so its top integral homology is Z of rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_hom_rp8_h8_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/8bb5e1d093463942643d57a4207a1494_MIT18_905F16_lec17.pdf",
+    "reference": "MIT OCW 18.905 Lecture 17, homology of projective spaces",
+    "reason": "RP^8 is nonorientable since 8 is even, so its top integral homology vanishes.",
+    "expr": "1-1",
+    "exact": "0"
+  },
+  {
+    "id": "gat36_coh_klein_mod2_total_dim",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/814487341940af3b7b590d4486d5fbcb_MIT18_905F16_lec30.pdf",
+    "reference": "MIT OCW 18.905 Lecture 30, Poincare duality and surfaces",
+    "reason": "With F2 coefficients the Klein bottle has one cohomology class in each degree 0, 1, and 2.",
+    "expr": "1+1+1",
+    "exact": "3"
+  },
+  {
+    "id": "gat36_hom_genus5_total_betti",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/814487341940af3b7b590d4486d5fbcb_MIT18_905F16_lec30.pdf",
+    "reference": "MIT OCW 18.905 Lecture 30, Poincare duality and surfaces",
+    "reason": "A genus-5 surface has Betti numbers 1, 10, and 1, totaling 12.",
+    "expr": "1+2*5+1",
+    "exact": "12"
+  },
+  {
+    "id": "gat36_hom_genus5_b1_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/814487341940af3b7b590d4486d5fbcb_MIT18_905F16_lec30.pdf",
+    "reference": "MIT OCW 18.905 Lecture 30, Poincare duality and surfaces",
+    "reason": "The first Betti number of a genus-g surface is 2g; for g=5 this is 10.",
+    "expr": "2*5",
+    "exact": "10"
+  },
+  {
+    "id": "gat36_hom_wedge_s3_two_s5_b5_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes",
+    "reason": "Reduced homology of a wedge is the direct sum, so two S^5 summands give rank 2 in degree 5.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "gat36_hom_moore_z9_3_h3_order",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/5ce6e8fd72d7196cf756c1062fa96d16_MIT18_905F16_lec19.pdf",
+    "reference": "MIT OCW 18.905 Lecture 19, coefficients and Moore spaces",
+    "reason": "The Moore space M(Z/9,3) has H_3 = Z/9, a group of order 9.",
+    "expr": "9",
+    "exact": "9"
+  },
+  {
+    "id": "gat36_hom_lens11_h1_order",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes",
+    "reason": "A lens space with fundamental group Z/11 has H_1 = Z/11 by Hurewicz, of order 11.",
+    "expr": "11",
+    "exact": "11"
+  },
+  {
+    "id": "gat36_hom_graph_v9_e14_b1_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes",
+    "reason": "A connected graph with 9 vertices and 14 edges has first Betti number 14-9+1.",
+    "expr": "14-9+1",
+    "exact": "6"
+  },
+  {
+    "id": "gat36_hom_chain_h2_dim_ranks",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/fbfde8b8ae0b5b731ffa4641efbdee06_MIT18_905F16_lec2.pdf",
+    "reference": "MIT OCW 18.905 Lecture 2, homology",
+    "reason": "If C_2 has dimension 8, d_2 has rank 3, and d_3 has rank 2, then dim H_2 = (8-3)-2.",
+    "expr": "8-3-2",
+    "exact": "3"
+  },
+  {
+    "id": "gat36_hom_euler_cw_cells_14321",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/bd586cc1ab67e339ff3a6bc13609241f_MIT18_905F16_lec14.pdf",
+    "reference": "MIT OCW 18.905 Lecture 14, CW complexes",
+    "reason": "Cell counts 1,4,3,2,1 give Euler characteristic 1-4+3-2+1.",
+    "expr": "1-4+3-2+1",
+    "exact": "-1"
+  },
+  {
+    "id": "gat36_coh_poincare_b2_from_b4_dim6",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/814487341940af3b7b590d4486d5fbcb_MIT18_905F16_lec30.pdf",
+    "reference": "MIT OCW 18.905 Lecture 30, Poincare duality and surfaces",
+    "reason": "Poincare duality on a closed orientable 6-manifold identifies b_2 with b_4, here given as 9.",
+    "expr": "9",
+    "exact": "9"
+  },
+  {
+    "id": "gat36_coh_genus6_intersection_rank",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/814487341940af3b7b590d4486d5fbcb_MIT18_905F16_lec30.pdf",
+    "reference": "MIT OCW 18.905 Lecture 30, Poincare duality and surfaces",
+    "reason": "The intersection form on H_1 of a genus-6 surface is a symplectic form of rank 12.",
+    "expr": "2*6",
+    "exact": "12"
+  },
+  {
+    "id": "gat36_coh_uct_ext_z8_h3_torsion_order",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/5ce6e8fd72d7196cf756c1062fa96d16_MIT18_905F16_lec19.pdf",
+    "reference": "MIT OCW 18.905 Lecture 19, coefficients and Moore spaces",
+    "reason": "Universal coefficients give an Ext(Z/8,Z) = Z/8 torsion contribution to H^3, of order 8.",
+    "expr": "8",
+    "exact": "8"
+  },
+  {
+    "id": "gat36_hom_kunneth_tor_z6_z10_order",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ead8820db5a8d9ea280c017f9d6599da_MIT18_905F16_lec33.pdf",
+    "reference": "MIT OCW 18.905 Lecture 33, products and Kuenneth theorem",
+    "reason": "The Kuenneth Tor term Tor(Z/6,Z/10) is Z/gcd(6,10) = Z/2, of order 2.",
+    "expr": "sum(i in 1..2, 1)",
+    "exact": "2"
+  },
+  {
+    "id": "gat36_coh_torus4_h2_dim",
+    "source": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/eb4705e2796dc724ebd2af0d087c1629_MIT18_905F16_lec23.pdf",
+    "reference": "MIT OCW 18.905 Lecture 23, rational Betti numbers and Kuenneth formula",
+    "reason": "H^2 of a 4-torus has dimension C(4,2).",
+    "expr": "4*3/2",
+    "exact": "6"
+  },
+  {
+    "id": "gat36_pi3_s3_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "By Hurewicz, pi_3(S^3) is Z, of rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_pi6_s4_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "pi_6(S^4) is the stable stem pi_2^S = Z/2, of order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat36_pi7_s5_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "pi_7(S^5) is the stable stem pi_2^S = Z/2, of order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat36_pi9_s6_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "pi_9(S^6) is the stable stem pi_3^S = Z/24, of order 24.",
+    "expr": "24",
+    "exact": "24"
+  },
+  {
+    "id": "gat36_pi10_s7_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "pi_10(S^7) is the stable stem pi_3^S = Z/24, of order 24.",
+    "expr": "24",
+    "exact": "24"
+  },
+  {
+    "id": "gat36_pi4_s4_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 9 and 13, homotopy long exact sequence and Hurewicz theorem",
+    "reason": "By Hurewicz, pi_4(S^4) is Z, of rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_pi5_s4_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "pi_5(S^4) is the stable stem pi_1^S = Z/2, of order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat36_pi1_so4_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, homotopy long exact sequence and homotopy fibers",
+    "reason": "The double cover Spin(4) to SO(4) shows pi_1(SO(4)) = Z/2, of order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat36_pi3_so4_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, homotopy long exact sequence and homotopy fibers",
+    "reason": "Spin(4) is SU(2) x SU(2), so pi_3(SO(4)) is Z x Z, of rank 2.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "gat36_pi4_kz4_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 14, representability of cohomology",
+    "reason": "K(Z,4) has pi_4 = Z and no other homotopy groups, so the rank is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_pi5_kz6_5_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 14, representability of cohomology",
+    "reason": "K(Z/6,5) has pi_5 = Z/6, of order 6.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "gat36_hopf_pi3_s3_rank_from_s2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, homotopy long exact sequence and homotopy fibers",
+    "reason": "The Hopf fibration S^1 to S^3 to S^2 gives pi_3(S^3) = Z in the long exact sequence, of rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_quaternionic_hopf_pi7_s7_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, homotopy long exact sequence and homotopy fibers",
+    "reason": "The quaternionic Hopf fibration S^3 to S^7 to S^4 is consistent with pi_7(S^7) = Z, of rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_octonionic_hopf_pi15_s15_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, homotopy long exact sequence and homotopy fibers",
+    "reason": "The octonionic Hopf fibration S^7 to S^15 to S^8 is consistent with pi_15(S^15) = Z, of rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_freudenthal_pi12_s7_stable",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "Freudenthal suspension is an isomorphism for stem 5 over S^7 since 5 < 7-1, so pi_12(S^7) is stable.",
+    "expr": "5 < 7-1",
+    "boolean": true
+  },
+  {
+    "id": "gat36_suspension_pi8_s5_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch4/",
+    "reference": "MIT 18.906 Lecture 32, Freudenthal, James, and Bousfield",
+    "reason": "Suspension identifies pi_8(S^5) with pi_9(S^6) = Z/24, of order 24.",
+    "expr": "24",
+    "exact": "24"
+  },
+  {
+    "id": "gat36_whitehead_square_i3_order",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, homotopy long exact sequence and homotopy fibers",
+    "reason": "The Whitehead square [i_3,i_3] generates pi_5(S^3) = Z/2, so it has order 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat36_obstruction_primary_degree_n4",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 15, obstruction theory",
+    "reason": "The primary obstruction for a 4-connected fiber lies in cohomology degree 4+1.",
+    "expr": "4+1",
+    "exact": "5"
+  },
+  {
+    "id": "gat36_section_obstruction_euler_degree_rank6",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "The Euler class obstructing a nowhere-zero section of a rank-6 oriented bundle has degree 6.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "gat36_fibration_boundary_degree_shift_pi5",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, homotopy long exact sequence and homotopy fibers",
+    "reason": "The boundary map in a fibration lowers homotopy degree by one, sending pi_5 to pi_4.",
+    "expr": "5-1",
+    "exact": "4"
+  },
+  {
+    "id": "gat36_cover_s5_rp5_sheets",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, homotopy long exact sequence and homotopy fibers",
+    "reason": "The antipodal quotient S^5 to RP^5 is a double cover, with 2 sheets.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gat36_cover_s5_lens9_sheets",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, homotopy long exact sequence and homotopy fibers",
+    "reason": "A free Z/9 action on S^5 gives a 9-sheeted covering onto its lens-space quotient.",
+    "expr": "9",
+    "exact": "9"
+  },
+  {
+    "id": "gat36_deck_transformations_lens9_count",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 9, homotopy long exact sequence and homotopy fibers",
+    "reason": "The regular Z/9 covering of a lens space has 9 deck transformations.",
+    "expr": "9",
+    "exact": "9"
+  },
+  {
+    "id": "gat36_coh_kz3_h6_rational_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 14, representability of cohomology",
+    "reason": "Rationally H*(K(Z,3)) is exterior on a degree-3 class, whose square vanishes, so H^6 has rank 0.",
+    "expr": "1-1",
+    "exact": "0"
+  },
+  {
+    "id": "gat36_coh_kz2_h4_rational_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch2/",
+    "reference": "MIT 18.906 Lecture 14, representability of cohomology",
+    "reason": "Rationally H*(K(Z,2)) is polynomial on a degree-2 class, so H^4 is spanned by its square, of rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_ss_serre_e2_dim_cp2_s3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "For a fibration with base CP^2 and fiber S^3, the Serre E2 page has total dimension 3*2.",
+    "expr": "(1+1+1)*(1+1)",
+    "exact": "6"
+  },
+  {
+    "id": "gat36_ss_d4_q_shift",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "A spectral sequence differential d_4 has bidegree (4,-3), so the q-shift is -3.",
+    "expr": "1-4",
+    "exact": "-3"
+  },
+  {
+    "id": "gat36_ss_adams_ext_2_4_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "In the Adams E2 page, Ext^{2,4} is spanned by h_1^2, hence has dimension 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_ss_adams_stem_s3_t10",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/pages/lecture-notes/",
+    "reference": "MIT OCW 18.906 Lectures 22-29, spectral sequences",
+    "reason": "The Adams stem of a class in bidegree (s,t) = (3,10) is t-s = 7.",
+    "expr": "10-3",
+    "exact": "7"
+  },
+  {
+    "id": "gat36_ku0_point_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, cobordism",
+    "reason": "Complex K-theory of a point KU^0 is Z, of rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_ko4_point_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, cobordism",
+    "reason": "Real K-theory KO^4 of a point is Z by Bott periodicity, of rank 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_char_roots_1_3_4_c2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "With Chern roots 1,3,4, c_2 is the sum of pairwise products 1*3+1*4+3*4.",
+    "expr": "1*3+1*4+3*4",
+    "exact": "19"
+  },
+  {
+    "id": "gat36_char_roots_2_2_3_c3",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "With Chern roots 2,2,3, c_3 is the product 2*2*3.",
+    "expr": "2*2*3",
+    "exact": "12"
+  },
+  {
+    "id": "gat36_char_dual_roots_1_2_c1",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "Dualizing negates Chern roots, so roots 1,2 give c_1 of the dual equal to -1-2.",
+    "expr": "-1-2",
+    "exact": "-3"
+  },
+  {
+    "id": "gat36_char_twist_roots_1_4_by2_c2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "Twisting roots 1,4 by a line bundle of root 2 gives roots 3,6, whose product is c_2.",
+    "expr": "(1+2)*(4+2)",
+    "exact": "18"
+  },
+  {
+    "id": "gat36_char_cp5_c3_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "The total Chern class of CP^5 is (1+x)^6, so the c_3 coefficient is C(6,3).",
+    "expr": "6*5*4/(3*2*1)",
+    "exact": "20"
+  },
+  {
+    "id": "gat36_char_cp5_c5_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "The total Chern class of CP^5 is (1+x)^6, so the c_5 coefficient is C(6,5) = 6.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "gat36_char_cp6_p2_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 36, Pontryagin classes",
+    "reason": "The total Pontryagin class of CP^6 is (1+x^2)^7 truncated, so the p_2 coefficient is C(7,2).",
+    "expr": "7*6/2",
+    "exact": "21"
+  },
+  {
+    "id": "gat36_char_cp6_p3_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 36, Pontryagin classes",
+    "reason": "The total Pontryagin class of CP^6 is (1+x^2)^7 truncated, so the p_3 coefficient is C(7,3).",
+    "expr": "7*6*5/(3*2*1)",
+    "exact": "35"
+  },
+  {
+    "id": "gat36_char_cp4_signature",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 40, applications of cobordism",
+    "reason": "CP^4 is a complex 4-fold with signature 1, as for CP^{2m}.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_char_cp5_todd_genus",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 40, applications of cobordism",
+    "reason": "The Todd genus of CP^5 is 1, since the Todd genus of projective space is one.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_char_rp9_w8_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "For RP^9, w_8 has coefficient C(10,8) = 45, which is 1 mod 2.",
+    "expr": "45-2*22",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_char_rp10_w10_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "For RP^10, w_10 has coefficient C(11,10) = 11, which is 1 mod 2.",
+    "expr": "11-2*5",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_char_rp11_w2_coeff_mod2",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "For RP^11, w_2 has coefficient C(12,2) = 66, which is 0 mod 2.",
+    "expr": "66-2*33",
+    "exact": "0"
+  },
+  {
+    "id": "gat36_char_tangent_s8_euler_eval",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 35, Thom class and Whitney sum formula",
+    "reason": "The Euler class of TS^8 evaluates to the Euler characteristic 1+1 = 2.",
+    "expr": "1+1",
+    "exact": "2"
+  },
+  {
+    "id": "gat36_char_bu3_h8_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 34, H*(BU(n)) and splitting principle",
+    "reason": "Monomials c_1^a c_2^b c_3^c of degree 8 satisfy a+2b+3c=4, with 3 solutions for c=0 and 1 for c=1.",
+    "expr": "3+1",
+    "exact": "4"
+  },
+  {
+    "id": "gat36_char_thom_shift_rank7_h3_target",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 35, Thom class and Whitney sum formula",
+    "reason": "The Thom isomorphism for a rank-7 bundle shifts degree by 7, sending H^3 to H^10.",
+    "expr": "3+7",
+    "exact": "10"
+  },
+  {
+    "id": "gat36_char_steenrod_sq1_sq2_coeff",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 37, Steenrod operations",
+    "reason": "The Adem relation gives Sq^1 Sq^2 = Sq^3, so the coefficient is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gat36_char_bo_h6_mod2_dim",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 33, Chern and Stiefel-Whitney classes",
+    "reason": "H^6(BO;F2) has a basis of Stiefel-Whitney monomials indexed by partitions of 6, of which there are 11.",
+    "expr": "11",
+    "exact": "11"
+  },
+  {
+    "id": "gat36_bord_oriented12_rank",
+    "source": "https://ocw.mit.edu/courses/18-906-algebraic-topology-ii-spring-2020/resources/mit18_906s20_ch5/",
+    "reference": "MIT 18.906 Lecture 38, cobordism",
+    "reason": "Rational oriented bordism in dimension 12 has rank equal to the partition number of 3, namely 3.",
+    "expr": "3",
+    "exact": "3"
+  }
+]

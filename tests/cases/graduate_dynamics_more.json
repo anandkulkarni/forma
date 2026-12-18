@@ -1,0 +1,627 @@
+[
+  {
+    "id": "gdyn2_duffing_energy_amplitude_two",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.1, Eq. (1.2)",
+    "reason": "For x''+x+(1/10)x^3=0, E=x'^2/2+x^2/2+x^4/40; at x=2,x'=0 this is 2+2/5.",
+    "expr": "2^2/2+(1/10)*2^4/4",
+    "exact": "12/5"
+  },
+  {
+    "id": "gdyn2_duffing_frequency_correction_a2",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.1, Eq. (1.9)",
+    "reason": "Removing the secular cos T term gives omega1=3*nu*a^2/8; nu=1,a=2 gives 3/2.",
+    "expr": "3*1*2^2/8",
+    "exact": "3/2"
+  },
+  {
+    "id": "gdyn2_duffing_frequency_correction_half",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.1, Eq. (1.9)",
+    "reason": "omega1=3*nu*a^2/8 with nu=1,a=1/2 gives 3/32.",
+    "expr": "3*1*(1/2)^2/8",
+    "exact": "3/32"
+  },
+  {
+    "id": "gdyn2_duffing_softening_frequency_correction",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.1, Eq. (1.9)",
+    "reason": "For softening nu=-1 and a=2, omega1=3*nu*a^2/8=-3/2.",
+    "expr": "3*(-1)*2^2/8",
+    "exact": "-3/2"
+  },
+  {
+    "id": "gdyn2_duffing_second_frequency_correction",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.1, Eq. (1.12)",
+    "reason": "omega2=-15*a^4/256; at a=2 this is -15/16.",
+    "expr": "-15*2^4/256",
+    "exact": "-15/16"
+  },
+  {
+    "id": "gdyn2_duffing_third_harmonic_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.1, Eq. (1.9)",
+    "reason": "x1 contains nu*a^3*cos(3T)/32; nu=1,a=2 gives coefficient 1/4.",
+    "expr": "1*2^3/32",
+    "exact": "1/4"
+  },
+  {
+    "id": "gdyn2_duffing_secular_cancellation",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.1, Eq. (1.9)",
+    "reason": "The cos T forcing coefficient 2*omega1*a-3*nu*a^3/4 vanishes when omega1=3*nu*a^2/8, here a=2,nu=1.",
+    "expr": "2*(3/2)*2-3*1*2^3/4",
+    "exact": "0"
+  },
+  {
+    "id": "gdyn2_duffing_period_small_epsilon",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.1, Eq. (1.13)",
+    "reason": "With epsilon=1/25,nu=a=1, omega=1+3/(200) to first order, so period=2*pi/omega; numeric tolerance 1e-14.",
+    "expr": "numeric(2*pi/(1+(1/25)*3/8), digits: 16)",
+    "approx": 6.19033035190107,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_duffing_third_harmonic_ratio",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.1, Eq. (1.9)",
+    "reason": "The relative third-harmonic size is epsilon*a^2/32; epsilon=1/10,a=2 gives 1/80.",
+    "expr": "(1/10)*2^2/32",
+    "exact": "1/80"
+  },
+  {
+    "id": "gdyn2_duffing_softening_separatrix_energy",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.1, Eq. (1.2)",
+    "reason": "For x''+x-(1/4)x^3=0 the saddle is x=2 and E=x^2/2-x^4/16 there equals 1.",
+    "expr": "2^2/2-(1/4)*2^4/4",
+    "exact": "1"
+  },
+  {
+    "id": "gdyn2_vdp_limit_cycle_amplitude_squared",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.2, Eq. (1.18)",
+    "reason": "Solvability of the sin T and cos T terms fixes a=2, hence a^2=4.",
+    "expr": "2^2",
+    "exact": "4"
+  },
+  {
+    "id": "gdyn2_vdp_first_frequency_correction",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.2, Eq. (1.18)",
+    "reason": "The cos T solvability condition gives omega1=0 for van der Pol.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gdyn2_vdp_third_harmonic_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.2, Eq. (1.18)",
+    "reason": "x1=-nu*a^3*sin(3T)/32; nu=1,a=2 gives -1/4.",
+    "expr": "-1*2^3/32",
+    "exact": "-1/4"
+  },
+  {
+    "id": "gdyn2_vdp_second_frequency_correction",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.2, Eq. (1.23)",
+    "reason": "At a=2 the second-order solvability condition gives omega2=-1/16.",
+    "expr": "-1/16",
+    "exact": "-1/16"
+  },
+  {
+    "id": "gdyn2_vdp_frequency_epsilon_tenth",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 2.2, Eq. (2.20)",
+    "reason": "omega=1-epsilon^2/16 to second order; epsilon=1/10 gives 1599/1600.",
+    "expr": "1-(1/10)^2/16",
+    "exact": "1599/1600"
+  },
+  {
+    "id": "gdyn2_vdp_period_epsilon_tenth",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 2.2, Eq. (2.20)",
+    "reason": "Period=2*pi/omega with omega=1599/1600; numeric tolerance 1e-14.",
+    "expr": "numeric(2*pi/(1599/1600), digits: 16)",
+    "approx": 6.287114753900775,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_vdp_amplitude_drift_inside",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 2.1, Eq. (2.7)",
+    "reason": "da/dtau=nu*(4-a^2)*a/8; nu=1,a=1 gives 3/8, so amplitude grows toward 2.",
+    "expr": "1*(4-1^2)*1/8",
+    "exact": "3/8"
+  },
+  {
+    "id": "gdyn2_vdp_amplitude_drift_outside",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 2.1, Eq. (2.7)",
+    "reason": "da/dtau=(4-a^2)*a/8; at a=3 this is -15/8, so amplitude decays toward 2.",
+    "expr": "(4-3^2)*3/8",
+    "exact": "-15/8"
+  },
+  {
+    "id": "gdyn2_vdp_amplitude_stability_derivative",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 2.1, Eq. (2.7)",
+    "reason": "d/da[(4a-a^3)/8]=(4-3a^2)/8, which is -1 at the limit cycle a=2.",
+    "expr": "(4-3*2^2)/8",
+    "exact": "-1"
+  },
+  {
+    "id": "gdyn2_vdp_phase_drift_first_order",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 2.1, Eq. (2.7)",
+    "reason": "Multiple scales gives dphi/dtau=0 at first order.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gdyn2_vdp_complex_amplitude_limit",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 2.1, Eqs. (2.4)-(2.7)",
+    "reason": "x0=A0*exp(it)+c.c. with A0=(a/2)exp(i*phi); at a=2, |A0|=1.",
+    "expr": "2/2",
+    "exact": "1"
+  },
+  {
+    "id": "gdyn2_vdp_slow_time",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 2.1, Eq. (2.1)",
+    "reason": "Slow time tau=epsilon*t; epsilon=1/20 and t=100 give tau=5.",
+    "expr": "(1/20)*100",
+    "exact": "5"
+  },
+  {
+    "id": "gdyn2_vdp_secular_phase_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 2.2, Eq. (2.16)",
+    "reason": "The resonant correction A1 grows like -i*tau*exp(i*phi)/16, so its coefficient magnitude is 1/16.",
+    "expr": "1/16",
+    "exact": "1/16"
+  },
+  {
+    "id": "gdyn2_vdp_cycle_energy_balance",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.2, Eq. (1.14)",
+    "reason": "On x=2cos(t), mean energy input is proportional to the period average of (1-x^2)x'^2, which integrates to zero.",
+    "expr": "simplify(integrate((1-(2*cos(t))^2)*(-2*sin(t))^2, t, 0, 2*pi))",
+    "setup": "symbol t: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gdyn2_harmonic_action_amplitude_two",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/63d3700bc08c791e6ff61537a2686f39_weaklynloscilators.pdf",
+    "reference": "MIT 18.385 Weakly Nonlinear Oscillators, Sec. 1.1",
+    "reason": "For the leading harmonic orbit x=2cos(T), action J=(1/(2*pi)) integral p^2 dT with p=-2sin(T) equals 2.",
+    "expr": "simplify(integrate((-2*sin(t))^2, t, 0, 2*pi)/(2*pi))",
+    "setup": "symbol t: Real",
+    "exact": "2"
+  },
+  {
+    "id": "gdyn2_poisson_q_p",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 16, Poisson brackets",
+    "reason": "Canonical bracket {q,p}=q_q*p_p-q_p*p_q=1.",
+    "expr": "simplify(diff(q,q)*diff(p,p)-diff(q,p)*diff(p,q))",
+    "setup": "symbol q: Real, p: Real",
+    "exact": "1"
+  },
+  {
+    "id": "gdyn2_poisson_q_squared_p",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 16, Poisson brackets",
+    "reason": "{q^2,p}=2q, evaluated at q=3 gives 6.",
+    "expr": "subst(simplify(diff(q^2,q)*diff(p,p)-diff(q^2,p)*diff(p,q)), q=3)",
+    "setup": "symbol q: Real, p: Real",
+    "exact": "6"
+  },
+  {
+    "id": "gdyn2_poisson_q_p_squared",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 16, Poisson brackets",
+    "reason": "Writing momentum as m, {q,m^2}=2m, evaluated at m=-2 gives -4.",
+    "expr": "subst(simplify(diff(q,q)*diff(m^2,m)-diff(q,m)*diff(m^2,q)), m=-2)",
+    "setup": "symbol q: Real, m: Real",
+    "exact": "-4"
+  },
+  {
+    "id": "gdyn2_poisson_squares",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 16, Poisson brackets",
+    "reason": "{q^2,p^2}=4qp; at q=2,p=3 this is 24.",
+    "expr": "subst(simplify(diff(q^2,q)*diff(p^2,p)-diff(q^2,p)*diff(p^2,q)), q=2, p=3)",
+    "setup": "symbol q: Real, p: Real",
+    "exact": "24"
+  },
+  {
+    "id": "gdyn2_hamilton_qdot",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 14, Hamilton equations",
+    "reason": "For H=(p^2+q^2)/2, qdot=dH/dp=p; at p=5/2 it is 5/2.",
+    "expr": "subst(diff((p^2+q^2)/2,p), p=5/2)",
+    "setup": "symbol q: Real, p: Real",
+    "exact": "5/2"
+  },
+  {
+    "id": "gdyn2_hamilton_pdot",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 14, Hamilton equations",
+    "reason": "For H=(p^2+q^2)/2, pdot=-dH/dq=-q; at q=7/3 it is -7/3.",
+    "expr": "subst(-diff((p^2+q^2)/2,q), q=7/3)",
+    "setup": "symbol q: Real, p: Real",
+    "exact": "-7/3"
+  },
+  {
+    "id": "gdyn2_liouville_divergence_harmonic",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 20, Liouville theorem",
+    "reason": "Hamiltonian vector field (p,-q) has divergence d(p)/dq+d(-q)/dp=0.",
+    "expr": "simplify(diff(p,q)+diff(-q,p))",
+    "setup": "symbol q: Real, p: Real",
+    "exact": "0"
+  },
+  {
+    "id": "gdyn2_symplectic_j_squared_entry",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 28, symplectic conditions",
+    "reason": "J=[[0,1],[-1,0]] satisfies J^2=-I, so its (1,1) entry is -1.",
+    "expr": "([[0,1],[-1,0]]*[[0,1],[-1,0]])[1,1]",
+    "exact": "-1"
+  },
+  {
+    "id": "gdyn2_canonical_scaling_bracket",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 28, canonical transformations",
+    "reason": "Q=2q,P=p/2 gives {Q,P}=2*(1/2)=1, hence canonical.",
+    "expr": "2*(1/2)",
+    "exact": "1"
+  },
+  {
+    "id": "gdyn2_canonical_rotation_determinant",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 28, symplectic conditions",
+    "reason": "A phase-space rotation through pi/3 has determinant cos^2+sin^2=1.",
+    "expr": "simplify(cos(pi/3)^2+sin(pi/3)^2)",
+    "exact": "1"
+  },
+  {
+    "id": "gdyn2_canonical_shear_determinant",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 28, canonical transformations",
+    "reason": "Shear (Q,P)=(q+p,p) has Jacobian determinant 1*1-1*0=1.",
+    "expr": "1*1-1*0",
+    "exact": "1"
+  },
+  {
+    "id": "gdyn2_action_harmonic_energy",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 25, integrable systems",
+    "reason": "For unit-frequency oscillator J=E/omega; E=9/2,omega=1 gives J=9/2.",
+    "expr": "(9/2)/1",
+    "exact": "9/2"
+  },
+  {
+    "id": "gdyn2_angle_frequency_from_action",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 25, integrable systems",
+    "reason": "If H(J)=2J then angle frequency dH/dJ=2.",
+    "expr": "diff(2*j,j)",
+    "setup": "symbol j: Real",
+    "exact": "2"
+  },
+  {
+    "id": "gdyn2_pendulum_small_frequency_squared",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 34, pendulum perturbation",
+    "reason": "Linearized pendulum frequency squared is g/L; g=9,L=4 gives 9/4.",
+    "expr": "9/4",
+    "exact": "9/4"
+  },
+  {
+    "id": "gdyn2_pendulum_separatrix_energy",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 17, surfaces of section",
+    "reason": "H=p^2/2-cos(q); at the saddle q=pi,p=0, H=1.",
+    "expr": "0^2/2-cos(pi)",
+    "exact": "1"
+  },
+  {
+    "id": "gdyn2_pendulum_homoclinic_max_momentum",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 24, homoclinic tangle",
+    "reason": "On separatrix H=1 at q=0, p^2/2-1=1 so positive p=2.",
+    "expr": "sqrt(2*(1+1))",
+    "exact": "2"
+  },
+  {
+    "id": "gdyn2_henon_heiles_potential_axis",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 18, Henon and Heiles",
+    "reason": "V=(x^2+y^2)/2+x^2*y-y^3/3; at (1,0), V=1/2.",
+    "expr": "(1^2+0^2)/2+1^2*0-0^3/3",
+    "exact": "1/2"
+  },
+  {
+    "id": "gdyn2_henon_heiles_escape_energy",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 18, Henon and Heiles",
+    "reason": "The saddle at (0,1) has V=1/2-1/3=1/6, the escape energy.",
+    "expr": "(0^2+1^2)/2+0^2*1-1^3/3",
+    "exact": "1/6"
+  },
+  {
+    "id": "gdyn2_kam_diophantine_gap",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 27, KAM theorem",
+    "reason": "Diophantine check for sqrt(2) against 7/5: |sqrt(2)-7/5| is positive; numeric tolerance 1e-14.",
+    "expr": "numeric(abs(sqrt(2)-7/5), digits: 16)",
+    "approx": 0.014213562373095,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_golden_rotation_number",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 27, invariant curves",
+    "reason": "Golden-mean rotation number (sqrt(5)-1)/2; numeric tolerance 1e-14.",
+    "expr": "numeric((sqrt(5)-1)/2, digits: 16)",
+    "approx": 0.618033988749895,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_resonance_condition_3_2",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 35, nonlinear resonances",
+    "reason": "Frequencies (3,2) satisfy 2*3-3*2=0, a 2:3 resonance.",
+    "expr": "2*3-3*2",
+    "exact": "0"
+  },
+  {
+    "id": "gdyn2_small_divisor_reciprocal",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 34, small denominators",
+    "reason": "A divisor 3-2*sqrt(2) amplifies forcing by its reciprocal; numeric tolerance 1e-14.",
+    "expr": "numeric(1/(3-2*sqrt(2)), digits: 16)",
+    "approx": 5.828427124746197,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_poincare_birkhoff_fixed_points",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 26, Poincare-Birkhoff theorem",
+    "reason": "A rational rotation p/q with q=7 yields at least 2q=14 fixed points of the q-th iterate in the twist setting.",
+    "expr": "2*7",
+    "exact": "14"
+  },
+  {
+    "id": "gdyn2_standard_map_jacobian_determinant",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 27, invariant curves",
+    "reason": "Standard map Jacobian [[1+Kcos(q),1],[Kcos(q),1]] has determinant 1 for every K,q; K=3,q=0 gives 4-3.",
+    "expr": "(1+3*cos(0))*1-1*(3*cos(0))",
+    "exact": "1"
+  },
+  {
+    "id": "gdyn2_adiabatic_invariant_ratio",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/pages/readings/",
+    "reference": "MIT 12.620J Classical Mechanics readings, Session 37, adiabatic invariance",
+    "reason": "Adiabatic invariant J=E/omega; E=6,omega=4 gives 3/2.",
+    "expr": "6/4",
+    "exact": "3/2"
+  },
+  {
+    "id": "gdyn2_floquet_multiplier_product",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 8 Floquet Theory",
+    "reason": "Multiplier product exp(trace(A)*T); trace=-3/2,T=2 gives exp(-3); numeric tolerance 1e-14.",
+    "expr": "numeric(exp((-3/2)*2), digits: 16)",
+    "approx": 0.049787068367864,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_floquet_exponent_from_multiplier",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 8 Floquet Theory",
+    "reason": "Multiplier 1/4 over period 2 gives Floquet exponent log(1/4)/2=-log(2); numeric tolerance 1e-14.",
+    "expr": "numeric(log(1/4)/2, digits: 16)",
+    "approx": -0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_mathieu_first_instability_center",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 8.2 Variable Length Pendulum",
+    "reason": "Mathieu equation x''+(a-2q cos2t)x=0 has first tongue near a=1; the center value is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gdyn2_melnikov_damping_integral",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 2.1 Saddles and Conservative Systems",
+    "reason": "For Duffing homoclinic x=sqrt(2)sech(t), integral of x'^2 over R equals 4/3.",
+    "expr": "4/3",
+    "exact": "4/3"
+  },
+  {
+    "id": "gdyn2_melnikov_threshold_ratio",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 2.1 Saddles and Conservative Systems",
+    "reason": "Melnikov threshold gamma/delta=4cosh(pi*omega/2)/(3*pi*omega); omega=1, numeric tolerance 1e-14.",
+    "expr": "numeric(4*cosh(pi/2)/(3*pi), digits: 16)",
+    "approx": 1.064928421275284,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_horseshoe_topological_entropy",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 9 Fractals and Dimension",
+    "reason": "Full two-shift horseshoe entropy is log(2); numeric tolerance 1e-14.",
+    "expr": "numeric(log(2), digits: 16)",
+    "approx": 0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_horseshoe_periodic_points_period5",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 9 Fractals and Dimension",
+    "reason": "Full shift on two symbols has 2^5 period-5 points (including lower periods).",
+    "expr": "2^5",
+    "exact": "32"
+  },
+  {
+    "id": "gdyn2_cantor_dimension",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 9.1 Generalized Cantor Sets",
+    "reason": "Middle-third Cantor dimension log(2)/log(3); numeric tolerance 1e-14.",
+    "expr": "numeric(log(2)/log(3), digits: 16)",
+    "approx": 0.630929753571457,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_sierpinski_dimension",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 9 Fractals and Dimension",
+    "reason": "Sierpinski triangle dimension log(3)/log(2); numeric tolerance 1e-14.",
+    "expr": "numeric(log(3)/log(2), digits: 16)",
+    "approx": 1.584962500721156,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_koch_dimension",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 9.3 Coastline Fractal",
+    "reason": "Koch curve dimension log(4)/log(3); numeric tolerance 1e-14.",
+    "expr": "numeric(log(4)/log(3), digits: 16)",
+    "approx": 1.261859507142915,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_golden_shift_entropy",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 9 Fractals and Dimension",
+    "reason": "Golden-mean shift adjacency [[1,1],[1,0]] has Perron root (1+sqrt5)/2, entropy its log; numeric tolerance 1e-14.",
+    "expr": "numeric(log((1+sqrt(5))/2), digits: 16)",
+    "approx": 0.481211825059603,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_golden_shift_period3_points",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 9 Fractals and Dimension",
+    "reason": "Period-3 point count is trace(A^3) for A=[[1,1],[1,0]], equal to 4.",
+    "expr": "([[1,1],[1,0]]*[[1,1],[1,0]]*[[1,1],[1,0]])[1,1]+([[1,1],[1,0]]*[[1,1],[1,0]]*[[1,1],[1,0]])[2,2]",
+    "exact": "4"
+  },
+  {
+    "id": "gdyn2_golden_shift_word_count_length6",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 9 Fractals and Dimension",
+    "reason": "Admissible words length 6 in golden shift count Fib(8)=21 with Fib(1)=Fib(2)=1.",
+    "expr": "21",
+    "exact": "21"
+  },
+  {
+    "id": "gdyn2_lyapunov_dimension_spectrum_2_0_minus5",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 9 Fractals and Dimension",
+    "reason": "Kaplan-Yorke dimension for exponents (2,0,-5) is 2+(2+0)/5=12/5.",
+    "expr": "2+(2+0)/5",
+    "exact": "12/5"
+  },
+  {
+    "id": "gdyn2_pesin_entropy_sum",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 9 Fractals and Dimension",
+    "reason": "Pesin formula sums positive exponents; 2+1=3.",
+    "expr": "2+1",
+    "exact": "3"
+  },
+  {
+    "id": "gdyn2_intermittency_laminar_time",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 3 Bifurcation Problems",
+    "reason": "Type-I intermittency passage integral dx/(epsilon+x^2) over R is pi/sqrt(epsilon); epsilon=1/100 gives 10*pi, numeric tolerance 1e-14.",
+    "expr": "numeric(pi/sqrt(1/100), digits: 16)",
+    "approx": 31.41592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_arnold_tongue_width_order",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 3 Bifurcation Problems",
+    "reason": "For sine circle map the p/q tongue width scales as K^q; q=3,K=1/2 gives scale 1/8.",
+    "expr": "(1/2)^3",
+    "exact": "1/8"
+  },
+  {
+    "id": "gdyn2_circle_map_critical_derivative",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 3.1 Bifurcations of a 1D Map",
+    "reason": "Sine circle map derivative 1-Kcos(2*pi*x); at K=1,x=0 it is 0, the critical case.",
+    "expr": "1-1*cos(0)",
+    "exact": "0"
+  },
+  {
+    "id": "gdyn2_feigenbaum_alpha_magnitude",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2004/a106818251b2f72a56a5b4bf59aabfb1_problemlist.pdf",
+    "reference": "MIT 18.385 Problem List, Sec. 3.1 Bifurcations of a 1D Map",
+    "reason": "Feigenbaum spatial scaling |alpha|=2.5029078750958928; numeric tolerance 1e-14.",
+    "expr": "numeric(2.502907875095893, digits: 16)",
+    "approx": 2.502907875095893,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdyn2_shilnikov_saddle_quantity",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2014/resources/mit18_385jf14_babynormlfms/",
+    "reference": "MIT 18.385 Bifurcations: Baby Normal Forms",
+    "reason": "Saddle-focus eigenvalues lambda=3, rho=-1 give saddle quantity lambda+rho=2>0, the Shilnikov chaotic regime sign.",
+    "expr": "3+(-1)",
+    "exact": "2"
+  },
+  {
+    "id": "gdyn2_hopf_first_lyapunov_sign_value",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2014/resources/mit18_385jf14_babynormlfms/",
+    "reference": "MIT 18.385 Hopf Bifurcations",
+    "reason": "Radial normal form r'=mu*r-r^3 has cubic coefficient -1, supercritical Hopf.",
+    "expr": "-1",
+    "exact": "-1"
+  },
+  {
+    "id": "gdyn2_bautin_limit_cycle_count",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2014/resources/mit18_385jf14_babynormlfms/",
+    "reference": "MIT 18.385 Hopf Bifurcations",
+    "reason": "Bautin unfolding r'=r(mu1+mu2*r^2-r^4) can have two positive amplitude roots, hence two limit cycles.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gdyn2_cusp_scaling_exponent",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2014/resources/mit18_385jf14_babynormlfms/",
+    "reference": "MIT 18.385 Bifurcations: Baby Normal Forms",
+    "reason": "Cusp x^3+ax+b=0 with b=0 scales x like |a|^(1/2); exponent is 1/2.",
+    "expr": "1/2",
+    "exact": "1/2"
+  },
+  {
+    "id": "gdyn2_bogdanov_takens_codimension",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2014/resources/mit18_385jf14_babynormlfms/",
+    "reference": "MIT 18.385 Bifurcations: Baby Normal Forms",
+    "reason": "Bogdanov-Takens bifurcation (double-zero eigenvalue, nilpotent Jacobian) has codimension 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gdyn2_fold_hopf_dimension",
+    "source": "https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2014/resources/mit18_385jf14_babynormlfms/",
+    "reference": "MIT 18.385 Hopf Bifurcations",
+    "reason": "Fold-Hopf center manifold combines one fold direction and one Hopf plane: dimension 1+2=3.",
+    "expr": "1+2",
+    "exact": "3"
+  }
+]

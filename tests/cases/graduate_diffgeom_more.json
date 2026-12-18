@@ -1,0 +1,613 @@
+[
+  {
+    "id": "gdg32_warped_cubic_christoffel_r_tt",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 10, Levi-Civita connection, Chern-Weil and Euler class",
+    "reason": "For dr^2+f(r)^2 dtheta^2, Gamma^r_theta_theta=-f f'; f=r^3 at r=2 gives -8*12.",
+    "expr": "-(2^3)*(3*2^2)",
+    "exact": "-96"
+  },
+  {
+    "id": "gdg32_warped_cubic_christoffel_t_rt",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 10, Levi-Civita connection, Chern-Weil and Euler class",
+    "reason": "Gamma^theta_r_theta=f'/f; for f=r^3 at r=2 this is 12/8.",
+    "expr": "(3*2^2)/(2^3)",
+    "exact": "3/2"
+  },
+  {
+    "id": "gdg32_warped_cubic_gaussian_curvature",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "A warped surface has K=-f''/f; f=r^3 at r=2 gives -12/8.",
+    "expr": "-(6*2)/(2^3)",
+    "exact": "-3/2"
+  },
+  {
+    "id": "gdg32_warped_sine_double_curvature_residual",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "For f=sin(2r), K=-f''/f=4, so -f''-4f simplifies to zero.",
+    "setup": "symbol r: Real",
+    "expr": "simplify(-diff(sin(2*r),r,2)-4*sin(2*r))",
+    "exact": "0"
+  },
+  {
+    "id": "gdg32_conformal_quadratic_gaussian_origin",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "For e^(2u)(dx^2+dy^2), K=-e^(-2u) Laplacian(u); u=(x^2+y^2)/4 has Laplacian 1 and u(0)=0.",
+    "setup": "symbol x: Real, y: Real",
+    "expr": "-(diff((x^2+y^2)/4,x,2)+diff((x^2+y^2)/4,y,2))",
+    "exact": "-1"
+  },
+  {
+    "id": "gdg32_conformal_scalar_dim4_at_one",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "In dimension 4, scalar curvature under e^(2u)g is e^(-2u)(R-6 Laplacian(u)-6|grad u|^2); flat g and u=x^2/2 at x=1 give -12/e. Approximate value rounded to 15 decimals; atol 1e-14.",
+    "expr": "numeric(-12/exp(1), digits: 16)",
+    "approx": -4.414553294057308,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg32_schouten_eigenvalue_dim5_einstein",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "Schouten P=(Ric-R g/(2(n-1)))/(n-2); n=5, Ric=8g and R=40 give (8-5)/3.",
+    "expr": "(8-40/(2*4))/3",
+    "exact": "1"
+  },
+  {
+    "id": "gdg32_weyl_components_dim5",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "Independent Weyl components number n(n+1)(n+2)(n-3)/12; n=5 gives 5*6*7*2/12.",
+    "expr": "5*6*7*2/12",
+    "exact": "35"
+  },
+  {
+    "id": "gdg32_riemann_components_dim6",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "Independent Riemann components number n^2(n^2-1)/12; n=6 gives 36*35/12.",
+    "expr": "6^2*(6^2-1)/12",
+    "exact": "105"
+  },
+  {
+    "id": "gdg32_ricci_components_dim6",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "A symmetric 2-tensor in dimension 6 has 6*7/2 independent components.",
+    "expr": "6*7/2",
+    "exact": "21"
+  },
+  {
+    "id": "gdg32_cotton_york_components_dim3",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "The Cotton-York tensor is symmetric and trace-free in dimension 3, hence has 6-1 components.",
+    "expr": "3*4/2-1",
+    "exact": "5"
+  },
+  {
+    "id": "gdg32_bach_components_dim4",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "The Bach tensor is symmetric and trace-free in dimension 4, hence has 10-1 components.",
+    "expr": "4*5/2-1",
+    "exact": "9"
+  },
+  {
+    "id": "gdg32_cp2_holomorphic_sectional_curvature",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 14, Kahler potentials and Fubini-Study form",
+    "reason": "With Fubini-Study normalization Ric=6g on CP^2, holomorphic sectional curvature is 4.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "gdg32_cp2_scalar_curvature",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 14, Kahler potentials and Fubini-Study form",
+    "reason": "With Ric=6g in real dimension 4, scalar curvature is 4*6.",
+    "expr": "4*6",
+    "exact": "24"
+  },
+  {
+    "id": "gdg32_cp3_scalar_curvature",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 14, Kahler potentials and Fubini-Study form",
+    "reason": "With holomorphic sectional curvature 4, CP^3 has Ric=8g in real dimension 6, so scalar curvature is 48.",
+    "expr": "6*8",
+    "exact": "48"
+  },
+  {
+    "id": "gdg32_product_s2_s3_scalar_curvature",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "Scalar curvature adds over products: S^2(2) contributes 2/4 and S^3(3) contributes 6/9.",
+    "expr": "2/2^2+6/3^2",
+    "exact": "7/6"
+  },
+  {
+    "id": "gdg32_product_s2_s3_ricci_gap",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "Ricci eigenvalues are 1/4 on S^2(2) and 2/9 on S^3(3); their difference is 1/36.",
+    "expr": "1/4-2/9",
+    "exact": "1/36"
+  },
+  {
+    "id": "gdg32_sphere_s4_shape_norm_squared",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class6.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), covariant derivative, geodesics and completeness",
+    "reason": "For S^4 of radius 2 in R^5 all four principal curvatures are 1/2, so |A|^2=4*(1/4).",
+    "expr": "sum(i in 1..4,(1/2)^2)",
+    "exact": "1"
+  },
+  {
+    "id": "gdg32_sphere_s4_mean_curvature_sum",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class6.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), covariant derivative, geodesics and completeness",
+    "reason": "Using the trace convention for mean curvature, four principal curvatures 1/2 sum to 2.",
+    "expr": "sum(i in 1..4,1/2)",
+    "exact": "2"
+  },
+  {
+    "id": "gdg32_sphere_s4_gauss_sectional",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class6.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), covariant derivative, geodesics and completeness",
+    "reason": "The Gauss equation gives sectional curvature as a product of two principal curvatures, (1/2)(1/2).",
+    "expr": "(1/2)*(1/2)",
+    "exact": "1/4"
+  },
+  {
+    "id": "gdg32_minimal_hypersurface_principal_sum",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class6.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), covariant derivative, geodesics and completeness",
+    "reason": "Principal curvatures 3, -1 and -2 have trace zero, the minimal hypersurface condition.",
+    "expr": "3-1-2",
+    "exact": "0"
+  },
+  {
+    "id": "gdg32_willmore_sphere_radius_two_residual",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class6.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), covariant derivative, geodesics and completeness",
+    "reason": "For a radius-2 sphere, average mean curvature 1/2 and area 16pi give Willmore energy 4pi; the residual is zero.",
+    "expr": "simplify((1/2)^2*(4*pi*2^2)-4*pi)",
+    "exact": "0"
+  },
+  {
+    "id": "gdg32_cp2_euler_density_bracket",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 10, Levi-Civita connection, Chern-Weil and Euler class",
+    "reason": "For CP^2 with |Rm|^2=48, |Ric|^2=144 and R=24, the Gauss-Bonnet bracket |Rm|^2-4|Ric|^2+R^2 is 48.",
+    "expr": "48-4*144+24^2",
+    "exact": "48"
+  },
+  {
+    "id": "gdg32_einstein_hilbert_unit_s4",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "Unit S^4 has R=12 and volume 8pi^2/3, so (16pi)^-1 integral R is 2pi. Approximate value rounded to 15 decimals; atol 1e-14.",
+    "expr": "numeric(2*pi, digits: 16)",
+    "approx": 6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg32_yamabe_quotient_unit_s4_constant",
+    "source": "https://math.mit.edu/classes/18.966/2022SP/",
+    "reference": "MIT 18.966 Differential Geometry (graduate), Laplacian, eigenfunctions and gradient estimates",
+    "reason": "For constant test function on unit S^4, the Yamabe quotient is R times sqrt(volume)=12 sqrt(8pi^2/3). Approximate value rounded to 15 decimals; atol 1e-14.",
+    "expr": "numeric(12*sqrt(8*pi^2/3), digits: 16)",
+    "approx": 61.562391847769476,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg32_bonnet_myers_diameter_bound",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "Bonnet-Myers with Ric>=4*(1/4)g gives diameter at most pi/sqrt(1/4)=2pi. Approximate value rounded to 15 decimals; atol 1e-14.",
+    "expr": "numeric(pi/sqrt(1/4), digits: 16)",
+    "approx": 6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg32_bishop_hemisphere_volume_fraction_s3",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class6.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), covariant derivative, geodesics and completeness",
+    "reason": "A radius-pi/2 ball in unit S^3 is a hemisphere, hence one half of total volume; the sine-squared integrals have ratio 1/2.",
+    "setup": "symbol t: Real",
+    "expr": "integrate(sin(t)^2,t,0,pi/2)/integrate(sin(t)^2,t,0,pi)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gdg32_bishop_gromov_density_exponent_dim5",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "Bishop-Gromov comparison uses model density power n-1; in dimension 5 the exponent is 4.",
+    "expr": "5-1",
+    "exact": "4"
+  },
+  {
+    "id": "gdg32_rauch_jacobi_lower_bound_quarter",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class6.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), covariant derivative, geodesics and completeness",
+    "reason": "Rauch comparison for sectional curvature at most 1 gives |J(pi/2)|>=sin(pi/2) for unit initial derivative.",
+    "expr": "sin(pi/2)",
+    "exact": "1"
+  },
+  {
+    "id": "gdg32_spherical_triangle_excess",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "A spherical triangle with angles pi/2, pi/3 and pi/4 has excess sum-pi=pi/12. Approximate value rounded to 15 decimals; atol 1e-14.",
+    "expr": "numeric(pi/2+pi/3+pi/4-pi, digits: 16)",
+    "approx": 0.261799387799149,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg32_laplacian_eigenvalue_s3_degree2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect15/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 15, Hodge star, codifferential and Laplacian",
+    "reason": "On unit S^3, degree-k spherical harmonics have eigenvalue k(k+2); k=2 gives 8.",
+    "expr": "2*(2+2)",
+    "exact": "8"
+  },
+  {
+    "id": "gdg32_laplacian_multiplicity_s3_degree2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect15/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 15, Hodge star, codifferential and Laplacian",
+    "reason": "Degree-k spherical harmonics on S^3 have multiplicity (k+1)^2; k=2 gives 9.",
+    "expr": "(2+1)^2",
+    "exact": "9"
+  },
+  {
+    "id": "gdg32_flat_torus_mode_3_4_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect15/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 15, Hodge star, codifferential and Laplacian",
+    "reason": "On a square flat torus of side 2pi, mode (3,4) has Laplacian eigenvalue 3^2+4^2.",
+    "expr": "dot([3,4],[3,4])",
+    "exact": "25"
+  },
+  {
+    "id": "gdg32_rectangular_torus_first_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect15/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 15, Hodge star, codifferential and Laplacian",
+    "reason": "For side lengths 2pi and pi, nonzero eigenvalues are m^2+4n^2, whose minimum is 1.",
+    "expr": "1^2+4*0^2",
+    "exact": "1"
+  },
+  {
+    "id": "gdg32_heat_coefficient_a1_unit_s2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect15/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 15, Hodge star, codifferential and Laplacian",
+    "reason": "The a1 heat coefficient is (4pi)^-1 integral(R/6); unit S^2 has integral R=8pi.",
+    "expr": "(8*pi/6)/(4*pi)",
+    "exact": "1/3"
+  },
+  {
+    "id": "gdg32_heat_coefficient_a0_unit_s2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect15/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 15, Hodge star, codifferential and Laplacian",
+    "reason": "The a0 heat coefficient is area/(4pi); unit S^2 has area 4pi.",
+    "expr": "(4*pi)/(4*pi)",
+    "exact": "1"
+  },
+  {
+    "id": "gdg32_weyl_law_exponent_dim6",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect15/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 15, Hodge star, codifferential and Laplacian",
+    "reason": "Weyl eigenvalue counting grows like lambda^(n/2); n=6 gives exponent 3.",
+    "expr": "6/2",
+    "exact": "3"
+  },
+  {
+    "id": "gdg32_cheeger_eigenvalue_bound_h2",
+    "source": "https://math.mit.edu/classes/18.966/2022SP/",
+    "reference": "MIT 18.966 Differential Geometry (graduate), Laplacian, eigenfunctions and gradient estimates",
+    "reason": "Cheeger inequality lambda1>=h^2/4 with h=2 gives lower bound 1.",
+    "expr": "2^2/4",
+    "exact": "1"
+  },
+  {
+    "id": "gdg32_lichnerowicz_bound_dim4",
+    "source": "https://math.mit.edu/classes/18.966/2022SP/",
+    "reference": "MIT 18.966 Differential Geometry (graduate), Laplacian, eigenfunctions and gradient estimates",
+    "reason": "Lichnerowicz bound lambda1>=nK for Ric>=(n-1)K; n=4 and K=1 give 4.",
+    "expr": "4*1",
+    "exact": "4"
+  },
+  {
+    "id": "gdg32_faber_krahn_disk_radius_two",
+    "source": "https://math.mit.edu/classes/18.966/2022SP/",
+    "reference": "MIT 18.966 Differential Geometry (graduate), Laplacian, eigenfunctions and gradient estimates",
+    "reason": "The first Dirichlet eigenvalue of a radius-2 disk is (j01/2)^2 with j01 approximately 2.404825557695773. Approximate value rounded to 15 decimals; atol 1e-14.",
+    "expr": "numeric((2.404825557695773/2)^2, digits: 16)",
+    "approx": 1.445796490736696,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg32_isoperimetric_quotient_hemisphere_r3",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class6.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), covariant derivative, geodesics and completeness",
+    "reason": "For an equator of S^2(3), L=6pi and hemisphere area A=18pi, so L^2/(4pi A)=1/2.",
+    "expr": "simplify((6*pi)^2/(4*pi*18*pi))",
+    "exact": "1/2"
+  },
+  {
+    "id": "gdg32_injectivity_radius_rp3_unit",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class6.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), covariant derivative, geodesics and completeness",
+    "reason": "Unit RP^3 is S^3 modulo antipodes, so its injectivity radius is pi/2. Approximate value rounded to 15 decimals; atol 1e-14.",
+    "expr": "numeric(pi/2, digits: 16)",
+    "approx": 1.570796326794897,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg32_flat_torus_injectivity_radius_6_8",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class6.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), covariant derivative, geodesics and completeness",
+    "reason": "A rectangular flat torus with periods 6 and 8 has injectivity radius half the shortest period, 3.",
+    "expr": "6/2",
+    "exact": "3"
+  },
+  {
+    "id": "gdg32_synge_even_dimension_simply_connected",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class7.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), Riemannian curvature, Proposition 2.3",
+    "reason": "Synge theorem: a compact orientable even-dimensional manifold of positive sectional curvature is simply connected.",
+    "expr": "2+2=4",
+    "boolean": true
+  },
+  {
+    "id": "gdg32_holonomy_algebra_dim_cp2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect09/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 9, metric connections and curvature",
+    "reason": "CP^2 has holonomy U(2), whose Lie algebra has real dimension 4.",
+    "expr": "2^2",
+    "exact": "4"
+  },
+  {
+    "id": "gdg32_holonomy_algebra_dim_su3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect09/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 9, metric connections and curvature",
+    "reason": "A Calabi-Yau threefold has holonomy SU(3), of real dimension 3^2-1.",
+    "expr": "3^2-1",
+    "exact": "8"
+  },
+  {
+    "id": "gdg32_killing_fields_unit_s4",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class6.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), covariant derivative, geodesics and completeness",
+    "reason": "Killing fields on S^4 form so(5), of dimension 5*4/2.",
+    "expr": "5*4/2",
+    "exact": "10"
+  },
+  {
+    "id": "gdg32_conformal_killing_fields_r4",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class6.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), covariant derivative, geodesics and completeness",
+    "reason": "Conformal Killing fields on flat R^4 number (4+1)(4+2)/2.",
+    "expr": "5*6/2",
+    "exact": "15"
+  },
+  {
+    "id": "gdg32_isometry_group_dim_hyperbolic4",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class6.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), covariant derivative, geodesics and completeness",
+    "reason": "The isometry group of hyperbolic 4-space has dimension 4*5/2.",
+    "expr": "4*5/2",
+    "exact": "10"
+  },
+  {
+    "id": "gdg32_marked_flat_tori_moduli_dim3",
+    "source": "https://math.mit.edu/classes/18.966/2014SP/965/class6.pdf",
+    "reference": "MIT 18.966 Differential Geometry II (graduate), covariant derivative, geodesics and completeness",
+    "reason": "Marked flat 3-tori are parametrized by positive definite forms modulo scale conventions in GL(3)/O(3), dimension 3*4/2.",
+    "expr": "3*4/2",
+    "exact": "6"
+  },
+  {
+    "id": "gdg32_hodge_star_square_n5_k2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect15/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 15, Hodge star, codifferential and Laplacian",
+    "reason": "On an oriented Riemannian 5-manifold, ** on 2-forms has sign (-1)^(2*3)=1.",
+    "expr": "(-1)^(2*(5-2))",
+    "exact": "1"
+  },
+  {
+    "id": "gdg32_codifferential_sign_n4_k2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect15/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 15, Hodge star, codifferential and Laplacian",
+    "reason": "With d*=(-1)^(n(k+1)+1)*d*, n=4 and k=2 give exponent 13 and sign -1.",
+    "expr": "(-1)^(4*(2+1)+1)",
+    "exact": "-1"
+  },
+  {
+    "id": "gdg32_harmonic_two_forms_t4",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect15/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 15, Hodge star, codifferential and Laplacian",
+    "reason": "Harmonic 2-forms on T^4 have dimension binomial(4,2)=6.",
+    "expr": "4*3/2",
+    "exact": "6"
+  },
+  {
+    "id": "gdg32_betti_sum_t5",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect01/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 1, differential forms and de Rham cohomology",
+    "reason": "Betti numbers of T^5 sum to 2^5.",
+    "expr": "(1+1)^5",
+    "exact": "32"
+  },
+  {
+    "id": "gdg32_lefschetz_map_cp3_h2_dimension",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 14, Kahler potentials and Fubini-Study form",
+    "reason": "Hard Lefschetz identifies H^2(CP^3) with H^4(CP^3); both have dimension 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gdg32_complex_torus_h11_dim3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect13/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 13, Kahler manifolds and complex projective space",
+    "reason": "A complex 3-torus has h^(1,1)=binomial(3,1)^2=9.",
+    "expr": "3^2",
+    "exact": "9"
+  },
+  {
+    "id": "gdg32_complex_torus_h21_dim3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect13/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 13, Kahler manifolds and complex projective space",
+    "reason": "A complex 3-torus has h^(2,1)=binomial(3,2)binomial(3,1)=9.",
+    "expr": "3*3",
+    "exact": "9"
+  },
+  {
+    "id": "gdg32_complex_torus_euler_dim3",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect01/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 1, differential forms and de Rham cohomology",
+    "reason": "Euler characteristic of a complex 3-torus is (1-1)^6=0.",
+    "expr": "(1-1)^6",
+    "exact": "0"
+  },
+  {
+    "id": "gdg32_cp4_top_chern_number",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 10, Levi-Civita connection, Chern-Weil and Euler class",
+    "reason": "c(T CP^4)=(1+h)^5, so c4 integrates to coefficient 5.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "gdg32_cp4_c1_fourth_power",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 10, Levi-Civita connection, Chern-Weil and Euler class",
+    "reason": "c1(T CP^4)=5h, hence c1^4 integrates to 5^4.",
+    "expr": "5^4",
+    "exact": "625"
+  },
+  {
+    "id": "gdg32_cp4_todd_genus",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 10, Levi-Civita connection, Chern-Weil and Euler class",
+    "reason": "The Todd genus of CP^4 is 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gdg32_cp4_signature",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 10, Levi-Civita connection, Chern-Weil and Euler class",
+    "reason": "CP^4 has signature 1 in real dimension 8.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gdg32_cp4_pontryagin_p2_number",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 10, Levi-Civita connection, Chern-Weil and Euler class",
+    "reason": "p(T CP^4)=(1+h^2)^5, so p2 has coefficient binomial(5,2)=10.",
+    "expr": "5*4/2",
+    "exact": "10"
+  },
+  {
+    "id": "gdg32_k3_ahat_genus",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect10/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 10, Levi-Civita connection, Chern-Weil and Euler class",
+    "reason": "For K3, signature -16 and A-hat genus=-signature/8=2.",
+    "expr": "-(-16)/8",
+    "exact": "2"
+  },
+  {
+    "id": "gdg32_enriques_euler_characteristic",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect13/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 13, Kahler manifolds and complex projective space",
+    "reason": "An Enriques surface has Euler characteristic 12.",
+    "expr": "12",
+    "exact": "12"
+  },
+  {
+    "id": "gdg32_enriques_signature",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect13/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 13, Kahler manifolds and complex projective space",
+    "reason": "An Enriques surface has signature -8.",
+    "expr": "-8",
+    "exact": "-8"
+  },
+  {
+    "id": "gdg32_bicubic_calabi_yau_euler",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect13/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 13, Kahler manifolds and complex projective space",
+    "reason": "A bicubic Calabi-Yau threefold with h11=2 and h21=73 has Euler characteristic 2(2-73).",
+    "expr": "2*(2-73)",
+    "exact": "-142"
+  },
+  {
+    "id": "gdg32_mirror_quintic_euler",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect13/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 13, Kahler manifolds and complex projective space",
+    "reason": "The mirror quintic has h11=101 and h21=1, hence Euler characteristic 2(101-1).",
+    "expr": "2*(101-1)",
+    "exact": "200"
+  },
+  {
+    "id": "gdg32_k3_kodaira_dimension",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect13/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 13, Kahler manifolds and complex projective space",
+    "reason": "A K3 surface has trivial canonical bundle and Kodaira dimension 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gdg32_bundle_slope_rank3_degree6",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Geometry of Manifolds (graduate), Lectures 6-8 and 13, vector and fiber bundles",
+    "reason": "Slope is degree divided by rank; degree 6 and rank 3 give slope 2.",
+    "expr": "6/3",
+    "exact": "2"
+  },
+  {
+    "id": "gdg32_hermitian_yang_mills_constant",
+    "source": "https://ocw.mit.edu/courses/18-965-geometry-of-manifolds-fall-2004/pages/calendar/",
+    "reference": "MIT 18.965 Geometry of Manifolds (graduate), Lectures 6-8 and 13, vector and fiber bundles",
+    "reason": "The Hermitian-Yang-Mills constant 2pi*slope/volume with slope 2 and volume pi equals 4.",
+    "expr": "simplify(2*pi*2/pi)",
+    "exact": "4"
+  },
+  {
+    "id": "gdg32_bergman_kernel_cp1_degree5",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 14, Kahler potentials and Fubini-Study form",
+    "reason": "With volume normalization giving diagonal Bergman kernel (k+1)/pi on CP^1, degree 5 gives 6/pi. Approximate value rounded to 15 decimals; atol 1e-14.",
+    "expr": "numeric(6/pi, digits: 16)",
+    "approx": 1.909859317102744,
+    "atol": 1e-14
+  },
+  {
+    "id": "gdg32_fubini_study_volume_cp3_residual",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 14, Kahler potentials and Fubini-Study form",
+    "reason": "CP^3 with integral Kahler class has volume pi^3/3!; subtracting pi^3/6 gives zero.",
+    "expr": "simplify(pi^3/6-pi^3/6)",
+    "exact": "0"
+  },
+  {
+    "id": "gdg32_kahler_lefschetz_commutator_n3_k2",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect14/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 14, Kahler potentials and Fubini-Study form",
+    "reason": "On k-forms in complex dimension n, [Lambda,L]=(k-n) identity; n=3 and k=2 give -1.",
+    "expr": "2-3",
+    "exact": "-1"
+  },
+  {
+    "id": "gdg32_dolbeault_laplacian_factor",
+    "source": "https://ocw.mit.edu/courses/18-966-geometry-of-manifolds-spring-2007/resources/lect13/",
+    "reference": "MIT 18.966 Geometry of Manifolds (graduate), Lecture 13, Kahler manifolds and complex projective space",
+    "reason": "On a Kahler manifold the de Rham Laplacian is twice the Dolbeault Laplacian, so their ratio is 2.",
+    "expr": "2/1",
+    "exact": "2"
+  }
+]

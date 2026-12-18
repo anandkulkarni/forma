@@ -1,0 +1,641 @@
+[
+  {
+    "id": "gfin2_binomial_risk_neutral_q",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "Risk-neutral q=(R-d)/(u-d) with R=21/20,u=6/5,d=4/5 is (1/4)/(2/5)=5/8.",
+    "expr": "(21/20-4/5)/(6/5-4/5)",
+    "exact": "5/8"
+  },
+  {
+    "id": "gfin2_binomial_call_price",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "One-step call S=K=100,u=6/5,d=4/5,q=5/8,R=21/20: discounted Q-expectation ((5/8)*20)/(21/20)=250/21.",
+    "expr": "((5/8)*20)/(21/20)",
+    "exact": "250/21"
+  },
+  {
+    "id": "gfin2_binomial_delta",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "Replicating delta=(Cu-Cd)/(Su-Sd)=(20-0)/(120-80)=1/2 share per call.",
+    "expr": "(20-0)/(120-80)",
+    "exact": "1/2"
+  },
+  {
+    "id": "gfin2_binomial_bond_position",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "Bond holding B=(Cu-delta*Su)/R=(20-(1/2)*120)/(21/20)=-800/21, i.e. borrowing finances the share position.",
+    "expr": "(20-(1/2)*120)/(21/20)",
+    "exact": "-800/21"
+  },
+  {
+    "id": "gfin2_binomial_two_step_call",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "Two-step tree S=K=16,u=2,d=1/2,R=5/4 gives q=1/2; only uu pays 48, so price=(48/4)/(25/16)=192/25.",
+    "expr": "(48/4)/(25/16)",
+    "exact": "192/25"
+  },
+  {
+    "id": "gfin2_state_price_up",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "Up state price phi_u=q/R=(5/8)/(21/20)=25/42.",
+    "expr": "(5/8)/(21/20)",
+    "exact": "25/42"
+  },
+  {
+    "id": "gfin2_state_prices_sum_discount",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "State prices sum to the discount factor: 25/42+5/14=20/21=1/R for R=21/20.",
+    "expr": "25/42+5/14",
+    "exact": "20/21"
+  },
+  {
+    "id": "gfin2_put_call_parity_call",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "Put-call parity C=P+S-K*exp(-rT); P=3,S=100,K=95 and exp(-rT)=18/19 give C=3+100-90=13.",
+    "expr": "simplify(3+100-95*exp(-log(19/18)))",
+    "exact": "13"
+  },
+  {
+    "id": "gfin2_forward_price_dividend_yield",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "Forward with dividend yield F=S*exp((r-q)T); S=100 and (r-q)T=log(21/20) give F=105.",
+    "expr": "simplify(100*exp(log(21/20)))",
+    "exact": "105"
+  },
+  {
+    "id": "gfin2_fx_forward_covered_parity",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "Covered interest parity F=S(1+rd)/(1+rf) with S=6/5,rd=1/20,rf=1/50 gives 21/17.",
+    "expr": "(6/5)*(21/20)/(51/50)",
+    "exact": "21/17"
+  },
+  {
+    "id": "gfin2_black_scholes_d1",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (stochastic calculus and option pricing; graduate)",
+    "reason": "d1=[log(S/K)+(r+sigma^2/2)T]/(sigma sqrt(T)); S=K=100,r=1/20,sigma=1/5,T=1 gives (7/100)/(1/5)=7/20.",
+    "expr": "(log(100/100)+(1/20+(1/5)^2/2)*1)/((1/5)*sqrt(1))",
+    "exact": "7/20"
+  },
+  {
+    "id": "gfin2_black_scholes_d2",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (stochastic calculus and option pricing; graduate)",
+    "reason": "d2=d1-sigma sqrt(T)=7/20-1/5=3/20 for the same Black-Scholes inputs.",
+    "expr": "7/20-(1/5)*sqrt(1)",
+    "exact": "3/20"
+  },
+  {
+    "id": "gfin2_black_scholes_call",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (stochastic calculus and option pricing; graduate)",
+    "reason": "Black-Scholes call 100*Phi(7/20)-100*exp(-1/20)*Phi(3/20), Phi by Taylor series. Approx rounded to 15 decimals; atol 1e-12 covers rounding and magnitude.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(100*phi(7/20)-100*exp(-1/20)*phi(3/20), digits: 16)",
+    "approx": 10.450583572185566,
+    "atol": 1e-12
+  },
+  {
+    "id": "gfin2_black_scholes_put",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (stochastic calculus and option pricing; graduate)",
+    "reason": "Black-Scholes put 100*exp(-1/20)*Phi(-3/20)-100*Phi(-7/20), Phi by Taylor series. Approx rounded to 15 decimals; atol 1e-12 covers rounding and magnitude.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(100*exp(-1/20)*phi(-3/20)-100*phi(-7/20), digits: 16)",
+    "approx": 5.573526022256968,
+    "atol": 1e-12
+  },
+  {
+    "id": "gfin2_call_delta",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (stochastic calculus and option pricing; graduate)",
+    "reason": "Call delta Phi(d1)=Phi(7/20) for S=K=100,r=1/20,sigma=1/5,T=1; Phi by Taylor series. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(phi(7/20), digits: 16)",
+    "approx": 0.636830651175619,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_call_gamma",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (stochastic calculus and option pricing; graduate)",
+    "reason": "Gamma=pdf(d1)/(S sigma sqrt(T)) with d1=7/20,S=100,sigma=1/5,T=1. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-(7/20)^2/2)/sqrt(2*pi)/(100*(1/5)*sqrt(1)), digits: 16)",
+    "approx": 0.018762017345847,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_call_vega",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (stochastic calculus and option pricing; graduate)",
+    "reason": "Vega=S pdf(d1) sqrt(T)=100*pdf(7/20) per unit volatility for the same inputs. Approx rounded to 15 decimals; atol 1e-12 covers rounding and magnitude.",
+    "expr": "numeric(100*exp(-(7/20)^2/2)/sqrt(2*pi)*sqrt(1), digits: 16)",
+    "approx": 37.524034691693785,
+    "atol": 1e-12
+  },
+  {
+    "id": "gfin2_call_theta",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (stochastic calculus and option pricing; graduate)",
+    "reason": "Call theta=-S pdf(d1)sigma/(2 sqrt(T))-r K exp(-rT)Phi(d2) per year, d1=7/20,d2=3/20; Phi by Taylor series. Approx rounded to 15 decimals; atol 1e-12 covers rounding and magnitude.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(-100*(exp(-(7/20)^2/2)/sqrt(2*pi))*(1/5)/(2*sqrt(1))-(1/20)*100*exp(-1/20)*phi(3/20), digits: 16)",
+    "approx": -6.414027546438196,
+    "atol": 1e-12
+  },
+  {
+    "id": "gfin2_call_rho",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (stochastic calculus and option pricing; graduate)",
+    "reason": "Call rho=K T exp(-rT)Phi(d2)=100*exp(-1/20)*Phi(3/20) per unit rate; Phi by Taylor series. Approx rounded to 15 decimals; atol 1e-12 covers rounding and magnitude.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(100*1*exp(-1/20)*phi(3/20), digits: 16)",
+    "approx": 53.23248154537634,
+    "atol": 1e-12
+  },
+  {
+    "id": "gfin2_digital_call_price",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (stochastic calculus and option pricing; graduate)",
+    "reason": "Cash-or-nothing digital call exp(-rT)Phi(d2)=exp(-1/20)Phi(3/20); Phi by Taylor series. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(exp(-1/20)*phi(3/20), digits: 16)",
+    "approx": 0.532324815453763,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_asset_or_nothing_call",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (stochastic calculus and option pricing; graduate)",
+    "reason": "Asset-or-nothing call S Phi(d1)=100 Phi(7/20); Phi by Taylor series. Approx rounded to 15 decimals; atol 1e-12 covers rounding and magnitude.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(100*phi(7/20), digits: 16)",
+    "approx": 63.68306511756191,
+    "atol": 1e-12
+  },
+  {
+    "id": "gfin2_atm_implied_vol_approx",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (stochastic calculus and option pricing; graduate)",
+    "reason": "Brenner-Subrahmanyam ATM approximation sigma approx sqrt(2pi/T) C/S with C=8,S=100,T=1. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(sqrt(2*pi/1)*8/100, digits: 16)",
+    "approx": 0.20053026197048,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_gamma_hedge_option_count",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf",
+    "reference": "MIT 15.450 Lecture 2 (stochastic calculus and option pricing; graduate)",
+    "reason": "Gamma-neutral hedge: short 100 calls with gamma 1/50 hedged by options with gamma 1/25 needs 100*(1/50)/(1/25)=50 long options.",
+    "expr": "100*(1/50)/(1/25)",
+    "exact": "50"
+  },
+  {
+    "id": "gfin2_american_put_early_exercise",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "American put value max(K-S, continuation)=max(100-80, 15)=20, so early exercise is optimal in this node.",
+    "expr": "if 100-80 > 15 then 100-80 else 15",
+    "exact": "20"
+  },
+  {
+    "id": "gfin2_control_variate_beta",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/ab2510b021bee94c384057c138c343d4_MIT15_450F10_handout02.pdf",
+    "reference": "MIT 15.450 Key Points: Derivatives and Monte Carlo (graduate)",
+    "reason": "Optimal control-variate coefficient beta=Cov(Y,X)/Var(X)=(3/100)/(1/25)=3/4.",
+    "expr": "(3/100)/(1/25)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gfin2_constant_hazard_survival",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Constant hazard lambda=1/50 survival to T=5 is exp(-lambda T)=exp(-1/10). Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-(1/50)*5), digits: 16)",
+    "approx": 0.90483741803596,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_constant_hazard_default_prob",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Cumulative default probability 1-exp(-lambda T)=1-exp(-1/10) for lambda=1/50,T=5. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(1-exp(-(1/50)*5), digits: 16)",
+    "approx": 0.09516258196404,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_implied_hazard_from_survival",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Implied constant hazard -log(S(T))/T with S(5)=9/10 is -log(9/10)/5. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(simplify(-log(9/10)/5), digits: 16)",
+    "approx": 0.021072103131565,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_cds_credit_triangle_spread",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Credit-triangle par CDS spread s=lambda(1-R)=(1/50)(1-2/5)=3/250.",
+    "expr": "(1/50)*(1-2/5)",
+    "exact": "3/250"
+  },
+  {
+    "id": "gfin2_cds_premium_leg_pv",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote26/",
+    "reference": "MIT 18.S096 Lecture 26 (counterparty credit risk, CVA)",
+    "reason": "Discrete premium leg s*sum(DF_i S_i dt) with s=3/250,dt=1,DF*S terms 9/10 and 4/5: (3/250)(17/10)=51/2500.",
+    "expr": "(3/250)*(9/10+4/5)",
+    "exact": "51/2500"
+  },
+  {
+    "id": "gfin2_cds_protection_leg_pv",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote26/",
+    "reference": "MIT 18.S096 Lecture 26 (counterparty credit risk, CVA)",
+    "reason": "Protection leg (1-R) sum(DF_i * marginal PD_i), R=2/5, discounted marginal PDs 1/50 and 1/40: (3/5)(9/200)=27/1000.",
+    "expr": "(1-2/5)*(1/50+1/40)",
+    "exact": "27/1000"
+  },
+  {
+    "id": "gfin2_risky_zero_recovery_of_face",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Risky zero with recovery of face: exp(-rT)[R+(1-R)exp(-lambda T)], r=3/100,lambda=1/50,T=5,R=2/5. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-(3/100)*5)*((2/5)+(3/5)*exp(-(1/50)*5)), digits: 16)",
+    "approx": 0.811563660412866,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_risky_zero_credit_spread",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Credit spread -log(P)/T-r for the same recovery-of-face risky zero, r=3/100,T=5. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(-log(exp(-(3/100)*5)*((2/5)+(3/5)*exp(-(1/50)*5)))/5-3/100, digits: 16)",
+    "approx": 0.011758489455163,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_merton_distance_to_default",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Distance to default [log(V/D)+(mu-sigma^2/2)T]/(sigma sqrt(T)), V=120,D=100,mu=3/50,sigma=1/5,T=1. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((log(120/100)+(3/50-(1/5)^2/2)*1)/((1/5)*sqrt(1)), digits: 16)",
+    "approx": 1.111607783969773,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_merton_risk_neutral_pd",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Merton risk-neutral PD Phi(-d2), d2=[log(6/5)+(3/100-1/50)]/(1/5); Phi by Taylor series. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(phi(-(log(6/5)+(3/100-(1/5)^2/2))/((1/5)*sqrt(1))), digits: 16)",
+    "approx": 0.168123329979252,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_merton_equity_value",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Equity as call on assets V Phi(d1)-D exp(-rT)Phi(d2), V=120,D=100,r=3/100,sigma=1/5,T=1; Phi by Taylor series. Approx rounded to 15 decimals; atol 1e-12 covers rounding and magnitude.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(120*phi((log(6/5)+(3/100+(1/5)^2/2))/((1/5)*sqrt(1)))-100*exp(-3/100)*phi((log(6/5)+(3/100-(1/5)^2/2))/((1/5)*sqrt(1))), digits: 16)",
+    "approx": 24.547210983676617,
+    "atol": 1e-12
+  },
+  {
+    "id": "gfin2_merton_risky_debt_value",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Risky debt value V-E for the same Merton firm, V=120; Phi by Taylor series. Approx rounded to 15 decimals; atol 1e-12 covers rounding and magnitude.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(120-(120*phi((log(6/5)+(3/100+(1/5)^2/2))/((1/5)*sqrt(1)))-100*exp(-3/100)*phi((log(6/5)+(3/100-(1/5)^2/2))/((1/5)*sqrt(1)))), digits: 16)",
+    "approx": 95.45278901632338,
+    "atol": 1e-12
+  },
+  {
+    "id": "gfin2_merton_equity_volatility",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Equity volatility sigma_E=(V/E)Phi(d1)sigma_V for the same Merton firm, sigma_V=1/5; Phi by Taylor series. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric((120/(24.547210983676617))*phi((log(6/5)+(3/100+(1/5)^2/2))/((1/5)*sqrt(1)))*(1/5), digits: 16)",
+    "approx": 0.857745598407634,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_expected_credit_loss",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote26/",
+    "reference": "MIT 18.S096 Lecture 26 (counterparty credit risk, CVA)",
+    "reason": "Expected loss PD*LGD*EAD=(1/50)(3/5)(1000)=12.",
+    "expr": "(1/50)*(3/5)*1000",
+    "exact": "12"
+  },
+  {
+    "id": "gfin2_unexpected_credit_loss",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote26/",
+    "reference": "MIT 18.S096 Lecture 26 (counterparty credit risk, CVA)",
+    "reason": "Bernoulli unexpected loss sqrt(PD(1-PD))*LGD*EAD with PD=1/50,LGD=3/5,EAD=1000. Approx rounded to 15 decimals; atol 1e-12 covers rounding and magnitude.",
+    "expr": "numeric(sqrt((1/50)*(49/50))*(3/5)*1000, digits: 16)",
+    "approx": 84.0,
+    "atol": 1e-12
+  },
+  {
+    "id": "gfin2_vasicek_conditional_pd",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Single-factor conditional PD Phi((Phi^-1(PD)+sqrt(rho)Phi^-1(alpha))/sqrt(1-rho)) at standardized thresholds -2 and 2, rho=1/4, i.e. Phi(-2/sqrt(3)); Phi by Taylor series. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "setup": "phi(z) := 1/2+(1/sqrt(2*pi))*sum(k in 0..40, ((-1)^k)*z^(2*k+1)/(2^k*product(j in 1..k, j)*(2*k+1)))",
+    "expr": "numeric(phi(-2/sqrt(3)), digits: 16)",
+    "approx": 0.124106539494962,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_rating_transition_two_year_pd",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Two-year PD from transition matrix: stay A then default plus move to B then default, (9/10)(1/100)+(1/10)(1/10)=19/1000.",
+    "expr": "(9/10)*(1/100)+(1/10)*(1/10)",
+    "exact": "19/1000"
+  },
+  {
+    "id": "gfin2_rating_transition_two_year_survival",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Two-year survival is 1-19/1000=981/1000 for the same two-state rating chain.",
+    "expr": "1-((9/10)*(1/100)+(1/10)*(1/10))",
+    "exact": "981/1000"
+  },
+  {
+    "id": "gfin2_cva_discrete_sum",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote26/",
+    "reference": "MIT 18.S096 Lecture 26 (counterparty credit risk, CVA)",
+    "reason": "Unilateral CVA=(1-R) sum(DF_i EE_i marginal PD_i), R=2/5, terms DF*EE*PD = 4/5 and 3/5: (3/5)(7/5)=21/25.",
+    "expr": "(1-2/5)*(4/5+3/5)",
+    "exact": "21/25"
+  },
+  {
+    "id": "gfin2_bilateral_cva_net",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote26/",
+    "reference": "MIT 18.S096 Lecture 26 (counterparty credit risk, CVA)",
+    "reason": "Bilateral adjustment CVA-DVA=21/25-6/25=3/5 with the preceding CVA and DVA 6/25.",
+    "expr": "21/25-6/25",
+    "exact": "3/5"
+  },
+  {
+    "id": "gfin2_expected_positive_exposure",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote26/",
+    "reference": "MIT 18.S096 Lecture 26 (counterparty credit risk, CVA)",
+    "reason": "EPE is mean positive part: values -10,20,40 equally likely give (0+20+40)/3=20.",
+    "expr": "(0+20+40)/3",
+    "exact": "20"
+  },
+  {
+    "id": "gfin2_netting_benefit_ee",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote26/",
+    "reference": "MIT 18.S096 Lecture 26 (counterparty credit risk, CVA)",
+    "reason": "Netting benefit: gross expected exposures 30+10 minus netted 25 equals 15.",
+    "expr": "30+10-25",
+    "exact": "15"
+  },
+  {
+    "id": "gfin2_wrong_way_conditional_pd",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote26/",
+    "reference": "MIT 18.S096 Lecture 26 (counterparty credit risk, CVA)",
+    "reason": "Bayes: P(default|high exposure)=P(high|default)PD/P(high)=(4/5)(1/50)/(1/5)=2/25.",
+    "expr": "((4/5)*(1/50))/(1/5)",
+    "exact": "2/25"
+  },
+  {
+    "id": "gfin2_cds_upfront_payment",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote26/",
+    "reference": "MIT 18.S096 Lecture 26 (counterparty credit risk, CVA)",
+    "reason": "CDS upfront=(contract spread-par spread)*risky annuity=(1/20-3/100)*4=2/25 of notional.",
+    "expr": "(1/20-3/100)*4",
+    "exact": "2/25"
+  },
+  {
+    "id": "gfin2_tranche_expected_loss",
+    "source": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote24/",
+    "reference": "MIT 18.S096 Lecture 24 (HJM model for interest rates and credit)",
+    "reason": "Tranche [1/10,3/10] expected loss: portfolio loss 0,1/5,2/5 with probs 1/2,1/4,1/4 gives (1/4)(1/10)+(1/4)(1/5)=3/40.",
+    "expr": "(1/4)*(1/5-1/10)+(1/4)*(3/10-1/10)",
+    "exact": "3/40"
+  },
+  {
+    "id": "gfin2_sdf_two_state_price",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "SDF pricing E[m x]=(1/2)(4/5)(10)+(1/2)(6/5)(5)=4+3=7 for equal-probability states.",
+    "expr": "(1/2)*(4/5)*10+(1/2)*(6/5)*5",
+    "exact": "7"
+  },
+  {
+    "id": "gfin2_sdf_implied_riskfree_rate",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "E[m]=(1/2)(4/5)+(1/2)(6/5)=1, so gross risk-free return 1/E[m]=1 and net rate 0.",
+    "expr": "1/((1/2)*(4/5)+(1/2)*(6/5))-1",
+    "exact": "0"
+  },
+  {
+    "id": "gfin2_sdf_covariance_risk_premium",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "Excess return -Cov(m,R)/E[m] with Cov=-1/50 and E[m]=1 gives 1/50.",
+    "expr": "-(-1/50)/1",
+    "exact": "1/50"
+  },
+  {
+    "id": "gfin2_hansen_jagannathan_bound",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "HJ bound sigma(m)/E[m] >= |E[R^e]|/sigma(R^e); RHS (3/100)/(1/5)=3/20, here evaluated as the bound value. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric((3/100)/(1/5), digits: 16)",
+    "approx": 0.15,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_ccapm_sdf_crra",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/e1aecf6a41da164603168343fcce76bd_MIT14_382S17_lec4.pdf",
+    "reference": "MIT 14.382 Lecture 4 (Euler equations, Hansen-Singleton CCAPM, nonlinear GMM; graduate)",
+    "reason": "CRRA SDF beta*(c'/c)^-gamma with beta=24/25, growth 21/20, gamma=2: (24/25)(20/21)^2=128/147.",
+    "expr": "(24/25)*(21/20)^(-2)",
+    "exact": "128/147"
+  },
+  {
+    "id": "gfin2_ccapm_lognormal_riskfree",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/e1aecf6a41da164603168343fcce76bd_MIT14_382S17_lec4.pdf",
+    "reference": "MIT 14.382 Lecture 4 (Euler equations, Hansen-Singleton CCAPM, nonlinear GMM; graduate)",
+    "reason": "Lognormal CCAPM log gross risk-free return -log(beta)+gamma mu_g-(gamma^2/2)sigma_g^2, beta=24/25,gamma=2,mu_g=1/50,sigma_g=1/50; value is exp of that minus 1. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(-log(24/25)+2*(1/50)-(2^2/2)*(1/50)^2)-1, digits: 16)",
+    "approx": 0.083310894316337,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_ccapm_equity_premium_lognormal",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/e1aecf6a41da164603168343fcce76bd_MIT14_382S17_lec4.pdf",
+    "reference": "MIT 14.382 Lecture 4 (Euler equations, Hansen-Singleton CCAPM, nonlinear GMM; graduate)",
+    "reason": "Lognormal equity premium approx exp(gamma rho sigma_g sigma_R)-1 with gamma=2,rho=1/2,sigma_g=1/50,sigma_R=1/5. Approx rounded to 15 decimals; atol 1e-14 covers rounding.",
+    "expr": "numeric(exp(2*(1/2)*(1/50)*(1/5))-1, digits: 16)",
+    "approx": 0.004008010677342,
+    "atol": 1e-14
+  },
+  {
+    "id": "gfin2_log_utility_sdf",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/e1aecf6a41da164603168343fcce76bd_MIT14_382S17_lec4.pdf",
+    "reference": "MIT 14.382 Lecture 4 (Euler equations, Hansen-Singleton CCAPM, nonlinear GMM; graduate)",
+    "reason": "Log-utility SDF beta*c/c' with beta=24/25 and c'/c=21/20 gives (24/25)(20/21)=32/35.",
+    "expr": "(24/25)/(21/20)",
+    "exact": "32/35"
+  },
+  {
+    "id": "gfin2_hansen_singleton_moment",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/e1aecf6a41da164603168343fcce76bd_MIT14_382S17_lec4.pdf",
+    "reference": "MIT 14.382 Lecture 4 (Euler equations, Hansen-Singleton CCAPM, nonlinear GMM; graduate)",
+    "reason": "Euler moment E[beta R (c'/c)^-gamma]-1 in one state: beta=24/25,R=147/128,growth=21/20,gamma=2 gives (24/25)(147/128)(400/441)-1=0.",
+    "expr": "(24/25)*(147/128)*(21/20)^(-2)-1",
+    "exact": "0"
+  },
+  {
+    "id": "gfin2_gmm_j_statistic",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/e1aecf6a41da164603168343fcce76bd_MIT14_382S17_lec4.pdf",
+    "reference": "MIT 14.382 Lecture 4 (Euler equations, Hansen-Singleton CCAPM, nonlinear GMM; graduate)",
+    "reason": "GMM J=T*g'Wg with T=100, g=(1/10,-1/20), W=diag(4,9): 100[(4/100)+(9/400)]=25/4.",
+    "expr": "100*(4*(1/10)^2+9*(1/20)^2)",
+    "exact": "25/4"
+  },
+  {
+    "id": "gfin2_gmm_overidentifying_df",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/e1aecf6a41da164603168343fcce76bd_MIT14_382S17_lec4.pdf",
+    "reference": "MIT 14.382 Lecture 4 (Euler equations, Hansen-Singleton CCAPM, nonlinear GMM; graduate)",
+    "reason": "Overidentifying degrees of freedom = moments minus parameters = 5-2=3 for the J test.",
+    "expr": "5-2",
+    "exact": "3"
+  },
+  {
+    "id": "gfin2_gmm_optimal_weight_scalar",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/e1aecf6a41da164603168343fcce76bd_MIT14_382S17_lec4.pdf",
+    "reference": "MIT 14.382 Lecture 4 (Euler equations, Hansen-Singleton CCAPM, nonlinear GMM; graduate)",
+    "reason": "Scalar optimal GMM weight is inverse moment variance 1/(1/25)=25.",
+    "expr": "1/(1/25)",
+    "exact": "25"
+  },
+  {
+    "id": "gfin2_fama_macbeth_lambda",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/e1aecf6a41da164603168343fcce76bd_MIT14_382S17_lec4.pdf",
+    "reference": "MIT 14.382 Lecture 4 (Euler equations, Hansen-Singleton CCAPM, nonlinear GMM; graduate)",
+    "reason": "Cross-sectional price of risk lambda=Cov(beta,Rbar)/Var(beta)=(3/100)/(1/25)=3/4 in this two-pass example.",
+    "expr": "(3/100)/(1/25)",
+    "exact": "3/4"
+  },
+  {
+    "id": "gfin2_linear_sdf_intercept",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "Linear SDF m=a-b f with E[f]=0 and E[m]=1/(1+Rf)=20/21 gives intercept a=20/21.",
+    "expr": "1/(1+1/20)",
+    "exact": "20/21"
+  },
+  {
+    "id": "gfin2_ross_recovery_perron_eigenvalue",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf",
+    "reference": "MIT 15.450 Lecture 1 (arbitrage-free pricing, SPD, risk-neutral pricing, options, futures; graduate)",
+    "reason": "Perron eigenvalue of [[3/4,1/4],[1/4,3/4]] is row sum 1, the recovery normalization eigenvalue.",
+    "expr": "3/4+1/4",
+    "exact": "1"
+  },
+  {
+    "id": "gfin2_bellman_two_period_value",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/b6610f2629495e656a3e6549e3c22940_MIT15_450F10_review02.pdf",
+    "reference": "MIT 15.450 Review: Dynamic Portfolio Choice and Econometrics (graduate)",
+    "reason": "Finite-horizon Bellman value: period payoff 4 plus discounted continuation (9/10)*10 equals 13.",
+    "expr": "4+(9/10)*10",
+    "exact": "13"
+  },
+  {
+    "id": "gfin2_two_period_crra_consumption",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/b6610f2629495e656a3e6549e3c22940_MIT15_450F10_review02.pdf",
+    "reference": "MIT 15.450 Review: Dynamic Portfolio Choice and Econometrics (graduate)",
+    "reason": "Two-period CRRA gamma=2,beta=81/100,R=1,W=100: c1=(beta R)^(1/2)c0=(9/10)c0 and c0+c1=100 give c0=1000/19.",
+    "expr": "100/(1+sqrt(81/100))",
+    "exact": "1000/19"
+  },
+  {
+    "id": "gfin2_merton_consumption_wealth_ratio",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/b6610f2629495e656a3e6549e3c22940_MIT15_450F10_review02.pdf",
+    "reference": "MIT 15.450 Review: Dynamic Portfolio Choice and Econometrics (graduate)",
+    "reason": "Merton c/W=[rho-(1-gamma)(r+(mu-r)^2/(2 gamma sigma^2))]/gamma, rho=1/25,gamma=2,r=1/50,excess=3/50,sigma=1/5, equals 33/800.",
+    "expr": "(1/25-(1-2)*(1/50+(3/50)^2/(2*2*(1/5)^2)))/2",
+    "exact": "33/800"
+  },
+  {
+    "id": "gfin2_intertemporal_hedging_demand",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/b6610f2629495e656a3e6549e3c22940_MIT15_450F10_review02.pdf",
+    "reference": "MIT 15.450 Review: Dynamic Portfolio Choice and Econometrics (graduate)",
+    "reason": "Hedging demand component -(1/gamma)*(sigma_xr/sigma_r^2)*J_xW/J_W with gamma=2, ratio 1/5, value-function ratio -1/2 gives 1/20.",
+    "expr": "-(1/2)*(1/5)*(-1/2)",
+    "exact": "1/20"
+  },
+  {
+    "id": "gfin2_crra_certainty_equivalent",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/b6610f2629495e656a3e6549e3c22940_MIT15_450F10_review02.pdf",
+    "reference": "MIT 15.450 Review: Dynamic Portfolio Choice and Econometrics (graduate)",
+    "reason": "CRRA gamma=2 certainty equivalent of wealth 100 or 400 equally likely: [E W^-1]^-1 = 1/((1/100+1/400)/2)=160, evaluated numerically. Approx rounded to 15 decimals; atol 1e-12 covers rounding and magnitude.",
+    "expr": "numeric(1/(((1/100)+(1/400))/2), digits: 16)",
+    "approx": 160.0,
+    "atol": 1e-12
+  },
+  {
+    "id": "gfin2_arrow_pratt_absolute_risk_aversion",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/b6610f2629495e656a3e6549e3c22940_MIT15_450F10_review02.pdf",
+    "reference": "MIT 15.450 Review: Dynamic Portfolio Choice and Econometrics (graduate)",
+    "reason": "CRRA absolute risk aversion gamma/W=2/100=1/50 at wealth 100.",
+    "expr": "2/100",
+    "exact": "1/50"
+  },
+  {
+    "id": "gfin2_crra_prudence",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/b6610f2629495e656a3e6549e3c22940_MIT15_450F10_review02.pdf",
+    "reference": "MIT 15.450 Review: Dynamic Portfolio Choice and Econometrics (graduate)",
+    "reason": "CRRA absolute prudence -u'''/u''=(gamma+1)/W=3/100 for gamma=2,W=100.",
+    "expr": "(2+1)/100",
+    "exact": "3/100"
+  },
+  {
+    "id": "gfin2_ramsey_steady_state_capital",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/e1aecf6a41da164603168343fcce76bd_MIT14_382S17_lec4.pdf",
+    "reference": "MIT 14.382 Lecture 4 (Euler equations, Hansen-Singleton CCAPM, nonlinear GMM; graduate)",
+    "reason": "Ramsey steady state k=[alpha/(1/beta-1+delta)]^(1/(1-alpha)), alpha=1/3,beta=20/21,delta=1/20, i.e. (10/3)^(3/2). Approx rounded to 15 decimals; atol 1e-12 covers rounding and magnitude.",
+    "expr": "numeric(((1/3)/(21/20-1+1/20))^(1/(1-1/3)), digits: 16)",
+    "approx": 6.085806194501846,
+    "atol": 1e-12
+  },
+  {
+    "id": "gfin2_euler_implied_beta",
+    "source": "https://ocw.mit.edu/courses/14-382-econometrics-spring-2017/e1aecf6a41da164603168343fcce76bd_MIT14_382S17_lec4.pdf",
+    "reference": "MIT 14.382 Lecture 4 (Euler equations, Hansen-Singleton CCAPM, nonlinear GMM; graduate)",
+    "reason": "Euler equation beta=(c'/c)^gamma/R with growth 21/20,gamma=2,R=441/400 gives beta=1 in this normalized example.",
+    "expr": "(21/20)^2/(441/400)",
+    "exact": "1"
+  },
+  {
+    "id": "gfin2_epstein_zin_risk_aversion_gap",
+    "source": "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/b6610f2629495e656a3e6549e3c22940_MIT15_450F10_review02.pdf",
+    "reference": "MIT 15.450 Review: Dynamic Portfolio Choice and Econometrics (graduate)",
+    "reason": "Epstein-Zin separation: risk aversion gamma=4 minus inverse EIS 1/psi=2 leaves gap 2, zero only in time-additive CRRA.",
+    "expr": "4-2",
+    "exact": "2"
+  }
+]

@@ -1,0 +1,602 @@
+[
+  {
+    "id": "gcrypto2_otp_ciphertext_space_24",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lecture 1 (perfect secrecy, one-time pad, Shannon bound)",
+    "reason": "A 24-bit one-time pad has one key and one ciphertext per 24-bit string, so the space has size 2^24.",
+    "expr": "2^24",
+    "exact": "16777216"
+  },
+  {
+    "id": "gcrypto2_shannon_key_bits_24",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lecture 1 (perfect secrecy, one-time pad, Shannon bound)",
+    "reason": "Perfect secrecy for 16777216 messages needs at least log2 of that many key bits, namely 24.",
+    "expr": "simplify(log(16777216)/log(2))",
+    "exact": "24"
+  },
+  {
+    "id": "gcrypto2_otp_reuse_xor_bytes",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lecture 1 (perfect secrecy, one-time pad, Shannon bound)",
+    "reason": "Reusing a pad cancels it under XOR; 165 xor 60 equals 153, computed bit by bit.",
+    "expr": "sum(i in 0..7, (((floor(165/2^i)-2*floor(165/2^(i+1)))+(floor(60/2^i)-2*floor(60/2^(i+1))))-2*floor((((floor(165/2^i)-2*floor(165/2^(i+1)))+(floor(60/2^i)-2*floor(60/2^(i+1)))))/2))*2^i)",
+    "exact": "153"
+  },
+  {
+    "id": "gcrypto2_prg_stretch_128_to_448",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lecture 2 (computational security, PRGs, secret-key encryption)",
+    "reason": "Stretching a 128-bit seed by a factor of 3 plus 64 extra bits gives 448 output bits.",
+    "expr": "3*128+64",
+    "exact": "448"
+  },
+  {
+    "id": "gcrypto2_prg_doubling_steps",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 3-4 (hybrid argument, PRFs, GGM, IND-CPA)",
+    "reason": "Repeated doubling from 128 to 4096 bits takes log2(4096/128)=5 length-extension steps.",
+    "expr": "simplify(log(4096/128)/log(2))",
+    "exact": "5"
+  },
+  {
+    "id": "gcrypto2_hybrid_advantage_32",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 3-4 (hybrid argument, PRFs, GGM, IND-CPA)",
+    "reason": "Thirty-two hybrids each contributing advantage 1/1048576 give a total bound of 1/32768.",
+    "expr": "32*(1/1048576)",
+    "exact": "1/32768"
+  },
+  {
+    "id": "gcrypto2_ggm_leaves_depth_20",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 3-4 (hybrid argument, PRFs, GGM, IND-CPA)",
+    "reason": "A depth-20 GGM binary tree has 2^20 leaves, one per 20-bit PRF input.",
+    "expr": "2^20",
+    "exact": "1048576"
+  },
+  {
+    "id": "gcrypto2_ggm_eval_prg_calls_24",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 3-4 (hybrid argument, PRFs, GGM, IND-CPA)",
+    "reason": "Evaluating a depth-24 GGM PRF follows one root-to-leaf path, using 24 PRG calls.",
+    "expr": "sum(k in 1..24, 1)",
+    "exact": "24"
+  },
+  {
+    "id": "gcrypto2_prf_table_entries_16",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 3-4 (hybrid argument, PRFs, GGM, IND-CPA)",
+    "reason": "A random function on 16-bit inputs is described by one output for each of 65536 inputs.",
+    "expr": "2^16",
+    "exact": "65536"
+  },
+  {
+    "id": "gcrypto2_indcpa_advantage_from_success",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 3-4 (hybrid argument, PRFs, GGM, IND-CPA)",
+    "reason": "Success probability 1/2+1/1024 in the IND-CPA guessing game is advantage 1/1024 over random guessing.",
+    "expr": "(1/2+1/1024)-1/2",
+    "exact": "1/1024"
+  },
+  {
+    "id": "gcrypto2_iv_collision_bound_1024",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 3-4 (hybrid argument, PRFs, GGM, IND-CPA)",
+    "reason": "With 1024 random 32-bit IVs the birthday union bound is 1024^2/(2*2^32)=1/8192.",
+    "expr": "1024^2/(2*2^32)",
+    "exact": "1/8192"
+  },
+  {
+    "id": "gcrypto2_cbc_blocks_with_iv_1000",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 3-4 (hybrid argument, PRFs, GGM, IND-CPA)",
+    "reason": "A 1000-byte message pads to 63 sixteen-byte blocks, and sending the IV adds one more block.",
+    "expr": "floor((1000+15)/16)+1",
+    "exact": "64"
+  },
+  {
+    "id": "gcrypto2_ctr_counter_space_32",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 3-4 (hybrid argument, PRFs, GGM, IND-CPA)",
+    "reason": "A 32-bit CTR counter takes 2^32 distinct values before it must repeat.",
+    "expr": "2^32",
+    "exact": "4294967296"
+  },
+  {
+    "id": "gcrypto2_ctr_keystream_blocks_1mib",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 3-4 (hybrid argument, PRFs, GGM, IND-CPA)",
+    "reason": "One mebibyte of CTR keystream contains 1048576/16=65536 sixteen-byte blocks.",
+    "expr": "1048576/16",
+    "exact": "65536"
+  },
+  {
+    "id": "gcrypto2_mac_forgery_probability_64",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lecture 5 (identification, MACs, CCA-secure symmetric encryption)",
+    "reason": "Guessing a uniform 64-bit MAC tag succeeds with probability 1/2^64.",
+    "expr": "1/2^64",
+    "exact": "1/18446744073709551616"
+  },
+  {
+    "id": "gcrypto2_mac_forgery_union_bound",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lecture 5 (identification, MACs, CCA-secure symmetric encryption)",
+    "reason": "With 2^20 forgery attempts against a 128-bit tag, the union bound is 2^20/2^128=1/2^108.",
+    "expr": "2^20/2^128",
+    "exact": "1/324518553658426726783156020576256"
+  },
+  {
+    "id": "gcrypto2_truncated_mac_expected_trials_32",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lecture 5 (identification, MACs, CCA-secure symmetric encryption)",
+    "reason": "A truncated 32-bit tag is guessed after sqrt(2^64)=2^32 expected independent trials.",
+    "expr": "sqrt(2^64)",
+    "exact": "4294967296"
+  },
+  {
+    "id": "gcrypto2_encrypt_then_mac_overhead",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lecture 5 (identification, MACs, CCA-secure symmetric encryption)",
+    "reason": "Encrypt-then-MAC sends a 16-byte IV, 48 bytes of ciphertext, and a 32-byte tag, totaling 96 bytes.",
+    "expr": "16+48+32",
+    "exact": "96"
+  },
+  {
+    "id": "gcrypto2_cca_query_advantage_bound",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lecture 5 (identification, MACs, CCA-secure symmetric encryption)",
+    "reason": "With 2^10 decryption queries and a 64-bit authentication tag, the forgery term is 2^10/2^64=1/2^54.",
+    "expr": "2^10/2^64",
+    "exact": "1/18014398509481984"
+  },
+  {
+    "id": "gcrypto2_aead_nonce_collision_bound",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lecture 5 (identification, MACs, CCA-secure symmetric encryption)",
+    "reason": "With 2^16 random 96-bit nonces, the birthday bound is (2^16)^2/2^97=1/2^65.",
+    "expr": "(2^16)^2/2^97",
+    "exact": "1/36893488147419103232"
+  },
+  {
+    "id": "gcrypto2_extractor_output_length_200",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 6-7 (one-way functions, hardcore bits, Goldreich-Levin)",
+    "reason": "Leftover hashing from 200 bits of min-entropy at error 2^-32 extracts 200-2*32=136 near-uniform bits.",
+    "expr": "200-2*32",
+    "exact": "136"
+  },
+  {
+    "id": "gcrypto2_hardcore_bit_advantage",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 6-7 (one-way functions, hardcore bits, Goldreich-Levin)",
+    "reason": "Predicting a hardcore bit with probability 3/4 is advantage 1/4 over the 1/2 baseline.",
+    "expr": "3/4-1/2",
+    "exact": "1/4"
+  },
+  {
+    "id": "gcrypto2_goldreich_levin_list_size",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 6-7 (one-way functions, hardcore bits, Goldreich-Levin)",
+    "reason": "At predictor advantage 1/16, a Goldreich-Levin list of size 1/(1/16)^2=256 suffices in the standard bound.",
+    "expr": "1/(1/16)^2",
+    "exact": "256"
+  },
+  {
+    "id": "gcrypto2_owf_inversion_query_bound",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 6-7 (one-way functions, hardcore bits, Goldreich-Levin)",
+    "reason": "Making 2^20 guesses at a uniform 40-bit preimage succeeds with probability at most 2^20/2^40=1/1048576.",
+    "expr": "2^20/2^40",
+    "exact": "1/1048576"
+  },
+  {
+    "id": "gcrypto2_stateful_counter_max_messages",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lecture 2 (computational security, PRGs, secret-key encryption)",
+    "reason": "A 32-bit message counter starting at 1 supports 2^32-1 messages before wrapping to zero.",
+    "expr": "2^32-1",
+    "exact": "4294967295"
+  },
+  {
+    "id": "gcrypto2_rsa_modulus_19_23",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "The RSA modulus for primes 19 and 23 is their product 437.",
+    "expr": "19*23",
+    "exact": "437"
+  },
+  {
+    "id": "gcrypto2_rsa_totient_19_23",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "The totient is (19-1)(23-1)=396.",
+    "expr": "(19-1)*(23-1)",
+    "exact": "396"
+  },
+  {
+    "id": "gcrypto2_rsa_private_exponent_check",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "The private exponent 317 satisfies 5*317 congruent to 1 modulo 396.",
+    "expr": "(5*317-396*floor((5*317)/396))",
+    "exact": "1"
+  },
+  {
+    "id": "gcrypto2_rsa_encrypt_42_e5",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "Encrypting 42 with exponent 5 modulo 437 gives the stated residue.",
+    "expr": "(42^5-437*floor((42^5)/437))",
+    "exact": "264"
+  },
+  {
+    "id": "gcrypto2_rsa_decrypt_with_d317",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "Raising the ciphertext to the private exponent 317 modulo 437 recovers the message 42.",
+    "expr": "(264^317-437*floor((264^317)/437))",
+    "exact": "42"
+  },
+  {
+    "id": "gcrypto2_rabin_ciphertext_42",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "Rabin encryption squares the message: 42^2 modulo 437.",
+    "expr": "42^2-437*floor(42^2/437)",
+    "exact": "16"
+  },
+  {
+    "id": "gcrypto2_rabin_root_mod_19",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "For p=19 congruent to 3 mod 4, a square root modulo p is c^((19+1)/4)=c^5 modulo 19.",
+    "expr": "(16^5-19*floor((16^5)/19))",
+    "exact": "4"
+  },
+  {
+    "id": "gcrypto2_rabin_root_mod_23",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "For q=23 congruent to 3 mod 4, a square root modulo q is c^((23+1)/4)=c^6 modulo 23.",
+    "expr": "(16^6-23*floor((16^6)/23))",
+    "exact": "4"
+  },
+  {
+    "id": "gcrypto2_paillier_ciphertext_m5",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "With n=77, g=78, message 5 and randomness 3, Paillier encryption is 78^5*3^77 modulo 77^2.",
+    "expr": "(78^5*3^77-5929*floor((78^5*3^77)/5929))",
+    "exact": "2385"
+  },
+  {
+    "id": "gcrypto2_paillier_homomorphic_sum",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "Multiplying Paillier encryptions of 5 and 9 modulo 77^2 gives an encryption of 14; the product residue is as stated.",
+    "expr": "(2385*4407-5929*floor((2385*4407)/5929))",
+    "exact": "4507"
+  },
+  {
+    "id": "gcrypto2_dh_public_alice_p43",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "Alice's Diffie-Hellman public value is 3^7 modulo 43.",
+    "expr": "(3^7-43*floor((3^7)/43))",
+    "exact": "37"
+  },
+  {
+    "id": "gcrypto2_dh_public_bob_p43",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "Bob's Diffie-Hellman public value is 3^11 modulo 43.",
+    "expr": "(3^11-43*floor((3^11)/43))",
+    "exact": "30"
+  },
+  {
+    "id": "gcrypto2_dh_shared_secret_p43",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "Alice raises Bob's public value to her secret exponent 7 modulo 43 to get the shared secret.",
+    "expr": "(30^7-43*floor((30^7)/43))",
+    "exact": "7"
+  },
+  {
+    "id": "gcrypto2_elgamal_ciphertext_first_p43",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "ElGamal with ephemeral exponent 5 sends 3^5 modulo 43 as the first component.",
+    "expr": "(3^5-43*floor((3^5)/43))",
+    "exact": "28"
+  },
+  {
+    "id": "gcrypto2_elgamal_ciphertext_second_p43",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "The second ElGamal component masks message 10 by the public key raised to the ephemeral exponent, modulo 43.",
+    "expr": "(10*7-43*floor((10*7)/43))",
+    "exact": "27"
+  },
+  {
+    "id": "gcrypto2_schnorr_response_q7",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 11-13 (digital signatures, leftover hash lemma, collision-resistant hashing, hash-and-sign)",
+    "reason": "In the order-7 subgroup, nonce 5, challenge 2 and secret 3 give response (5+2*3) mod 7=4.",
+    "expr": "(5+2*3-7*floor((5+2*3)/7))",
+    "exact": "4"
+  },
+  {
+    "id": "gcrypto2_lamport_public_key_elements",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 11-13 (digital signatures, leftover hash lemma, collision-resistant hashing, hash-and-sign)",
+    "reason": "Lamport signing a 256-bit digest publishes two hash values per bit, for 512 public elements.",
+    "expr": "2*256",
+    "exact": "512"
+  },
+  {
+    "id": "gcrypto2_lamport_signature_bytes",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 11-13 (digital signatures, leftover hash lemma, collision-resistant hashing, hash-and-sign)",
+    "reason": "A Lamport signature reveals one 32-byte preimage per digest bit, totaling 256*32 bytes.",
+    "expr": "256*32",
+    "exact": "8192"
+  },
+  {
+    "id": "gcrypto2_hash_collision_work_256",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 11-13 (digital signatures, leftover hash lemma, collision-resistant hashing, hash-and-sign)",
+    "reason": "Birthday search against a 256-bit hash needs about sqrt(2^256)=2^128 evaluations.",
+    "expr": "sqrt(2^256)",
+    "exact": "340282366920938463463374607431768211456"
+  },
+  {
+    "id": "gcrypto2_leftover_hash_output_300",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 11-13 (digital signatures, leftover hash lemma, collision-resistant hashing, hash-and-sign)",
+    "reason": "Leftover hashing from 300 bits of min-entropy at error 2^-40 extracts 300-2*40=220 bits.",
+    "expr": "300-2*40",
+    "exact": "220"
+  },
+  {
+    "id": "gcrypto2_bls_pairing_exponent",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 11-13 (digital signatures, leftover hash lemma, collision-resistant hashing, hash-and-sign)",
+    "reason": "Bilinearity moves exponents 7 and 11 out of the pairing as their product 77 in the target-group exponent.",
+    "expr": "7*11",
+    "exact": "77"
+  },
+  {
+    "id": "gcrypto2_rsa_signature_42",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 11-13 (digital signatures, leftover hash lemma, collision-resistant hashing, hash-and-sign)",
+    "reason": "Hash-and-sign with the toy RSA key raises the digest representative 42 to the private exponent 317 modulo 437.",
+    "expr": "(42^317-437*floor((42^317)/437))",
+    "exact": "263"
+  },
+  {
+    "id": "gcrypto2_signature_forgery_query_bound",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 11-13 (digital signatures, leftover hash lemma, collision-resistant hashing, hash-and-sign)",
+    "reason": "With 2^20 random-oracle queries against a 256-bit hash, the collision/forgery guessing term is 2^20/2^256=1/2^236.",
+    "expr": "2^20/2^256",
+    "exact": "1/110427941548649020598956093796432407239217743554726184882600387580788736"
+  },
+  {
+    "id": "gcrypto2_trapdoor_domain_units_437",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 8-10 (key exchange, RSA/Rabin, public-key encryption)",
+    "reason": "The RSA trapdoor permutation acts on the 396 units modulo 437, counted by 18*22.",
+    "expr": "18*22",
+    "exact": "396"
+  },
+  {
+    "id": "gcrypto2_schnorr_verification_p43",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 11-13 (digital signatures, leftover hash lemma, collision-resistant hashing, hash-and-sign)",
+    "reason": "Verification checks g^s = r*y^e modulo 43, here 4^4 against 35*21^2, and both sides reduce to 41.",
+    "expr": "(4^4-43*floor((4^4)/43)) = (35*21^2-43*floor((35*21^2)/43))",
+    "boolean": true
+  },
+  {
+    "id": "gcrypto2_ot_selection_bit_one",
+    "source": "https://mit6875.github.io/FA22SLIDES/lec21.pdf",
+    "reference": "MIT 6.875 Foundations of Cryptography, Lecture 21 (oblivious transfer and private information retrieval)",
+    "reason": "One-out-of-two OT with choice bit 1 returns x1, here 11*1+7*0=11.",
+    "expr": "11*1+7*0",
+    "exact": "11"
+  },
+  {
+    "id": "gcrypto2_ot_and_gate_output",
+    "source": "https://mit6875.github.io/FA22SLIDES/lec21.pdf",
+    "reference": "MIT 6.875 Foundations of Cryptography, Lecture 21 (oblivious transfer and private information retrieval)",
+    "reason": "OT computes AND by offering 0 and alpha with choice beta; alpha=beta=1 returns 1.",
+    "expr": "1*1+0*(1-1)",
+    "exact": "1"
+  },
+  {
+    "id": "gcrypto2_ot_extension_ratio",
+    "source": "https://mit6875.github.io/FA22SLIDES/lec21.pdf",
+    "reference": "MIT 6.875 Foundations of Cryptography, Lecture 21 (oblivious transfer and private information retrieval)",
+    "reason": "Extending 128 base OTs to 1048576 OTs is an 8192-fold extension.",
+    "expr": "1048576/128",
+    "exact": "8192"
+  },
+  {
+    "id": "gcrypto2_one_out_of_four_choice_bits",
+    "source": "https://mit6875.github.io/FA22SLIDES/lec21.pdf",
+    "reference": "MIT 6.875 Foundations of Cryptography, Lecture 21 (oblivious transfer and private information retrieval)",
+    "reason": "Choosing one of four sender inputs takes log2(4)=2 choice bits.",
+    "expr": "simplify(log(4)/log(2))",
+    "exact": "2"
+  },
+  {
+    "id": "gcrypto2_rabin_ot_expected_trials",
+    "source": "https://mit6875.github.io/FA22SLIDES/lec21.pdf",
+    "reference": "MIT 6.875 Foundations of Cryptography, Lecture 21 (oblivious transfer and private information retrieval)",
+    "reason": "Rabin OT delivers with probability 1/2, so the expected number of trials to delivery is 2.",
+    "expr": "1/(1/2)",
+    "exact": "2"
+  },
+  {
+    "id": "gcrypto2_pir_sqrt_side_2pow20",
+    "source": "https://65610.csail.mit.edu/2024/lec/l05-pir.pdf",
+    "reference": "MIT 6.5610 Applied Cryptography, Lecture 5 (linearly homomorphic encryption and PIR)",
+    "reason": "Square-root PIR arranges 2^20 database bits as a square matrix with side 1024.",
+    "expr": "sqrt(2^20)",
+    "exact": "1024"
+  },
+  {
+    "id": "gcrypto2_pir_query_answer_ciphertexts",
+    "source": "https://65610.csail.mit.edu/2024/lec/l05-pir.pdf",
+    "reference": "MIT 6.5610 Applied Cryptography, Lecture 5 (linearly homomorphic encryption and PIR)",
+    "reason": "The query and answer each carry 1024 ciphertexts, for 2048 total.",
+    "expr": "1024+1024",
+    "exact": "2048"
+  },
+  {
+    "id": "gcrypto2_pir_communication_saving_ratio",
+    "source": "https://65610.csail.mit.edu/2024/lec/l05-pir.pdf",
+    "reference": "MIT 6.5610 Applied Cryptography, Lecture 5 (linearly homomorphic encryption and PIR)",
+    "reason": "Downloading all 1048576 bits instead of 2048 ciphertext units is a factor of 512 more communication units.",
+    "expr": "1048576/2048",
+    "exact": "512"
+  },
+  {
+    "id": "gcrypto2_pir_index_bits_2pow20",
+    "source": "https://65610.csail.mit.edu/2024/lec/l05-pir.pdf",
+    "reference": "MIT 6.5610 Applied Cryptography, Lecture 5 (linearly homomorphic encryption and PIR)",
+    "reason": "An index into 2^20 database entries is a 20-bit string.",
+    "expr": "simplify(log(1048576)/log(2))",
+    "exact": "20"
+  },
+  {
+    "id": "gcrypto2_pir_server_touches_all",
+    "source": "https://65610.csail.mit.edu/2024/lec/l05-pir.pdf",
+    "reference": "MIT 6.5610 Applied Cryptography, Lecture 5 (linearly homomorphic encryption and PIR)",
+    "reason": "Single-server PIR server work is linear: answering touches all 1048576 database bits.",
+    "expr": "1024*1024",
+    "exact": "1048576"
+  },
+  {
+    "id": "gcrypto2_lwe_decryption_error_threshold",
+    "source": "https://65610.csail.mit.edu/2024/lec/l05-pir.pdf",
+    "reference": "MIT 6.5610 Applied Cryptography, Lecture 5 (linearly homomorphic encryption and PIR)",
+    "reason": "Regev decryption with modulus 4096 tolerates error below q/4=1024.",
+    "expr": "4096/4",
+    "exact": "1024"
+  },
+  {
+    "id": "gcrypto2_lwe_max_homomorphic_additions",
+    "source": "https://65610.csail.mit.edu/2024/lec/l05-pir.pdf",
+    "reference": "MIT 6.5610 Applied Cryptography, Lecture 5 (linearly homomorphic encryption and PIR)",
+    "reason": "With per-ciphertext error at most 8 and threshold 1024, at most floor(1023/8)=127 additions keep worst-case error below threshold.",
+    "expr": "floor(1023/8)",
+    "exact": "127"
+  },
+  {
+    "id": "gcrypto2_homomorphic_noise_doubling_10",
+    "source": "https://65610.csail.mit.edu/2025/lec/l08-fhe2.pdf",
+    "reference": "MIT 6.5610 Applied Cryptography, Lecture 9 (GSW FHE, error growth, bootstrapping)",
+    "reason": "Ten homomorphic additions each doubling the noise bound multiply it by 2^10=1024.",
+    "expr": "2^10",
+    "exact": "1024"
+  },
+  {
+    "id": "gcrypto2_gsw_ell_parameter",
+    "source": "https://65610.csail.mit.edu/2025/lec/l08-fhe2.pdf",
+    "reference": "MIT 6.5610 Applied Cryptography, Lecture 9 (GSW FHE, error growth, bootstrapping)",
+    "reason": "For n=511 and q=2^32, the GSW parameter ell=(n+1)log2(q) equals 512*32=16384.",
+    "expr": "512*32",
+    "exact": "16384"
+  },
+  {
+    "id": "gcrypto2_gsw_depth_two_noise_factor",
+    "source": "https://65610.csail.mit.edu/2025/lec/l08-fhe2.pdf",
+    "reference": "MIT 6.5610 Applied Cryptography, Lecture 9 (GSW FHE, error growth, bootstrapping)",
+    "reason": "Two multiplication levels multiply GSW noise by ell^2 with ell=16384.",
+    "expr": "16384^2",
+    "exact": "268435456"
+  },
+  {
+    "id": "gcrypto2_bootstrapping_depth_needed",
+    "source": "https://65610.csail.mit.edu/2025/lec/l08-fhe2.pdf",
+    "reference": "MIT 6.5610 Applied Cryptography, Lecture 9 (GSW FHE, error growth, bootstrapping)",
+    "reason": "Bootstrapping needs the leveled scheme to evaluate the depth-12 decryption circuit plus one more gate, depth 13.",
+    "expr": "12+1",
+    "exact": "13"
+  },
+  {
+    "id": "gcrypto2_merkle_proof_hashes_2pow20",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 21-22 (Merkle trees, oblivious RAM, fully homomorphic encryption)",
+    "reason": "A Merkle authentication path for 2^20 leaves contains 20 sibling hashes.",
+    "expr": "simplify(log(2^20)/log(2))",
+    "exact": "20"
+  },
+  {
+    "id": "gcrypto2_merkle_proof_bytes",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 21-22 (Merkle trees, oblivious RAM, fully homomorphic encryption)",
+    "reason": "Twenty 32-byte sibling hashes make a 640-byte Merkle proof.",
+    "expr": "20*32",
+    "exact": "640"
+  },
+  {
+    "id": "gcrypto2_merkle_tree_nodes_2pow20",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 21-22 (Merkle trees, oblivious RAM, fully homomorphic encryption)",
+    "reason": "A full binary tree with 2^20 leaves has 2^21-1 nodes in total.",
+    "expr": "2^21-1",
+    "exact": "2097151"
+  },
+  {
+    "id": "gcrypto2_path_oram_blocks_read",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 21-22 (Merkle trees, oblivious RAM, fully homomorphic encryption)",
+    "reason": "Path ORAM over 2^20 blocks reads a 20-bucket path with 4 blocks per bucket, 80 blocks.",
+    "expr": "20*4",
+    "exact": "80"
+  },
+  {
+    "id": "gcrypto2_path_oram_read_write_blocks",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 21-22 (Merkle trees, oblivious RAM, fully homomorphic encryption)",
+    "reason": "Reading and writing back an 80-block Path ORAM path moves 160 blocks per access.",
+    "expr": "2*80",
+    "exact": "160"
+  },
+  {
+    "id": "gcrypto2_oram_position_map_bits",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 21-22 (Merkle trees, oblivious RAM, fully homomorphic encryption)",
+    "reason": "A position map for 2^20 ORAM blocks storing a 20-bit leaf label per block takes 20*1048576 bits.",
+    "expr": "20*1048576",
+    "exact": "20971520"
+  },
+  {
+    "id": "gcrypto2_fhe_evaluation_key_ciphertexts",
+    "source": "https://65610.csail.mit.edu/2025/lec/l08-fhe2.pdf",
+    "reference": "MIT 6.5610 Applied Cryptography, Lecture 9 (GSW FHE, error growth, bootstrapping)",
+    "reason": "Bootstrapping publishes encryptions of the 512 secret-key bits, so the evaluation key holds 512 ciphertexts in this parameterization.",
+    "expr": "4*128",
+    "exact": "512"
+  },
+  {
+    "id": "gcrypto2_fhe_ciphertext_matrix_entries",
+    "source": "https://65610.csail.mit.edu/2025/lec/l08-fhe2.pdf",
+    "reference": "MIT 6.5610 Applied Cryptography, Lecture 9 (GSW FHE, error growth, bootstrapping)",
+    "reason": "A GSW ciphertext matrix with n=255 and ell=8192 has (255+1)*8192 entries.",
+    "expr": "256*8192",
+    "exact": "2097152"
+  },
+  {
+    "id": "gcrypto2_merkle_update_hashes_2pow20",
+    "source": "https://mit6875.github.io/fall2023.html",
+    "reference": "MIT 6.5620/6.875 Foundations of Cryptography (Fall 2023), Lectures 21-22 (Merkle trees, oblivious RAM, fully homomorphic encryption)",
+    "reason": "Updating one leaf in a 2^20-leaf Merkle tree recomputes one hash per level, 20 hashes.",
+    "expr": "sum(k in 1..20, 1)",
+    "exact": "20"
+  }
+]

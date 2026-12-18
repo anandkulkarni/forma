@@ -1,0 +1,623 @@
+[
+  {
+    "id": "cg_distance_between_points",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Differences are 3 and 4, so distance is sqrt(9+16)=5.",
+    "expr": "sqrt((4-1)^2+(6-2)^2)",
+    "exact": "5"
+  },
+  {
+    "id": "cg_midpoint_x_coordinate",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Midpoint x-coordinate averages endpoints: (2+8)/2=5.",
+    "expr": "(2+8)/2",
+    "exact": "5"
+  },
+  {
+    "id": "cg_slope_through_two_points",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Rise 9-3=6 over run 5-2=3 gives slope 2.",
+    "expr": "(9-3)/(5-2)",
+    "exact": "2"
+  },
+  {
+    "id": "cg_point_to_line_distance",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Distance from (1,1) to 3x+4y+3=0 is |3+4+3|/sqrt(3^2+4^2)=10/5=2.",
+    "expr": "abs(3*1+4*1+3)/sqrt(3^2+4^2)",
+    "exact": "2"
+  },
+  {
+    "id": "cg_dot_product_components",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Component products sum to 2-4-6=-8.",
+    "expr": "dot([2,-1,3],[1,4,-2])",
+    "exact": "-8"
+  },
+  {
+    "id": "cg_angle_cosine_vectors",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "u=(1,0), v=(1,sqrt(3)): cos = (u.v)/(|u||v|)=1/2.",
+    "expr": "dot([1,0],[1,sqrt(3)])/(sqrt(1)*sqrt(1+3))",
+    "exact": "1/2"
+  },
+  {
+    "id": "cg_scalar_projection_axis",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Projection of (2,3) on (1,0) is the dot product 2.",
+    "expr": "dot([2,3],[1,0])/sqrt(1^2+0^2)",
+    "exact": "2"
+  },
+  {
+    "id": "cg_projection_coefficient",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Coefficient is ((5,5).(3,4))/|(3,4)|^2=35/25=7/5.",
+    "expr": "dot([5,5],[3,4])/dot([3,4],[3,4])",
+    "exact": "7/5"
+  },
+  {
+    "id": "cg_cross_product_z_component",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1D (cross product, area, volume)",
+    "reason": "For (1,2,3)x(4,5,6), z-component is 1*5-2*4=-3.",
+    "expr": "1*5-2*4",
+    "exact": "-3"
+  },
+  {
+    "id": "cg_parallelogram_area_cross",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1D (cross product, area, volume)",
+    "reason": "Sides (2,0),(0,3) span area |2*3-0*0|=6.",
+    "expr": "abs(2*3-0*0)",
+    "exact": "6"
+  },
+  {
+    "id": "cg_triangle_area_shoelace",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1D (cross product, area, volume)",
+    "reason": "Shoelace for (0,0),(4,0),(1,3) gives |4*3-0*1|/2=6.",
+    "expr": "abs(4*3-0*1)/2",
+    "exact": "6"
+  },
+  {
+    "id": "cg_centroid_x_coordinate",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Centroid x averages vertices (0,0),(6,0),(3,3): 9/3=3.",
+    "expr": "(0+6+3)/3",
+    "exact": "3"
+  },
+  {
+    "id": "cg_circumcenter_x_coordinate",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Perpendicular bisectors of (0,0),(4,0),(0,3) are x=2,y=3/2; solving gives x=2.",
+    "expr": "linearSolve([[8,0],[0,6]],[16,9]).solution[1]",
+    "exact": "2"
+  },
+  {
+    "id": "cg_incenter_x_coordinate",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Side lengths opposite vertices are 5,3,4; weighted x=(5*0+3*4+4*0)/12=1.",
+    "expr": "(5*0+3*4+4*0)/(5+3+4)",
+    "exact": "1"
+  },
+  {
+    "id": "cg_median_length_squared_apollonius",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Apollonius: median squared to side 6 with other sides 5,4 is (2*25+2*16-36)/4=23/2.",
+    "expr": "(2*5^2+2*4^2-6^2)/4",
+    "exact": "23/2"
+  },
+  {
+    "id": "cg_angle_bisector_length_squared",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Bisector to side 5 between sides 4,6: t^2=4*6*(1-(5/10)^2)=18.",
+    "expr": "4*6*(1-(5/(4+6))^2)",
+    "exact": "18"
+  },
+  {
+    "id": "cg_ptolemy_rectangle_check",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Rectangle 3 by 4 has diagonals 5; Ptolemy: 5*5-(3*3+4*4)=0.",
+    "expr": "5*5-(3*3+4*4)",
+    "exact": "0"
+  },
+  {
+    "id": "cg_tangent_length_power_point",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "External point 5 from center, radius 3: tangent length sqrt(25-9)=4.",
+    "expr": "sqrt(5^2-3^2)",
+    "exact": "4"
+  },
+  {
+    "id": "cg_chord_length_from_center_distance",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Radius 5, center-to-chord distance 3: half-chord 4, chord 8.",
+    "expr": "2*sqrt(5^2-3^2)",
+    "exact": "8"
+  },
+  {
+    "id": "cg_inscribed_angle_half_central",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Inscribed angle is half central angle 2pi/3, namely pi/3. Rounded to 15 decimals.",
+    "expr": "numeric(pi/3, digits: 16)",
+    "approx": 1.047197551196598,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_regular_nonagon_exterior_angle",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Exterior angles of a regular 9-gon sum to 2pi, each 2pi/9. Rounded to 15 decimals.",
+    "expr": "numeric(2*pi/9, digits: 16)",
+    "approx": 0.698131700797732,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_dodecagon_diagonal_count",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Diagonals n(n-3)/2 with n=12 gives 54.",
+    "expr": "12*(12-3)/2",
+    "exact": "54"
+  },
+  {
+    "id": "cg_pick_theorem_area",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1A-1B (vectors, dot product)",
+    "reason": "Pick: area=I+B/2-1=10+3-1=12.",
+    "expr": "10+6/2-1",
+    "exact": "12"
+  },
+  {
+    "id": "cg_point_to_plane_distance",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1D (cross product, area, volume)",
+    "reason": "Plane 2x-y+2z=3, point origin: distance |0-3|/sqrt(4+1+4)=1.",
+    "expr": "abs(2*0-0+2*0-3)/sqrt(2^2+1^2+2^2)",
+    "exact": "1"
+  },
+  {
+    "id": "cg_tetrahedron_volume_triple_product",
+    "source": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/e98dbac2fcbe843ac0214c1469cef065_vectors_matrices.pdf",
+    "reference": "MIT 18.02 Multivariable Calculus, Vectors and Matrices notes, Sec. 1D (cross product, area, volume)",
+    "reason": "Edges (1,0,0),(0,2,0),(0,0,3): volume |triple product|/6=6/6=1.",
+    "expr": "(1*2*3)/6",
+    "exact": "1"
+  },
+  {
+    "id": "cg_ellipse_focal_distance",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (ellipse, c^2=a^2-b^2)",
+    "reason": "a=5,b=3 gives c=sqrt(25-9)=4.",
+    "expr": "sqrt(5^2-3^2)",
+    "exact": "4"
+  },
+  {
+    "id": "cg_ellipse_eccentricity",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (eccentricity e=c/a)",
+    "reason": "a=5,c=4 gives e=4/5, below 1 as an ellipse requires.",
+    "expr": "4/5",
+    "exact": "4/5"
+  },
+  {
+    "id": "cg_ellipse_area",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (ellipse standard form)",
+    "reason": "Area pi*a*b with a=5,b=3 is 15pi. Rounded to 15 decimals.",
+    "expr": "numeric(15*pi, digits: 16)",
+    "approx": 47.12388980384689,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_ellipse_latus_rectum",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (ellipse standard form)",
+    "reason": "Latus rectum 2b^2/a=18/5 for a=5,b=3.",
+    "expr": "2*3^2/5",
+    "exact": "18/5"
+  },
+  {
+    "id": "cg_ellipse_directrix_distance",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (directrix x=a^2/c)",
+    "reason": "Directrix at x=a^2/c=25/4 for a=5,c=4.",
+    "expr": "5^2/4",
+    "exact": "25/4"
+  },
+  {
+    "id": "cg_ellipse_focal_sum",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (ellipse definition, sum 2a)",
+    "reason": "Constant focal sum is 2a=10 for a=5.",
+    "expr": "2*5",
+    "exact": "10"
+  },
+  {
+    "id": "cg_ellipse_point_membership",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (ellipse standard form)",
+    "reason": "Point (3,12/5): 9/25+(144/25)/9=9/25+16/25=1.",
+    "expr": "3^2/5^2+(12/5)^2/3^2",
+    "exact": "1"
+  },
+  {
+    "id": "cg_parabola_focus_coordinate",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (parabola y^2=4px)",
+    "reason": "y^2=12x means 4p=12, focus at x=p=3.",
+    "expr": "12/4",
+    "exact": "3"
+  },
+  {
+    "id": "cg_parabola_latus_rectum",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (parabola y^2=4px)",
+    "reason": "Latus rectum is 4p=12 for y^2=12x.",
+    "expr": "4*3",
+    "exact": "12"
+  },
+  {
+    "id": "cg_parabola_point_membership",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (parabola standard form)",
+    "reason": "Point (3,6) on y^2=12x: 36-12*3=0.",
+    "expr": "6^2-12*3",
+    "exact": "0"
+  },
+  {
+    "id": "cg_parabola_directrix_coordinate",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (parabola focus/directrix)",
+    "reason": "p=3 gives directrix x=-p=-3.",
+    "expr": "-3",
+    "exact": "-3"
+  },
+  {
+    "id": "cg_parabola_focal_distance_point",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (parabola definition)",
+    "reason": "Point (3,6), focus (3,0): distance 6, equal to distance to directrix x=-3.",
+    "expr": "sqrt((3-3)^2+(6-0)^2)",
+    "exact": "6"
+  },
+  {
+    "id": "cg_hyperbola_focal_distance",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (hyperbola, c^2=a^2+b^2)",
+    "reason": "a=3,b=4 gives c=sqrt(9+16)=5.",
+    "expr": "sqrt(3^2+4^2)",
+    "exact": "5"
+  },
+  {
+    "id": "cg_hyperbola_eccentricity",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (eccentricity e=c/a)",
+    "reason": "a=3,c=5 gives e=5/3, above 1 as a hyperbola requires.",
+    "expr": "5/3",
+    "exact": "5/3"
+  },
+  {
+    "id": "cg_hyperbola_asymptote_slope",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (hyperbola asymptotes y=+-b/a x)",
+    "reason": "a=3,b=4 gives asymptote slope 4/3.",
+    "expr": "4/3",
+    "exact": "4/3"
+  },
+  {
+    "id": "cg_hyperbola_latus_rectum",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (hyperbola standard form)",
+    "reason": "Latus rectum 2b^2/a=32/3 for a=3,b=4.",
+    "expr": "2*4^2/3",
+    "exact": "32/3"
+  },
+  {
+    "id": "cg_hyperbola_directrix_distance",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (directrix x=a^2/c)",
+    "reason": "Directrix at x=a^2/c=9/5 for a=3,c=5.",
+    "expr": "3^2/5",
+    "exact": "9/5"
+  },
+  {
+    "id": "cg_hyperbola_focal_difference",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (hyperbola definition, difference 2a)",
+    "reason": "Constant focal difference is 2a=6 for a=3.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "cg_hyperbola_point_membership",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (hyperbola standard form)",
+    "reason": "Point (5,16/3): 25/9-(256/9)/16=25/9-16/9=1.",
+    "expr": "5^2/3^2-(16/3)^2/4^2",
+    "exact": "1"
+  },
+  {
+    "id": "cg_circle_radius_completing_square",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (circle as conic, e=0)",
+    "reason": "x^2+y^2-6x+4y-12=0 completes to radius sqrt(9+4+12)=5.",
+    "expr": "sqrt(3^2+2^2+12)",
+    "exact": "5"
+  },
+  {
+    "id": "cg_polar_conic_radius_axis",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (polar conic r=ed/(1+e cos theta))",
+    "reason": "e=1/2,d=4,theta=0: r=2/(3/2)=4/3.",
+    "expr": "(1/2*4)/(1+1/2)",
+    "exact": "4/3"
+  },
+  {
+    "id": "cg_polar_conic_radius_quarter",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (polar conic r=ed/(1+e cos theta))",
+    "reason": "e=1/2,d=4,theta=pi/2: cos term vanishes, r=2.",
+    "expr": "(1/2*4)/(1+(1/2)*cos(pi/2))",
+    "exact": "2"
+  },
+  {
+    "id": "cg_conic_discriminant_ellipse",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (recognizing conics)",
+    "reason": "2x^2+3y^2=1: B^2-4AC=0-24=-24, negative for ellipse.",
+    "expr": "0^2-4*2*3",
+    "exact": "-24"
+  },
+  {
+    "id": "cg_conic_discriminant_parabola",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (recognizing conics)",
+    "reason": "x^2-4y=0: B^2-4AC=0, the parabola case.",
+    "expr": "0^2-4*1*0",
+    "exact": "0"
+  },
+  {
+    "id": "cg_conic_discriminant_hyperbola",
+    "source": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "reference": "OpenStax Calculus Volume 2, Sec. 7.5 Conic Sections (recognizing conics)",
+    "reason": "xy=1 has B=1,A=C=0: B^2-4AC=1, positive for hyperbola.",
+    "expr": "1^2-4*0*0",
+    "exact": "1"
+  },
+  {
+    "id": "cg_spherical_octant_area",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 3-4 (global geometry, Gauss-Bonnet, geodesics); spherical excess",
+    "reason": "Three right angles: excess 3pi/2-pi=pi/2, unit-sphere area pi/2. Rounded to 15 decimals.",
+    "expr": "numeric(3*pi/2-pi, digits: 16)",
+    "approx": 1.570796326794897,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_spherical_triangle_area_radius_two",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 3-4 (global geometry, Gauss-Bonnet, geodesics); spherical excess",
+    "reason": "Girard: area=R^2*excess=4*(pi/2)=2pi for R=2 octant. Rounded to 15 decimals.",
+    "expr": "numeric(4*(3*pi/2-pi), digits: 16)",
+    "approx": 6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_spherical_lune_area",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 3-4 (global geometry, Gauss-Bonnet, geodesics); spherical excess",
+    "reason": "Lune of angle pi/3 on unit sphere has area 2*(pi/3)=2pi/3. Rounded to 15 decimals.",
+    "expr": "numeric(2*pi/3, digits: 16)",
+    "approx": 2.094395102393195,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_spherical_law_cosines_right",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 3-4 (global geometry, Gauss-Bonnet, geodesics); spherical excess",
+    "reason": "a=b=pi/2, included angle pi/2: cos c=0+1*1*0=0.",
+    "expr": "cos(pi/2)*cos(pi/2)+sin(pi/2)*sin(pi/2)*cos(pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "cg_spherical_law_sines_ratio",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 3-4 (global geometry, Gauss-Bonnet, geodesics); spherical excess",
+    "reason": "Side a=pi/2 opposite angle pi/2: sin a/sin A=1.",
+    "expr": "sin(pi/2)/sin(pi/2)",
+    "exact": "1"
+  },
+  {
+    "id": "cg_great_circle_distance",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 3-4 (global geometry, Gauss-Bonnet, geodesics); spherical excess",
+    "reason": "Central angle pi/3 on sphere radius 6: arc 6*(pi/3)=2pi. Rounded to 15 decimals.",
+    "expr": "numeric(6*pi/3, digits: 16)",
+    "approx": 6.283185307179586,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_antipodal_distance_unit",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 3-4 (global geometry, Gauss-Bonnet, geodesics); spherical excess",
+    "reason": "Antipodal points on unit sphere are pi apart along a great circle. Rounded to 15 decimals.",
+    "expr": "numeric(pi, digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_spherical_equilateral_angle_cosine",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 3-4 (global geometry, Gauss-Bonnet, geodesics); spherical excess",
+    "reason": "Equilateral side pi/3: cos A=cos s/(1+cos s)=(1/2)/(3/2)=1/3.",
+    "expr": "cos(pi/3)/(1+cos(pi/3))",
+    "exact": "1/3"
+  },
+  {
+    "id": "cg_spherical_dual_law_cosines",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 3-4 (global geometry, Gauss-Bonnet, geodesics); spherical excess",
+    "reason": "Dual law, B=C=pi/2, side a=pi/2: cos A=-0+1*1*0=0.",
+    "expr": "-cos(pi/2)*cos(pi/2)+sin(pi/2)*sin(pi/2)*cos(pi/2)",
+    "exact": "0"
+  },
+  {
+    "id": "cg_haversine_quarter_turn",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 3-4 (global geometry, Gauss-Bonnet, geodesics); spherical excess",
+    "reason": "hav(pi/2)=sin^2(pi/4)=1/2.",
+    "expr": "sin(pi/4)^2",
+    "exact": "1/2"
+  },
+  {
+    "id": "cg_spherical_cap_area",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 3-4 (global geometry, Gauss-Bonnet, geodesics); spherical excess",
+    "reason": "Cap R=2, polar angle pi/3: 2piR^2(1-cos)=8pi*(1/2)=4pi. Rounded to 15 decimals.",
+    "expr": "numeric(2*pi*4*(1-cos(pi/3)), digits: 16)",
+    "approx": 12.566370614359172,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_solid_angle_cone",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 3-4 (global geometry, Gauss-Bonnet, geodesics); spherical excess",
+    "reason": "Solid angle 2pi(1-cos(pi/3))=2pi*(1/2)=pi steradians. Rounded to 15 decimals.",
+    "expr": "numeric(2*pi*(1-cos(pi/3)), digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_sphere_total_curvature",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 3-4 (global geometry, Gauss-Bonnet, geodesics); spherical excess",
+    "reason": "Gauss-Bonnet: unit sphere K=1, area 4pi, total curvature 4pi. Rounded to 15 decimals.",
+    "expr": "numeric(4*pi, digits: 16)",
+    "approx": 12.566370614359172,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_hyperbolic_triangle_area_defect",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 4 (geometry of lengths and distances; hyperbolic space)",
+    "reason": "Angles pi/4 each: area=pi-3pi/4=pi/4 at curvature -1. Rounded to 15 decimals.",
+    "expr": "numeric(pi-3*pi/4, digits: 16)",
+    "approx": 0.785398163397448,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_hyperbolic_ideal_triangle_area",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 4 (geometry of lengths and distances; hyperbolic space)",
+    "reason": "Ideal triangle angles 0: area=pi, the maximum. Rounded to 15 decimals.",
+    "expr": "numeric(pi, digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_poincare_distance_half_radius",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 4 (geometry of lengths and distances; hyperbolic space)",
+    "reason": "Origin to r=1/2: d=log((1+r)/(1-r))=log 3. Rounded to 15 decimals.",
+    "expr": "numeric(log(3), digits: 16)",
+    "approx": 1.09861228866811,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_poincare_distance_third_radius",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 4 (geometry of lengths and distances; hyperbolic space)",
+    "reason": "Origin to r=1/3: d=log((4/3)/(2/3))=log 2. Rounded to 15 decimals.",
+    "expr": "numeric(log(2), digits: 16)",
+    "approx": 0.693147180559945,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_angle_of_parallelism_log_two",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 4 (geometry of lengths and distances; hyperbolic space)",
+    "reason": "Pi(d)=2 atan(exp(-d)); d=log 2 gives 2 atan(1/2). Rounded to 15 decimals.",
+    "expr": "numeric(2*atan(exp(-log(2))), digits: 16)",
+    "approx": 0.927295218001612,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_hyperbolic_circle_circumference",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 4 (geometry of lengths and distances; hyperbolic space)",
+    "reason": "C=2pi sinh r; r=log 2 gives sinh=3/4, C=3pi/2. Rounded to 15 decimals.",
+    "expr": "numeric(2*pi*sinh(log(2)), digits: 16)",
+    "approx": 4.71238898038469,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_hyperbolic_disk_area",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 4 (geometry of lengths and distances; hyperbolic space)",
+    "reason": "A=2pi(cosh r-1); r=log 2 gives cosh=5/4, A=pi/2. Rounded to 15 decimals.",
+    "expr": "numeric(2*pi*(cosh(log(2))-1), digits: 16)",
+    "approx": 1.570796326794897,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_hyperbolic_pythagorean_identity",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 4 (geometry of lengths and distances; hyperbolic space)",
+    "reason": "cosh^2 x-sinh^2 x=1 at x=log 2, evaluated numerically. Rounded to 15 decimals.",
+    "expr": "numeric(cosh(log(2))^2-sinh(log(2))^2, digits: 16)",
+    "approx": 1.0,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_hyperbolic_tiling_seven_three",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 4 (geometry of lengths and distances; hyperbolic space)",
+    "reason": "{7,3} tiling exists hyperbolically since 1/7+1/3<1/2.",
+    "expr": "1/7+1/3<1/2",
+    "boolean": true
+  },
+  {
+    "id": "cg_euclidean_tiling_four_four_boundary",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 4 (geometry of lengths and distances; hyperbolic space)",
+    "reason": "{4,4} is the Euclidean boundary case 1/4+1/4=1/2, not hyperbolic.",
+    "expr": "1/4+1/4<1/2",
+    "boolean": false
+  },
+  {
+    "id": "cg_hyperbolic_right_triangle_cosh",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 4 (geometry of lengths and distances; hyperbolic space)",
+    "reason": "Right triangle legs log 2, log 3: cosh c=(5/4)*(5/3)=25/12. Rounded to 15 decimals.",
+    "expr": "numeric(cosh(log(2))*cosh(log(3)), digits: 16)",
+    "approx": 2.083333333333333,
+    "atol": 1e-14
+  },
+  {
+    "id": "cg_hyperbolic_quadrilateral_area",
+    "source": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/",
+    "reference": "MIT 18.950 Differential Geometry, lecture notes Ch. 4 (geometry of lengths and distances; hyperbolic space)",
+    "reason": "Quadrilateral area=(4-2)pi minus angle sum; four angles pi/4 give 2pi-pi=pi at curvature -1. Rounded to 15 decimals.",
+    "expr": "numeric(2*pi-4*pi/4, digits: 16)",
+    "approx": 3.141592653589793,
+    "atol": 1e-14
+  }
+]

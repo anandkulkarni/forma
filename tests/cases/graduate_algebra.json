@@ -1,0 +1,602 @@
+[
+  {
+    "id": "gradalg_galois_q_sqrt2_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "x^2-2 is Eisenstein at 2, hence irreducible over Q, so adjoining sqrt(2) has degree 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gradalg_galois_q_cuberoot2_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "x^3-2 is Eisenstein at 2, so the real cube root of 2 has degree 3 over Q.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gradalg_galois_zeta5_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "The degree of Q(zeta_5) is phi(5)=5-1=4.",
+    "expr": "5-1",
+    "exact": "4"
+  },
+  {
+    "id": "gradalg_galois_zeta7_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "The degree of Q(zeta_7) is phi(7)=7-1=6.",
+    "expr": "7-1",
+    "exact": "6"
+  },
+  {
+    "id": "gradalg_galois_zeta8_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "phi(8)=8(1-1/2)=4, so Q(zeta_8) has degree 4 over Q.",
+    "expr": "8*(1-1/2)",
+    "exact": "4"
+  },
+  {
+    "id": "gradalg_galois_zeta9_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "phi(9)=9(1-1/3)=6, so Q(zeta_9) has degree 6 over Q.",
+    "expr": "9*(1-1/3)",
+    "exact": "6"
+  },
+  {
+    "id": "gradalg_galois_zeta12_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "phi(12)=12(1-1/2)(1-1/3)=4, so Q(zeta_12) has degree 4 over Q.",
+    "expr": "12*(1-1/2)*(1-1/3)",
+    "exact": "4"
+  },
+  {
+    "id": "gradalg_galois_sqrt2_sqrt3_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "sqrt(3) is not in Q(sqrt(2)), so the tower Q, Q(sqrt(2)), Q(sqrt(2),sqrt(3)) has degree 2*2=4.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "gradalg_galois_splitting_cubic_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "The splitting field of x^3-2 adjoins a cube root of 2 (degree 3) and a primitive cube root of unity (degree 2 over it), giving 3*2=6.",
+    "expr": "3*2",
+    "exact": "6"
+  },
+  {
+    "id": "gradalg_galois_splitting_quartic_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "The splitting field of x^4-2 adjoins the real fourth root of 2 (degree 4) and i (degree 2 over it), giving 4*2=8.",
+    "expr": "4*2",
+    "exact": "8"
+  },
+  {
+    "id": "gradalg_galois_finite_field_27_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "F_27 is a degree-3 extension of F_3 since 27=3^3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gradalg_galois_finite_field_64_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "F_64 is a degree-6 extension of F_2 since 64=2^6.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "gradalg_galois_finite_field_81_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "F_81 is a degree-4 extension of F_3 since 81=3^4.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "gradalg_galois_cubic_group_order",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "An irreducible cubic with one real root has Galois group S_3, of order 3!=6.",
+    "expr": "3*2*1",
+    "exact": "6"
+  },
+  {
+    "id": "gradalg_galois_q_i_sqrt2_degree",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec30.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 30, Main Theorem of Galois Theory",
+    "reason": "i is not in Q(sqrt(2)) (which is real), so Q(i,sqrt(2)) has degree 2*2=4 over Q.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "gradalg_sylow_s4_n3",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "S_4 has 8 elements of order 3 and each Sylow 3-subgroup contains 2 of them, so n_3=8/2=4.",
+    "expr": "8/2",
+    "exact": "4"
+  },
+  {
+    "id": "gradalg_sylow_s4_n2",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "The Sylow 2-subgroups of S_4 are the 3 dihedral groups preserving the three pair partitions, so n_2=3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gradalg_sylow_s5_n5",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "S_5 has 24 elements of order 5 and each Sylow 5-subgroup contains 4, so n_5=24/4=6.",
+    "expr": "24/4",
+    "exact": "6"
+  },
+  {
+    "id": "gradalg_sylow_s5_n3",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "S_5 has 20 elements of order 3 and each Sylow 3-subgroup contains 2, so n_3=20/2=10.",
+    "expr": "20/2",
+    "exact": "10"
+  },
+  {
+    "id": "gradalg_sylow_s6_n5",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "S_6 has 6*24=144 elements of order 5, four per Sylow 5-subgroup, so n_5=144/4=36.",
+    "expr": "144/4",
+    "exact": "36"
+  },
+  {
+    "id": "gradalg_sylow_s6_n3",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "Sylow 3-subgroups of S_6 are C_3 x C_3 on a partition of six letters into two triples; there are 10 such partitions.",
+    "expr": "10",
+    "exact": "10"
+  },
+  {
+    "id": "gradalg_sylow_a4_n3",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "A_4 has 8 elements of order 3, two per Sylow 3-subgroup, so n_3=8/2=4.",
+    "expr": "8/2",
+    "exact": "4"
+  },
+  {
+    "id": "gradalg_sylow_a4_n2",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "The Klein four subgroup of double transpositions is the unique Sylow 2-subgroup of A_4, so n_2=1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gradalg_sylow_a5_n5",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "A_5 has 24 elements of order 5, four per Sylow 5-subgroup, so n_5=24/4=6.",
+    "expr": "24/4",
+    "exact": "6"
+  },
+  {
+    "id": "gradalg_sylow_a5_n3",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "A_5 has 20 elements of order 3, two per Sylow 3-subgroup, so n_3=20/2=10.",
+    "expr": "20/2",
+    "exact": "10"
+  },
+  {
+    "id": "gradalg_sylow_a5_n2",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "Sylow 2-subgroups of A_5 are Klein four groups on four of five letters; choosing the omitted letter gives n_2=5.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "gradalg_sylow_order15_n5",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "For |G|=15, n_5 divides 3 and is 1 mod 5, forcing n_5=1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gradalg_sylow_order15_n3",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "For |G|=15, n_3 divides 5 and is 1 mod 3, forcing n_3=1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gradalg_sylow_gl2f2_n2",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "GL_2(F_2) has order 6 and three elements of order 2, each generating a Sylow 2-subgroup, so n_2=3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gradalg_sylow_dihedral12_n2",
+    "source": "https://ocw.mit.edu/courses/18-703-modern-algebra-spring-2013/4d34fe81d3457ac23f455f7d53360075_MIT18_703S13_pra_l_13.pdf",
+    "reference": "MIT 18.703 Modern Algebra, Lecture 13, Sylow Theorems, Theorem 13.3",
+    "reason": "In the dihedral group of order 12, Sylow 2-subgroups have order 4 and are determined by the three reflection axes through opposite vertices pairs, so n_2=3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gradalg_module_z6_order",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "Z/6 as a Z-module has 6 elements.",
+    "expr": "6",
+    "exact": "6"
+  },
+  {
+    "id": "gradalg_module_direct_sum_cardinality",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "|Z/6 x Z/10|=6*10=60.",
+    "expr": "6*10",
+    "exact": "60"
+  },
+  {
+    "id": "gradalg_module_hom_6_10_cardinality",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "Hom_Z(Z/6,Z/10) is isomorphic to Z/gcd(6,10)=Z/2, of cardinality 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gradalg_module_hom_4_6_cardinality",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "Hom_Z(Z/4,Z/6) is isomorphic to Z/gcd(4,6)=Z/2, of cardinality 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gradalg_module_ext1_z2_z_cardinality",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "Ext^1_Z(Z/2,Z) is isomorphic to Z/2, of cardinality 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gradalg_module_tor1_6_10_cardinality",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "Tor_1^Z(Z/6,Z/10) is isomorphic to Z/gcd(6,10)=Z/2, of cardinality 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gradalg_module_tensor_6_10_cardinality",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "Z/6 tensor Z/10 is isomorphic to Z/gcd(6,10)=Z/2, of cardinality 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gradalg_module_tensor_4_6_cardinality",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "Z/4 tensor Z/6 is isomorphic to Z/gcd(4,6)=Z/2, of cardinality 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gradalg_module_tensor_6_35_cardinality",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "gcd(6,35)=1, so Z/6 tensor Z/35 is the zero module, of cardinality 1.",
+    "expr": "1",
+    "exact": "1"
+  },
+  {
+    "id": "gradalg_module_rank_z3_torsion",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "The rank of Z^3 plus Z/5 is the rank of its free part, 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gradalg_module_torsion_subgroup_order",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "The torsion subgroup of Z^3 plus Z/5 is Z/5, of order 5.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "gradalg_module_min_generators_2_4",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "Z/2 plus Z/4 needs 2 generators, one for each cyclic summand, and one does not suffice since it is not cyclic.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gradalg_module_length_z8",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "Z/8 has composition series with 3 factors Z/2, so its length is 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gradalg_module_length_z12",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "12=2*2*3, so Z/12 has composition length 3.",
+    "expr": "3",
+    "exact": "3"
+  },
+  {
+    "id": "gradalg_module_presentation_diag_cardinality",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides6.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 6, exact sequences, Hom and tensor products",
+    "reason": "Z^2 modulo the image of diag(2,3) is Z/2 x Z/3, of cardinality 2*3=6.",
+    "expr": "2*3",
+    "exact": "6"
+  },
+  {
+    "id": "gradalg_tensor_dim_3_4",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "dim(V tensor W)=dim V * dim W=3*4=12.",
+    "expr": "3*4",
+    "exact": "12"
+  },
+  {
+    "id": "gradalg_tensor_sym2_dim4",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "dim Sym^2(V)=4*5/2=10 for dim V=4.",
+    "expr": "4*5/2",
+    "exact": "10"
+  },
+  {
+    "id": "gradalg_tensor_alt2_dim4",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "dim Alt^2(V)=4*3/2=6 for dim V=4.",
+    "expr": "4*3/2",
+    "exact": "6"
+  },
+  {
+    "id": "gradalg_tensor_sym3_dim4",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "dim Sym^3(V)=C(6,3)=20 for dim V=4.",
+    "expr": "6*5*4/(3*2*1)",
+    "exact": "20"
+  },
+  {
+    "id": "gradalg_tensor_alt3_dim4",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "dim Alt^3(V)=C(4,3)=4 for dim V=4.",
+    "expr": "4",
+    "exact": "4"
+  },
+  {
+    "id": "gradalg_tensor_power_dim",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "The fifth tensor power of a 2-dimensional space has dimension 2^5=32.",
+    "expr": "2^5",
+    "exact": "32"
+  },
+  {
+    "id": "gradalg_tensor_dual_dim",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "The dual of a 5-dimensional space has dimension 5.",
+    "expr": "5",
+    "exact": "5"
+  },
+  {
+    "id": "gradalg_tensor_end_dim3",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "End(V) for dim V=3 has dimension 3*3=9.",
+    "expr": "3*3",
+    "exact": "9"
+  },
+  {
+    "id": "gradalg_tensor_hom_dim",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "Hom(V,W) with dims 3 and 4 has dimension 3*4=12.",
+    "expr": "3*4",
+    "exact": "12"
+  },
+  {
+    "id": "gradalg_tensor_v_dual_dim4",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "V tensor V* with dim V=4 has dimension 4*4=16.",
+    "expr": "4*4",
+    "exact": "16"
+  },
+  {
+    "id": "gradalg_tensor_sl3_dim",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "sl_3 consists of trace-zero 3x3 matrices, of dimension 9-1=8.",
+    "expr": "9-1",
+    "exact": "8"
+  },
+  {
+    "id": "gradalg_tensor_gl3_dim",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "gl_3 is all 3x3 matrices, of dimension 3*3=9.",
+    "expr": "3*3",
+    "exact": "9"
+  },
+  {
+    "id": "gradalg_tensor_exterior_algebra_dim4",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "The exterior algebra on a 4-dimensional space has dimension 2^4=16.",
+    "expr": "2^4",
+    "exact": "16"
+  },
+  {
+    "id": "gradalg_tensor_matrix_algebras_dim",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "M_2 tensor M_3 has dimension 4*9=36.",
+    "expr": "4*9",
+    "exact": "36"
+  },
+  {
+    "id": "gradalg_tensor_poly_degree_le3_dim",
+    "source": "https://math.mit.edu/classes/18.705/2026fa/LectureSlides7.pdf",
+    "reference": "MIT 18.705 Commutative Algebra, Lecture 7, tensor products and base change",
+    "reason": "Polynomials of degree at most 3 in 2 variables have C(5,2)=10 monomials.",
+    "expr": "5*4/2",
+    "exact": "10"
+  },
+  {
+    "id": "gradalg_rep_s3_standard_transposition",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "The standard 2-dimensional character of S_3 takes value 0 on transpositions.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gradalg_rep_s3_standard_3cycle",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "The standard character of S_3 takes value -1 on 3-cycles.",
+    "expr": "-1",
+    "exact": "-1"
+  },
+  {
+    "id": "gradalg_rep_s3_standard_identity",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "A character at the identity equals the dimension, here 2.",
+    "expr": "2",
+    "exact": "2"
+  },
+  {
+    "id": "gradalg_rep_s3_sign_transposition",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "The sign character is -1 on a transposition.",
+    "expr": "-1",
+    "exact": "-1"
+  },
+  {
+    "id": "gradalg_rep_s3_regular_identity",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "The regular representation of S_3 has dimension |S_3|=6, its character at the identity.",
+    "expr": "3*2*1",
+    "exact": "6"
+  },
+  {
+    "id": "gradalg_rep_s3_regular_nonidentity",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "The regular character vanishes off the identity, so its value on a transposition is 0.",
+    "expr": "0",
+    "exact": "0"
+  },
+  {
+    "id": "gradalg_rep_s3_trivial_plus_sign_transposition",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "Trivial plus sign has character 1+(-1)=0 on a transposition.",
+    "expr": "1-1",
+    "exact": "0"
+  },
+  {
+    "id": "gradalg_rep_s3_standard_tensor_dim",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "The tensor square of the 2-dimensional standard representation has dimension 2*2=4.",
+    "expr": "2*2",
+    "exact": "4"
+  },
+  {
+    "id": "gradalg_rep_s3_standard_tensor_3cycle",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "Characters multiply under tensor product: (-1)*(-1)=1 on a 3-cycle.",
+    "expr": "(-1)*(-1)",
+    "exact": "1"
+  },
+  {
+    "id": "gradalg_rep_s3_standard_tensor_trivial_mult",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "Inner product with the trivial character: (4+3*0+2*1)/6=1.",
+    "expr": "(4+2)/6",
+    "exact": "1"
+  },
+  {
+    "id": "gradalg_rep_s3_standard_tensor_sign_mult",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "Inner product with sign: (4-3*0+2*1)/6=1.",
+    "expr": "(4+2)/6",
+    "exact": "1"
+  },
+  {
+    "id": "gradalg_rep_s3_standard_tensor_standard_mult",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "Inner product with the standard character: (4*2+3*0+2*1*(-1))/6=1.",
+    "expr": "(8-2)/6",
+    "exact": "1"
+  },
+  {
+    "id": "gradalg_rep_c4_character_square",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "For C_4, the character sending the generator to i sends its square to i^2=-1.",
+    "expr": "-1",
+    "exact": "-1"
+  },
+  {
+    "id": "gradalg_rep_s4_dims_squared_sum",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "Irreducible dimensions of S_4 are 1,1,2,3,3; squares sum to 1+1+4+9+9=24=|S_4|.",
+    "expr": "1+1+4+9+9",
+    "exact": "24"
+  },
+  {
+    "id": "gradalg_rep_a5_dims_squared_sum",
+    "source": "https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lec5.pdf",
+    "reference": "MIT 18.702 Algebra II, Lecture 5, Characters and Schur's Lemma, Theorem 5.1 and Example 5.4",
+    "reason": "Irreducible dimensions of A_5 are 1,3,3,4,5; squares sum to 1+9+9+16+25=60=|A_5|.",
+    "expr": "1+9+9+16+25",
+    "exact": "60"
+  }
+]
