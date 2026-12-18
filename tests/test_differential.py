@@ -5,7 +5,6 @@ from forma.runtime import Session
 from forma.syntax import FormaError
 from forma.values import show
 
-
 DECAY = """
 symbol t: Real
 unknown y(t: Real): Real
@@ -56,3 +55,174 @@ class DifferentialTests(unittest.TestCase):
     def test_missing_boundary(self):
         r = Session().submit(ROD.replace("u(1,t)=0,", "") + "solve(rod)")
         self.assertEqual(r["termination"], "unsupported")
+
+    def test_higher_order_ode_symbolic_and_bvp(self):
+        # Second-order harmonic oscillator IVP: y'' + y = 0, y(0) = 1, y'(0) = 0 => cos(t).
+        s = Session()
+        s.submit(
+            """
+            symbol t: Real
+            unknown y(t: Real): Real
+            ivp := ode(diff(y(t), t, 2) + y(t) = 0, y, t in interval(0, pi),
+                       [y(0) = 1, subst(diff(y(t), t), t = 0) = 0])
+            a := solve(ivp)
+            """
+        )
+        self.assertEqual(s.submit("a.residual").term, 0)
+        self.assertEqual(s.submit("a.trace.order"), 2)
+        self.assertEqual(show(s.submit("a.solution(0)")), "1")
+        self.assertEqual(show(s.submit("a.solution(pi)")), "-1")
+
+        # Second-order boundary value problem: y'' + y = 0, y(0) = 0, y(pi/2) = 1 => sin(t).
+        bvp = Session().submit(
+            """
+            symbol t: Real
+            unknown y(t: Real): Real
+            p := ode(diff(y(t), t, 2) + y(t) = 0, y, t in interval(0, pi), [y(0) = 0, y(pi/2) = 1])
+            solve(p)
+            """
+        )
+        self.assertEqual(bvp["termination"], "completed")
+        self.assertEqual(bvp["residual"].term, 0)
+        self.assertEqual(show(bvp["expression"]), "sin(t)")
+
+        # Critically damped oscillator: y'' + 2*y' + y = 0, y(0) = 1, y'(0) = 1 => (2*t + 1)*exp(-t).
+        damped = Session().submit(
+            """
+            symbol t: Real
+            unknown y(t: Real): Real
+            p := ode(diff(y(t), t, 2) + 2*diff(y(t), t) + y(t) = 0, y, t in interval(0, 2),
+                     [y(0) = 1, subst(diff(y(t), t), t = 0) = 1])
+            a := solve(p)
+            a.solution(1)
+            """
+        )
+        self.assertEqual(show(damped), "3*exp(-1)")
+
+    def test_higher_order_ode_rk4(self):
+        # RK4 via first-order system reduction for y'' + y = 0, y(0) = 1, y'(0) = 0.
+        s = Session()
+        s.submit(
+            """
+            symbol t: Real
+            unknown y(t: Real): Real
+            p := ode(diff(y(t), t, 2) + y(t) = 0, y, t in interval(0, 1),
+                     [y(0) = 1, subst(diff(y(t), t), t = 0) = 0])
+            a := numeric(solve(p, method: "rk4", step: 1/20))
+            """
+        )
+        self.assertEqual(s.submit("a.trace.order"), 2)
+        self.assertAlmostEqual(float(s.submit("a.solution(1)").term), math.cos(1.0), delta=1e-7)
+        self.assertEqual(s.submit("info(a.solution(1)).sample"), "node")
+        self.assertEqual(s.submit("info(a.solution(1/40)).sample"), "interpolated")
+        # RK4 rejects BVPs without full start derivative initial conditions.
+        bvp = Session().submit(
+            """
+            symbol t: Real
+            unknown y(t: Real): Real
+            p := ode(diff(y(t), t, 2) + y(t) = 0, y, t in interval(0, 1), [y(0) = 0, y(1) = 1])
+            solve(p, method: "rk4", step: 1/10)
+            """
+        )
+        self.assertEqual(bvp["termination"], "unsupported")
+
+    def test_pde_multimode_and_steady_shift(self):
+        # Two-mode Fourier superposition: u(x,0) = sin(pi*x) + (1/2)*sin(2*pi*x).
+        s = Session()
+        s.submit(
+            """
+            symbol x: Real, t: Real
+            unknown u(x: Real, t: Real): Real
+            p := pde(diff(u(x, t), t) = diff(u(x, t), x, 2)/pi^2, u,
+                     [x in interval(0, 1), t in interval(0, 1)],
+                     [u(0, t) = 0, u(1, t) = 0, u(x, 0) = sin(pi*x) + (1/2)*sin(2*pi*x)])
+            a := solve(p)
+            """
+        )
+        self.assertEqual(s.submit("a.residual").term, 0)
+        self.assertEqual(show(s.submit("a.solution(1/2, 1)")), "exp(-1)")
+        self.assertAlmostEqual(
+            float(s.submit("a.solution(1/4, 1)").term.evalf()),
+            math.sin(math.pi / 4) * math.exp(-1) + 0.5 * math.exp(-4),
+            places=12,
+        )
+
+        # Compatible nonhomogeneous constant Dirichlet ends with steady-state shift.
+        s2 = Session()
+        s2.submit(
+            """
+            symbol x: Real, t: Real
+            unknown u(x: Real, t: Real): Real
+            p := pde(diff(u(x, t), t) = diff(u(x, t), x, 2)/pi^2, u,
+                     [x in interval(0, 1), t in interval(0, 1)],
+                     [u(0, t) = 1, u(1, t) = 3, u(x, 0) = 1 + 2*x + sin(pi*x)])
+            a := solve(p)
+            """
+        )
+        self.assertEqual(s2.submit("a.residual").term, 0)
+        self.assertEqual(show(s2.submit("a.solution(0, 1)")), "1")
+        self.assertEqual(show(s2.submit("a.solution(1, 1)")), "3")
+        self.assertEqual(show(s2.submit("a.solution(1/2, 1)")), "exp(-1) + 2")
+
+    def test_pde_crank_nicolson_numerical(self):
+        # Explicit Crank-Nicolson against exact heat-flow reference (Section 09: k=1 => ≈ 0.158584).
+        s = Session()
+        s.submit(
+            """
+            symbol x: Real, t: Real
+            unknown u(x: Real, t: Real): Real
+            D(t) := (1 + cos(t))/pi^2
+            p := pde(diff(u(x, t), t) = D(t)*diff(u(x, t), x, 2), u,
+                     [x in interval(0, 1), t in interval(0, 1)],
+                     [u(0, t) = 0, u(1, t) = 0, u(x, 0) = sin(pi*x)])
+            a := numeric(solve(p, method: "crank_nicolson", step: 1/100))
+            """
+        )
+        expected = math.exp(-(1.0 + math.sin(1.0)))
+        self.assertAlmostEqual(float(s.submit("a.solution(1/2, 1)").term), expected, delta=5e-4)
+        self.assertEqual(s.submit("a.trace.method"), "crank_nicolson")
+        self.assertEqual(s.submit("a.trace.interpolant"), "bilinear")
+        self.assertEqual(s.submit("info(a.solution(1/2, 1)).sample"), "node")
+        self.assertEqual(s.submit("info(a.solution(1/3, 1/3)).sample"), "interpolated")
+        with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+            s.submit("a.solution(2, 0)")
+        with self.assertRaisesRegex(FormaError, "E_MODE"):
+            s.submit('exact(solve(p, method: "crank_nicolson"))')
+
+        # Automatic numerical fallback for non-eigenmode smooth compatible profile u(x,0) = x*(1-x).
+        s2 = Session()
+        s2.submit(
+            """
+            symbol x: Real, t: Real
+            unknown u(x: Real, t: Real): Real
+            p := pde(diff(u(x, t), t) = diff(u(x, t), x, 2)/pi^2, u,
+                     [x in interval(0, 1), t in interval(0, 1)],
+                     [u(0, t) = 0, u(1, t) = 0, u(x, 0) = x*(1 - x)])
+            """
+        )
+        # Under exact mode, fallback is forbidden.
+        ex = s2.submit("exact(solve(p))")
+        self.assertEqual(ex["termination"], "unsupported")
+        # Under auto mode, falls back to Crank-Nicolson. Fourier series at (1/2, 1):
+        # sum_{odd n} (8 / (n^3 pi^3)) * sin(n pi / 2) * exp(-n^2)
+        fourier_ref = sum(
+            (8.0 / ((n**3) * (math.pi**3))) * math.sin(n * math.pi / 2.0) * math.exp(-(n**2))
+            for n in range(1, 20, 2)
+        )
+        num = s2.submit("a := solve(p); a")
+        self.assertEqual(num["termination"], "completed")
+        self.assertEqual(num["trace"]["method"], "crank_nicolson")
+        self.assertAlmostEqual(float(s2.submit("a.solution(1/2, 1)").term), fourier_ref, delta=5e-4)
+
+        # Negative diffusivity (backward heat equation) is rejected.
+        bad = Session().submit(
+            """
+            symbol x: Real, t: Real
+            unknown u(x: Real, t: Real): Real
+            p := pde(diff(u(x, t), t) = -diff(u(x, t), x, 2), u,
+                     [x in interval(0, 1), t in interval(0, 1)],
+                     [u(0, t) = 0, u(1, t) = 0, u(x, 0) = x*(1 - x)])
+            solve(p, method: "crank_nicolson")
+            """
+        )
+        self.assertEqual(bad["termination"], "unsupported")

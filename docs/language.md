@@ -109,7 +109,7 @@ b := numeric(solve(decay, method: "rk4", step: 1/100))
 print(a.solution(1), b.solution(1))
 ```
 
-The ODE adapter supports selected explicit, scalar, first-order initial-value problems. RK4 shortens the last step at the endpoint and uses linear interpolation. The PDE adapter supports a single spatial heat eigenmode with zero endpoint data and diffusivity independent of position. It checks the symbolic residual and supplied data. General systems, meshes, automatic differentiation and certified numerical error bounds remain future work.
+The ODE adapter supports scalar initial-value and boundary-value problems (including higher-order equations via `dsolve` and explicit higher-order IVPs via `method: "rk4"`). RK4 shortens the last step at the endpoint and uses linear interpolation. The PDE adapter supports 1D heat equations with finite spatial eigenmode superpositions and compatible constant Dirichlet boundaries symbolically, and concrete-parameter 1D heat problems numerically via `method: "crank_nicolson"` (with bilinear interpolation and reported mesh parameters). General PDE classes, coupled ODE systems, automatic differentiation and certified numerical error bounds remain future work.
 
 ## Optimization
 
