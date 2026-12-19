@@ -10,6 +10,39 @@ from .syntax import FormaError
 from .values import scalar, term
 
 
+def _record_lp_duals(result, A_rows, b_rows, c, x_vals, trace):
+    """Record continuous LP dual marginals and independent numerical KKT residuals."""
+    ineqlin = getattr(result, "ineqlin", None)
+    marginals = getattr(ineqlin, "marginals", None) if ineqlin is not None else None
+    if marginals is None or not A_rows:
+        return
+    m_vals = [float(v) for v in marginals]
+    if not all(map(isfinite, m_vals)):
+        return
+    # SciPy linprog reports marginals <= 0 for A_ub x <= b_ub minimization; u = -marginals >= 0.
+    u = [-v for v in m_vals]
+    n = len(c)
+    c_f = [float(v) for v in c]
+    x_f = [float(v) for v in x_vals]
+    stationarity = max(
+        (abs(sum(A_rows[i][j] * u[i] for i in range(len(A_rows))) + c_f[j]) for j in range(n)),
+        default=0.0,
+    )
+    slacks = [
+        b_rows[i] - sum(A_rows[i][j] * x_f[j] for j in range(n)) for i in range(len(A_rows))
+    ]
+    complementarity = max((abs(u[i] * slacks[i]) for i in range(len(A_rows))), default=0.0)
+    primal_obj = sum(c_f[j] * x_f[j] for j in range(n))
+    dual_obj = -sum(b_rows[i] * u[i] for i in range(len(A_rows)))
+    duality_gap = abs(primal_obj - dual_obj)
+    trace.update(
+        dualMarginals=tuple(m_vals),
+        dualStationarityResidual=float(stationarity),
+        dualComplementarityResidual=float(complementarity),
+        dualityGap=float(duality_gap),
+    )
+
+
 def _solve_step(A_rows, b_rows, cost, m, search, controls, gap):
     import numpy as np
     from scipy.optimize import Bounds, LinearConstraint, linprog, milp
@@ -232,7 +265,18 @@ def solve(search, goals):
     search.steps = steps
     search.trace["solverStatus"] = int(result.status)
     if result.status in (2, 3):
-        return search.report("infeasible" if result.status == 2 else "unbounded")
+        cert = None
+        if (
+            result.status == 2
+            and not search.discrete
+            and options.get("guarantee") == "verified"
+            and len(rows) <= 64
+            and len(m.vars) <= 16
+        ):
+            from .certificate import certify_lp_infeasible
+
+            cert = certify_lp_infeasible(rows)
+        return search.report("infeasible" if result.status == 2 else "unbounded", certificate=cert)
     if result.status not in (0, 1) or result.x is None:
         return search.report(
             termination="limit" if result.status == 1 else "failed", reason=result.message
@@ -240,6 +284,8 @@ def solve(search, goals):
     point, error = _extract_point(result.x, m.domains, atol)
     if error is not None:
         return search.report(termination="failed", reason=error)
+    if not search.discrete and result.status == 0 and m.objectives:
+        _record_lp_duals(result, A_rows, b_rows, c, result.x, search.trace)
     # Preserve exact discrete keys. Recompute original objectives after this conversion.
     optimal = result.status == 0 and m.objectives and (not search.discrete or result.mip_gap == 0)
     output = search.report(

@@ -25,6 +25,94 @@ def _tolerances(opts, at):
     return tolerances
 
 
+def _symmetric_eigenvalues(mat):
+    """Real eigenvalues of a small symmetric matrix via cyclic Jacobi rotations."""
+    n = len(mat)
+    if n == 0:
+        return []
+    if n == 1:
+        return [float(mat[0][0])]
+    a = [[0.5 * (float(mat[i][j]) + float(mat[j][i])) for j in range(n)] for i in range(n)]
+    for _ in range(50 * n * n):
+        p, q, max_off = 0, 1, 0.0
+        for i in range(n):
+            for j in range(i + 1, n):
+                val = abs(a[i][j])
+                if val > max_off:
+                    max_off, p, q = val, i, j
+        diag_scale = max(1.0, *(abs(a[i][i]) for i in range(n)))
+        if max_off <= 1e-14 * diag_scale:
+            break
+        apq = a[p][q]
+        tau = (a[q][q] - a[p][p]) / (2.0 * apq)
+        t = (1.0 if tau >= 0.0 else -1.0) / (abs(tau) + math.hypot(1.0, tau))
+        c = 1.0 / math.hypot(1.0, t)
+        s = t * c
+        app, aqq = a[p][p], a[q][q]
+        a[p][p] = app - t * apq
+        a[q][q] = aqq + t * apq
+        a[p][q] = a[q][p] = 0.0
+        for r in range(n):
+            if r != p and r != q:
+                arp, arq = a[r][p], a[r][q]
+                a[r][p] = a[p][r] = c * arp - s * arq
+                a[r][q] = a[q][r] = s * arp + c * arq
+    return sorted(a[i][i] for i in range(n))
+
+
+def _classify_curvature(eigs):
+    min_eig, max_eig = eigs[0], eigs[-1]
+    scale = max(1.0, abs(min_eig), abs(max_eig))
+    tol = 1e-8 * scale
+    if min_eig > tol:
+        kind = "positive_definite"
+    elif max_eig < -tol:
+        kind = "negative_definite"
+    elif min_eig < -tol and max_eig > tol:
+        kind = "indefinite"
+    elif min_eig >= -tol:
+        kind = "positive_semidefinite"
+    else:
+        kind = "negative_semidefinite"
+    saddle = kind in ("indefinite", "negative_definite", "negative_semidefinite")
+    return kind, min_eig, max_eig, saddle
+
+
+def _second_order_diagnostics(variables, goal, xs, trace):
+    """Evaluate exact symbolic Hessian at a stationary iterate to detect saddles."""
+    n = len(variables)
+    if n == 0:
+        return
+    if n > 32:
+        trace["secondOrder"] = "skipped_high_dimension"
+        return
+    try:
+        grads = [goal.diff(v) for v in variables]
+        upper = [grads[i].diff(variables[j]) for i in range(n) for j in range(i, n)]
+        eval_h = sp.lambdify(variables, upper, "math", dummify=True)
+        vals = [float(v) for v in eval_h(*xs)]
+        if not all(map(math.isfinite, vals)):
+            trace["secondOrder"] = "unavailable"
+            return
+    except (ArithmeticError, ValueError, TypeError, NameError):
+        trace["secondOrder"] = "unavailable"
+        return
+    h = [[0.0] * n for _ in range(n)]
+    idx = 0
+    for i in range(n):
+        for j in range(i, n):
+            h[i][j] = h[j][i] = vals[idx]
+            idx += 1
+    eigs = _symmetric_eigenvalues(h)
+    kind, min_eig, max_eig, saddle = _classify_curvature(eigs)
+    trace.update(
+        secondOrder=kind,
+        hessianMinEigenvalue=min_eig,
+        hessianMaxEigenvalue=max_eig,
+        saddleDetected=saddle,
+    )
+
+
 def _evaluator(variables, goal):
     """Evaluate the original full loss and its gradient at a trial point."""
     evaluate = sp.lambdify(
@@ -173,6 +261,7 @@ def train(search, goal):
         norm = max(map(abs, full_grad))
         search.trace["gradientNorm"] = norm
         if norm <= atol + rtol * max(1, max(map(abs, xs))):
+            _second_order_diagnostics(m.vars, goal, xs, search.trace)
             return result("stationary", "completed")
         if search.stop():
             return result("feasible", "limit", "iteration or elapsed time limit")
@@ -257,6 +346,7 @@ def bfgs(search, goal, fallback_reason=None):
         norm = max(map(abs, g_cur))
         search.trace["gradientNorm"] = norm
         if norm <= atol + rtol * max(1.0, max(map(abs, xs))):
+            _second_order_diagnostics(m.vars, goal, xs, search.trace)
             return result("stationary", "completed")
         if search.stop():
             return result("feasible", "limit", "iteration or elapsed time limit")
