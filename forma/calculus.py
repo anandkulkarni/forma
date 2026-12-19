@@ -7,8 +7,10 @@ import sympy as sp
 
 from .enclosure import (
     build_enclosure_report,
+    build_quadrature_report,
     certify_root_bracket,
     interval_bisect_root,
+    interval_integrate,
     prove_no_root,
 )
 from .syntax import FormaError
@@ -143,6 +145,8 @@ def calculate(engine, name, args, opts, at):
             raise FormaError(at, "E_DOMAIN", "One-sided limits disagree.")
         return scalar(results[0], more[0], guards=remaining, at=at)
     if not more:
+        if opts:
+            raise FormaError(at, "E_UNSUPPORTED", "Options apply only to definite integrals.")
         result = sp.log(sp.Abs(x)) if expr == 1 / x else sp.integrate(expr, x)
         return scalar(
             result,
@@ -153,11 +157,53 @@ def calculate(engine, name, args, opts, at):
             },
             at=at,
         )
-    a, b = (term(z, at) for z in more)
+    return _definite_integral(engine, v, x, expr, more, opts, remaining, at)
+
+
+def _definite_integral(engine, v, x, expr, more, opts, remaining, at):
+    allowed = {"method", "backend", "atol", "rtol", "steps", "guarantee"}
+    if opts.keys() - allowed:
+        raise FormaError(at, "E_UNSUPPORTED", "Unsupported definite integral options.")
+    method = opts.get("method", "auto")
+    backend = opts.get("backend", "auto")
+    guarantee = opts.get("guarantee", "none")
+    if (
+        method not in ("auto", "tanh_sinh", "interval")
+        or backend not in ("auto", "mpmath", "forma")
+        or guarantee not in ("none", "verified")
+    ):
+        raise FormaError(at, "E_UNSUPPORTED", "Unsupported quadrature method, backend or guarantee.")
+    if method == "interval" and backend == "mpmath":
+        raise FormaError(at, "E_UNSUPPORTED", "method interval uses the forma backend.")
+    if method == "tanh_sinh" and backend == "forma":
+        raise FormaError(at, "E_UNSUPPORTED", "method tanh_sinh uses the mpmath backend.")
+    has_controls = any(k in opts for k in ("atol", "rtol", "steps"))
+    if has_controls and (method == "tanh_sinh" or backend == "mpmath"):
+        raise FormaError(
+            at, "E_UNSUPPORTED", "atol, rtol and steps controls apply only to method interval."
+        )
+    explicit_numeric = method != "auto" or backend != "auto" or has_controls
+    if explicit_numeric and engine.mode == "exact":
+        raise FormaError(at, "E_MODE", "A numerical quadrature method conflicts with exact.")
+    if "steps" in opts and integer(opts["steps"], at) <= 0:
+        raise FormaError(at, "E_ARG", "Quadrature step limit must be positive.")
+    for key in ("atol", "rtol"):
+        if key in opts:
+            t = term(opts[key], at)
+            if t.free_symbols or t.is_finite is not True or t.is_nonnegative is not True:
+                raise FormaError(at, "E_ARG", "Quadrature tolerances must be finite and nonnegative.")
+
+    verified = guarantee == "verified"
+    unmet = {"guarantee": "verified", "evidence": "unmet"} if verified else {}
+    a_sc, b_sc = more
+    a, b = term(a_sc, at), term(b_sc, at)
     request = sp.Integral(expr, (x, a, b))
     closed = not request.free_symbols
+    inexact = v.approximate or a_sc.approximate or b_sc.approximate
+    cond_endpoints = bool(a_sc.guards or b_sc.guards)
     valid = None
-    try_exact = engine.mode != "numeric"
+    region = None
+    try_exact = engine.mode != "numeric" and not explicit_numeric and not (verified and inexact)
     if (a <= b) is sp.true or (a > b) is sp.true:
         lo, hi = (a, b) if (a <= b) is sp.true else (b, a)
         region = sp.Interval(lo, hi)
@@ -166,16 +212,22 @@ def calculate(engine, name, args, opts, at):
             if isinstance(poles, sp.FiniteSet):
                 for p in poles:
                     if (lo <= p) is sp.true and (p <= hi) is sp.true:
-                        residue = sp.limit((x - p) * expr, x, p, dir="-" if p == hi else "+")
-                        if residue.is_zero is False or residue.is_infinite:
-                            raise FormaError(
-                                at, "E_DIVERGENT", f"Ordinary integral diverges at {fmt(p)}."
-                            )
-            if closed:
+                        dirs = []
+                        if p != hi:
+                            dirs.append("+")
+                        if p != lo:
+                            dirs.append("-")
+                        for d in dirs or ["+"]:
+                            residue = sp.limit((x - p) * expr, x, p, dir=d)
+                            if residue.is_zero is False or residue.is_infinite:
+                                raise FormaError(
+                                    at, "E_DIVERGENT", f"Ordinary integral diverges at {fmt(p)}."
+                                )
+            if closed and a.is_finite is not False and b.is_finite is not False:
                 valid = continuous(expr, x, region, v.guards)
                 # Never sample across a domain gap. For a possible improper
                 # endpoint, try a finite symbolic integral before rounding.
-                if not try_exact and not valid and lo != hi:
+                if not try_exact and not explicit_numeric and not verified and not valid and lo != hi:
                     try_exact = continuous(expr, x, sp.Interval.open(lo, hi), v.guards)
         except NotImplementedError:
             pass
@@ -187,11 +239,59 @@ def calculate(engine, name, args, opts, at):
         if result.is_real is False and v.domain != "Complex":
             raise FormaError(at, "E_DOMAIN", "Integral leaves the real domain.")
         if not result.has(sp.Integral):
-            return scalar(
-                result, *more, guards=remaining, trace=trace(engine, expr, "integrate"), at=at
-            )
-    reason = "exact budget exhausted" if effort(expr) > budget else "integral pending"
+            if not verified:
+                return scalar(
+                    result, *more, guards=remaining, trace=trace(engine, expr, "integrate"), at=at
+                )
+            # Independent Fundamental Theorem of Calculus check on [lo, hi].
+            if (
+                not inexact
+                and not cond_endpoints
+                and not remaining
+                and closed
+                and valid
+                and region is not None
+            ):
+                anti = sp.integrate(expr, x)
+                if (
+                    not anti.has(sp.Integral)
+                    and sp.simplify(anti.diff(x) - expr) == 0
+                    and continuous(anti, x, region, v.guards)
+                    and sp.simplify((anti.subs(x, b) - anti.subs(x, a)) - result) == 0
+                ):
+                    extra = {
+                        **trace(engine, expr, "integrate"),
+                        "guarantee": "verified",
+                        "evidence": "checked_exact",
+                    }
+                    return scalar(result, *more, guards=remaining, trace=extra, at=at)
+    reason = "requested" if explicit_numeric else (
+        "exact budget exhausted" if effort(expr) > budget else "integral pending"
+    )
+    use_interval = method == "interval" or (
+        method == "auto"
+        and backend != "mpmath"
+        and (backend == "forma" or verified or has_controls)
+    )
+    if verified and (method == "tanh_sinh" or backend == "mpmath"):
+        return scalar(
+            request,
+            guards=remaining,
+            trace=trace(
+                engine,
+                expr,
+                "tanh_sinh",
+                kind="unresolved",
+                reason="tanh_sinh does not provide a certified enclosure",
+                **unmet,
+            ),
+            at=at,
+        )
     if engine.mode != "exact" and closed and valid:
+        if use_interval:
+            return _interval_quadrature(
+                engine, x, expr, v, a_sc, b_sc, opts, remaining, at, reason, unmet
+            )
         f = sp.lambdify(x, expr, "mpmath", dummify=True)
         digits = engine.digits
         with mp.workdps(digits + 12):
@@ -210,17 +310,114 @@ def calculate(engine, name, args, opts, at):
                     "tanh-sinh",
                     kind="approximate",
                     precision=digits,
-                    reason=reason if engine.mode == "auto" else "requested",
+                    reason=reason if engine.mode == "auto" and method == "auto" else "requested",
                     error={"kind": "estimate", "absolute": str(err)},
                 ),
                 at=at,
             )
+    if verified and (inexact or cond_endpoints or remaining):
+        reason = "verification requires exact unconditional inputs"
+    elif engine.mode != "exact" and not valid and closed:
+        reason = "continuity or domain not established"
     return scalar(
         request,
         guards=remaining,
-        trace=trace(engine, expr, "integrate", kind="unresolved", reason=reason),
+        trace=trace(
+            engine,
+            expr,
+            "interval" if use_interval else "integrate",
+            kind="unresolved",
+            reason=reason,
+            **unmet,
+        ),
         at=at,
     )
+
+
+def _interval_quadrature(engine, x, expr, v, a_sc, b_sc, opts, remaining, at, reason, unmet):
+    digits = engine.digits
+    default_steps = 4 * digits + 128
+    max_steps = integer(opts.get("steps", default_steps), at)
+    has_tol = "atol" in opts or "rtol" in opts
+    if has_tol:
+        atol_q = _tol_fraction(term(opts.get("atol", scalar(0)), at), digits, at)
+        rtol_q = _tol_fraction(term(opts.get("rtol", scalar(0)), at), digits, at)
+    else:
+        default_tol = Fraction(1, 10 ** (digits + 2))
+        atol_q = default_tol
+        rtol_q = default_tol
+    a, b = term(a_sc, at), term(b_sc, at)
+    request = sp.Integral(expr, (x, a, b))
+    controls = {
+        "backend": "forma",
+        "atol": fmt(sp.Rational(atol_q.numerator, atol_q.denominator)),
+        "rtol": fmt(sp.Rational(rtol_q.numerator, rtol_q.denominator)),
+        "stepLimit": max_steps,
+        "stopping": "certified enclosure half width <= atol + rtol * abs(midpoint)",
+    }
+    if v.approximate or a_sc.approximate or b_sc.approximate or a_sc.guards or b_sc.guards:
+        return scalar(
+            request,
+            guards=remaining,
+            trace=trace(
+                engine,
+                expr,
+                "interval",
+                kind="unresolved",
+                reason="interval quadrature requires exact unconditional inputs",
+                **controls,
+                **unmet,
+            ),
+            at=at,
+        )
+    status, payload = interval_integrate(
+        engine, expr, x, a, b, v.guards, atol_q, rtol_q, max_steps, digits, at
+    )
+    if status == "unresolved":
+        ureason, enc_iv, subs = payload
+        extra = {"subdivisions": subs}
+        if enc_iv is not None:
+            lo_sp = sp.Rational(enc_iv.lo.numerator, enc_iv.lo.denominator)
+            hi_sp = sp.Rational(enc_iv.hi.numerator, enc_iv.hi.denominator)
+            extra["enclosure"] = Interval(lo_sp, hi_sp)
+        return scalar(
+            request,
+            guards=remaining,
+            trace=trace(
+                engine,
+                expr,
+                "interval",
+                kind="unresolved",
+                reason=ureason,
+                **controls,
+                **extra,
+                **unmet,
+            ),
+            at=at,
+        )
+    lo_q, hi_q, subs, order, _ = payload
+    mid_q = (lo_q + hi_q) / 2
+    with mp.workdps(digits + 14):
+        mid_mp = mp.mpf(mid_q.numerator) / mp.mpf(mid_q.denominator)
+        value = sp.Float(str(mid_mp), digits)
+    enclosure_iv, err_info = build_quadrature_report(lo_q, hi_q, value)
+    extra = {"guarantee": "verified"} if opts.get("guarantee") == "verified" else {}
+    record = trace(
+        engine,
+        expr,
+        "interval",
+        kind="approximate",
+        precision=digits,
+        reason=reason if engine.mode == "auto" and opts.get("method", "auto") == "auto" else "requested",
+        **controls,
+        subdivisions=subs,
+        taylorOrder=order,
+        enclosure=enclosure_iv,
+        evidence="checked_enclosure",
+        error=err_info,
+        **extra,
+    )
+    return scalar(value, guards=remaining, trace=record, at=at)
 
 
 def continuous(expr, x, region, guards):

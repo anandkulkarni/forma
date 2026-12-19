@@ -987,6 +987,14 @@ A reference test suite should compare mathematical values, guards, reported evid
 
 For optional capabilities, distinguish an unsupported test from a passed one. A core implementation must still parse the operation and report the limitation at its source. A backend claiming a capability must pass its applicable tests, including failure paths.
 
+### Additional examples for the CLI
+
+Each example uses the definitions in its linked tutorial. These cases extend the reference examples above without changing their identifiers.
+
+#### Core methods
+
+- [Check an integral](tutorials.md#check-an-integral) · `integrate(x^2, x, 0, 1, guarantee: "verified")`. A verified exact result must pass the derivative and endpoint checks. An interval estimate carries `checked_enclosure` only when a bound was established.
+
 ### Diagnostics that teach the syntax
 
 A diagnostic should include a stable code, the primary source span, relevant declarations, the violated rule and a fix when known. For a numerical failure include the last valid state and stopping reason when available. Do not expose a foreign stack trace as the primary message.

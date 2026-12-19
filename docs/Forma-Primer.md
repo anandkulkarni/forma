@@ -362,6 +362,14 @@ print([[t, bigger(t)] for t in [0, 3, 9]])
 
 The best cut grows from 2 to 3. All three dimensions grow by a factor of 1.5, so the volume grows by `1.5^3`. That takes 128 to 432.
 
+## Beyond the box
+
+Choose a question below. Each link opens a short exercise with its own definitions, so you can start in a fresh session.
+
+### Core methods
+
+- [Check an integral](tutorials.md#check-an-integral) · How much area lies under `x^2` from 0 to 1? Ask for evidence, then read `info(area).evidence`.
+
 ## Keep going
 
 Save Forma code as a UTF-8 file with the extension `.forma`. Lines beginning with `#` are comments. To work with the sample file, try these commands in the terminal.

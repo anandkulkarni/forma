@@ -24,3 +24,21 @@ The graph peaks at a cut of 2. Reuse the same figure to compare output formats.
 | `save(fig, "volume.png")` | A PNG with the filename you chose. |
 
 Automatic mode uses the Windows Terminal session marker or a Sixel terminal name, then tries the system viewer on a desktop. It uses text if the viewer fails or if output is redirected. Explicit terminal output also becomes text when redirected. For an older console, choose text or the viewer directly. PowerShell can run inside different terminal applications.
+
+## Check an integral
+
+How much area lies under `x^2` from 0 to 1? Ask for evidence, then read `info(area).evidence`.
+
+```forma
+symbol x: Real
+area := integrate(x^2, x, 0, 1, guarantee: "verified")
+print(area, info(area).evidence)
+```
+
+```text
+1/3 checked_exact
+```
+
+For a numerical enclosure try `q := integrate(exp(-x^2), x, 0, 1, method: "interval", atol: 1e-6)` and inspect `info(q).error.bound`. A limit can leave the request unresolved.
+
+A verified exact result must pass the derivative and endpoint checks. An interval estimate carries `checked_enclosure` only when a bound was established.

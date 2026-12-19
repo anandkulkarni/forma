@@ -40,7 +40,7 @@ register("range", 2, 2, "step")
 register("reshape", 2, None)
 register("contract ode pde", 4, 4)
 register("diff", 2, 3, "method side convention step scheme")
-register("integrate", 2, 4)
+register("integrate", 2, 4, "method backend atol rtol steps guarantee")
 register("limit", 3, 3, "side")
 register("subst", 2, None)
 register(

@@ -169,6 +169,16 @@ forma run examples/graphs.forma
 - [Box bound](examples/box-bound.forma) has three proofs. Remove a hypothesis to see how `verify` handles missing evidence.
 - [Language guide](docs/language.md) covers syntax, solvers, evidence, budgets and limitations.
 
+## Worked examples
+
+Follow each link for the definitions, a complete example and the expected result. Start with the [tutorials](docs/tutorials.md) if you are new to the REPL.
+
+### Core methods
+
+| Exercise | Example |
+| --- | --- |
+| [Check an integral](docs/tutorials.md#check-an-integral) | `integrate(x^2, x, 0, 1, guarantee: "verified")` |
+
 ## Implementation status
 
 This is an early implementation of the Forma 0.1 draft. The Python compiler produces a source-located syntax tree and a graph of type, shape, effect and guard judgments. The runtime interprets the checked program. SymPy and mpmath provide mathematical operations. The CLI does not emit native binaries.
