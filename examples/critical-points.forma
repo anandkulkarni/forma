@@ -1,0 +1,23 @@
+# Cut the same size square from each corner of a 12 by 12 sheet.
+# Find the stationary points and print each cut with its volume.
+volume(t) := t * (12 - 2*t)^2
+symbol x: Real
+slope := factor(diff(volume(x), x))
+critical := solve(slope = 0, x in interval(0, 6))
+
+# For a small finite set of distinct, comparable real numbers, the rank
+# counts how many members are at or below t. Each rank picks one member.
+rankOf(t, S) := sum(u in S, if u <= t then 1 else 0)
+ascending(S) := [
+    sum(t in S, if rankOf(t, S) = i then t else 0)
+    for i in 1..sum(t in S, 1)
+]
+
+print("cut", "volume")
+do {
+    for t in ascending(critical.values) {
+        print(t, volume(t))
+    }
+}
+# Check the left endpoint too. The right endpoint is already a root.
+print("left endpoint", 0, volume(0))
