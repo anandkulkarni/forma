@@ -1,4 +1,4 @@
-"""Single-function differential equations with explicit residual and data checks."""
+"""Single-function and coupled-system differential equations with residual and data checks."""
 
 import math
 from dataclasses import dataclass, replace
@@ -6,6 +6,8 @@ from dataclasses import dataclass, replace
 import mpmath as mp
 import sympy as sp
 from sympy.core.function import AppliedUndef
+from sympy.polys.polyerrors import BasePolynomialError
+from sympy.solvers.ode.systems import dsolve_system
 
 from .calculus import residual, variable
 from .runtime import Native
@@ -19,12 +21,20 @@ def problem(engine, name, pos, at, env):
     bindings = pos[2].args if pos[2].tag == "array" else (pos[2],)
     domains = tuple(engine.domain(b, env) for b in bindings)
     data = engine.eval(pos[3], env)
-    if not isinstance(fn, Native) or not isinstance(data, tuple):
+    if not isinstance(data, tuple):
         raise FormaError(at, "E_TYPE", "Expected an unknown function and a vector of conditions.")
     for v, _ in domains:
         variable(v, at)
-    applied = fn.fn(*(v for v, _ in domains)).term
-    return Problem(name, eq, applied, domains, data)
+    dom_vars = tuple(v for v, _ in domains)
+    if isinstance(fn, Native):
+        applied = fn.fn(*dom_vars).term
+        return Problem(name, eq, applied, domains, data, names=(fn.label,))
+    if isinstance(fn, tuple) and fn and all(isinstance(f, Native) for f in fn):
+        applied = tuple(f.fn(*dom_vars).term for f in fn)
+        if len({a.func for a in applied}) != len(applied):
+            raise FormaError(at, "E_ARG", "Unknown functions must be distinct.")
+        return Problem(name, eq, applied, domains, data, names=tuple(f.label for f in fn))
+    raise FormaError(at, "E_TYPE", "Expected an unknown function and a vector of conditions.")
 
 
 def unsupported(reason):
@@ -178,6 +188,7 @@ class Problem:
     domains: tuple
     data: tuple
     guards: tuple = ()
+    names: tuple = ()
 
     def with_guard(self, p):
         return replace(self, guards=(*self.guards, p))
@@ -196,6 +207,10 @@ class Problem:
             return unsupported("unsupported differential equation method")
         if backend not in ("auto", "sympy" if method == "auto" else "forma"):
             return unsupported("incompatible differential equation method and backend")
+        if method != "auto" and engine.mode == "exact":
+            raise FormaError(at, "E_MODE", "A numerical stepper conflicts with exact evaluation.")
+        if isinstance(self.applied, tuple):
+            return self._solve_system(engine, options, at, method)
         if (
             isinstance(self.equation, tuple)
             or self.equation.guards
@@ -207,8 +222,6 @@ class Problem:
             raise FormaError(at, "E_ARG", "Independent variables must be distinct.")
         eq = residual(self.equation, at)
         conditions = [residual(c, at) for c in self.data]
-        if method != "auto" and engine.mode == "exact":
-            raise FormaError(at, "E_MODE", "A numerical stepper conflicts with exact evaluation.")
         if eq.atoms(AppliedUndef) - {self.applied} or any(
             f.func != self.applied.func for c in conditions for f in c.atoms(AppliedUndef)
         ):
@@ -411,11 +424,7 @@ class Problem:
         return guards
 
     def rk4(self, engine, rhs, x, init_vals, options, at):
-        domain = self.domains[0][1]
         order = len(init_vals)
-        step = term(options.get("step", scalar((domain.hi - domain.lo) / 100)), at)
-        if step.free_symbols or step.is_positive is not True:
-            raise FormaError(at, "E_ARG", "RK4 step must be positive.")
         state_syms = [sp.Dummy(f"y{k}", real=True) for k in range(order)]
         # Replace highest-order derivatives first so lower orders do not clash.
         subs_expr = rhs
@@ -424,70 +433,9 @@ class Problem:
         subs_expr = subs_expr.xreplace({self.applied: state_syms[0]})
         if subs_expr.has(AppliedUndef, sp.Derivative, sp.Subs):
             return unsupported("RK4 needs an explicit first-order system")
-        f_top = sp.lambdify((x, *state_syms), subs_expr, "mpmath", dummify=True)
-        digits = engine.digits
-
-        def deriv(z, y):
-            return [*y[1:], f_top(z, *y)]
-
-        with mp.workdps(digits + 8):
-
-            def mpnum(val):
-                return mp.mpf(str(val.evalf(digits + 8)))
-
-            t = domain.lo
-            state = [mpnum(v) for v in init_vals]
-            nodes = {t: sp.Float(str(state[0]), digits)}
-            while t < domain.hi:
-                engine.tick(at)
-                end = min(t + step, domain.hi)
-                if end == t:
-                    return unsupported("RK4 step is too small to advance time")
-                h, z = mpnum(end - t), mpnum(t)
-                k1 = deriv(z, state)
-                k2 = deriv(z + h / 2, [y + h * a / 2 for y, a in zip(state, k1)])
-                k3 = deriv(z + h / 2, [y + h * a / 2 for y, a in zip(state, k2)])
-                k4 = deriv(z + h, [y + h * a for y, a in zip(state, k3)])
-                state = [
-                    y + h * (a + 2 * b + 2 * c + d) / 6
-                    for y, a, b, c, d in zip(state, k1, k2, k3, k4)
-                ]
-                if not all(mp.isfinite(s) for s in state):
-                    return unsupported("nonfinite RK4 iterate")
-                t = end
-                nodes[t] = sp.Float(str(state[0]), digits)
-        trace = {
-            "kind": "approximate",
-            "method": "rk4",
-            "backend": "forma",
-            "mpmath": mp.__version__,
-            "precision": digits,
-            "step": scalar(step),
-            "nodes": len(nodes),
-            "interpolant": "linear",
-            "domain": domain,
-            "error": None,
-        }
-        if order > 1:
-            trace["order"] = order
-
-        def at_time(arg):
-            self.check_domain((arg,), at)
-            q = term(arg, at)
-            if q.free_symbols:
-                raise FormaError(at, "E_ARG", "Supply a numerical time.")
-            if q in nodes:
-                return scalar(nodes[q], arg, guards=self.guards, trace={**trace, "sample": "node"})
-            a, b = max(z for z in nodes if z <= q), min(z for z in nodes if z >= q)
-            v = nodes[a] if a == b else nodes[a] + (q - a) * (nodes[b] - nodes[a]) / (b - a)
-            return scalar(v, arg, guards=self.guards, trace={**trace, "sample": "interpolated"})
-
-        return {
-            "solution": Native(at_time),
-            "trace": trace,
-            "termination": "completed",
-            "status": "solved",
-        }
+        return self._rk4_system(
+            engine, [*state_syms[1:], subs_expr], x, state_syms, init_vals, options, at
+        )
 
     def crank_nicolson(self, engine, diffusivity, x, t, g0, g1, profile, options, at, reason):
         space, time = [d for _, d in self.domains]
@@ -647,3 +595,289 @@ class Problem:
             "termination": "completed",
             "status": "solved",
         }
+
+    def _solve_system(self, engine, options, at, method):
+        if self.kind != "ode" or len(self.domains) != 1:
+            return unsupported("coupled systems are supported for 1D ODEs only")
+        unknowns = self.applied
+        m = len(unknowns)
+        if not isinstance(self.equation, tuple) or len(self.equation) != m:
+            return unsupported("supply one equation per unknown function in an ODE system")
+        if any(e.guards for e in self.equation) or any(c.guards for c in self.data):
+            return unsupported("ODE system requires total equations and conditions")
+        x = self.domains[0][0].term
+        domain = self.domains[0][1]
+        eqs = [residual(e, at) for e in self.equation]
+        conditions = [residual(c, at) for c in self.data]
+        funcs = {u.func for u in unknowns}
+        if any(eq.atoms(AppliedUndef) - set(unknowns) for eq in eqs) or any(
+            f.func not in funcs for c in conditions for f in c.atoms(AppliedUndef)
+        ):
+            return unsupported("ODE system contains unrecognized unknown functions")
+        endpoints = (domain.lo, domain.hi)
+        params = set().union(*(e.free_symbols for e in [*eqs, *conditions, *endpoints])) - {x}
+        if params and (method != "auto" or engine.mode == "numeric"):
+            return unsupported("numerical solution needs concrete parameters")
+
+        # Require explicit first-order system M * y' = r with invertible M.
+        ders = [u.diff(x) for u in unknowns]
+        der_set = set(ders)
+        for eq in eqs:
+            for d in eq.atoms(sp.Derivative):
+                if d not in der_set:
+                    return unsupported("ODE systems support explicit first-order equations only")
+        M = sp.Matrix([[eq.diff(d) for d in ders] for eq in eqs])
+        if any(entry.has(sp.Derivative) for entry in M):
+            return unsupported("ODE system must be linear in the first derivatives")
+        det = sp.simplify(M.det())
+        if det.is_zero is not False:
+            # Do not cancel a factor that vanishes inside the integration interval.
+            if det.has(AppliedUndef) or det.free_symbols - {x}:
+                return unsupported("cannot establish an invertible derivative matrix")
+            try:
+                zeros = sp.solveset(det, x, domain=sp.Interval(domain.lo, domain.hi))
+            except (NotImplementedError, ValueError, BasePolynomialError):
+                return unsupported("cannot establish an invertible derivative matrix")
+            if zeros is not sp.EmptySet:
+                return unsupported("singular derivative matrix on the requested interval")
+        zeros = dict.fromkeys(ders, sp.S.Zero)
+        neg_rest = sp.Matrix([-eq.xreplace(zeros) for eq in eqs])
+        try:
+            rhs = [sp.simplify(val) for val in M.LUsolve(neg_rest)]
+        except ValueError:
+            return unsupported("ODE system derivatives are not explicitly solvable")
+        if any(r.has(sp.Derivative, sp.Subs) for r in rhs):
+            return unsupported("ODE system derivatives are not explicitly solvable")
+
+        # Parse one explicit initial/boundary condition per unknown inside [lo, hi].
+        if len(conditions) != m:
+            return unsupported(f"supply {m} conditions for an ODE system of size {m}")
+        ic_by_func = {}
+        for c in conditions:
+            if c.has(sp.Derivative, sp.Subs):
+                return unsupported("ODE system conditions must specify unknown values directly")
+            calls = [
+                call
+                for call in c.atoms(AppliedUndef)
+                if call.func in funcs and len(call.args) == 1 and not call.args[0].has(x)
+            ]
+            if len(calls) != 1:
+                return unsupported("each condition must constrain one unknown at a point")
+            atom = calls[0]
+            point = atom.args[0]
+            if (point >= domain.lo) is not sp.true or (point <= domain.hi) is not sp.true:
+                return unsupported("condition point is outside the interval")
+            coeff = c.coeff(atom)
+            if coeff.is_zero is not False or coeff.has(x) or coeff.has(AppliedUndef):
+                return unsupported("condition must be linear in the unknown value")
+            val = sp.simplify(-(c - coeff * atom) / coeff)
+            if (
+                val.has(x)
+                or any(val.has(fn) for fn in funcs)
+                or sp.simplify(c - coeff * (atom - val)) != 0
+            ):
+                return unsupported("initial condition value is not fixed")
+            if atom.func in ic_by_func:
+                return unsupported("supply one condition per unknown function")
+            ic_by_func[atom.func] = (point, val)
+
+        if method == "rk4":
+            if any(sp.simplify(ic_by_func[u.func][0] - domain.lo) != 0 for u in unknowns):
+                return unsupported(
+                    "RK4 requires all initial conditions at the start of the interval"
+                )
+            init_vals = [ic_by_func[u.func][1] for u in unknowns]
+            return self._rk4_system(engine, rhs, x, unknowns, init_vals, options, at)
+
+        try:
+            # Evaluate integrals before applying initial values. In particular,
+            # a constant forcing term integrates to a linear function of time.
+            families = dsolve_system(
+                [sp.Eq(d, r) for d, r in zip(ders, rhs)], list(unknowns), x, doit=True
+            )
+            if len(families) != 1:
+                return unsupported("no unique explicit solution for ODE system")
+            by_lhs = {eq.lhs: eq.rhs for eq in families[0] if isinstance(eq, sp.Equality)}
+            if set(by_lhs) != set(unknowns):
+                return unsupported("no explicit symbolic solution for ODE system")
+            general = [by_lhs[u] for u in unknowns]
+            constants = set().union(*(r.free_symbols for r in general)) - {x} - params
+            constraints = []
+            for u, res in zip(unknowns, general):
+                time, value = ic_by_func[u.func]
+                constraints.append(res.subs(x, time) - value)
+            bindings = sp.solve(constraints, sorted(constants, key=sp.default_sort_key), dict=True)
+            if len(bindings) != 1 or bindings[0].keys() != constants:
+                return unsupported("conditions do not determine a unique system solution")
+            results = [sp.simplify(r.subs(bindings[0])) for r in general]
+        except (NotImplementedError, ValueError, TypeError, BasePolynomialError):
+            return unsupported("no explicit symbolic solution for ODE system")
+        if any(
+            r.has(sp.Integral, AppliedUndef) or (r.free_symbols - {x} - params) for r in results
+        ):
+            return unsupported("no closed solution for ODE system")
+
+        # Independent substitution check against every original equation and condition.
+        func_map = {u.func: res for u, res in zip(unknowns, results)}
+
+        def substitute(expr):
+            replaced = expr.replace(
+                lambda node: node.func in func_map,
+                lambda node: func_map[node.func].subs({x: node.args[0]}, simultaneous=True),
+            )
+            return sp.simplify(replaced.doit())
+
+        if any(substitute(e) != 0 for e in [*eqs, *conditions]):
+            return unsupported("candidate failed ODE system residual or condition checks")
+        interval = sp.Interval(domain.lo, domain.hi)
+        for res in results:
+            try:
+                if (
+                    interval.is_subset(sp.calculus.util.continuous_domain(res, x, sp.S.Reals))
+                    is not True
+                ):
+                    return unsupported("candidate does not cover the domain")
+            except NotImplementedError:
+                return unsupported("could not establish the solution domain")
+
+        def make_component(res):
+            def comp(arg):
+                guards = self.check_domain((arg,), at)
+                expr = res.subs({x: arg.term}, simultaneous=True)
+                return scalar(expr, arg, guards=(*guards, *self.guards), at=at)
+
+            return Native(comp)
+
+        def eval_all(arg):
+            guards = self.check_domain((arg,), at)
+            return tuple(
+                scalar(
+                    res.subs({x: arg.term}, simultaneous=True),
+                    arg,
+                    guards=(*guards, *self.guards),
+                    at=at,
+                )
+                for res in results
+            )
+
+        named = {label: make_component(res) for label, res in zip(self.names, results)}
+        return {
+            "termination": "completed",
+            "status": "solved",
+            "solution": Native(eval_all),
+            "solutions": named,
+            "expression": tuple(scalar(res, guards=self.guards) for res in results),
+            "residual": tuple(scalar(0) for _ in range(m)),
+            "trace": {
+                "method": "dsolve_system",
+                "backend": "sympy",
+                "sympy": sp.__version__,
+                "domain": domain,
+                "kind": "symbolic" if params else "exact",
+                "systemSize": m,
+                "conditionsChecked": len(conditions),
+            },
+        }
+
+    def _rk4_system(self, engine, rhs, x, unknowns, init_vals, options, at):
+        domain = self.domains[0][1]
+        m = len(unknowns)
+        vector = isinstance(self.applied, tuple)
+        step = term(options.get("step", scalar((domain.hi - domain.lo) / 100)), at)
+        if step.free_symbols or step.is_positive is not True or step.is_finite is not True:
+            raise FormaError(at, "E_ARG", "RK4 step must be positive.")
+        state_syms = [sp.Dummy(f"s{k}", real=True) for k in range(m)]
+        sub_map = dict(zip(unknowns, state_syms))
+        exprs = [r.xreplace(sub_map) for r in rhs]
+        if any(r.has(AppliedUndef, sp.Derivative, sp.Subs) for r in exprs):
+            return unsupported("RK4 needs an explicit first-order system")
+        compiled = sp.lambdify((x, *state_syms), exprs, "mpmath", dummify=True)
+        digits = engine.digits
+
+        def deriv(z, state):
+            return compiled(z, *state)
+
+        def snapshot(state):
+            values = state if vector else state[:1]
+            return tuple(sp.Float(str(s), digits) for s in values)
+
+        with mp.workdps(digits + 8):
+
+            def mpnum(val):
+                return mp.mpf(str(val.evalf(digits + 8)))
+
+            t = domain.lo
+            state = [mpnum(v) for v in init_vals]
+            nodes = {t: snapshot(state)}
+            while t < domain.hi:
+                engine.tick(at)
+                end = min(t + step, domain.hi)
+                if end == t:
+                    return unsupported("RK4 step is too small to advance time")
+                h, z = mpnum(end - t), mpnum(t)
+                k1 = deriv(z, state)
+                k2 = deriv(z + h / 2, [y + h * a / 2 for y, a in zip(state, k1)])
+                k3 = deriv(z + h / 2, [y + h * a / 2 for y, a in zip(state, k2)])
+                k4 = deriv(z + h, [y + h * a for y, a in zip(state, k3)])
+                state = [
+                    y + h * (a + 2 * b + 2 * c + d) / 6
+                    for y, a, b, c, d in zip(state, k1, k2, k3, k4)
+                ]
+                if not all(mp.isfinite(s) for s in state):
+                    return unsupported("nonfinite RK4 iterate")
+                t = end
+                nodes[t] = snapshot(state)
+
+        trace = {
+            "kind": "approximate",
+            "method": "rk4",
+            "backend": "forma",
+            "mpmath": mp.__version__,
+            "domain": domain,
+            "precision": digits,
+            "step": scalar(step),
+            "nodes": len(nodes),
+            "interpolant": "linear",
+            "error": None,
+        }
+
+        if vector:
+            trace["systemSize"] = m
+        elif m > 1:
+            trace["order"] = m
+
+        def sample_at(arg):
+            self.check_domain((arg,), at)
+            q = term(arg, at)
+            if q.free_symbols:
+                raise FormaError(at, "E_ARG", "Supply a numerical time.")
+            if q in nodes:
+                return tuple(
+                    scalar(v, arg, guards=self.guards, trace={**trace, "sample": "node"})
+                    for v in nodes[q]
+                )
+            a = max(z for z in nodes if z <= q)
+            b = min(z for z in nodes if z >= q)
+            if a == b:
+                vals = nodes[a]
+            else:
+                vals = tuple(
+                    va + (q - a) * (vb - va) / (b - a) for va, vb in zip(nodes[a], nodes[b])
+                )
+            return tuple(
+                scalar(v, arg, guards=self.guards, trace={**trace, "sample": "interpolated"})
+                for v in vals
+            )
+
+        def make_comp(idx):
+            return Native(lambda arg: sample_at(arg)[idx])
+
+        report = {
+            "solution": Native(sample_at) if vector else make_comp(0),
+            "trace": trace,
+            "termination": "completed",
+            "status": "solved",
+        }
+        if vector:
+            report["solutions"] = {label: make_comp(i) for i, label in enumerate(self.names)}
+        return report

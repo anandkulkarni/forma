@@ -284,3 +284,117 @@ class DifferentialTests(unittest.TestCase):
             """
         )
         self.assertEqual(bad["termination"], "unsupported")
+
+    def test_coupled_ode_systems_symbolic_and_rk4(self):
+        # 1. Coupled harmonic oscillator: y' = z, z' = -y, y(0) = 0, z(0) = 1 => [sin(t), cos(t)].
+        s = Session()
+        s.submit(
+            """
+            symbol t: Real
+            unknown y(t: Real): Real
+            unknown z(t: Real): Real
+            sys := ode([diff(y(t), t) = z(t), diff(z(t), t) = -y(t)], [y, z],
+                       t in interval(0, pi), [y(0) = 0, z(0) = 1])
+            a := solve(sys)
+            """
+        )
+        self.assertEqual(s.submit("a.trace.method"), "dsolve_system")
+        self.assertEqual(s.submit("a.trace.systemSize"), 2)
+        self.assertEqual(show(s.submit("a.expression")), "[sin(t), cos(t)]")
+        self.assertEqual(show(s.submit("a.solution(pi/2)")), "[1, 0]")
+        self.assertEqual(show(s.submit("a.solutions.y(pi/2)")), "1")
+        self.assertEqual(show(s.submit("a.solutions.z(pi)")), "-1")
+        self.assertEqual(show(s.submit("a.residual")), "[0, 0]")
+        with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+            s.submit("a.solution(4)")
+
+        # 2. Coupled decay chain: y' = -y + z, z' = -2*z, y(0) = 1, z(0) = 2.
+        s2 = Session()
+        s2.submit(
+            """
+            symbol t: Real
+            unknown y(t: Real): Real
+            unknown z(t: Real): Real
+            chain := ode([diff(y(t), t) = -y(t) + z(t), diff(z(t), t) = -2*z(t)], [y, z],
+                         t in interval(0, 2), [y(0) = 1, z(0) = 2])
+            num := numeric(solve(chain, method: "rk4", step: 1/50))
+            """
+        )
+        pt = s2.submit("num.solution(1)")
+        self.assertAlmostEqual(float(pt[0].term), 3 * math.exp(-1) - 2 * math.exp(-2), delta=1e-7)
+        self.assertAlmostEqual(float(pt[1].term), 2 * math.exp(-2), delta=1e-7)
+        self.assertAlmostEqual(
+            float(s2.submit("num.solutions.z(1)").term), 2 * math.exp(-2), delta=1e-7
+        )
+        self.assertEqual(s2.submit("info(num.solutions.y(1)).sample"), "node")
+        self.assertEqual(s2.submit("info(num.solutions.y(1/100)).sample"), "interpolated")
+
+        # 3. Nonlinear Lotka-Volterra predator-prey system via RK4 conserves invariant H = x - ln x + y - ln y.
+        lv = Session()
+        lv.submit(
+            """
+            symbol t: Real
+            unknown x(t: Real): Real
+            unknown y(t: Real): Real
+            prey := ode([diff(x(t), t) = x(t)*(1 - y(t)), diff(y(t), t) = y(t)*(x(t) - 1)], [x, y],
+                        t in interval(0, 2), [x(0) = 2, y(0) = 1])
+            r := numeric(solve(prey, method: "rk4", step: 1/50))
+            """
+        )
+        end = lv.submit("r.solution(2)")
+        xf, yf = float(end[0].term), float(end[1].term)
+        h0 = 2.0 - math.log(2.0) + 1.0 - math.log(1.0)
+        h1 = xf - math.log(xf) + yf - math.log(yf)
+        self.assertAlmostEqual(h1, h0, delta=1e-6)
+
+        # 4. Validation: missing IC, mismatched counts, and exact mode conflicts.
+        bad = Session().submit(
+            """
+            symbol t: Real
+            unknown y(t: Real): Real
+            unknown z(t: Real): Real
+            solve(ode([diff(y(t), t) = z(t), diff(z(t), t) = -y(t)], [y, z], t in interval(0, 1), [y(0) = 0]))
+            """
+        )
+        self.assertEqual(bad["termination"], "unsupported")
+        with self.assertRaisesRegex(FormaError, "E_MODE"):
+            lv.submit('exact(solve(prey, method: "rk4"))')
+
+    def test_forced_system_component_order_and_mesh(self):
+        # §08. Integrating z'=1 and y'=z gives z=1+t, y=t+t^2/2.
+        # The declared order [z,y] differs from equation and initial data order.
+        s = Session()
+        s.submit(
+            "symbol t:Real; unknown y(t:Real):Real; unknown z(t:Real):Real; "
+            "p:=ode([diff(y(t),t)=z(t),diff(z(t),t)=1],[z,y],"
+            "t in interval(0,1),[y(0)=0,z(0)=1]); a:=solve(p)"
+        )
+        self.assertEqual(show(s.submit("a.solution(1)")), "[2, 3/2]")
+        self.assertEqual(show(s.submit("a.residual")), "[0, 0]")
+        self.assertEqual(s.submit("a.trace.backend"), "sympy")
+        s.submit('b:=numeric(solve(p,method:"rk4",step:3/10),digits:28)')
+        self.assertEqual(s.submit("b.trace.nodes"), 5)
+        self.assertEqual(s.submit("b.trace.backend"), "forma")
+        self.assertEqual(s.submit("b.trace.precision"), 28)
+        self.assertEqual(s.submit("b.trace.domain").hi, 1)
+        self.assertEqual(s.submit("info(b.solutions.y(1)).sample"), "node")
+        self.assertAlmostEqual(float(s.submit("b.solutions.y(1)").term), 1.5)
+        self.assertAlmostEqual(float(s.submit("b.solution(19/20)[1]").term), 1.95)
+        with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+            s.submit("b.solutions.z(2)")
+
+    def test_system_does_not_divide_by_singular_derivative_matrix(self):
+        s = Session()
+        s.submit("symbol t:Real, k:Real; unknown y(t:Real):Real; unknown z(t:Real):Real")
+        for equation, method in (
+            ("t*diff(y(t),t)=1", "rk4"),
+            ("(2*t-1)*diff(y(t),t)=2*t-1", "rk4"),
+            ("k*diff(y(t),t)=k", "auto"),
+        ):
+            with self.subTest(equation=equation):
+                r = s.submit(
+                    f"solve(ode([{equation},diff(z(t),t)=1],[y,z],"
+                    f't in interval(0,1),[y(0)=0,z(0)=1]),method:"{method}")'
+                )
+                self.assertEqual(r["termination"], "unsupported")
+                self.assertNotIn("solution", r)
