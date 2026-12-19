@@ -163,3 +163,103 @@ class CheckerTests(unittest.TestCase):
         ):
             with self.subTest(expr=expr), self.assertRaisesRegex(FormaError, code):
                 Compiler().compile(f"typeOf({expr})")
+
+    def test_branch_sensitive_and_partial_static_obligations(self):
+        from forma.runtime import Session
+
+        s = Session()
+        s.submit("symbol x: Real, y: Real, k: Int; v := [10, 20, 30]")
+
+        # Section 04: guard in else branch discharged by `not (x = 0)` -> `x != 0`.
+        self.assertEqual(s.submit("check(if x = 0 then 0 else x/x).obligations"), ())
+        self.assertEqual(s.submit("check(if x > 0 then log(x) else 0).obligations"), ())
+        self.assertEqual(s.submit("check(if true then 4 else 1/0).obligations"), ())
+        self.assertEqual(s.submit("check(if false then 1/0 else 4).obligations"), ())
+
+        # Unresolved obligations in conditional branches carry their branch condition.
+        self.assertEqual(
+            s.submit("check(if x > 0 then 1/y else 0).obligations"),
+            ("(x > 0) => y != 0",),
+        )
+        self.assertEqual(
+            s.submit("check(if x = 0 then 0 else 1/y).obligations"),
+            ("not (x = 0) => y != 0",),
+        )
+
+        # Lexical `assuming` discharges implied static obligations without leaking.
+        self.assertEqual(s.submit("check(assuming x >= 0 { sqrt(x) }).obligations"), ())
+        self.assertEqual(s.submit("check(assuming x >= 1 { log(x) + 1/x }).obligations"), ())
+        self.assertEqual(s.submit("check(sqrt(x)).obligations"), ("x >= 0",))
+
+        # Partial functions and nonpositive powers generate explicit obligations.
+        self.assertEqual(s.submit("check(tan(x)).obligations"), ("cos(x) != 0",))
+        self.assertEqual(s.submit("check(asin(x)).obligations"), ("-1 <= x <= 1",))
+        self.assertEqual(s.submit("check(assuming -1 <= x <= 1 { acos(x) }).obligations"), ())
+        self.assertEqual(s.submit("check(x^-1).obligations"), ("x != 0",))
+        self.assertEqual(s.submit("check(2^-3).obligations"), ())
+
+        # Dynamic array index range obligations are emitted and discharged by range binders/assuming.
+        self.assertEqual(s.submit("check(v[k]).obligations"), ("1 <= k <= 3",))
+        self.assertEqual(s.submit("check(assuming 1 <= k <= 3 { v[k] }).obligations"), ())
+        self.assertEqual(s.submit("check(sum(j in 1..3, v[j]^2)).obligations"), ())
+        self.assertEqual(s.submit("check(sum(j in 1..2, v[j])).obligations"), ())
+        self.assertEqual(s.submit("check([v[j] for j in 1..3]).obligations"), ())
+
+    def test_assumptions_follow_bindings_and_cell_updates(self):
+        from forma.runtime import Session
+
+        s = Session()
+        s.submit("symbol x: Real, k: Int")
+        cases = [
+            ("assuming k > 0 { sum(k in 0..2, 1/k) }", ("k != 0",)),
+            ("if x > 0 then do { x := 0; 1/x } else 1", ("(x > 0) => x != 0",)),
+            ("do { var r := 2; assuming r > 0 { r <- 0; 1/r } }", ("r != 0",)),
+            ("do { var r := 2; assuming r > 0 { check(do { r <- 0 }); 1/r } }", ()),
+            ("do { var r := 2; assuming r > 0 { for i in 1..2 { 1/r; r <- 0 } } }", ("r != 0",)),
+            ("do { var r := 2; while r > 0 { 1/r; r <- r-1 } }", ()),
+        ]
+        for expr, expected in cases:
+            with self.subTest(expr=expr):
+                self.assertEqual(s.submit(f"check({expr}).obligations"), expected)
+
+    def test_exact_domain_checks_and_logic(self):
+        from forma.runtime import Session
+
+        s = Session()
+        s.submit("symbol x: Real, y: Real")
+        cases = [
+            ("1/1e-500", ()),
+            ("x^0.0", ("x != 0",)),
+            ("x^(1/2)", ("x >= 0",)),
+            ("x^(-1/2)", ("x > 0",)),
+            ("x^(1/3)", ()),
+            ("x^(-2/3)", ("x != 0",)),
+            ("if 0 < x and x <= 1 then asin(x) else 0", ()),
+            ("if x = 0 or x < 0 then 0 else 1/x", ()),
+            ("if cos(x) != 0 then tan(x) else 0", ()),
+            ("if y+x > 0 then log(y + x) else 0", ()),
+            ("false and 1/0 > 3", ()),
+            ("true or 1/0 > 3", ()),
+            ("x != 0 and 1/x > 0", ("x != 0",)),
+        ]
+        for expr, expected in cases:
+            with self.subTest(expr=expr):
+                self.assertEqual(s.submit(f"check({expr}).obligations"), expected)
+
+    def test_index_bounds_use_the_reached_range_and_resolved_builtin(self):
+        from forma.runtime import Session
+
+        s = Session()
+        s.submit("symbol k: Int; v := [1,2,3,4]")
+        bounds = ("1 <= k <= 4",)
+        cases = [
+            ("sum(k in 2..4, v[k])", ()),
+            ("sum(k in range(2, 5, step: 2), v[k])", ()),
+            ("[v[k] for k in range(4, 1, step: -1)]", ()),
+            ("sum(k in range(4, 0, step: -1), v[k])", bounds),
+            ("assuming 1 <= k <= 4 { sum(k in 0..4, v[k]) }", bounds),
+            ("do { range(a, b) := [0, 1]; sum(k in range(1, 4), v[k]) }", bounds),
+        ]
+        for expr, expected in cases:
+            with self.subTest(expr=expr):
+                self.assertEqual(s.submit(f"check({expr}).obligations"), expected)

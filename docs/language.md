@@ -28,7 +28,11 @@ print(assuming x >= 0 { simplify(sqrt(x^2)) })
 print(simplify(sqrt(x^2)))
 ```
 
-A simplified quotient still requires a nonzero denominator. Replacing x by zero in `ratio` raises `E_DOMAIN`. A lexical assumption travels with the value it justifies. Contradiction detection covers single-variable inequalities and conjunctions of rational linear equalities, inequalities and disequalities in up to eight real variables. General nonlinear consistency checking, branch-sensitive static obligations and arbitrary complex branch analysis remain incomplete.
+A simplified quotient still requires a nonzero denominator. Replacing x by zero in `ratio` raises `E_DOMAIN`. A lexical assumption travels with the value it justifies. Contradiction detection covers single-variable inequalities and conjunctions of rational linear equalities, inequalities and disequalities in up to eight real variables.
+
+`check(...).obligations` lists the conditions the checker could not establish without running the expression. For example, `check(if x = 0 then 0 else 1/x)` leaves no obligation. Replacing `1/x` with `1/y` leaves `not (x = 0) => y != 0`. Facts from comparisons in `if`, `while` and `assuming` apply to the bindings they tested. Shadowing a name or updating a cell prevents reuse of that fact for the new value.
+
+The checker tracks division, literal rational powers, `sqrt`, `log`, `tan`, `asin`, `acos` and indexing into arrays of known size. For a literal range it uses the first and last indices actually reached, including descending and stepped ranges. These checks cover simple comparisons and bounds. General nonlinear implications and complex branch conditions remain incomplete.
 
 ```forma
 symbol t: Real

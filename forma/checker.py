@@ -1,10 +1,11 @@
 """Name resolution and type, shape, effect and definedness analysis."""
 
 from dataclasses import dataclass, replace
+from fractions import Fraction
 from math import prod
 
 from .library import EFFECTS, REDUCTIONS, SIGNATURES, SPECIAL
-from .syntax import FormaError
+from .syntax import FormaError, Node
 from .types import (
     ANY,
     ARRAY_RANK,
@@ -28,18 +29,64 @@ from .types import (
 )
 
 
-def _static_int(node):
+def _norm_text(text):
+    return " ".join(text.split())
+
+
+def _literal(node):
+    """Use the same exact decimal semantics as Forma without running user code."""
     if node.tag == "number":
-        try:
-            value = int(node.value)
-        except ValueError:
-            return None
-        return value
+        return Fraction(node.value)
     if node.tag == "unary" and node.value in ("+", "-"):
-        inner = _static_int(node.args[0])
-        if inner is not None:
-            return inner if node.value == "+" else -inner
+        value = _literal(node.args[0])
+        if value is not None:
+            return -value if node.value == "-" else value
+    if node.tag == "binary" and node.value == "/":
+        numerator, denominator = map(_literal, node.args)
+        if numerator is not None and denominator:
+            return numerator / denominator
     return None
+
+
+def _static_int(node):
+    value = _literal(node)
+    return int(value) if value is not None and value.denominator == 1 else None
+
+
+_FLIP = {"=": "!=", "!=": "=", "<": ">=", "<=": ">", ">": "<=", ">=": "<"}
+_SWAP = {"=": "=", "!=": "!=", "<": ">", "<=": ">=", ">": "<", ">=": "<="}
+
+
+def _fact_implies(fact, target):
+    """Compare bounds on the same expression, allowing reversal of an inequality."""
+    a, op, b = fact
+    x, required, limit = target
+    if b == x:
+        a, op, b = b, _SWAP[op], a
+    if a != x:
+        return False
+    if b == limit:
+        return (
+            op == required
+            or op == ">"
+            and required in (">=", "!=")
+            or op == "<"
+            and required in ("<=", "!=")
+            or op == "="
+            and required in ("<=", ">=")
+        )
+    if not isinstance(b, (int, Fraction)) or not isinstance(limit, (int, Fraction)):
+        return False
+    if b > limit:
+        return op in ("=", ">", ">=") and required in (">", ">=", "!=")
+    return op in ("=", "<", "<=") and required in ("<", "<=", "!=")
+
+
+def _discharged(target, facts):
+    x, _, _ = target
+    if isinstance(x, (int, Fraction)) and _fact_implies((x, "=", x), target):
+        return True
+    return any(_fact_implies(fact, target) for fact in facts)
 
 
 def _item_type(collection):
@@ -97,6 +144,8 @@ class Checker:
         self.graph = graph
         self.load = load
         self.guards = []
+        self.hypotheses = []
+        self.writes = {}
         self.effects = []
         self.pure = False
         self.depth = 0
@@ -203,13 +252,95 @@ class Checker:
             self.graph[id(n)].declared = s.names[n.value].type
         return result
 
+    def binding_key(self, binding):
+        return ("binding", id(binding), self.writes.get(id(binding), 0))
+
+    def invalidate_loop_writes(self, body, scope):
+        # A write at the end of one iteration can invalidate a fact used at
+        # the start of the next. A while condition can establish it again.
+        if not self.hypotheses:
+            return
+        pending = [body]
+        while pending:
+            node = pending.pop()
+            if node.tag == "update":
+                current = scope
+                while current and node.value not in current.names:
+                    current = current.parent
+                if current and (cell := current.names[node.value]).cell is not None:
+                    self.writes[id(cell)] = self.writes.get(id(cell), 0) + 1
+            pending.extend(arg for arg in node.args if isinstance(arg, Node))
+
+    def key(self, n, scope):
+        # Text is only for display. Binding identity handles shadowing and
+        # a write invalidates previous comparisons with the same mutable cell.
+        value = _literal(n)
+        if value is not None:
+            return value
+        if n.tag == "name":
+            return self.binding_key(scope.lookup(n.at, n.value))
+        if n.tag in ("unary", "binary", "index"):
+            return (n.tag, n.value, tuple(self.key(a, scope) for a in n.args))
+        if n.tag == "call" and len(n.args) == 2:
+            builtin = self.graph[id(n.args[0])].type.builtin
+            if builtin and builtin not in SPECIAL and builtin not in EFFECTS:
+                return ("call", builtin, self.key(n.args[1], scope))
+        return ("node", id(n))
+
+    def facts(self, node, scope, negated=False):
+        if self.graph[id(node)].effects:
+            # A later operand may update a cell read by an earlier one.
+            return []
+        if node.tag == "unary" and node.value == "not":
+            return self.facts(node.args[0], scope, not negated)
+        if node.tag == "binary" and node.value == ("or" if negated else "and"):
+            return self.facts(node.args[0], scope, negated) + self.facts(
+                node.args[1], scope, negated
+            )
+        if node.tag != "compare" or (negated and len(node.args) != 2):
+            return []
+        return [
+            (self.key(a, scope), _FLIP[op] if negated else op, self.key(b, scope))
+            for op, a, b in zip(node.value.split(), node.args, node.args[1:])
+            if op in _FLIP
+        ]
+
+    def add_guard(self, text, targets):
+        if not all(_discharged(target, self.hypotheses) for target in targets):
+            self.guards.append(text)
+
+    def visit_under(self, body, scope, facts):
+        count = len(self.hypotheses)
+        self.hypotheses.extend(facts)
+        try:
+            return self.visit(body, scope)
+        finally:
+            del self.hypotheses[count:]
+
+    def branch(self, condition, body, scope, negated=False):
+        start = len(self.guards)
+        result = self.visit_under(body, scope, self.facts(condition, scope, negated))
+        if condition.tag in ("true", "false"):
+            if (condition.tag == "true") == negated:
+                del self.guards[start:]
+        else:
+            prefix = ("not " if negated else "") + f"({_norm_text(condition.text)}) => "
+            self.guards[start:] = [prefix + g for g in self.guards[start:]]
+        return result
+
     def isolated(self, fn, pure=True):
-        context = self.pure, self.depth, self.guards, self.effects
-        self.pure, self.depth, self.guards, self.effects = pure, self.depth + 1, [], []
+        context = self.pure, self.depth, self.guards, self.hypotheses, self.effects
+        self.pure, self.depth, self.guards, self.hypotheses, self.effects = (
+            pure,
+            self.depth + 1,
+            [],
+            [],
+            [],
+        )
         try:
             return fn()
         finally:
-            self.pure, self.depth, self.guards, self.effects = context
+            self.pure, self.depth, self.guards, self.hypotheses, self.effects = context
 
     def infer(self, n, s):
         at, k, a, name = n.at, n.tag, n.args, n.value
@@ -292,6 +423,7 @@ class Checker:
             if var.cell != self.depth:
                 raise FormaError(at, "E_EFFECT", f"{name} must be a local var for an update.")
             expect(self.visit(a[0], s), var.type, at)
+            self.writes[id(var)] = self.writes.get(id(var), 0) + 1
             self.effects.append("update")
             return UNIT
         if k in ("for", "collect"):
@@ -300,17 +432,25 @@ class Checker:
             domain_type = self.binder(binder, inner)
             if domain_type.name == "Set":
                 raise FormaError(at, "E_TYPE", "An ordered iteration needs a sequence.")
-            result = self.visit(body, inner)
+            self.invalidate_loop_writes(body, inner)
+            facts = self.range_facts(inner.names[binder.value], binder.args[0])
+            result = self.visit_under(body, inner, facts)
             if k == "for":
                 return UNIT
             outer = self.static_length(binder.args[0], domain_type)
             return array((outer, *result.dims), result.element)
         if k in ("if", "while", "assuming"):
+            if k == "while":
+                self.invalidate_loop_writes(n, s)
             expect(self.visit(a[0], s), PROP, at)
-            t = self.visit(a[1], s)
             if k == "if":
-                return common(t, self.visit(a[2], s), at)
-            return t if k == "assuming" else UNIT
+                yes = self.branch(a[0], a[1], s)
+                no = self.branch(a[0], a[2], s, negated=True)
+                return common(yes, no, at)
+            if k == "while":
+                self.branch(a[0], a[1], s)
+                return UNIT
+            return self.visit_under(a[1], s, self.facts(a[0], s))
         if k == "array":
             ts = [self.visit(v, s) for v in a]
             t = ts[0] if ts else ANY
@@ -330,8 +470,15 @@ class Checker:
             if not base.dims or len(base.dims) != len(a) - 1:
                 raise FormaError(at, "E_INDEX", f"Expected one index per axis of {base}.")
             for i, d in zip(a[1:], base.dims):
-                if i.tag == "number" and isinstance(d, int) and not 1 <= float(i.value) <= d:
-                    raise FormaError(i.at, "E_INDEX", f"Expected an index from 1 through {d}.")
+                idx_val = _static_int(i)
+                if isinstance(d, int) and idx_val is not None:
+                    if not 1 <= idx_val <= d:
+                        raise FormaError(i.at, "E_INDEX", f"Expected an index from 1 through {d}.")
+                elif isinstance(d, int):
+                    idx = self.key(i, s)
+                    self.add_guard(
+                        f"1 <= {i.text.strip()} <= {d}", [(idx, ">=", 1), (idx, "<=", d)]
+                    )
             return base.element
         if k == "field":
             t = self.visit(a[0], s)
@@ -363,13 +510,24 @@ class Checker:
                             )
             return PROP
         if k == "binary":
-            left, right = (self.visit(x, s) for x in a)
-            if (
-                name in ("/", "./")
-                and not right.dims
-                and (a[1].tag != "number" or not float(a[1].value))
-            ):
-                self.guards.append(a[1].text.strip() + " != 0")
+            left = self.visit(a[0], s)
+            # An undecided symbolic left operand still evaluates the right.
+            if name in ("and", "or") and a[0].tag in ("true", "false"):
+                right = self.branch(a[0], a[1], s, negated=name == "or")
+                return arithmetic(name, left, right, at)
+            right = self.visit(a[1], s)
+            if name in ("/", "./") and not right.dims:
+                self.add_guard(a[1].text.strip() + " != 0", [(self.key(a[1], s), "!=", 0)])
+            if name == "^" and not left.dims and not right.dims:
+                exponent = _literal(a[1])
+                if exponent is not None:
+                    op = None
+                    if exponent.denominator % 2 == 0 and left.name not in ("Complex", "Imaginary"):
+                        op = ">" if exponent < 0 else ">="
+                    elif exponent <= 0:
+                        op = "!="
+                    if op:
+                        self.add_guard(f"{a[0].text.strip()} {op} 0", [(self.key(a[0], s), op, 0)])
             if name == "^" and a[1].tag == "unary" and a[1].value == "-" and left == INT:
                 left = Type("Rat")
             if (
@@ -384,6 +542,25 @@ class Checker:
             return self.call(n, s)
         raise FormaError(at, "E_UNSUPPORTED", f"Cannot check {k}.")
 
+    def literal_range(self, node):
+        if node.tag == "binary" and node.value == "..":
+            return _static_int(node.args[0]), _static_int(node.args[1]), 1
+        if node.tag == "call" and self.graph[id(node.args[0])].type.builtin == "range":
+            pos = [v for v in node.args[1:] if v.tag != "option"]
+            kw = {v.value: v.args[0] for v in node.args[1:] if v.tag == "option"}
+            if len(pos) == 2:
+                step = _static_int(kw["step"]) if "step" in kw else 1
+                return _static_int(pos[0]), _static_int(pos[1]), step
+        return None, None, None
+
+    def range_facts(self, binding, domain):
+        lo, hi, step = self.literal_range(domain)
+        if lo is None or hi is None or not step or (hi - lo) // step < 0:
+            return []
+        last = lo + ((hi - lo) // step) * step
+        key = self.binding_key(binding)
+        return [(key, ">=", min(lo, last)), (key, "<=", max(lo, last))]
+
     def binder(self, b, scope):
         t = self.visit(b.args[0], scope)
         if t.name == "Interval":
@@ -392,22 +569,13 @@ class Checker:
         return t
 
     def static_length(self, node, typ):
-        if node.tag == "binary" and node.value == "..":
-            lo, hi = _static_int(node.args[0]), _static_int(node.args[1])
-            if lo is not None and hi is not None:
-                return max(0, hi - lo + 1)
+        lo, hi, step = self.literal_range(node)
+        if lo is not None and hi is not None and step:
+            return max(0, (hi - lo) // step + 1)
         if typ.dims:
             return typ.dims[0]
         if node.tag == "call" and self.graph[id(node.args[0])].type.builtin == "seq":
             return len(node.args) - 1
-        if node.tag == "call" and self.graph[id(node.args[0])].type.builtin == "range":
-            pos = [v for v in node.args[1:] if v.tag != "option"]
-            kw = {v.value: v.args[0] for v in node.args[1:] if v.tag == "option"}
-            if len(pos) == 2:
-                lo, hi = _static_int(pos[0]), _static_int(pos[1])
-                step = _static_int(kw["step"]) if "step" in kw else 1
-                if lo is not None and hi is not None and step is not None and step != 0:
-                    return max(0, (hi - lo) // step + 1)
         return "?"
 
     def builtin_unary_return(self, name, elem, at):
@@ -558,11 +726,13 @@ class Checker:
             self.effects.append(name or "proc")
         if name in ("typeOf", "check"):
             g, e = len(self.guards), len(self.effects)
-            old = self.pure
-            self.pure = False
-            self.visit(pos[0], s)
-            self.pure = old
-            del self.guards[g:], self.effects[e:]
+            old = self.pure, self.writes
+            self.pure, self.writes = False, self.writes.copy()
+            try:
+                self.visit(pos[0], s)
+            finally:
+                self.pure, self.writes = old
+                del self.guards[g:], self.effects[e:]
             return STR if name == "typeOf" else Type("Judgment")
         if name in REDUCTIONS:
             b, body = pos
@@ -570,7 +740,9 @@ class Checker:
                 raise FormaError(b.at, "E_ARG", "Expected an index such as i in 1..n.")
             inner = Scope(s)
             self.binder(replace(b, args=b.args[1:], value=b.args[0].value), inner)
-            body_type = self.visit(body, inner)
+            self.invalidate_loop_writes(body, inner)
+            facts = self.range_facts(inner.names[b.args[0].value], b.args[1])
+            body_type = self.visit_under(body, inner, facts)
             if name == "mean" and body_type.element.name in ("Int", "Binary"):
                 return array(body_type.dims, Type("Rat"))
             return body_type
@@ -616,7 +788,21 @@ class Checker:
             return t.args[-1] if t.args else ANY
         x = vals[0] if vals else ANY
         if name in ("sqrt", "log") and x.name not in ("Complex", "Imaginary"):
-            self.guards.append(pos[0].text.strip() + (" >= 0" if name == "sqrt" else " > 0"))
+            arg_txt = pos[0].text.strip()
+            op = ">=" if name == "sqrt" else ">"
+            self.add_guard(f"{arg_txt} {op} 0", [(self.key(pos[0], s), op, 0)])
+        if name == "tan":
+            arg_txt = pos[0].text.strip()
+            self.add_guard(
+                f"cos({arg_txt}) != 0", [(("call", "cos", self.key(pos[0], s)), "!=", 0)]
+            )
+        if name in ("asin", "acos") and x.name not in ("Complex", "Imaginary"):
+            arg_txt = pos[0].text.strip()
+            arg_key = self.key(pos[0], s)
+            self.add_guard(
+                f"-1 <= {arg_txt} <= 1",
+                [(arg_key, ">=", -1), (arg_key, "<=", 1)],
+            )
         if name in ("diff", "integrate", "limit", "root") and vals[1].name in (
             "Binary",
             "Int",
