@@ -4,7 +4,7 @@ reader := loadCTC(ink.deep, ".forma-local/reader-v2.npz")
 extractText(figure) := ink.readText(reader, figure)
 
 # Replace this path with a tightly cropped handwritten line of your own.
-sample := readImage(".forma-local/iam/lines/d04-075-08.png")
+sample := readImage("docs/graphs/iam/e06-041-04.png")
 result := extractText(sample)
 print(result.text)
 print("Mean peak confidence", result.confidence)

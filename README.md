@@ -184,6 +184,39 @@ forma run examples/handwriting/evaluate.forma
 
 `prepare.forma` downloads about 691 MB from the [IAM 3.0 release](https://zenodo.org/records/19003721) (CC BY-NC 4.0). The images and best checkpoint stay in `.forma-local/`. Once trained, [read.forma](examples/handwriting/read.forma) accepts a figure containing one cropped line of English handwriting and returns text and a confidence score. Run the reader again without retraining. See [measured accuracy and limitations](docs/handwriting.md#measure-the-errors).
 
+### Handwriting examples
+
+The [gallery script](examples/handwriting/gallery.forma) reads these four lines from the second IAM validation split. Run `forma run examples/handwriting/gallery.forma` after training. The output preserves the reader’s spacing and spelling.
+
+| Handwriting | Recognized text |
+| --- | --- |
+| ![Handprinted line reading the water or along the ground](docs/graphs/iam/e06-041-04.png) | `the water or along the ground .` |
+| ![Cursive line reading deals with a similar theme](docs/graphs/iam/d07-102-07.png) | `deals with a similar theme .` |
+| ![Joined handwriting reading over the binding, or the whole codex rebound](docs/graphs/iam/d01-123-07.png) | `over the binding , or the whole codex rebound .` |
+| ![Handwriting reading text with absolute precision](docs/graphs/iam/d01-052-07.png) | `text with absolule precision .` |
+
+The last line contains a real error. The reader substituted **l** for the **t** in “absolute.” The four examples were selected to illustrate different handwriting styles. On the full **1,861-line test split**, the original reader had 11.08% character error and 34.17% word error. The [new model with three-view decoding](docs/handwriting.md#measure-the-errors) reduced these to **8.10%** and **25.82%**.
+
+Images and reference text from U.-V. Marti and H. Bunke, [IAM Handwriting Database 3.0](https://zenodo.org/records/19003721), under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The PNGs retain their original pixels and line IDs. Embedded metadata was removed. The dataset’s noncommercial terms apply to these samples.
+
+## Draw a neural network
+
+With the `plots` extra installed, run the [diagram script](examples/handwriting/diagram.forma) to save an editable SVG, a vector PDF and a 300 dpi PNG. No training or dataset is required.
+
+```sh
+forma run examples/handwriting/diagram.forma
+```
+
+[![Handwriting network with convolutional feature maps, identity shortcuts and a time-by-class output](docs/graphs/reader-architecture.png)](docs/graphs/reader-architecture.svg)
+
+`networkDiagram` returns an ordinary Forma figure. Try a dense classifier in the REPL or see [network diagrams for papers](docs/network-diagrams.md) for traced operations, named branches, grayscale output and export settings.
+
+```forma
+fig := networkDiagram([4, 8, 2], title: "Dense classifier")
+show(fig)
+save(fig, "classifier.pdf")
+```
+
 ## Heat flow
 
 The [heat example](examples/heat.forma) models a rod with both ends held at zero temperature. The heatmap shows the rod cooling over time with `k = 1`. The curves track the midpoint for three values of `k`. A higher value makes the center cool faster.

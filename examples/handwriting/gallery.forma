@@ -1,0 +1,16 @@
+# Read the four public IAM samples in the README with the trained checkpoint.
+import Ink as ink
+
+reader := loadCTC(ink.deep, ".forma-local/reader-v2.npz")
+samples := [
+    "docs/graphs/iam/e06-041-04.png",
+    "docs/graphs/iam/d07-102-07.png",
+    "docs/graphs/iam/d01-123-07.png",
+    "docs/graphs/iam/d01-052-07.png"
+]
+do {
+    for path in samples {
+        result := ink.readText(reader, readImage(path))
+        print(result.text)
+    }
+}

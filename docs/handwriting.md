@@ -9,7 +9,9 @@ Start in the repository root with [Forma installed](../README.md#run-forma-on-di
 | Check a derivative | [neuron.forma](../examples/handwriting/neuron.forma) | One loss and two gradients |
 | Get the data | [prepare.forma](../examples/handwriting/prepare.forma) | Grayscale line images and four lists of labels |
 | Design the model | [Ink.forma](../examples/handwriting/Ink.forma) | Reusable network, loss and reader functions |
-| Fit the parameters | [train.forma](../examples/handwriting/train.forma) | `.forma-local/reader.npz` |
+| Fit the parameters | [train.forma](../examples/handwriting/train.forma) | `.forma-local/reader-v2.npz` |
+| Draw the model | [diagram.forma](../examples/handwriting/diagram.forma) | Editable SVG, vector PDF and a 300 dpi PNG |
+| Read the README samples | [gallery.forma](../examples/handwriting/gallery.forma) | Four predictions from the second validation split |
 | Read one line | [read.forma](../examples/handwriting/read.forma) | Text and mean peak confidence |
 | Check accuracy | [evaluate.forma](../examples/handwriting/evaluate.forma) | Character and word error rates |
 
@@ -85,7 +87,7 @@ Open `.forma-local/iam/train.tsv` locally. Each row has an ID, a tab and the exp
 
 ## Turn pixels into neurons
 
-Read [Ink.forma](../examples/handwriting/Ink.forma) from the top. The image loader turns a tightly cropped line into ink intensity, with zero for paper. It resizes the writing to 44 pixels high, caps its width at 1,280 pixels and adds a small margin. The resulting tensor has dimensions `[batch, 1, 48, width]`. A tensor here is a rectangular array of numbers. The second dimension counts color channels.
+Open [Ink.forma](../examples/handwriting/Ink.forma). The current reader is `deep`. The smaller `network` function remains available for the original checkpoint. The image loader turns a tightly cropped line into ink intensity, with zero for paper. It resizes the writing to 44 pixels high, caps its width at 1,280 pixels and adds a small margin. The resulting tensor has dimensions `[batch, 1, 48, width]`. A tensor here is a rectangular array of numbers. The second dimension counts color channels.
 
 One neuron saw one number. A convolutional neuron looks at a small rectangle, multiplies each input by a learned weight and adds the products. A 3 by 3 patch with one channel uses nine weights. Sliding the same nine weights across the image lets the same neuron find a stroke anywhere. Each output channel gets its own filter.
 
@@ -106,14 +108,22 @@ Follow a batch through the network. Here `W` is the padded width. The network tr
 | Edges and a 2 by 2 pool | 32 | 24 | W/2 |
 | Curves and a 2 by 2 pool | 64 | 12 | W/4 |
 | Stroke features and a 2 by 1 pool | 96 | 6 | W/4 |
-| Letter features and a 2 by 1 pool | 128 | 3 | W/4 |
+| Letter features and a 2 by 1 pool | 160 | 3 | W/4 |
 | Line features and a 3 by 1 pool | 192 | 1 | W/4 |
 
 Why stop shrinking the width? Each remaining column becomes a time step. We need enough steps for letters, spaces and gaps between repeated letters.
 
-The `context` function adds a learned change to the original features. These shortcut connections give gradients a direct path through the network. Horizontal dilations of 1, 2, 4 and 1 let a five-column filter see increasing spans of nearby writing. `dropout` randomly removes some responses during training. It switches off at inference.
+Before the height reaches one, three `refine` blocks each combine two 3 by 3 convolutions with an identity shortcut. The result is `relu(x + change)`. The direct path preserves a fine stroke even when a later convolution picks up a different feature.
+
+The `context` function now repeats six times. A 1 by 5 filter with a dilation of 8 samples five positions spread over 33 columns. Dilations of 1, 2, 4, 8, 2 and 1 let the network borrow information from surrounding letters and then revisit local details. `dropout` randomly removes some responses during training. It switches off at inference.
 
 The last convolution assigns a score to each character and an extra blank symbol. A bias shifts each class score. `toSequence` rearranges the result into `[time, batch, classes]`. These raw scores are called logits.
+
+### Draw the model before training
+
+Run `forma run examples/handwriting/diagram.forma`. Follow the [diagram tutorial](network-diagrams.md) to trace your own function. For this figure, an example width of 768 pixels yields 192 time positions, each with 80 scores.
+
+[![The deeper handwriting network, from a single-channel image to 192 rows of class logits](graphs/reader-architecture.png)](graphs/reader-architecture.svg)
 
 ## Choose a loss for unaligned text
 
@@ -134,7 +144,8 @@ The [training script](../examples/handwriting/train.forma) supplies the network 
 ```forma
 import Ink as ink
 
-best := trainCTC(ink.network, ink.objective, ".forma-local/iam", ".forma-local/reader.npz", epochs: 48, batch: 24, rate: 0.001, seed: 42)
+best := trainCTC(ink.deep, ink.objective, ".forma-local/iam", ".forma-local/reader-v2.npz",
+    epochs: 72, batch: 24, rate: 0.001, seed: 42, augment: "elastic", ema: 0.99)
 print("Best epoch", best.epoch, "validation CER", best.cer, "saved to", best.path)
 ```
 
@@ -142,7 +153,8 @@ Before a full run you can check the installation cheaply. Start `forma repl -I e
 
 ```forma
 import Ink as ink
-trial := trainCTC(ink.network, ink.objective, ".forma-local/iam", ".forma-local/trial.npz", epochs: 1, batch: 2, limit: 8, device: "cpu")
+trial := trainCTC(ink.deep, ink.objective, ".forma-local/iam", ".forma-local/trial.npz",
+    epochs: 1, batch: 2, limit: 8, device: "cpu", augment: "elastic", ema: 0.99)
 print(trial.path)
 ```
 
@@ -152,10 +164,11 @@ Eight lines are enough to test the pipeline. To learn to read, exit the REPL wit
 forma run examples/handwriting/train.forma
 ```
 
-1. Shuffle lines of similar widths and group them into batches of 24. Padding to a common width now wastes fewer pixels. Random slant, scale and vertical shifts introduce variety.
+1. Shuffle lines of similar widths and group them into batches of 24. Padding to a common width now wastes fewer pixels. With `augment: "elastic"`, the trainer varies width, slant and stroke thickness and smoothly displaces nearby pixels to simulate changes in the baseline and letter spacing. It recomputes the valid CTC length after stretching each line. Validation and test images receive no random changes.
 2. Run the forward pass. Measure CTC loss against the correct text. Backpropagate to get a gradient `g` for each weight.
 3. Ordinary minibatch stochastic gradient descent would update `w` to `w - rate*g`. Adam keeps a running mean `m` of the gradients and a running mean `v` of their squares. It corrects both for their initial zeros and divides each step by an estimate of the gradient scale.
-4. After one full pass through the training set, called an epoch, switch off dropout and measure validation error. Replace the checkpoint only when the validation character error rate improves.
+4. Keep a second copy of the model for evaluation. After the first update, each new weight in this copy is `0.99*previousAverage + 0.01*currentWeight`. This exponential moving average (EMA) also smooths batch normalization statistics. Adam continues to update the original weights. Use `ema: 0` to turn averaging off.
+5. After one full pass through the training set, called an epoch, switch off dropout and measure validation error on the averaged model with one view. Replace the checkpoint only when the validation character error rate improves.
 
 For update number `t` starting at 1, the [Adam implementation](../forma/tensors.py) computes the following element by element. The right side of each line uses the values available at that step.
 
@@ -167,11 +180,11 @@ vHat  = v/(1 - 0.999^t)
 wNext = w - rate*mHat/(sqrt(vHat) + 1e-8)
 ```
 
-The learning rate warms up over the first 100 updates or the whole run if shorter. A cosine schedule gradually brings it toward a tenth of the requested rate. The full network has 1,720,688 trainable numbers. Each epoch contains 257 updates, including a smaller final batch.
+The learning rate warms up over the first 100 updates or the whole run if shorter. A cosine schedule gradually brings it toward a tenth of the requested rate. The full network has 2,310,512 trainable numbers. Each epoch contains 257 updates, including a smaller final batch.
 
 The default `device: "auto"` selects CUDA when available and falls back to CPU. A supported NVIDIA GPU speeds up a full run. Follow the [PyTorch installation selector](https://pytorch.org/get-started/locally/) for a build matching your system. Use `device: "cuda"` to require CUDA. Lower `batch` if memory is tight. The seed makes comparisons easier, though different devices can produce different results.
 
-The checkpoint stores weights, normalization statistics, the alphabet and the network description. Training starts from scratch on each call. Give a new experiment another filename to preserve your current model. You can interrupt after a saved epoch and still use that checkpoint for inference. Loading requires the same network definition.
+The checkpoint stores weights, normalization statistics, the alphabet and the network description. Training starts from scratch on each call. Give a new experiment another filename to preserve your current model. You can interrupt after a saved epoch and still use that checkpoint for inference. Loading requires the same network definition. For the original reader, keep `loadCTC(ink.network, ".forma-local/reader.npz")`. For the new reader, use `ink.deep` and `reader-v2.npz`. You can keep both checkpoints side by side.
 
 ## Read your own handwriting
 
@@ -193,9 +206,9 @@ Load the weights once. Change the filename on the `readImage` line to a PNG or J
 
 ```forma
 import Ink as ink
-reader := loadCTC(ink.network, ".forma-local/reader.npz")
+reader := loadCTC(ink.deep, ".forma-local/reader-v2.npz")
 extractText(figure) := ink.readText(reader, figure)
-picture := readImage(".forma-local/iam/lines/d04-075-08.png")
+picture := readImage("docs/graphs/iam/e06-041-04.png")
 answer := extractText(picture)
 print(answer.text)
 print(answer.confidence)
@@ -203,7 +216,9 @@ print(answer.confidence)
 
 `readImage` creates a Forma `Figure`. Use `show(picture)` to check the crop. If you already have a figure, pass it directly to `extractText`. The reader can rasterize a plot, but the model learned from handwriting and axes or labels can confuse it. Inference stays on the local machine.
 
-The decoder takes the highest-scoring class at each frame and collapses repeats and blanks. For each emitted character it keeps the largest softmax probability in that run. `confidence` is the arithmetic mean of those peaks, or 0 for an empty result. It ignores characters the model missed entirely. **A confidence score of 0.95 does not mean a 95% chance of a correct line.** In one run, the demo scored about 0.946 and still substituted the final character. Compare the prediction with the matching ID in `validation2.tsv`.
+`ink.readText` uses `decodeCTC(reader, picture, views: 3)`. It averages the class probabilities from the original line and two copies shifted in opposite directions by one row and 1.5 columns. Adjacent frames can disagree about the center of a letter. To compensate for the resulting broader peaks, the decoder multiplies the blank score by `exp(-0.6)` before choosing each label. These settings were compared on validation data. Use `decodeCTC(reader, picture)` for a single forward pass without the blank adjustment.
+
+For each character run, `confidence` uses the largest probability assigned to the emitted character. The combined score averages those peaks. An empty result receives 0. It ignores characters the model missed entirely. **A high score does not guarantee a correct line.** Try `forma run examples/handwriting/gallery.forma` and compare the four predictions to the [README images](../README.md#handwriting-examples). In the fourth example the model reads “absolute” as “absolule”.
 
 ## Measure the errors
 
@@ -215,11 +230,14 @@ forma run examples/handwriting/evaluate.forma
 
 Character error rate (CER) counts insertions, deletions and substitutions needed to turn the reference into the prediction, divided by the total number of reference characters. For example, `book` becoming `bok` costs one deletion, giving a CER of 25%. Word error rate (WER) uses whitespace-separated words. In this example the entire word is wrong, so WER is 100%. Both metrics pool edits and reference lengths across the split. Punctuation, case and IAM’s spacing affect the scores.
 
-One run of the supplied 48-epoch script with seed 42 and CUDA produced these results. The trainer retained epoch 41. Later epochs improved training loss while validation performance fluctuated.
+The 72-epoch CUDA run with seed 42 selected epoch 72 using the lowest single-view validation CER (7.37%, with 26.21% WER). Three-view decoding on the same validation set gave 6.71% CER and 24.51% WER. The table compares the original checkpoint and the new one on the same 1,861 held-out test lines.
 
-| Split | Lines | CER | WER |
-| --- | ---: | ---: | ---: |
-| Validation 1, used to select the checkpoint | 900 | 9.37% | 32.76% |
-| Test, evaluated after selection | 1,861 | 11.08% | 34.17% |
+| Reader | Parameters | Character errors / 81,676 | Word errors / 17,616 | Entire lines correct |
+| --- | ---: | ---: | ---: | ---: |
+| Original, one view | 1,720,688 | 9,051 (11.08%) | 6,020 (34.17%) | 160 |
+| Deeper model, one view | 2,310,512 | 7,032 (8.61%) | 4,789 (27.19%) | 249 |
+| Deeper model, three views | 2,310,512 | 6,613 (8.10%) | 4,549 (25.82%) | 296 |
+
+The new model and training recipe account for 2,019 fewer character edits. Three-view decoding saves another 419 edits at the cost of two extra forward passes. To reproduce the single-view result, change `views: 3` to `views: 1` in [evaluate.forma](../examples/handwriting/evaluate.forma). These measurements describe individual runs. Changing the seed, hardware or library versions can change the scores.
 
 Use the prediction as a first transcription and review it. For a next experiment, train a second model with a different dropout rate, save it separately and compare the validation scores. Leave the test set aside while choosing settings.
