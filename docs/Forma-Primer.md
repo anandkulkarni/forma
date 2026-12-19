@@ -397,6 +397,7 @@ Choose a question below. Each link opens a short exercise with its own definitio
 - [Choose a branch from an assumption](tutorials.md#choose-a-branch-from-an-assumption) · Which branch runs when `x` is known to exceed 2? Then compare two measured vectors with a tolerance.
 - [Count roots in an interval](tutorials.md#count-roots-in-an-interval) · How many times does the sine curve meet `x/2`? Check coverage before counting the returned values.
 - [Differentiate a path](tutorials.md#differentiate-a-path) · Where does a moving point head next? Differentiate both coordinates of `[t,t^2]`, then evaluate at 2.
+- [Find a peak with exponential decay](tutorials.md#find-a-peak-with-exponential-decay) · When does `x*exp(-x)` stop growing? Compare the stationary point with both endpoints.
 
 ## Keep going
 

@@ -1022,6 +1022,7 @@ Each example uses the definitions in its linked tutorial. These cases extend the
 - [Choose a branch from an assumption](tutorials.md#choose-a-branch-from-an-assumption) · `near([1,2], [1,2.001], atol: 0.01)`. Assumptions apply only in their scope. A symbolic branch must not update a variable outside that branch. Array comparisons require equal shapes and test every entry.
 - [Count roots in an interval](tutorials.md#count-roots-in-an-interval) · `solve(sin(x)=x/2, x in interval(-pi,pi))`. A complete interval result requires proof that no other admissible roots remain. An unresolved subinterval must prevent complete coverage.
 - [Differentiate a path](tutorials.md#differentiate-a-path) · `diff([t,t^2], t)`. Componentwise derivatives preserve array shape. One-sided real limits must respect the domain. Step derivatives exclude possible jumps.
+- [Find a peak with exponential decay](tutorials.md#find-a-peak-with-exponential-decay) · `exact(solve(Peak()))`. An exact maximum requires a complete stationary set and endpoint comparisons. A numerical SLSQP fallback on supported smooth constraints gives a candidate without an exact global bound.
 
 ### Diagnostics that teach the syntax
 

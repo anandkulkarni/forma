@@ -425,6 +425,10 @@ class Search:
             return solve(self, goals)
         if self.method not in ("auto", "exact", "linear", "polynomial", "qp"):
             return self.unsupported("unknown method")
+        smooth_controls_ok = not (
+            opts.keys()
+            - {"method", "backend", "steps", "seconds", "start", "atol", "rtol", "guarantee"}
+        )
         can_smooth_auto = (
             self.method == "auto"
             and self.engine.mode != "exact"
@@ -433,18 +437,30 @@ class Search:
             and bool(m.vars)
             and len(m.objectives) == 1
             and "policy" not in opts
-            and not (
-                opts.keys()
-                - {"method", "backend", "steps", "seconds", "start", "atol", "rtol", "guarantee"}
-            )
+            and smooth_controls_ok
+        )
+        nonlinear = bool(m.vars) and any(
+            not g.is_polynomial(*m.vars) or sp.Poly(g, *m.vars).total_degree() > 1 for g in goals
+        )
+        nonpolynomial = any(not g.is_polynomial(*m.vars) for g in goals)
+        can_constrained_smooth_auto = (
+            self.method == "auto"
+            and self.engine.mode != "exact"
+            and not self.discrete
+            and bool(m.constraints)
+            and bool(m.vars)
+            and len(m.objectives) == 1
+            and "policy" not in opts
+            and smooth_controls_ok
+            and nonpolynomial
         )
         exact_controls_ok = not (
             opts.keys() - {"method", "backend", "steps", "seconds", "policy", "guarantee"}
         )
-        if not exact_controls_ok and not can_smooth_auto:
+        if not exact_controls_ok and not can_smooth_auto and not can_constrained_smooth_auto:
             return self.unsupported("incompatible controls for exact optimization")
         has_float = any(c.has(sp.Float) for c in [*goals, *m.constraints])
-        if has_float and not can_smooth_auto:
+        if has_float and not can_smooth_auto and not can_constrained_smooth_auto:
             return self.unsupported("exact optimization needs exact data")
         if any(c is sp.false for c in m.constraints):
             return self.report("infeasible")
@@ -454,9 +470,15 @@ class Search:
             from .training import bfgs
 
             return bfgs(self, goals[0], fallback_reason="numerical controls or approximate data")
-        nonlinear = any(
-            not g.is_polynomial(*m.vars) or sp.Poly(g, *m.vars).total_degree() > 1 for g in goals
-        )
+        if (not exact_controls_ok or has_float) and can_constrained_smooth_auto:
+            from .smooth_opt import solve_constrained_smooth
+
+            res = solve_constrained_smooth(
+                self, goals[0], fallback_reason="numerical controls or approximate data"
+            )
+            if res is not None:
+                return res
+            return self.unsupported("smooth constrained optimization failed")
         if nonlinear or self.method in ("polynomial", "qp"):
             if self.method == "linear" or len(goals) != 1:
                 return self.unsupported("unsupported objective class")
@@ -467,12 +489,31 @@ class Search:
             if self.method == "qp":
                 return self.convex_qp(goals[0])
             result = self.polynomial(goals[0])
+            if (
+                result["termination"] == "unsupported"
+                and self.method in ("auto", "exact")
+                and len(m.vars) == 1
+                and not has_float
+            ):
+                from .smooth_opt import solve_univariate_smooth
+
+                exact_smooth = solve_univariate_smooth(self, goals[0])
+                if exact_smooth is not None:
+                    return exact_smooth
             if result["termination"] == "unsupported" and can_smooth_auto:
                 from .training import bfgs
 
                 smooth_result = bfgs(self, goals[0], fallback_reason="smooth nonlinear objective")
                 if smooth_result["termination"] != "unsupported":
                     return smooth_result
+            if result["termination"] == "unsupported" and can_constrained_smooth_auto:
+                from .smooth_opt import solve_constrained_smooth
+
+                constrained_res = solve_constrained_smooth(
+                    self, goals[0], fallback_reason="smooth constrained nonlinear objective"
+                )
+                if constrained_res is not None:
+                    return constrained_res
             return result
         try:
             return self.linear(goals)

@@ -410,3 +410,25 @@ Vec[2, Real] [1, 4]
 The square root approaches zero from the right. Trying the left side leaves its real domain.
 
 Componentwise derivatives preserve array shape. One-sided real limits must respect the domain. Step derivatives exclude possible jumps.
+
+## Find a peak with exponential decay
+
+When does `x*exp(-x)` stop growing? Compare the stationary point with both endpoints.
+
+```forma
+model Peak() {
+    decision x
+    constraint domain: 0 <= x <= 3
+    maximize height: x*exp(-x)
+}
+r := exact(solve(Peak()))
+print(r.status, r.point.x, simplify(r.objectives.height - exp(-1)))
+```
+
+```text
+optimal 1 0
+```
+
+The derivative is `(1-x)*exp(-x)`. It changes from positive to negative at 1. The optional solvers extra enables numerical fallback outside exact mode.
+
+An exact maximum requires a complete stationary set and endpoint comparisons. A numerical SLSQP fallback on supported smooth constraints gives a candidate without an exact global bound.
