@@ -4,7 +4,7 @@
 
 In this lesson you’ll build the volume formula, try a few cuts, find the best one, and check it two ways. The first four sections need only basic algebra. The later sections introduce the calculus as you use it.
 
-[Start the CLI](#1-start-the-cli) · [Define a function](#2-give-a-formula-a-name) · [Compare cuts](#3-try-several-cuts) · [Solve an equation](#4-find-where-the-slope-is-zero) · [Print the results](#5-print-each-critical-point) · [Practice](#9-try-a-larger-sheet)
+[Start the CLI](#1-start-the-cli) · [Define a function](#2-give-a-formula-a-name) · [Choose an operator](#define-compare-or-update) · [Compare cuts](#3-try-several-cuts) · [Solve an equation](#4-find-where-the-slope-is-zero) · [Print the results](#5-print-each-critical-point) · [Practice](#9-try-a-larger-sheet)
 
 ## 1. Start the CLI
 
@@ -51,6 +51,35 @@ print(volume(0), volume(6))
 Read `:=` as “define.” The first line names a number. The second defines a function of one input, `t`. On the third line, Forma substitutes 2 for `t` and computes `2 * 8^2`, or **128 cubic units**.
 
 Write multiplication with `*` and powers with `^`. Parentheses keep the side length together before squaring. The possible cuts run from 0 to 6. Both endpoints give zero volume, for different reasons. At 0 the box has no height. At 6 it has no base.
+
+### Define, compare, or update?
+
+Suppose you want to try a cut of 3 while remembering the original cut of 2. Choose the operator by what you want to do.
+
+| Write | What happens |
+| --- | --- |
+| `cutSize := 2` | **Define** a name. You already did this above. Use `:=` for functions too. |
+| `cutSize = 3` | **Compare** two values. This gives `false` and leaves `cutSize` at 2. |
+| `cutSize == 3` | **Compare** using the other spelling of `=`. Both work in equations and conditions. |
+| `trial <- trial + 1` | **Update** a local variable that you created with `var` inside a block. |
+
+```forma
+print(cutSize = 2, cutSize == 2)
+print(cutSize == 3, cutSize)
+do {
+    var trial := cutSize
+    trial <- trial + 1
+    print(trial, cutSize)
+}
+```
+
+```text
+true true
+false 2
+3 2
+```
+
+The line `var trial := cutSize` starts `trial` at 2. Forma evaluates `trial + 1` first, then stores 3 in `trial`. After the `do` block ends, `trial` goes out of scope and `cutSize` is still 2. Writing `cutSize <- 3` would be an error because you defined `cutSize` without `var`.
 
 ## 3. Try several cuts
 
@@ -122,7 +151,7 @@ complete
 set(2, 6)
 ```
 
-Notice both operators in `critical := solve(slope = 0, …)`. The outer `:=` saves a report. The inner `=` states the equation. A dot reads a field of the report.
+In `critical := solve(slope = 0, …)`, the outer `:=` saves a report. The inner `=` states the equation. You can also write `solve(slope == 0, x in interval(0, 6))` and get the same roots. A dot reads a field of the report.
 
 `complete` means the solver accounted for every solution in the requested domain. When coverage is `partial` or `unknown`, finding no values does not establish that there are no roots.
 
