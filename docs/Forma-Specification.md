@@ -995,6 +995,7 @@ Each example uses the definitions in its linked tutorial. These cases extend the
 
 - [Check an integral](tutorials.md#check-an-integral) · `integrate(x^2, x, 0, 1, guarantee: "verified")`. A verified exact result must pass the derivative and endpoint checks. An interval estimate carries `checked_enclosure` only when a bound was established.
 - [Predict a vector length](tutorials.md#predict-a-vector-length) · `typeOf(twice(3, [2, 4, 6]))`. A call with a known length of 3 must reject a two-element input with `E_SHAPE`. Unknown dimensions can leave index obligations open.
+- [Approach an open boundary](tutorials.md#approach-an-open-boundary) · `solve(Cut()).bound`. A strict constraint excludes its boundary. Forma may report the infimum 0 here, but must never return 0 as a feasible cut.
 
 ### Diagnostics that teach the syntax
 

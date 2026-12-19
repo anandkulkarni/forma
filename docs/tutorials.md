@@ -59,3 +59,25 @@ Vec[3, Real]
 ```
 
 A call with a known length of 3 must reject a two-element input with `E_SHAPE`. Unknown dimensions can leave index obligations open.
+
+## Approach an open boundary
+
+Does a smallest positive cut exist? Compare `r.bound` with `r.hasPoint` before reading a point.
+
+```forma
+model Cut() {
+    decision x
+    constraint positive: x > 0
+    minimize cost: x
+}
+r := solve(Cut())
+print(r.bound, r.hasPoint, r.diagnostics)
+```
+
+```text
+0 false unattained
+```
+
+Replace `>` with `>=` and run the full example again. Now the least cost is attained at zero.
+
+A strict constraint excludes its boundary. Forma may report the infimum 0 here, but must never return 0 as a feasible cut.

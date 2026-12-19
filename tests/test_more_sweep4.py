@@ -311,19 +311,26 @@ class ModelSweep4Tests(unittest.TestCase):
         self.assertEqual(report["status"], "optimal")
         self.assertEqual(show(report["point"]["x"]), "3")
 
-    def test_strict_and_nonlinear_constraints_unsupported(self):
-        # The exact LP route needs closed linear constraints; an open
-        # half-line x > 1 has no attained minimum and must not be
-        # silently closed, and x^2 <= 1 is not linear.
-        for constraint in ("x > 1", "x^2 <= 1"):
-            with self.subTest(constraint=constraint):
-                report = Session().submit(
-                    f"model M(){{decision x; constraint c: {constraint};"
-                    " minimize f: x}; solve(M())"
-                )
-                self.assertEqual(report["status"], "unknown")
-                self.assertEqual(report["termination"], "unsupported")
-                self.assertFalse(report["hasPoint"])
+    def test_strict_unattained_and_nonlinear_constraints(self):
+        # An open half-line x > 1 has finite unattained infimum 1 and must not
+        # be silently closed (spec section 11). A nonlinear constraint x^2 <= 1
+        # stays outside the exact linear solver.
+        open_report = Session().submit(
+            "model M(){decision x; constraint c: x > 1; minimize f: x}; solve(M())"
+        )
+        self.assertEqual(open_report["status"], "unknown")
+        self.assertEqual(open_report["termination"], "completed")
+        self.assertEqual(open_report["diagnostics"], "unattained")
+        self.assertEqual(open_report["bound"].term, 1)
+        self.assertEqual(open_report["trace"]["boundDirection"], "lower")
+        self.assertFalse(open_report["hasPoint"])
+
+        nl_report = Session().submit(
+            "model M(){decision x; constraint c: x^2 <= 1; minimize f: x}; solve(M())"
+        )
+        self.assertEqual(nl_report["status"], "unknown")
+        self.assertEqual(nl_report["termination"], "unsupported")
+        self.assertFalse(nl_report["hasPoint"])
 
     def test_integer_optimum_rounds_up_not_down(self):
         # Smallest integer with 2x >= 3 is 2, not the continuous 3/2.

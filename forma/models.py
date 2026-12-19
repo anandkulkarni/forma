@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from hashlib import sha256
 from itertools import combinations
-from math import isfinite
+from math import isfinite, lcm
 from time import perf_counter
 
 import sympy as sp
@@ -57,7 +57,8 @@ def instantiate(engine, n, env):
                     problem.constraints.extend([var >= 0, var <= 1])
             else:
                 value = engine.eval(expr, context)
-                problem.constraints.extend(value.guards)
+                for guard in value.guards:
+                    problem.constraints.extend(sp.And.make_args(guard))
                 if k == "constraint":
                     truth(value, m.at, True)
                     problem.constraints.extend(sp.And.make_args(value.term))
@@ -100,6 +101,74 @@ def rows_for(constraints, xs):
         if isinstance(condition, (sp.GreaterThan, sp.Equality)):
             rows.append(linear.negate(row))
     return rows
+
+
+def split_linear_constraints(constraints, xs):
+    """Split rational linear constraints into weak (<=), strict (<), and disequality (!=) forms."""
+    weak_rows, strict_rows, neqs = [], [], []
+    for condition in constraints:
+        if condition is sp.true:
+            continue
+        if condition is sp.false:
+            raise linear.Infeasible()
+        if isinstance(condition, (sp.Equality, sp.LessThan, sp.GreaterThan)):
+            coeffs, k = coefficients(condition.lhs - condition.rhs, xs)
+            row = (*coeffs, -k)
+            if isinstance(condition, (sp.LessThan, sp.Equality)):
+                weak_rows.append(row)
+            if isinstance(condition, (sp.GreaterThan, sp.Equality)):
+                weak_rows.append(linear.negate(row))
+        elif isinstance(condition, (sp.StrictLessThan, sp.StrictGreaterThan)):
+            coeffs, k = coefficients(condition.lhs - condition.rhs, xs)
+            row = (*coeffs, -k)
+            if isinstance(condition, sp.StrictLessThan):
+                strict_rows.append(row)
+            else:
+                strict_rows.append(linear.negate(row))
+        elif isinstance(condition, sp.Unequality):
+            coeffs, k = coefficients(condition.lhs - condition.rhs, xs)
+            if not any(coeffs):
+                if k == 0:
+                    raise linear.Infeasible()
+                continue
+            neqs.append((coeffs, -k))
+        else:
+            raise linear.Capacity()
+    return weak_rows, strict_rows, neqs
+
+
+def tighten_discrete_constraints(weak_rows, strict_rows, neqs, discrete):
+    """Reduce pure-integer strict inequalities and disequalities without approximation."""
+    discrete_set = set(discrete)
+    out_weak = list(weak_rows)
+    rem_strict, rem_neqs, discrete_neqs = [], [], []
+    for row in strict_rows:
+        coeffs, rhs = row[:-1], row[-1]
+        nz = [j for j, c in enumerate(coeffs) if c != 0]
+        if not nz:
+            if rhs <= 0:
+                raise linear.Infeasible()
+            continue
+        if all(j in discrete_set for j in nz):
+            scale = lcm(*(int(sp.Rational(coeffs[j]).q) for j in nz))
+            scaled_rhs = sp.Rational(rhs) * scale
+            out_weak.append((*(c * scale for c in coeffs), sp.ceiling(scaled_rhs) - 1))
+        else:
+            rem_strict.append(row)
+    for coeffs, rhs in neqs:
+        nz = [j for j, c in enumerate(coeffs) if c != 0]
+        if not nz:
+            if rhs == 0:
+                raise linear.Infeasible()
+            continue
+        if all(j in discrete_set for j in nz):
+            scale = lcm(*(int(sp.Rational(coeffs[j]).q) for j in nz))
+            scaled_rhs = sp.Rational(rhs) * scale
+            if scaled_rhs.q == 1:
+                discrete_neqs.append((tuple(c * scale for c in coeffs), scaled_rhs))
+        else:
+            rem_neqs.append((coeffs, rhs))
+    return out_weak, rem_strict, rem_neqs, tuple(discrete_neqs)
 
 
 def directions(objectives, policy, at):
@@ -249,9 +318,11 @@ class Search:
         termination="completed",
         reason=None,
         certificate=None,
+        bound=None,
+        bound_direction=None,
     ):
         m = self.model
-        values, objectives, bound, gap = None, {}, None, None
+        values, objectives, gap = None, {}, None
         if point is not None:
             sub = m.validate(point, self.trace)
             if sub is None:
@@ -265,6 +336,8 @@ class Search:
                 gap = scalar(0)
                 sign = next(iter(m.objectives.values()))[0]
                 self.trace["boundDirection"] = "lower" if sign == 1 else "upper"
+        if bound is not None and bound_direction is not None:
+            self.trace["boundDirection"] = bound_direction
         if certificate is not None and certificate.get("verified"):
             evidence = "checked_certificate"
             self.trace["certificate"] = certificate
@@ -403,22 +476,120 @@ class Search:
             return self.report("infeasible")
         except linear.Capacity:
             return self.unsupported(
-                "requires a small rational linear model with closed constraints"
+                "requires a small rational linear model with supported linear constraints"
             )
+
+    def _report_bound(self, min_val, policy):
+        m = self.model
+        if policy.get("policy") == "weighted":
+            return scalar(min_val), "lower"
+        if policy.get("policy") == "lex" or len(m.objectives) != 1:
+            return None, None
+        sign = next(iter(m.objectives.values()))[0]
+        return scalar(sign * min_val), "lower" if sign == 1 else "upper"
 
     def linear(self, goals):
         m = self.model
         self.trace.update(
             method="branch and bound" if self.discrete else "Fourier-Motzkin", priorities=[]
         )
-        rows = rows_for(m.constraints, m.vars)
+        weak_rows, strict_rows, neqs = split_linear_constraints(m.constraints, m.vars)
+        discrete_neqs = ()
+        if self.discrete and (strict_rows or neqs):
+            weak_rows, strict_rows, neqs, discrete_neqs = tighten_discrete_constraints(
+                weak_rows, strict_rows, neqs, self.discrete
+            )
+            if strict_rows or neqs:
+                raise linear.Capacity()
+        has_open = bool(strict_rows or neqs)
         incumbent = None
         policy = self.options.get("policy", {})
         verify_requested = self.options.get("guarantee") == "verified"
         cert = None
+        if has_open:
+            if self.stop():
+                return self.report(termination="limit")
+            feas = linear.witness(weak_rows, strict_rows, neqs)
+            if feas is None:
+                if verify_requested and len(goals) == 1:
+                    from .certificate import certify_lp_open_infeasible
+
+                    cert = certify_lp_open_infeasible(weak_rows, strict_rows, neqs)
+                return self.report("infeasible", certificate=cert)
+            if not m.objectives:
+                return self.report("feasible", feas)
+            closed_rows = [*weak_rows, *strict_rows]
+            for index, goal in enumerate(goals):
+                c, offset = coefficients(goal, m.vars)
+                result = linear.minimize(closed_rows, c, [], self.stop)
+                if result.status == "limit":
+                    point = incumbent
+                    return self.report(
+                        "feasible" if point else "unknown", point, "limit", "search limit"
+                    )
+                if result.status != "optimal":
+                    return self.report(result.status)
+                fixed = (*c, result.bound)
+                face_weak = [*weak_rows, fixed, linear.negate(fixed)]
+                attained = linear.witness(face_weak, strict_rows, neqs)
+                if attained is None:
+                    min_val = result.bound + offset
+                    rep_bound, rep_dir = self._report_bound(min_val, policy)
+                    if policy.get("policy") == "lex":
+                        name = policy["args"][index]
+                        sign = m.objectives[name][0]
+                        value = scalar(sign * min_val)
+                        self.trace["priorities"].append(
+                            {
+                                "objective": name,
+                                "status": "unknown",
+                                "reason": "unattained",
+                                "bound": value,
+                                "boundDirection": "lower" if sign == 1 else "upper",
+                                "conditional": False,
+                            }
+                        )
+                    return self.report(
+                        "unknown",
+                        termination="completed",
+                        reason="unattained",
+                        bound=rep_bound,
+                        bound_direction=rep_dir,
+                    )
+                incumbent = attained
+                if verify_requested and len(goals) == 1 and m.objectives:
+                    from .certificate import certify_lp_optimal
+
+                    cert = certify_lp_optimal(
+                        closed_rows, c, offset, incumbent, strict_rows=strict_rows, neqs=neqs
+                    )
+                weak_rows = face_weak
+                closed_rows.extend([fixed, linear.negate(fixed)])
+                priority = {"minimized": scalar(result.bound + offset), "gap": scalar(0)}
+                if policy.get("policy") == "lex":
+                    name = policy["args"][index]
+                    sign = m.objectives[name][0]
+                    value = scalar(sign * (result.bound + offset))
+                    priority.update(
+                        objective=name,
+                        status="optimal",
+                        value=value,
+                        bound=value,
+                        boundDirection="lower" if sign == 1 else "upper",
+                        degradationAllowance=scalar(0),
+                        conditional=False,
+                    )
+                self.trace["priorities"].append(priority)
+            report = self.report("optimal", incumbent, certificate=cert)
+            if policy.get("policy") == "weighted" and report["hasPoint"]:
+                report.update(bound=self.trace["priorities"][0]["minimized"], gap=scalar(0))
+                report["trace"]["boundDirection"] = "lower"
+            return report
+
+        rows = weak_rows
         for index, goal in enumerate(goals):
             c, offset = coefficients(goal, m.vars)
-            result = linear.minimize(rows, c, self.discrete, self.stop)
+            result = linear.minimize(rows, c, self.discrete, self.stop, discrete_neqs=discrete_neqs)
             if result.status == "limit":
                 point = result.point or incumbent
                 return self.report(
@@ -496,21 +667,59 @@ class Search:
                     return self.unsupported("unknown feasible domain")
             if domain is sp.EmptySet:
                 return self.report("infeasible")
-            if (
-                not isinstance(domain, sp.Interval)
-                or not domain.is_closed
-                or not (domain.start.is_finite and domain.end.is_finite)
-            ):
+            components = domain.args if isinstance(domain, sp.Union) else (domain,)
+            bounded = bool(components) and all(
+                isinstance(comp, sp.Interval) and comp.start.is_finite and comp.end.is_finite
+                for comp in components
+            )
+            if not bounded:
                 if self.method == "auto" and m.constraints and sp.Poly(goal, x).degree() == 2:
                     return self.convex_qp(goal)
                 return self.unsupported("requires a compact feasible interval")
             if self.stop():
                 return self.report(termination="limit")
-            roots = sp.solveset(goal.diff(x), x, domain=domain)
-            if roots is not sp.EmptySet and not isinstance(roots, sp.FiniteSet):
-                return self.unsupported("stationary set is unresolved")
-            candidates = list(dict.fromkeys([domain.start, domain.end, *roots]))
-            best = min(candidates, key=lambda v: goal.subs(x, v))
+            if goal.diff(x) == 0:
+                comp = components[0]
+                if not comp.left_open:
+                    best = comp.start
+                elif not comp.right_open:
+                    best = comp.end
+                else:
+                    best = (comp.start + comp.end) / 2
+                candidates = [best]
+            else:
+                candidates = []
+                for comp in components:
+                    closed_comp = sp.Interval(comp.start, comp.end)
+                    roots = sp.solveset(goal.diff(x), x, domain=closed_comp)
+                    if roots is not sp.EmptySet and not isinstance(roots, sp.FiniteSet):
+                        return self.unsupported("stationary set is unresolved")
+                    candidates.extend([comp.start, comp.end, *roots])
+                candidates = list(dict.fromkeys(candidates))
+                try:
+                    scored = [(v, sp.simplify(goal.subs(x, v))) for v in candidates]
+                    best_val = min(val for _, val in scored)
+                except TypeError:
+                    return self.unsupported("candidate objective values are not comparable")
+                attained_pts = [
+                    v
+                    for v, val in scored
+                    if sp.simplify(val - best_val) == 0 and domain.contains(v) is sp.true
+                ]
+                if not attained_pts:
+                    rep_bound, rep_dir = self._report_bound(best_val, self.options.get("policy", {}))
+                    self.trace.update(
+                        method="endpoints and stationary points",
+                        candidates=tuple(map(scalar, candidates)),
+                    )
+                    return self.report(
+                        "unknown",
+                        termination="completed",
+                        reason="unattained",
+                        bound=rep_bound,
+                        bound_direction=rep_dir,
+                    )
+                best = attained_pts[0]
             diff = sp.factor(goal - goal.subs(x, best))
             cert = None
             if verify_requested:
@@ -519,11 +728,19 @@ class Search:
                 # Independently recover both rational endpoints from the original
                 # affine inequalities before certifying a bound on that interval.
                 try:
-                    endpoints = linear.limits(rows_for(m.constraints, m.vars), 0, [])
+                    w_rows, s_rows, n_rows = split_linear_constraints(m.constraints, m.vars)
+                    endpoints = linear.limits([*w_rows, *s_rows], 0, [])
                 except (linear.Capacity, linear.Infeasible):
                     endpoints = None
-                if endpoints == (domain.start, domain.end):
-                    cert = certify_univariate_interval(goal, x, *endpoints, best)
+                    s_rows, n_rows = (), ()
+                if (
+                    endpoints is not None
+                    and endpoints[0] is not None
+                    and endpoints[1] is not None
+                ):
+                    cert = certify_univariate_interval(
+                        goal, x, *endpoints, best, strict_rows=s_rows, neqs=n_rows
+                    )
             self.trace.update(
                 method="endpoints and stationary points",
                 candidates=tuple(map(scalar, candidates)),
@@ -545,17 +762,19 @@ class Search:
         if n > 8:
             return self.unsupported("exact QP is limited to 8 continuous decisions")
         try:
-            rows = rows_for(m.constraints, m.vars)
+            weak_rows, strict_rows, neqs = split_linear_constraints(m.constraints, m.vars)
         except linear.Infeasible:
             return self.report("infeasible")
         except linear.Capacity:
-            return self.unsupported("exact QP requires closed rational linear constraints")
+            return self.unsupported("exact QP requires rational linear constraints")
+        rows = [*weak_rows, *strict_rows]
         if len(rows) > 12:
             return self.unsupported("exact QP is limited to 12 linear constraint rows")
         from .certificate import (
             _exact_ldl_pivots,
             _to_fraction,
             certify_lp_infeasible,
+            certify_lp_open_infeasible,
             verify_convex_qp_kkt,
         )
 
@@ -567,24 +786,54 @@ class Search:
             return self.unsupported("exact QP requires a strictly positive definite quadratic")
         verify_requested = self.options.get("guarantee") == "verified"
         self.trace.update(method="exact active-set KKT QP")
+        has_open = bool(strict_rows or neqs)
+        if has_open:
+            if self.stop():
+                return self.report(termination="limit")
+            if linear.witness(weak_rows, strict_rows, neqs) is None:
+                cert = (
+                    certify_lp_open_infeasible(weak_rows, strict_rows, neqs)
+                    if verify_requested
+                    else None
+                )
+                return self.report("infeasible", certificate=cert)
 
         def feasible(pt):
             return all(sum(a * x for a, x in zip(r[:-1], pt)) <= r[-1] for r in rows)
+
+        def in_open(pt):
+            return all(sum(a * x for a, x in zip(r[:-1], pt)) < r[-1] for r in strict_rows) and all(
+                sum(a * x for a, x in zip(cs, pt)) != rhs for cs, rhs in neqs
+            )
+
+        def finish_qp(x_cand, full_lam):
+            if not has_open or in_open(x_cand):
+                cert = (
+                    verify_convex_qp_kkt(
+                        goal, m.vars, rows, x_cand, full_lam, strict_rows=strict_rows, neqs=neqs
+                    )
+                    if verify_requested
+                    else None
+                )
+                return self.report("optimal", x_cand, certificate=cert)
+            val = goal.xreplace(dict(zip(m.vars, x_cand)))
+            rep_bound, rep_dir = self._report_bound(val, self.options.get("policy", {}))
+            return self.report(
+                "unknown",
+                termination="completed",
+                reason="unattained",
+                bound=rep_bound,
+                bound_direction=rep_dir,
+            )
 
         # r = 0: unconstrained global minimizer H x = -g.
         if self.stop():
             return self.report(termination="limit")
         x0 = tuple(H_sp.LUsolve(-g_sp))
         if feasible(x0):
-            multipliers = [sp.S.Zero] * len(rows)
-            cert = (
-                verify_convex_qp_kkt(goal, m.vars, rows, x0, multipliers)
-                if verify_requested
-                else None
-            )
-            return self.report("optimal", x0, certificate=cert)
+            return finish_qp(x0, [sp.S.Zero] * len(rows))
 
-        # Enumerate linearly independent active sets of size 1..min(n, len(rows)) (Caratheodory complete).
+        # Enumerate linearly independent active sets of size 1..min(n, len(rows)).
         num_rows = len(rows)
         for r in range(1, min(n, num_rows) + 1):
             for active in combinations(range(num_rows), r):
@@ -606,12 +855,7 @@ class Search:
                     full_lam = [sp.S.Zero] * num_rows
                     for idx, li in zip(active, lam_act):
                         full_lam[idx] = li
-                    cert = (
-                        verify_convex_qp_kkt(goal, m.vars, rows, x_cand, full_lam)
-                        if verify_requested
-                        else None
-                    )
-                    return self.report("optimal", x_cand, certificate=cert)
+                    return finish_qp(x_cand, full_lam)
 
         # No KKT solution exists iff the linear feasible set is empty.
         try:

@@ -26,7 +26,28 @@ def _to_scalar(q):
     return scalar(sp.Rational(q.numerator, q.denominator))
 
 
-def verify_lp_optimal(rows, c, offset, point, multipliers):
+def _verify_open_constraints(x_f, strict_rows, neqs):
+    """Independently check strict inequalities (<) and disequalities (!=) in exact Fraction."""
+    n = len(x_f)
+    try:
+        for row in strict_rows:
+            if len(row) != n + 1:
+                return False
+            lhs = sum(_to_fraction(a) * x for a, x in zip(row[:-1], x_f))
+            if not lhs < _to_fraction(row[-1]):
+                return False
+        for coeffs, rhs in neqs:
+            if len(coeffs) != n:
+                return False
+            lhs = sum(_to_fraction(a) * x for a, x in zip(coeffs, x_f))
+            if lhs == _to_fraction(rhs):
+                return False
+    except (TypeError, ValueError):
+        return False
+    return True
+
+
+def verify_lp_optimal(rows, c, offset, point, multipliers, strict_rows=(), neqs=()):
     """Independently check LP primal feasibility, dual nonnegativity, and strong duality."""
     try:
         if any(len(r) != len(c) + 1 for r in rows):
@@ -44,10 +65,12 @@ def verify_lp_optimal(rows, c, offset, point, multipliers):
     # 1. Dual multipliers must be nonnegative.
     if any(yi < 0 for yi in y_f):
         return None
-    # 2. Primal point must satisfy every linear inequality A x <= b exactly.
+    # 2. Primal point must satisfy every linear inequality A x <= b and open constraints.
     for row, rhs in zip(A, b):
         if sum(a * x for a, x in zip(row, x_f)) > rhs:
             return None
+    if not _verify_open_constraints(x_f, strict_rows, neqs):
+        return None
     # 3. Dual combination must match -c identically: A^T y == -c.
     for j, cj in enumerate(c_f):
         if sum(y_f[i] * A[i][j] for i in range(len(A))) != -cj:
@@ -65,14 +88,14 @@ def verify_lp_optimal(rows, c, offset, point, multipliers):
     }
 
 
-def certify_lp_optimal(rows, c, offset, point):
+def certify_lp_optimal(rows, c, offset, point, strict_rows=(), neqs=()):
     """Construct and independently verify an exact rational dual certificate for an LP optimum."""
     m = len(rows)
     n = len(c)
     active = [i for i, r in enumerate(rows) if sum(a * x for a, x in zip(r[:-1], point)) == r[-1]]
     if not active:
         zeros = [sp.S.Zero] * m
-        return verify_lp_optimal(rows, c, offset, point, zeros)
+        return verify_lp_optimal(rows, c, offset, point, zeros, strict_rows, neqs)
     k = len(active)
     dual_rows = []
     # y_r >= 0  <=>  -y_r <= 0
@@ -94,7 +117,7 @@ def certify_lp_optimal(rows, c, offset, point):
     full_y = [sp.S.Zero] * m
     for idx, row_id in enumerate(active):
         full_y[row_id] = res.point[idx]
-    return verify_lp_optimal(rows, c, offset, point, full_y)
+    return verify_lp_optimal(rows, c, offset, point, full_y, strict_rows, neqs)
 
 
 def verify_lp_infeasible(rows, multipliers):
@@ -154,6 +177,106 @@ def certify_lp_infeasible(rows):
     return verify_lp_infeasible(rows, res.point)
 
 
+def verify_motzkin_infeasible(weak_rows, strict_rows, y_weak, y_strict):
+    """Independently check a Motzkin infeasibility certificate for A_w x <= b_w, A_s x < b_s."""
+    rows = [*weak_rows, *strict_rows]
+    if not rows:
+        return None
+    width = len(rows[0])
+    if width < 1 or any(len(r) != width for r in rows):
+        return None
+    try:
+        A_w = [[_to_fraction(v) for v in r[:-1]] for r in weak_rows]
+        b_w = [_to_fraction(r[-1]) for r in weak_rows]
+        A_s = [[_to_fraction(v) for v in r[:-1]] for r in strict_rows]
+        b_s = [_to_fraction(r[-1]) for r in strict_rows]
+        yw = [_to_fraction(v) for v in y_weak]
+        ys = [_to_fraction(v) for v in y_strict]
+    except (TypeError, ValueError):
+        return None
+    if len(yw) != len(A_w) or len(ys) != len(A_s):
+        return None
+    if any(v < 0 for v in yw) or any(v < 0 for v in ys):
+        return None
+    n = width - 1
+    for j in range(n):
+        comb = sum(yw[i] * A_w[i][j] for i in range(len(A_w))) + sum(
+            ys[i] * A_s[i][j] for i in range(len(A_s))
+        )
+        if comb != 0:
+            return None
+    rhs_comb = sum(yw[i] * b_w[i] for i in range(len(b_w))) + sum(
+        ys[i] * b_s[i] for i in range(len(b_s))
+    )
+    strict_weight = sum(ys, Fraction(0))
+    if not (rhs_comb < 0 or (rhs_comb == 0 and strict_weight > 0)):
+        return None
+    return {
+        "kind": "motzkin_infeasibility",
+        "verified": True,
+        "weakMultipliers": tuple(_to_scalar(v) for v in yw),
+        "strictMultipliers": tuple(_to_scalar(v) for v in ys),
+        "rhsCombination": _to_scalar(rhs_comb),
+    }
+
+
+def _certify_motzkin(weak_rows, strict_rows):
+    closed = [*weak_rows, *strict_rows]
+    if not closed:
+        return None
+    farkas = certify_lp_infeasible(closed)
+    if farkas is not None:
+        return farkas
+    if not strict_rows:
+        return None
+    mw, ms = len(weak_rows), len(strict_rows)
+    total = mw + ms
+    n = len(closed[0]) - 1
+    dual_rows = []
+    # y >= 0
+    for i in range(total):
+        vec = tuple(-sp.S.One if t == i else sp.S.Zero for t in range(total))
+        dual_rows.append((*vec, sp.S.Zero))
+    # A^T y == 0
+    for j in range(n):
+        vec = tuple(closed[i][j] for i in range(total))
+        dual_rows.append((*vec, sp.S.Zero))
+        dual_rows.append(linear.negate((*vec, sp.S.Zero)))
+    # b^T y <= 0
+    dual_rows.append((*(closed[i][-1] for i in range(total)), sp.S.Zero))
+    # sum(y_strict) == 1
+    strict_sum = (*(sp.S.Zero,) * mw, *(sp.S.One,) * ms)
+    dual_rows.append((*strict_sum, sp.S.One))
+    dual_rows.append(linear.negate((*strict_sum, sp.S.One)))
+    try:
+        res = linear.relaxation(dual_rows, (sp.S.One,) * total)
+    except (linear.Infeasible, linear.Capacity):
+        return None
+    if res.status != "optimal" or res.point is None:
+        return None
+    return verify_motzkin_infeasible(weak_rows, strict_rows, res.point[:mw], res.point[mw:])
+
+
+def certify_lp_open_infeasible(weak_rows, strict_rows, neqs=()):
+    """Construct and verify an exact Motzkin certificate for weak/strict/!= infeasibility."""
+    direct = _certify_motzkin(weak_rows, strict_rows)
+    if direct is not None:
+        return direct
+    for coeffs, rhs in neqs:
+        lt_cert = _certify_motzkin(weak_rows, [*strict_rows, (*coeffs, rhs)])
+        if lt_cert is None:
+            continue
+        gt_cert = _certify_motzkin(weak_rows, [*strict_rows, (*linear.negate(coeffs), -rhs)])
+        if gt_cert is not None:
+            return {
+                "kind": "motzkin_disequality_infeasibility",
+                "verified": True,
+                "lessCertificate": lt_cert,
+                "greaterCertificate": gt_cert,
+            }
+    return None
+
+
 def _exact_ldl_pivots(H):
     """Compute exact Fraction LDL^T diagonal pivots; return None if not strictly positive definite."""
     n = len(H)
@@ -187,7 +310,7 @@ def certify_pd_quadratic(goal, xs, point):
     return certificate
 
 
-def verify_convex_qp_kkt(goal, xs, rows, point, multipliers):
+def verify_convex_qp_kkt(goal, xs, rows, point, multipliers, strict_rows=(), neqs=()):
     """Independently check exact rational KKT optimality for a strictly convex QP."""
     try:
         poly = sp.Poly(goal, *xs)
@@ -234,6 +357,8 @@ def verify_convex_qp_kkt(goal, xs, rows, point, multipliers):
             return None
         if li * slack != 0:
             return None
+    if not _verify_open_constraints(x_f, strict_rows, neqs):
+        return None
     # 5. KKT stationarity: H x* + g + A^T lambda == 0.
     for j in range(n):
         grad_j = sum(H[j][i] * x_f[i] for i in range(n)) + g[j]
@@ -269,7 +394,7 @@ def _poly_eval(p, x):
     return acc
 
 
-def certify_univariate_interval(goal, x, lo, hi, best):
+def certify_univariate_interval(goal, x, lo, hi, best, strict_rows=(), neqs=()):
     """Independently certify g(x) >= g(best) on rational [lo, hi] via exact factor witness."""
     try:
         a = _to_fraction(lo)
@@ -278,6 +403,8 @@ def certify_univariate_interval(goal, x, lo, hi, best):
     except (TypeError, ValueError):
         return None
     if not (a <= x_star <= b):
+        return None
+    if not _verify_open_constraints([x_star], strict_rows, neqs):
         return None
     # Derive the coefficient target directly from the objective. Conversion
     # to QQ could otherwise rationalize an approximate input.
