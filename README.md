@@ -194,6 +194,12 @@ Follow each link for the definitions, a complete example and the expected result
 | [Spot a saddle point](docs/tutorials.md#spot-a-saddle-point) | `r.trace.saddleDetected` |
 | [Inspect a collection](docs/tutorials.md#inspect-a-collection) | `info([numeric(pi), 1]).kind` |
 
+### Equations and models
+
+| Exercise | Example |
+| --- | --- |
+| [Solve two equations together](docs/tutorials.md#solve-two-equations-together) | `solve([x+y=5, x*y=6], [x,y])` |
+
 ## Implementation status
 
 This is an early implementation of the Forma 0.1 draft. The Python compiler produces a source-located syntax tree and a graph of type, shape, effect and guard judgments. The runtime interprets the checked program. SymPy and mpmath provide mathematical operations. The CLI does not emit native binaries.

@@ -232,3 +232,21 @@ x != 0
 The static type from `typeOf` answers a different question. Use `info` to inspect a value that has already been evaluated.
 
 Compound values retain approximation and domain information. Simplifying `x/x` to 1 must retain the exclusion of zero.
+
+## Solve two equations together
+
+Two numbers add to 5 and multiply to 6. Does reversing the two numbers count? Read the coordinates in the order `[x,y]`.
+
+```forma
+symbol x: Real, y: Real
+pairs := solve([x+y=5, x*y=6], [x,y])
+print(pairs.coverage, pairs.values)
+```
+
+```text
+complete set([2, 3], [3, 2])
+```
+
+The numbers solve `t^2 - 5*t + 6 = 0`, so both orderings occur. Set order itself has no meaning.
+
+A complete result must cover every admissible solution of the original equations. Unresolved factors, rank or domain tests must prevent a claim of completeness.

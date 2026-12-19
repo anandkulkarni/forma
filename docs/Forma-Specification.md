@@ -1008,6 +1008,10 @@ Each example uses the definitions in its linked tutorial. These cases extend the
 - [Spot a saddle point](tutorials.md#spot-a-saddle-point) · `r.trace.saddleDetected`. Opposite curvature signs indicate a saddle in this example. A negative definite Hessian alone does not show a saddle. A stationarity report is not an optimality certificate.
 - [Inspect a collection](tutorials.md#inspect-a-collection) · `info([numeric(pi), 1]).kind`. Compound values retain approximation and domain information. Simplifying `x/x` to 1 must retain the exclusion of zero.
 
+#### Equations and models
+
+- [Solve two equations together](tutorials.md#solve-two-equations-together) · `solve([x+y=5, x*y=6], [x,y])`. A complete result must cover every admissible solution of the original equations. Unresolved factors, rank or domain tests must prevent a claim of completeness.
+
 ### Diagnostics that teach the syntax
 
 A diagnostic should include a stable code, the primary source span, relevant declarations, the violated rule and a fix when known. For a numerical failure include the last valid state and stopping reason when available. Do not expose a foreign stack trace as the primary message.

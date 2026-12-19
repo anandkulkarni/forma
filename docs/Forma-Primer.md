@@ -383,6 +383,10 @@ Choose a question below. Each link opens a short exercise with its own definitio
 - [Spot a saddle point](tutorials.md#spot-a-saddle-point) · Is a flat gradient enough to find a minimum? Start `bfgs` at the origin, where both first derivatives vanish.
 - [Inspect a collection](tutorials.md#inspect-a-collection) · Does rounding a single entry matter? Use `info` on the entire vector, then compare a vector containing a symbol.
 
+### Equations and models
+
+- [Solve two equations together](tutorials.md#solve-two-equations-together) · Two numbers add to 5 and multiply to 6. Does reversing the two numbers count? Read the coordinates in the order `[x,y]`.
+
 ## Keep going
 
 Save Forma code as a UTF-8 file with the extension `.forma`. Lines beginning with `#` are comments. To work with the sample file, try these commands in the terminal.
