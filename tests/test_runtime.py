@@ -10,6 +10,45 @@ from forma.values import show
 
 
 class RuntimeTests(unittest.TestCase):
+    def test_determinant_and_permanent(self):
+        cases = [
+            ("[[7]]", 7, 7),
+            ("[[0,1],[1,0]]", -1, 1),
+            ("[[1/2,1/3],[1/4,1/5]]", sp.Rational(1, 60), sp.Rational(11, 60)),
+            ("[[1,1,1],[1,1,1],[1,1,1]]", 0, 6),
+            ("[[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]", -3, 9),
+        ]
+        for matrix, det, permanent in cases:
+            for name, expected in (("det", det), ("permanent", permanent)):
+                with self.subTest(matrix=matrix, name=name):
+                    result = Session().submit(f"{name}({matrix})")
+                    self.assertEqual(result.term, expected)
+                    self.assertFalse(result.approximate)
+
+    def test_symbolic_matrix_reductions(self):
+        s = Session()
+        s.submit("symbol x: Real")
+        x = s.env["x"].term
+        for name, sign in (("det", -1), ("permanent", 1)):
+            with self.subTest(name=name):
+                value = s.submit(f"{name}([[x,2],[3,x]])")
+                self.assertEqual(sp.expand(value.term), x**2 + sign * 6)
+                # The zero multiplier removes 1/x from the result, but x must stay nonzero.
+                guarded = s.submit(f"{name}([[1,1/x],[0,1]])")
+                self.assertEqual(guarded.term, 1)
+                self.assertEqual(guarded.guards, s.submit("1/x").guards)
+                self.assertTrue(guarded.guards)
+
+    def test_matrix_reduction_diagnostics(self):
+        for name in ("det", "permanent"):
+            for arg in ("[1,2]", "[[1,2]]"):
+                with self.subTest(name=name, arg=arg), self.assertRaisesRegex(FormaError, "E_SHAPE"):
+                    Session().submit(f"{name}({arg})", mode="check")
+            with self.assertRaisesRegex(FormaError, "E_TYPE"):
+                Session().submit(f'{name}([["a"]])', mode="check")
+        with self.assertRaisesRegex(FormaError, "E_LIMIT"):
+            Session().submit(f"permanent({[[1] * 13 for _ in range(13)]})")
+
     def test_exact_values(self):
         cases = [
             ("-2^2 + 2^-3", "-31/8"),
