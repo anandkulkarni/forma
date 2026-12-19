@@ -767,6 +767,8 @@ class Checker:
         opts = {k: self.visit(v, s) for k, v in kw.items()}
         self.mode = prev
         self.pure = old_pure
+        if name == "verify" and "refute" in opts:
+            expect(opts["refute"], PROP, kw["refute"].at)
         if any(v.builtin in EFFECTS or v.name == "Procedure" for v in [*vals, *opts.values()]):
             raise FormaError(at, "E_EFFECT", "Call an effectful operation directly in a procedure.")
         if any(v.builtin in SPECIAL for v in [*vals, *opts.values()]):

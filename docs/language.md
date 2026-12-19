@@ -185,8 +185,18 @@ Heatmaps, contours and surfaces mask excluded samples and count them in `gaps`. 
 
 The local checker translates a restricted, explicitly typed ordered polynomial fragment (`Real`, `Int`, `Rat`). It unfolds supported pure functions and normalizes monomials with rational coefficients. The `ring` hint checks identities, `order` checks linear consequences over repeated monomials by exact elimination, `squares` handles even powers and sums/products of squares, and `nonnegative` composes known nonnegative expressions. Negated comparisons (`not (a < b)`) are also normalized. Accepted powers are integers up to 64 (constant nonzero bases support zero and negative integer exponents). There are expansion limits.
 
-A missing plan stays open. A variable denominator leaves a nonzero obligation. Unsupported statements stay unsupported and invalid proof steps fail. Verification trusts the translation, ordered-field rules, arithmetic and projection implementation. Reports link to source locations. The report cache includes the statement, unfolded definitions, proof plan, checker and mapping versions, library version, trust assumptions and source location.
+A missing plan stays open. A variable denominator leaves a nonzero obligation. Unsupported statements stay unsupported and invalid proof steps fail. To look for a counterexample, use `forma verify FILE --refute` or pass `refute: true` in the REPL.
 
-Use `forma verify FILE --emit-lean OUT.lean` to export supported statements and proposed Lean 4 tactics. Use `--emit-lean -` to send only the module to standard output and local proof reports to standard error. The generated module imports `Mathlib.Tactic`. Integer and rational parameters retain their domains and are embedded into the reals for ordered polynomial comparisons. A variable denominator or a nonpositive power with an unknown base generates a separate nonzero obligation. Missing proofs are explicit holes (`exact ?_`). An incomplete export returns a nonzero exit code.
+```forma
+theorem strictlyPositive(x: Real) given x >= 0 prove x > 0
+r := verify(strictlyPositive, refute: true)
+print(r.status, r.evidence, r.counterexample.x)
+```
+
+This prints `refuted checked_counterexample 0`. The checker substitutes an exact rational assignment, checks every hypothesis and requires at least one false conclusion. Integer parameters require integer witnesses. The search is bounded. If it finds no checked counterexample, the original status stands. A missing counterexample cannot prove a claim. An open definedness obligation prevents refutation.
+
+Verification trusts the translation, ordered-field rules, arithmetic and projection implementation. Reports link to source locations. The report cache includes the statement, unfolded definitions, proof plan, checker and mapping versions, library version, trust assumptions, counterexample evidence and source location.
+
+Use `forma verify FILE --emit-lean OUT.lean` to export supported statements and proposed Lean 4 tactics (and hole-free `<name>_refuted` witness lemmas when combined with `--refute`). Use `--emit-lean -` to send only the module to standard output and local proof reports to standard error. The generated module imports `Mathlib.Tactic`. Integer and rational parameters retain their domains and are embedded into the reals for ordered polynomial comparisons. A variable denominator or a nonpositive power with an unknown base generates a separate nonzero obligation. Missing proofs are explicit holes (`exact ?_`). An incomplete export or refuted theorem returns a nonzero exit code.
 
 The CLI reports the local checker’s result. It does not run Lean. The optional Python helper `check_with_lean` probes compilation if Lean is installed. Even a successful compilation leaves external verification open until the proof dependencies and trusted axioms have been checked.

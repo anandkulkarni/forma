@@ -38,6 +38,11 @@ def parser():
                 metavar="FILE",
                 help="export Lean 4 source to FILE (or - for stdout)",
             )
+            sub.add_argument(
+                "--refute",
+                action="store_true",
+                help="search for checked rational/integer counterexamples for unverified theorems",
+            )
         if name in ("run", "repl"):
             sub.add_argument(
                 "--budget", type=int, default=256, help="exact work units per request (default 256)"
@@ -114,7 +119,7 @@ def main(argv=None):
             from .proof import verify_program
 
             program = session.submit(source, file, mode="check")
-            result = verify_program(program)
+            result = verify_program(program, refute=args.refute)
         else:
             result = session.submit(source, file, args.command)
         if args.command == "check":
@@ -126,9 +131,19 @@ def main(argv=None):
             if not result:
                 print("No theorems.", file=reports)
             if args.emit_lean:
+                from fractions import Fraction
+
                 from .lean import translate_program
 
-                lean_text, artifacts = translate_program(program, file)
+                cex_map = {}
+                if args.refute:
+                    for name, rep in result.items():
+                        if rep.get("status") == "refuted" and "counterexample" in rep:
+                            cex_map[name] = {
+                                k: Fraction(int(v.term.p), int(v.term.q))
+                                for k, v in rep["counterexample"].items()
+                            }
+                lean_text, artifacts = translate_program(program, file, counterexamples=cex_map)
                 if args.emit_lean == "-":
                     print(lean_text, end="")
                 else:

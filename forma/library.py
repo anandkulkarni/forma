@@ -29,9 +29,8 @@ def register(names, lo=1, hi=1, options=""):
 register(
     "sin cos tan asin acos atan sinh cosh tanh exp log abs sqrt real imag complex conjugate floor ceil asInt"
 )
-register(
-    "typeOf check info exact conditions simplify expand factor transpose adjoint verify display"
-)
+register("typeOf check info exact conditions simplify expand factor transpose adjoint display")
+register("verify", 1, 1, "refute")
 register("numeric", 1, 1, "digits")
 register("map compose sum mean product dot linearSolve interval grad jacobian hessian", 2, 2)
 register("root", 2, 2, "method backend atol rtol steps guarantee")
