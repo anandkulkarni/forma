@@ -574,10 +574,33 @@ def equations(engine, name, v, arg, options, at):
                         "evidence": "checked_exact",
                     }
                     return scalar(chosen_root.term, chosen_root, trace=extra, at=at)
+        if (
+            name == "solve"
+            and interval is not None
+            and arg.domain in ("Int", "Binary")
+        ):
+            from .roots import solve_integer_interval
+
+            int_res = solve_integer_interval(engine, expr, x, v, interval, arg.domain, at)
+            if int_res is not None:
+                return int_res
         if name == "solve" and not solutions.has(sp.ConditionSet) and not v.guards:
             return {"values": solutions, "coverage": "complete", "trace": {"method": "solveset"}}
         reason = "symbolic solution pending"
     if name == "solve":
+        if interval is not None:
+            if arg.domain in ("Int", "Binary"):
+                from .roots import solve_integer_interval
+
+                int_res = solve_integer_interval(engine, expr, x, v, interval, arg.domain, at)
+                if int_res is not None:
+                    return int_res
+            elif arg.domain in ("Real", ""):
+                from .roots import solve_interval_roots
+
+                iv_res = solve_interval_roots(engine, expr, x, v, interval, at)
+                if iv_res is not None:
+                    return iv_res
         return report([], "unknown", reason)
     if (
         engine.mode == "exact"

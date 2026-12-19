@@ -369,3 +369,24 @@ true
 ```
 
 Assumptions apply only in their scope. A symbolic branch must not update a variable outside that branch. Array comparisons require equal shapes and test every entry.
+
+## Count roots in an interval
+
+How many times does the sine curve meet `x/2`? Check coverage before counting the returned values.
+
+```forma
+symbol x: Real
+r := solve(sin(x)=x/2, x in interval(-pi,pi))
+print(r.coverage, sum(t in r.values, 1))
+symbol n: Int
+print(solve(n^2 + 2^n = 17, n in interval(0,10)).values)
+```
+
+```text
+complete 3
+set(3)
+```
+
+Zero is one crossing. Odd symmetry pairs the other two. With integer inputs the solver can enumerate the finite interval instead.
+
+A complete interval result requires proof that no other admissible roots remain. An unresolved subinterval must prevent complete coverage.
