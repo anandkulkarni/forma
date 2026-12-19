@@ -102,7 +102,20 @@ print(solve([x+y=5, x-y=1], [x,y]).values)
 
 `diff(expr, x, n)` uses symbolic differentiation and guards `abs` and `Piecewise` derivative kinks where one-sided limits disagree. `integrate(expr, x)` displays an additive constant convention. Use four arguments for oriented definite integrals. Numerical quadrature requires a closed expression continuous on the entire interval. For an endpoint singularity with a continuous interior, a numerical request can instead evaluate a finite symbolic integral within the exact budget and round it. Detection of improper integrals and general derivative singularities is incomplete. Check conditions around poles, kinks and branch cuts.
 
-`solve` targets all solutions and exposes `.coverage`. The system adapter handles linear equations. `root` seeks one scalar and supports `method: "bisection"` and `"brent"` with `atol`, `rtol` and `steps` controls. If only one tolerance is supplied, the other is zero. On a continuous interval with same-sign endpoints, the solver scans for a smaller bracket before starting the iteration count. `info` records the bracket, the estimate before rounding and the observed residual of the returned value. An iteration limit leaves the last bracket available. An unresolved search cannot establish absence of roots.
+Use `solve` for all solutions and inspect `.coverage`. The system adapter handles linear equations. Use `root` to seek one real zero on an interval.
+
+```forma
+symbol t: Real
+r := root(cos(t) = t, t in interval(0, 1), method: "interval", guarantee: "verified")
+print(r, info(r).evidence)
+print(info(r).enclosure, info(r).error.bound)
+```
+
+- `method: "bisection"` and `"brent"` use mpmath. With exact inputs Forma independently checks the bracket using rational interval arithmetic when possible. Without a certificate it reports the observed residual.
+- `method: "interval"` uses the Forma backend. It bounds the expression over closed intervals, discards intervals that cannot contain zero and refines a bracket with certified endpoint signs. It requires exact inputs. Numerical methods accept `atol`, `rtol` and `steps`. Supplying one tolerance sets the other to zero. An initial search for a bracket precedes the refinement step count.
+- `guarantee: "verified"` requires a checked exact substitution or a certified enclosure. Check `info(r).kind` and `info(r).evidence` before using the result. If the request remains unresolved, `.evidence` is `"unmet"` and `.reason` explains why.
+- For `"checked_enclosure"`, `.error.lower` and `.error.upper` are exact rational endpoints. The decimal string `.error.bound` bounds the distance from the stored value to a root. A true `.error.unique` proves uniqueness within that enclosure. A true `.error.uniqueInDomain` extends the proof to the whole requested interval. A false flag leaves uniqueness open.
+- Interval subdivision can establish `E_NO_ROOT` by excluding zero on the entire domain. A failed search, a pole or a missing sign change is insufficient. An iteration limit preserves the last available bracket.
 
 ```forma
 symbol t: Real
@@ -128,7 +141,7 @@ print(a.solutions.z(1))
 
 This prints `[3/2, 2]` and `2`. For numerical integration use `solve(p, method: "rk4", step: 1/100)`. RK4 shortens the last step at the endpoint and uses linear interpolation.
 
-The PDE adapter supports 1D heat equations with finite spatial eigenmode superpositions and compatible constant Dirichlet boundaries symbolically, and concrete-parameter 1D heat problems numerically via `method: "crank_nicolson"` (with bilinear interpolation and reported mesh parameters). General PDE classes, automatic differentiation and certified numerical error bounds remain future work.
+The PDE adapter supports 1D heat equations with finite spatial eigenmode superpositions and compatible constant Dirichlet boundaries symbolically, and concrete-parameter 1D heat problems numerically via `method: "crank_nicolson"` (with bilinear interpolation and reported mesh parameters). General PDE classes, automatic differentiation and certified error bounds for quadrature and differential equations remain future work.
 
 Use `subst(diff(y(t),t),t=0)=1` to prescribe an initial slope of 1. Forward RK4 requires the complete initial state at the left endpoint. Symbolic solutions can use conditions elsewhere in the interval. The heat stepper uses 64 spatial subdivisions and binary64 arithmetic, including when more digits are requested. Its trace records the domain, requested precision and mesh. Either `exact(...)` or `backend: "sympy"` disables numerical fallback. For an explicit numerical stepper, omit the backend or choose `backend: "forma"`.
 

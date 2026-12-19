@@ -46,6 +46,8 @@ class Scalar:
 class Interval:
     lo: sp.Expr
     hi: sp.Expr
+    approximate: bool = False
+    guards: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -340,4 +342,9 @@ def rounded(x, digits, at):
         "mode": "numeric",
         "precision": digits,
     }
+    if trace.get("evidence") == "checked_exact":
+        # The substitution was checked for the source, before rounding.
+        trace["sourceEvidence"] = trace.pop("evidence")
+        trace.pop("guarantee", None)
+        trace["method"] = "evalf"
     return scalar(x.term.evalf(digits), x, trace=trace, at=at)

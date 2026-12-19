@@ -595,7 +595,13 @@ class Engine:
             a, b = (term(v, at) for v in args)
             if a.is_real is False or b.is_real is False or (a <= b) is not sp.true:
                 raise FormaError(at, "E_DOMAIN", "Expected ordered real interval endpoints.")
-            return Interval(a, b)
+            # Even a rounded zero can have an exact-looking SymPy term.
+            return Interval(
+                a,
+                b,
+                approximate=any(isinstance(v, Scalar) and v.approximate for v in args),
+                guards=tuple(g for v in args if isinstance(v, Scalar) for g in v.guards),
+            )
         if name in ("seq", "set"):
             return Collection(name, tuple(dict.fromkeys(args)) if name == "set" else tuple(args))
         if name == "compose":
