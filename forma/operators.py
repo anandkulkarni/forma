@@ -7,6 +7,7 @@ import mpmath as mp
 import sympy as sp
 
 from .syntax import FormaError
+from .tape import Trace, operation
 from .values import (
     Collection,
     Family,
@@ -100,6 +101,8 @@ def compare(op, x, y, at):
 
 
 def binary(op, x, y, at):
+    if isinstance(x, Trace) or isinstance(y, Trace):
+        return operation(op, x, y, at)
     if op == "+" and hasattr(x, "add_layer"):
         return x.add_layer(y, at)
     if isinstance(x, tuple) or isinstance(y, tuple):

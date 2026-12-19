@@ -15,6 +15,7 @@ forma = "forma.cli:main"
 
 [project.optional-dependencies]
 plots = ["matplotlib>=3.8,<4"]
+handwriting = ["torch>=2.7,<3", "numpy>=1.26,<3", "pillow>=10", "matplotlib>=3.8,<4"]
 solvers = ["scipy>=1.13,<2"]
 
 [tool.setuptools]

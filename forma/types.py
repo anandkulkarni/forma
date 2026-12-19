@@ -205,6 +205,13 @@ def arithmetic(op, a, b, at):
         return common(a, b, at)
     if op == "+" and a.name == "Figure" and b.name == "Layer":
         return a
+    if "Trace" in (a.name, b.name):
+        if op not in ("+", "-", "*", "/", "^") or (op == "^" and b.name == "Trace"):
+            raise FormaError(at, "E_TYPE", "Expected trace arithmetic with a constant exponent.")
+        for t in (a, b):
+            if t != ANY and unlift(t).name not in (*ORDERED, "Trace"):
+                raise FormaError(at, "E_TYPE", f"Expected a trace or real number, got {t}.")
+        return Type("Trace")
     if ANY in (a, b):
         return ANY
     x, y = a.dims, b.dims

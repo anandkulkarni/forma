@@ -7,7 +7,7 @@ import sympy as sp
 
 from . import linear
 from .compiler import Compiler
-from .library import EFFECTS, REDUCTIONS, SIGNATURES, SPECIAL
+from .library import EFFECTS, NEURAL, REDUCTIONS, SIGNATURES, SPECIAL
 from .operators import binary, compare, fold, index, iterate, tensor
 from .syntax import FormaError
 from .types import ANY, SymDim, Type, bind_args, expect
@@ -708,6 +708,10 @@ class Engine:
 
     def builtin(self, name, args, kw, at):
         x = args[0] if args else None
+        if name in NEURAL:
+            from .neural import neural
+
+            return neural(self, name, args, kw, at)
         if name == "print":
             self.session.output(" ".join(show(v) for v in args))
             return None

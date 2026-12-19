@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 from fractions import Fraction
 from math import prod
 
-from .library import EFFECTS, REDUCTIONS, SIGNATURES, SPECIAL
+from .library import EFFECTS, NEURAL, REDUCTIONS, SIGNATURES, SPECIAL
 from .syntax import FormaError, Node
 from .types import (
     ANY,
@@ -622,7 +622,7 @@ class Checker:
             t = self.visit(a[0], s)
             if name == "not":
                 expect(t, PROP, at)
-            elif t != ANY and unlift(t.element).name not in NUMBERS:
+            elif t != ANY and unlift(t.element).name not in (*NUMBERS, "Trace"):
                 raise FormaError(at, "E_TYPE", f"Expected a numeric operand, got {t}.")
             return t
         if k == "compare":
@@ -1001,6 +1001,10 @@ class Checker:
                 return fallback
             return t.args[-1] if t.args else ANY
         x = vals[0] if vals else ANY
+        if name in NEURAL:
+            from .neural import result_type
+
+            return result_type(name, vals, opts, at)
         if name in ("sqrt", "log") and x.name not in ("Complex", "Imaginary"):
             arg_txt = pos[0].text.strip()
             op = ">=" if name == "sqrt" else ">"

@@ -1,0 +1,2 @@
+counts := prepareIAM(".forma-local/iam")
+print(counts.train, counts.validation, counts.validation2, counts.test)

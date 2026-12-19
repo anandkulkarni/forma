@@ -2,6 +2,20 @@
 
 SIGNATURES = {}
 EFFECTS = {"print", "display", "show", "save"}
+NETWORK_IO = {"prepareIAM", "readImage", "trainCTC", "loadCTC", "evaluateCTC"}
+EFFECTS.update(NETWORK_IO)
+TRACE_OPS = {
+    "tracked",
+    "relu",
+    "weight",
+    "conv2d",
+    "batchNorm",
+    "maxPool",
+    "dropout",
+    "toSequence",
+    "ctcLoss",
+}
+NEURAL = TRACE_OPS | NETWORK_IO | {"primal", "backward", "decodeCTC"}
 REDUCTIONS = {"sum", "mean", "product"}
 SPECIAL = REDUCTIONS | {
     "subst",
@@ -24,6 +38,15 @@ SPECIAL = REDUCTIONS | {
 def register(names, lo=1, hi=1, options=""):
     for name in names.split():
         SIGNATURES[name] = (lo, hi, set(options.split()))
+
+
+register("tracked relu batchNorm toSequence primal prepareIAM readImage")
+register("backward maxPool dropout ctcLoss decodeCTC", 2, 2)
+register("weight", 2, 2, "init")
+register("conv2d", 2, 2, "dilation")
+register("trainCTC", 4, 4, "epochs batch rate seed device limit")
+register("loadCTC", 2, 2, "device")
+register("evaluateCTC", 2, 2, "batch split limit")
 
 
 register(

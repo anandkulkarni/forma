@@ -647,6 +647,15 @@ def render(fig, path, size, at):
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure as Canvas
 
+    if fig.kind == "image":
+        canvas = Canvas(figsize=(size[0] / 100, size[1] / 100), dpi=100)
+        FigureCanvasAgg(canvas)
+        ax = canvas.add_axes((0, 0, 1, 1))
+        ax.imshow(fig.data, cmap="gray", vmin=0, vmax=255)
+        ax.set_axis_off()
+        canvas.savefig(path)
+        return f"Image {fig.data.width} x {fig.data.height}"
+
     labels, scale, facet, theme = {}, {}, None, "paper"
     for layer in fig.layers:
         if layer.name == "labels":

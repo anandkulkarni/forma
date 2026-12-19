@@ -1,0 +1,5 @@
+import Ink as ink
+
+reader := loadCTC(ink.network, ".forma-local/reader.npz")
+metrics := evaluateCTC(reader, ".forma-local/iam", split: "test", batch: 24)
+print("Test lines", metrics.lines, "CER", metrics.cer, "WER", metrics.wer)

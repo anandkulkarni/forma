@@ -1,0 +1,37 @@
+module Ink
+
+# One filter computes a weighted sum at every position. Normalize and rectify it.
+features(x, key, inputs, outputs) := do {
+    filters := weight(key, [outputs, inputs, 3, 3])
+    relu(batchNorm(conv2d(x, filters)))
+}
+
+# Connect nearby letters at increasing distances. The shortcut carries the input.
+context(x, key, step) := do {
+    filters := weight(key, [192, 192, 1, 5])
+    change := batchNorm(conv2d(dropout(x, 0.15), filters, dilation: step))
+    relu(x + change)
+}
+
+network(image, classes) := do {
+    a := maxPool(features(image, "edges", 1, 32), [2, 2])
+    b := maxPool(features(a, "curves", 32, 64), [2, 2])
+    c := features(b, "parts", 64, 96)
+    d := maxPool(features(c, "strokes", 96, 96), [2, 1])
+    e1 := features(dropout(d, 0.1), "shapes", 96, 128)
+    f := maxPool(features(e1, "letters", 128, 128), [2, 1])
+    g := features(f, "groups", 128, 192)
+    h := maxPool(features(g, "line", 192, 192), [3, 1])
+    j := context(h, "near", 1)
+    k := context(j, "middle", 2)
+    m := context(k, "wide", 4)
+    n := context(m, "local", 1)
+    head := weight("classifier", [classes, 192, 1, 1], init: "xavier")
+    bias := weight("bias", [1, classes, 1, 1], init: "zeros")
+    toSequence(conv2d(dropout(n, 0.2), head) + bias)
+}
+
+objective(logits, targets) := ctcLoss(logits, targets)
+readText(reader, figure) := decodeCTC(reader, figure)
+
+export network, objective, readText

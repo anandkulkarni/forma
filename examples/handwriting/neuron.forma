@@ -1,0 +1,7 @@
+# A one-neuron network with squared error.
+neuron(x, w, b) := relu(w * x + b)
+w := tracked(2)
+b := tracked(-1)
+prediction := neuron(3, w, b)
+loss := (prediction - 4)^2
+print(primal(loss), backward(loss, w), backward(loss, b))
