@@ -1016,6 +1016,10 @@ Each example uses the definitions in its linked tutorial. These cases extend the
 - [Reproduce the box calculation](tutorials.md#reproduce-the-box-calculation) · `forma run examples/autodiff.forma`. The conformance examples must agree with the declared domain and the evidence rules in Section 16. Checking a file must not execute it.
 - [Fix both ends of a curve](tutorials.md#fix-both-ends-of-a-curve) · `solve(arch).trace.method`. A converged finite difference solution is approximate. Grid refinement estimates discretization error without proving uniqueness or a bound.
 
+#### Further experiments
+
+- [Watch a square plate cool](tutorials.md#watch-a-square-plate-cool) · `temperature.solution(1/2, 1/2, 1)`. The exact solution must satisfy the initial profile and four edges. Numerical heat and wave traces must identify their mesh and approximation. Wave steps must satisfy the two-dimensional stability condition.
+
 ### Diagnostics that teach the syntax
 
 A diagnostic should include a stable code, the primary source span, relevant declarations, the violated rule and a fix when known. For a numerical failure include the last valid state and stopping reason when available. Do not expose a foreign stack trace as the primary message.

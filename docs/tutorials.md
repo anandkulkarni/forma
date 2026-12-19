@@ -328,3 +328,26 @@ bvp_fd_newton true
 Check the result against `x*(1-x)`. With exact data Forma can attempt a symbolic solution before trying Newton iterations.
 
 A converged finite difference solution is approximate. Grid refinement estimates discretization error without proving uniqueness or a bound.
+
+## Watch a square plate cool
+
+Can you predict how the center cools? Add time as a third coordinate and start the plate at `sin(pi*x)*sin(pi*y)`.
+
+```forma
+symbol x: Real, y: Real, t: Real
+unknown u(x: Real, y: Real, t: Real): Real
+plate := pde(diff(u(x,y,t),t) = diff(u(x,y,t),x,2) + diff(u(x,y,t),y,2), u,
+             [x in interval(0,1), y in interval(0,1), t in interval(0,1)],
+             [u(0,y,t)=0, u(1,y,t)=0, u(x,0,t)=0, u(x,1,t)=0,
+              u(x,y,0)=sin(pi*x)*sin(pi*y)])
+temperature := solve(plate)
+print(simplify(temperature.solution(1/2,1/2,1) - exp(-2*pi^2)))
+```
+
+```text
+0
+```
+
+Each spatial second derivative contributes `-pi^2`. The center therefore decays at rate `2*pi^2`. Try `solve(plate, method: "crank_nicolson")` to compare the numerical result.
+
+The exact solution must satisfy the initial profile and four edges. Numerical heat and wave traces must identify their mesh and approximation. Wave steps must satisfy the two-dimensional stability condition.

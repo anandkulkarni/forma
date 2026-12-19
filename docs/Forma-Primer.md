@@ -391,6 +391,10 @@ Choose a question below. Each link opens a short exercise with its own definitio
 - [Reproduce the box calculation](tutorials.md#reproduce-the-box-calculation) · Can you check a worked example independently? Inspect `examples/autodiff.forma` and predict its slope and curvature at the best cut.
 - [Fix both ends of a curve](tutorials.md#fix-both-ends-of-a-curve) · What curve has second derivative −2 and zero height at each end? Use `numeric(-2)` to request a numerical treatment of the boundary data.
 
+### Further experiments
+
+- [Watch a square plate cool](tutorials.md#watch-a-square-plate-cool) · Can you predict how the center cools? Add time as a third coordinate and start the plate at `sin(pi*x)*sin(pi*y)`.
+
 ## Keep going
 
 Save Forma code as a UTF-8 file with the extension `.forma`. Lines beginning with `#` are comments. To work with the sample file, try these commands in the terminal.

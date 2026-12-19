@@ -204,6 +204,12 @@ Follow each link for the definitions, a complete example and the expected result
 | [Reproduce the box calculation](docs/tutorials.md#reproduce-the-box-calculation) | `forma run examples/autodiff.forma` |
 | [Fix both ends of a curve](docs/tutorials.md#fix-both-ends-of-a-curve) | `solve(arch).trace.method` |
 
+### Further experiments
+
+| Exercise | Example |
+| --- | --- |
+| [Watch a square plate cool](docs/tutorials.md#watch-a-square-plate-cool) | `temperature.solution(1/2, 1/2, 1)` |
+
 ## Implementation status
 
 This is an early implementation of the Forma 0.1 draft. The Python compiler produces a source-located syntax tree and a graph of type, shape, effect and guard judgments. The runtime interprets the checked program. SymPy and mpmath provide mathematical operations. The CLI does not emit native binaries.
