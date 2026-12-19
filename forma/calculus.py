@@ -301,30 +301,11 @@ def equations(engine, name, v, arg, options, at):
                 if t.free_symbols or t.is_finite is not True or t.is_nonnegative is not True:
                     raise FormaError(at, "E_ARG", "Root tolerances must be finite and nonnegative.")
     if isinstance(v, tuple):
-        if name != "solve" or not isinstance(arg, tuple) or not arg:
+        if name != "solve":
             raise FormaError(at, "E_ARG", "Supply equations and a vector of distinct variables.")
-        xs = [term(i, at) for i in arg]
-        if len(set(xs)) != len(xs) or not all(t.is_Symbol for t in xs):
-            raise FormaError(at, "E_ARG", "System variables must be distinct symbols.")
-        exprs = [residual(e, at) for e in v]
-        if any(not e.is_polynomial(*xs) or sp.Poly(e, *xs).total_degree() > 1 for e in exprs):
-            return report([], "unknown", "only linear systems are supported")
-        if any(e.free_symbols - set(xs) for e in exprs):
-            return report([], "unknown", "unresolved parameters")
-        solutions = sp.linsolve(exprs, xs)
-        rows = []
-        for row in solutions:
-            if row.free_symbols:
-                return report([], "unknown", "parametric family")
-            if any(
-                (q.domain == "Real" and r.is_real is not True)
-                or (q.domain == "Int" and r.is_integer is not True)
-                for q, r in zip(arg, row)
-            ):
-                continue
-            if all(g.subs(dict(zip(xs, row))) is sp.true for e in v for g in e.guards):
-                rows.append(tuple(map(scalar, row)))
-        return report(rows)
+        from .systems import solve_system
+
+        return solve_system(engine, v, arg, residual, effort, at)
     interval = None
     if isinstance(arg, tuple) and len(arg) == 2 and isinstance(arg[1], Interval):
         arg, interval = arg

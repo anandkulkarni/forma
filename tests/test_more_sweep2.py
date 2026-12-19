@@ -474,13 +474,15 @@ class EquationSweepTests(unittest.TestCase):
         r = s.submit("solve(exp(x)=2,x)")
         self.assertEqual((show(r["values"]), r["coverage"]), ("set(log(2))", "complete"))
 
-    def test_nonlinear_system_unknown_coverage_not_empty_claim(self):
-        # x+y=3, xy=2 has solutions (1,2) and (2,1); an empty value set is
-        # only honest together with unknown coverage (spec section 08).
+    def test_nonlinear_system_polynomial_complete_and_transcendental_unknown(self):
+        # x+y=3, xy=2 has solutions (1,2) and (2,1) via exact Gröbner basis;
+        # a transcendental nonlinear system stays unknown coverage (spec section 08).
         s = Session()
         s.submit("symbol x:Real,y:Real")
         r = s.submit("solve([x+y=3,x*y=2],[x,y])")
-        self.assertEqual(r["coverage"], "unknown")
+        self.assertEqual((show(r["values"]), r["coverage"]), ("set([1, 2], [2, 1])", "complete"))
+        r_trans = s.submit("solve([sin(x)+y=1,x+cos(y)=2],[x,y])")
+        self.assertEqual((show(r_trans["values"]), r_trans["coverage"]), ("set()", "unknown"))
 
 
 if __name__ == "__main__":
