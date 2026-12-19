@@ -100,7 +100,26 @@ print(limit(sin(x)/x, x, 0))
 print(solve([x+y=5, x-y=1], [x,y]).values)
 ```
 
-`diff(expr, x, n)` uses symbolic differentiation and guards `abs` and `Piecewise` derivative kinks where one-sided limits disagree. `integrate(expr, x)` displays an additive constant convention. Use four arguments for oriented definite integrals. Numerical quadrature requires a closed expression continuous on the entire interval. For an endpoint singularity with a continuous interior, a numerical request can instead evaluate a finite symbolic integral within the exact budget and round it. Detection of improper integrals and general derivative singularities is incomplete. Check conditions around poles, kinks and branch cuts.
+`diff(expr, x, n)` uses symbolic differentiation and guards `abs` and `Piecewise` derivative kinks where one-sided limits disagree.
+
+Pass a pure function and a real evaluation point to get a derivative at that point. Compare the three forms on the box volume.
+
+```forma
+volume(t) := t * (12 - 2*t)^2
+symbol x: Real
+print(factor(diff(volume(x), x)))
+print(diff(volume, 2), diff(volume, 2, 2))
+estimate := diff(volume, 2, method: "finite_difference", step: 1/100)
+print(estimate, info(estimate).derivativeKind)
+```
+
+The first line of output is a symbolic formula. The second gives the slope 0 and second derivative −48 at the best cut. The third gives a sampled estimate of the slope. For this cubic the central difference at step 0.01 is 0.0004.
+
+- `diff(f, x0, n)`, `grad(f, pt)`, `jacobian(f, pt)` and `hessian(f, pt)` use forward-mode automatic differentiation on supported pure programs. The evaluator propagates truncated Taylor series through local variables, loops, recursion and common elementary functions. Results record `derivativeKind: "automatic"`. Integer inputs can specify evaluation points for a function of real variables. A function declared only on integers has no such derivative.
+- At a detected branch boundary Forma checks continuity and agreement of the two sides. A kink or jump normally raises `E_DOMAIN`. For a one-sided derivative of a scalar function use `side: "left"` or `side: "right"`. For a continuous first-order kink, `convention: "clarke"` requests the interval of one-sided slopes. Unresolved boundaries and multivariable Hessians crossing a branch boundary are rejected conservatively.
+- For a numerical estimate use `method: "finite_difference"` with a positive `step`. Supported schemes are `"central"`, `"forward"` and `"backward"` for first and second derivatives. A sampled Hessian requires the central scheme. Forma checks the center and sample domains. Samples alone cannot establish differentiability or bound the error. The reported order describes the truncation error for sufficiently smooth functions.
+
+`integrate(expr, x)` displays an additive constant convention. Use four arguments for oriented definite integrals. Numerical quadrature requires a closed expression continuous on the entire interval. For an endpoint singularity with a continuous interior, a numerical request can instead evaluate a finite symbolic integral within the exact budget and round it. Detection of improper integrals and general derivative singularities is incomplete. Check conditions around poles, kinks and branch cuts.
 
 Use `solve` for all solutions and inspect `.coverage`. The system adapter handles linear equations. Use `root` to seek one real zero on an interval.
 
@@ -141,7 +160,7 @@ print(a.solutions.z(1))
 
 This prints `[3/2, 2]` and `2`. For numerical integration use `solve(p, method: "rk4", step: 1/100)`. RK4 shortens the last step at the endpoint and uses linear interpolation.
 
-The PDE adapter supports 1D heat equations with finite spatial eigenmode superpositions and compatible constant Dirichlet boundaries symbolically, and concrete-parameter 1D heat problems numerically via `method: "crank_nicolson"` (with bilinear interpolation and reported mesh parameters). General PDE classes, automatic differentiation and certified error bounds for quadrature and differential equations remain future work.
+The PDE adapter supports 1D heat equations with finite spatial eigenmode superpositions and compatible constant Dirichlet boundaries symbolically, and concrete-parameter 1D heat problems numerically via `method: "crank_nicolson"` (with bilinear interpolation and reported mesh parameters). General PDE classes and certified error bounds for quadrature and differential equations remain future work.
 
 Use `subst(diff(y(t),t),t=0)=1` to prescribe an initial slope of 1. Forward RK4 requires the complete initial state at the left endpoint. Symbolic solutions can use conditions elsewhere in the interval. The heat stepper uses 64 spatial subdivisions and binary64 arithmetic, including when more digits are requested. Its trace records the domain, requested precision and mesh. Either `exact(...)` or `backend: "sympy"` disables numerical fallback. For an explicit numerical stepper, omit the backend or choose `backend: "forma"`.
 

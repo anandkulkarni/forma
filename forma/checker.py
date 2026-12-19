@@ -805,21 +805,45 @@ class Checker:
                 f"-1 <= {arg_txt} <= 1",
                 [(arg_key, ">=", -1), (arg_key, "<=", 1)],
             )
-        if name in ("diff", "integrate", "limit", "root") and vals[1].name in (
-            "Binary",
-            "Int",
-            "Rat",
-            "Complex",
-            "Imaginary",
+        callable_diff = name == "diff" and (
+            x.signature is not None or bool(x.builtin) or x.name == "Function"
+        )
+        if (
+            name in ("diff", "integrate", "limit", "root")
+            and not callable_diff
+            and vals[1].name in ("Binary", "Int", "Rat", "Complex", "Imaginary")
         ):
             raise FormaError(at, "E_TYPE", f"{name} needs a continuous real variable.")
+        if callable_diff and vals[1].name in ("Complex", "Imaginary"):
+            raise FormaError(at, "E_TYPE", "diff on a function needs a real evaluation point.")
+        method = kw.get("method")
+        sampled = (
+            name in ("diff", "grad", "jacobian", "hessian")
+            and method is not None
+            and method.tag == "string"
+            and method.value == "finite_difference"
+        )
+        if sampled and self.mode == "exact":
+            raise FormaError(at, "E_MODE", "Finite difference conflicts with exact.")
+        derivative_type = Type("Approx", (REAL,)) if sampled else REAL
         if name in ("diff", "integrate", "limit"):
+            if callable_diff and "convention" in kw:
+                return ANY
+            if callable_diff:
+                return derivative_type
             return Type("Complex") if x.name in ("Complex", "Imaginary") else REAL
         if name == "grad" and vals[1].dims:
-            return array(vals[1].dims, REAL)
+            return array(vals[1].dims, derivative_type)
         if name in ("jacobian", "hessian") and vals[1].dims:
-            rows = vals[1].dims if name == "hessian" else x.dims
-            return array((*rows, *vals[1].dims), REAL)
+            if name == "hessian":
+                rows = vals[1].dims
+            elif x.signature is not None or x.name == "Function":
+                rows = x.args[-1].dims if x.args and x.args[-1].dims else None
+                if rows is None:
+                    return ANY
+            else:
+                rows = x.dims
+            return array((*rows, *vals[1].dims), derivative_type)
         if name == "exact" and x.name == "Approx":
             raise FormaError(at, "E_INEXACT", "An approximation cannot be made exact.")
         if name == "numeric":

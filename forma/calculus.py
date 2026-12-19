@@ -105,6 +105,15 @@ def derivative(v, x, order, at):
 
 def calculate(engine, name, args, opts, at):
     v, var, *more = args
+    if name in ("diff", "grad", "hessian", "jacobian"):
+        from .autodiff import differentiate, is_callable_target
+
+        if is_callable_target(v):
+            return differentiate(engine, name, args, opts, at)
+        if opts:
+            raise FormaError(
+                at, "E_UNSUPPORTED", f"{name} options apply only to function differentiation."
+            )
     if name in ("grad", "hessian", "jacobian"):
         if not isinstance(var, tuple):
             raise FormaError(at, "E_ARG", "Expected a vector of variables.")
