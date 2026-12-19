@@ -167,6 +167,10 @@ The box curve gives one height for each cut. A surface gives one height for each
 
 In the [example](../examples/membrane.forma), `height` determines the shape. Adding `theme("matlab")` to `surface(...)` lights it from two directions. Try removing the theme and running the example again. The same fold appears with axes and a scale that maps height to color.
 
+A single height for every coordinate pair works well for the membrane. The [Mathematica 15 Spikey tutorial](tutorials.md#render-mathematica-15-spikey) shows how to draw overlapping faces. Try `forma run examples/spikey.forma`. A short loop repeats a pattern of triangles across 60 rhombi. The camera and three colors are arguments to `beveledMesh`.
+
+If you’d like to turn a picture into a value, try the [handwriting tutorial](handwriting.md). First you’ll use `backward` to find how much one weight changes a prediction error. Then you’ll train a network and pass a handwritten line to `extractText(figure)`.
+
 ## 5. Print each critical point
 
 ### Find the type of an expression

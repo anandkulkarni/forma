@@ -789,6 +789,58 @@ show(fig, width: 1000, height: 600)
 
 The renderer maps each horizontal interval to `[1, 201]` for display. It preserves the zero plane and scales nonzero heights uniformly so the largest absolute height is 160. Use an orthographic camera, a black background and hidden axes. A red material `[0.9, 0.2, 0.2]` receives cyan point light `[0, 0.8, 0.8]` and yellow directional light `[0.8, 0.8, 0]`. Gouraud shading interpolates vertex colors across each triangle. See the [worked example](tutorials.md#render-the-matlab-logo) for the expected appearance and full-color export.
 
+### The Mathematica 15 Spikey
+
+Use `beveledMesh(frames, tiles)` for repeated triangular patterns on three-dimensional patches. The result is a pure `Figure`. Each frame is a 3 by 3 matrix with rows `a`, `b` and `c`. Each tile is a 3 by 2 matrix of local coordinate pairs. Map every `[u,v]` to `a + u*b + v*c`. Multiply the outer vertices by `1 + rise` about the world origin. Scale the original triangle about its centroid by `inset` and join corresponding edges. Reject degenerate triangles, invalid shapes, parallel camera vectors and color components outside the unit interval. Require `0 <= rise <= 1` and `0 < inset < 1`.
+
+The [Spikey example](../examples/spikey.forma) uses the 60-face construction described in [Wolfram’s SpikeyData guide](https://resources.wolframcloud.com/FunctionRepository/resources/SpikeyData/). The [worked tutorial](tutorials.md#render-mathematica-15-spikey) explains the grid, materials and camera.
+
+```forma
+# Mathematica 15 Spikey. See https://resources.wolframcloud.com/FunctionRepository/resources/SpikeyData/
+# Each icosahedron triangle contributes three rhombi.
+pole := [0, 0, 1]
+ring(k) := [2*cos((2*k+1)*pi/5), 2*sin((2*k+1)*pi/5), 1] / sqrt(5)
+lower(k) := -ring(k + 3)
+faces(a, b, c) := [[a,b,c], [b,c,a], [c,a,b]]
+strip(k) := [
+    faces(pole, ring(k), ring(k+1)),
+    faces(ring(k), lower(k), ring(k+1)),
+    faces(lower(k), lower(k+1), ring(k+1)),
+    faces(lower(k), -pole, lower(k+1))
+]
+frames := reshape([strip(k) for k in 0..4], 60, 3, 3)
+
+# One quarter of the tile in local coordinates, on a 12 by 12 grid.
+quarter := [
+    [[3,1],[0,0],[6,0]], [[3,1],[6,0],[3,3]], [[3,1],[3,3],[0,0]],
+    [[1,3],[0,0],[3,3]], [[1,3],[3,3],[0,6]], [[1,3],[0,6],[0,0]],
+    [[5,2],[3,3],[6,0]], [[5,2],[6,0],[6,3]], [[5,2],[6,3],[3,3]],
+    [[2,5],[0,6],[3,3]], [[2,5],[3,3],[3,6]], [[2,5],[3,6],[0,6]],
+    [[6,6],[3,3],[9,3]]
+]
+turn(p) := [12-p[2], p[1]]
+rotate(tile) := [[turn(p) for p in tri] for tri in tile]
+q2 := rotate(quarter)
+q3 := rotate(q2)
+tiles := reshape([quarter, q2, q3, rotate(q3)], 52, 3, 2) / 12
+
+# Scarlet bevels, violet recesses and rose highlights.
+fig := beveledMesh(frames, tiles, rise: 0.01475, inset: 0.475,
+    rim: [255,21,61]/255, fill: [121,37,111]/255, shine: [252,92,118]/255,
+    view: [0.2848,0.623,3.313], up: [-0.144,0.679,0.719])
+show(fig, width: 800, height: 800)
+```
+
+![A Forma rendering of Mathematica 15 Spikey](graphs/spikey.png)
+
+The perspective renderer resolves overlap with a depth buffer and keeps the background transparent. The script matches the palette of the version 15 image. Specular reflections and antialiasing can differ between renderers.
+
+### Handwritten line figures
+
+`readImage(path)` reads a local raster file as a grayscale `Figure`. The optional handwriting runtime accepts a figure through `decodeCTC(reader, figure)` and returns `text` and `confidence`. Decode one line by selecting the highest-probability symbol at each time step, merging consecutive identical symbols and removing blanks. Confidence is the mean peak probability of emitted runs, with zero for an empty result. It is a heuristic.
+
+The [handwriting tutorial](handwriting.md) starts with `tracked` scalars and `backward`, constructs a convolutional network in Forma and fits it with minibatch Adam. `prepareIAM`, `readImage`, `trainCTC`, `loadCTC` and `evaluateCTC` have I/O effects. Static checking must leave datasets and checkpoints untouched. The [CLI reference](language.md#reverse-mode-differentiation-and-handwriting) specifies the graph operations and training options.
+
 ## 13 Proofs and type checking
 
 ### Three different questions

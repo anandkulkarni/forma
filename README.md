@@ -157,6 +157,33 @@ forma run examples/membrane.forma
 
 The example adds `theme("matlab")` to a 3D surface. The colors come from two lights reflecting off the fold. The [step-by-step tutorial](docs/tutorials.md#render-the-matlab-logo) shows how to build the surface and save a full-color PNG. Compare it with the [MathWorks rendering](https://www.mathworks.com/help/matlab/visualize/creating-the-matlab-logo.html).
 
+### Render Mathematica 15 Spikey
+
+With the `plots` extra, run the [Spikey script](examples/spikey.forma) to draw a transparent, full-color figure.
+
+```sh
+forma run examples/spikey.forma
+```
+
+![Mathematica 15 Spikey drawn in Forma with scarlet ridges and violet inset triangles](docs/graphs/spikey.png)
+
+The [Spikey tutorial](docs/tutorials.md#render-mathematica-15-spikey) builds 60 faces, tiles each with 52 triangles and explains how to change the camera, bevels and colors. Compare it with Wolfram’s [version 15 reference](https://resources.wolframcloud.com/FunctionRepository/resources/SpikeyData/).
+
+## Read a handwritten line
+
+Start with [one neuron](examples/handwriting/neuron.forma). Then use [the handwriting tutorial](docs/handwriting.md) to train a character recognizer from scratch. The [network and loss](examples/handwriting/Ink.forma) are Forma functions. The optional tensor runtime runs the backward pass and Adam on CPU or CUDA.
+
+```sh
+forma run examples/handwriting/neuron.forma
+python -m pip install -e ".[handwriting]"
+forma run examples/handwriting/prepare.forma
+forma run examples/handwriting/train.forma
+forma run examples/handwriting/read.forma
+forma run examples/handwriting/evaluate.forma
+```
+
+`prepare.forma` downloads about 691 MB from the [IAM 3.0 release](https://zenodo.org/records/19003721) (CC BY-NC 4.0). The images and best checkpoint stay in `.forma-local/`. Once trained, [read.forma](examples/handwriting/read.forma) accepts a figure containing one cropped line of English handwriting and returns text and a confidence score. Run the reader again without retraining. See [measured accuracy and limitations](docs/handwriting.md#measure-the-errors).
+
 ## Heat flow
 
 The [heat example](examples/heat.forma) models a rod with both ends held at zero temperature. The heatmap shows the rod cooling over time with `k = 1`. The curves track the midpoint for three values of `k`. A higher value makes the center cool faster.

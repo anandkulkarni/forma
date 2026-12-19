@@ -227,6 +227,37 @@ For display, Forma maps each horizontal domain to 1 through 201, keeps zero heig
 
 Use `show(fig, target: "viewer", width: 1000, height: 600)` for a full-color preview or `save(fig, "membrane.png", width: 1000, height: 600)` to keep it. A Sixel terminal uses a palette of up to 256 colors for surfaces.
 
+### A patterned 3D mesh
+
+The [Mathematica 15 Spikey tutorial](tutorials.md#render-mathematica-15-spikey) uses `beveledMesh(frames, tiles, rise: 0.01475, inset: 0.475)`. Each 3 by 3 frame holds an origin and two edge vectors. The rows of each 3 by 2 tile are local triangle coordinates. `rim`, `fill` and `shine` take RGB triples in the unit interval. `view` and `up` control perspective and orientation. Use the `plots` extra to render or save.
+
+## Reverse-mode differentiation and handwriting
+
+Begin with [one neuron](../examples/handwriting/neuron.forma) or follow the [full tutorial](handwriting.md). The scalar operations are part of core Forma. Tensor execution and image input require `python -m pip install -e ".[handwriting]"`. Checking the examples requires no data or packages beyond core.
+
+| Call | Result |
+| --- | --- |
+| `tracked(x)` | A new differentiable leaf with a finite real value |
+| `primal(t)`, `backward(t, x)` | Approximate scalar value and reverse derivative with respect to the tracked leaf `x` |
+| `relu(t)` | A trace clamped at zero, using slope zero at the origin |
+| `weight(key, [out, inChannels, h, w], init: "he")` | A trainable tensor. Other initializers are `"xavier"`, `"ones"` and `"zeros"` |
+| `conv2d(x, w, dilation: 1)` | Same-size convolution with odd kernel sizes. Dilation applies horizontally |
+| `batchNorm(x)`, `maxPool(x, [h,w])`, `dropout(x, p)` | Channel normalization, nonoverlapping window maxima and training-only dropout with `0 <= p < 1` |
+| `toSequence(x)` | Convert `[batch, channels, 1, width]` to `[width, batch, channels]` |
+| `ctcLoss(logits, targets)` | A trace for mean negative log probability of the target strings |
+| `prepareIAM(folder)` | Download, verify and unpack the four official IAM line splits. Returns split counts |
+| `trainCTC(network, objective, folder, path)` | Fit and save the best validation model. Report fields are `epoch`, `cer` and `path` |
+| `loadCTC(network, path)` | A recognizer with checked weights and running statistics |
+| `readImage(path)` | A grayscale `Figure` loaded from a local raster image |
+| `decodeCTC(reader, figure)` | A single-line reading with fields `text` and `confidence` |
+| `evaluateCTC(reader, folder)` | A report with `lines`, `cer` and `wer` |
+
+Trace arithmetic supports `+`, `-`, `*`, `/` and constant powers. A named parameter can be reused by referring to its binding. Independent declarations require distinct keys. Pass pure two-argument functions as `network(image, classes)` and `objective(logits, targets)`. The objective must include one `ctcLoss` over those arguments.
+
+Training options default to `epochs: 30`, `batch: 16`, `rate: 0.001`, `seed: 42` and `device: "auto"`. The [full example](../examples/handwriting/train.forma) overrides epochs and batch size. Loading also supports `device`. Use `"cpu"` or `"cuda"` to choose explicitly. Evaluation defaults to `split: "test"` and `batch: 16`. The available splits are `"train"`, `"validation"`, `"validation2"` and `"test"`. A positive `limit` caps the number of lines per split for training or evaluation.
+
+Run `prepareIAM`, `readImage`, `trainCTC`, `loadCTC` and `evaluateCTC` at the top level or in procedures. They perform I/O. In-memory decoding is pure. Neural arithmetic uses floating point and cannot be requested inside `exact`.
+
 ## Verification
 
 `forma verify` checks declarations in the input file without executing top-level effects. `verify(theoremName)` returns a report during normal evaluation. See [the box plans](../examples/box-bound.forma).

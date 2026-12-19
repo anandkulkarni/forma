@@ -2,6 +2,8 @@
 
 Start with the [installation guide](../README.md#run-forma-on-different-machines). Each exercise starts in a fresh session. You can paste a block into `forma repl` or save it in a file and run `forma run lesson.forma`. Read the [primer](Forma-Primer.md) for a continuous first lesson.
 
+For a longer project, [build a handwriting recognizer from a single neuron](handwriting.md). The guide covers automatic differentiation, downloading IAM, minibatches, training and reading a picture.
+
 ## Preview a figure
 
 Install the renderer once with `python -m pip install -e ".[plots]"` in the activated environment. Try a square sheet with 12-unit sides.
@@ -58,6 +60,66 @@ show(fig, width: 1000, height: 600)
 Remove `+ theme("matlab")` to see the same field with a height scale. Add it back to light the red surface with a cyan point light and a yellow directional light. The highlight moves with the slope, so two points at the same height can have different colors.
 
 For full color, enter `show(fig, target: "viewer", width: 1000, height: 600)`. To save the [example](../examples/membrane.forma) as an image, use `save(fig, "membrane.png", width: 1000, height: 600)`. A terminal may reduce the palette or show a text sketch. The approximation and renderer can produce small differences from the MathWorks image.
+
+## Render Mathematica 15 Spikey
+
+The [version 15 script](../examples/spikey.forma) constructs a star from 60 rhombi. Run `forma run examples/spikey.forma` with the `plots` extra, or paste this block into a fresh REPL. The colored ridges come from the geometry of each triangle.
+
+```forma
+# Mathematica 15 Spikey. See https://resources.wolframcloud.com/FunctionRepository/resources/SpikeyData/
+# Each icosahedron triangle contributes three rhombi.
+pole := [0, 0, 1]
+ring(k) := [2*cos((2*k+1)*pi/5), 2*sin((2*k+1)*pi/5), 1] / sqrt(5)
+lower(k) := -ring(k + 3)
+faces(a, b, c) := [[a,b,c], [b,c,a], [c,a,b]]
+strip(k) := [
+    faces(pole, ring(k), ring(k+1)),
+    faces(ring(k), lower(k), ring(k+1)),
+    faces(lower(k), lower(k+1), ring(k+1)),
+    faces(lower(k), -pole, lower(k+1))
+]
+frames := reshape([strip(k) for k in 0..4], 60, 3, 3)
+
+# One quarter of the tile in local coordinates, on a 12 by 12 grid.
+quarter := [
+    [[3,1],[0,0],[6,0]], [[3,1],[6,0],[3,3]], [[3,1],[3,3],[0,0]],
+    [[1,3],[0,0],[3,3]], [[1,3],[3,3],[0,6]], [[1,3],[0,6],[0,0]],
+    [[5,2],[3,3],[6,0]], [[5,2],[6,0],[6,3]], [[5,2],[6,3],[3,3]],
+    [[2,5],[0,6],[3,3]], [[2,5],[3,3],[3,6]], [[2,5],[3,6],[0,6]],
+    [[6,6],[3,3],[9,3]]
+]
+turn(p) := [12-p[2], p[1]]
+rotate(tile) := [[turn(p) for p in tri] for tri in tile]
+q2 := rotate(quarter)
+q3 := rotate(q2)
+tiles := reshape([quarter, q2, q3, rotate(q3)], 52, 3, 2) / 12
+
+# Scarlet bevels, violet recesses and rose highlights.
+fig := beveledMesh(frames, tiles, rise: 0.01475, inset: 0.475,
+    rim: [255,21,61]/255, fill: [121,37,111]/255, shine: [252,92,118]/255,
+    view: [0.2848,0.623,3.313], up: [-0.144,0.679,0.719])
+show(fig, width: 800, height: 800)
+```
+
+![Forma rendering of the Mathematica 15 Spikey with scarlet ridges, violet recesses and a dark center](graphs/spikey.png)
+
+### From twenty triangles to sixty faces
+
+Imagine an icosahedron balanced on one vertex. The north and south poles account for two vertices. Two rings of five give the other ten. The rings sit at heights $\pm1/\sqrt{5}$ and have radius $2/\sqrt{5}$. Each `strip(k)` covers four triangular faces as you walk from top to bottom. Five strips close the solid.
+
+Take a face with three vertex vectors `a`, `b` and `c`. Start at `a`, move along `b` and `c`, and you get a rhombus with corners `a`, `a+b`, `a+b+c` and `a+c`. Try `print(frames[1])` to inspect one patch. The three cyclic orderings share the same tip at `a+b+c`. Together the 20 tips and 60 rhombi form a rhombic hexecontahedron.
+
+### Cut and color a face
+
+The small numbers in `quarter` are two-dimensional grid coordinates. The point `[3,1]` is the centroid of `[0,0]`, `[6,0]` and `[3,3]`. Joining it to those corners creates the first three triangles. Each quarter contains four groups of three and one central wedge. A quarter turn maps `[x,y]` to `[12-y,x]`. Four copies make 52 triangles. Dividing by 12 maps the pattern into the unit square of each face.
+
+`beveledMesh` places each local point `[u,v]` at `a + u*b + v*c`. It draws a smaller triangle about the centroid, raises the outer edges radially and joins the two outlines. Each slope catches a different amount of light. Try `rise: 0` to see the flat pattern, then `rise: 0.03` for deeper grooves. The three RGB triples specify scarlet edges, violet interiors and rose highlights. Dividing by 255 converts byte values into Forma’s unit interval.
+
+For the full palette, use `show(fig, target: "viewer", width: 800, height: 800)`. To keep the transparent background, run `save(fig, "spikey.png", width: 800, height: 800)` in the same session. Changing `view` rotates the camera. A text-only terminal can show the silhouette.
+
+### Compare with Wolfram’s construction
+
+Jeremy Davis’s [SpikeyData guide](https://resources.wolframcloud.com/FunctionRepository/resources/SpikeyData/) points to [Michael Trott’s version 15 notebook](https://www.wolframcloud.com/download/microsites/Wolfram-Spikey/15/Wolfram-Spikey-v15.nb). In Wolfram Language, `ResourceFunction["SpikeyData"][15, "Graphics3D"]` opens the rotatable model. Use `"Image"` for the rendered reference or `"Notebook"` for the code. The Forma script reconstructs the geometry and matches the image palette with its own lighting. Small differences in highlights and antialiasing remain. Spikey is Wolfram Research’s logo.
 
 ## Check an integral
 
