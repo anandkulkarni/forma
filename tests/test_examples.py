@@ -38,7 +38,7 @@ class ExampleTests(unittest.TestCase):
             if (
                 t.kind in ("import", "proc", "module", "export")
                 or t.kind == "name"
-                and t.text in ("print", "display", "save")
+                and t.text in ("print", "display", "show", "save")
             ):
                 self.fail("Examples must be self-contained and free of I/O")
         session = Session(output=lambda _: self.fail("Unexpected output"), steps=20000)

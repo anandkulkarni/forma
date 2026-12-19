@@ -50,7 +50,9 @@ def parser():
             sub.add_argument(
                 "--steps", type=positive, default=1000000, help="evaluation steps per submission"
             )
-            sub.add_argument("--output-dir", default=".", help="directory for display() figures")
+            sub.add_argument(
+                "--output-dir", default=".", help="directory for display() and viewer previews"
+            )
     return p
 
 

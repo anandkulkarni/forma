@@ -104,11 +104,18 @@ def graphic(engine, name, args, kw, at):
         ):
             raise FormaError(at, "E_SHAPE", "A table needs equal-length vector columns.")
         return Table(kw)
-    if name not in ("display", "save"):
+    if name not in ("display", "save", "show"):
         return Layer(name, kw, args[0] if args else None)
     fig = args[0]
     if not isinstance(fig, Figure):
         raise FormaError(at, "E_TYPE", "Expected a figure.")
+    size = [integer(kw.get(k, d), at) for k, d in (("width", 860), ("height", 480))]
+    if min(size) < 100 or max(size) > 8192:
+        raise FormaError(at, "E_ARG", "Use dimensions between 100 and 8192 pixels.")
+    if name == "show":
+        from .preview import preview
+
+        return preview(engine.session, fig, kw.get("target", "auto"), size, at)
     if name == "save":
         if not isinstance(args[1], str):
             raise FormaError(at, "E_ARG", "Supply an output filename.")
@@ -122,9 +129,6 @@ def graphic(engine, name, args, kw, at):
                 break
     if path.suffix.lower() not in (".svg", ".png", ".pdf"):
         raise FormaError(at, "E_ARG", "Choose SVG, PNG or PDF output.")
-    size = [integer(kw.get(k, d), at) for k, d in (("width", 860), ("height", 480))]
-    if min(size) < 100 or max(size) > 8192:
-        raise FormaError(at, "E_ARG", "Use dimensions between 100 and 8192 pixels.")
     try:
         summary = render(fig, path, size, at)
     except ImportError as exc:

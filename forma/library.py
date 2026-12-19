@@ -1,7 +1,7 @@
 """Library signatures. Names remain shadowable in user scopes."""
 
 SIGNATURES = {}
-EFFECTS = {"print", "display", "save"}
+EFFECTS = {"print", "display", "show", "save"}
 REDUCTIONS = {"sum", "mean", "product"}
 SPECIAL = REDUCTIONS | {
     "subst",
@@ -65,3 +65,4 @@ register("scale", 0, 0, "x y")
 register("labels", 0, 0, "title x y")
 register("col theme facet")
 register("save", 2, 2, "width height")
+register("show", 1, 1, "target width height")

@@ -561,6 +561,7 @@ class Engine:
         if name in (
             "save",
             "display",
+            "show",
             "table",
             "line",
             "points",
