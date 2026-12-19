@@ -236,35 +236,6 @@ def _mesh_axis(dom, n):
     return exact, pts, d
 
 
-def _time_grid(domain, options, at, limit, cfl_rate=0.0):
-    """Build exact times, then validate the actual gaps used in binary64."""
-    span = domain.hi - domain.lo
-    duration = float(span.evalf())
-    if not 0 < duration < math.inf or not math.isfinite(cfl_rate):
-        return None
-    if "step" in options:
-        step = term(options["step"], at)
-        if step.free_symbols or step.is_positive is not True or step.is_finite is not True:
-            raise FormaError(at, "E_ARG", "PDE time step must be finite and positive.")
-        dt = float(step.evalf())
-        if not 0 < dt < math.inf or duration / dt > limit + 1:
-            return None
-        nt = max(1, int(sp.ceiling(span / step)))
-    else:
-        required = duration * cfl_rate / 0.45
-        if required > limit:
-            return None
-        nt = max(24, math.ceil(required))
-        step = span / nt
-    if nt > limit:
-        return None
-    exact = [domain.lo + k * step for k in range(nt)] + [domain.hi]
-    times = [float(time.evalf()) for time in exact]
-    if any(not 0 < b - a < math.inf or (b - a) * cfl_rate > 1 + 1e-12 for a, b in pairwise(times)):
-        return None
-    return exact, times
-
-
 def _trilinear_evaluator(problem, x_exact, y_exact, t_exact, xs, ys, ts, frames, trace, digits, at):
     """Build a 3D evaluation Native over stored space-time frames (t, j, i)."""
     nx = len(xs) - 1
@@ -377,7 +348,7 @@ def _solve_heat_2d_adi(
     reason,
 ):
     """Solve 2D heat equation u_t = D*(u_xx + u_yy) via Peaceman-Rachford ADI Crank-Nicolson."""
-    from .differential import _coefficient_bounds, _thomas_solve, unsupported
+    from .differential import _coefficient_bounds, _thomas_solve, _time_grid, unsupported
 
     bounds = _coefficient_bounds(diffusivity, problem.domains)
     if bounds is None:
@@ -604,7 +575,7 @@ def _solve_wave_2d_leapfrog(
     reason,
 ):
     """Solve 2D wave equation u_tt = c^2*(u_xx + u_yy) via CFL-stable explicit leapfrog."""
-    from .differential import _coefficient_bounds, unsupported
+    from .differential import _coefficient_bounds, _time_grid, unsupported
 
     bounds = _coefficient_bounds(c2, problem.domains)
     if bounds is None:

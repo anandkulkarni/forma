@@ -439,6 +439,35 @@ def _pde_mesh(space, time, nx):
     return exact, grid, dx, t_lo, t_hi
 
 
+def _time_grid(domain, options, at, limit, cfl_rate=0.0, *, default_steps=24):
+    """Build exact times, then validate the actual gaps used in binary64."""
+    span = domain.hi - domain.lo
+    duration = float(span.evalf())
+    if not 0 < duration < math.inf or not math.isfinite(cfl_rate):
+        return None
+    if "step" in options:
+        step = term(options["step"], at)
+        if step.free_symbols or step.is_positive is not True or step.is_finite is not True:
+            raise FormaError(at, "E_ARG", "PDE time step must be finite and positive.")
+        dt = float(step.evalf())
+        if not 0 < dt < math.inf or duration / dt > limit + 1:
+            return None
+        nt = max(1, int(sp.ceiling(span / step)))
+    else:
+        required = duration * cfl_rate / 0.45
+        if required > limit:
+            return None
+        nt = max(default_steps, math.ceil(required))
+        step = span / nt
+    if nt > limit:
+        return None
+    exact = [domain.lo + k * step for k in range(nt)] + [domain.hi]
+    times = [float(time.evalf()) for time in exact]
+    if any(not 0 < b - a < math.inf or (b - a) * cfl_rate > 1 + 1e-12 for a, b in pairwise(times)):
+        return None
+    return exact, times
+
+
 def _thomas_solve(lower, diag, upper, rhs):
     """Solve a strictly diagonally dominant tridiagonal system in O(n)."""
     n = len(rhs)
@@ -685,7 +714,11 @@ class Problem:
                     diffusivity.has(AppliedUndef, sp.Derivative)
                     or sp.simplify(eq - eq.coeff(ut) * (ut - diffusivity * uxx)) != 0
                 ):
-                    return unsupported("expected a 1D heat equation")
+                    from .parabolic import solve_parabolic_1d
+
+                    return solve_parabolic_1d(
+                        self, engine, eq, conditions, x, t, space, time, params, options, at
+                    )
                 extracted, error = _extract_heat_conditions(
                     conditions, self.applied, x, t, space, time
                 )

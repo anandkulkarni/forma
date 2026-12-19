@@ -1025,6 +1025,7 @@ Each example uses the definitions in its linked tutorial. These cases extend the
 - [Find a peak with exponential decay](tutorials.md#find-a-peak-with-exponential-decay) · `exact(solve(Peak()))`. An exact maximum requires a complete stationary set and endpoint comparisons. A numerical SLSQP fallback on supported smooth constraints gives a candidate without an exact global bound.
 - [Track coupled motion](tutorials.md#track-coupled-motion) · `motion.solution(1)`. For a mixed-order ODE system, `solution(t)` returns one value per declared unknown in order. Internal derivative coordinates are omitted. Explicit numerical methods apply to the full first-order system.
 - [Break a tie with a quadratic objective](tutorials.md#break-a-tie-with-a-quadratic-objective) · `lex("cost", "energy")`. For exact lexicographic optimization with closed rational linear constraints, each linear priority fixes its optimal face. A strictly convex quadratic minimization on that face fixes a unique point for all later priorities.
+- [Heat a rod from within](tutorials.md#heat-a-rod-from-within) · `heat.solution(1/2, 1)`. Linear one-dimensional diffusion may include reaction, advection and a source. A symbolic profile must satisfy the equation and data. For supported concrete problems, Crank–Nicolson produces approximate grid samples and a bilinear interpolant.
 
 ### Diagnostics that teach the syntax
 

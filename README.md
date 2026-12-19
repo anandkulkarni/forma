@@ -215,6 +215,7 @@ Follow each link for the definitions, a complete example and the expected result
 | [Find a peak with exponential decay](docs/tutorials.md#find-a-peak-with-exponential-decay) | `exact(solve(Peak()))` |
 | [Track coupled motion](docs/tutorials.md#track-coupled-motion) | `motion.solution(1)` |
 | [Break a tie with a quadratic objective](docs/tutorials.md#break-a-tie-with-a-quadratic-objective) | `lex("cost", "energy")` |
+| [Heat a rod from within](docs/tutorials.md#heat-a-rod-from-within) | `heat.solution(1/2, 1)` |
 
 ## Implementation status
 

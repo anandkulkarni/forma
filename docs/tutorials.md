@@ -478,3 +478,25 @@ print(r.point.x, r.point.y, r.objectives.energy)
 Every split with `x+y=2` has the same minimum cost. Substituting `y=2-x` gives `2*(x-1)^2+2`, so sharing the work equally minimizes energy. The order of the names in `lex` sets the priority.
 
 For exact lexicographic optimization with closed rational linear constraints, each linear priority fixes its optimal face. A strictly convex quadratic minimization on that face fixes a unique point for all later priorities.
+
+## Heat a rod from within
+
+If a rod starts at `x*(1-x)` and receives a constant heat source of 2, does its midpoint warm up? Check `heat.solution(1/2, 1)` after one second.
+
+```forma
+symbol x: Real, t: Real
+unknown u(x: Real, t: Real): Real
+rod := pde(diff(u(x, t), t) = diff(u(x, t), x, 2) + 2, u,
+           [x in interval(0, 1), t in interval(0, 1)],
+           [u(0, t) = 0, u(1, t) = 0, u(x, 0) = x*(1-x)])
+heat := exact(solve(rod))
+print(heat.solution(1/2, 0), heat.solution(1/2, 1))
+```
+
+```text
+1/4 1/4
+```
+
+The second derivative of `x*(1-x)` is `-2`. The heat source exactly balances that loss, so the profile stays fixed. To compare against a numerical solution, use `solve(rod, method: "crank_nicolson", step: 1/100)`.
+
+Linear one-dimensional diffusion may include reaction, advection and a source. A symbolic profile must satisfy the equation and data. For supported concrete problems, Crank–Nicolson produces approximate grid samples and a bilinear interpolant.
