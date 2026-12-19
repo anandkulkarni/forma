@@ -223,6 +223,70 @@ def certify_pd_quadratic(goal, xs, point):
     }
 
 
+def verify_convex_qp_kkt(goal, xs, rows, point, multipliers):
+    """Independently check exact rational KKT optimality for a strictly convex QP."""
+    try:
+        poly = sp.Poly(goal, *xs)
+    except sp.PolynomialError:
+        return None
+    if poly.total_degree() != 2 or len(point) != len(xs) or goal.has(sp.Float):
+        return None
+    n = len(xs)
+    try:
+        x_f = [_to_fraction(v) for v in point]
+        H = [[_to_fraction(goal.diff(xs[i], xs[j])) for j in range(n)] for i in range(n)]
+        zeros = dict.fromkeys(xs, sp.S.Zero)
+        g = [_to_fraction(goal.diff(xs[i]).xreplace(zeros)) for i in range(n)]
+        k = _to_fraction(goal.xreplace(zeros))
+        A = [[_to_fraction(v) for v in r[:-1]] for r in rows]
+        b = [_to_fraction(r[-1]) for r in rows]
+        lam = [_to_fraction(v) for v in multipliers]
+    except (TypeError, ValueError):
+        return None
+    if len(lam) != len(A):
+        return None
+    # 1. Exact quadratic identity: goal == 1/2 x^T H x + g^T x + k.
+    quad = sp.Rational(k.numerator, k.denominator)
+    for i in range(n):
+        quad += sp.Rational(g[i].numerator, g[i].denominator) * xs[i]
+        for j in range(n):
+            quad += sp.Rational(H[i][j].numerator, H[i][j].denominator) * xs[i] * xs[j] / 2
+    if sp.expand(goal - quad) != 0:
+        return None
+    # 2. Strict convexity: H = L D L^T with all D_i > 0.
+    pivots = _exact_ldl_pivots(H)
+    if pivots is None:
+        return None
+    # 3. Dual feasibility: lambda_i >= 0.
+    if any(li < 0 for li in lam):
+        return None
+    # 4. Primal feasibility and complementary slackness: A x <= b and lam_i (A_i x - b_i) == 0.
+    for row, rhs, li in zip(A, b, lam):
+        slack = sum(a * x for a, x in zip(row, x_f)) - rhs
+        if slack > 0:
+            return None
+        if li * slack != 0:
+            return None
+    # 5. KKT stationarity: H x* + g + A^T lambda == 0.
+    for j in range(n):
+        grad_j = sum(H[j][i] * x_f[i] for i in range(n)) + g[j]
+        dual_j = sum(lam[i] * A[i][j] for i in range(len(A)))
+        if grad_j + dual_j != 0:
+            return None
+    val = (
+        sum(H[i][j] * x_f[i] * x_f[j] for i in range(n) for j in range(n)) / 2
+        + sum(g[i] * x_f[i] for i in range(n))
+        + k
+    )
+    return {
+        "kind": "convex_qp_kkt",
+        "verified": True,
+        "pivots": tuple(_to_scalar(d) for d in pivots),
+        "multipliers": tuple(_to_scalar(li) for li in lam),
+        "minimizedBound": _to_scalar(val),
+    }
+
+
 def _poly_mul(p, q):
     out = [Fraction(0)] * (len(p) + len(q) - 1)
     for i, a in enumerate(p):

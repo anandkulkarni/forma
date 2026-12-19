@@ -195,3 +195,57 @@ class SolverTests(unittest.TestCase):
         p, q = s.submit('solve(M(),policy:lex("a","b"))')["trace"]["priorities"]
         self.assertEqual((p["boundDirection"], p["bound"].term), ("upper", 3))
         self.assertEqual((q["boundDirection"], q["bound"].term), ("lower", 2))
+
+    @unittest.skipUnless(find_spec("scipy"), "requires the solvers extra")
+    def test_slsqp_smooth_constrained_nonlinear(self):
+        # 1. Nonlinear inequality constraint (unit disk): max x + y s.t. x^2 + y^2 <= 1 => (sqrt(2)/2, sqrt(2)/2).
+        disk = Session().submit(
+            """
+            model Disk() {
+                decision x: Real
+                decision y: Real
+                constraint unit: x^2 + y^2 <= 1
+                maximize sumxy: x + y
+            }
+            solve(Disk(), method: "slsqp", start: point(x: 1/2, y: 1/2))
+            """
+        )
+        self.assertEqual(disk["termination"], "completed")
+        self.assertEqual(disk["status"], "stationary")
+        self.assertEqual(disk["evidence"], "candidate")
+        self.assertIsNone(disk["bound"])
+        self.assertIsNone(disk["gap"])
+        self.assertEqual(disk["trace"]["method"], "slsqp")
+        self.assertAlmostEqual(float(disk["point"]["x"].term), 2**-0.5, places=6)
+        self.assertAlmostEqual(float(disk["point"]["y"].term), 2**-0.5, places=6)
+        self.assertAlmostEqual(float(disk["objectives"]["sumxy"].term), 2**0.5, places=6)
+
+        # 2. Nonlinear equality constraint (circle): min (x - 2)^2 + (y - 2)^2 s.t. x^2 + y^2 = 1.
+        circle = Session().submit(
+            """
+            model Circle() {
+                decision p[i in 1..2]: Real
+                constraint ring: p[1]^2 + p[2]^2 = 1
+                minimize dist2: (p[1] - 2)^2 + (p[2] - 2)^2
+            }
+            solve(Circle(), method: "slsqp", start: point(p: [1, 0]), guarantee: "global")
+            """
+        )
+        self.assertEqual(circle["status"], "stationary")
+        self.assertIn("unmet guarantee global", circle["diagnostics"])
+        self.assertAlmostEqual(float(circle["point"]["p"][0].term), 2**-0.5, places=5)
+        self.assertAlmostEqual(float(circle["point"]["p"][1].term), 2**-0.5, places=5)
+
+        # 3. Exact mode, incompatible backend, discrete decisions, and strict/nonsmooth constraints rejected.
+        with self.assertRaisesRegex(FormaError, "E_MODE"):
+            Session().submit(
+                'model M(){decision x; constraint c:x^2<=1; minimize f:x}; exact(solve(M(),method:"slsqp"))'
+            )
+        for src in (
+            'model M(){decision x; constraint c:x^2<=1; minimize f:x}; solve(M(),method:"slsqp",backend:"forma")',
+            'model M(){decision x:Int; constraint c:x^2<=4; minimize f:x}; solve(M(),method:"slsqp")',
+            'model M(){decision x; constraint c:x>0; minimize f:x^2}; solve(M(),method:"slsqp")',
+            'model M(){decision x; constraint c:abs(x)<=1; minimize f:x}; solve(M(),method:"slsqp")',
+        ):
+            with self.subTest(src=src):
+                self.assertEqual(Session().submit(src)["termination"], "unsupported")

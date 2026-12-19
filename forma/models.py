@@ -4,6 +4,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from fractions import Fraction
 from hashlib import sha256
+from itertools import combinations
 from math import isfinite
 from time import monotonic
 
@@ -187,7 +188,7 @@ class Search:
                 2000
                 if self.method in ("adam", "gradient_descent")
                 else 1000
-                if self.method == "bfgs"
+                if self.method in ("bfgs", "slsqp")
                 else 10000,
             ),
             at,
@@ -216,7 +217,7 @@ class Search:
             "mode": engine.mode,
             "options": options,
             "kind": "approximate"
-            if self.method in ("adam", "gradient_descent", "bfgs")
+            if self.method in ("adam", "gradient_descent", "bfgs", "slsqp")
             else "exact",
             "discrete": tuple(
                 name
@@ -312,6 +313,14 @@ class Search:
             for expr in (*m.constraints, *(f for _, f in m.objectives.values()))
         ):
             return self.unsupported("unresolved model parameters")
+        if self.method == "slsqp":
+            if backend == "forma":
+                return self.unsupported("SLSQP requires the SciPy backend")
+            if goals is None:
+                return self.unsupported("SLSQP requires one smooth continuous objective")
+            from .nonlinear import solve_slsqp
+
+            return solve_slsqp(self, goals[0])
         if self.method in ("adam", "gradient_descent", "bfgs"):
             if backend == "scipy":
                 return self.unsupported("SciPy backend requires a compatible linear method")
@@ -338,7 +347,7 @@ class Search:
             from .highs import solve
 
             return solve(self, goals)
-        if self.method not in ("auto", "exact", "linear", "polynomial"):
+        if self.method not in ("auto", "exact", "linear", "polynomial", "qp"):
             return self.unsupported("unknown method")
         can_smooth_auto = (
             self.method == "auto"
@@ -372,9 +381,11 @@ class Search:
         nonlinear = any(
             not g.is_polynomial(*m.vars) or sp.Poly(g, *m.vars).total_degree() > 1 for g in goals
         )
-        if nonlinear or self.method == "polynomial":
+        if nonlinear or self.method in ("polynomial", "qp"):
             if self.method == "linear" or len(goals) != 1 or self.discrete:
                 return self.unsupported("unsupported objective class")
+            if self.method == "qp":
+                return self.convex_qp(goals[0])
             result = self.polynomial(goals[0])
             if result["termination"] == "unsupported" and can_smooth_auto:
                 from .training import bfgs
@@ -514,7 +525,105 @@ class Search:
                 witness=scalar(diff),
             )
             return self.report("optimal", (best,), certificate=cert)
+        if m.constraints and len(m.vars) >= 2 and sp.Poly(goal, *m.vars).total_degree() == 2:
+            qp_result = self.convex_qp(goal)
+            if qp_result["termination"] != "unsupported":
+                return qp_result
         return self.unsupported("no compatible polynomial method")
+
+    def convex_qp(self, goal):
+        """Exact active-set KKT solver for small strictly convex rational QPs."""
+        m = self.model
+        if not goal.is_polynomial(*m.vars) or sp.Poly(goal, *m.vars).total_degree() != 2:
+            return self.unsupported("QP requires a quadratic objective")
+        n = len(m.vars)
+        if n > 8:
+            return self.unsupported("exact QP is limited to 8 continuous decisions")
+        try:
+            rows = rows_for(m.constraints, m.vars)
+        except linear.Infeasible:
+            return self.report("infeasible")
+        except linear.Capacity:
+            return self.unsupported("exact QP requires closed rational linear constraints")
+        if len(rows) > 12:
+            return self.unsupported("exact QP is limited to 12 linear constraint rows")
+        from .certificate import (
+            _exact_ldl_pivots,
+            _to_fraction,
+            certify_lp_infeasible,
+            verify_convex_qp_kkt,
+        )
+
+        try:
+            H_sp = sp.Matrix(
+                [[goal.diff(m.vars[i], m.vars[j]) for j in range(n)] for i in range(n)]
+            )
+            zeros = dict.fromkeys(m.vars, sp.S.Zero)
+            g_sp = sp.Matrix([goal.diff(m.vars[i]).xreplace(zeros) for i in range(n)])
+            H_f = [[_to_fraction(H_sp[i, j]) for j in range(n)] for i in range(n)]
+            for i in range(n):
+                _to_fraction(g_sp[i])
+        except (TypeError, ValueError):
+            return self.unsupported("exact QP requires rational quadratic coefficients")
+        if _exact_ldl_pivots(H_f) is None:
+            return self.unsupported("exact QP requires a strictly positive definite quadratic")
+        verify_requested = self.options.get("guarantee") == "verified"
+        self.trace.update(method="exact active-set KKT QP")
+
+        def feasible(pt):
+            return all(sum(a * x for a, x in zip(r[:-1], pt)) <= r[-1] for r in rows)
+
+        # r = 0: unconstrained global minimizer H x = -g.
+        if self.stop():
+            return self.report(termination="limit")
+        x0 = tuple(H_sp.LUsolve(-g_sp))
+        if feasible(x0):
+            multipliers = [sp.S.Zero] * len(rows)
+            cert = (
+                verify_convex_qp_kkt(goal, m.vars, rows, x0, multipliers)
+                if verify_requested
+                else None
+            )
+            return self.report("optimal", x0, certificate=cert)
+
+        # Enumerate linearly independent active sets of size 1..min(n, len(rows)) (Caratheodory complete).
+        num_rows = len(rows)
+        for r in range(1, min(n, num_rows) + 1):
+            for active in combinations(range(num_rows), r):
+                if self.stop():
+                    return self.report(termination="limit")
+                A_act = sp.Matrix([list(rows[i][:-1]) for i in active])
+                if A_act.rank() < r:
+                    continue
+                b_act = sp.Matrix([rows[i][-1] for i in active])
+                kkt = sp.BlockMatrix([[H_sp, A_act.T], [A_act, sp.zeros(r, r)]]).as_explicit()
+                rhs = sp.Matrix.vstack(-g_sp, b_act)
+                try:
+                    sol = kkt.LUsolve(rhs)
+                except ValueError:
+                    continue
+                x_cand = tuple(sol[:n])
+                lam_act = tuple(sol[n:])
+                if all(li >= 0 for li in lam_act) and feasible(x_cand):
+                    full_lam = [sp.S.Zero] * num_rows
+                    for idx, li in zip(active, lam_act):
+                        full_lam[idx] = li
+                    cert = (
+                        verify_convex_qp_kkt(goal, m.vars, rows, x_cand, full_lam)
+                        if verify_requested
+                        else None
+                    )
+                    return self.report("optimal", x_cand, certificate=cert)
+
+        # No KKT solution exists iff the linear feasible set is empty.
+        try:
+            linear.relaxation(rows, (sp.S.Zero,) * n)
+        except linear.Infeasible:
+            cert = certify_lp_infeasible(rows) if verify_requested else None
+            return self.report("infeasible", certificate=cert)
+        except linear.Capacity:
+            pass
+        return self.unsupported("exact QP could not establish a KKT solution")
 
     def pareto(self):
         m = self.model
