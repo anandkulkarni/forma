@@ -64,7 +64,7 @@ class PrimerTests(unittest.TestCase):
                 source = blocks[0][1]
                 output = []
                 session = Session(output=output.append, output_dir=tmp)
-                if title == "Preview a figure":
+                if len(blocks) == 1 and "show(" in source:
                     session.submit(source, mode="check")
                     if find_spec("matplotlib"):
                         session.submit(source)

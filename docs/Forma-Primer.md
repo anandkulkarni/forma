@@ -161,6 +161,12 @@ This optional step needs the `plots` extra. In the same REPL, type `fig := plot(
 
 Try `show(fig, target: "viewer")` to open a PNG in the default app or `show(fig, target: "text")` for a rough sketch. In a Sixel terminal, `show(fig, target: "terminal")` draws inline. To keep a named copy use `save(fig, "volume.png")`. [Try all the preview modes](tutorials.md#preview-a-figure).
 
+### Light a 3D surface
+
+The box curve gives one height for each cut. A surface gives one height for each pair of coordinates. Try `forma run examples/membrane.forma` in your terminal to draw the [MATLAB logo](tutorials.md#render-the-matlab-logo) with the same `plots` extra.
+
+In the [example](../examples/membrane.forma), `height` determines the shape. Adding `theme("matlab")` to `surface(...)` lights it from two directions. Try removing the theme and running the example again. The same fold appears with axes and a scale that maps height to color.
+
 ## 5. Print each critical point
 
 ### Find the type of an expression

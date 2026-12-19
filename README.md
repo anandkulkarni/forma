@@ -145,6 +145,18 @@ show(fig)
 
 In a recent Windows Terminal, `show(fig)` draws inline using Sixel. On other interactive desktops it tries the default PNG viewer. Redirected output uses text. Choose explicitly with `show(fig, target: "viewer")`, `show(fig, target: "terminal")` or `show(fig, target: "text")`. The viewer prints the path of the PNG it leaves in the output directory. [Try the preview tutorial](docs/tutorials.md#preview-a-figure).
 
+### Render the MATLAB logo
+
+With the `plots` extra installed, run the [membrane example](examples/membrane.forma) from the repository root.
+
+```sh
+forma run examples/membrane.forma
+```
+
+![Forma rendering of an L-shaped membrane with a cyan wing, a red fold and a golden highlight on black](docs/graphs/membrane.png)
+
+The example adds `theme("matlab")` to a 3D surface. The colors come from two lights reflecting off the fold. The [step-by-step tutorial](docs/tutorials.md#render-the-matlab-logo) shows how to build the surface and save a full-color PNG. Compare it with the [MathWorks rendering](https://www.mathworks.com/help/matlab/visualize/creating-the-matlab-logo.html).
+
 ## Heat flow
 
 The [heat example](examples/heat.forma) models a rod with both ends held at zero temperature. The heatmap shows the rod cooling over time with `k = 1`. The curves track the midpoint for three values of `k`. A higher value makes the center cool faster.
@@ -155,7 +167,7 @@ The [heat example](examples/heat.forma) models a rod with both ends held at zero
 
 For `k = 1`, the center first reaches `1/e` at time **0.510973429388569**. Run `forma run examples/heat.forma` to compute the crossing and check the equation's residual.
 
-To regenerate all three README graphs, install the `plots` extra and run [the plotting script](examples/graphs.forma) from the repository root.
+To regenerate the box and heat-flow graphs, install the `plots` extra and run [the plotting script](examples/graphs.forma) from the repository root.
 
 ```sh
 forma run examples/graphs.forma

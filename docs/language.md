@@ -219,6 +219,14 @@ The optional renderer works without a GUI. See [preview modes](tutorials.md#prev
 
 Heatmaps, contours and surfaces mask excluded samples (including finite 1D periodic poles such as `cos(x) != 0` in `tan(x)*y`) and count them in `gaps`. Curves split across finite poles (including periodic poles such as `tan(x)`, `1/sin(x)` and `log(sin(x))` on bounded intervals), piecewise `if` branches, affine `floor`/`ceil` step discontinuities, and intervals where adaptive refinement runs out of steps. A finite grid can miss features between samples. Accumulating discontinuities (such as `tan(1/x)` near 0) or symbolic domains cannot be isolated. A chart has no proof status.
 
+### Surface lighting
+
+The [MATLAB logo tutorial](tutorials.md#render-the-matlab-logo) uses `surface(height, x in interval(-1,1), y in interval(-1,1)) + theme("matlab")`. This surface-only theme lights a red material with a cyan point light and a yellow directional light. It uses an orthographic camera, a black background and hidden axes. Ordinary surfaces retain the height color scale.
+
+For display, Forma maps each horizontal domain to 1 through 201, keeps zero height fixed and scales the largest absolute sampled height to 160. It fits the surface to the frame without stretching it. The renderer omits cells with excluded vertices. It supports linear axes and a title. SVG and PDF files embed the shaded surface as a raster image.
+
+Use `show(fig, target: "viewer", width: 1000, height: 600)` for a full-color preview or `save(fig, "membrane.png", width: 1000, height: 600)` to keep it. A Sixel terminal uses a palette of up to 256 colors for surfaces.
+
 ## Verification
 
 `forma verify` checks declarations in the input file without executing top-level effects. `verify(theoremName)` returns a report during normal evaluation. See [the box plans](../examples/box-bound.forma).

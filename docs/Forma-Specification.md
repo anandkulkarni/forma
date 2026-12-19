@@ -767,6 +767,28 @@ Apply one scale per axis and one facet specification. Reject conflicting setting
 
 Renderers must respect known exclusions such as `x = 0` for `1/x`. Split paths across known poles and invalid samples. Refine samples where the curve changes quickly and disclose unresolved gaps when the budget runs out. A sampled plot supplies visual evidence only. It cannot certify continuity, absence of zeros or optimality.
 
+### The MATLAB surface theme
+
+The [membrane example](../examples/membrane.forma) approximates the [MATLAB logo](https://www.mathworks.com/help/matlab/visualize/creating-the-matlab-logo.html). The following program evaluates the field and previews it with the optional `plots` renderer.
+
+```forma
+symbol x: Real, y: Real
+r2 := x^2 + y^2
+q := 9.639723844*r2/4
+a := (2/3)*acos((x - y)/sqrt(2*r2 + 1e-12))
+
+B(v) := 1 + sum(k in 1..10, (-q)^k / product(j in 1..k, j*(j + v)))
+z := q^(1/3)*B(2/3)*cos(a) + 0.024970975*q^(5/3)*B(10/3)*cos(5*a)
+height := if x < 0 and y > 0 then 0 else z
+
+fig := surface(height, x in interval(-1, 1), y in interval(-1, 1)) + theme("matlab")
+show(fig, width: 1000, height: 600)
+```
+
+`theme("matlab")` applies only to a `surface` with linear axes. It changes the rendering while preserving the expression, its domain and its guards. Use a 201 by 201 sampling grid before adding explicit exclusions. For `if` expressions, apply each branch's guards only where that branch is selected. Omit cells with excluded corners.
+
+The renderer maps each horizontal interval to `[1, 201]` for display. It preserves the zero plane and scales nonzero heights uniformly so the largest absolute height is 160. Use an orthographic camera, a black background and hidden axes. A red material `[0.9, 0.2, 0.2]` receives cyan point light `[0, 0.8, 0.8]` and yellow directional light `[0.8, 0.8, 0]`. Gouraud shading interpolates vertex colors across each triangle. See the [worked example](tutorials.md#render-the-matlab-logo) for the expected appearance and full-color export.
+
 ## 13 Proofs and type checking
 
 ### Three different questions

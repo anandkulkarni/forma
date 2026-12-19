@@ -25,6 +25,40 @@ The graph peaks at a cut of 2. Reuse the same figure to compare output formats.
 
 Automatic mode uses the Windows Terminal session marker or a Sixel terminal name, then tries the system viewer on a desktop. It uses text if the viewer fails or if output is redirected. Explicit terminal output also becomes text when redirected. For an older console, choose text or the viewer directly. PowerShell can run inside different terminal applications.
 
+## Render the MATLAB logo
+
+Why is one side of the fold cyan and the other orange? The slope changes across the membrane, so each part reflects a different mix of the two lights. This example pairs a [two-term membrane approximation](https://blogs.mathworks.com/cleve/2014/11/17/mathworks-logo-part-four-method-of-particular-solutions-generates-the-logo/) with the camera, lights and material in [Creating the MATLAB Logo](https://www.mathworks.com/help/matlab/visualize/creating-the-matlab-logo.html).
+
+Install the `plots` extra, then run `forma run examples/membrane.forma` from the repository root or paste this block into a fresh REPL.
+
+```forma
+symbol x: Real, y: Real
+r2 := x^2 + y^2
+q := 9.639723844*r2/4
+a := (2/3)*acos((x - y)/sqrt(2*r2 + 1e-12))
+
+B(v) := 1 + sum(k in 1..10, (-q)^k / product(j in 1..k, j*(j + v)))
+z := q^(1/3)*B(2/3)*cos(a) + 0.024970975*q^(5/3)*B(10/3)*cos(5*a)
+height := if x < 0 and y > 0 then 0 else z
+
+fig := surface(height, x in interval(-1, 1), y in interval(-1, 1)) + theme("matlab")
+show(fig, width: 1000, height: 600)
+```
+
+![A cyan wing folds into a red and gold peak against a black background](graphs/membrane.png)
+
+### Build the fold
+
+1. `r2` is the squared distance from the inside corner. The small offset in `a` keeps the angle defined at the origin.
+2. `B(v)` evaluates the radial power series through degree 10 in `q`. The two cosine terms combine the Bessel orders `2/3` and `10/3` into the shape of the fold.
+3. `height` leaves the upper-left quadrant flat at zero. That flat patch catches cyan light. Try replacing the conditional with `height := assuming x >= 0 or y <= 0 { z }` in a fresh session to cut the patch away.
+
+### Change the lighting
+
+Remove `+ theme("matlab")` to see the same field with a height scale. Add it back to light the red surface with a cyan point light and a yellow directional light. The highlight moves with the slope, so two points at the same height can have different colors.
+
+For full color, enter `show(fig, target: "viewer", width: 1000, height: 600)`. To save the [example](../examples/membrane.forma) as an image, use `save(fig, "membrane.png", width: 1000, height: 600)`. A terminal may reduce the palette or show a text sketch. The approximation and renderer can produce small differences from the MathWorks image.
+
 ## Check an integral
 
 How much area lies under `x^2` from 0 to 1? Ask for evidence, then read `info(area).evidence`.
