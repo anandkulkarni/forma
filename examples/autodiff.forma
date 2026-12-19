@@ -1,0 +1,17 @@
+# Compare symbolic differentiation, forward-mode autodiff, and finite differences (Spec section 08).
+volume(t) := t * (12 - 2*t)^2
+newtonSqrt(a: Real) := do {
+    var x: Real := 1
+    for i in 1..6 {
+        x <- (x + a / x) / 2
+    }
+    x
+}
+
+symbol x: Real
+print("Symbolic", factor(diff(volume(x), x)))
+print("Autodiff slope & curvature at 2", diff(volume, 2), diff(volume, 2, 2))
+estimate := diff(volume, 2, method: "finite_difference", step: 1/100)
+print("Sampled slope", estimate, info(estimate).derivativeKind)
+print("Newton sqrt'(4)", numeric(diff(newtonSqrt, 4), digits: 12))
+print("Clarke subdifferential of abs at 0", diff(abs, 0, convention: "clarke"))

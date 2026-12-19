@@ -1,0 +1,29 @@
+# 1D wave equation and 2D rectangular Laplace PDE (Spec section 09).
+symbol x: Real, y: Real, t: Real
+unknown w(x: Real, t: Real): Real
+unknown u(x: Real, y: Real): Real
+
+stringWave := pde(
+    diff(w(x, t), t, 2) = diff(w(x, t), x, 2),
+    w,
+    [x in interval(0, 1), t in interval(0, 1)],
+    [
+        w(0, t) = 0,
+        w(1, t) = 0,
+        w(x, 0) = sin(pi*x),
+        subst(diff(w(x, t), t), t = 0) = 0
+    ]
+)
+exactWave := solve(stringWave)
+leapWave := solve(stringWave, method: "leapfrog", step: 1/128)
+print("Wave exact at (1/2, 1)", exactWave.solution(1/2, 1), "residual", exactWave.residual)
+print("Wave leapfrog at (1/2, 1)", numeric(leapWave.solution(1/2, 1), digits: 8))
+
+plate := pde(
+    diff(u(x, y), x, 2) + diff(u(x, y), y, 2) = 0,
+    u,
+    [x in interval(0, 1), y in interval(0, 1)],
+    [u(0, y) = 0, u(1, y) = 0, u(x, 0) = 0, u(x, 1) = sin(pi*x)]
+)
+exactPlate := solve(plate)
+print("Laplace center", numeric(exactPlate.solution(1/2, 1/2), digits: 12), "residual", exactPlate.residual)

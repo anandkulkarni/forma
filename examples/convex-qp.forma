@@ -1,0 +1,12 @@
+# Strictly convex constrained quadratic program with verified KKT certificate (Spec sections 10-11).
+model Allocation() {
+    decision x: Real
+    decision y: Real
+    constraint budget: x + y = 1
+    constraint nonneg: x >= 0 and y >= 0
+    minimize risk: 3*x^2 + 2*x*y + 5*y^2
+}
+
+plan := solve(Allocation(), method: "qp", guarantee: "verified")
+print("Weights", plan.point.x, plan.point.y)
+print("Risk", plan.objectives.risk, "status", plan.status, "evidence", plan.evidence)
