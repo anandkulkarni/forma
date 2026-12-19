@@ -45,11 +45,11 @@ def open_viewer(path):
         )
 
 
-def sixel(image):
+def sixel(image, colors=32):
     """Encode six scan lines per band, with one bit plane per palette entry."""
     from PIL import Image
 
-    indexed = image.convert("RGB").quantize(colors=32, dither=Image.Dither.NONE)
+    indexed = image.convert("RGB").quantize(colors=colors, dither=Image.Dither.NONE)
     w, h = indexed.size
     palette = indexed.getpalette()
     parts = [f'\x1bP0;0;0q"1;1;{w};{h}']
@@ -77,12 +77,15 @@ def sixel(image):
 
 def text_plot(image, columns, lines, ascii_only=False):
     """Pool dark pixels so a thin curve survives downsampling."""
-    from PIL import Image, ImageFilter
+    from PIL import Image, ImageFilter, ImageOps
 
     w, h = image.size
     scale = min(1, 2 * columns / w, 4 * lines / h)
     width, height = max(1, int(w * scale / 2)), max(1, int(h * scale / 4))
     gray = image.convert("L")
+    # Pool foreground pixels on both white plots and black presentation backgrounds.
+    if gray.getpixel((0, 0)) < 128:
+        gray = ImageOps.invert(gray)
     if scale < 0.7:
         gray = gray.filter(ImageFilter.MinFilter(3))
     dots = gray.resize((2 * width, 4 * height), Image.Resampling.BOX)
@@ -134,7 +137,8 @@ def preview(session, fig, target, size, at):
                 image.thumbnail(
                     (max(100, min(columns * 8, 1600)), max(100, min((lines - 3) * 16, 1000)))
                 )
-                session.output(sixel(image))
+                # Smooth lighting gradients need more palette entries than line charts.
+                session.output(sixel(image, colors=256 if fig.kind == "surface" else 32))
             else:
                 ascii_only = False
                 if session.output is print:

@@ -1,0 +1,14 @@
+# The MATLAB logo as a two-term approximation of an L-shaped membrane.
+# https://www.mathworks.com/help/matlab/visualize/creating-the-matlab-logo.html
+symbol x: Real, y: Real
+r2 := x^2 + y^2
+q := 9.639723844*r2/4
+a := (2/3)*acos((x - y)/sqrt(2*r2 + 1e-12))
+
+# Radial series for the two Bessel functions. The angle is regularized at the origin.
+B(v) := 1 + sum(k in 1..10, (-q)^k / product(j in 1..k, j*(j + v)))
+z := q^(1/3)*B(2/3)*cos(a) + 0.024970975*q^(5/3)*B(10/3)*cos(5*a)
+height := if x < 0 and y > 0 then 0 else z
+
+fig := surface(height, x in interval(-1, 1), y in interval(-1, 1)) + theme("matlab")
+show(fig, width: 1000, height: 600)

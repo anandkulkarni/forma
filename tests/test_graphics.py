@@ -9,6 +9,66 @@ from forma.syntax import FormaError
 
 
 class GraphicsTests(unittest.TestCase):
+    def test_matlab_theme_is_surface_only_and_pure(self):
+        s = Session(output=self.fail)
+        s.submit("symbol x: Real, y: Real")
+        s.submit("f := surface(x+y, x in interval(-1,1), y in interval(-1,1))")
+        styled = s.submit('f + theme("matlab")')
+        self.assertEqual(styled.layers[-1].arg, "matlab")
+        self.assertFalse(s.env["f"].layers)
+        with self.assertRaisesRegex(FormaError, "E_TYPE"):
+            s.submit('plot(x, x in interval(-1,1)) + theme("matlab")')
+
+    @unittest.skipUnless(find_spec("matplotlib"), "requires the plots extra")
+    def test_matlab_membrane_lighting(self):
+        from PIL import Image
+
+        from forma.preview import text_plot
+
+        source = (Path(__file__).parents[1] / "examples/membrane.forma").read_text(encoding="utf8")
+        with TemporaryDirectory() as tmp:
+            output = []
+            s = Session(output=output.append, output_dir=tmp)
+            s.submit(source)
+            self.assertIn("gaps 0", output[-1])
+            path = Path(tmp) / "membrane.png"
+            s.submit(f'save(fig, "{path.as_posix()}", width: 554, height: 334)')
+            # Check interior colors on the cyan wing, ridge, orange face and red edge.
+            # Reference: final black-background figure in
+            # https://www.mathworks.com/help/matlab/visualize/creating-the-matlab-logo.html
+            with Image.open(path) as image:
+                self.assertEqual(image.size, (554, 334))
+                self.assertEqual(image.getpixel((5, 5))[:3], (0, 0, 0))
+                for xy, expected in (
+                    ((130, 194), (102, 191, 184)),
+                    ((330, 90), (255, 214, 15)),
+                    ((341, 215), (255, 134, 14)),
+                    ((383, 180), (180, 39, 14)),
+                ):
+                    with self.subTest(point=xy):
+                        for got, want in zip(image.getpixel(xy)[:3], expected):
+                            self.assertAlmostEqual(got, want, delta=15)
+                sketch = text_plot(image, 80, 30, ascii_only=True)
+                self.assertIn("*", sketch)
+                self.assertTrue(sketch.startswith(" "))
+
+    @unittest.skipUnless(find_spec("matplotlib"), "requires the plots extra")
+    def test_surface_branch_exclusions_and_missing_faces(self):
+        with TemporaryDirectory() as tmp:
+            output = []
+            s = Session(output=output.append, output_dir=tmp)
+            s.submit("symbol x: Real, y: Real")
+            s.submit("z := if x < 0 then 0 else sqrt(x-1/2)")
+            s.submit('f := surface(z, x in interval(-1,1), y in interval(-1,1)) + theme("matlab")')
+            s.submit("display(f)")
+            # Only 0 <= x < 1/2 is excluded, giving 50 columns on the 201-point grid.
+            self.assertTrue(output[-1].endswith("gaps 10050"))
+            with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+                s.submit(
+                    'display(surface(sqrt(-x^2), x in interval(-1,1), y in interval(-1,1))'
+                    ' + theme("matlab"))'
+                )
+
     def test_exclusions(self):
         for expr in ("1/x", "x/x", "1/(x-1/3)"):
             with self.subTest(expr=expr):

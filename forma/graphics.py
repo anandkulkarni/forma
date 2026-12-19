@@ -10,7 +10,7 @@ import sympy as sp
 from .syntax import FormaError
 from .values import Scalar, fmt, integer, show, term
 
-THEMES = ("paper", "minimal", "classic")
+THEMES = ("paper", "minimal", "classic", "matlab")
 _MAX_CHUNKS = 256
 
 
@@ -56,6 +56,8 @@ class Figure:
             raise FormaError(at, "E_UNSUPPORTED", "Available scales are linear and log.")
         if layer.name == "theme" and layer.arg not in THEMES:
             raise FormaError(at, "E_UNSUPPORTED", f"Available themes are {', '.join(THEMES)}.")
+        if layer.name == "theme" and layer.arg == "matlab" and self.kind != "surface":
+            raise FormaError(at, "E_TYPE", 'The "matlab" theme requires a surface.')
         return replace(self, layers=(*self.layers, layer))
 
     def column(self, name, at):
@@ -501,6 +503,11 @@ def _guard_mask(guard, x_sym, y_sym, xs, ys, np, at, ix=None, iy=None):
         return np.ones(xs.shape, dtype=bool)
     if guard is sp.false:
         return np.zeros(xs.shape, dtype=bool)
+    if isinstance(guard, sp.Implies):
+        # A branch's domain restriction only applies where that branch is active.
+        cond, required = guard.args
+        active = _guard_mask(cond, x_sym, y_sym, xs, ys, np, at, ix=ix, iy=iy)
+        return ~active | _guard_mask(required, x_sym, y_sym, xs, ys, np, at, ix=ix, iy=iy)
     if isinstance(guard, sp.And):
         mask = np.ones(xs.shape, dtype=bool)
         for arg in guard.args:
@@ -564,10 +571,10 @@ def _guard_mask(guard, x_sym, y_sym, xs, ys, np, at, ix=None, iy=None):
     raise FormaError(at, "E_UNSUPPORTED", "Cannot evaluate 2D field guard condition.")
 
 
-def _field_axis(symbol, domain, guards, np):
+def _field_axis(symbol, domain, guards, np, count=101):
     """Include the origin and explicit one-variable exclusions even between grid points."""
     lo, hi = float(domain.lo), float(domain.hi)
-    axis = np.linspace(lo, hi, 101)
+    axis = np.linspace(lo, hi, count)
     extra = [0.0] if lo < 0 < hi else []
     for guard in guards:
         if isinstance(guard, sp.Unequality) and guard.free_symbols == {symbol}:
@@ -653,17 +660,27 @@ def render(fig, path, size, at):
     groups = [None] if not facet else list(dict.fromkeys(fig.column(facet, at)))
     if not groups:
         raise FormaError(at, "E_DOMAIN", "There are no observations to facet.")
-    canvas = Canvas(figsize=(size[0] / 100, size[1] / 100), dpi=100, layout="constrained")
+    lit = theme == "matlab"
+    canvas = Canvas(
+        figsize=(size[0] / 100, size[1] / 100), dpi=100, layout="none" if lit else "constrained"
+    )
+    if lit and "log" in scale.values():
+        raise FormaError(at, "E_UNSUPPORTED", "The MATLAB surface theme requires linear axes.")
+    if lit:
+        canvas.set_facecolor("black")
     FigureCanvasAgg(canvas)
     title = labels.get("title")
     if title:
-        canvas.suptitle(title, fontsize=16, weight="bold", color="#182c3a")
+        canvas.suptitle(title, fontsize=16, weight="bold", color="white" if lit else "#182c3a")
     gaps = 0
     series = []
     for j, group in enumerate(groups):
-        ax = canvas.add_subplot(
-            1, len(groups), j + 1, projection="3d" if fig.kind == "surface" else None
-        )
+        if lit:
+            ax = canvas.add_axes([0, 0, 1, 1 - 36 / size[1] if title else 1])
+        else:
+            ax = canvas.add_subplot(
+                1, len(groups), j + 1, projection="3d" if fig.kind == "surface" else None
+            )
         if group is not None:
             ax.set_title(f"{facet} = {show(group)}", loc="left", weight="bold")
         geoms = geometries(fig)
@@ -711,9 +728,10 @@ def render(fig, path, size, at):
             for guard in datum.guards:
                 if guard.free_symbols - {x.term, y.term}:
                     raise FormaError(at, "E_ARG", "Unresolved plot condition.")
+            count = 201 if lit else 101
             xs, ys = np.meshgrid(
-                _field_axis(x.term, ix, datum.guards, np),
-                _field_axis(y.term, iy, datum.guards, np),
+                _field_axis(x.term, ix, datum.guards, np, count),
+                _field_axis(y.term, iy, datum.guards, np, count),
             )
             valid = np.ones(xs.shape, dtype=bool)
             for guard in datum.guards:
@@ -732,6 +750,13 @@ def render(fig, path, size, at):
                 raise FormaError(at, "E_DOMAIN", "No valid samples in the plotted field.")
             gaps += omitted
             z = np.where(valid, z, np.nan)
+            if lit:
+                from .lighting import draw_surface
+
+                draw_surface(ax, xs, ys, z, at)
+                xlabel, ylabel = labels.get("x", xlabel), labels.get("y", ylabel)
+                series.append("MATLAB surface")
+                continue
             draw_field = {
                 "heatmap": ax.pcolormesh,
                 "contour": ax.contour,

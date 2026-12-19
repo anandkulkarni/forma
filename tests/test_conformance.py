@@ -300,7 +300,9 @@ class ExamplesCorpusTests(unittest.TestCase):
                     reports = session.submit(source, str(path), mode="verify")
                     self.assertTrue(reports)
                     self.assertTrue(all(rep["status"] == "verified" for rep in reports.values()))
-                elif path.name in ("graphs.forma", "box.forma") and not find_spec("matplotlib"):
+                elif path.name in ("graphs.forma", "box.forma", "membrane.forma") and not find_spec(
+                    "matplotlib"
+                ):
                     self.skipTest("running this example requires the optional plots extra")
                 elif path.name == "graphs.forma":
                     # Keep generated images out of the repository.
