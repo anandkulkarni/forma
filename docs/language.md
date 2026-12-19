@@ -32,7 +32,7 @@ A simplified quotient still requires a nonzero denominator. Replacing x by zero 
 
 `check(...).obligations` lists the conditions the checker could not establish without running the expression. For example, `check(if x = 0 then 0 else 1/x)` leaves no obligation. Replacing `1/x` with `1/y` leaves `not (x = 0) => y != 0`. Facts from comparisons in `if`, `while` and `assuming` apply to the bindings they tested. Shadowing a name or updating a cell prevents reuse of that fact for the new value.
 
-The checker tracks division, literal rational powers, `sqrt`, `log`, `tan`, `asin`, `acos` and indexing into arrays of known size. For a literal range it uses the first and last indices actually reached, including descending and stepped ranges. These checks cover simple comparisons and bounds. General nonlinear implications and complex branch conditions remain incomplete.
+The checker tracks division, literal rational powers, `sqrt`, `log`, `tan`, `asin`, `acos` and indexing into arrays of known or symbolic size. For literal and symbolic `1..n` ranges it tracks the reached bounds, including descending `range(n, 1, step: -1)` and stepped literal ranges, tied to binding identity and cell write versions. These checks cover simple comparisons and bounds. General nonlinear implications and complex branch conditions remain incomplete.
 
 ```forma
 symbol t: Real
@@ -83,7 +83,7 @@ print([j^2 for j in 1..3])
 print(sum(j in 1..3, v[j]^2))
 ```
 
-Indices and tensor axes start at 1. Ranges include reachable endpoints. Use `range(5,1,step: -2)` to count down. `interval(0,1)` describes a continuous domain. Arrays are rectangular. Use `seq` for variable-length members. Other operations include `set`, `mean`, `product`, `.*`, `.^`, `transpose`, `adjoint`, `linearSolve`, `reshape` and `contract`. Static shape checks cover array literals, literal-range comprehensions, `map`, `dot`, `transpose`, `adjoint`, `linearSolve`, `reshape` and `contract`. Symbolic and dynamic dimension inference remains partial.
+Indices and tensor axes start at 1. Ranges include reachable endpoints. Use `range(5,1,step: -2)` to count down. `interval(0,1)` describes a continuous domain. Arrays are rectangular. Use `seq` for variable-length members. Other operations include `set`, `mean`, `product`, `.*`, `.^`, `transpose`, `adjoint`, `linearSolve`, `reshape` and `contract`. Static shape checks cover array literals, immutable integer bindings, symbolic array dimensions (including call-site dimension unification and substitution), comprehensions over literal and nonnegative symbolic `1..n` ranges, `map`, `dot`, `transpose`, `adjoint`, `linearSolve`, `reshape` and `contract`. General dynamic and arithmetic dimension expressions remain partial.
 
 An import such as `import Geometry as g` loads `Geometry.forma` once per session. Start that file with `module Geometry`, define the function and finish with `export volume`. Call `g.volume(2)` from the importing file. Exported names are qualified. Import cycles are rejected.
 

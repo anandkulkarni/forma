@@ -13,6 +13,15 @@ ARRAY_RANK = {"Vec": 1, "Mat": 2, "Tensor": None}
 
 
 @dataclass(frozen=True)
+class SymDim:
+    name: str
+    key: tuple
+
+    def __str__(self):
+        return self.name
+
+
+@dataclass(frozen=True)
 class Type:
     name: str
     args: tuple = ()
@@ -21,6 +30,7 @@ class Type:
     signature: tuple | None = field(default=None, compare=False, repr=False)
     builtin: str = ""
     template: tuple | None = field(default=None, compare=False, repr=False)
+    param_keys: tuple = field(default=(), compare=False, repr=False)
 
     def __str__(self):
         parts = (*self.dims, *self.args)
@@ -56,6 +66,91 @@ def compatible_shape(a, b):
     )
 
 
+def join_shape(a, b):
+    return tuple(x if x == y else "?" for x, y in zip(a, b))
+
+
+def unify_dim(a, b):
+    if a == b:
+        return a
+    if isinstance(a, int):
+        return a
+    if isinstance(b, int):
+        return b
+    if a == "?":
+        return b
+    if b == "?":
+        return a
+    return "?"
+
+
+def unify_shape(a, b):
+    return tuple(unify_dim(x, y) for x, y in zip(a, b))
+
+
+def substitute_dims(typ, mapping):
+    if not mapping:
+        return typ
+    dims = tuple(mapping.get(d, d) for d in typ.dims)
+    args = tuple(substitute_dims(a, mapping) for a in typ.args)
+    fields = (
+        {k: substitute_dims(v, mapping) for k, v in typ.fields.items()}
+        if typ.fields is not None
+        else None
+    )
+    sig = (
+        tuple((k, substitute_dims(v, mapping)) for k, v in typ.signature)
+        if typ.signature is not None
+        else None
+    )
+    if dims == typ.dims and args == typ.args and fields == typ.fields and sig == typ.signature:
+        return typ
+    return Type(
+        typ.name,
+        args,
+        dims,
+        fields=fields,
+        signature=sig,
+        builtin=typ.builtin,
+        template=typ.template,
+        param_keys=typ.param_keys,
+    )
+
+
+def bind_shape_dims(actual, expected, mapping, at, param_syms=None):
+    if actual == ANY or expected == ANY:
+        return
+    if actual.dims and expected.dims:
+        if len(actual.dims) != len(expected.dims):
+            raise FormaError(at, "E_SHAPE", f"Expected {expected}, got {actual}.")
+        for a, e in zip(actual.dims, expected.dims):
+            if isinstance(e, SymDim) and (param_syms is None or e in param_syms):
+                resolved = mapping.get(e)
+                if isinstance(resolved, int) and resolved < 0:
+                    raise FormaError(at, "E_SHAPE", "Array dimensions must be nonnegative integers.")
+                if resolved is None:
+                    if a != "?":
+                        mapping[e] = a
+                elif isinstance(a, int) and isinstance(resolved, int):
+                    if a != resolved:
+                        raise FormaError(
+                            at,
+                            "E_SHAPE",
+                            f"Expected {substitute_dims(expected, mapping)}, got {actual}.",
+                        )
+                elif isinstance(a, int) and not isinstance(resolved, int):
+                    mapping[e] = a
+        bind_shape_dims(actual.element, expected.element, mapping, at, param_syms)
+    elif (
+        actual.args
+        and expected.args
+        and actual.name == expected.name
+        and len(actual.args) == len(expected.args)
+    ):
+        for a, e in zip(actual.args, expected.args):
+            bind_shape_dims(a, e, mapping, at, param_syms)
+
+
 def common(a, b, at):
     if a == b:
         return a
@@ -64,7 +159,7 @@ def common(a, b, at):
     if a.dims or b.dims:
         if not compatible_shape(a.dims, b.dims):
             raise FormaError(at, "E_SHAPE", f"Shapes {a.dims} and {b.dims} are incompatible.")
-        return array(a.dims, common(a.element, b.element, at))
+        return array(join_shape(a.dims, b.dims), common(a.element, b.element, at))
     if a.name in ORDERED and b.name in ORDERED:
         return Type(ORDERED[max(ORDERED.index(a.name), ORDERED.index(b.name))])
     if a.name in NUMBERS and b.name in NUMBERS:
@@ -125,6 +220,8 @@ def arithmetic(op, a, b, at):
             dims = (x[0], *y[1:])
         elif op not in ("+", "-", ".*", "./", ".^") or not compatible_shape(x, y):
             raise FormaError(at, "E_SHAPE", f"Cannot apply {op} to {x} and {y}.")
+        else:
+            dims = unify_shape(x, y)
     elif x or y:
         if op == "^" and len(x) == 2 and compatible_shape(x[:1], x[1:]):
             expect(b, INT, at)

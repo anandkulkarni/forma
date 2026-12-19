@@ -10,7 +10,7 @@ from .compiler import Compiler
 from .library import EFFECTS, REDUCTIONS, SIGNATURES, SPECIAL
 from .operators import binary, compare, fold, index, iterate, tensor
 from .syntax import FormaError
-from .types import ANY, Type, bind_args, expect
+from .types import ANY, SymDim, Type, bind_args, expect
 from .values import (
     Builtin,
     Collection,
@@ -156,7 +156,9 @@ def enforce(value, typ, at, env):
         return value
     if typ.dims:
         dims = tuple(
-            integer(env[d], at) if isinstance(d, str) and d in env else d for d in typ.dims
+            integer(env[name], at) if isinstance(name, str) and name in env else d
+            for d in typ.dims
+            for name in (d.name if isinstance(d, SymDim) else d,)
         )
         if shape(value) != dims:
             raise FormaError(at, "E_SHAPE", f"Expected {dims}, got {shape(value)}.")

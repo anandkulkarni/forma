@@ -263,3 +263,195 @@ class CheckerTests(unittest.TestCase):
         for expr, expected in cases:
             with self.subTest(expr=expr):
                 self.assertEqual(s.submit(f"check({expr}).obligations"), expected)
+
+    def test_symbolic_dimension_inference_and_call_substitution(self):
+        from forma.runtime import Session
+        from forma.values import show
+
+        s = Session()
+        s.submit("n := 3; m := n - 1")
+        # Immutable integer bindings resolve statically in annotations, ranges, reshape & contract.
+        cases = [
+            ("typeOf([i for i in 1..n])", "Vec[3, Int]"),
+            ("typeOf([n for n in 1..n])", "Vec[3, Int]"),
+            ("typeOf([[i + j for j in 1..n] for i in 1..m])", "Mat[2, 3, Int]"),
+            ("typeOf(reshape([1, 2, 3, 4, 5, 6], [m, n]))", "Mat[2, 3, Int]"),
+            (
+                "typeOf(contract([[1, 2, 3], [4, 5, 6]], [[1, 2], [3, 4], [5, 6]], [m], [1]))",
+                "Mat[2, 2, Int]",
+            ),
+            ("typeOf(do { v: Vec[n, Real] := [1, 2, 3]; v })", "Vec[3, Real]"),
+        ]
+        for expr, expected in cases:
+            with self.subTest(expr=expr):
+                self.assertEqual(s.submit(expr), expected)
+
+        # Concrete dimension mismatches through named constants fail statically.
+        for bad in (
+            "n := 3; v: Vec[n, Real] := [1, 2]",
+            "neg := -1; v: Vec[neg, Real] := []",
+            "n := 4; reshape([1, 2, 3, 4, 5, 6], [2, n])",
+        ):
+            with self.subTest(bad=bad), self.assertRaisesRegex(FormaError, "E_SHAPE"):
+                Compiler().compile(bad)
+
+        # Call-site dimension unification, substitution and runtime execution.
+        s.submit(
+            """
+            matvec(r: Int, c: Int, A: Mat[r, c, Real], v: Vec[c, Real]) := A * v
+            scaleVec(k: Int, v: Vec[k, Real], a: Real) := [a * v[i] for i in 1..k]
+            revVec(k: Int, v: Vec[k, Real]) := [v[i] for i in range(k, 1, step: -1)]
+            eye(k: Int) := assuming k >= 0 {
+                [[if i = j then 1 else 0 for j in 1..k] for i in 1..k]
+            }
+            zeros(k: Int) := [0 for i in 1..k]
+            flipShape(r: Int, c: Int, A: Mat[r, c, Real]) := reshape(A, [c, r])
+            makeAdder(k: Int, u: Vec[k, Real]) := fn(v: Vec[k, Real]) => u + v
+            rowSums(k: Int, A: Mat[k, k, Real]) := map(
+                fn(row: Vec[k, Real]) => sum(i in 1..k, row[i]), A
+            )
+            symbol p: Int, q: Int
+            """
+        )
+        call_cases = [
+            ("typeOf(matvec(2, 3, [[1, 2, 3], [4, 5, 6]], [1, 2, 3]))", "Vec[2, Real]"),
+            (
+                "typeOf(matvec(r: 2, c: 3, A: [[1, 2, 3], [4, 5, 6]], v: [1, 2, 3]))",
+                "Vec[2, Real]",
+            ),
+            ("typeOf(scaleVec(3, [1, 2, 3], 2))", "Vec[3, Real]"),
+            ("typeOf(revVec(3, [1, 2, 3]))", "Vec[3, Real]"),
+            ("typeOf(eye(3))", "Mat[3, 3, Int]"),
+            ("typeOf(eye(p))", "Mat[p, p, Int]"),
+            ("typeOf(eye(p + 1))", "Mat[?, ?, Int]"),
+            ("typeOf(eye(-2))", "Mat[?, ?, Int]"),
+            ("typeOf(zeros(4))", "Vec[4, Int]"),
+            ("typeOf(zeros(-2))", "Vec[0, Int]"),
+            ("typeOf(zeros(p))", "Vec[?, Int]"),
+            ("typeOf(flipShape(2, 3, [[1, 2, 3], [4, 5, 6]]))", "Mat[3, 2, Real]"),
+            ("typeOf(makeAdder(3, [1, 2, 3]))", "Function[Vec[3, Real], Vec[3, Real]]"),
+            ("typeOf(makeAdder(3, [1, 2, 3])([4, 5, 6]))", "Vec[3, Real]"),
+            ("typeOf(rowSums(2, [[1, 2], [3, 4]]))", "Vec[2, Real]"),
+            ("typeOf(map(zeros, [1, 2, 3]))", "Mat[3, ?, Int]"),
+            ("typeOf(map(eye, [1, 2]))", "Tensor[2, ?, ?, Int]"),
+            ("typeOf(zeros(p) + [1, 2, 3])", "Vec[3, Int]"),
+            ("typeOf(if p > 0 then eye(p) else [[1]])", "Mat[?, ?, Int]"),
+        ]
+        for expr, expected in call_cases:
+            with self.subTest(expr=expr):
+                self.assertEqual(s.submit(expr), expected)
+
+        # Runtime execution agrees with symbolic-dimension annotations.
+        self.assertEqual(
+            show(s.submit("matvec(2, 3, [[1, 2, 3], [4, 5, 6]], [1, 0, 2])")), "[7, 16]"
+        )
+        self.assertEqual(show(s.submit("revVec(3, [10, 20, 30])")), "[30, 20, 10]")
+        self.assertEqual(show(s.submit("makeAdder(2, [1, 2])([3, 4])")), "[4, 6]")
+
+        # Call-site dimension mismatches fail statically without running.
+        for bad in (
+            "matvec(2, 3, [[1, 2, 3], [4, 5, 6]], [1, 2])",
+            "matvec(p, q, [[1, 2, 3], [4, 5, 6]], [1, 2])",
+            "matvec(2, 3, [[1, 2], [3, 4]], [1, 2, 3])",
+            "scaleVec(-1, [], 2)",
+            "eye(3) * [1, 2]",
+            "makeAdder(3, [1, 2, 3])([1, 2])",
+            "rowSums(3, [[1, 2], [3, 4]])",
+        ):
+            with self.subTest(bad=bad), self.assertRaisesRegex(FormaError, "E_SHAPE"):
+                s.submit(f"typeOf({bad})")
+
+        # Unconstrained range does NOT assume n >= 0, while proven n >= 0 does.
+        self.assertEqual(
+            s.submit("typeOf(fn(k: Int) => [i for i in 1..k])"),
+            "Function[Int, Vec[?, Int]]",
+        )
+        self.assertEqual(
+            s.submit("typeOf(fn(k: Int) => assuming k >= 0 { [i for i in 1..k] })"),
+            "Function[Int, Vec[k, Int]]",
+        )
+        # Positive symbolic reshape mismatch is caught; possibly-zero dim is not rejected.
+        with self.assertRaisesRegex(FormaError, "E_SHAPE"):
+            Compiler().compile(
+                "f(k: Int, v: Vec[k, Real]) := assuming k > 0 { reshape(v, [2, k]) }"
+            )
+        Compiler().compile("f(k: Int, v: Vec[k, Real]) := reshape(v, [2, k])")
+
+    def test_symbolic_index_obligations_and_shadowing_soundness(self):
+        from forma.runtime import Session
+
+        s = Session()
+
+        def body_guards(src):
+            prog = Compiler().compile(src)
+            fn_node = prog.nodes[0]
+            return prog.graph[id(fn_node.args[2])].guards
+
+        # Symbolic bounds discharged inside 1..n, descending range(n, 1, step: -1), if & assuming.
+        self.assertEqual(body_guards("f(n: Int, v: Vec[n, Real]) := sum(i in 1..n, v[i])"), ())
+        self.assertEqual(body_guards("f(n: Int, v: Vec[n, Real]) := sum(i in 2..n, v[i])"), ())
+        self.assertEqual(
+            body_guards("f(n: Int, v: Vec[n, Real]) := [v[i] for i in range(n, 1, step: -1)]"),
+            (),
+        )
+        self.assertEqual(body_guards("f(n: Int, v: Vec[n, Real]) := sum(n in 1..n, v[n])"), ())
+        self.assertEqual(
+            body_guards("f(n: Int, k: Int, v: Vec[n, Real]) := if 1 <= k <= n then v[k] else 0"),
+            (),
+        )
+        self.assertEqual(
+            body_guards("f(n: Int, k: Int, v: Vec[n, Real]) := assuming 1 <= k <= n { v[k] }"),
+            (),
+        )
+        self.assertEqual(
+            body_guards("f(n: Int, v: Vec[n, Real]) := assuming n >= 1 { v[1] }"),
+            (),
+        )
+
+        # Unchecked symbolic index, out-of-range start, shadowed name & mutated var keep guards.
+        self.assertEqual(
+            body_guards("f(n: Int, k: Int, v: Vec[n, Real]) := v[k]"), ("1 <= k <= n",)
+        )
+        self.assertEqual(
+            body_guards("f(n: Int, v: Vec[n, Real]) := sum(i in 0..n, v[i])"), ("1 <= i <= n",)
+        )
+        self.assertEqual(
+            body_guards("f(n: Int, v: Vec[n, Real]) := do { n := 10; v[n] }"), ("1 <= n <= n",)
+        )
+        self.assertEqual(body_guards("f(n: Int, v: Vec[n, Real]) := v[1]"), ("1 <= 1 <= n",))
+        # Literal < 1 on a symbolic-length vector is always out of bounds.
+        with self.assertRaisesRegex(FormaError, "E_INDEX"):
+            Compiler().compile("f(n: Int, v: Vec[n, Real]) := v[0]")
+
+        # Mutable cell updates invalidate symbolic dimension identity and nonnegativity.
+        self.assertEqual(
+            s.submit(
+                "check(do { var n := 3; v: Vec[n, Real] := [1, 2, 3]; n <- 5; "
+                "for i in 1..n { v[i] } }).obligations"
+            ),
+            ("1 <= i <= n",),
+        )
+        self.assertEqual(
+            s.submit(
+                "check(do { var n := 3; v: Vec[n, Real] := [1, 2, 3]; "
+                "for i in 1..n { v[i]; n <- 5 } }).obligations"
+            ),
+            (),
+        )
+        self.assertEqual(
+            s.submit("typeOf(do { var n := 3; assuming n >= 0 { n <- -2; [i for i in 1..n] } })"),
+            "Vec[?, Int]",
+        )
+        # Immutable constant index discharges concrete vector bounds without rejecting dead code.
+        self.assertEqual(
+            s.submit("check(do { n := 3; v := [10, 20, 30]; v[n] }).obligations"),
+            (),
+        )
+        self.assertEqual(
+            s.submit("check(do { n := 4; v := [10, 20, 30]; v[n] }).obligations"),
+            ("1 <= n <= 3",),
+        )
+        self.assertEqual(
+            s.submit("do { n := 5; if n <= 2 then [1, 2][n] else 0 }").term,
+            0,
+        )
