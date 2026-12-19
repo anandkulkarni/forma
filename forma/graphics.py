@@ -654,9 +654,9 @@ def render(fig, path, size, at):
     from matplotlib.figure import Figure as Canvas
 
     if fig.kind == "mesh":
-        from .facets import draw
+        from .facets import draw as draw_mesh
 
-        return draw(fig, path, size, at)
+        return draw_mesh(fig, path, size, at)
     if fig.kind == "image":
         canvas = Canvas(figsize=(size[0] / 100, size[1] / 100), dpi=100)
         FigureCanvasAgg(canvas)
