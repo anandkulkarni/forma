@@ -684,6 +684,10 @@ class Problem:
                         return unsupported("no closed separation-of-variables wave solution")
             else:
                 return unsupported("expected a 1D heat, 1D wave or 2D Laplace equation")
+        elif self.kind == "pde" and len(variables) == 3:
+            from .pde2d import solve_pde_2d
+
+            return solve_pde_2d(self, engine, eq, conditions, variables, params, options, at)
         else:
             return unsupported("unsupported differential equation class")
         if not self._check_symbolic(result, variables, eq, conditions, params):
