@@ -255,14 +255,73 @@ class _Translator:
         return "\n".join(lines)
 
 
-def translate_theorem(theorem_node, context):
+def _lean_literal(q: Fraction, forma_type: str) -> str:
+    lean_t = SUPPORTED_TYPES[forma_type]
+    if forma_type == "Int":
+        if q.denominator != 1:
+            raise LeanUnsupported("non-integer witness for Int parameter")
+        return f"({q.numerator} : {lean_t})"
+    if q.denominator == 1:
+        return f"({q.numerator} : {lean_t})"
+    return f"(({q.numerator} : {lean_t}) / ({q.denominator} : {lean_t}))"
+
+
+def _translate_refutation(tr: _Translator, counterexample: dict) -> str:
+    params, given, goal, _ = tr.node.args
+    if any(not p.args[0] or p.args[0].value not in SUPPORTED_TYPES for p in params):
+        raise LeanUnsupported("declare ordered scalar parameters")
+    binders = []
+    variables = {}
+    witness_args = []
+    param_names = {p.value for p in params}
+    for p in params:
+        forma_t = p.args[0].value
+        lean_t = SUPPORTED_TYPES[forma_t]
+        var = _ident(p.value)
+        binders.append(f"({var} : {lean_t})")
+        variables[p.value] = var if lean_t == "ℝ" else f"({var} : ℝ)"
+        if p.value not in counterexample:
+            raise LeanUnsupported(f"missing witness value for {p.value}")
+        witness_args.append(_lean_literal(counterexample[p.value], forma_t))
+    given_prop = tr.prop(given, variables) if given else None
+    goal_prop = tr.prop(goal, variables)
+    if tr.obligations:
+        raise LeanUnsupported("cannot refute theorem with open definedness obligations")
+    body_prop = f"({given_prop}) → ({goal_prop})" if given_prop else goal_prop
+    stmt = f"∀ {' '.join(binders)}, {body_prop}" if binders else body_prop
+    h_name = "h_thm"
+    while h_name in param_names:
+        h_name += "_"
+    cex_name = "h_cex"
+    while cex_name in param_names or cex_name == h_name:
+        cex_name += "_"
+    ref_name = _ident(f"{tr.node.value}_refuted")
+    lines = [f"theorem {ref_name} : ¬ ({stmt}) := by", f"  intro {h_name}"]
+    call_parts = list(witness_args)
+    if given_prop:
+        call_parts.append("(by norm_num)")
+    if call_parts:
+        lines.append(f"  have {cex_name} := {h_name} {' '.join(call_parts)}")
+        lines.append(f"  norm_num at {cex_name}")
+    else:
+        lines.append(f"  norm_num at {h_name}")
+    return "\n".join(lines)
+
+
+def translate_theorem(theorem_node, context, counterexample=None):
     """Export a theorem and record obligations that still require proofs."""
     tr = _Translator(theorem_node, context)
     try:
-        lean_src = tr.translate()
-        obligations = tuple(txt for txt, _ in tr.obligations)
-        status = "open_obligations" if obligations else "translated"
-        reason = "contains explicit obligations" if obligations else ""
+        if counterexample is not None:
+            lean_src = _translate_refutation(tr, counterexample)
+            obligations = ()
+            status = "refuted"
+            reason = "refuted by checked counterexample"
+        else:
+            lean_src = tr.translate()
+            obligations = tuple(txt for txt, _ in tr.obligations)
+            status = "open_obligations" if obligations else "translated"
+            reason = "contains explicit obligations" if obligations else ""
     except LeanUnsupported as exc:
         lean_src = ""
         obligations = tuple(txt for txt, _ in tr.obligations)
@@ -286,10 +345,11 @@ def translate_theorem(theorem_node, context):
     )
 
 
-def translate_program(program, source_name="<input>"):
+def translate_program(program, source_name="<input>", counterexamples=None):
     """Translate all theorems in a compiled Forma program to a Lean 4 module."""
     from .proof import Definition
 
+    cex_map = counterexamples or {}
     context = {}
     artifacts = {}
     for n in program.nodes:
@@ -298,7 +358,7 @@ def translate_program(program, source_name="<input>"):
             fn.env[n.value] = fn
             context[n.value] = fn
         if n.tag == "theorem":
-            artifacts[n.value] = translate_theorem(n, context)
+            artifacts[n.value] = translate_theorem(n, context, counterexample=cex_map.get(n.value))
 
     filename = " ".join(PureWindowsPath(str(source_name)).name.splitlines())
     blocks = [

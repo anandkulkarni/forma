@@ -578,7 +578,8 @@ class Engine:
         if name == "verify":
             from .proof import verify
 
-            return verify(x, at)
+            refute = truth(kw["refute"], at) if "refute" in kw else False
+            return verify(x, at, refute=refute)
         if name in ("lex", "point", "weighted", "pareto"):
             return {"policy": name, "args": tuple(args), "options": kw}
         if name == "info":

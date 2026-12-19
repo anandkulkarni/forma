@@ -82,3 +82,29 @@ class CliTests(unittest.TestCase):
         self.assertIn("exact ?_", proc.stdout)
         self.assertNotIn("sorry", proc.stdout)
         self.assertIn("status: open", proc.stderr)
+
+    def test_verify_refute_and_lean_export(self):
+        proc = self.invoke(
+            "verify",
+            "--refute",
+            "-e",
+            "theorem bad(x: Real) given x >= 0 prove x > 0",
+            code=1,
+        )
+        self.assertIn("status: refuted", proc.stdout)
+        self.assertIn("checked_counterexample", proc.stdout)
+        self.assertIn("counterexample:", proc.stdout)
+
+        lean_proc = self.invoke(
+            "verify",
+            "--refute",
+            "--emit-lean",
+            "-",
+            "-e",
+            "theorem bad(x: Real) given x >= 0 prove x > 0",
+            code=1,
+        )
+        self.assertIn("theorem bad_refuted", lean_proc.stdout)
+        self.assertIn("norm_num", lean_proc.stdout)
+        self.assertNotIn("sorry", lean_proc.stdout)
+        self.assertIn("status: refuted", lean_proc.stderr)

@@ -128,24 +128,74 @@ def minimize(rows, c, discrete, stop):
     return best or Result("infeasible")
 
 
-def _has_solution(weak_rows, strict_rows, nvars):
+def _find_point(weak_rows, strict_rows, nvars):
     zero, one = sp.S.Zero, sp.S.One
+    if nvars == 0:
+        if all(r[-1] >= 0 for r in weak_rows) and all(r[-1] > 0 for r in strict_rows):
+            return ()
+        return None
     if not strict_rows:
         if not weak_rows:
-            return True
+            return (zero,) * nvars
         try:
-            relaxation(weak_rows, (zero,) * nvars)
-            return True
+            res = relaxation(weak_rows, (zero,) * nvars)
         except Infeasible:
-            return False
+            return None
+        return res.point if res.status == "optimal" else None
     aug = [(*r[:-1], zero, r[-1]) for r in weak_rows]
     aug.extend((*r[:-1], one, r[-1]) for r in strict_rows)
     aug.append((*(zero,) * nvars, one, one))
     try:
         res = relaxation(aug, (*(zero,) * nvars, -one))
     except Infeasible:
-        return False
-    return res.status == "optimal" and res.bound < 0
+        return None
+    if res.status == "optimal" and res.bound < 0:
+        return res.point[:-1]
+    return None
+
+
+def _has_solution(weak_rows, strict_rows, nvars):
+    return _find_point(weak_rows, strict_rows, nvars) is not None
+
+
+def witness(weak_rows, strict_rows, neqs=()):
+    """Return an exact rational point satisfying weak, strict and != rows, or None."""
+    sample = next(iter(weak_rows), None) or next(iter(strict_rows), None)
+    if sample is None:
+        if not neqs:
+            return ()
+        nvars = len(neqs[0][0])
+    else:
+        nvars = len(sample) - 1
+    point = _find_point(weak_rows, strict_rows, nvars)
+    if point is None:
+        return None
+    if not neqs:
+        return point
+    if nvars == 0:
+        return () if all(rhs != 0 for _, rhs in neqs) else None
+    checked = []
+    for coeffs, rhs in neqs:
+        if sum(c * x for c, x in zip(coeffs, point)) != rhs:
+            checked.append((coeffs, rhs))
+            continue
+        alt = _find_point(weak_rows, [*strict_rows, (*coeffs, rhs)], nvars)
+        if alt is None:
+            alt = _find_point(weak_rows, [*strict_rows, (*negate(coeffs), -rhs)], nvars)
+        if alt is None:
+            return None
+        chosen = None
+        for denom in range(2, len(checked) + 4):
+            t = sp.Rational(1, denom)
+            cand = tuple((1 - t) * a + t * b for a, b in zip(point, alt))
+            if all(sum(c * x for c, x in zip(cs, cand)) != r for cs, r in checked):
+                chosen = cand
+                break
+        if chosen is None:
+            return None
+        point = chosen
+        checked.append((coeffs, rhs))
+    return point
 
 
 def consistent(weak_rows, strict_rows, neqs=()):

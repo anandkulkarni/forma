@@ -2,6 +2,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import sympy as sp
+
 from forma.runtime import Session
 
 
@@ -159,3 +161,135 @@ class ProofTests(unittest.TestCase):
             probe = check_with_lean("theorem bad : False := by sorry")
             self.assertTrue(probe["compiled"])
             self.assertEqual(probe["status"], "open")
+
+    def test_linear_witness_with_strict_and_disequalities(self):
+        from forma import linear
+
+        # x >= 0, x <= 2, y > 0, x + y <= 3, x != 0, y != 1, x + y != 2
+        weak = [
+            (sp.Rational(-1), sp.Rational(0), sp.Rational(0)),
+            (sp.Rational(1), sp.Rational(0), sp.Rational(2)),
+            (sp.Rational(1), sp.Rational(1), sp.Rational(3)),
+        ]
+        strict = [(sp.Rational(0), sp.Rational(-1), sp.Rational(0))]
+        neqs = [
+            ((sp.Rational(1), sp.Rational(0)), sp.Rational(0)),
+            ((sp.Rational(0), sp.Rational(1)), sp.Rational(1)),
+            ((sp.Rational(1), sp.Rational(1)), sp.Rational(2)),
+        ]
+        pt = linear.witness(weak, strict, neqs)
+        self.assertIsNotNone(pt)
+        x, y = pt
+        self.assertTrue(0 <= x <= 2 and y > 0 and x + y <= 3)
+        self.assertTrue(x != 0 and y != 1 and x + y != 2)
+
+        # Infeasible: x >= 1, x <= 1, x != 1.
+        self.assertIsNone(
+            linear.witness(
+                [(sp.Rational(-1), sp.Rational(-1)), (sp.Rational(1), sp.Rational(1))],
+                [],
+                [((sp.Rational(1),), sp.Rational(1))],
+            )
+        )
+
+    def test_checked_counterexample_refutation(self):
+        from forma.syntax import FormaError
+
+        # Default verify() keeps open/failed status; refute: true finds checked counterexamples.
+        s = Session()
+        s.submit(
+            """
+            theorem zeroBad() prove 1 = 2
+            theorem linBad(x: Real, y: Real) given 3*x + 7*y >= 100 and x <= 10 and y <= 20 prove x + y >= 25
+            theorem neqBad(x: Real) given x >= 0 and x != 0 prove x > 1
+            theorem quadBad(x: Real) prove x^2 >= x by squares
+            theorem shiftedQuad(x: Real) prove (x - 100/3)^2 >= 1
+            theorem intTrue(n: Int) given n > 0 prove n >= 1
+            theorem realFalse(x: Real) given x > 0 prove x >= 1
+            theorem intFalse(n: Int) given 2*n >= 5 prove n >= 4
+            theorem okOpen(x: Real) prove x^2 >= 0
+            theorem risky(x: Real) prove x/x = 2
+            theorem inconsistent(x: Real) given x > 1 and x < 0 prove x > 5
+            theorem good(x: Real) prove (x + 1)^2 = x^2 + 2*x + 1 by ring
+            """
+        )
+        # Constant false theorem.
+        r0 = s.submit("verify(zeroBad, refute: true)")
+        self.assertEqual(r0["status"], "refuted")
+        self.assertEqual(r0["evidence"], "checked_counterexample")
+        self.assertEqual(r0["counterexample"], {})
+        self.assertEqual(r0["goals"], ())
+
+        # Linear multivariate refutation via exact Fourier-Motzkin witness.
+        r_lin = s.submit("verify(linBad, refute: true)")
+        self.assertEqual(r_lin["status"], "refuted")
+        cx = r_lin["counterexample"]["x"].term
+        cy = r_lin["counterexample"]["y"].term
+        self.assertTrue(3 * cx + 7 * cy >= 100 and cx <= 10 and cy <= 20 and cx + cy < 25)
+
+        # Disequality hypothesis respected.
+        r_neq = s.submit("verify(neqBad, refute: true)")
+        self.assertEqual(r_neq["status"], "refuted")
+        nx = r_neq["counterexample"]["x"].term
+        self.assertTrue(nx > 0 and nx <= 1)
+
+        # Polynomial root-midpoint counterexamples.
+        r_quad = s.submit("verify(quadBad, refute: true)")
+        self.assertEqual(r_quad["status"], "refuted")
+        qx = r_quad["counterexample"]["x"].term
+        self.assertTrue(qx**2 < qx)
+        self.assertEqual(s.submit("verify(quadBad).status"), "failed")
+
+        r_shift = s.submit("verify(shiftedQuad, refute: true)")
+        self.assertEqual(r_shift["status"], "refuted")
+        sx = r_shift["counterexample"]["x"].term
+        self.assertTrue((sx - sp.Rational(100, 3)) ** 2 < 1)
+
+        # Int vs Real domain soundness.
+        self.assertEqual(s.submit("verify(intTrue, refute: true).status"), "open")
+        r_real = s.submit("verify(realFalse, refute: true)")
+        self.assertEqual(r_real["status"], "refuted")
+        rx = r_real["counterexample"]["x"].term
+        self.assertTrue(0 < rx < 1)
+
+        r_int = s.submit("verify(intFalse, refute: true)")
+        self.assertEqual(r_int["status"], "refuted")
+        rn = r_int["counterexample"]["n"].term
+        self.assertTrue(rn.is_integer and 2 * rn >= 5 and rn < 4)
+
+        # True open, definedness obligation, contradictory hypotheses and verified stay sound.
+        self.assertEqual(s.submit("verify(okOpen, refute: true).status"), "open")
+        self.assertEqual(s.submit("verify(risky, refute: true).status"), "open")
+        self.assertEqual(s.submit("verify(inconsistent, refute: true).status"), "open")
+        self.assertEqual(s.submit("verify(good, refute: true).status"), "verified")
+        self.assertEqual(
+            s.submit("verify(good, refute: true).digest"), s.submit("verify(good).digest")
+        )
+
+        # Non-boolean refute argument is rejected.
+        with self.assertRaisesRegex(FormaError, "E_TYPE"):
+            s.submit('verify(zeroBad, refute: "yes")')
+
+    def test_lean4_refutation_export(self):
+        from fractions import Fraction
+
+        from forma.compiler import Compiler
+        from forma.lean import translate_program
+
+        src = """
+        theorem bad(x: Real, n: Int) given x >= 0 and n >= 1 prove x + n > 2
+        theorem constBad() prove 1 = 2
+        """
+        prog = Compiler().compile(src, "refute.forma")
+        lean_text, arts = translate_program(
+            prog,
+            "refute.forma",
+            counterexamples={"bad": {"x": Fraction(0), "n": Fraction(1)}, "constBad": {}},
+        )
+        self.assertEqual(arts["bad"].status, "refuted")
+        self.assertEqual(arts["constBad"].status, "refuted")
+        self.assertIn("theorem bad_refuted : ¬", lean_text)
+        self.assertIn("(0 : ℝ) (1 : ℤ) (by norm_num)", lean_text)
+        self.assertIn("theorem constBad_refuted : ¬", lean_text)
+        self.assertNotIn("sorry", lean_text)
+        self.assertNotIn("exact ?_", lean_text)
