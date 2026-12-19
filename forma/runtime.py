@@ -110,6 +110,111 @@ def _assumptions_contradictory(full):
         return False
 
 
+def _decide_under_assumptions(assumptions, prop):
+    """Decide whether a scalar proposition is entailed or refuted by active assumptions."""
+    if not assumptions or prop in (sp.true, sp.false):
+        return None if prop not in (sp.true, sp.false) else (prop is sp.true)
+    conj = sp.And(*assumptions)
+    refined = sp.refine(prop, conj)
+    if refined in (sp.true, sp.false):
+        return refined is sp.true
+    if isinstance(prop, sp.And):
+        parts = [_decide_under_assumptions(assumptions, arg) for arg in prop.args]
+        if all(p is True for p in parts):
+            return True
+        if any(p is False for p in parts):
+            return False
+        return None
+    if isinstance(prop, sp.Or):
+        parts = [_decide_under_assumptions(assumptions, arg) for arg in prop.args]
+        if any(p is True for p in parts):
+            return True
+        if all(p is False for p in parts):
+            return False
+        return None
+    if _assumptions_contradictory(sp.And(*assumptions, sp.Not(prop))):
+        return True
+    if _assumptions_contradictory(sp.And(*assumptions, prop)):
+        return False
+    return None
+
+
+def _has_external_update(node, local_vars=frozenset()):
+    """Return True if node mutates any var cell not declared inside node."""
+    if not hasattr(node, "tag"):
+        return False
+    tag = node.tag
+    if tag in ("def", "proc", "fn", "record", "model", "theorem"):
+        return False
+    if tag == "block":
+        scoped = set(local_vars)
+        for stmt in node.args:
+            if getattr(stmt, "tag", None) == "var":
+                if any(_has_external_update(arg, scoped) for arg in stmt.args):
+                    return True
+                scoped.add(stmt.value)
+            elif _has_external_update(stmt, scoped):
+                return True
+        return False
+    if tag == "update":
+        return node.value not in local_vars or any(
+            _has_external_update(arg, local_vars) for arg in node.args
+        )
+    return any(_has_external_update(arg, local_vars) for arg in node.args)
+
+
+def _piecewise_merge(cond, test, yes, no, at):
+    """Combine symbolic if branches elementwise while preserving guards and provenance."""
+    if isinstance(yes, tuple) and isinstance(no, tuple):
+        if len(yes) != len(no):
+            raise FormaError(at, "E_SHAPE", "Symbolic branch shapes must match.")
+        return checked_array((_piecewise_merge(cond, test, a, b, at) for a, b in zip(yes, no)), at)
+    if isinstance(yes, Scalar) and isinstance(no, Scalar):
+        guards = (
+            *test.guards,
+            sp.Implies(cond, sp.And(*yes.guards)),
+            sp.Implies(~cond, sp.And(*no.guards)),
+        )
+        approx_trace = (
+            {"kind": "approximate"}
+            if any(s.approximate for s in (test, yes, no))
+            else None
+        )
+        return scalar(
+            sp.Piecewise((yes.term, cond), (no.term, True)),
+            guards=guards,
+            trace=approx_trace,
+            at=at,
+        )
+    raise FormaError(at, "E_TYPE", "Symbolic branches must return scalars or equal-shape arrays.")
+
+
+def _dedup_set(args):
+    """Deduplicate exact set members including algebraically equivalent exact scalars."""
+    out = []
+    for item in args:
+        dup = False
+        for existing in out:
+            if item == existing:
+                dup = True
+                break
+            if (
+                isinstance(item, Scalar)
+                and isinstance(existing, Scalar)
+                and not item.approximate
+                and not existing.approximate
+                and item.guards == existing.guards
+                and isinstance(item.term, sp.Expr)
+                and isinstance(existing.term, sp.Expr)
+                and sp.simplify(item.term - existing.term) == 0
+            ):
+                dup = True
+                break
+        if not dup:
+            out.append(item)
+    return tuple(out)
+
+
 def reduce_hyperbolic_logs(expr):
     """Evaluate closed hyperbolic terms when their exponential form is rational."""
     replacements = {}
@@ -318,31 +423,36 @@ class Engine:
                 pass
             return None
         if k == "while":
-            while truth(self.eval(a[0], env), at):
+            while True:
+                cond_val = self.eval(a[0], env)
+                choice = truth(cond_val, at, True)
+                if choice is None and self.assumptions:
+                    choice = _decide_under_assumptions(self.assumptions, cond_val.term)
+                if choice is None:
+                    truth(cond_val, at)
+                if not choice:
+                    break
                 self.eval(a[1], env)
             return None
         if k == "if":
             test = self.eval(a[0], env)
             choice = truth(test, at, True)
             if choice is None and self.assumptions:
-                refined = sp.refine(test.term, sp.And(*self.assumptions))
-                if refined in (sp.true, sp.false):
-                    choice = refined is sp.true
+                choice = _decide_under_assumptions(self.assumptions, test.term)
             if choice is not None:
                 result = self.eval(a[1] if choice else a[2], env)
                 for g in getattr(test, "guards", ()):
                     result = optional_guard(result, g, at)
                 return result
-            if any(self.graph[id(b)].effects for b in a[1:]):
+            if any(e != "update" for b in a[1:] for e in self.graph[id(b)].effects):
                 raise FormaError(at, "E_UNDECIDED", "A symbolic condition cannot select effects.")
+            if any(_has_external_update(b) for b in a[1:]):
+                raise FormaError(
+                    at, "E_UNDECIDED", "A symbolic condition cannot decide cell updates."
+                )
             yes, no = (self.eval(b, env) for b in a[1:])
             cond = term(test, at)
-            guards = (
-                *test.guards,
-                sp.Implies(cond, sp.And(*yes.guards)),
-                sp.Implies(~cond, sp.And(*no.guards)),
-            )
-            return scalar(sp.Piecewise((yes.term, cond), (no.term, True)), guards=guards, at=at)
+            return _piecewise_merge(cond, test, yes, no, at)
         if k == "assuming":
             pred = self.eval(a[0], env)
             p = sp.And(*pred.guards, term(pred, at))
@@ -352,7 +462,13 @@ class Engine:
                 full = sp.And(*self.assumptions)
                 if _assumptions_contradictory(full):
                     raise FormaError(at, "E_CONFLICT", "Contradictory assumptions.")
-                return optional_guard(self.eval(a[1], env), p, at)
+                body_val = self.eval(a[1], env)
+                if isinstance(body_val, Interval):
+                    return replace(
+                        body_val,
+                        guards=tuple(dict.fromkeys((*body_val.guards, p))),
+                    )
+                return optional_guard(body_val, p, at)
             finally:
                 self.assumptions = prev
         if k == "unary":
@@ -366,7 +482,10 @@ class Engine:
                 test = truth(x, at, True)
                 if test is (name == "or"):
                     return x
-                if test is None and self.graph[id(a[1])].effects:
+                if test is None and (
+                    any(e != "update" for e in self.graph[id(a[1])].effects)
+                    or _has_external_update(a[1])
+                ):
                     raise FormaError(at, "E_UNDECIDED", "Symbolic logic must be pure.")
             return binary(name, x, self.eval(a[1], env), at)
         if k == "compare":
@@ -492,7 +611,8 @@ class Engine:
                 self.mode, self.digits = old
         if name in REDUCTIONS:
             idx, domain = first.args
-            items = iterate(self.eval(domain, env), at, False)
+            dom_val = self.eval(domain, env)
+            items = list(iterate(dom_val, at, False))
             values = [self.eval(pos[1], {**env, idx.value: i}) for i in items]
             result = (
                 fold("*", values, scalar(1), at)
@@ -503,6 +623,16 @@ class Engine:
                 if not values:
                     raise FormaError(at, "E_DOMAIN", "The mean of an empty range is undefined.")
                 result = binary("/", result, scalar(len(values)), at)
+            if (
+                isinstance(dom_val, Collection)
+                and dom_val.name == "set"
+                and isinstance(result, Scalar)
+                and result.approximate
+            ):
+                result = replace(
+                    result,
+                    trace={**(result.trace or {}), "evaluationOrder": tuple(show(i) for i in items)},
+                )
             if self.samples is not None and name in ("sum", "mean") and values:
                 self.samples[id(result)] = (name, result, values)
             return result
@@ -525,10 +655,28 @@ class Engine:
                     return t.subs(pairs, simultaneous=True)
 
                 conditions = [sub(p) for p in v.guards]
-                if sp.false in conditions:
-                    raise FormaError(at, "E_DOMAIN", "Substitution violates a domain condition.")
+                for cond in conditions:
+                    if cond is sp.false or (cond is not sp.true and sp.simplify(cond) is sp.false):
+                        raise FormaError(at, "E_DOMAIN", "Substitution violates a domain condition.")
+                    if (
+                        self.assumptions
+                        and cond is not sp.true
+                        and _decide_under_assumptions(self.assumptions, cond) is False
+                    ):
+                        raise FormaError(at, "E_DOMAIN", "Substitution violates a domain condition.")
                 result = reduce_hyperbolic_logs(sub(v.term))
-                return scalar(result, *sources, guards=conditions, trace=v.trace, at=at)
+                if result.has(sp.nan, sp.zoo, sp.oo, -sp.oo):
+                    raise FormaError(at, "E_DOMAIN", "Substitution produced an undefined value.")
+                out_trace = dict(v.trace) if v.trace else {}
+                if v.approximate and out_trace.get("kind") != "approximate":
+                    out_trace["kind"] = "approximate"
+                return scalar(
+                    result,
+                    *sources,
+                    guards=conditions,
+                    trace=out_trace or None,
+                    at=at,
+                )
 
             return map_values(substitute, value)
         if name in ("plot", "parametric", "surface", "contour", "heatmap"):
@@ -595,23 +743,39 @@ class Engine:
             return range(a, b + (1 if step > 0 else -1), step)
         if name == "interval":
             a, b = (term(v, at) for v in args)
-            if a.is_real is False or b.is_real is False or (a <= b) is not sp.true:
+            ordered = (a <= b) is sp.true
+            extra_guards = ()
+            if (
+                not ordered
+                and a.is_real is not False
+                and b.is_real is not False
+                and self.assumptions
+                and _decide_under_assumptions(self.assumptions, a <= b) is True
+            ):
+                ordered = True
+                extra_guards = (a <= b,)
+            if a.is_real is False or b.is_real is False or not ordered:
                 raise FormaError(at, "E_DOMAIN", "Expected ordered real interval endpoints.")
             # Even a rounded zero can have an exact-looking SymPy term.
             return Interval(
                 a,
                 b,
                 approximate=any(isinstance(v, Scalar) and v.approximate for v in args),
-                guards=tuple(g for v in args if isinstance(v, Scalar) for g in v.guards),
+                guards=(
+                    *(g for v in args if isinstance(v, Scalar) for g in v.guards),
+                    *extra_guards,
+                ),
             )
         if name in ("seq", "set"):
-            return Collection(name, tuple(dict.fromkeys(args)) if name == "set" else tuple(args))
+            return Collection(name, _dedup_set(args) if name == "set" else tuple(args))
         if name == "compose":
             return Native(
                 lambda a: self.apply(x, [self.apply(args[1], [a], {}, at)], {}, at),
                 composed=(x, args[1]),
             )
         if name == "map":
+            if isinstance(args[1], Collection) and args[1].name == "seq":
+                return Collection("seq", tuple(self.apply(x, [v], {}, at) for v in args[1].items))
             return checked_array((self.apply(x, [v], {}, at) for v in iterate(args[1], at)), at)
         if name in ("dot", "linearSolve", "transpose", "adjoint", "reshape", "contract"):
             return tensor(name, args, at)
@@ -635,13 +799,35 @@ class Engine:
 
             return map_values(rewrite, x)
         if name == "near":
-            a, b = (term(v, at) for v in args)
             absolute, relative = (
                 term(kw.get(k, scalar(sp.Rational("1e-10"))), at) for k in ("atol", "rtol")
             )
-            if min(absolute, relative) < 0:
-                raise FormaError(at, "E_ARG", "Tolerances must be nonnegative.")
-            return scalar(abs(a - b) <= absolute + relative * sp.Max(abs(a), abs(b)))
+            for tol in (absolute, relative):
+                if (
+                    tol.free_symbols
+                    or tol.is_real is False
+                    or tol.is_finite is not True
+                    or (tol < 0) is not sp.false
+                ):
+                    raise FormaError(at, "E_ARG", "Tolerances must be nonnegative.")
+
+            def near_pair(u, v):
+                if isinstance(u, tuple) and isinstance(v, tuple):
+                    if len(u) != len(v):
+                        raise FormaError(at, "E_SHAPE", "Expected equal shapes for near.")
+                    parts = [near_pair(ui, vi) for ui, vi in zip(u, v)]
+                    return scalar(sp.And(*(p.term for p in parts)), *parts, at=at)
+                if isinstance(u, Scalar) and isinstance(v, Scalar):
+                    ua, ub = term(u, at), term(v, at)
+                    return scalar(
+                        abs(ua - ub) <= absolute + relative * sp.Max(abs(ua), abs(ub)),
+                        u,
+                        v,
+                        at=at,
+                    )
+                raise FormaError(at, "E_TYPE", "Expected scalars or equal-shape arrays for near.")
+
+            return near_pair(args[0], args[1])
         t = term(x, at)
         if name == "asInt":
             if t.is_integer is not True or x.approximate:
@@ -651,6 +837,8 @@ class Engine:
             return scalar(t, x, domain="Complex")
         guards = []
         complex_input = x.domain in ("Complex", "Imaginary") or t.is_real is False
+        if name in ("floor", "ceil") and complex_input:
+            raise FormaError(at, "E_TYPE", f"{name} requires a real scalar.")
         if not complex_input:
             if name == "sqrt":
                 guards.append(t >= 0)
