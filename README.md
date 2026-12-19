@@ -209,6 +209,7 @@ Follow each link for the definitions, a complete example and the expected result
 | Exercise | Example |
 | --- | --- |
 | [Watch a square plate cool](docs/tutorials.md#watch-a-square-plate-cool) | `temperature.solution(1/2, 1/2, 1)` |
+| [Choose a branch from an assumption](docs/tutorials.md#choose-a-branch-from-an-assumption) | `near([1,2], [1,2.001], atol: 0.01)` |
 
 ## Implementation status
 

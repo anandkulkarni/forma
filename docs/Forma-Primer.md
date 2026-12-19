@@ -394,6 +394,7 @@ Choose a question below. Each link opens a short exercise with its own definitio
 ### Further experiments
 
 - [Watch a square plate cool](tutorials.md#watch-a-square-plate-cool) · Can you predict how the center cools? Add time as a third coordinate and start the plate at `sin(pi*x)*sin(pi*y)`.
+- [Choose a branch from an assumption](tutorials.md#choose-a-branch-from-an-assumption) · Which branch runs when `x` is known to exceed 2? Then compare two measured vectors with a tolerance.
 
 ## Keep going
 

@@ -1019,6 +1019,7 @@ Each example uses the definitions in its linked tutorial. These cases extend the
 #### Further experiments
 
 - [Watch a square plate cool](tutorials.md#watch-a-square-plate-cool) · `temperature.solution(1/2, 1/2, 1)`. The exact solution must satisfy the initial profile and four edges. Numerical heat and wave traces must identify their mesh and approximation. Wave steps must satisfy the two-dimensional stability condition.
+- [Choose a branch from an assumption](tutorials.md#choose-a-branch-from-an-assumption) · `near([1,2], [1,2.001], atol: 0.01)`. Assumptions apply only in their scope. A symbolic branch must not update a variable outside that branch. Array comparisons require equal shapes and test every entry.
 
 ### Diagnostics that teach the syntax
 

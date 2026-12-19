@@ -351,3 +351,21 @@ print(simplify(temperature.solution(1/2,1/2,1) - exp(-2*pi^2)))
 Each spatial second derivative contributes `-pi^2`. The center therefore decays at rate `2*pi^2`. Try `solve(plate, method: "crank_nicolson")` to compare the numerical result.
 
 The exact solution must satisfy the initial profile and four edges. Numerical heat and wave traces must identify their mesh and approximation. Wave steps must satisfy the two-dimensional stability condition.
+
+## Choose a branch from an assumption
+
+Which branch runs when `x` is known to exceed 2? Then compare two measured vectors with a tolerance.
+
+```forma
+symbol x: Real
+answer := assuming x > 2 { if x > 1 then 10 else 0 }
+print(subst(answer, x=3))
+print(near([1,2], [1,2.001], atol: 0.01))
+```
+
+```text
+10
+true
+```
+
+Assumptions apply only in their scope. A symbolic branch must not update a variable outside that branch. Array comparisons require equal shapes and test every entry.
