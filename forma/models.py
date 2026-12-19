@@ -385,8 +385,12 @@ class Search:
             not g.is_polynomial(*m.vars) or sp.Poly(g, *m.vars).total_degree() > 1 for g in goals
         )
         if nonlinear or self.method in ("polynomial", "qp"):
-            if self.method == "linear" or len(goals) != 1 or self.discrete:
+            if self.method == "linear" or len(goals) != 1:
                 return self.unsupported("unsupported objective class")
+            if self.discrete:
+                from .miqp import solve_miqp
+
+                return solve_miqp(self, goals[0])
             if self.method == "qp":
                 return self.convex_qp(goals[0])
             result = self.polynomial(goals[0])
