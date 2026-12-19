@@ -1013,6 +1013,7 @@ Each example uses the definitions in its linked tutorial. These cases extend the
 - [Solve two equations together](tutorials.md#solve-two-equations-together) · `solve([x+y=5, x*y=6], [x,y])`. A complete result must cover every admissible solution of the original equations. Unresolved factors, rank or domain tests must prevent a claim of completeness.
 - [Choose a whole number](tutorials.md#choose-a-whole-number) · `solve(Stock(), guarantee: "verified")`. A checked integer quadratic optimum needs a feasible integer point and bounds covering all branches. An interrupted search cannot claim a complete certificate.
 - [Find a temperature on a plate](tutorials.md#find-a-temperature-on-a-plate) · `a.solution(1/2, 1/2)`. The exact solution must satisfy all four edges and the source equation. The five-point finite difference fallback is approximate.
+- [Reproduce the box calculation](tutorials.md#reproduce-the-box-calculation) · `forma run examples/autodiff.forma`. The conformance examples must agree with the declared domain and the evidence rules in Section 16. Checking a file must not execute it.
 
 ### Diagnostics that teach the syntax
 

@@ -293,3 +293,18 @@ print(a.solution(1/2,1/2), a.residual)
 The function `sin(pi*x)*sin(pi*y)` is zero on the boundary. Each second derivative contributes a factor of `-pi^2`.
 
 The exact solution must satisfy all four edges and the source equation. The five-point finite difference fallback is approximate.
+
+## Reproduce the box calculation
+
+Can you check a worked example independently? Inspect `examples/autodiff.forma` and predict its slope and curvature at the best cut.
+
+```sh
+forma check examples/autodiff.forma
+forma run examples/autodiff.forma
+```
+
+The slope and curvature at 2 are `0` and `-48`. Check them by differentiating `4*t^3 - 48*t^2 + 144*t` twice.
+
+Explore [the oscillator](../examples/oscillator.forma), [quadratic allocation](../examples/convex-qp.forma), [capacity planning](../examples/reserve.forma) and [waves and plates](../examples/wave-laplace.forma) next.
+
+The conformance examples must agree with the declared domain and the evidence rules in Section 16. Checking a file must not execute it.

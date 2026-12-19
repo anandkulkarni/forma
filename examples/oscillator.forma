@@ -1,0 +1,17 @@
+# Coupled first-order harmonic oscillator solved symbolically and via RK4 (Spec section 09).
+symbol t: Real
+unknown y(t: Real): Real
+unknown z(t: Real): Real
+
+oscillator := ode(
+    [diff(y(t), t) = z(t), diff(z(t), t) = -y(t)],
+    [y, z],
+    t in interval(0, pi),
+    [y(0) = 0, z(0) = 1]
+)
+
+exactSol := solve(oscillator)
+rk4Sol := numeric(solve(oscillator, method: "rk4", step: pi/64), digits: 10)
+print("Exact formula", exactSol.expression, "residual", exactSol.residual)
+print("Exact at pi/2", exactSol.solution(pi/2))
+print("RK4 at pi/2", rk4Sol.solution(pi/2))

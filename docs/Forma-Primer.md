@@ -388,6 +388,7 @@ Choose a question below. Each link opens a short exercise with its own definitio
 - [Solve two equations together](tutorials.md#solve-two-equations-together) · Two numbers add to 5 and multiply to 6. Does reversing the two numbers count? Read the coordinates in the order `[x,y]`.
 - [Choose a whole number](tutorials.md#choose-a-whole-number) · How many whole items come closest to `7/3`? Make the decision integer before minimizing the squared error.
 - [Find a temperature on a plate](tutorials.md#find-a-temperature-on-a-plate) · How hot is the center of a square with cool edges? Use `pde` to prescribe the Laplacian and all four edge values.
+- [Reproduce the box calculation](tutorials.md#reproduce-the-box-calculation) · Can you check a worked example independently? Inspect `examples/autodiff.forma` and predict its slope and curvature at the best cut.
 
 ## Keep going
 
