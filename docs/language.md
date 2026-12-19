@@ -141,7 +141,12 @@ print(a.solutions.z(1))
 
 This prints `[3/2, 2]` and `2`. For numerical integration use `solve(p, method: "rk4", step: 1/100)`. RK4 shortens the last step at the endpoint and uses linear interpolation.
 
-The PDE adapter supports 1D heat equations with finite spatial eigenmode superpositions and compatible constant Dirichlet boundaries symbolically, and concrete-parameter 1D heat problems numerically via `method: "crank_nicolson"` (with bilinear interpolation and reported mesh parameters). General PDE classes, automatic differentiation and certified error bounds for quadrature and differential equations remain future work.
+The PDE adapter supports:
+- 1D heat equations with finite spatial eigenmode superpositions and compatible constant Dirichlet, Neumann (`subst(diff(u(x, t), x), x = 0) = 0`) or mixed boundaries symbolically, and concrete-parameter 1D heat problems numerically via `method: "crank_nicolson"` (with second-order ghost-point Neumann handling, bilinear interpolation and reported mesh parameters).
+- 1D wave equations (`diff(u(x, t), t, 2) = c^2 * diff(u(x, t), x, 2)`) with Dirichlet, Neumann or mixed boundaries symbolically (separation of variables) and numerically via `method: "leapfrog"` (CFL-checked second-order central differences with automatic stable step selection when `step` is omitted).
+- 2D Laplace equations (`diff(u(x, y), x, 2) + diff(u(x, y), y, 2) = 0`) on rectangles with compatible Dirichlet boundaries via exact bilinear harmonic corner lifting and finite Fourier eigenmode superposition.
+
+Higher-dimensional time-dependent PDEs, nonlinear PDEs, automatic differentiation and certified error bounds for quadrature and differential equations remain future work.
 
 Use `subst(diff(y(t),t),t=0)=1` to prescribe an initial slope of 1. Forward RK4 requires the complete initial state at the left endpoint. Symbolic solutions can use conditions elsewhere in the interval. The heat stepper uses 64 spatial subdivisions and binary64 arithmetic, including when more digits are requested. Its trace records the domain, requested precision and mesh. Either `exact(...)` or `backend: "sympy"` disables numerical fallback. For an explicit numerical stepper, omit the backend or choose `backend: "forma"`.
 
