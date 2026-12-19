@@ -51,7 +51,15 @@ def result_type(name, vals, opts, at):
     for got, expected in zip(vals, params[name], strict=True):
         expect(got, expected, at)
     for k, got in opts.items():
-        expect(got, STR if k in ("device", "init", "split") else REAL if k == "rate" else INT, at)
+        expect(
+            got,
+            STR
+            if k in ("device", "init", "split", "augment")
+            else REAL
+            if k in ("rate", "ema")
+            else INT,
+            at,
+        )
     return TRACE if name in TRACE_OPS else RESULTS[name]
 
 
@@ -106,7 +114,11 @@ def neural(engine, name, args, kw, at):
         from .recognition import run
 
         options = {
-            k: v if k in ("device", "split") else number(v, at) if k == "rate" else integer(v, at)
+            k: v
+            if k in ("device", "split", "augment")
+            else number(v, at)
+            if k in ("rate", "ema")
+            else integer(v, at)
             for k, v in kw.items()
         }
         return run(engine, name, args, options, at)

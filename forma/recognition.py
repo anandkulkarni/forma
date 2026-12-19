@@ -1,5 +1,6 @@
 """Minibatches, training, and greedy CTC decoding for single-line figures."""
 
+import copy
 import io
 import math
 import random
@@ -78,15 +79,47 @@ def batches(data, size, rng=None):
     return groups
 
 
-def inputs(net, batch, training=False):
+def elastic(x, widths, scaled):
+    """Jitter writing width, baseline, local spacing and ink thickness."""
+    count, _, height, width = x.shape
+    r = torch.rand(count, 5, device=x.device) * 2 - 1
+    transform = x.new_zeros(count, 2, 3)
+    # Align the rescaled line with the left margin of its batch slot.
+    transform[:, 0, 0] = x.new_tensor([a / b for a, b in zip(widths, scaled)])
+    transform[:, 0, 2] = transform[:, 0, 0] - 1
+    transform[:, 0, 1] = 0.38 * height / width * r[:, 0]
+    transform[:, 1, 1] = 1 + 0.10 * r[:, 1]
+    transform[:, 1, 2] = 0.06 * r[:, 2]
+    grid = F.affine_grid(transform, x.shape, align_corners=False)
+    # Interpolate sparse displacements so neighboring strokes move together.
+    offsets = x.new_empty(count, 2, 3, max(2, width // 48)).uniform_(-1, 1)
+    offsets[:, 0] *= 5 / width
+    offsets[:, 1] *= 3 / height
+    grid += F.interpolate(offsets, (height, width), mode="bilinear", align_corners=False).permute(
+        0, 2, 3, 1
+    )
+    ink = F.grid_sample(x, grid, align_corners=False)
+    stroke = r[:, 3, None, None, None]
+    thick = F.max_pool2d(ink, 3, 1, 1)
+    thin = -F.max_pool2d(-ink, 3, 1, 1)
+    ink = ink.lerp(torch.where(stroke > 0, thick, thin), 0.42 * stroke.abs())
+    return (ink * (1 + 0.20 * r[:, 4, None, None, None])).clamp_(0, 1)
+
+
+def inputs(net, batch, training=False, *, stretch=None):
     widths = [a.shape[1] for a, _ in batch]
-    frames = [w // net.factor for w in widths]
-    width = math.ceil(max(widths) / 64) * 64
+    scaled = widths
+    if training and stretch is not None:
+        scaled = [round(w * stretch.uniform(0.82, 1.18)) for w in widths]
+    frames = [w // net.factor for w in scaled]
+    width = math.ceil(max(max(widths), max(scaled)) / 64) * 64
     padded = np.zeros((len(batch), 1, HEIGHT, width), np.uint8)
     for i, (a, _) in enumerate(batch):
         padded[i, 0, :, : widths[i]] = a
     x = torch.from_numpy(padded).to(device=net.device, dtype=torch.float32).div_(255)
-    if training:
+    if training and stretch is not None:
+        x = elastic(x, widths, scaled)
+    elif training:
         # Vertical shift, stroke slant and small scale changes with a fixed left margin.
         r = torch.rand(len(batch), 4, device=net.device) * 2 - 1
         transform = x.new_zeros(len(batch), 2, 3)
@@ -125,9 +158,27 @@ def collapse(ids, scores):
     return "".join(result), sum(peaks) / len(peaks) if peaks else 0.0
 
 
-def predict(net, batch):
+def shifted(x, direction):
+    """Translate the sampling grid by ±1 row and ±1.5 columns without wraparound."""
+    h, w = x.shape[-2:]
+    padded = F.pad(x, (2, 2, 1, 1))
+    y = 1 + direction
+    u = 0 if direction < 0 else 3
+    rows = padded[:, :, y : y + h]
+    return 0.5 * (rows[:, :, :, u : u + w] + rows[:, :, :, u + 1 : u + 1 + w])
+
+
+def predict(net, batch, views=1):
     x, frames = inputs(net, batch)
-    scores, ids = net.run(x).softmax(2).max(2)
+    probs = net.run(x).softmax(2)
+    if views == 3:
+        # Run sequentially to bound peak device memory. Averaging broadens narrow
+        # character peaks. Compensate the CTC blank for decoding only.
+        for direction in (-1, 1):
+            probs.add_(net.run(shifted(x, direction)).softmax(2))
+        probs.div_(3)
+        probs[:, :, 0].mul_(math.exp(-0.6))
+    scores, ids = probs.max(2)
     labels, values = ids.T.tolist(), scores.T.tolist()
     return [collapse(row[:n], conf[:n]) for row, conf, n in zip(labels, values, frames)]
 
@@ -152,11 +203,11 @@ def distance(ref, hyp):
     return edits
 
 
-def measure(net, data, batch, tick):
+def measure(net, data, batch, tick, views=1):
     ce = we = chars = words = 0
     for group in batches(data, batch):
         tick()
-        for (_, ref), (text, _) in zip(group, predict(net, group)):
+        for (_, ref), (text, _) in zip(group, predict(net, group, views)):
             ce += distance(ref, text)
             we += distance(ref.split(), text.split())
             chars += len(ref)
@@ -168,7 +219,12 @@ def train(net, folder, path, opts, output, tick):
     epochs, size, rate = opts.get("epochs", 30), opts.get("batch", 16), opts.get("rate", 0.001)
     if epochs < 1 or not 0 < rate <= 1:
         raise ValueError("Use positive epochs and a learning rate in (0,1]")
+    augment, ema = opts.get("augment", "affine"), opts.get("ema", 0)
+    if augment not in ("affine", "elastic") or not 0 <= ema < 1:
+        raise ValueError("Use affine or elastic augmentation and 0 <= ema < 1")
     rng = random.Random(opts.get("seed", 42))
+    stretch = rng if augment == "elastic" else None
+    averaged = None
     optim = Adam(net.params)
     output(f"Loading training and validation lines on {net.device}")
     data = dataset(folder, "train", opts.get("limit"))
@@ -182,21 +238,29 @@ def train(net, folder, path, opts, output, tick):
         total = 0
         for group in batches(data, size, rng):
             tick()
-            x, frames = inputs(net, group, training=True)
+            x, frames = inputs(net, group, training=True, stretch=stretch)
             loss, grads = net.run(x, targets(net, group, frames))
             progress = optim.step / steps
             warmup = min(1.0, (optim.step + 1) / min(100, steps))
             lr = rate * warmup * (0.55 + 0.45 * math.cos(math.pi * progress))
             optim.update(grads, lr)
+            if ema:
+                if averaged is None:
+                    # Include the running normalization statistics created on the first pass.
+                    averaged = copy.deepcopy(net)
+                else:
+                    for dest, src in zip(averaged.arrays(), net.arrays(), strict=True):
+                        dest.lerp_(src, 1 - ema)
             total += loss * len(group)
         avg = float(total) / len(data)
         if not math.isfinite(avg):
             raise ValueError("Non-finite loss. Check the network and learning rate.")
-        cer, wer = measure(net, valid, size, tick)
+        candidate = averaged or net
+        cer, wer = measure(candidate, valid, size, tick)
         improved = cer < best
         if improved:
             best, selected = cer, epoch
-            net.save(path)
+            candidate.save(path)
         output(
             f"Epoch {epoch}/{epochs}  loss {avg:.3f}  validation CER {cer:.2%}  WER {wer:.2%}"
             f"  {time.monotonic() - start:.1f}s" + ("  saved" if improved else "")
@@ -223,11 +287,14 @@ def run(engine, name, args, opts, at):
         raise ValueError("Use a batch size of 1 to 256 and a positive line limit")
     if name in ("decodeCTC", "evaluateCTC"):
         net, source = args
+        views = opts.get("views", 1)
+        if views not in (1, 3):
+            raise ValueError("Choose 1 or 3 views")
         if not isinstance(net, Network):
             raise ValueError("Expected a loaded recognizer")
         if name == "evaluateCTC":
             data = dataset(source, opts.get("split", "test"), opts.get("limit"))
-            cer, wer = measure(net, data, opts.get("batch", 16), tick)
+            cer, wer = measure(net, data, opts.get("batch", 16), tick, views)
             return {"lines": scalar(len(data)), "cer": scalar(cer), "wer": scalar(wer)}
         if not isinstance(source, Figure):
             raise ValueError("Expected a figure")
@@ -238,7 +305,7 @@ def run(engine, name, args, opts, at):
             render(source, stream, (1280, 160), at)
             image = read_image(stream)
         a = pixels(image)
-        text, confidence = predict(net, [(a, "")])[0] if a.any() else ("", 0.0)
+        text, confidence = predict(net, [(a, "")], views)[0] if a.any() else ("", 0.0)
         return {"text": text, "confidence": scalar(confidence)}
 
     device = opts.get("device", "auto")

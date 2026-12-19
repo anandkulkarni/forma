@@ -1,6 +1,6 @@
 import Ink as ink
 
-reader := loadCTC(ink.network, ".forma-local/reader.npz")
+reader := loadCTC(ink.deep, ".forma-local/reader-v2.npz")
 extractText(figure) := ink.readText(reader, figure)
 
 # Replace this path with a tightly cropped handwritten line of your own.

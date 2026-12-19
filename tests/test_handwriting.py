@@ -113,6 +113,31 @@ class TensorTests(unittest.TestCase):
         self.assertEqual(distance(["a", "b"], ["b"]), 1)
         self.assertEqual(distance("", "abc"), 3)
 
+    def test_shifted_views_use_empty_margins_and_preserve_character_scores(self):
+        from types import SimpleNamespace
+
+        import numpy as np
+        import torch
+
+        from forma.recognition import ALPHABET, CODES, predict, shifted
+
+        edge = torch.zeros(1, 1, 5, 7)
+        edge[0, 0, 1, 2] = 1
+        moved = shifted(edge, 1)
+        self.assertEqual(moved.shape, edge.shape)
+        self.assertEqual(moved[0, 0, 0].tolist(), [0.5, 0.5, 0, 0, 0, 0, 0])
+        self.assertEqual(float(moved.sum()), 1)
+        # A narrow peak loses to the blank on one view. With three views the
+        # blank correction should change the label, but leave its score at 0.4.
+        probs = torch.zeros(1, 1, len(ALPHABET) + 1)
+        probs[:, :, 0], probs[:, :, CODES["a"]] = 0.6, 0.4
+        net = SimpleNamespace(factor=4, device="cpu", run=lambda _: probs.log())
+        batch = [(np.zeros((48, 4), dtype=np.uint8), "a")]
+        self.assertEqual(predict(net, batch), [("", 0.0)])
+        [(text, score)] = predict(net, batch, 3)
+        self.assertEqual(text, "a")
+        self.assertAlmostEqual(score, 0.4)
+
     def test_tensor_backprop_matches_independent_autograd_reference(self):
         import torch
         from torch.nn import functional as F
@@ -182,6 +207,17 @@ class TensorTests(unittest.TestCase):
             s.submit("answer := decodeCTC(reader, lineFig)")
             self.assertIsInstance(s.submit("answer.text"), str)
             self.assertTrue(0 <= float(s.submit("answer.confidence").term) <= 1)
+            s.submit(
+                'averaged := trainCTC(net, objective, dir, file, batch: 1, epochs: 2, device: "cpu", augment: "elastic", ema: 0.9)'
+            )
+            s.submit('v2 := loadCTC(net, file, device: "cpu")')
+            self.assertEqual(s.submit("evaluateCTC(v2, dir, views: 3).lines").term, 1)
+            self.assertIsInstance(s.submit("decodeCTC(v2, lineFig, views: 3).text"), str)
+            for option in ("ema: 1", "ema: -1", 'augment: "unknown"'):
+                with self.assertRaises(FormaError):
+                    s.submit(f'trainCTC(net, objective, dir, file, device: "cpu", {option})')
+            with self.assertRaisesRegex(FormaError, "views"):
+                s.submit("decodeCTC(v2, lineFig, views: 2)")
             s.submit('other(x,n) := toSequence(maxPool(conv2d(x,weight("w",[n,1,1,1])),[48,4]))')
             with self.assertRaisesRegex(FormaError, "different network"):
                 s.submit('loadCTC(other, file, device: "cpu")')

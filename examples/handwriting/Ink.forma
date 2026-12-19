@@ -31,7 +31,36 @@ network(image, classes) := do {
     toSequence(conv2d(dropout(n, 0.2), head) + bias)
 }
 
-objective(logits, targets) := ctcLoss(logits, targets)
-readText(reader, figure) := decodeCTC(reader, figure)
+# Preserve fine strokes through a shortcut between two convolutional layers.
+refine(x, key1, key2, channels) := do {
+    parts := features(x, key1, channels, channels)
+    filters := weight(key2, [channels, channels, 3, 3])
+    change := batchNorm(conv2d(dropout(parts, 0.15), filters))
+    relu(x + change)
+}
 
-export network, objective, readText
+# Second-generation reader. The original network above still loads the first checkpoint.
+deep(image, classes) := do {
+    a := maxPool(features(image, "edges", 1, 32), [2, 2])
+    b := maxPool(features(a, "curves", 32, 64), [2, 2])
+    c := refine(b, "thin", "thick", 64)
+    d := maxPool(features(c, "strokes", 64, 96), [2, 1])
+    e1 := refine(d, "parts", "joints", 96)
+    f := maxPool(features(e1, "letters", 96, 160), [2, 1])
+    g := refine(f, "loops", "shapes", 160)
+    h := maxPool(features(g, "line", 160, 192), [3, 1])
+    j := context(h, "near", 1)
+    k := context(j, "middle", 2)
+    m := context(k, "wide", 4)
+    n := context(m, "words", 8)
+    p := context(n, "pairs", 2)
+    q := context(p, "local", 1)
+    head := weight("classifier", [classes, 192, 1, 1], init: "xavier")
+    bias := weight("bias", [1, classes, 1, 1], init: "zeros")
+    toSequence(conv2d(dropout(q, 0.25), head) + bias)
+}
+
+objective(logits, targets) := ctcLoss(logits, targets)
+readText(reader, figure) := decodeCTC(reader, figure, views: 3)
+
+export network, deep, objective, readText

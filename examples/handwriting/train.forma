@@ -1,4 +1,5 @@
 import Ink as ink
 
-best := trainCTC(ink.network, ink.objective, ".forma-local/iam", ".forma-local/reader.npz", epochs: 48, batch: 24, rate: 0.001, seed: 42)
+best := trainCTC(ink.deep, ink.objective, ".forma-local/iam", ".forma-local/reader-v2.npz",
+    epochs: 72, batch: 24, rate: 0.001, seed: 42, augment: "elastic", ema: 0.99)
 print("Best epoch", best.epoch, "validation CER", best.cer, "saved to", best.path)

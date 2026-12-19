@@ -41,12 +41,13 @@ def register(names, lo=1, hi=1, options=""):
 
 
 register("tracked relu batchNorm toSequence primal prepareIAM readImage")
-register("backward maxPool dropout ctcLoss decodeCTC", 2, 2)
+register("backward maxPool dropout ctcLoss", 2, 2)
+register("decodeCTC", 2, 2, "views")
 register("weight", 2, 2, "init")
 register("conv2d", 2, 2, "dilation")
-register("trainCTC", 4, 4, "epochs batch rate seed device limit")
+register("trainCTC", 4, 4, "epochs batch rate seed device limit augment ema")
 register("loadCTC", 2, 2, "device")
-register("evaluateCTC", 2, 2, "batch split limit")
+register("evaluateCTC", 2, 2, "batch split limit views")
 
 
 register(
