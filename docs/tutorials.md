@@ -81,3 +81,24 @@ print(r.bound, r.hasPoint, r.diagnostics)
 Replace `>` with `>=` and run the full example again. Now the least cost is attained at zero.
 
 A strict constraint excludes its boundary. Forma may report the infimum 0 here, but must never return 0 as a feasible cut.
+
+## Compare two time steppers
+
+How much remains after one time unit? Use `near` to compare two numerical solutions with `exp(-1)`.
+
+```forma
+symbol t: Real
+unknown y(t: Real): Real
+decay := ode(diff(y(t),t) = -y(t), y, t in interval(0,1), [y(0)=1])
+a := solve(decay, method: "rk45", atol: 1e-9, rtol: 1e-9)
+b := solve(decay, method: "trapezoidal", step: 1/100)
+print(near(a.solution(1), exp(-1), atol: 1e-6), near(b.solution(1), exp(-1), atol: 1e-5))
+```
+
+```text
+true true
+```
+
+Try `print(a.trace.acceptedSteps, a.trace.rejectedSteps)` and tighten the tolerances. The comparison checks only the endpoint.
+
+RK45 adapts its steps using a local error estimate. The implicit trapezoidal method solves for each new state. Neither trace certifies global accuracy.
