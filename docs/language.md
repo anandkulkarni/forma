@@ -160,9 +160,19 @@ print(a.solutions.z(1))
 
 This prints `[3/2, 2]` and `2`. For numerical integration use `solve(p, method: "rk4", step: 1/100)`. RK4 shortens the last step at the endpoint and uses linear interpolation.
 
-The PDE adapter supports 1D heat equations with finite spatial eigenmode superpositions and compatible constant Dirichlet boundaries symbolically, and concrete-parameter 1D heat problems numerically via `method: "crank_nicolson"` (with bilinear interpolation and reported mesh parameters). General PDE classes and certified error bounds for quadrature and differential equations remain future work.
+Use `subst(diff(y(t),t),t=0)=1` to prescribe an initial slope of 1. Forward RK4 requires the complete initial state at the left endpoint. Symbolic solutions can use conditions elsewhere in the interval.
 
-Use `subst(diff(y(t),t),t=0)=1` to prescribe an initial slope of 1. Forward RK4 requires the complete initial state at the left endpoint. Symbolic solutions can use conditions elsewhere in the interval. The heat stepper uses 64 spatial subdivisions and binary64 arithmetic, including when more digits are requested. Its trace records the domain, requested precision and mesh. Either `exact(...)` or `backend: "sympy"` disables numerical fallback. For an explicit numerical stepper, omit the backend or choose `backend: "forma"`.
+### Partial differential equations
+
+For a rod or string, specify the space and time intervals in that order. Give a value at each end (Dirichlet), a spatial derivative at each end (Neumann), or one of each (mixed). A condition such as `subst(diff(u(x,t),x),x=0)=1` measures the slope in the direction of increasing x at either end.
+
+- **Heat on a line.** Supply the initial temperature and the two end conditions. Forma can solve finite combinations of spatial eigenmodes with compatible constant end conditions symbolically. Use `method: "crank_nicolson"` for a numerical solution.
+- **Waves on a line.** For `diff(u(x,t),t,2) = c^2 * diff(u(x,t),x,2)`, give both initial displacement and velocity. For example, `subst(diff(u(x,t),t),t=0)=0` starts the string at rest. Forma supports finite eigenmode solutions with constant speed. Use `method: "leapfrog"` for a numerical solution. If you omit `step`, Forma chooses a time step using the speed bound. It rejects steps that violate the Courant condition `max_speed * dt <= dx`.
+- **Laplace on a rectangle.** For `diff(u(x,y),x,2) + diff(u(x,y),y,2) = 0`, supply compatible values along all four edges. The exact solver matches the corners with a bilinear function and solves the remaining boundary data as finite sine series.
+
+Both time-dependent PDE steppers require concrete inputs. Forma uses interval bounds over the whole domain to check that diffusivity or squared wave speed is finite and nonnegative. A conservative bound can rule out a step or leave a problem unsupported. Approximate data require a numerical solution.
+
+The steppers use 64 spatial subdivisions, binary64 arithmetic and bilinear interpolation. Requesting more digits does not increase mesh precision. The trace records the domain, requested precision, mesh and final time step (`lastStep`). Neither method certifies an error bound. Use `exact(...)` or `backend: "sympy"` to disable numerical fallback. For an explicit numerical stepper, omit the backend or choose `backend: "forma"`.
 
 ## Optimization
 

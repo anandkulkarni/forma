@@ -684,8 +684,8 @@ def guards_hold(guards, x, iv: IV, bits: int = 128) -> bool:
     return all(_cond_holds(g, x, iv, bits) is True for g in guards)
 
 
-def eval_interval(expr, x, iv: IV, bits: int = 128) -> IV:
-    """Evaluate an exact SymPy expression over closed interval iv with outward rounding."""
+def eval_interval(expr, x, iv: IV | dict, bits: int = 128) -> IV:
+    """Enclose an expression on one interval, or a box of symbol-to-interval bounds."""
     if expr is x:
         return iv
     if isinstance(expr, sp.Float):
@@ -698,6 +698,8 @@ def eval_interval(expr, x, iv: IV, bits: int = 128) -> IV:
     if expr is sp.E:
         return e_iv(bits)
     if isinstance(expr, sp.Symbol):
+        if isinstance(iv, dict) and expr in iv:
+            return iv[expr]
         raise EnclosureUnsupported(f"unresolved symbol {expr}")
     if isinstance(expr, sp.Add):
         acc = eval_interval(expr.args[0], x, iv, bits)

@@ -2,6 +2,8 @@
 
 import math
 from dataclasses import dataclass, replace
+from fractions import Fraction
+from itertools import pairwise
 
 import mpmath as mp
 import sympy as sp
@@ -10,6 +12,7 @@ from sympy.polys.polyerrors import BasePolynomialError
 from sympy.solvers.ode.systems import dsolve_system
 
 from .calculus import residual, variable
+from .enclosure import IV, EnclosureUnsupported, eval_interval
 from .runtime import Native
 from .syntax import FormaError
 from .values import scalar, term
@@ -92,36 +95,190 @@ def _extract_ode_conditions(conditions, applied, x, domain, order):
     return (ics, parsed), None
 
 
-def _extract_pde_conditions(conditions, applied, x, t, space, time):
-    """Parse Dirichlet boundaries u(x0, t) = g0, u(x1, t) = g1 and initial u(x, t0) = profile."""
-    func = applied.func
-    start = func(x, time.lo)
-    b0 = func(space.lo, t)
-    b1 = func(space.hi, t)
-    targets = {start: None, b0: None, b1: None}
-    for c in conditions:
-        matched = [tgt for tgt in targets if c.has(tgt)]
-        if len(matched) != 1:
-            return None, "need an initial profile and both boundary conditions"
-        tgt = matched[0]
-        if targets[tgt] is not None:
-            return None, "duplicate boundary or initial condition"
-        coeff = c.coeff(tgt)
-        if coeff == 0 or coeff.has(func):
-            return None, "boundary and initial conditions must be explicit"
-        val = sp.simplify(-(c - coeff * tgt) / coeff)
-        if val.has(func) or sp.simplify(c - coeff * (tgt - val)) != 0:
-            return None, "boundary and initial values must be explicit"
-        targets[tgt] = val
-    if any(v is None for v in targets.values()):
+def _match_pde_atom(c, func, x, t):
+    """Identify a single PDE boundary or initial datum atom in residual c."""
+    matches = []
+    subs_nodes = []
+    for sub in c.atoms(sp.Subs):
+        if (
+            len(sub.variables) == 1
+            and isinstance(sub.expr, sp.Derivative)
+            and sub.expr.derivative_count == 1
+            and sub.expr.expr.func == func
+            and len(sub.expr.expr.args) == 2
+        ):
+            v = sub.variables[0]
+            arg0, arg1 = sub.expr.expr.args
+            pt = sub.point[0]
+            if sub.expr.variables == (v,) and not pt.has(x, t, func):
+                if arg0 == v and arg1 == t:
+                    matches.append(("ux", pt, sub))
+                    subs_nodes.append(sub)
+                elif arg1 == v and arg0 == x:
+                    matches.append(("ut", pt, sub))
+                    subs_nodes.append(sub)
+    stripped = c.xreplace(dict.fromkeys(subs_nodes, sp.S.Zero))
+    for call in stripped.atoms(func):
+        if len(call.args) == 2:
+            a0, a1 = call.args
+            if a0 == x and not a1.has(x, t, func):
+                matches.append(("u_t", a1, call))
+            elif a1 == t and not a0.has(x, t, func):
+                matches.append(("u_x", a0, call))
+            else:
+                return None, "boundary and initial conditions must specify an endpoint"
+    if len(matches) != 1:
+        return None, "supply explicit initial and boundary conditions"
+    kind, pt, atom = matches[0]
+    coeff = c.coeff(atom)
+    if coeff.is_zero is not False or coeff.has(func):
+        return None, "boundary and initial conditions must be explicit"
+    val = sp.simplify(-(c - coeff * atom) / coeff)
+    if val.has(func) or sp.simplify(c - coeff * (atom - val)) != 0:
+        return None, "boundary and initial values must be explicit"
+    return (kind, pt, val), None
+
+
+def _extract_heat_conditions(conditions, applied, x, t, space, time):
+    """Parse initial profile plus Dirichlet or Neumann boundaries for a 1D heat PDE."""
+    if len(conditions) != 3:
         return None, "need an initial profile and both boundary conditions"
-    profile, g0, g1 = targets[start], targets[b0], targets[b1]
-    if profile.has(t) or g0.has(x) or g1.has(x):
+    func = applied.func
+    profile = bc0 = bc1 = None
+    for c in conditions:
+        parsed, err = _match_pde_atom(c, func, x, t)
+        if err is not None:
+            return None, err
+        kind, pt, val = parsed
+        if kind == "u_t" and sp.simplify(pt - time.lo) == 0:
+            if profile is not None:
+                return None, "duplicate boundary or initial condition"
+            profile = val
+        elif kind in ("u_x", "ux") and sp.simplify(pt - space.lo) == 0:
+            if bc0 is not None:
+                return None, "duplicate boundary or initial condition"
+            bc0 = ("dirichlet" if kind == "u_x" else "neumann", val)
+        elif kind in ("u_x", "ux") and sp.simplify(pt - space.hi) == 0:
+            if bc1 is not None:
+                return None, "duplicate boundary or initial condition"
+            bc1 = ("dirichlet" if kind == "u_x" else "neumann", val)
+        else:
+            return None, "need an initial profile and both boundary conditions"
+    if profile is None or bc0 is None or bc1 is None:
+        return None, "need an initial profile and both boundary conditions"
+    if profile.has(t) or bc0[1].has(x) or bc1[1].has(x):
         return None, "invalid variable dependence in boundary or initial conditions"
-    return (profile, g0, g1), None
+    return (profile, bc0, bc1), None
 
 
-def _eigenmodes(expr, x, x0, x1):
+def _extract_wave_conditions(conditions, applied, x, t, space, time):
+    """Parse initial position, initial velocity, and Dirichlet or Neumann boundaries for 1D wave."""
+    if len(conditions) != 4:
+        return (
+            None,
+            "wave equation requires initial displacement, initial velocity and two boundaries",
+        )
+    func = applied.func
+    profile = vel = bc0 = bc1 = None
+    for c in conditions:
+        parsed, err = _match_pde_atom(c, func, x, t)
+        if err is not None:
+            return None, err
+        kind, pt, val = parsed
+        if kind == "u_t" and sp.simplify(pt - time.lo) == 0:
+            if profile is not None:
+                return None, "duplicate boundary or initial condition"
+            profile = val
+        elif kind == "ut" and sp.simplify(pt - time.lo) == 0:
+            if vel is not None:
+                return None, "duplicate boundary or initial condition"
+            vel = val
+        elif kind in ("u_x", "ux") and sp.simplify(pt - space.lo) == 0:
+            if bc0 is not None:
+                return None, "duplicate boundary or initial condition"
+            bc0 = ("dirichlet" if kind == "u_x" else "neumann", val)
+        elif kind in ("u_x", "ux") and sp.simplify(pt - space.hi) == 0:
+            if bc1 is not None:
+                return None, "duplicate boundary or initial condition"
+            bc1 = ("dirichlet" if kind == "u_x" else "neumann", val)
+        else:
+            return (
+                None,
+                "wave equation requires initial displacement, initial velocity and two boundaries",
+            )
+    if profile is None or vel is None or bc0 is None or bc1 is None:
+        return (
+            None,
+            "wave equation requires initial displacement, initial velocity and two boundaries",
+        )
+    if profile.has(t) or vel.has(t) or bc0[1].has(x) or bc1[1].has(x):
+        return None, "invalid variable dependence in boundary or initial conditions"
+    return (profile, vel, bc0, bc1), None
+
+
+def _extract_laplace_conditions(conditions, applied, x, y, dx_dom, dy_dom):
+    """Parse four Dirichlet boundary conditions on [x0, x1] x [y0, y1]."""
+    if len(conditions) != 4:
+        return None, "Laplace equation on a rectangle requires four Dirichlet boundary conditions"
+    func = applied.func
+    left = right = bot = top = None
+    for c in conditions:
+        parsed, err = _match_pde_atom(c, func, x, y)
+        if err is not None:
+            return None, err
+        kind, pt, val = parsed
+        if kind == "u_x" and sp.simplify(pt - dx_dom.lo) == 0:
+            if left is not None:
+                return None, "duplicate boundary condition"
+            left = val
+        elif kind == "u_x" and sp.simplify(pt - dx_dom.hi) == 0:
+            if right is not None:
+                return None, "duplicate boundary condition"
+            right = val
+        elif kind == "u_t" and sp.simplify(pt - dy_dom.lo) == 0:
+            if bot is not None:
+                return None, "duplicate boundary condition"
+            bot = val
+        elif kind == "u_t" and sp.simplify(pt - dy_dom.hi) == 0:
+            if top is not None:
+                return None, "duplicate boundary condition"
+            top = val
+        else:
+            return (
+                None,
+                "Laplace equation on a rectangle requires four Dirichlet boundary conditions",
+            )
+    if any(v is None for v in (left, right, bot, top)):
+        return None, "Laplace equation on a rectangle requires four Dirichlet boundary conditions"
+    if left.has(x) or right.has(x) or bot.has(y) or top.has(y):
+        return None, "invalid variable dependence in Laplace boundary conditions"
+    return (left, right, bot, top), None
+
+
+def _steady_state(x, x0, x1, bc0, bc1, t):
+    """Construct a linear steady-state solution u'' = 0 matching constant BCs, if one exists."""
+    k0, v0 = bc0
+    k1, v1 = bc1
+    if v0.has(t) or v1.has(t):
+        return None
+    length = x1 - x0
+    if k0 == "dirichlet" and k1 == "dirichlet":
+        return sp.simplify(v0 + (v1 - v0) * (x - x0) / length)
+    if k0 == "dirichlet" and k1 == "neumann":
+        return sp.simplify(v0 + v1 * (x - x0))
+    if k0 == "neumann" and k1 == "dirichlet":
+        return sp.simplify(v1 + v0 * (x - x1))
+    if sp.simplify(v0 - v1) == 0:
+        return sp.simplify(v0 * (x - x0))
+    return None
+
+
+def _bc_zero(piece, x, pt, kind):
+    val = piece.subs(x, pt) if kind == "dirichlet" else piece.diff(x).subs(x, pt)
+    return sp.simplify(val) == 0
+
+
+def _eigenmodes(expr, x, x0, x1, k0="dirichlet", k1="dirichlet"):
     """Decompose expr into a finite sum of homogeneous spatial eigenmodes on [x0, x1]."""
     simplified = sp.simplify(expr)
     if simplified == 0:
@@ -131,8 +288,8 @@ def _eigenmodes(expr, x, x0, x1):
     if (
         not rate.has(x)
         and sp.simplify(simplified.diff(x, 2) - rate * simplified) == 0
-        and sp.simplify(simplified.subs(x, x0)) == 0
-        and sp.simplify(simplified.subs(x, x1)) == 0
+        and _bc_zero(simplified, x, x0, k0)
+        and _bc_zero(simplified, x, x1, k1)
     ):
         return [(simplified, rate)]
     # Otherwise try expanding into additive eigenmode terms.
@@ -147,12 +304,52 @@ def _eigenmodes(expr, x, x0, x1):
         if (
             r.has(x)
             or sp.simplify(piece.diff(x, 2) - r * piece) != 0
-            or sp.simplify(piece.subs(x, x0)) != 0
-            or sp.simplify(piece.subs(x, x1)) != 0
+            or not _bc_zero(piece, x, x0, k0)
+            or not _bc_zero(piece, x, x1, k1)
         ):
             return None
         modes.append((piece, r))
     return modes
+
+
+def _coefficient_bounds(expr, domains):
+    """Bound a represented mesh coefficient throughout space and time, including between nodes."""
+
+    def represented(value):
+        return value.xreplace({v: sp.Rational(v) for v in value.atoms(sp.Float)})
+
+    try:
+        boxes = {}
+        zero = IV(Fraction(0), Fraction(0))
+        for var, interval in domains:
+            lo = eval_interval(represented(interval.lo), None, zero).lo
+            hi = eval_interval(represented(interval.hi), None, zero).hi
+            boxes[var.term] = IV(lo, hi)
+        bounds = eval_interval(represented(expr), None, boxes)
+        if bounds.lo < 0 or not math.isfinite(float(bounds.hi)):
+            return None
+        return bounds
+    except (EnclosureUnsupported, ArithmeticError, ValueError, TypeError):
+        return None
+
+
+def _pde_mesh(space, time, nx):
+    """Require distinct binary64 coordinates and a representable second difference."""
+    x_lo, x_hi = float(space.lo.evalf()), float(space.hi.evalf())
+    t_lo, t_hi = float(time.lo.evalf()), float(time.hi.evalf())
+    dx = (x_hi - x_lo) / nx
+    if not (
+        dx > 0
+        and 0 < dx * dx < math.inf
+        and math.isfinite(1.0 / (dx * dx))
+        and 0 < t_hi - t_lo < math.inf
+    ):
+        return None
+    grid = [x_lo + i * dx for i in range(nx)] + [x_hi]
+    if any(a >= b for a, b in pairwise(grid)):
+        return None
+    exact = [space.lo + (space.hi - space.lo) * sp.Rational(i, nx) for i in range(nx + 1)]
+    return exact, grid, dx, t_lo, t_hi
 
 
 def _thomas_solve(lower, diag, upper, rhs):
@@ -199,9 +396,9 @@ class Problem:
         if options.keys() - {"method", "step", "backend"}:
             return unsupported("incompatible differential equation options")
         if (
-            method not in ("auto", "rk4", "crank_nicolson")
-            or ("step" in options and method not in ("rk4", "crank_nicolson"))
-            or (self.kind == "ode" and method == "crank_nicolson")
+            method not in ("auto", "rk4", "crank_nicolson", "leapfrog")
+            or ("step" in options and method not in ("rk4", "crank_nicolson", "leapfrog"))
+            or (self.kind == "ode" and method in ("crank_nicolson", "leapfrog"))
             or (self.kind == "pde" and method == "rk4")
         ):
             return unsupported("unsupported differential equation method")
@@ -303,61 +500,190 @@ class Problem:
             route = "dsolve"
         elif self.kind == "pde" and len(variables) == 2:
             x, t = variables
-            ux, ut = self.applied.diff(x, 2), self.applied.diff(t)
-            if eq.coeff(ut).is_zero is not False:
-                return unsupported("expected a first time derivative")
-            diffusivity = sp.simplify(-eq.coeff(ux) / eq.coeff(ut))
-            if (
-                diffusivity.has(AppliedUndef, sp.Derivative)
-                or sp.simplify(eq - eq.coeff(ut) * (ut - diffusivity * ux)) != 0
-            ):
-                return unsupported("expected a 1D heat equation")
+            uxx, ut, utt = (
+                self.applied.diff(x, 2),
+                self.applied.diff(t),
+                self.applied.diff(t, 2),
+            )
             space, time = [d for _, d in self.domains]
-            if space.lo == space.hi:
-                return unsupported("heat equation requires a positive spatial interval")
-            extracted, error = _extract_pde_conditions(conditions, self.applied, x, t, space, time)
-            if error is not None:
-                return unsupported(error)
-            profile, g0, g1 = extracted
-            # Check exact/symbolic corner compatibility when possible.
-            c0 = sp.simplify(profile.subs(x, space.lo) - g0.subs(t, time.lo))
-            c1 = sp.simplify(profile.subs(x, space.hi) - g1.subs(t, time.lo))
-            if c0.is_zero is False or c1.is_zero is False:
-                return unsupported("initial and boundary conditions are incompatible at a corner")
-            if method == "crank_nicolson":
-                return self.crank_nicolson(
-                    engine, diffusivity, x, t, g0, g1, profile, options, at, reason="requested"
+            if space.lo == space.hi or time.lo == time.hi:
+                return unsupported("PDE requires nondegenerate intervals")
+            if space.guards or time.guards:
+                return unsupported("PDE domains require unconditional endpoints")
+            inexact = (
+                self.equation.approximate
+                or any(c.approximate for c in self.data)
+                or space.approximate
+                or time.approximate
+            )
+            if inexact and (engine.mode == "exact" or backend == "sympy" or params):
+                return unsupported("approximate PDE data require a concrete numerical problem")
+            if eq.coeff(ut).is_zero is False and eq.coeff(utt) == 0:
+                if method == "leapfrog":
+                    return unsupported("method leapfrog applies to 1D wave equations")
+                diffusivity = sp.simplify(-eq.coeff(uxx) / eq.coeff(ut))
+                if (
+                    diffusivity.has(AppliedUndef, sp.Derivative)
+                    or sp.simplify(eq - eq.coeff(ut) * (ut - diffusivity * uxx)) != 0
+                ):
+                    return unsupported("expected a 1D heat equation")
+                extracted, error = _extract_heat_conditions(
+                    conditions, self.applied, x, t, space, time
                 )
-            # Symbolic separation of variables + steady-state shift + finite eigenmode superposition.
-            result = None
-            if not diffusivity.has(x) and not g0.has(t) and not g1.has(t) and c0 == 0 and c1 == 0:
-                length = space.hi - space.lo
-                steady = sp.simplify(g0 + (g1 - g0) * (x - space.lo) / length)
-                modes = _eigenmodes(profile - steady, x, space.lo, space.hi)
-                if modes is not None:
-                    integral = sp.integrate(diffusivity, (t, time.lo, t))
-                    if not integral.has(sp.Integral):
-                        transient = sum(
-                            (piece * sp.exp(sp.simplify(rate * integral)) for piece, rate in modes),
-                            sp.S.Zero,
-                        )
-                        result = sp.simplify(steady + transient)
-                        route = "separation of variables"
-            if result is None:
-                if engine.mode != "exact" and not params and backend == "auto":
+                if error is not None:
+                    return unsupported(error)
+                profile, bc0, bc1 = extracted
+                k0, v0 = bc0
+                k1, v1 = bc1
+                p0 = profile if k0 == "dirichlet" else profile.diff(x)
+                p1 = profile if k1 == "dirichlet" else profile.diff(x)
+                c0 = sp.simplify(p0.subs(x, space.lo) - v0.subs(t, time.lo))
+                c1 = sp.simplify(p1.subs(x, space.hi) - v1.subs(t, time.lo))
+                if c0.is_zero is False or c1.is_zero is False:
+                    return unsupported(
+                        "initial and boundary conditions are incompatible at a corner"
+                    )
+                if method == "crank_nicolson" or inexact:
                     return self.crank_nicolson(
                         engine,
                         diffusivity,
                         x,
                         t,
-                        g0,
-                        g1,
+                        bc0,
+                        bc1,
                         profile,
                         options,
                         at,
-                        reason="no exact separation-of-variables solution",
+                        reason="approximate inputs" if inexact else "requested",
                     )
-                return unsupported("no closed separation-of-variables solution")
+                result = None
+                if not diffusivity.has(x) and c0 == 0 and c1 == 0:
+                    steady = _steady_state(x, space.lo, space.hi, bc0, bc1, t)
+                    if steady is not None:
+                        modes = _eigenmodes(profile - steady, x, space.lo, space.hi, k0, k1)
+                        if modes is not None:
+                            integral = sp.integrate(diffusivity, (t, time.lo, t))
+                            if not integral.has(sp.Integral):
+                                transient = sum(
+                                    (
+                                        piece * sp.exp(sp.simplify(rate * integral))
+                                        for piece, rate in modes
+                                    ),
+                                    sp.S.Zero,
+                                )
+                                result = sp.simplify(steady + transient)
+                                route = "separation of variables"
+                if result is None:
+                    if engine.mode != "exact" and not params and backend == "auto":
+                        return self.crank_nicolson(
+                            engine,
+                            diffusivity,
+                            x,
+                            t,
+                            bc0,
+                            bc1,
+                            profile,
+                            options,
+                            at,
+                            reason="no exact separation-of-variables solution",
+                        )
+                    return unsupported("no closed separation-of-variables solution")
+            elif eq.coeff(utt).is_zero is False and eq.coeff(ut) == 0:
+                ratio = sp.simplify(-eq.coeff(uxx) / eq.coeff(utt))
+                if (
+                    ratio.has(AppliedUndef, sp.Derivative)
+                    or sp.simplify(eq - eq.coeff(utt) * (utt - ratio * uxx)) != 0
+                ):
+                    return unsupported("expected a 1D wave or 2D Laplace equation")
+                if sp.simplify(ratio + 1) == 0:
+                    # 2D Laplace equation u_xx + u_yy = 0 on rectangle [x0, x1] x [y0, y1].
+                    if inexact:
+                        return unsupported("the rectangular Laplace solver requires exact data")
+                    if method != "auto":
+                        return unsupported("numerical time stepping does not apply to Laplace PDEs")
+                    extracted, error = _extract_laplace_conditions(
+                        conditions, self.applied, x, t, space, time
+                    )
+                    if error is not None:
+                        return unsupported(error)
+                    result = self._solve_laplace(x, t, space, time, *extracted)
+                    if result is None:
+                        return unsupported("no closed separation-of-variables Laplace solution")
+                    route = "separation of variables"
+                else:
+                    # 1D Wave equation u_tt = c^2 * u_xx.
+                    if method == "crank_nicolson":
+                        return unsupported("method crank_nicolson applies to 1D heat equations")
+                    c2 = ratio
+                    c2_pos = sp.refine(c2 > 0, sp.And(*self.guards)) if self.guards else (c2 > 0)
+                    if c2_pos is sp.false:
+                        return unsupported("wave equation requires positive squared wave speed")
+                    extracted, error = _extract_wave_conditions(
+                        conditions, self.applied, x, t, space, time
+                    )
+                    if error is not None:
+                        return unsupported(error)
+                    profile, vel, bc0, bc1 = extracted
+                    k0, v0 = bc0
+                    k1, v1 = bc1
+                    p0 = profile if k0 == "dirichlet" else profile.diff(x)
+                    p1 = profile if k1 == "dirichlet" else profile.diff(x)
+                    q0 = vel if k0 == "dirichlet" else vel.diff(x)
+                    q1 = vel if k1 == "dirichlet" else vel.diff(x)
+                    c0 = sp.simplify(p0.subs(x, space.lo) - v0.subs(t, time.lo))
+                    c1 = sp.simplify(p1.subs(x, space.hi) - v1.subs(t, time.lo))
+                    vc0 = sp.simplify(q0.subs(x, space.lo) - v0.diff(t).subs(t, time.lo))
+                    vc1 = sp.simplify(q1.subs(x, space.hi) - v1.diff(t).subs(t, time.lo))
+                    if any(chk.is_zero is False for chk in (c0, c1, vc0, vc1)):
+                        return unsupported(
+                            "initial and boundary conditions are incompatible at a corner"
+                        )
+                    if method == "leapfrog" or inexact:
+                        return self.leapfrog(
+                            engine,
+                            c2,
+                            x,
+                            t,
+                            bc0,
+                            bc1,
+                            profile,
+                            vel,
+                            options,
+                            at,
+                            reason="approximate inputs" if inexact else "requested",
+                        )
+                    result = None
+                    if not c2.has(x, t) and c0 == 0 and c1 == 0 and vc0 == 0 and vc1 == 0:
+                        steady = _steady_state(x, space.lo, space.hi, bc0, bc1, t)
+                        if steady is not None:
+                            disp_modes = _eigenmodes(
+                                profile - steady, x, space.lo, space.hi, k0, k1
+                            )
+                            vel_modes = _eigenmodes(vel, x, space.lo, space.hi, k0, k1)
+                            if disp_modes is not None and vel_modes is not None:
+                                result = self._assemble_wave(
+                                    steady, disp_modes, vel_modes, c2, t, time.lo, c2_pos
+                                )
+                                if result is not None:
+                                    route = "separation of variables"
+                    if result is None:
+                        if engine.mode != "exact" and not params and backend == "auto":
+                            return self.leapfrog(
+                                engine,
+                                c2,
+                                x,
+                                t,
+                                bc0,
+                                bc1,
+                                profile,
+                                vel,
+                                options,
+                                at,
+                                reason="no exact separation-of-variables solution",
+                            )
+                        return unsupported("no closed separation-of-variables wave solution")
+            else:
+                return unsupported("expected a 1D heat, 1D wave or 2D Laplace equation")
         else:
             return unsupported("unsupported differential equation class")
         if not self._check_symbolic(result, variables, eq, conditions, params):
@@ -407,7 +733,10 @@ class Problem:
                 lambda node: node.func == self.applied.func,
                 lambda node: candidate.subs(dict(zip(variables, node.args)), simultaneous=True),
             )
-            return sp.simplify(replaced.doit())
+            evaluated = replaced.doit()
+            if self.guards:
+                evaluated = sp.refine(evaluated, sp.And(*self.guards))
+            return sp.simplify(evaluated)
 
         return all(substitute(e) == 0 for e in [eq, *conditions])
 
@@ -437,106 +766,84 @@ class Problem:
             engine, [*state_syms[1:], subs_expr], x, state_syms, init_vals, options, at
         )
 
-    def crank_nicolson(self, engine, diffusivity, x, t, g0, g1, profile, options, at, reason):
-        space, time = [d for _, d in self.domains]
-        if space.lo == space.hi or time.lo == time.hi:
-            return unsupported("PDE numerical mesh requires nondegenerate space and time intervals")
-        dt_opt = term(options.get("step", scalar((time.hi - time.lo) / 100)), at)
-        if dt_opt.free_symbols or dt_opt.is_positive is not True:
-            raise FormaError(at, "E_ARG", "PDE time step must be positive.")
-        nx = 64
-        x_lo, x_hi = float(space.lo.evalf()), float(space.hi.evalf())
-        t_lo = float(time.lo.evalf())
-        dx = (x_hi - x_lo) / nx
-        if not math.isfinite(dx) or dx <= 0 or not math.isfinite(t_lo):
-            return unsupported("mesh endpoints exceed binary64 resolution")
-        x_exact = [space.lo + (space.hi - space.lo) * sp.Rational(i, nx) for i in range(nx + 1)]
-        x_grid = [x_lo + i * dx for i in range(nx + 1)]
+    def _assemble_wave(self, steady, disp_modes, vel_modes, c2, t, t0, c2_pos):
+        total = steady
+        dt_expr = t - t0
+        for piece, rate in disp_modes:
+            if rate == 0:
+                total += piece
+                continue
+            if (rate < 0) is not sp.true:
+                return None
+            omega = sp.sqrt(-c2 * rate)
+            if self.guards:
+                omega = sp.refine(omega, sp.And(*self.guards))
+            omega = sp.simplify(omega)
+            total += piece * sp.cos(omega * dt_expr)
+        for piece, rate in vel_modes:
+            if rate == 0:
+                total += piece * dt_expr
+                continue
+            if (rate < 0) is not sp.true or c2_pos is not sp.true:
+                return None
+            omega = sp.sqrt(-c2 * rate)
+            if self.guards:
+                omega = sp.refine(omega, sp.And(*self.guards))
+            omega = sp.simplify(omega)
+            total += piece * sp.sin(omega * dt_expr) / omega
+        return sp.simplify(total)
 
-        f_init = sp.lambdify(x, profile, "math", dummify=True)
-        f_g0 = sp.lambdify(t, g0, "math", dummify=True)
-        f_g1 = sp.lambdify(t, g1, "math", dummify=True)
-        f_diff = sp.lambdify((x, t), diffusivity, "math", dummify=True)
-
-        try:
-            u = [float(f_init(xi)) for xi in x_grid]
-            b0_start = float(f_g0(t_lo))
-            b1_start = float(f_g1(t_lo))
-        except (ValueError, TypeError, ArithmeticError):
-            return unsupported("nonfinite initial or boundary data")
-        if not (
-            all(math.isfinite(v) for v in u) and math.isfinite(b0_start) and math.isfinite(b1_start)
+    def _solve_laplace(self, x, y, dx_dom, dy_dom, left, right, bot, top):
+        x0, x1 = dx_dom.lo, dx_dom.hi
+        y0, y1 = dy_dom.lo, dy_dom.hi
+        u00 = left.subs(y, y0)
+        u01 = left.subs(y, y1)
+        u10 = right.subs(y, y0)
+        u11 = right.subs(y, y1)
+        corners = (
+            sp.simplify(u00 - bot.subs(x, x0)),
+            sp.simplify(u10 - bot.subs(x, x1)),
+            sp.simplify(u01 - top.subs(x, x0)),
+            sp.simplify(u11 - top.subs(x, x1)),
+        )
+        if any(c != 0 for c in corners):
+            return None
+        lx, ly = x1 - x0, y1 - y0
+        sx, sy = (x - x0) / lx, (y - y0) / ly
+        lift = sp.simplify(
+            (1 - sx) * (1 - sy) * u00 + sx * (1 - sy) * u10 + (1 - sx) * sy * u01 + sx * sy * u11
+        )
+        rem_bot = sp.simplify(bot - lift.subs(y, y0))
+        rem_top = sp.simplify(top - lift.subs(y, y1))
+        rem_left = sp.simplify(left - lift.subs(x, x0))
+        rem_right = sp.simplify(right - lift.subs(x, x1))
+        total = lift
+        for rem, var, a, b, other, oa, ob, flip in (
+            (rem_bot, x, x0, x1, y, y0, y1, True),
+            (rem_top, x, x0, x1, y, y0, y1, False),
+            (rem_left, y, y0, y1, x, x0, x1, True),
+            (rem_right, y, y0, y1, x, x0, x1, False),
         ):
-            return unsupported("nonfinite initial or boundary data")
-        if abs(u[0] - b0_start) > 1e-9 or abs(u[-1] - b1_start) > 1e-9:
-            return unsupported("initial and boundary conditions are incompatible at a corner")
-        u[0], u[-1] = b0_start, b1_start
+            modes = _eigenmodes(rem, var, a, b, "dirichlet", "dirichlet")
+            if modes is None:
+                return None
+            span = ob - oa
+            for piece, rate in modes:
+                if (rate < 0) is not sp.true:
+                    return None
+                lam = sp.simplify(sp.sqrt(-rate))
+                arg = ob - other if flip else other - oa
+                total += piece * sp.sinh(lam * arg) / sp.sinh(lam * span)
+        return sp.simplify(total)
 
-        t_exact = [time.lo]
-        t_grid = [t_lo]
-        rows = [list(u)]
-        cur_t = time.lo
-        m = nx - 1
-        while cur_t < time.hi:
-            engine.tick(at)
-            next_t = min(cur_t + dt_opt, time.hi)
-            t0_f = float(cur_t.evalf())
-            t1_f = float(next_t.evalf())
-            ht = t1_f - t0_f
-            if not math.isfinite(ht) or ht <= 0:
-                return unsupported("time step exceeds binary64 resolution")
-            t_mid = 0.5 * (t0_f + t1_f)
-            try:
-                b0_next = float(f_g0(t1_f))
-                b1_next = float(f_g1(t1_f))
-                rs = []
-                for i in range(1, nx):
-                    d_val = float(f_diff(x_grid[i], t_mid))
-                    if not math.isfinite(d_val) or d_val < 0.0:
-                        return unsupported(
-                            "diffusivity must be finite and nonnegative on the domain"
-                        )
-                    rs.append(0.5 * d_val * ht / (dx * dx))
-            except (ValueError, TypeError, ArithmeticError):
-                return unsupported("nonfinite PDE coefficient or boundary")
-            if not (math.isfinite(b0_next) and math.isfinite(b1_next)):
-                return unsupported("nonfinite boundary value")
-            lower = [-rs[i] if i > 0 else 0.0 for i in range(m)]
-            diag = [1.0 + 2.0 * rs[i] for i in range(m)]
-            upper = [-rs[i] if i < m - 1 else 0.0 for i in range(m)]
-            rhs = [
-                rs[i] * u[i] + (1.0 - 2.0 * rs[i]) * u[i + 1] + rs[i] * u[i + 2] for i in range(m)
-            ]
-            rhs[0] += rs[0] * b0_next
-            rhs[m - 1] += rs[m - 1] * b1_next
-            interior = _thomas_solve(lower, diag, upper, rhs)
-            if interior is None or not all(math.isfinite(v) for v in interior):
-                return unsupported("nonfinite Crank-Nicolson iterate")
-            u = [b0_next, *interior, b1_next]
-            cur_t = next_t
-            t_exact.append(cur_t)
-            t_grid.append(t1_f)
-            rows.append(u)
-
-        # The mesh uses Python floats even when the caller requests more digits.
-        digits = min(engine.digits, 16)
-        trace = {
-            "kind": "approximate",
-            "method": "crank_nicolson",
-            "backend": "forma",
-            "reason": reason,
-            "precision": digits,
-            "requestedPrecision": engine.digits,
-            "arithmetic": "binary64",
-            "domain": (space, time),
-            "nx": nx,
-            "nt": len(t_grid) - 1,
-            "dx": scalar((space.hi - space.lo) / nx),
-            "dt": scalar(dt_opt),
-            "nodes": (nx + 1) * len(t_grid),
-            "interpolant": "bilinear",
-            "error": None,
-        }
+    def _grid_solution(
+        self, engine, space, time, x_exact, x_grid, t_exact, t_grid, rows, trace, at
+    ):
+        nx = len(x_grid) - 1
+        x_lo = x_grid[0]
+        dx = (x_grid[-1] - x_lo) / nx
+        digits = trace["precision"]
+        trace["lastStep"] = scalar(t_exact[-1] - t_exact[-2])
 
         def at_point(arg_x, arg_t):
             self.check_domain((arg_x, arg_t), at)
@@ -554,7 +861,6 @@ class Problem:
                     guards=self.guards,
                     trace={**trace, "sample": "node"},
                 )
-            # Bilinear interpolation over enclosing grid cell.
             i0 = max(0, min(nx - 1, int((xf - x_lo) / dx)))
             while i0 + 1 < nx and x_grid[i0 + 1] < xf:
                 i0 += 1
@@ -595,6 +901,319 @@ class Problem:
             "termination": "completed",
             "status": "solved",
         }
+
+    def crank_nicolson(self, engine, diffusivity, x, t, bc0, bc1, profile, options, at, reason):
+        space, time = [d for _, d in self.domains]
+        if space.lo == space.hi or time.lo == time.hi:
+            return unsupported("PDE numerical mesh requires nondegenerate space and time intervals")
+        dt_opt = term(options.get("step", scalar((time.hi - time.lo) / 100)), at)
+        if dt_opt.free_symbols or dt_opt.is_positive is not True or dt_opt.is_finite is not True:
+            raise FormaError(at, "E_ARG", "PDE time step must be positive.")
+        if _coefficient_bounds(diffusivity, self.domains) is None:
+            return unsupported("could not establish finite nonnegative diffusivity over the domain")
+        k0, g0 = bc0
+        k1, g1 = bc1
+        nx = 64
+        mesh = _pde_mesh(space, time, nx)
+        if mesh is None:
+            return unsupported("mesh exceeds binary64 resolution")
+        x_exact, x_grid, dx, t_lo, _ = mesh
+        x_lo, x_hi = x_grid[0], x_grid[-1]
+
+        f_init = sp.lambdify(x, profile, "math", dummify=True)
+        f_dinit = sp.lambdify(x, profile.diff(x), "math", dummify=True)
+        f_g0 = sp.lambdify(t, g0, "math", dummify=True)
+        f_g1 = sp.lambdify(t, g1, "math", dummify=True)
+        f_diff = sp.lambdify((x, t), diffusivity, "math", dummify=True)
+
+        try:
+            u = [float(f_init(xi)) for xi in x_grid]
+            b0_curr = float(f_g0(t_lo))
+            b1_curr = float(f_g1(t_lo))
+            c0_lhs = u[0] if k0 == "dirichlet" else float(f_dinit(x_lo))
+            c1_lhs = u[-1] if k1 == "dirichlet" else float(f_dinit(x_hi))
+        except (ValueError, TypeError, ArithmeticError):
+            return unsupported("nonfinite initial or boundary data")
+        if not (
+            all(math.isfinite(v) for v in u)
+            and math.isfinite(b0_curr)
+            and math.isfinite(b1_curr)
+            and math.isfinite(c0_lhs)
+            and math.isfinite(c1_lhs)
+        ):
+            return unsupported("nonfinite initial or boundary data")
+        if abs(c0_lhs - b0_curr) > 1e-9 or abs(c1_lhs - b1_curr) > 1e-9:
+            return unsupported("initial and boundary conditions are incompatible at a corner")
+        if k0 == "dirichlet":
+            u[0] = b0_curr
+        if k1 == "dirichlet":
+            u[-1] = b1_curr
+
+        t_exact = [time.lo]
+        t_grid = [t_lo]
+        rows = [list(u)]
+        cur_t = time.lo
+        n_nodes = nx + 1
+        while cur_t < time.hi:
+            engine.tick(at)
+            next_t = min(cur_t + dt_opt, time.hi)
+            t0_f = float(cur_t.evalf())
+            t1_f = float(next_t.evalf())
+            ht = t1_f - t0_f
+            if not math.isfinite(ht) or ht <= 0:
+                return unsupported("time step exceeds binary64 resolution")
+            t_mid = t0_f + 0.5 * ht
+            try:
+                b0_next = float(f_g0(t1_f))
+                b1_next = float(f_g1(t1_f))
+                rs = []
+                for i in range(n_nodes):
+                    d_val = float(f_diff(x_grid[i], t_mid))
+                    if not math.isfinite(d_val) or d_val < 0.0:
+                        return unsupported(
+                            "diffusivity must be finite and nonnegative on the domain"
+                        )
+                    rs.append(0.5 * d_val * ht / (dx * dx))
+            except (ValueError, TypeError, ArithmeticError):
+                return unsupported("nonfinite PDE coefficient or boundary")
+            if not (math.isfinite(b0_next) and math.isfinite(b1_next)):
+                return unsupported("nonfinite boundary value")
+
+            lower = [0.0] * n_nodes
+            diag = [0.0] * n_nodes
+            upper = [0.0] * n_nodes
+            rhs = [0.0] * n_nodes
+
+            if k0 == "dirichlet":
+                diag[0] = 1.0
+                rhs[0] = b0_next
+            else:
+                r0 = rs[0]
+                diag[0] = 1.0 + 2.0 * r0
+                upper[0] = -2.0 * r0
+                rhs[0] = (
+                    (1.0 - 2.0 * r0) * u[0] + 2.0 * r0 * u[1] - 2.0 * r0 * dx * (b0_curr + b0_next)
+                )
+
+            for i in range(1, nx):
+                ri = rs[i]
+                lower[i] = -ri
+                diag[i] = 1.0 + 2.0 * ri
+                upper[i] = -ri
+                rhs[i] = ri * u[i - 1] + (1.0 - 2.0 * ri) * u[i] + ri * u[i + 1]
+
+            if k1 == "dirichlet":
+                diag[nx] = 1.0
+                rhs[nx] = b1_next
+            else:
+                rn = rs[nx]
+                lower[nx] = -2.0 * rn
+                diag[nx] = 1.0 + 2.0 * rn
+                rhs[nx] = (
+                    (1.0 - 2.0 * rn) * u[nx]
+                    + 2.0 * rn * u[nx - 1]
+                    + 2.0 * rn * dx * (b1_curr + b1_next)
+                )
+
+            u_next = _thomas_solve(lower, diag, upper, rhs)
+            if u_next is None or not all(math.isfinite(v) for v in u_next):
+                return unsupported("nonfinite Crank-Nicolson iterate")
+            u = u_next
+            b0_curr, b1_curr = b0_next, b1_next
+            cur_t = next_t
+            t_exact.append(cur_t)
+            t_grid.append(t1_f)
+            rows.append(u)
+
+        digits = min(engine.digits, 16)
+        trace = {
+            "kind": "approximate",
+            "method": "crank_nicolson",
+            "backend": "forma",
+            "reason": reason,
+            "precision": digits,
+            "requestedPrecision": engine.digits,
+            "arithmetic": "binary64",
+            "domain": (space, time),
+            "boundaries": (k0, k1),
+            "nx": nx,
+            "nt": len(t_grid) - 1,
+            "dx": scalar((space.hi - space.lo) / nx),
+            "dt": scalar(dt_opt),
+            "nodes": (nx + 1) * len(t_grid),
+            "interpolant": "bilinear",
+            "error": None,
+        }
+        return self._grid_solution(
+            engine, space, time, x_exact, x_grid, t_exact, t_grid, rows, trace, at
+        )
+
+    def leapfrog(self, engine, c2, x, t, bc0, bc1, profile, vel, options, at, reason):
+        space, time = [d for _, d in self.domains]
+        if space.lo == space.hi or time.lo == time.hi:
+            return unsupported("PDE numerical mesh requires nondegenerate space and time intervals")
+        k0, g0 = bc0
+        k1, g1 = bc1
+        nx = 64
+        mesh = _pde_mesh(space, time, nx)
+        if mesh is None:
+            return unsupported("mesh exceeds binary64 resolution")
+        x_exact, x_grid, dx, t_lo, t_hi = mesh
+        x_lo, x_hi = x_grid[0], x_grid[-1]
+
+        speed_squared = _coefficient_bounds(c2, self.domains)
+        if speed_squared is None:
+            return unsupported(
+                "could not establish finite nonnegative squared speed over the domain"
+            )
+
+        f_init = sp.lambdify(x, profile, "math", dummify=True)
+        f_dinit = sp.lambdify(x, profile.diff(x), "math", dummify=True)
+        f_vel = sp.lambdify(x, vel, "math", dummify=True)
+        f_g0 = sp.lambdify(t, g0, "math", dummify=True)
+        f_g1 = sp.lambdify(t, g1, "math", dummify=True)
+        f_c2 = sp.lambdify((x, t), c2, "math", dummify=True)
+
+        try:
+            u0 = [float(f_init(xi)) for xi in x_grid]
+            v0 = [float(f_vel(xi)) for xi in x_grid]
+            b0_0 = float(f_g0(t_lo))
+            b1_0 = float(f_g1(t_lo))
+            c0_lhs = u0[0] if k0 == "dirichlet" else float(f_dinit(x_lo))
+            c1_lhs = u0[-1] if k1 == "dirichlet" else float(f_dinit(x_hi))
+        except (ValueError, TypeError, ArithmeticError):
+            return unsupported("nonfinite wave initial, boundary or speed data")
+        if not (
+            all(math.isfinite(v) for v in (*u0, *v0))
+            and math.isfinite(b0_0)
+            and math.isfinite(b1_0)
+            and math.isfinite(c0_lhs)
+            and math.isfinite(c1_lhs)
+        ):
+            return unsupported("nonfinite wave initial, boundary or speed data")
+        if abs(c0_lhs - b0_0) > 1e-9 or abs(c1_lhs - b1_0) > 1e-9:
+            return unsupported("initial and boundary conditions are incompatible at a corner")
+        if k0 == "dirichlet":
+            u0[0] = b0_0
+        if k1 == "dirichlet":
+            u0[-1] = b1_0
+
+        c_max = math.sqrt(float(speed_squared.hi))
+        if "step" in options:
+            dt_opt = term(options["step"], at)
+            if (
+                dt_opt.free_symbols
+                or dt_opt.is_positive is not True
+                or dt_opt.is_finite is not True
+            ):
+                raise FormaError(at, "E_ARG", "PDE time step must be positive.")
+        else:
+            required = 2.0 * c_max * (t_hi - t_lo) / dx
+            if required > engine.remaining:
+                raise FormaError(at, "E_LIMIT", "Wave mesh exceeds the evaluation step limit.")
+            min_steps = max(100, math.ceil(required))
+            dt_opt = (time.hi - time.lo) / sp.Integer(min_steps)
+
+        def laplacian(arr, q0_val, q1_val):
+            inv_dx2 = 1.0 / (dx * dx)
+            out = [0.0] * (nx + 1)
+            if k0 == "neumann":
+                out[0] = (2.0 * (arr[1] - arr[0]) - 2.0 * dx * q0_val) * inv_dx2
+            for i in range(1, nx):
+                out[i] = (arr[i - 1] - 2.0 * arr[i] + arr[i + 1]) * inv_dx2
+            if k1 == "neumann":
+                out[nx] = (2.0 * (arr[nx - 1] - arr[nx]) + 2.0 * dx * q1_val) * inv_dx2
+            return out
+
+        t_exact = [time.lo]
+        t_grid = [t_lo]
+        rows = [list(u0)]
+        cur_t = time.lo
+        u_prev = None
+        u_curr = list(u0)
+        prev_ht = None
+        max_cfl = 0.0
+
+        while cur_t < time.hi:
+            engine.tick(at)
+            next_t = min(cur_t + dt_opt, time.hi)
+            t0_f = float(cur_t.evalf())
+            t1_f = float(next_t.evalf())
+            ht = t1_f - t0_f
+            if not math.isfinite(ht) or ht <= 0:
+                return unsupported("time step exceeds binary64 resolution")
+            try:
+                b0_curr = float(f_g0(t0_f))
+                b1_curr = float(f_g1(t0_f))
+                b0_next = float(f_g0(t1_f))
+                b1_next = float(f_g1(t1_f))
+                c2_row = [float(f_c2(xi, t0_f)) for xi in x_grid]
+            except (ValueError, TypeError, ArithmeticError):
+                return unsupported("nonfinite wave coefficient or boundary")
+            if not (
+                all(math.isfinite(v) for v in c2_row)
+                and all(math.isfinite(v) for v in (b0_curr, b1_curr, b0_next, b1_next))
+            ):
+                return unsupported("nonfinite wave coefficient or boundary")
+            if any(v < 0.0 for v in c2_row):
+                return unsupported("wave speed squared must be nonnegative on the domain")
+            step_cfl = max(c_max, math.sqrt(max(c2_row))) * ht / dx
+            if step_cfl > 1.0 + 1e-12:
+                return unsupported(
+                    "wave leapfrog step violates CFL stability condition (c*dt <= dx)"
+                )
+            max_cfl = max(max_cfl, step_cfl)
+            lap = laplacian(u_curr, b0_curr, b1_curr)
+            if u_prev is None:
+                # Second-order Taylor startup step.
+                u_next = [
+                    u_curr[i] + ht * v0[i] + 0.5 * ht * ht * c2_row[i] * lap[i]
+                    for i in range(nx + 1)
+                ]
+            else:
+                ratio = ht / prev_ht
+                coeff = 0.5 * ht * (prev_ht + ht)
+                u_next = [
+                    u_curr[i] + ratio * (u_curr[i] - u_prev[i]) + coeff * c2_row[i] * lap[i]
+                    for i in range(nx + 1)
+                ]
+            if k0 == "dirichlet":
+                u_next[0] = b0_next
+            if k1 == "dirichlet":
+                u_next[nx] = b1_next
+            if not all(math.isfinite(v) for v in u_next):
+                return unsupported("nonfinite leapfrog iterate")
+            u_prev = u_curr
+            u_curr = u_next
+            prev_ht = ht
+            cur_t = next_t
+            t_exact.append(cur_t)
+            t_grid.append(t1_f)
+            rows.append(u_curr)
+
+        digits = min(engine.digits, 16)
+        trace = {
+            "kind": "approximate",
+            "method": "leapfrog",
+            "backend": "forma",
+            "reason": reason,
+            "precision": digits,
+            "requestedPrecision": engine.digits,
+            "arithmetic": "binary64",
+            "domain": (space, time),
+            "boundaries": (k0, k1),
+            "nx": nx,
+            "nt": len(t_grid) - 1,
+            "dx": scalar((space.hi - space.lo) / nx),
+            "dt": scalar(dt_opt),
+            "cfl": max_cfl,
+            "nodes": (nx + 1) * len(t_grid),
+            "interpolant": "bilinear",
+            "error": None,
+        }
+        return self._grid_solution(
+            engine, space, time, x_exact, x_grid, t_exact, t_grid, rows, trace, at
+        )
 
     def _solve_system(self, engine, options, at, method):
         if self.kind != "ode" or len(self.domains) != 1:

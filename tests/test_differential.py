@@ -1,6 +1,8 @@
 import math
 import unittest
 
+import sympy as sp
+
 from forma.runtime import Session
 from forma.syntax import FormaError
 from forma.values import show
@@ -398,3 +400,309 @@ class DifferentialTests(unittest.TestCase):
                 )
                 self.assertEqual(r["termination"], "unsupported")
                 self.assertNotIn("solution", r)
+
+    def test_heat_neumann_and_mixed_boundaries(self):
+        # 1. Insulated rod (Neumann-Neumann): u_t = u_xx / pi^2, u_x(0,t)=0, u_x(1,t)=0,
+        #    u(x,0) = 2 + cos(pi*x) => 2 + cos(pi*x)*exp(-t).
+        s = Session()
+        s.submit(
+            """
+            symbol x: Real, t: Real
+            unknown u(x: Real, t: Real): Real
+            ins := pde(diff(u(x, t), t) = diff(u(x, t), x, 2) / pi^2, u,
+                       [x in interval(0, 1), t in interval(0, 2)],
+                       [subst(diff(u(x, t), x), x = 0) = 0,
+                        subst(diff(u(x, t), x), x = 1) = 0,
+                        u(x, 0) = 2 + cos(pi*x)])
+            a := solve(ins)
+            num := numeric(solve(ins, method: "crank_nicolson", step: 1/100))
+            """
+        )
+        self.assertEqual(s.submit("a.trace.method"), "separation of variables")
+        self.assertEqual(sp.simplify(s.submit("a.solution(0, 1)").term - (2 + sp.exp(-1))), 0)
+        self.assertEqual(sp.simplify(s.submit("a.solution(1, 1)").term - (2 - sp.exp(-1))), 0)
+        self.assertEqual(s.submit("num.trace.boundaries"), ("neumann", "neumann"))
+        self.assertAlmostEqual(
+            float(s.submit("num.solution(0, 1)").term), 2.0 + math.exp(-1.0), delta=5e-4
+        )
+        self.assertAlmostEqual(
+            float(s.submit("num.solution(1, 1)").term), 2.0 - math.exp(-1.0), delta=5e-4
+        )
+
+        # 2. Mixed Dirichlet-Neumann: u(0,t) = 1, u_x(1,t) = 0, u(x,0) = 1 + sin(pi*x/2)
+        #    => 1 + sin(pi*x/2)*exp(-t/4) when D = 1/pi^2.
+        s2 = Session()
+        s2.submit(
+            """
+            symbol x: Real, t: Real
+            unknown u(x: Real, t: Real): Real
+            mix := pde(diff(u(x, t), t) = diff(u(x, t), x, 2) / pi^2, u,
+                       [x in interval(0, 1), t in interval(0, 2)],
+                       [u(0, t) = 1,
+                        subst(diff(u(x, t), x), x = 1) = 0,
+                        u(x, 0) = 1 + sin(pi*x/2)])
+            a := solve(mix)
+            num := numeric(solve(mix, method: "crank_nicolson", step: 1/100))
+            """
+        )
+        self.assertEqual(
+            sp.simplify(s2.submit("a.solution(1, 2)").term - (1 + sp.exp(-sp.Rational(1, 2)))), 0
+        )
+        self.assertAlmostEqual(
+            float(s2.submit("num.solution(1, 2)").term), 1.0 + math.exp(-0.5), delta=5e-4
+        )
+        # Incompatible Neumann corner derivative u_x(0,0) = 1 != 0 rejected.
+        bad = s2.submit(
+            """
+            solve(pde(diff(u(x, t), t) = diff(u(x, t), x, 2), u,
+                      [x in interval(0, 1), t in interval(0, 1)],
+                      [subst(diff(u(x, t), x), x = 0) = 0,
+                       subst(diff(u(x, t), x), x = 1) = 0,
+                       u(x, 0) = x]))
+            """
+        )
+        self.assertEqual(bad["termination"], "unsupported")
+
+    def test_wave_equation_symbolic_and_leapfrog(self):
+        # 1. Symbolic vibrating string with symbolic c > 0 and both displacement & velocity modes.
+        s = Session()
+        s.submit(
+            """
+            symbol x: Real, t: Real, c: Real
+            unknown u(x: Real, t: Real): Real
+            string := assuming c > 0 {
+                pde(diff(u(x, t), t, 2) = c^2 * diff(u(x, t), x, 2), u,
+                    [x in interval(0, 1), t in interval(0, 2)],
+                    [u(0, t) = 0, u(1, t) = 0,
+                     u(x, 0) = sin(pi*x),
+                     subst(diff(u(x, t), t), t = 0) = sin(2*pi*x)])
+            }
+            a := solve(string)
+            """
+        )
+        self.assertEqual(s.submit("a.trace.method"), "separation of variables")
+        x_sym, t_sym, c_sym = s.env["x"].term, s.env["t"].term, s.env["c"].term
+        expected = sp.sin(sp.pi * x_sym) * sp.cos(sp.pi * c_sym * t_sym) + sp.sin(
+            2 * sp.pi * x_sym
+        ) * sp.sin(2 * sp.pi * c_sym * t_sym) / (2 * sp.pi * c_sym)
+        self.assertEqual(sp.simplify(s.submit("a.expression").term - expected), 0)
+
+        # 2. Concrete wave equation solved numerically via leapfrog + CFL stability guard.
+        s2 = Session()
+        s2.submit(
+            """
+            symbol x: Real, t: Real
+            unknown u(x: Real, t: Real): Real
+            w := pde(diff(u(x, t), t, 2) = 4 * diff(u(x, t), x, 2), u,
+                     [x in interval(0, 1), t in interval(0, 1)],
+                     [u(0, t) = 0, u(1, t) = 0,
+                      u(x, 0) = sin(pi*x),
+                      subst(diff(u(x, t), t), t = 0) = 0])
+            num := numeric(solve(w, method: "leapfrog", step: 1/200))
+            """
+        )
+        # Exact solution: sin(pi*x)*cos(2*pi*t); at x=1/2, t=1/4 => 0, at t=1/2 => -1.
+        self.assertEqual(s2.submit("num.trace.method"), "leapfrog")
+        self.assertEqual(s2.submit("num.trace.backend"), "forma")
+        self.assertLessEqual(s2.submit("num.trace.cfl"), 1.0)
+        self.assertAlmostEqual(float(s2.submit("num.solution(1/2, 1/4)").term), 0.0, delta=2e-3)
+        self.assertAlmostEqual(float(s2.submit("num.solution(1/2, 1/2)").term), -1.0, delta=3e-3)
+
+        # CFL violation (c = 2, dx = 1/64, dt = 1/10 => cfl = 12.8 > 1) rejected cleanly.
+        unstable = s2.submit('solve(w, method: "leapfrog", step: 1/10)')
+        self.assertEqual(unstable["termination"], "unsupported")
+        self.assertIn("CFL", unstable["diagnostics"])
+
+        # Incompatible method/backend and exact mode conflict.
+        self.assertEqual(
+            s2.submit('solve(w, method: "crank_nicolson")')["termination"], "unsupported"
+        )
+        with self.assertRaisesRegex(FormaError, "E_MODE"):
+            s2.submit('exact(solve(w, method: "leapfrog"))')
+
+        # Neumann wave equation: u_x(0,t)=0, u_x(1,t)=0, u(x,0)=cos(pi*x), u_t(x,0)=1
+        # => cos(pi*x)*cos(pi*t) + t when c=1.
+        s3 = Session()
+        s3.submit(
+            """
+            symbol x: Real, t: Real
+            unknown u(x: Real, t: Real): Real
+            nw := pde(diff(u(x, t), t, 2) = diff(u(x, t), x, 2), u,
+                      [x in interval(0, 1), t in interval(0, 1)],
+                      [subst(diff(u(x, t), x), x = 0) = 0,
+                       subst(diff(u(x, t), x), x = 1) = 0,
+                       u(x, 0) = cos(pi*x),
+                       subst(diff(u(x, t), t), t = 0) = 1])
+            a := solve(nw)
+            num := numeric(solve(nw, method: "leapfrog"))
+            """
+        )
+        self.assertEqual(sp.simplify(s3.submit("a.solution(0, 1)").term), 0)  # -1 + 1 = 0
+        self.assertAlmostEqual(float(s3.submit("num.solution(0, 1)").term), 0.0, delta=3e-3)
+
+        # Unconstrained c with nonzero initial velocity stays unsupported (cannot divide by c=0),
+        # and auto fallback on smooth non-eigenmode wave respects exact/backend controls.
+        s4 = Session()
+        s4.submit(
+            """
+            symbol x: Real, t: Real, c: Real
+            unknown u(x: Real, t: Real): Real
+            ambig := pde(diff(u(x, t), t, 2) = c^2 * diff(u(x, t), x, 2), u,
+                         [x in interval(0, 1), t in interval(0, 1)],
+                         [u(0, t) = 0, u(1, t) = 0,
+                          u(x, 0) = 0, subst(diff(u(x, t), t), t = 0) = sin(pi*x)])
+            plucked := pde(diff(u(x, t), t, 2) = diff(u(x, t), x, 2), u,
+                           [x in interval(0, 1), t in interval(0, 1)],
+                           [u(0, t) = 0, u(1, t) = 0,
+                            u(x, 0) = x*(1 - x), subst(diff(u(x, t), t), t = 0) = 0])
+            """
+        )
+        self.assertEqual(s4.submit("solve(ambig)")["termination"], "unsupported")
+        self.assertEqual(s4.submit("exact(solve(plucked))")["termination"], "unsupported")
+        self.assertEqual(
+            s4.submit('solve(plucked, backend: "sympy")')["termination"], "unsupported"
+        )
+        self.assertEqual(
+            s4.submit('solve(plucked, method: "leapfrog", backend: "sympy")')["termination"],
+            "unsupported",
+        )
+        auto_w = s4.submit("w := solve(plucked); w")
+        self.assertEqual(auto_w["termination"], "completed")
+        self.assertEqual(auto_w["trace"]["method"], "leapfrog")
+        # At t=1 (half period for c=1, L=1), odd extension gives u(x, 1) = -u(x, 0) = -x*(1-x).
+        self.assertAlmostEqual(float(s4.submit("w.solution(1/2, 1)").term), -0.25, delta=3e-3)
+        # A stable step can be larger than the automatic step.
+        short_w = s4.submit('ws := solve(plucked, method: "leapfrog", step: 1/70); ws')
+        self.assertEqual(short_w["termination"], "completed")
+        self.assertAlmostEqual(float(s4.submit("ws.solution(1/2, 1)").term), -0.25, delta=3e-3)
+
+    def test_pde_coefficient_bounds_between_samples(self):
+        s = Session()
+        s.submit("symbol x: Real, t: Real; unknown u(x: Real, t: Real): Real")
+
+        def problem(coefficient, order=2):
+            velocity = ", subst(diff(u(x,t),t),t=0)=0" if order == 2 else ""
+            return f"""pde(diff(u(x,t),t,{order})=({coefficient})*diff(u(x,t),x,2),u,
+                [x in interval(0,1), t in interval(0,1)],
+                [u(0,t)=0, u(1,t)=0, u(x,0)=sin(pi*x){velocity}])"""
+
+        # At every grid time k/100 the speed is 1, but halfway between times it is 3.
+        s.submit("w := " + problem("1+8*sin(100*pi*t)^2"))
+        rejected = s.submit('solve(w, method:"leapfrog", step:1/100)')
+        self.assertEqual(rejected["termination"], "unsupported")
+        self.assertIn("CFL", rejected["diagnostics"])
+        trace = s.submit('solve(w, method:"leapfrog")')["trace"]
+        self.assertGreaterEqual(trace["nt"], 384)
+        self.assertLessEqual(trace["cfl"], 0.5 + 1e-12)
+        mixed = s.submit(f'solve({problem("1+x*t")}, method:"leapfrog", step:1/100)')
+        self.assertAlmostEqual(mixed["trace"]["cfl"], math.sqrt(2) * 64 / 100)
+
+        for order, coefficient, method in (
+            (2, "1-2*sin(100*pi*t)^2", "leapfrog"),
+            (1, "1-2*cos(100*pi*t)^2", "crank_nicolson"),
+        ):
+            with self.subTest(method=method):
+                result = s.submit(
+                    f'solve({problem(coefficient, order)},method:"{method}",step:1/100)'
+                )
+                self.assertEqual(result["termination"], "unsupported")
+                self.assertIn("nonnegative", result["diagnostics"])
+
+    def test_wave_boundary_slopes_and_shortened_step(self):
+        # u = x + 2*t has zero second derivatives. Both slopes are in the +x direction.
+        s = Session()
+        s.submit("""
+            symbol x: Real, t: Real
+            unknown u(x: Real, t: Real): Real
+            w := pde(diff(u(x,t),t,2)=diff(u(x,t),x,2), u,
+                     [x in interval(0,1), t in interval(0,1)],
+                     [subst(diff(u(x,t),x),x=0)=1, subst(diff(u(x,t),x),x=1)=1,
+                      u(x,0)=x, subst(diff(u(x,t),t),t=0)=2])
+            a := solve(w)
+            b := solve(w, method:"leapfrog", step:3/400)
+        """)
+        self.assertEqual(s.submit("b.trace.lastStep").term, sp.Rational(1, 400))
+        for x in (0, 1):
+            self.assertEqual(s.submit(f"a.solution({x},1)").term, x + 2)
+            self.assertAlmostEqual(float(s.submit(f"b.solution({x},1)").term), x + 2)
+
+    def test_pde_data_and_mesh_validation(self):
+        s = Session()
+        s.submit("symbol x: Real, t: Real; unknown u(x: Real, t: Real): Real")
+        wave = """pde(diff(u(x,t),t,2)=numeric(1)*diff(u(x,t),x,2),u,
+                     [x in interval(0,1),t in interval(0,1)],
+                     [u(0,t)=0,u(1,t)=0,u(x,0)=sin(pi*x),subst(diff(u(x,t),t),t=0)=0])"""
+        s.submit("w := " + wave)
+        self.assertEqual(s.submit("solve(w)")["trace"]["kind"], "approximate")
+        self.assertEqual(s.submit('solve(w,backend:"sympy")')["termination"], "unsupported")
+        exact_wave = wave.replace("numeric(1)", "1")
+        for bad in (
+            exact_wave.replace("u(0,t)", "t*u(0,t)"),
+            exact_wave.replace("t=0)=0", "t=0)=1"),
+        ):
+            self.assertEqual(s.submit(f"solve({bad})")["termination"], "unsupported")
+        for order, method in ((1, "crank_nicolson"), (2, "leapfrog")):
+            velocity = ", subst(diff(u(x,t),t),t=0)=0" if order == 2 else ""
+            # The interval is nonempty but its 65 nodes round to only two binary64 values.
+            result = s.submit(f"""solve(pde(diff(u(x,t),t,{order})=diff(u(x,t),x,2),u,
+                     [x in interval(1e16,1e16+2), t in interval(0,1)],
+                     [u(1e16,t)=0, u(1e16+2,t)=0, u(x,0)=0{velocity}]),method:"{method}")""")
+            self.assertEqual(result["termination"], "unsupported")
+            self.assertIn("binary64", result["diagnostics"])
+
+    def test_laplace_equation_rectangle(self):
+        # 1. Classic Laplace rectangle: u(x, 1) = sin(pi*x), other three sides 0.
+        s = Session()
+        s.submit(
+            """
+            symbol x: Real, y: Real
+            unknown u(x: Real, y: Real): Real
+            lap := pde(diff(u(x, y), x, 2) + diff(u(x, y), y, 2) = 0, u,
+                       [x in interval(0, 1), y in interval(0, 1)],
+                       [u(0, y) = 0, u(1, y) = 0, u(x, 0) = 0, u(x, 1) = sin(pi*x)])
+            a := solve(lap)
+            """
+        )
+        self.assertEqual(s.submit("a.trace.method"), "separation of variables")
+        self.assertEqual(
+            sp.simplify(
+                s.submit("a.solution(1/2, 1/2)").term - sp.sinh(sp.pi / 2) / sp.sinh(sp.pi)
+            ),
+            0,
+        )
+        # Time-stepping methods rejected on Laplace.
+        self.assertEqual(
+            s.submit('solve(lap, method: "crank_nicolson")')["termination"], "unsupported"
+        )
+        self.assertEqual(s.submit('solve(lap, method: "leapfrog")')["termination"], "unsupported")
+
+        # 2. Bilinear harmonic corner lifting + eigenmode superposition.
+        s2 = Session()
+        s2.submit(
+            """
+            symbol x: Real, y: Real
+            unknown u(x: Real, y: Real): Real
+            lifted := pde(diff(u(x, y), x, 2) + diff(u(x, y), y, 2) = 0, u,
+                          [x in interval(0, 1), y in interval(0, 1)],
+                          [u(0, y) = 1, u(1, y) = 1 + y,
+                           u(x, 0) = 1, u(x, 1) = 1 + x + sin(pi*x)])
+            a := solve(lifted)
+            """
+        )
+        # Solution is 1 + x*y + sin(pi*x)*sinh(pi*y)/sinh(pi).
+        self.assertEqual(
+            sp.simplify(
+                s2.submit("a.solution(1/2, 1/2)").term
+                - (sp.Rational(5, 4) + sp.sinh(sp.pi / 2) / sp.sinh(sp.pi))
+            ),
+            0,
+        )
+        # Incompatible corner rejected.
+        bad = s2.submit(
+            """
+            solve(pde(diff(u(x, y), x, 2) + diff(u(x, y), y, 2) = 0, u,
+                      [x in interval(0, 1), y in interval(0, 1)],
+                      [u(0, y) = 0, u(1, y) = 0, u(x, 0) = 1, u(x, 1) = 0]))
+            """
+        )
+        self.assertEqual(bad["termination"], "unsupported")
