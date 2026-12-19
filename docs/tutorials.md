@@ -308,3 +308,23 @@ The slope and curvature at 2 are `0` and `-48`. Check them by differentiating `4
 Explore [the oscillator](../examples/oscillator.forma), [quadratic allocation](../examples/convex-qp.forma), [capacity planning](../examples/reserve.forma) and [waves and plates](../examples/wave-laplace.forma) next.
 
 The conformance examples must agree with the declared domain and the evidence rules in Section 16. Checking a file must not execute it.
+
+## Fix both ends of a curve
+
+What curve has second derivative −2 and zero height at each end? Use `numeric(-2)` to request a numerical treatment of the boundary data.
+
+```forma
+symbol x: Real
+unknown u(x: Real): Real
+arch := ode(diff(u(x),x,2) = numeric(-2), u, x in interval(0,1), [u(0)=0, u(1)=0])
+a := solve(arch)
+print(a.trace.method, near(a.solution(1/2), 1/4, atol: 1e-7))
+```
+
+```text
+bvp_fd_newton true
+```
+
+Check the result against `x*(1-x)`. With exact data Forma can attempt a symbolic solution before trying Newton iterations.
+
+A converged finite difference solution is approximate. Grid refinement estimates discretization error without proving uniqueness or a bound.

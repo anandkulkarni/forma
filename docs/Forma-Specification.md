@@ -1014,6 +1014,7 @@ Each example uses the definitions in its linked tutorial. These cases extend the
 - [Choose a whole number](tutorials.md#choose-a-whole-number) · `solve(Stock(), guarantee: "verified")`. A checked integer quadratic optimum needs a feasible integer point and bounds covering all branches. An interrupted search cannot claim a complete certificate.
 - [Find a temperature on a plate](tutorials.md#find-a-temperature-on-a-plate) · `a.solution(1/2, 1/2)`. The exact solution must satisfy all four edges and the source equation. The five-point finite difference fallback is approximate.
 - [Reproduce the box calculation](tutorials.md#reproduce-the-box-calculation) · `forma run examples/autodiff.forma`. The conformance examples must agree with the declared domain and the evidence rules in Section 16. Checking a file must not execute it.
+- [Fix both ends of a curve](tutorials.md#fix-both-ends-of-a-curve) · `solve(arch).trace.method`. A converged finite difference solution is approximate. Grid refinement estimates discretization error without proving uniqueness or a bound.
 
 ### Diagnostics that teach the syntax
 
