@@ -717,6 +717,7 @@ class Engine:
             return None
         if name in (
             "save",
+            "beveledMesh",
             "display",
             "show",
             "table",

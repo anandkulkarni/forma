@@ -9,6 +9,46 @@ from forma.syntax import FormaError
 
 
 class GraphicsTests(unittest.TestCase):
+    def test_mesh_shape_and_material_checks(self):
+        s = Session()
+        s.submit("frames := [[[0,0,1],[1,0,0],[0,1,0]]]; tile := [[[0,0],[1,0],[0,1]]]")
+        self.assertEqual(s.submit("beveledMesh(frames, tile)").kind, "mesh")
+        for bad in ("tile, frames", "frames, tile, rise: -1", "frames, tile, fill: [2,0,0]"):
+            with self.subTest(args=bad), self.assertRaises(FormaError):
+                s.submit(f"beveledMesh({bad})")
+
+    @unittest.skipUnless(find_spec("matplotlib"), "requires the plots extra")
+    def test_version_15_spikey(self):
+        # Compare with the v15 image from the Wolfram Function Repository.
+        # https://resources.wolframcloud.com/FunctionRepository/resources/SpikeyData/
+        import numpy as np
+        from PIL import Image
+
+        from forma.facets import geometry
+
+        script = (Path(__file__).parents[1] / "examples/spikey.forma").read_text(encoding="utf8")
+        s = Session()
+        s.submit(script.split("show(fig")[0])
+        self.assertEqual(len(s.env["frames"]), 60)
+        self.assertEqual(len(s.env["tiles"]), 52)
+        triangles, normals, count = geometry(s.env["fig"], None)
+        self.assertEqual(count, 60 * 52)
+        self.assertEqual(triangles.shape, (7 * count, 3, 3))
+        self.assertTrue(np.isfinite(normals).all())
+        # The full tile covers one unit square in the patch coordinates.
+        tiles = np.reshape(s.env["fig"].data[1], (-1, 3, 2))
+        self.assertAlmostEqual(abs(np.linalg.det(tiles[:, 1:] - tiles[:, :1])).sum(), 2)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "spikey.png"
+            s.submit(f'save(fig, "{path.as_posix()}", width: 400, height: 400)')
+            with Image.open(path) as image:
+                pixels = np.asarray(image)
+            self.assertEqual(pixels[0, 0, 3], 0)
+            color = pixels[pixels[:, :, 3] == 255, :3]
+            self.assertAlmostEqual(len(color) / 400**2, 0.47, delta=0.03)
+            np.testing.assert_allclose(color.mean(0), [162, 21, 52], atol=8)
+            self.assertLess(pixels[201, 201, 0], 155)
+
     def test_matlab_theme_is_surface_only_and_pure(self):
         s = Session(output=self.fail)
         s.submit("symbol x: Real, y: Real")

@@ -35,6 +35,8 @@ class Figure:
     layers: tuple = ()
 
     def add_layer(self, layer, at):
+        if self.kind in ("mesh", "image"):
+            raise FormaError(at, "E_TYPE", "Plot layers require a chart.")
         if not isinstance(layer, Layer):
             raise FormaError(at, "E_TYPE", "Append a geometry, mapping or style to a plot.")
         for previous in self.layers:
@@ -98,6 +100,10 @@ def plot(engine, name, pos, kw, at, env):
 
 
 def graphic(engine, name, args, kw, at):
+    if name == "beveledMesh":
+        from .facets import mesh
+
+        return mesh(*args, kw, at)
     if name == "histogram" and integer(kw.get("bins", 10), at) < 1:
         raise FormaError(at, "E_ARG", "A histogram needs a positive number of bins.")
     if name == "table":
@@ -647,6 +653,10 @@ def render(fig, path, size, at):
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure as Canvas
 
+    if fig.kind == "mesh":
+        from .facets import draw
+
+        return draw(fig, path, size, at)
     if fig.kind == "image":
         canvas = Canvas(figsize=(size[0] / 100, size[1] / 100), dpi=100)
         FigureCanvasAgg(canvas)

@@ -1085,6 +1085,15 @@ class Checker:
                     item = ANY
                     break
             return Type(name.title(), (item,))
+        if name == "beveledMesh":
+            for value, cols in zip(vals, (3, 2)):
+                if value != ANY and (
+                    len(value.dims) != 3 or not compatible_shape(value.dims[1:], (3, cols))
+                ):
+                    raise FormaError(at, "E_SHAPE", f"Expected a stack of 3 by {cols} matrices.")
+            for key, typ in opts.items():
+                expect(typ, REAL if key in ("rise", "inset") else array((3,), REAL), at)
+            return Type("Figure")
         if name in ("plot", "parametric", "heatmap", "contour", "surface"):
             return Type("Figure")
         if name in (

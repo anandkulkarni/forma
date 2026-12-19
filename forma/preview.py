@@ -138,7 +138,7 @@ def preview(session, fig, target, size, at):
                     (max(100, min(columns * 8, 1600)), max(100, min((lines - 3) * 16, 1000)))
                 )
                 # Smooth lighting gradients need more palette entries than line charts.
-                session.output(sixel(image, colors=256 if fig.kind == "surface" else 32))
+                session.output(sixel(image, colors=256 if fig.kind in ("surface", "mesh") else 32))
             else:
                 ascii_only = False
                 if session.output is print:
