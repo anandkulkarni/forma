@@ -345,11 +345,20 @@ class ModelAndProofTests(unittest.TestCase):
         )
         self.assertEqual(shown(src + "r.point.x"), "5")
 
-    def test_nonlinear_equality_constraint_is_honestly_unsupported(self):
-        # Spec section 10: nonlinear constraints may be unsupported.
-        # The report must say so and offer no point, not fabricate x = 3.
+    def test_quadratic_objective_with_linear_equality(self):
+        # x = 3 is affine. Its only feasible point gives the minimum 3^2 = 9.
         src = (
             "model M(){decision x: Real; constraint eq: x = 3;"
+            " minimize f: x^2}; r := solve(M()); "
+        )
+        self.assertEqual(shown(src + "r.status"), "optimal")
+        self.assertEqual(shown(src + "r.point.x"), "3")
+        self.assertEqual(shown(src + "r.objectives.f"), "9")
+
+    def test_nonlinear_equality_constraint_is_honestly_unsupported(self):
+        # A quadratic equality is outside the exact solver's affine fragment.
+        src = (
+            "model M(){decision x: Real; constraint eq: x^2 = 9;"
             " minimize f: x^2}; r := solve(M()); "
         )
         self.assertEqual(shown(src + "r.termination"), "unsupported")
