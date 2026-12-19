@@ -96,10 +96,10 @@ print(near(a.solution(1), exp(-1), atol: 1e-6), near(b.solution(1), exp(-1), ato
 ```
 
 ```text
-true true
+≈ true ≈ true
 ```
 
-Try `print(a.trace.acceptedSteps, a.trace.rejectedSteps)` and tighten the tolerances. The comparison checks only the endpoint.
+Each `≈` marks a comparison involving approximate values. Both methods meet the chosen tolerance at the endpoint. Try `print(a.trace.acceptedSteps, a.trace.rejectedSteps)` and tighten the tolerances.
 
 RK45 adapts its steps using a local error estimate. The implicit trapezoidal method solves for each new state. Neither trace certifies global accuracy.
 
@@ -322,7 +322,7 @@ print(a.trace.method, near(a.solution(1/2), 1/4, atol: 1e-7))
 ```
 
 ```text
-bvp_fd_newton true
+bvp_fd_newton ≈ true
 ```
 
 Check the result against `x*(1-x)`. With exact data Forma can attempt a symbolic solution before trying Newton iterations.

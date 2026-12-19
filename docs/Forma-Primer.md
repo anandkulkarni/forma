@@ -364,40 +364,40 @@ The best cut grows from 2 to 3. All three dimensions grow by a factor of 1.5, so
 
 ## Beyond the box
 
-Choose a question below. Each link opens a short exercise with its own definitions, so you can start in a fresh session.
+Each link opens a short exercise with the definitions you need for the example beside it. Start each exercise in a fresh session.
 
 ### Core methods
 
-- [Check an integral](tutorials.md#check-an-integral) · How much area lies under `x^2` from 0 to 1? Ask for evidence, then read `info(area).evidence`.
-- [Predict a vector length](tutorials.md#predict-a-vector-length) · Can Forma know the length before computing a result? Use `Vec[n, Real]` to link the vector to its first argument.
-- [Approach an open boundary](tutorials.md#approach-an-open-boundary) · Does a smallest positive cut exist? Compare `r.bound` with `r.hasPoint` before reading a point.
-- [Compare two time steppers](tutorials.md#compare-two-time-steppers) · How much remains after one time unit? Use `near` to compare two numerical solutions with `exp(-1)`.
-- [Prove a distance bound](tutorials.md#prove-a-distance-bound) · Can a distance be negative? Ask `verify` to check both signs of a real number.
-- [Plot a pole](tutorials.md#plot-a-pole) · What should happen at `pi/2`? A tangent graph needs two separate paths on the interval from 0 to `pi`.
+- [Check an integral](tutorials.md#check-an-integral) · How much area lies under `x^2` from 0 to 1? Try `integrate(x^2, x, 0, 1, guarantee: "verified")`. Name the result `area` and inspect `info(area).evidence`.
+- [Predict a vector length](tutorials.md#predict-a-vector-length) · Can Forma know the length before computing a result? Use `Vec[n, Real]` to link the length to the first argument and try `typeOf(twice(3, [2, 4, 6]))`.
+- [Approach an open boundary](tutorials.md#approach-an-open-boundary) · Does a smallest positive cut exist? After `r := solve(Cut())`, compare `r.bound` with `r.hasPoint` before reading a point.
+- [Compare two time steppers](tutorials.md#compare-two-time-steppers) · How much remains after one time unit? Run `solve(decay, method: "rk45")` and compare its result with `exp(-1)` using `near`.
+- [Prove a distance bound](tutorials.md#prove-a-distance-bound) · Can a distance be negative? Check both signs of a real number with `verify(distance).status`.
+- [Plot a pole](tutorials.md#plot-a-pole) · What should happen at `pi/2`? With the plots extra, run `show(wave, target: "text")` and look for a gap.
 
 ### Matrices and inspection
 
-- [Differentiate a linear system](tutorials.md#differentiate-a-linear-system) · How quickly does a solution change when its coefficient changes? Use `diff` on the first component.
-- [Recognize dependent equations](tutorials.md#recognize-dependent-equations) · What if the second row repeats the first at double scale? Inspect `r.status` before using the solution.
+- [Differentiate a linear system](tutorials.md#differentiate-a-linear-system) · How quickly does a solution change when its coefficient changes? Use `diff(first, 2)` on the first component.
+- [Recognize dependent equations](tutorials.md#recognize-dependent-equations) · What if the second row repeats the first at double scale? Check `linearSolve(A, [3, 6]).status` before using the solution.
 - [Inspect without running](tutorials.md#inspect-without-running) · Which inputs make division safe? In the REPL enter `symbol x: Real`, then `:type 1/x` and `:check 1/x`. Try the same check from a terminal.
-- [Spot a saddle point](tutorials.md#spot-a-saddle-point) · Is a flat gradient enough to find a minimum? Start `bfgs` at the origin, where both first derivatives vanish.
-- [Inspect a collection](tutorials.md#inspect-a-collection) · Does rounding a single entry matter? Use `info` on the entire vector, then compare a vector containing a symbol.
+- [Spot a saddle point](tutorials.md#spot-a-saddle-point) · Is a flat gradient enough to find a minimum? Start `bfgs` at the origin and read `r.trace.saddleDetected`.
+- [Inspect a collection](tutorials.md#inspect-a-collection) · Does rounding a single entry matter? Try `info([numeric(pi), 1]).kind`, then replace the first entry with a symbol.
 
 ### Equations and models
 
-- [Solve two equations together](tutorials.md#solve-two-equations-together) · Two numbers add to 5 and multiply to 6. Does reversing the two numbers count? Read the coordinates in the order `[x,y]`.
-- [Choose a whole number](tutorials.md#choose-a-whole-number) · How many whole items come closest to `7/3`? Make the decision integer before minimizing the squared error.
-- [Find a temperature on a plate](tutorials.md#find-a-temperature-on-a-plate) · How hot is the center of a square with cool edges? Use `pde` to prescribe the Laplacian and all four edge values.
-- [Reproduce the box calculation](tutorials.md#reproduce-the-box-calculation) · Can you check a worked example independently? Inspect `examples/autodiff.forma` and predict its slope and curvature at the best cut.
-- [Fix both ends of a curve](tutorials.md#fix-both-ends-of-a-curve) · What curve has second derivative −2 and zero height at each end? Use `numeric(-2)` to request a numerical treatment of the boundary data.
+- [Solve two equations together](tutorials.md#solve-two-equations-together) · Two numbers add to 5 and multiply to 6. Does reversing the two numbers count? Read the results of `solve([x+y=5, x*y=6], [x,y])` in coordinate order.
+- [Choose a whole number](tutorials.md#choose-a-whole-number) · How many whole items come closest to `7/3`? Make the decision integer, then request `solve(Stock(), guarantee: "verified")`.
+- [Find a temperature on a plate](tutorials.md#find-a-temperature-on-a-plate) · How hot is the center of a square with cool edges? Give all four edge values, then sample `a.solution(1/2, 1/2)`.
+- [Reproduce the box calculation](tutorials.md#reproduce-the-box-calculation) · Can you check a worked example independently? Predict the slope and curvature at the best cut, then try `forma run examples/autodiff.forma`.
+- [Fix both ends of a curve](tutorials.md#fix-both-ends-of-a-curve) · What curve has second derivative −2 and zero height at each end? Try `numeric(-2)` in the equation and inspect `solve(arch).trace.method`.
 
 ### Further experiments
 
-- [Watch a square plate cool](tutorials.md#watch-a-square-plate-cool) · Can you predict how the center cools? Add time as a third coordinate and start the plate at `sin(pi*x)*sin(pi*y)`.
-- [Choose a branch from an assumption](tutorials.md#choose-a-branch-from-an-assumption) · Which branch runs when `x` is known to exceed 2? Then compare two measured vectors with a tolerance.
-- [Count roots in an interval](tutorials.md#count-roots-in-an-interval) · How many times does the sine curve meet `x/2`? Check coverage before counting the returned values.
-- [Differentiate a path](tutorials.md#differentiate-a-path) · Where does a moving point head next? Differentiate both coordinates of `[t,t^2]`, then evaluate at 2.
-- [Find a peak with exponential decay](tutorials.md#find-a-peak-with-exponential-decay) · When does `x*exp(-x)` stop growing? Compare the stationary point with both endpoints.
+- [Watch a square plate cool](tutorials.md#watch-a-square-plate-cool) · Can you predict how the center cools? Add time as a third coordinate and sample `temperature.solution(1/2, 1/2, 1)`.
+- [Choose a branch from an assumption](tutorials.md#choose-a-branch-from-an-assumption) · Which branch runs when `x` is known to exceed 2? Then compare measured vectors with `near([1,2], [1,2.001], atol: 0.01)`.
+- [Count roots in an interval](tutorials.md#count-roots-in-an-interval) · How many times does the sine curve meet `x/2`? Check the coverage of `solve(sin(x)=x/2, x in interval(-pi,pi))` before counting the roots.
+- [Differentiate a path](tutorials.md#differentiate-a-path) · Where does a moving point head next? Try `diff([t,t^2], t)`, then evaluate at 2.
+- [Find a peak with exponential decay](tutorials.md#find-a-peak-with-exponential-decay) · When does `x*exp(-x)` stop growing? Use `exact(solve(Peak()))` to compare the stationary point with both endpoints.
 - [Track coupled motion](tutorials.md#track-coupled-motion) · With constant acceleration `a`, what is the position after one second? Use `motion.solution(1)` to read both unknowns in declaration order.
 - [Break a tie with a quadratic objective](tutorials.md#break-a-tie-with-a-quadratic-objective) · Use `lex("cost", "energy")` to find the cheapest plan first, then the lowest energy among those plans. Which split wins when both inputs cost the same?
 - [Heat a rod from within](tutorials.md#heat-a-rod-from-within) · If a rod starts at `x*(1-x)` and receives a constant heat source of 2, does its midpoint warm up? Check `heat.solution(1/2, 1)` after one second.

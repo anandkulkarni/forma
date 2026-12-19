@@ -1,5 +1,7 @@
 # Forma 0.1 CLI guide
 
+Follow the [Forma Primer](Forma-Primer.md) for a first session or choose a [standalone tutorial](tutorials.md). In the REPL, use `:type expr` to inspect a type, `:check expr` to see its obligations and effects, and `:help` to list commands. For scripts, `forma check --json file.forma` and `forma verify --json file.forma` emit structured reports.
+
 ## Source
 
 Use UTF-8 `.forma` files. Names are case sensitive and normalized to NFC. Use `#` for comments. Newlines and semicolons separate statements. Parentheses and brackets allow a formula to span lines. Inside braces, newlines still separate statements.
@@ -121,7 +123,7 @@ The first line of output is a symbolic formula. The second gives the slope 0 and
 
 `integrate(expr, x)` displays an additive constant convention. Use four arguments for oriented definite integrals. Definite `integrate` accepts `method: "tanh_sinh"` (`backend: "mpmath"`) for numerical estimates and `method: "interval"` (`backend: "forma"`) with `atol`, `rtol`, `steps` and `guarantee: "verified"` for adaptive pure-rational Taylor-jet interval enclosures (`evidence: "checked_enclosure"`, exact rational `error.lower`/`error.upper` and a rigorous stored-value `error.bound`, or `evidence: "checked_exact"` when an exact antiderivative passes an independent Fundamental Theorem of Calculus check). Numerical quadrature requires a closed expression continuous on the entire interval. For an endpoint singularity with a continuous interior, a numerical request without `method: "interval"` or `guarantee: "verified"` can instead evaluate a finite symbolic integral within the exact budget and round it. Detection of improper integrals and general derivative singularities is incomplete. Check conditions around poles, kinks and branch cuts.
 
-Use `solve` for all solutions and inspect `.coverage`. The system adapter handles linear equations. Use `root` to seek one real zero on an interval.
+Use `solve` to request all solutions and inspect `.coverage` before counting them. Supported cases include [linear and polynomial systems](tutorials.md#solve-two-equations-together), [interval root isolation and bounded integer search](tutorials.md#count-roots-in-an-interval). An unresolved interval can contain further roots. Use `root` to seek one real zero on an interval.
 
 ```forma
 symbol t: Real
@@ -158,7 +160,7 @@ print(a.solution(1))
 print(a.solutions.z(1))
 ```
 
-This prints `[3/2, 2]` and `2`. For numerical integration of scalar higher-order IVPs and coupled first-order systems, Forma supports three steppers with `backend: "forma"`:
+This prints `[3/2, 2]` and `2`. The three numerical steppers below support scalar and coupled initial value problems, including [mixed orders](tutorials.md#track-coupled-motion). Use `backend: "forma"` for explicit numerical integration.
 
 - `method: "rk4"` — classical fixed-step fourth-order Runge–Kutta (`step`, `steps`) with endpoint shortening and linear interpolation.
 - `method: "rk45"` — adaptive Dormand–Prince 5(4) (`atol`, `rtol`, optional initial `step`, `steps`) in working `mpmath` precision with $C^1$ cubic Hermite interpolation (`interpolant: "cubic_hermite"`). The trace reports `acceptedSteps`, `rejectedSteps`, step bounds and `maxLocalErrorRatio` (a local estimate, not a global error certificate).
@@ -171,12 +173,14 @@ Use `subst(diff(y(t),t),t=0)=1` to prescribe an initial slope of 1. Forward nume
 For a rod or string, specify the space and time intervals in that order. Give a value at each end (Dirichlet), a spatial derivative at each end (Neumann), or one of each (mixed). A condition such as `subst(diff(u(x,t),x),x=0)=1` measures the slope in the direction of increasing x at either end.
 
 - **Heat on a line.** Supply the initial temperature and the two end conditions. Forma can solve finite combinations of spatial eigenmodes with compatible constant end conditions symbolically. Use `method: "crank_nicolson"` for a numerical solution.
+- **Heat with a source.** Add a [source term](tutorials.md#heat-a-rod-from-within), linear reaction or advection to the diffusion equation. Forma checks supported exact profiles against the equation and boundary data. For concrete numerical data use `method: "crank_nicolson"`.
+- **Heat and waves on a rectangle.** Specify the two spatial intervals, then time. Supply four edge conditions, the initial profile and, for waves, the initial velocity. The [cooling plate](tutorials.md#watch-a-square-plate-cool) shows how to compare a symbolic solution with the alternating-direction numerical method.
 - **Waves on a line.** For `diff(u(x,t),t,2) = c^2 * diff(u(x,t),x,2)`, give both initial displacement and velocity. For example, `subst(diff(u(x,t),t),t=0)=0` starts the string at rest. Forma supports finite eigenmode solutions with constant speed. Use `method: "leapfrog"` for a numerical solution. If you omit `step`, Forma chooses a time step using the speed bound. It rejects steps that violate the Courant condition `max_speed * dt <= dx`.
 - **Laplace on a rectangle.** For `diff(u(x,y),x,2) + diff(u(x,y),y,2) = 0`, supply compatible values along all four edges. The exact solver matches the corners with a bilinear function and solves the remaining boundary data as finite sine series.
 
 Both time-dependent PDE steppers require concrete inputs. Forma uses interval bounds over the whole domain to check that diffusivity or squared wave speed is finite and nonnegative. A conservative bound can rule out a step or leave a problem unsupported. Approximate data require a numerical solution.
 
-The steppers use 64 spatial subdivisions, binary64 arithmetic and bilinear interpolation. Requesting more digits does not increase mesh precision. The trace records the domain, requested precision, mesh and final time step (`lastStep`). Neither method certifies an error bound. Use `exact(...)` or `backend: "sympy"` to disable numerical fallback. For an explicit numerical stepper, omit the backend or choose `backend: "forma"`.
+Line meshes use 64 spatial subdivisions for simple heat and wave equations and 48 for the extended diffusion solver. Their interpolants are bilinear in space and time. The two-dimensional solvers use 24 subdivisions per spatial axis and trilinear interpolation. Inspect the trace for mesh and precision details. All these steppers use binary64 arithmetic and provide no certified error bound. Use `exact(...)` or `backend: "sympy"` to disable numerical fallback. For an explicit numerical stepper, omit the backend or choose `backend: "forma"`.
 
 ## Optimization
 
@@ -194,7 +198,9 @@ See [Supply](../examples/supply.forma) for indexed decisions. `require` checks i
 
 Multiple objectives require `policy: lex("cost","emissions")`, `weighted(cost:1,emissions:1/10)` or `pareto(limit:20)`. Pareto search combines lexicographic extremes with dichotomic scalarization, epsilon-constraint probing for discrete bi-objective models and positive simplex weights, reporting partial coverage and nondominance evidence. Finite scenario models use shared decisions and indexed recourse. Active objective and constraint guards (such as `x != 0` from `x/x`) and strict linear inequalities are preserved exactly without numerical margins: when a finite infimum or supremum is excluded by an open boundary or guard, Forma reports `status: "unknown"`, `termination: "completed"`, `diagnostics: "unattained"` and the established `.bound` with `.trace.boundDirection`. Nonlinear constraints and mixed continuous-discrete strict inequalities remain unsupported by exact routes. Explicit incompatible options do not silently select another method.
 
-Lexicographic solves lock each achieved priority with zero intentional degradation. HiGHS checks the original model and previous priorities after integer rounding. Inspect `.trace.priorities` for the individual bounds and gaps. Pareto probes share the request's step and time limits. A numerical frontier only claims nondominance among the returned points under the validation tolerances.
+Lexicographic solves lock each achieved priority with zero intentional degradation. A [quadratic tie-breaker](tutorials.md#break-a-tie-with-a-quadratic-objective) can select a unique solution from a set of equally good linear solutions. HiGHS checks the original model and previous priorities after integer rounding. Inspect `.trace.priorities` for the individual bounds and gaps. Pareto probes share the request's step and time limits. A numerical frontier only claims nondominance among the returned points under the validation tolerances.
+
+For [small mixed-integer quadratics](tutorials.md#choose-a-whole-number), check the returned evidence and bounds, especially if the search reached a limit. For [smooth univariate objectives](tutorials.md#find-a-peak-with-exponential-decay), Forma can compare stationary points with endpoints exactly when it can establish completeness. An automatic SLSQP fallback requires the optional solvers extra and yields a numerical candidate.
 
 Inspect `.termination`, `.status`, `.hasPoint`, `.objectives`, `.evidence` and `.trace`. Read `.point` only when available. Check for a missing bound or gap after a limit. Limits are checked between search nodes or iterations by the built-in methods. The numerical adapter forwards time and iteration or node limits to HiGHS.
 

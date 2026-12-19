@@ -2,7 +2,7 @@
 
 Forma is a command-line language for applied mathematics. Define a function once, differentiate it, solve an equation, draw a curve and optimize a model with the same expression.
 
-**New to Forma?** [Set up the CLI on your machine](#run-forma-on-different-machines), then follow the [Forma Primer](docs/Forma-Primer.md) to turn a square sheet into a box with the largest possible volume.
+**New to Forma?** [Set up the CLI on your machine](#run-forma-on-different-machines), then follow the [Forma Primer](docs/Forma-Primer.md) to turn a square sheet into a box with the largest possible volume. For a specific topic, pick a [worked example](#worked-examples) or start with the [figure tutorial](docs/tutorials.md#preview-a-figure).
 
 Explore the diagrams and syntax checker in the [interactive Forma companion](https://faridani.github.io/forma/) or download the [standalone HTML file](docs/Forma-Companion.html) for offline use. The [Forma 0.1 draft specification](docs/Forma-Specification.md) describes the language, and the [CLI guide](docs/language.md) covers the implemented features.
 
@@ -221,7 +221,7 @@ Follow each link for the definitions, a complete example and the expected result
 
 This is an early implementation of the Forma 0.1 draft. The Python compiler produces a source-located syntax tree and a graph of type, shape, effect and guard judgments. The runtime interprets the checked program. SymPy and mpmath provide mathematical operations. The CLI does not emit native binaries.
 
-The supported subset includes exact numbers, guarded simplification, functions, records, scoped mutation, modules, tensors, symbolic calculus, real root finding, linear systems, selected differential equations, small optimization models and plots. General PDEs, arbitrary nonlinear constrained optimization and full type inference remain outside this release. The built-in proof checker and Lean source exporter cover a limited exact polynomial fragment. An optimizer's report and a checked proof have different meanings.
+The supported subset includes exact numbers, guarded simplification, functions, records, scoped mutation, modules, tensors, calculus, root isolation, linear and polynomial systems, selected differential equations, small optimization models and plots. General PDEs, arbitrary nonlinear constrained optimization and full type inference remain outside this release. The proof checker and Lean source exporter support selected exact polynomial arguments and finite case splits. Inspect the evidence in each report before relying on a result.
 
 ## Test and extend
 

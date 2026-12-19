@@ -1,10 +1,16 @@
-"""Exercise the published beginner lesson as one CLI session."""
+"""Exercise the primer as one session and the tutorials as independent lessons."""
 
+import json
 import re
+import shlex
 import subprocess
 import sys
 import unittest
+from importlib.util import find_spec
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from forma.runtime import Session
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -42,3 +48,46 @@ class PrimerTests(unittest.TestCase):
             self.run_cli("run", "examples/critical-points.forma"),
             ["cut volume", "2 128", "6 0", "left endpoint 0 0"],
         )
+
+    def test_tutorial_examples_in_fresh_sessions(self):
+        tutorials = (ROOT / "docs" / "tutorials.md").read_text(encoding="utf-8")
+        self.assertIn("```forma\n", tutorials)
+        for lesson in tutorials.split("\n## ")[1:]:
+            title = lesson.splitlines()[0]
+            with self.subTest(lesson=title), TemporaryDirectory() as tmp:
+                if "```sh\n" in lesson:
+                    continue
+                blocks = re.findall(
+                    r"^```(forma|text)\n(.*?)\n```$", lesson, re.MULTILINE | re.DOTALL
+                )
+                self.assertEqual(blocks[0][0], "forma")
+                source = blocks[0][1]
+                output = []
+                session = Session(output=output.append, output_dir=tmp)
+                if title == "Preview a figure":
+                    session.submit(source, mode="check")
+                    if find_spec("matplotlib"):
+                        session.submit(source)
+                        self.assertIn("gaps 0", "\n".join(output))
+                else:
+                    self.assertEqual([kind for kind, _ in blocks], ["forma", "text"])
+                    session.submit(source)
+                    self.assertEqual("\n".join(output), blocks[1][1])
+
+    def test_tutorial_cli_commands(self):
+        tutorials = (ROOT / "docs" / "tutorials.md").read_text(encoding="utf-8")
+        commands = re.findall(r"^```sh\n(.*?)\n```$", tutorials, re.MULTILINE | re.DOTALL)
+        results = []
+        for block in commands:
+            for line in block.splitlines():
+                name, *args = shlex.split(line)
+                self.assertEqual(name, "forma")
+                self.assertIn(args[0], ("check", "run"))
+                results.append(self.run_cli(*args))
+        obligations, summary, checked, box = results
+        self.assertIn("obligation: x != 0", obligations)
+        quotient = json.loads("\n".join(summary))["items"][-1]
+        self.assertEqual(quotient["type"], "Real")
+        self.assertEqual(quotient["obligations"], ["x != 0"])
+        self.assertTrue(checked[0].endswith("OK"))
+        self.assertIn("Autodiff slope & curvature at 2 0 -48", box)
