@@ -432,3 +432,25 @@ optimal 1 0
 The derivative is `(1-x)*exp(-x)`. It changes from positive to negative at 1. The optional solvers extra enables numerical fallback outside exact mode.
 
 An exact maximum requires a complete stationary set and endpoint comparisons. A numerical SLSQP fallback on supported smooth constraints gives a candidate without an exact global bound.
+
+## Track coupled motion
+
+With constant acceleration `a`, what is the position after one second? Use `motion.solution(1)` to read both unknowns in declaration order.
+
+```forma
+symbol t: Real
+unknown x(t: Real): Real
+unknown a(t: Real): Real
+p := ode([diff(x(t), t, 2) = a(t), diff(a(t), t) = 0], [x, a], t in interval(0, 1),
+         [x(0) = 0, subst(diff(x(t), t), t = 0) = 0, a(0) = 2])
+motion := solve(p)
+print(motion.solution(1))
+```
+
+```text
+[1, 2]
+```
+
+The acceleration stays at 2. Starting from rest, the velocity is `2*t` and the position is `t^2`. The solver uses the velocity internally, so the two entries in the result are position and acceleration.
+
+For a mixed-order ODE system, `solution(t)` returns one value per declared unknown in order. Internal derivative coordinates are omitted. Explicit numerical methods apply to the full first-order system.

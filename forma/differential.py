@@ -1436,7 +1436,11 @@ class Problem:
         for eq in eqs:
             for d in eq.atoms(sp.Derivative):
                 if d not in der_set:
-                    return unsupported("ODE systems support explicit first-order equations only")
+                    from .ode_systems import solve_higher_order_system
+
+                    return solve_higher_order_system(
+                        self, engine, eqs, conditions, unknowns, x, params, options, at, method
+                    )
         M = sp.Matrix([[eq.diff(d) for d in ders] for eq in eqs])
         if any(entry.has(sp.Derivative) for entry in M):
             return unsupported("ODE system must be linear in the first derivatives")

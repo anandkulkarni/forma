@@ -398,6 +398,7 @@ Choose a question below. Each link opens a short exercise with its own definitio
 - [Count roots in an interval](tutorials.md#count-roots-in-an-interval) · How many times does the sine curve meet `x/2`? Check coverage before counting the returned values.
 - [Differentiate a path](tutorials.md#differentiate-a-path) · Where does a moving point head next? Differentiate both coordinates of `[t,t^2]`, then evaluate at 2.
 - [Find a peak with exponential decay](tutorials.md#find-a-peak-with-exponential-decay) · When does `x*exp(-x)` stop growing? Compare the stationary point with both endpoints.
+- [Track coupled motion](tutorials.md#track-coupled-motion) · With constant acceleration `a`, what is the position after one second? Use `motion.solution(1)` to read both unknowns in declaration order.
 
 ## Keep going
 

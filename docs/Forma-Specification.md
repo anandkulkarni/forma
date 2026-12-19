@@ -1023,6 +1023,7 @@ Each example uses the definitions in its linked tutorial. These cases extend the
 - [Count roots in an interval](tutorials.md#count-roots-in-an-interval) · `solve(sin(x)=x/2, x in interval(-pi,pi))`. A complete interval result requires proof that no other admissible roots remain. An unresolved subinterval must prevent complete coverage.
 - [Differentiate a path](tutorials.md#differentiate-a-path) · `diff([t,t^2], t)`. Componentwise derivatives preserve array shape. One-sided real limits must respect the domain. Step derivatives exclude possible jumps.
 - [Find a peak with exponential decay](tutorials.md#find-a-peak-with-exponential-decay) · `exact(solve(Peak()))`. An exact maximum requires a complete stationary set and endpoint comparisons. A numerical SLSQP fallback on supported smooth constraints gives a candidate without an exact global bound.
+- [Track coupled motion](tutorials.md#track-coupled-motion) · `motion.solution(1)`. For a mixed-order ODE system, `solution(t)` returns one value per declared unknown in order. Internal derivative coordinates are omitted. Explicit numerical methods apply to the full first-order system.
 
 ### Diagnostics that teach the syntax
 

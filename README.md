@@ -213,6 +213,7 @@ Follow each link for the definitions, a complete example and the expected result
 | [Count roots in an interval](docs/tutorials.md#count-roots-in-an-interval) | `solve(sin(x)=x/2, x in interval(-pi,pi))` |
 | [Differentiate a path](docs/tutorials.md#differentiate-a-path) | `diff([t,t^2], t)` |
 | [Find a peak with exponential decay](docs/tutorials.md#find-a-peak-with-exponential-decay) | `exact(solve(Peak()))` |
+| [Track coupled motion](docs/tutorials.md#track-coupled-motion) | `motion.solution(1)` |
 
 ## Implementation status
 
