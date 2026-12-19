@@ -133,6 +133,18 @@ forma repl
 
 `display(fig)` writes a fresh `forma-N.svg` and prints the path and a text summary. To choose the directory, run `forma run examples/box.forma --output-dir figures`. Use `save(fig, "plot.png")` to specify a path directly. Scripts can load modules, print and write figures. Run trusted code only.
 
+### Preview a figure
+
+Install the `plots` extra and try this in the REPL. A figure is a description of a plot. Call `show` to see it.
+
+```forma
+symbol x: Real
+fig := plot(x*(12-2*x)^2, x in interval(0, 6))
+show(fig)
+```
+
+In a recent Windows Terminal, `show(fig)` draws inline using Sixel. On other interactive desktops it tries the default PNG viewer. Redirected output uses text. Choose explicitly with `show(fig, target: "viewer")`, `show(fig, target: "terminal")` or `show(fig, target: "text")`. The viewer prints the path of the PNG it leaves in the output directory. [Try the preview tutorial](docs/tutorials.md#preview-a-figure).
+
 ## Heat flow
 
 The [heat example](examples/heat.forma) models a rod with both ends held at zero temperature. The heatmap shows the rod cooling over time with `k = 1`. The curves track the midpoint for three values of `k`. A higher value makes the center cool faster.

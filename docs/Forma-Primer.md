@@ -155,6 +155,12 @@ In `critical := solve(slope = 0, …)`, the outer `:=` saves a report. The inner
 
 `complete` means the solver accounted for every solution in the requested domain. When coverage is `partial` or `unknown`, finding no values does not establish that there are no roots.
 
+### See the curve
+
+This optional step needs the `plots` extra. In the same REPL, type `fig := plot(volume(x), x in interval(0, 6))`. Entering `fig` shows `<Figure>` because you built a picture you can reuse. Enter **`show(fig)`** to see the picture. Look for the peak above 2.
+
+Try `show(fig, target: "viewer")` to open a PNG in the default app or `show(fig, target: "text")` for a rough sketch. In a Sixel terminal, `show(fig, target: "terminal")` draws inline. To keep a named copy use `save(fig, "volume.png")`. [Try all the preview modes](tutorials.md#preview-a-figure).
+
 ## 5. Print each critical point
 
 ### Find the type of an expression

@@ -201,10 +201,11 @@ Default exact solver conclusions have `solver_report` evidence. With `guarantee:
 ```forma
 symbol x: Real
 curve := plot([sin(x), cos(x)], x in interval(0, 2*pi))
+show(curve, target: "text")
 save(curve + labels(title: "Two waves"), "waves.svg")
 ```
 
-The optional renderer works without a GUI. Formula plots and parametric paths accept a constant color such as `color: "crimson"`. For a single table column, use `plot(readings, x: "temp") + histogram(bins: 20)`. Other table geometries include `line()`, `points()`, `bars()` and `band(...)`. Add `facet("run")`, `labels(...)`, `scale(y: "log")` or a theme such as `theme("minimal")`, `theme("classic")` or `theme("paper")`.
+The optional renderer works without a GUI. See [preview modes](tutorials.md#preview-a-figure) for automatic, viewer, Sixel and text output. Formula plots and parametric paths accept a constant color such as `color: "crimson"`. For a single table column, use `plot(readings, x: "temp") + histogram(bins: 20)`. Other table geometries include `line()`, `points()`, `bars()` and `band(...)`. Add `facet("run")`, `labels(...)`, `scale(y: "log")` or a theme such as `theme("minimal")`, `theme("classic")` or `theme("paper")`.
 
 Heatmaps, contours and surfaces mask excluded samples and count them in `gaps`. Curves split at known exclusions and intervals where adaptive refinement runs out of steps. A finite grid can miss features between samples. Some periodic discontinuities or symbolic domains cannot be isolated. A chart has no proof status.
 

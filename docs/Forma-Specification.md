@@ -335,7 +335,7 @@ A block creates a scope and returns its last expression, or `Unit` after a decla
 - A decided `if` evaluates only its selected branch. Check both branch types and use their least compatible common type. Pure symbolic conditions may leave a piecewise expression. Preserve each branch's own domain.
 - An unresolved condition cannot choose between effects, control a `while` loop or decide which cell updates occur. Report `E_UNDECIDED`. `and` and `or` short-circuit on a decisive left operand. Keep symbolic logic pure.
 - An ordinary function cannot perform I/O, mutate external state, inspect a clock or draw from an implicit random stream. Local computation with isolated mutation is allowed. Reproducible sampling requires an explicit seed.
-- A `proc` declares effects. Only a procedure or top-level driver can call an effectful operation such as `display`, `save` or `print`. The mathematical part of a model, plot or theorem must remain pure.
+- A `proc` declares effects. Only a procedure or top-level driver can call an effectful operation such as `show`, `display`, `save` or `print`. The mathematical part of a model, plot or theorem must remain pure.
 
 ```forma
 proc report(x: Real) {
@@ -724,10 +724,12 @@ For a single minimization objective, let `P` be an incumbent upper bound and `D`
 symbol x: Real
 volume(x) := x*(12 - 2*x)^2
 figure := plot(volume(x), x in interval(0, 6))
-display(figure)
+show(figure)
 ```
 
-The first argument supplies the vertical quantity. The second supplies a variable and its horizontal domain. Forma draws a labeled curve and selects a readable scale. `plot` builds a pure figure value. A notebook can display the value as its final cell output. `display` and `save` explicitly request rendering.
+The first argument supplies the vertical quantity. The second supplies a variable and its horizontal domain. Forma draws a labeled curve and selects a readable scale. `plot` builds a pure figure value. A notebook can display the value as its final cell output. `show`, `display` and `save` explicitly request rendering.
+
+`show(figure, target: "auto")` returns `Unit`. It prefers inline graphics on recognized Sixel terminals, then a desktop viewer, with text as the fallback. `show(figure, target: "terminal")` requests Sixel on an interactive terminal. Both modes use plain text when redirected. `show(figure, target: "text")` requests a character preview and summary. `show(figure, target: "viewer")` opens a fresh PNG in the default application and prints its path. An explicit viewer launch failure is `E_IO`. Invalid targets are `E_ARG`. Optional `width` and `height` set the raster dimensions in pixels, each from 100 through 8192. The terminal may shrink the preview to fit. `display(figure)` writes a fresh SVG and reports the path and summary.
 
 ### Add layers only when needed
 

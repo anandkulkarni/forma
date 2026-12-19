@@ -1,0 +1,26 @@
+# Forma tutorials
+
+Start with the [installation guide](../README.md#run-forma-on-different-machines). Each exercise starts in a fresh session. You can paste a block into `forma repl` or save it in a file and run `forma run lesson.forma`. Read the [primer](Forma-Primer.md) for a continuous first lesson.
+
+## Preview a figure
+
+Install the renderer once with `python -m pip install -e ".[plots]"` in the activated environment. Try a square sheet with 12-unit sides.
+
+```forma
+symbol x: Real
+volume(t) := t*(12-2*t)^2
+fig := plot(volume(x), x in interval(0,6)) + labels(title: "Box volume")
+show(fig)
+```
+
+The graph peaks at a cut of 2. Reuse the same figure to compare output formats.
+
+| Try | What to expect |
+| --- | --- |
+| `show(fig, target: "terminal")` | Inline Sixel graphics. Use a compatible terminal, such as Windows Terminal 1.22 or newer. |
+| `show(fig, target: "viewer", width: 1000, height: 600)` | The system opens a new PNG and Forma prints its path. The file stays available after the REPL exits. |
+| `show(fig, target: "text")` | A small Unicode sketch and a series summary, useful over a remote shell. |
+| `display(fig)` | A numbered SVG in the output directory and a text summary. |
+| `save(fig, "volume.png")` | A PNG with the filename you chose. |
+
+Automatic mode uses the Windows Terminal session marker or a Sixel terminal name, then tries the system viewer on a desktop. It uses text if the viewer fails or if output is redirected. Explicit terminal output also becomes text when redirected. For an older console, choose text or the viewer directly. PowerShell can run inside different terminal applications.
