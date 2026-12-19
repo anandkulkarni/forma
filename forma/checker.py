@@ -1043,6 +1043,11 @@ class Checker:
                 return ANY
             if callable_diff:
                 return derivative_type
+            if x.dims and name in ("diff", "limit"):
+                elem = Type("Complex") if unlift(x.element).name in ("Complex", "Imaginary") else REAL
+                if x.element.name == "Approx":
+                    elem = Type("Approx", (elem,))
+                return array(x.dims, elem)
             return Type("Complex") if x.name in ("Complex", "Imaginary") else REAL
         if name == "grad" and vals[1].dims:
             return array(vals[1].dims, derivative_type)

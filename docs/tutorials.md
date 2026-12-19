@@ -390,3 +390,23 @@ set(3)
 Zero is one crossing. Odd symmetry pairs the other two. With integer inputs the solver can enumerate the finite interval instead.
 
 A complete interval result requires proof that no other admissible roots remain. An unresolved subinterval must prevent complete coverage.
+
+## Differentiate a path
+
+Where does a moving point head next? Differentiate both coordinates of `[t,t^2]`, then evaluate at 2.
+
+```forma
+symbol t: Real
+velocity := diff([t,t^2], t)
+print(typeOf(velocity), subst(velocity, t=2))
+print(limit(sqrt(t), t, 0, side: "right"))
+```
+
+```text
+Vec[2, Real] [1, 4]
+0
+```
+
+The square root approaches zero from the right. Trying the left side leaves its real domain.
+
+Componentwise derivatives preserve array shape. One-sided real limits must respect the domain. Step derivatives exclude possible jumps.

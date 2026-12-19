@@ -211,6 +211,7 @@ Follow each link for the definitions, a complete example and the expected result
 | [Watch a square plate cool](docs/tutorials.md#watch-a-square-plate-cool) | `temperature.solution(1/2, 1/2, 1)` |
 | [Choose a branch from an assumption](docs/tutorials.md#choose-a-branch-from-an-assumption) | `near([1,2], [1,2.001], atol: 0.01)` |
 | [Count roots in an interval](docs/tutorials.md#count-roots-in-an-interval) | `solve(sin(x)=x/2, x in interval(-pi,pi))` |
+| [Differentiate a path](docs/tutorials.md#differentiate-a-path) | `diff([t,t^2], t)` |
 
 ## Implementation status
 

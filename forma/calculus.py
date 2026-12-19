@@ -88,6 +88,8 @@ def _piecewise_derivative(expr, result, x, order):
 def derivative(v, x, order, at):
     if order < 0:
         raise FormaError(at, "E_DOMAIN", "Derivative order must be nonnegative.")
+    if isinstance(v, tuple):
+        return tuple(derivative(item, x, order, at) for item in v)
     if order == 0:
         return v
     expr = term(v, at)
@@ -95,7 +97,15 @@ def derivative(v, x, order, at):
     for node in expr.atoms(sp.Abs):
         if node.has(x):
             guards.append(sp.Ne(node.args[0], 0))
-    result = expr.diff(x, order)
+    # Hold locally constant steps fixed, even for composed arguments. Otherwise
+    # SymPy can leave an unevaluated Subs(Derivative(...)) in the result.
+    steps = {}
+    for node in expr.atoms(sp.floor, sp.ceiling):
+        if node.has(x):
+            arg = node.args[0]
+            guards.append(sp.Ne(arg, sp.floor(arg)))
+            steps[node] = sp.Dummy(integer=True)
+    result = expr.xreplace(steps).diff(x, order).xreplace({v: k for k, v in steps.items()})
     if expr.has(sp.Piecewise):
         result, boundaries = _piecewise_derivative(expr, result, x, order)
         guards.extend(boundaries)
@@ -103,6 +113,61 @@ def derivative(v, x, order, at):
     if den.has(x):
         guards.append(sp.Ne(den, 0))
     return scalar(result, v, guards=guards, at=at)
+
+
+def _limit_side_guard_violated(guards, x, point, direction):
+    """Return True if an x-dependent inequality guard is violated on the approached side."""
+    for g in guards:
+        if not isinstance(
+            g, (sp.StrictGreaterThan, sp.GreaterThan, sp.StrictLessThan, sp.LessThan)
+        ):
+            continue
+        if g.free_symbols != {x}:
+            continue
+        if isinstance(g, (sp.StrictGreaterThan, sp.GreaterThan)):
+            diff = g.lhs - g.rhs
+            strict = isinstance(g, sp.StrictGreaterThan)
+        else:
+            diff = g.rhs - g.lhs
+            strict = isinstance(g, sp.StrictLessThan)
+        try:
+            s_lim = sp.limit(sp.sign(diff), x, point, dir=direction)
+        except (NotImplementedError, ValueError, TypeError):
+            continue
+        if isinstance(s_lim, sp.AccumBounds):
+            if (strict and s_lim.min <= 0) or (not strict and s_lim.min < 0):
+                return True
+        elif s_lim == -1 or (strict and s_lim == 0):
+            return True
+    return False
+
+
+def _scalar_limit(v, x, point_val, point, dirs, at):
+    if isinstance(v, tuple):
+        return tuple(_scalar_limit(item, x, point_val, point, dirs, at) for item in v)
+    expr = term(v, at)
+    remaining = tuple(g for g in v.guards if x not in g.free_symbols)
+    results = []
+    for d in dirs:
+        if not point.free_symbols and _limit_side_guard_violated(v.guards, x, point, d):
+            raise FormaError(at, "E_DOMAIN", "Expression is undefined on the approached side.")
+        try:
+            res = sp.limit(expr, x, point, dir=d)
+        except (NotImplementedError, ValueError, TypeError) as exc:
+            raise FormaError(at, "E_UNSUPPORTED", "Could not evaluate limit symbolically.") from exc
+        if isinstance(res, sp.AccumBounds) or res.has(sp.AccumBounds):
+            raise FormaError(at, "E_DOMAIN", "Limit oscillates and does not exist.")
+        if res in (sp.nan, sp.zoo) or res.has(sp.nan, sp.zoo):
+            raise FormaError(at, "E_DOMAIN", "Limit does not exist.")
+        if res.has(sp.Limit):
+            raise FormaError(at, "E_UNSUPPORTED", "Could not evaluate limit symbolically.")
+        results.append(res)
+    if len(results) > 1 and results[0] != results[1]:
+        both_finite = results[0].is_finite is not False and results[1].is_finite is not False
+        if not both_finite or sp.simplify(results[0] - results[1]) != 0:
+            raise FormaError(at, "E_DOMAIN", "One-sided limits disagree.")
+    out_trace = {"kind": "approximate"} if v.approximate else None
+    return scalar(results[0], point_val, guards=remaining, trace=out_trace, at=at)
 
 
 def calculate(engine, name, args, opts, at):
@@ -122,6 +187,12 @@ def calculate(engine, name, args, opts, at):
         xs = [variable(w, at) for w in var]
         if len(set(xs)) != len(xs):
             raise FormaError(at, "E_ARG", "Derivative variables must be distinct.")
+        if name in ("grad", "hessian") and not isinstance(v, Scalar):
+            raise FormaError(at, "E_TYPE", f"{name} expects a scalar expression.")
+        if name == "jacobian" and (
+            not isinstance(v, tuple) or not all(isinstance(item, Scalar) for item in v)
+        ):
+            raise FormaError(at, "E_TYPE", "jacobian expects a vector of scalar expressions.")
 
         def row(f):
             return tuple(derivative(f, x, 1, at) for x in xs)
@@ -132,18 +203,15 @@ def calculate(engine, name, args, opts, at):
     x = variable(var, at)
     if name == "diff":
         return derivative(v, x, integer(more[0], at) if more else 1, at)
-    expr = term(v, at)
-    remaining = tuple(g for g in v.guards if x not in g.free_symbols)
     if name == "limit":
         point = term(more[0], at)
         side = opts.get("side", "both")
         if side not in ("left", "right", "both"):
             raise FormaError(at, "E_ARG", "Use left, right or both for side.")
         dirs = {"left": "-", "right": "+", "both": "-+"}[side]
-        results = [sp.limit(expr, x, point, dir=d) for d in dirs]
-        if len(results) > 1 and results[0] != results[1]:
-            raise FormaError(at, "E_DOMAIN", "One-sided limits disagree.")
-        return scalar(results[0], more[0], guards=remaining, at=at)
+        return _scalar_limit(v, x, more[0], point, dirs, at)
+    expr = term(v, at)
+    remaining = tuple(g for g in v.guards if x not in g.free_symbols)
     if not more:
         if opts:
             raise FormaError(at, "E_UNSUPPORTED", "Options apply only to definite integrals.")
