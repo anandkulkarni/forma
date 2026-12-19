@@ -169,6 +169,26 @@ forma run examples/spikey.forma
 
 The [Spikey tutorial](docs/tutorials.md#render-mathematica-15-spikey) builds 60 faces, tiles each with 52 triangles and explains how to change the camera, bevels and colors. Compare it with Wolfram’s [version 15 reference](https://resources.wolframcloud.com/FunctionRepository/resources/SpikeyData/).
 
+## Count perfect matchings
+
+Four people each draw a different name. How many assignments avoid drawing
+one's own name? Put a 1 at each allowed person-name pair and a 0 elsewhere.
+
+```forma
+A := [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+print(permanent(A), det(A))
+```
+
+The permanent counts all 9 assignments. The determinant weights each by
+its permutation sign, giving 3 double transpositions minus 6 four-cycles,
+or -3. For general square numeric matrices, both operations sum products
+with one entry from each row and column. Only `det` alternates signs.
+
+Both accept symbolic entries and retain domain conditions. `permanent`
+uses subset dynamic programming with O(n 2^n) arithmetic operations and
+O(2^n) stored values. It accepts orders up to 12. Symbolic expressions can
+grow quickly even within this limit.
+
 ## Read a handwritten line
 
 Start with [one neuron](examples/handwriting/neuron.forma). Then use [the handwriting tutorial](docs/handwriting.md) to train a character recognizer from scratch. The [network and loss](examples/handwriting/Ink.forma) are Forma functions. The optional tensor runtime runs the backward pass and Adam on CPU or CUDA.
