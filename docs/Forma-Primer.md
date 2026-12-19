@@ -128,6 +128,24 @@ Notice both operators in `critical := solve(slope = 0, …)`. The outer `:=` sav
 
 ## 5. Print each critical point
 
+### Find the type of an expression
+
+Use `typeOf` to ask which type the compiler can infer. This works with a name or a formula.
+
+```forma
+print(typeOf(1/3), typeOf(slope))
+print(typeOf(set(2, 6)), typeOf([2, 6]))
+print(typeOf(critical.values))
+```
+
+```text
+Rat Real
+Set[Int] Vec[2, Int]
+?
+```
+
+`Rat` means a rational number. `Vec[2, Int]` means a vector of two integers. The `?` means the compiler could not infer a type for that report field. `typeOf` never runs its argument. To inspect the actual result, use `print(critical.values)`, which showed `set(2, 6)` above. For a scalar, `info(slope).kind` also tells you that the expression is symbolic.
+
 ### What a set means
 
 `critical.values` is a set. It keeps distinct answers and promises no order. A sequence keeps order and repetitions. Adding one per member counts this set.
