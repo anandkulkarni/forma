@@ -200,6 +200,7 @@ Follow each link for the definitions, a complete example and the expected result
 | --- | --- |
 | [Solve two equations together](docs/tutorials.md#solve-two-equations-together) | `solve([x+y=5, x*y=6], [x,y])` |
 | [Choose a whole number](docs/tutorials.md#choose-a-whole-number) | `solve(Stock(), guarantee: "verified")` |
+| [Find a temperature on a plate](docs/tutorials.md#find-a-temperature-on-a-plate) | `a.solution(1/2, 1/2)` |
 
 ## Implementation status
 

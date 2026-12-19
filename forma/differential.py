@@ -686,27 +686,56 @@ class Problem:
                         )
                     return unsupported("no closed separation-of-variables solution")
             elif eq.coeff(utt).is_zero is False and eq.coeff(ut) == 0:
-                ratio = sp.simplify(-eq.coeff(uxx) / eq.coeff(utt))
+                c_tt = eq.coeff(utt)
+                c_xx = eq.coeff(uxx)
+                ratio = sp.simplify(-c_xx / c_tt)
+                rem = sp.simplify(eq - c_tt * (utt - ratio * uxx))
                 if (
-                    ratio.has(AppliedUndef, sp.Derivative)
-                    or sp.simplify(eq - eq.coeff(utt) * (utt - ratio * uxx)) != 0
+                    c_tt.has(AppliedUndef, sp.Derivative)
+                    or ratio.has(AppliedUndef, sp.Derivative)
+                    or rem.has(AppliedUndef, sp.Derivative)
                 ):
-                    return unsupported("expected a 1D wave or 2D Laplace equation")
+                    return unsupported("expected a 1D wave, 2D Laplace or 2D Poisson equation")
                 if sp.simplify(ratio + 1) == 0:
-                    # 2D Laplace equation u_xx + u_yy = 0 on rectangle [x0, x1] x [y0, y1].
-                    if inexact:
-                        return unsupported("the rectangular Laplace solver requires exact data")
+                    # 2D Laplace or Poisson equation u_xx + u_yy = source on [x0, x1] x [y0, y1].
+                    source = sp.simplify(-rem / c_tt)
                     if method != "auto":
-                        return unsupported("numerical time stepping does not apply to Laplace PDEs")
+                        return unsupported(
+                            "numerical time stepping does not apply to elliptic PDEs"
+                        )
                     extracted, error = _extract_laplace_conditions(
                         conditions, self.applied, x, t, space, time
                     )
                     if error is not None:
                         return unsupported(error)
-                    result = self._solve_laplace(x, t, space, time, *extracted)
-                    if result is None:
-                        return unsupported("no closed separation-of-variables Laplace solution")
-                    route = "separation of variables"
+                    from .elliptic import solve_elliptic_fd, solve_elliptic_symbolic
+
+                    result = None
+                    if not inexact:
+                        result = solve_elliptic_symbolic(
+                            self, x, t, space, time, source, *extracted
+                        )
+                    if result is not None:
+                        route = "separation of variables" if source == 0 else "elliptic exact"
+                    elif engine.mode != "exact" and not params and backend == "auto":
+                        return solve_elliptic_fd(
+                            self,
+                            engine,
+                            x,
+                            t,
+                            space,
+                            time,
+                            source,
+                            extracted,
+                            at,
+                            reason="approximate inputs"
+                            if inexact
+                            else "no closed elliptic solution",
+                        )
+                    else:
+                        return unsupported("no closed elliptic PDE solution")
+                elif rem != 0:
+                    return unsupported("expected a 1D wave, 2D Laplace or 2D Poisson equation")
                 else:
                     # 1D Wave equation u_tt = c^2 * u_xx.
                     if method == "crank_nicolson":

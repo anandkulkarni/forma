@@ -271,3 +271,25 @@ print(r.point.n, r.objectives.miss, r.evidence)
 Here 2 is one third away and 3 is two thirds away. With several coupled decisions, rounding each coordinate of a continuous solution can miss the optimum.
 
 A checked integer quadratic optimum needs a feasible integer point and bounds covering all branches. An interrupted search cannot claim a complete certificate.
+
+## Find a temperature on a plate
+
+How hot is the center of a square with cool edges? Use `pde` to prescribe the Laplacian and all four edge values.
+
+```forma
+symbol x: Real, y: Real
+unknown u(x: Real, y: Real): Real
+plate := pde(diff(u(x,y),x,2) + diff(u(x,y),y,2) = -2*pi^2*sin(pi*x)*sin(pi*y), u,
+             [x in interval(0,1), y in interval(0,1)],
+             [u(0,y)=0, u(1,y)=0, u(x,0)=0, u(x,1)=0])
+a := solve(plate)
+print(a.solution(1/2,1/2), a.residual)
+```
+
+```text
+1 0
+```
+
+The function `sin(pi*x)*sin(pi*y)` is zero on the boundary. Each second derivative contributes a factor of `-pi^2`.
+
+The exact solution must satisfy all four edges and the source equation. The five-point finite difference fallback is approximate.
