@@ -181,6 +181,7 @@ Follow each link for the definitions, a complete example and the expected result
 | [Predict a vector length](docs/tutorials.md#predict-a-vector-length) | `typeOf(twice(3, [2, 4, 6]))` |
 | [Approach an open boundary](docs/tutorials.md#approach-an-open-boundary) | `solve(Cut()).bound` |
 | [Compare two time steppers](docs/tutorials.md#compare-two-time-steppers) | `solve(decay, method: "rk45")` |
+| [Prove a distance bound](docs/tutorials.md#prove-a-distance-bound) | `verify(distance).status` |
 
 ## Implementation status
 

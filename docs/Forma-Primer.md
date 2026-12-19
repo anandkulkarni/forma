@@ -372,6 +372,7 @@ Choose a question below. Each link opens a short exercise with its own definitio
 - [Predict a vector length](tutorials.md#predict-a-vector-length) · Can Forma know the length before computing a result? Use `Vec[n, Real]` to link the vector to its first argument.
 - [Approach an open boundary](tutorials.md#approach-an-open-boundary) · Does a smallest positive cut exist? Compare `r.bound` with `r.hasPoint` before reading a point.
 - [Compare two time steppers](tutorials.md#compare-two-time-steppers) · How much remains after one time unit? Use `near` to compare two numerical solutions with `exp(-1)`.
+- [Prove a distance bound](tutorials.md#prove-a-distance-bound) · Can a distance be negative? Ask `verify` to check both signs of a real number.
 
 ## Keep going
 

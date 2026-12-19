@@ -70,9 +70,12 @@ class ProofSweepTests(unittest.TestCase):
         self.assertEqual(
             verify("theorem t(x:Real) prove x^3>=0 by nonnegative")["status"], "failed"
         )
-        r = verify("theorem t(x:Real) prove abs(x)>=0 by nonnegative")
+        self.assertEqual(
+            verify("theorem t(x:Real) prove abs(x)>=0 by nonnegative")["status"], "verified"
+        )
+        r = verify("theorem t(x:Real) prove sin(x)>=-1 by nonnegative")
         self.assertEqual(r["status"], "unsupported")
-        self.assertIn("unsupported function abs", r["goals"])
+        self.assertIn("unsupported function sin", r["goals"])
 
     def test_denominator_obligation_survives_given_neq(self):
         # Spec A13: the nonzero obligation is retained; a stated x != 0

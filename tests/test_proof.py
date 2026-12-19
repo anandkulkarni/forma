@@ -74,14 +74,15 @@ class ProofTests(unittest.TestCase):
         self.assertEqual(bad["status"], "failed")
 
     def test_negation_and_strict_hypotheses(self):
-        # §13. Negating a disjunction yields both inequalities. A negated
-        # comparison chain instead denotes a disjunction and must stay open.
+        # §13. Negating a disjunction yields both inequalities, and negating a
+        # comparison chain yields the corresponding disjunction.
         for statement, status in (
             ("given not (x<0 or x>1) prove 0<=x<=1", "verified"),
             ("given not (x<=0) prove x>0", "verified"),
             ("given not (x=0) prove x!=0", "verified"),
             ("given not (x<0) prove x>0", "failed"),
-            ("given not (0<x<1) prove x<=0", "unsupported"),
+            ("given not (0<x<1) prove x<=0", "failed"),
+            ("given not (0<x<1) prove x<=0 or x>=1", "verified"),
         ):
             with self.subTest(statement=statement):
                 src = f"theorem t(x:Real) {statement} by order"
@@ -331,3 +332,130 @@ class ProofTests(unittest.TestCase):
                 text, arts = translate_program(prog, counterexamples={"claim": witness})
                 self.assertEqual(arts["claim"].status, "unsupported")
                 self.assertNotIn("theorem claim_refuted", text)
+
+    def test_piecewise_abs_disjunctions_reductions_and_local_blocks(self):
+        # Verified theorems using abs, if-then-else, disjunctions, sum/product/mean,
+        # top-level scalar constants, and pure do { ... } blocks.
+        src = """
+        scale := 1/2
+        clamp(x: Real): Real := if x < 0 then 0 else if x > 1 then 1 else x
+        theorem absNonneg(x: Real) prove abs(x) >= 0 by order
+        theorem absNonnegHint(x: Real) prove abs(x) >= 0 by nonnegative
+        theorem absSq(x: Real) prove abs(x)^2 = x^2 by ring
+        theorem absProd(x: Real) prove abs(x) * abs(x) = x^2 by ring
+        theorem absTriangle(x: Real, y: Real) prove abs(x + y) <= abs(x) + abs(y) by order
+        theorem absPos(x: Real) given x >= 1 prove abs(x) = x by ring
+        theorem clampBounds(x: Real) prove 0 <= clamp(x) <= 1 by order
+        theorem disjGiven(x: Real) given x <= -1 or x >= 1 prove abs(x) >= 1 by order
+        theorem trichotomy(x: Real) prove x < 0 or x = 0 or x > 0 by order
+        theorem sumLin(x: Real) prove sum(i in 1..5, i * x) = 15 * x by ring
+        theorem prodCubic(x: Real) prove product(i in 1..3, x - i) = x^3 - 6*x^2 + 11*x - 6 by ring
+        theorem meanSq(x: Real) prove mean(i in 1..4, (x - i)^2) >= 0 by squares
+        theorem blockConst(x: Real) prove do { u := x - scale; u^2 >= 0 } by squares
+        theorem negAbs(x: Real) prove not (abs(x) < 0) by order
+        """
+        reports = Session().submit(src, file="ext.forma", mode="verify")
+        for name in (
+            "absNonneg",
+            "absNonnegHint",
+            "absSq",
+            "absProd",
+            "absTriangle",
+            "absPos",
+            "clampBounds",
+            "disjGiven",
+            "trichotomy",
+            "sumLin",
+            "prodCubic",
+            "meanSq",
+            "blockConst",
+            "negAbs",
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(reports[name]["status"], "verified")
+
+        # REPL verify(...) also recognizes unshadowed abs/sum/product/mean cleanly.
+        s = Session()
+        s.submit("theorem tAbs(x: Real, y: Real) prove abs(x + y) <= abs(x) + abs(y) by order")
+        self.assertEqual(s.submit("verify(tAbs).status"), "verified")
+        # Shadowing abs by a user definition uses the user's definition, not builtin abs.
+        shadow = Session().submit(
+            "abs(t: Real): Real := t; theorem badShadow(x: Real) prove abs(x) >= 0 by order",
+            mode="verify",
+        )
+        self.assertEqual(shadow["badShadow"]["status"], "failed")
+
+        # Soundness: inconsistent given does NOT allow ring to vacuously prove abs(x) = 999.
+        trick = Session().submit(
+            "theorem trick(x: Real) given x > 1 and x < 0 prove abs(x) = 999 by ring",
+            mode="verify",
+        )
+        self.assertEqual(trick["trick"]["status"], "failed")
+
+        # Empty mean range emits a definedness obligation.
+        empty_mean = Session().submit(
+            "theorem em(x: Real) prove mean(i in 5..1, x) = 0 by ring",
+            mode="verify",
+        )
+        self.assertEqual(empty_mean["em"]["status"], "open")
+        self.assertIn("nonempty mean range", empty_mean["em"]["goals"])
+
+        # Refutation works on abs, piecewise, disjunctions and finite sums.
+        s2 = Session()
+        s2.submit(
+            """
+            theorem absEqFalse(x: Real, y: Real) prove abs(x + y) = abs(x) + abs(y)
+            theorem disjFalse(x: Real) given x <= -1 or x >= 1 prove x >= 0
+            theorem sumFalse(x: Real) prove sum(i in 1..3, i * x) = 5 * x
+            """
+        )
+        r_abs = s2.submit("verify(absEqFalse, refute: true)")
+        self.assertEqual(r_abs["status"], "refuted")
+        cx = r_abs["counterexample"]["x"].term
+        cy = r_abs["counterexample"]["y"].term
+        self.assertNotEqual(abs(cx + cy), abs(cx) + abs(cy))
+
+        r_disj = s2.submit("verify(disjFalse, refute: true)")
+        self.assertEqual(r_disj["status"], "refuted")
+        self.assertLessEqual(r_disj["counterexample"]["x"].term, -1)
+
+        r_sum = s2.submit("verify(sumFalse, refute: true)")
+        self.assertEqual(r_sum["status"], "refuted")
+        self.assertNotEqual(r_sum["counterexample"]["x"].term, 0)
+
+    def test_lean4_export_for_abs_if_reductions_and_refutations(self):
+        from forma.compiler import Compiler
+        from forma.lean import translate_program
+        from forma.proof import verify_program
+
+        src = """
+        c := 2
+        theorem absTri(x: Real, y: Real) prove abs(x + y) <= abs(x) + abs(y) by order
+        theorem clampPos(x: Real) prove (if x >= 0 then x else -x) >= 0 by order
+        theorem sumId(x: Real) prove sum(i in 1..3, i * x) = (3 * c) * x by ring
+        theorem absBad(x: Real, y: Real) prove abs(x + y) = abs(x) + abs(y)
+        """
+        prog = Compiler().compile(src, "ext.forma")
+        reports = verify_program(prog, refute=True)
+        cex = {
+            k: {p: v.term for p, v in r["counterexample"].items()}
+            for k, r in reports.items()
+            if r["status"] == "refuted"
+        }
+        # Convert SymPy Rationals to Fractions for translate_program.
+        from fractions import Fraction
+
+        cex_f = {
+            k: {p: Fraction(int(v.p), int(v.q)) for p, v in d.items()} for k, d in cex.items()
+        }
+        lean_text, arts = translate_program(prog, "ext.forma", counterexamples=cex_f)
+        self.assertEqual(arts["absTri"].status, "translated")
+        self.assertIn("|((x) + (y))|", arts["absTri"].lean_source)
+        self.assertIn("split_ifs", arts["absTri"].lean_source)
+        self.assertEqual(arts["clampPos"].status, "translated")
+        self.assertIn("if ((x ≥ (0 : ℝ))) then (x) else ((-(x)))", arts["clampPos"].lean_source)
+        self.assertEqual(arts["sumId"].status, "translated")
+        self.assertEqual(arts["absBad"].status, "refuted")
+        self.assertIn("theorem absBad_refuted", lean_text)
+        self.assertNotIn("sorry", lean_text)
+        self.assertNotIn("exact ?_", lean_text)

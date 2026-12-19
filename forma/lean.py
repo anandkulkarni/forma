@@ -14,8 +14,9 @@ from tempfile import TemporaryDirectory
 
 from .types import bind_args
 
-LEAN_MAPPING_VERSION = "forma-lean4-2"
+LEAN_MAPPING_VERSION = "forma-lean4-3"
 SUPPORTED_TYPES = {"Real": "ℝ", "Int": "ℤ", "Rat": "ℚ"}
+_MAX_REDUCTION = 64
 TACTICS = {
     "ring": "ring",
     "order": "linarith",
@@ -59,10 +60,28 @@ def _ident(name):
     return name
 
 
-def _tactic(hint, prop):
+def _tactic(hint, prop, has_cases=False):
     if hint not in TACTICS:
         raise LeanUnsupported("unsupported proof hint")
     tactic = TACTICS[hint]
+    if has_cases or "if " in prop or "|" in prop or " ∨ " in prop:
+        if hint == "ring":
+            tactic = "first | ring | (simp only [abs_eq_max_neg, max_def]; split_ifs at * <;> ring)"
+        elif hint == "order":
+            tactic = (
+                "first | linarith | (simp only [abs_eq_max_neg, max_def] at *; "
+                "split_ifs at * <;> linarith)"
+            )
+        elif hint == "squares":
+            tactic = (
+                "first | positivity | (simp only [abs_eq_max_neg, max_def] at *; "
+                "split_ifs at * <;> positivity)"
+            )
+        else:
+            tactic = (
+                "first | positivity | nlinarith | (simp only [abs_eq_max_neg, max_def] at *; "
+                "split_ifs at * <;> first | positivity | nlinarith)"
+            )
     if " ∧ " in prop:
         return f"repeat' first | ({tactic}) | constructor"
     return tactic
@@ -87,15 +106,34 @@ class _Translator:
         self.obligations = []
         self.steps = 0
 
-    def _const_fraction(self, n):
+    def _const_fraction(self, n, variables=None, context=None, active=()):
         if n.tag == "number":
             return Fraction(n.value)
+        if n.tag == "name":
+            if variables and n.value in variables:
+                val = variables[n.value]
+                if isinstance(val, Fraction):
+                    return val
+                return None
+            if context and n.value in context:
+                defn = context[n.value]
+                if (
+                    hasattr(defn, "node")
+                    and defn.node.tag == "def"
+                    and defn.node.args[0] is None
+                    and id(defn) not in active
+                ):
+                    return self._const_fraction(
+                        defn.node.args[-1], {}, defn.env, (*active, id(defn))
+                    )
+            return None
         if n.tag == "unary" and n.value in ("+", "-"):
-            inner = self._const_fraction(n.args[0])
+            inner = self._const_fraction(n.args[0], variables, context, active)
             if inner is not None:
                 return inner if n.value == "+" else -inner
         if n.tag == "binary" and n.value in ("+", "-", "*", "/"):
-            a, b = self._const_fraction(n.args[0]), self._const_fraction(n.args[1])
+            a = self._const_fraction(n.args[0], variables, context, active)
+            b = self._const_fraction(n.args[1], variables, context, active)
             if a is not None and b is not None:
                 if n.value == "+":
                     return a + b
@@ -106,6 +144,37 @@ class _Translator:
                 if b != 0:
                     return a / b
         return None
+
+    def _range_values(self, domain, variables, context, active):
+        def const_int(node):
+            q = self._const_fraction(node, variables, context, active)
+            if q is None or q.denominator != 1:
+                raise LeanUnsupported("reduction requires a finite literal integer range")
+            return q.numerator
+
+        if domain.tag == "binary" and domain.value == "..":
+            lo, hi, step = const_int(domain.args[0]), const_int(domain.args[1]), 1
+        elif (
+            domain.tag == "call"
+            and domain.args[0].tag == "name"
+            and domain.args[0].value == "range"
+            and "range" not in variables
+            and "range" not in context
+        ):
+            pos = [v for v in domain.args[1:] if v.tag != "option"]
+            kw = {v.value: v.args[0] for v in domain.args[1:] if v.tag == "option"}
+            if len(pos) != 2 or kw.keys() - {"step"}:
+                raise LeanUnsupported("reduction requires a finite literal integer range")
+            lo, hi = const_int(pos[0]), const_int(pos[1])
+            step = const_int(kw["step"]) if "step" in kw else 1
+        else:
+            raise LeanUnsupported("reduction requires a finite literal integer range")
+        if step == 0:
+            raise LeanUnsupported("range step must be nonzero")
+        count = max(0, (hi - lo) // step + 1)
+        if count > _MAX_REDUCTION:
+            raise LeanUnsupported("reduction expansion limit")
+        return [lo + k * step for k in range(count)]
 
     def expr(self, n, variables, context, active=()):
         self.steps += 1
@@ -121,8 +190,48 @@ class _Translator:
             if q.denominator == 1:
                 return f"({q.numerator} : ℝ)"
             return f"(({q.numerator} : ℝ) / ({q.denominator} : ℝ))"
-        if n.tag == "name" and op in variables:
-            return variables[op]
+        if n.tag == "name":
+            if op in variables:
+                val = variables[op]
+                if isinstance(val, Fraction):
+                    return (
+                        f"({val.numerator} : ℝ)"
+                        if val.denominator == 1
+                        else f"(({val.numerator} : ℝ) / ({val.denominator} : ℝ))"
+                    )
+                return val
+            if op in context:
+                defn = context[op]
+                if hasattr(defn, "node") and defn.node.tag == "def" and defn.node.args[0] is None:
+                    if id(defn) in active:
+                        self.obligations.append((f"termination of {op}", None))
+                        raise LeanUnsupported(f"recursive definition {op} requires termination")
+                    ann = defn.node.args[-2]
+                    if ann and ann.value not in SUPPORTED_TYPES:
+                        raise LeanUnsupported("only Real, Int or Rat polynomial definitions")
+                    self.sources.append(defn.node.text.strip())
+                    return self.expr(defn.node.args[-1], {}, defn.env, (*active, id(defn)))
+            raise LeanUnsupported("outside the exact polynomial fragment")
+        if n.tag == "block":
+            if not args:
+                raise LeanUnsupported("empty block outside the exact polynomial fragment")
+            local_vars = dict(variables)
+            for item in args[:-1]:
+                if item.tag != "def" or item.args[0] is not None:
+                    raise LeanUnsupported("only pure local bindings are supported in proofs")
+                ann = item.args[-2]
+                if ann and ann.value not in SUPPORTED_TYPES:
+                    raise LeanUnsupported("only Real, Int or Rat local bindings")
+                local_vars[item.value] = self.expr(item.args[-1], local_vars, context, active)
+            return self.expr(args[-1], local_vars, context, active)
+        if n.tag == "if":
+            cond, yes, no = args
+            if cond.tag == "true":
+                return rec(yes)
+            if cond.tag == "false":
+                return rec(no)
+            c_str = self.prop(cond, variables, context, active)
+            return f"(if ({c_str}) then ({rec(yes)}) else ({rec(no)}))"
         if n.tag == "unary" and op in ("+", "-"):
             inner = rec(args[0])
             return inner if op == "+" else f"(-({inner}))"
@@ -130,19 +239,19 @@ class _Translator:
             left_s = rec(args[0])
             if op == "/":
                 right_s = rec(args[1])
-                const_den = self._const_fraction(args[1])
+                const_den = self._const_fraction(args[1], variables, context, active)
                 if const_den is None or const_den == 0:
                     self.obligations.append((f"{args[1].text.strip()} != 0", f"({right_s}) ≠ 0"))
                 return f"(({left_s}) / ({right_s}))"
             if op == "^":
-                exp_q = self._const_fraction(args[1])
+                exp_q = self._const_fraction(args[1], variables, context, active)
                 if exp_q is None:
                     raise LeanUnsupported("nonconstant exponent")
                 if exp_q.denominator != 1 or not -64 <= exp_q.numerator <= 64:
                     raise LeanUnsupported("only integer powers between -64 and 64")
                 k = exp_q.numerator
                 if k <= 0:
-                    const_base = self._const_fraction(args[0])
+                    const_base = self._const_fraction(args[0], variables, context, active)
                     if const_base is None or const_base == 0:
                         self.obligations.append((f"{args[0].text.strip()} != 0", f"({left_s}) ≠ 0"))
                     if k == 0:
@@ -153,6 +262,37 @@ class _Translator:
             return f"(({left_s}) {op} ({right_s}))"
         if n.tag == "call" and args[0].tag == "name":
             name = args[0].value
+            if name == "abs" and name not in variables and name not in context:
+                pos = [v for v in args[1:] if v.tag != "option"]
+                if len(pos) != 1 or len(args) != 2:
+                    raise LeanUnsupported("abs expects one argument")
+                inner = rec(pos[0])
+                return f"|{inner}|" if inner.startswith("(") and inner.endswith(")") else f"|({inner})|"
+            if name in ("sum", "product", "mean") and name not in variables and name not in context:
+                pos = [v for v in args[1:] if v.tag != "option"]
+                if len(pos) != 2 or len(args) != 3:
+                    raise LeanUnsupported(f"{name} expects a binder and body")
+                binder, body = pos
+                if binder.tag != "compare" or binder.value != "in" or binder.args[0].tag != "name":
+                    raise LeanUnsupported(f"{name} expects an index such as i in 1..4")
+                idx_name = binder.args[0].value
+                vals = self._range_values(binder.args[1], variables, context, active)
+                if not vals:
+                    if name == "mean":
+                        self.obligations.append(("nonempty mean range", "False"))
+                        raise LeanUnsupported("mean over empty range")
+                    return "(0 : ℝ)" if name == "sum" else "(1 : ℝ)"
+                parts = [
+                    self.expr(body, {**variables, idx_name: Fraction(k)}, context, active)
+                    for k in vals
+                ]
+                joiner = " * " if name == "product" else " + "
+                combined = parts[0]
+                for part in parts[1:]:
+                    combined = f"(({combined}){joiner}({part}))"
+                if name == "mean":
+                    return f"(({combined}) / ({len(vals)} : ℝ))"
+                return combined
             if name in variables or name not in context:
                 raise LeanUnsupported(f"no checked polynomial definition of {name}")
             fn = context[name]
@@ -174,15 +314,35 @@ class _Translator:
             return self.expr(body, bound, fn.env, (*active, id(fn)))
         raise LeanUnsupported("outside the exact polynomial fragment")
 
-    def prop(self, n, variables):
+    def prop(self, n, variables, context=None, active=()):
+        ctx = self.context if context is None else context
+        if n.tag == "true":
+            return "True"
+        if n.tag == "false":
+            return "False"
+        if n.tag == "block":
+            if not n.args:
+                raise LeanUnsupported("empty block outside the exact polynomial fragment")
+            local_vars = dict(variables)
+            for item in n.args[:-1]:
+                if item.tag != "def" or item.args[0] is not None:
+                    raise LeanUnsupported("only pure local bindings are supported in proofs")
+                ann = item.args[-2]
+                if ann and ann.value not in SUPPORTED_TYPES:
+                    raise LeanUnsupported("only Real, Int or Rat local bindings")
+                local_vars[item.value] = self.expr(item.args[-1], local_vars, ctx, active)
+            return self.prop(n.args[-1], local_vars, ctx, active)
         if n.tag == "binary" and n.value in ("and", "or"):
             conn = "∧" if n.value == "and" else "∨"
-            return f"({self.prop(n.args[0], variables)} {conn} {self.prop(n.args[1], variables)})"
+            return (
+                f"({self.prop(n.args[0], variables, ctx, active)} {conn} "
+                f"{self.prop(n.args[1], variables, ctx, active)})"
+            )
         if n.tag == "unary" and n.value == "not":
-            return f"(¬ ({self.prop(n.args[0], variables)}))"
+            return f"(¬ ({self.prop(n.args[0], variables, ctx, active)}))"
         if n.tag != "compare":
             raise LeanUnsupported("expected a polynomial comparison")
-        values = [self.expr(v, variables, self.context) for v in n.args]
+        values = [self.expr(v, variables, ctx, active) for v in n.args]
         rel_map = {"=": "=", "!=": "≠", "<": "<", "<=": "≤", ">": ">", ">=": "≥"}
         parts = []
         for op, x, y in zip(n.value.split(), values, values[1:]):
@@ -210,6 +370,9 @@ class _Translator:
         given_guards = len(self.obligations)
         goal_prop = self.prop(goal, variables)
 
+        has_cases = bool(
+            given_prop and ("if " in given_prop or "|" in given_prop or " ∨ " in given_prop)
+        )
         proof_lines = []
         if not plan:
             proof_lines.append("  exact ?_")
@@ -217,9 +380,11 @@ class _Translator:
             for step in plan[:-1]:
                 fact_node, hint = step.args
                 fact_prop = self.prop(fact_node, variables)
-                tactic = _tactic(hint.text, fact_prop)
+                tactic = _tactic(hint.text, fact_prop, has_cases=has_cases)
                 proof_lines.append(f"  have {_ident(step.value)} : {fact_prop} := by {tactic}")
-            final_tactic = _tactic(plan[-1].text, goal_prop)
+                if "if " in fact_prop or "|" in fact_prop or " ∨ " in fact_prop:
+                    has_cases = True
+            final_tactic = _tactic(plan[-1].text, goal_prop, has_cases=has_cases)
             proof_lines.append(f"  {final_tactic}")
 
         header_binders = " ".join(binders)
@@ -364,7 +529,7 @@ def translate_program(program, source_name="<input>", counterexamples=None):
     context = {}
     artifacts = {}
     for n in program.nodes:
-        if n.tag == "def" and n.args[0] is not None:
+        if n.tag == "def":
             fn = Definition(n, dict(context))
             fn.env[n.value] = fn
             context[n.value] = fn

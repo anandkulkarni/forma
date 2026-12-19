@@ -102,3 +102,20 @@ true true
 Try `print(a.trace.acceptedSteps, a.trace.rejectedSteps)` and tighten the tolerances. The comparison checks only the endpoint.
 
 RK45 adapts its steps using a local error estimate. The implicit trapezoidal method solves for each new state. Neither trace certifies global accuracy.
+
+## Prove a distance bound
+
+Can a distance be negative? Ask `verify` to check both signs of a real number.
+
+```forma
+theorem distance(x: Real) prove abs(x) >= 0 by order
+print(verify(distance).status)
+```
+
+```text
+verified
+```
+
+Change `>=` to `>` and try `verify(distance, refute: true)` in a fresh session. Zero is a counterexample.
+
+The checker splits the absolute value by sign. A missing domain condition must remain open even if simplification would hide it.
