@@ -26,6 +26,20 @@ class SyntaxTests(unittest.TestCase):
     def test_no_implicit_multiplication(self):
         with self.assertRaisesRegex(FormaError, r"trial.forma:2:2: E_PARSE.*2\*x"):
             parse("symbol x\n2x", "trial.forma")
+        for expr in ("(2x)", "f(2x)", "[2x, 3]", "if 2x > 0 then 1 else 2"):
+            with self.subTest(expr=expr), self.assertRaisesRegex(FormaError, r"E_PARSE.*2\*x"):
+                parse(expr)
+
+    def test_malformed_numbers_and_top_level_update(self):
+        for bad in ("2.x", "1.2.3", "1e+", "1e-x", "1E+"):
+            with self.subTest(bad=bad), self.assertRaisesRegex(FormaError, "E_PARSE"):
+                parse(bad)
+        with self.assertRaisesRegex(FormaError, r"E_PARSE.*<-.*block or procedure"):
+            parse("x <- 1")
+        # Lone CR line endings still separate statements cleanly.
+        nodes = parse("a := 1\rb := 2")
+        self.assertEqual(len(nodes), 2)
+        self.assertEqual(nodes[1].at.line, 2)
 
     def test_equality_alias_in_a_comparison_chain(self):
         source = "0 < 1+1==2 = 2"

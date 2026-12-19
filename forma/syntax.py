@@ -38,20 +38,50 @@ class Node:
         return self.at.source[self.at.offset : self.end]
 
 
-KEYWORDS = set(
-    """
-module import as export symbol unknown record proc var for in while model require decision
-constraint minimize maximize theorem given prove by have finish if then else fn or and not
-true false do assuming
-""".split()
-)
+KEYWORDS = {
+    "module",
+    "import",
+    "as",
+    "export",
+    "symbol",
+    "unknown",
+    "record",
+    "proc",
+    "var",
+    "for",
+    "in",
+    "while",
+    "model",
+    "require",
+    "decision",
+    "constraint",
+    "minimize",
+    "maximize",
+    "theorem",
+    "given",
+    "prove",
+    "by",
+    "have",
+    "finish",
+    "if",
+    "then",
+    "else",
+    "fn",
+    "or",
+    "and",
+    "not",
+    "true",
+    "false",
+    "do",
+    "assuming",
+}
 NUMBER = re.compile(r"[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?")
 OPERATORS = (":=", "<-", "=>", ".*", "./", ".^", "..", "==", "!=", "<=", ">=")
 ESCAPES = {"\\": "\\", '"': '"', "n": "\n", "t": "\t", "r": "\r"}
 
 
 def tokenize(source, file="<input>"):
-    source = source.replace("\r\n", "\n")
+    source = source.replace("\r\n", "\n").replace("\r", "\n")
     i, line, start = 0, 1, 0
     stack = []
     while i < len(source):
@@ -74,9 +104,8 @@ def tokenize(source, file="<input>"):
             continue
         if c in "([{":
             stack.append(t)
-        elif c in ")]}":
-            if not stack or stack.pop().text != {")": "(", "]": "[", "}": "{"}[c]:
-                raise FormaError(t, "E_PARSE", f"Unmatched {c}.")
+        elif c in ")]}" and (not stack or stack.pop().text != {")": "(", "]": "[", "}": "{"}[c]):
+            raise FormaError(t, "E_PARSE", f"Unmatched {c}.")
         if c.isalpha() or c == "_":
             while i < len(source):
                 ch = source[i]
@@ -92,6 +121,10 @@ def tokenize(source, file="<input>"):
             kind = name if name in KEYWORDS else "name"
         elif m := NUMBER.match(source, pos):
             i, kind, name = m.end(), "number", m.group()
+            if i < len(source) and source[i] == "." and not source.startswith("..", i):
+                raise FormaError(t, "E_PARSE", "Invalid numeric literal.")
+            if i + 1 < len(source) and source[i] in "eE" and source[i + 1] in "+-":
+                raise FormaError(t, "E_PARSE", "Expected exponent digits in numeric literal.")
         elif c == '"':
             kind, name = "string", ""
             while i < len(source) and source[i] != '"':
@@ -159,9 +192,18 @@ class Parser:
     def kind(self):
         return self.here.kind
 
+    def _check_implicit_mul(self):
+        if self.i <= 0:
+            return
+        prev = self.tokens[self.i - 1]
+        if self.kind in ("name", "number", "[") and prev.kind in ("name", "number", ")", "]"):
+            self.error(f"Use explicit multiplication, e.g. {prev.text}*{self.here.text}.")
+
     def take(self, kind=None):
         t = self.here
         if kind and t.kind != kind:
+            if kind in (")", "]", "}", ",", "then", "else"):
+                self._check_implicit_mul()
             self.error(f"Expected {kind!r}, found {t.text or 'end of input'!r}.")
         self.i += 1
         return t
@@ -306,6 +348,8 @@ class Parser:
             return self.definition()
         if k in ("var", "for", "while"):
             self.error(f"Use {k} inside a do block or procedure.")
+        if not local and k == "name" and self.tokens[self.i + 1].kind == "<-":
+            self.error("Use <- inside a do block or procedure.")
         return self.expr()
 
     def member(self):

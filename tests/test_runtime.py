@@ -133,3 +133,54 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(s.submit("subst(q,x=2)").term, 2)
         with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
             s.submit("subst(q,x=1/2)")
+
+    def test_compound_typeof_info_guards_and_rounding(self):
+        s = Session()
+        s.submit("symbol x: Real; record Sample { time: Real; value }")
+        # Runtime typeof inspects all elements of arrays and collections.
+        self.assertEqual(show(s.submit("Sample(0, [1, 1/2])")), "Sample{time: 0, value: [1, 1/2]}")
+        self.assertEqual(str(s.submit("Sample(0, [1, 1/2])").type), "Sample[Vec[2, Rat]]")
+        self.assertEqual(str(s.submit("Sample(0, [1, im])").type), "Sample[Vec[2, Complex]]")
+        self.assertEqual(
+            str(s.submit("Sample(0, [1, numeric(2)])").type), "Sample[Vec[2, Approx[Real]]]"
+        )
+        self.assertEqual(str(s.submit("Sample(0, seq(1, 1/2))").type), "Sample[Seq[Rat]]")
+        # Runtime enforcement for typed Seq[Int] parameter succeeds on matching sequence.
+        self.assertEqual(show(s.submit("first(q: Seq[Int]) := q[1]; first(seq(7, 8))")), "7")
+
+        # info() preserves approximate, symbolic, and guard provenance on compound values.
+        self.assertEqual(s.submit("info([numeric(pi), 1])")["kind"], "approximate")
+        self.assertEqual(s.submit("info([x, 1])")["kind"], "symbolic")
+        self.assertEqual(show(s.submit("info([simplify(x/x), 1]).conditions")), "x != 0")
+        self.assertEqual(s.submit("info(interval(numeric(0), 1))")["kind"], "approximate")
+        self.assertEqual(s.submit("info(Sample(numeric(pi), 1))")["kind"], "approximate")
+
+        # Guards and rounding propagate through Interval, Record, and Collection.
+        self.assertEqual(
+            show(s.submit("assuming x > 0 { interval(0, 1) }")),
+            "interval(0, 1) where x > 0",
+        )
+        self.assertEqual(
+            show(s.submit("assuming x > 0 { Sample(1, 2) }")),
+            "Sample{time: 1 where x > 0, value: 2 where x > 0}",
+        )
+        self.assertEqual(
+            show(s.submit("assuming x > 0 { seq(1, 2) }")),
+            "seq(1 where x > 0, 2 where x > 0)",
+        )
+        iv = s.submit("numeric(interval(0, pi), digits: 5)")
+        self.assertTrue(iv.approximate)
+        self.assertTrue(show(iv).startswith("≈ interval("))
+        rec = s.submit("numeric(Sample(pi, 1/3), digits: 5)")
+        self.assertTrue(rec.fields["time"].approximate)
+        self.assertTrue(rec.fields["value"].approximate)
+
+    def test_empty_or_non_module_import_is_e_module(self):
+        with TemporaryDirectory() as folder:
+            Path(folder, "Empty.forma").write_text("# empty\n", encoding="utf-8")
+            Path(folder, "Wrong.forma").write_text("Wrong := 1\n", encoding="utf-8")
+            s = Session(roots=[folder])
+            with self.assertRaisesRegex(FormaError, "E_MODULE"):
+                s.submit("import Empty")
+            with self.assertRaisesRegex(FormaError, "E_MODULE"):
+                s.submit("import Wrong")
