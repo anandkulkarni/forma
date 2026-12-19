@@ -164,13 +164,24 @@ class GraphicsSweepTests(unittest.TestCase):
         self.assertEqual((len(paths), gaps), (1, 0))
         self.assertEqual((paths[0][0][0], paths[0][-1][0]), (-1.0, 1.0))
 
-    def test_segments_periodic_poles_unsupported(self):
-        # language.md: some discontinuities cannot be isolated.
+    def test_segments_periodic_poles_and_essential_accumulation(self):
+        # Finite periodic poles such as tan(x) on [0, pi] isolate cleanly at pi/2,
+        # while infinitely many accumulating poles such as tan(1/x) on [0, 1] stay unsupported.
+        import math
+
         s = Session()
         fig = s.submit("symbol x: Real; plot(tan(x), x in interval(0,pi))")
         x, domain = fig.domains[0]
+        paths, gaps = segments(fig.data, x.term, domain, None)
+        self.assertEqual(len(paths), 2)
+        self.assertLess(paths[0][-1][0], math.pi / 2)
+        self.assertGreater(paths[1][0][0], math.pi / 2)
+        self.assertGreater(gaps, 0)
+
+        fig_bad = s.submit("plot(tan(1/x), x in interval(0, 1))")
+        x2, dom2 = fig_bad.domains[0]
         with self.assertRaisesRegex(FormaError, "E_UNSUPPORTED"):
-            segments(fig.data, x.term, domain, None)
+            segments(fig_bad.data, x2.term, dom2, None)
 
     def test_reversed_interval_rejected(self):
         with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
