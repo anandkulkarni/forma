@@ -276,6 +276,127 @@ class EnclosureTests(unittest.TestCase):
             with self.subTest(formula=formula), self.assertRaisesRegex(FormaError, code):
                 s.submit(formula)
 
+    def test_certified_quadrature_heat_average_and_reversed_bounds(self):
+        s = Session()
+        s.submit("symbol t: Real")
+        fwd = s.submit(
+            'numeric(integrate(exp(-(t + sin(t))), t, 0, 1, method: "interval", guarantee: "verified"), digits: 15)'
+        )
+        err = fwd.trace["error"]
+        self.assertEqual(fwd.trace["method"], "interval")
+        self.assertEqual(fwd.trace["backend"], "forma")
+        self.assertEqual(fwd.trace["evidence"], "checked_enclosure")
+        self.assertEqual(fwd.trace["guarantee"], "verified")
+        self.assertEqual(err["kind"], "enclosure")
+        self.assertIsInstance(fwd.trace["enclosure"], Interval)
+        with mp.workdps(50):
+            true_val = mp.quad(lambda u: mp.exp(-(u + mp.sin(u))), [0, 1])
+            lo_q, hi_q = err["lower"].term, err["upper"].term
+            lo_mp = mp.mpf(lo_q.p) / mp.mpf(lo_q.q)
+            hi_mp = mp.mpf(hi_q.p) / mp.mpf(hi_q.q)
+            self.assertLessEqual(lo_mp, true_val)
+            self.assertGreaterEqual(hi_mp, true_val)
+            stored_rat = sp.Rational(fwd.term)
+            stored = mp.mpf(stored_rat.p) / mp.mpf(stored_rat.q)
+            self.assertLessEqual(abs(stored - true_val), mp.mpf(err["bound"]))
+            self.assertLess(mp.mpf(err["bound"]), mp.mpf("1e-14"))
+
+        # Reversed limits negate the certified enclosure.
+        rev = s.submit(
+            'numeric(integrate(exp(-(t + sin(t))), t, 1, 0, method: "interval"), digits: 15)'
+        )
+        self.assertEqual(rev.trace["enclosure"].lo, -fwd.trace["enclosure"].hi)
+        self.assertEqual(rev.trace["enclosure"].hi, -fwd.trace["enclosure"].lo)
+
+    def test_certified_quadrature_irrational_limits_kinks_and_exact_ftc(self):
+        s = Session()
+        s.submit("symbol t: Real")
+        # Irrational endpoint pi handled via conservative endpoint sliver.
+        area_pi = s.submit('numeric(integrate(sin(t), t, 0, pi, method: "interval"), digits: 15)')
+        self.assertEqual(area_pi.trace["evidence"], "checked_enclosure")
+        self.assertLessEqual(area_pi.trace["enclosure"].lo, 2)
+        self.assertGreaterEqual(area_pi.trace["enclosure"].hi, 2)
+
+        # Exact FTC verification vs numeric verified enclosure.
+        ex = s.submit('exact(integrate(t^2, t, 0, 1, guarantee: "verified"))')
+        self.assertEqual(ex.term, sp.Rational(1, 3))
+        self.assertEqual(ex.trace["evidence"], "checked_exact")
+        num_gauss = s.submit('numeric(integrate(exp(-t^2), t, 0, 1, guarantee: "verified"), digits: 15)')
+        self.assertEqual(num_gauss.trace["evidence"], "checked_enclosure")
+        self.assertEqual(num_gauss.trace["method"], "interval")
+        with mp.workdps(50):
+            ref = mp.sqrt(mp.pi) * mp.erf(1) / 2
+            lo_q = num_gauss.trace["enclosure"].lo
+            hi_q = num_gauss.trace["enclosure"].hi
+            self.assertLessEqual(mp.mpf(lo_q.p) / mp.mpf(lo_q.q), ref)
+            self.assertGreaterEqual(mp.mpf(hi_q.p) / mp.mpf(hi_q.q), ref)
+
+        # Non-smooth continuous integrand uses adaptive Riemann fallback around kink at 1/3.
+        kink = s.submit('integrate(abs(t - 1/3), t, 0, 1, method: "interval", atol: 1e-4)')
+        self.assertEqual(kink.trace["evidence"], "checked_enclosure")
+        self.assertLessEqual(kink.trace["enclosure"].lo, sp.Rational(5, 18))
+        self.assertGreaterEqual(kink.trace["enclosure"].hi, sp.Rational(5, 18))
+        self.assertLessEqual(mp.mpf(kink.trace["error"]["bound"]), mp.mpf("2e-4"))
+
+        # Step limit stays unresolved with unmet guarantee, preserving valid partial enclosure.
+        lim = s.submit(
+            'integrate(exp(-(t + sin(t))), t, 0, 1, method: "interval", steps: 1, guarantee: "verified")'
+        )
+        self.assertEqual(lim.trace["kind"], "unresolved")
+        self.assertEqual(lim.trace["reason"], "iteration limit")
+        self.assertEqual(lim.trace["evidence"], "unmet")
+        self.assertIsInstance(lim.trace["enclosure"], Interval)
+        with mp.workdps(30):
+            true_val = mp.quad(lambda u: mp.exp(-(u + mp.sin(u))), [0, 1])
+            self.assertLessEqual(float(lim.trace["enclosure"].lo), float(true_val))
+            self.assertGreaterEqual(float(lim.trace["enclosure"].hi), float(true_val))
+
+    def test_quadrature_fail_closed_and_option_validation(self):
+        s = Session()
+        s.submit("symbol t: Real, y: Real; c := numeric(1); g := assuming y > 0 { 1 }")
+        s_zero = Session(budget=0)
+        s_zero.submit("symbol t: Real")
+        r_ex_open = s_zero.submit(
+            'exact(integrate(exp(-(t + sin(t))), t, 0, 1, guarantee: "verified"))'
+        )
+        self.assertEqual(r_ex_open.trace["kind"], "unresolved")
+        self.assertEqual(r_ex_open.trace["evidence"], "unmet")
+
+        # Rounding a checked_exact integral preserves sourceEvidence without claiming checked_exact.
+        s.submit('iq := integrate(t^2, t, 0, 1, guarantee: "verified")')
+        i_round = s.submit("numeric(iq, digits: 4)")
+        self.assertEqual(i_round.trace["sourceEvidence"], "checked_exact")
+        self.assertNotIn("evidence", i_round.trace)
+
+        for formula in [
+            'integrate(c * t^2, t, 0, 1, guarantee: "verified")',
+            'integrate(t^2, t, 0, c, method: "interval", guarantee: "verified")',
+            'integrate(t^2, t, 0, g, guarantee: "verified")',
+            'integrate(1/sqrt(t), t, 0, 1, method: "interval", guarantee: "verified")',
+            'numeric(integrate(exp(-(t + sin(t))), t, 0, 1, method: "tanh_sinh", guarantee: "verified"))',
+            'numeric(integrate(t^2, t, 0, 1, backend: "mpmath", guarantee: "verified"))',
+        ]:
+            with self.subTest(formula=formula):
+                r = s.submit(formula)
+                self.assertEqual(r.trace["kind"], "unresolved")
+                self.assertEqual(r.trace["evidence"], "unmet")
+
+        with self.assertRaisesRegex(FormaError, "E_DIVERGENT"):
+            s.submit('integrate(1/t, t, -1, 1, method: "interval")')
+
+        for code, formula in [
+            ("E_MODE", 'exact(integrate(t^2, t, 0, 1, method: "interval"))'),
+            ("E_UNSUPPORTED", 'integrate(t^2, t, method: "interval")'),
+            ("E_UNSUPPORTED", 'integrate(t^2, t, 0, 1, method: "interval", backend: "mpmath")'),
+            ("E_UNSUPPORTED", 'integrate(t^2, t, 0, 1, method: "tanh_sinh", backend: "forma")'),
+            ("E_UNSUPPORTED", 'integrate(t^2, t, 0, 1, method: "tanh_sinh", atol: 1e-6)'),
+            ("E_UNSUPPORTED", 'integrate(t^2, t, 0, 1, guarantee: "strict")'),
+            ("E_ARG", 'integrate(t^2, t, 0, 1, method: "interval", steps: 0)'),
+            ("E_ARG", 'integrate(t^2, t, 0, 1, method: "interval", atol: -1)'),
+        ]:
+            with self.subTest(formula=formula), self.assertRaisesRegex(FormaError, code):
+                s.submit(formula)
+
 
 if __name__ == "__main__":
     unittest.main()

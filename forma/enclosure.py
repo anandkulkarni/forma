@@ -1,5 +1,6 @@
 """Pure exact-rational outward-rounded interval arithmetic for certified enclosures."""
 
+import heapq
 import math
 from dataclasses import dataclass
 from fractions import Fraction
@@ -1132,3 +1133,455 @@ def interval_bisect_root(
         if (hi - lo) / 2 <= atol_q + rtol_q * abs(new_mid):
             return ("root", (lo, hi, out_lo, out_hi, step, cur_bits))
     return ("unresolved", ("iteration limit", (lo, hi), max_steps))
+
+
+@dataclass(frozen=True)
+class IVJet:
+    """Truncated univariate Taylor series with outward-rounded IV coefficients."""
+
+    coeffs: tuple
+
+    @property
+    def order(self) -> int:
+        return len(self.coeffs) - 1
+
+    @staticmethod
+    def const(iv: IV, order: int) -> "IVJet":
+        zero = IV(Fraction(0), Fraction(0))
+        return IVJet((iv, *(zero,) * order))
+
+
+def _iv_zero() -> IV:
+    return IV(Fraction(0), Fraction(0))
+
+
+def _iv_one() -> IV:
+    return IV(Fraction(1), Fraction(1))
+
+
+def _iv_scale_int(a: IV, k: int, bits: int) -> IV:
+    if k >= 0:
+        return _round_out(a.lo * k, a.hi * k, bits)
+    return _round_out(a.hi * k, a.lo * k, bits)
+
+
+def _iv_div_int(a: IV, k: int, bits: int) -> IV:
+    return _round_out(a.lo / k, a.hi / k, bits)
+
+
+def _ivjet_add(a: IVJet, b: IVJet, bits: int) -> IVJet:
+    return IVJet(tuple(_iv_add(x, y, bits) for x, y in zip(a.coeffs, b.coeffs)))
+
+
+def _ivjet_sub(a: IVJet, b: IVJet, bits: int) -> IVJet:
+    return IVJet(tuple(_iv_sub(x, y, bits) for x, y in zip(a.coeffs, b.coeffs)))
+
+
+def _ivjet_neg(a: IVJet) -> IVJet:
+    return IVJet(tuple(_iv_neg(x) for x in a.coeffs))
+
+
+def _ivjet_mul(a: IVJet, b: IVJet, bits: int) -> IVJet:
+    n = a.order
+    out = []
+    for k in range(n + 1):
+        acc = _iv_zero()
+        for j in range(k + 1):
+            acc = _iv_add(acc, _iv_mul(a.coeffs[j], b.coeffs[k - j], bits), bits)
+        out.append(acc)
+    return IVJet(tuple(out))
+
+
+def _ivjet_div(a: IVJet, b: IVJet, bits: int) -> IVJet:
+    if b.coeffs[0].contains_zero():
+        raise EnclosureUnsupported("division by interval containing zero")
+    n = a.order
+    inv_b0 = _iv_inv(b.coeffs[0], bits + 8)
+    c = [_iv_mul(a.coeffs[0], inv_b0, bits)]
+    for k in range(1, n + 1):
+        acc = a.coeffs[k]
+        for j in range(1, k + 1):
+            acc = _iv_sub(acc, _iv_mul(b.coeffs[j], c[k - j], bits), bits)
+        c.append(_iv_mul(acc, inv_b0, bits))
+    return IVJet(tuple(c))
+
+
+def _ivjet_pow_int(a: IVJet, n: int, bits: int) -> IVJet:
+    if abs(n) > 256:
+        raise EnclosureUnsupported("integer exponent too large for Taylor enclosure")
+    order = a.order
+    if n == 0:
+        if a.coeffs[0].contains_zero():
+            raise EnclosureUnsupported("0^0 indeterminate")
+        return IVJet.const(_iv_one(), order)
+    if n < 0:
+        return _ivjet_div(IVJet.const(_iv_one(), order), _ivjet_pow_int(a, -n, bits + 8), bits)
+    res = IVJet.const(_iv_one(), order)
+    base = a
+    k = n
+    while k > 0:
+        if k & 1:
+            res = _ivjet_mul(res, base, bits)
+        k >>= 1
+        if k:
+            base = _ivjet_mul(base, base, bits)
+    return res
+
+
+def _ivjet_exp(a: IVJet, bits: int) -> IVJet:
+    n = a.order
+    c = [_iv_exp(a.coeffs[0], bits)]
+    for k in range(1, n + 1):
+        acc = _iv_zero()
+        for j in range(1, k + 1):
+            term_iv = _iv_mul(_iv_scale_int(a.coeffs[j], j, bits), c[k - j], bits)
+            acc = _iv_add(acc, term_iv, bits)
+        c.append(_iv_div_int(acc, k, bits))
+    return IVJet(tuple(c))
+
+
+def _ivjet_log(a: IVJet, bits: int) -> IVJet:
+    if a.coeffs[0].lo <= 0:
+        raise EnclosureUnsupported("logarithm on nonpositive interval")
+    n = a.order
+    inv_a0 = _iv_inv(a.coeffs[0], bits + 8)
+    c = [_iv_log(a.coeffs[0], bits)]
+    for k in range(1, n + 1):
+        acc = _iv_zero()
+        for j in range(1, k):
+            term_iv = _iv_mul(_iv_scale_int(c[j], j, bits), a.coeffs[k - j], bits)
+            acc = _iv_add(acc, term_iv, bits)
+        c.append(_iv_mul(_iv_sub(a.coeffs[k], _iv_div_int(acc, k, bits), bits), inv_a0, bits))
+    return IVJet(tuple(c))
+
+
+def _ivjet_sqrt(a: IVJet, bits: int) -> IVJet:
+    # C^p Taylor expansion of sqrt requires strictly positive argument.
+    if a.coeffs[0].lo <= 0:
+        raise EnclosureUnsupported("sqrt Taylor expansion requires strictly positive interval")
+    n = a.order
+    c0 = _iv_sqrt(a.coeffs[0], bits)
+    inv_2c0 = _iv_inv(_iv_scale_int(c0, 2, bits + 8), bits + 8)
+    c = [c0]
+    for k in range(1, n + 1):
+        acc = _iv_zero()
+        for j in range(1, k):
+            acc = _iv_add(acc, _iv_mul(c[j], c[k - j], bits), bits)
+        c.append(_iv_mul(_iv_sub(a.coeffs[k], acc, bits), inv_2c0, bits))
+    return IVJet(tuple(c))
+
+
+def _ivjet_sin_cos(a: IVJet, bits: int) -> tuple[IVJet, IVJet]:
+    n = a.order
+    s = [_iv_sin(a.coeffs[0], bits)]
+    c = [_iv_cos(a.coeffs[0], bits)]
+    for k in range(1, n + 1):
+        s_acc = _iv_zero()
+        c_acc = _iv_zero()
+        for j in range(1, k + 1):
+            ja = _iv_scale_int(a.coeffs[j], j, bits)
+            s_acc = _iv_add(s_acc, _iv_mul(ja, c[k - j], bits), bits)
+            c_acc = _iv_add(c_acc, _iv_mul(ja, s[k - j], bits), bits)
+        s.append(_iv_div_int(s_acc, k, bits))
+        c.append(_iv_neg(_iv_div_int(c_acc, k, bits)))
+    return IVJet(tuple(s)), IVJet(tuple(c))
+
+
+def _ivjet_sinh_cosh(a: IVJet, bits: int) -> tuple[IVJet, IVJet]:
+    n = a.order
+    s = [_iv_sinh(a.coeffs[0], bits)]
+    c = [_iv_cosh(a.coeffs[0], bits)]
+    for k in range(1, n + 1):
+        s_acc = _iv_zero()
+        c_acc = _iv_zero()
+        for j in range(1, k + 1):
+            ja = _iv_scale_int(a.coeffs[j], j, bits)
+            s_acc = _iv_add(s_acc, _iv_mul(ja, c[k - j], bits), bits)
+            c_acc = _iv_add(c_acc, _iv_mul(ja, s[k - j], bits), bits)
+        s.append(_iv_div_int(s_acc, k, bits))
+        c.append(_iv_div_int(c_acc, k, bits))
+    return IVJet(tuple(s)), IVJet(tuple(c))
+
+
+def _ivjet_deriv(a: IVJet, bits: int) -> IVJet:
+    return IVJet(tuple(_iv_scale_int(a.coeffs[k + 1], k + 1, bits) for k in range(a.order)))
+
+
+def _ivjet_integrate(c0: IV, djet: IVJet, bits: int) -> IVJet:
+    coeffs = [c0]
+    for k, dk in enumerate(djet.coeffs, 1):
+        coeffs.append(_iv_div_int(dk, k, bits))
+    return IVJet(tuple(coeffs))
+
+
+def _ivjet_atan(a: IVJet, bits: int) -> IVJet:
+    c0 = _iv_atan(a.coeffs[0], bits)
+    if a.order == 0:
+        return IVJet((c0,))
+    sub = IVJet(a.coeffs[:-1])
+    one = IVJet.const(_iv_one(), a.order - 1)
+    denom = _ivjet_add(one, _ivjet_mul(sub, sub, bits), bits)
+    d = _ivjet_div(_ivjet_deriv(a, bits), denom, bits)
+    return _ivjet_integrate(c0, d, bits)
+
+
+def _ivjet_asin(a: IVJet, bits: int) -> IVJet:
+    if a.coeffs[0].lo <= -1 or a.coeffs[0].hi >= 1:
+        raise EnclosureUnsupported("asin/acos Taylor expansion requires strict interior of (-1, 1)")
+    c0 = _iv_asin(a.coeffs[0], bits)
+    if a.order == 0:
+        return IVJet((c0,))
+    sub = IVJet(a.coeffs[:-1])
+    one = IVJet.const(_iv_one(), a.order - 1)
+    denom = _ivjet_sqrt(_ivjet_sub(one, _ivjet_mul(sub, sub, bits), bits), bits)
+    d = _ivjet_div(_ivjet_deriv(a, bits), denom, bits)
+    return _ivjet_integrate(c0, d, bits)
+
+
+def eval_iv_jet(expr, x, seed: IVJet, bits: int = 128) -> IVJet:
+    """Evaluate exact SymPy expression as a degree-p Taylor jet with IV coefficients."""
+    order = seed.order
+    if expr is x:
+        return seed
+    if isinstance(expr, sp.Float):
+        raise EnclosureUnsupported("approximate floating-point literal")
+    if isinstance(expr, sp.Rational):
+        q = Fraction(int(expr.p), int(expr.q))
+        return IVJet.const(IV(q, q), order)
+    if expr is sp.pi:
+        return IVJet.const(pi_iv(bits), order)
+    if expr is sp.E:
+        return IVJet.const(e_iv(bits), order)
+    if isinstance(expr, sp.Symbol):
+        raise EnclosureUnsupported(f"unresolved symbol {expr}")
+    if isinstance(expr, sp.Add):
+        acc = eval_iv_jet(expr.args[0], x, seed, bits)
+        for arg in expr.args[1:]:
+            acc = _ivjet_add(acc, eval_iv_jet(arg, x, seed, bits), bits)
+        return acc
+    if isinstance(expr, sp.Mul):
+        acc = eval_iv_jet(expr.args[0], x, seed, bits)
+        for arg in expr.args[1:]:
+            acc = _ivjet_mul(acc, eval_iv_jet(arg, x, seed, bits), bits)
+        return acc
+    if isinstance(expr, sp.Pow):
+        base_expr, exp_expr = expr.args
+        base = eval_iv_jet(base_expr, x, seed, bits + 8)
+        if isinstance(exp_expr, sp.Integer):
+            return _ivjet_pow_int(base, int(exp_expr), bits)
+        if isinstance(exp_expr, sp.Rational) and exp_expr.q == 2:
+            return _ivjet_pow_int(_ivjet_sqrt(base, bits + 8), int(exp_expr.p), bits)
+        if base.coeffs[0].lo <= 0:
+            raise EnclosureUnsupported("general power Taylor expansion requires positive base")
+        wbits = bits + 16
+        exp_j = eval_iv_jet(exp_expr, x, seed, wbits)
+        return _ivjet_exp(_ivjet_mul(exp_j, _ivjet_log(base, wbits), wbits), bits)
+    if isinstance(expr, sp.Abs):
+        inner = eval_iv_jet(expr.args[0], x, seed, bits)
+        if inner.coeffs[0].lo > 0:
+            return inner
+        if inner.coeffs[0].hi < 0:
+            return _ivjet_neg(inner)
+        raise EnclosureUnsupported("abs crosses zero on subinterval")
+    if isinstance(expr, sp.sin):
+        return _ivjet_sin_cos(eval_iv_jet(expr.args[0], x, seed, bits + 8), bits)[0]
+    if isinstance(expr, sp.cos):
+        return _ivjet_sin_cos(eval_iv_jet(expr.args[0], x, seed, bits + 8), bits)[1]
+    if isinstance(expr, sp.tan):
+        s, c = _ivjet_sin_cos(eval_iv_jet(expr.args[0], x, seed, bits + 8), bits + 8)
+        return _ivjet_div(s, c, bits)
+    if isinstance(expr, sp.atan):
+        return _ivjet_atan(eval_iv_jet(expr.args[0], x, seed, bits + 8), bits)
+    if isinstance(expr, sp.asin):
+        return _ivjet_asin(eval_iv_jet(expr.args[0], x, seed, bits + 8), bits)
+    if isinstance(expr, sp.acos):
+        half_pi = IVJet.const(_iv_div_int(pi_iv(bits + 8), 2, bits + 8), order)
+        return _ivjet_sub(half_pi, _ivjet_asin(eval_iv_jet(expr.args[0], x, seed, bits + 8), bits + 8), bits)
+    if isinstance(expr, sp.sinh):
+        return _ivjet_sinh_cosh(eval_iv_jet(expr.args[0], x, seed, bits + 8), bits)[0]
+    if isinstance(expr, sp.cosh):
+        return _ivjet_sinh_cosh(eval_iv_jet(expr.args[0], x, seed, bits + 8), bits)[1]
+    if isinstance(expr, sp.tanh):
+        s, c = _ivjet_sinh_cosh(eval_iv_jet(expr.args[0], x, seed, bits + 8), bits + 8)
+        return _ivjet_div(s, c, bits)
+    if isinstance(expr, sp.exp):
+        return _ivjet_exp(eval_iv_jet(expr.args[0], x, seed, bits + 8), bits)
+    if isinstance(expr, sp.log):
+        return _ivjet_log(eval_iv_jet(expr.args[0], x, seed, bits + 8), bits)
+    if isinstance(expr, sp.Piecewise):
+        box = seed.coeffs[0]
+        for body, cond in expr.args:
+            holds = _cond_holds(cond, x, box, bits)
+            if holds is True:
+                return eval_iv_jet(body, x, seed, bits)
+            if holds is False:
+                continue
+            raise EnclosureUnsupported("piecewise branch undecided on subinterval")
+        raise EnclosureUnsupported("no active piecewise branch on subinterval")
+    raise EnclosureUnsupported(f"unsupported Taylor interval operation {type(expr).__name__}")
+
+
+def _quadrature_subinterval(expr, x, lo: Fraction, hi: Fraction, order: int, bits: int) -> IV:
+    """Rigorously enclose integral_{lo}^{hi} expr(x) dx using even-order Taylor jets or Riemann."""
+    if lo == hi:
+        return _iv_zero()
+    box = IV(lo, hi)
+    mid = (lo + hi) / 2
+    rad = (hi - lo) / 2
+    try:
+        mid_seed = IVJet((IV(mid, mid), _iv_one(), *(_iv_zero(),) * (order - 1)))
+        box_seed = IVJet((box, _iv_one(), *(_iv_zero(),) * (order - 1)))
+        mid_jet = eval_iv_jet(expr, x, mid_seed, bits)
+        box_jet = eval_iv_jet(expr, x, box_seed, bits)
+        total = _iv_zero()
+        rad_iv = IV(rad, rad)
+        rad_pow = rad_iv
+        rad2 = _iv_mul(rad_iv, rad_iv, bits)
+        # Integrate sum_{k=0, even}^{order-2} c_k * (x - mid)^k + C_order * (x - mid)^order.
+        for k in range(0, order, 2):
+            weight = _iv_div_int(_iv_scale_int(rad_pow, 2, bits), k + 1, bits)
+            total = _iv_add(total, _iv_mul(mid_jet.coeffs[k], weight, bits), bits)
+            rad_pow = _iv_mul(rad_pow, rad2, bits)
+        rem_weight = _iv_div_int(_iv_scale_int(rad_pow, 2, bits), order + 1, bits)
+        total = _iv_add(total, _iv_mul(box_jet.coeffs[order], rem_weight, bits), bits)
+        return total
+    except EnclosureUnsupported:
+        # Fall back to exact 0th-order Riemann enclosure (valid for any continuous integrand).
+        val = eval_interval(expr, x, box, bits)
+        return _iv_mul(IV(hi - lo, hi - lo), val, bits)
+
+
+def build_quadrature_report(lo_q: Fraction, hi_q: Fraction, value_float):
+    val_sp = sp.Rational(value_float)
+    val_q = Fraction(int(val_sp.p), int(val_sp.q))
+    err_q = max(abs(val_q - lo_q), abs(val_q - hi_q))
+    lo_sp = _to_sp_rational(lo_q)
+    hi_sp = _to_sp_rational(hi_q)
+    enclosure = Interval(lo_sp, hi_sp)
+    error = {
+        "kind": "enclosure",
+        "lower": scalar(lo_sp),
+        "upper": scalar(hi_sp),
+        "bound": _format_upper_bound(err_q),
+    }
+    return enclosure, error
+
+
+def interval_integrate(
+    engine,
+    expr,
+    x,
+    a_expr,
+    b_expr,
+    guards,
+    atol_q: Fraction,
+    rtol_q: Fraction,
+    max_steps: int,
+    digits: int,
+    at,
+):
+    """Adaptive pure exact-rational Taylor-jet interval quadrature on [a, b].
+
+    Returns:
+      ("integral", (lo, hi, subdivisions, order, bits))
+      ("unresolved", (reason, enclosure_iv_or_none, subdivisions))
+    """
+    if (
+        expr.has(sp.Float)
+        or a_expr.has(sp.Float)
+        or b_expr.has(sp.Float)
+        or any(g.has(sp.Float) for g in guards)
+    ):
+        return ("unresolved", ("interval quadrature requires exact inputs", None, 0))
+    bits = max(128, int(digits * 4) + 64)
+    order = 8
+    try:
+        a_iv = eval_interval(a_expr, x, _iv_zero(), bits)
+        b_iv = eval_interval(b_expr, x, _iv_zero(), bits)
+    except EnclosureUnsupported:
+        return ("unresolved", ("interval endpoints unsupported by interval arithmetic", None, 0))
+
+    # Determine orientation rigorously.
+    if a_iv.lo == a_iv.hi == b_iv.lo == b_iv.hi:
+        try:
+            eval_interval(expr, x, a_iv, bits)
+            if not guards_hold(guards, x, a_iv, bits):
+                return ("unresolved", ("integrand domain or guard not established", None, 0))
+        except EnclosureUnsupported:
+            return ("unresolved", ("integrand unsupported by interval arithmetic", None, 0))
+        return ("integral", (Fraction(0), Fraction(0), 0, order, bits))
+
+    if a_iv.hi <= b_iv.lo or (a_expr <= b_expr) is sp.true:
+        sign = 1
+        lo_iv, hi_iv = a_iv, b_iv
+    elif b_iv.hi <= a_iv.lo or (a_expr > b_expr) is sp.true:
+        sign = -1
+        lo_iv, hi_iv = b_iv, a_iv
+    else:
+        return ("unresolved", ("cannot order integration limits rigorously", None, 0))
+
+    out_box = IV(min(lo_iv.lo, hi_iv.lo), max(lo_iv.hi, hi_iv.hi))
+    if not guards_hold(guards, x, out_box, bits):
+        return ("unresolved", ("integrand guards not established on interval", None, 0))
+
+    try:
+        # Handle tiny irrational-endpoint slivers conservatively.
+        if lo_iv.hi > hi_iv.lo:
+            sliver = _iv_mul(IV(Fraction(0), hi_iv.hi - lo_iv.lo), eval_interval(expr, x, out_box, bits), bits)
+            res_iv = sliver if sign > 0 else _iv_neg(sliver)
+            mid_q = (res_iv.lo + res_iv.hi) / 2
+            if (res_iv.hi - res_iv.lo) / 2 <= atol_q + rtol_q * abs(mid_q):
+                return ("integral", (res_iv.lo, res_iv.hi, 1, order, bits))
+            return ("unresolved", ("endpoint enclosure wider than requested tolerance", res_iv, 1))
+
+        sliver_total = _iv_zero()
+        if lo_iv.lo < lo_iv.hi:
+            f_lo = eval_interval(expr, x, lo_iv, bits)
+            sliver_total = _iv_add(
+                sliver_total, _iv_mul(IV(Fraction(0), lo_iv.hi - lo_iv.lo), f_lo, bits), bits
+            )
+        if hi_iv.lo < hi_iv.hi:
+            f_hi = eval_interval(expr, x, hi_iv, bits)
+            sliver_total = _iv_add(
+                sliver_total, _iv_mul(IV(Fraction(0), hi_iv.hi - hi_iv.lo), f_hi, bits), bits
+            )
+
+        in_lo, in_hi = lo_iv.hi, hi_iv.lo
+        first_enc = _quadrature_subinterval(expr, x, in_lo, in_hi, order, bits)
+    except EnclosureUnsupported:
+        return ("unresolved", ("integrand unsupported by interval arithmetic", None, 0))
+
+    total_lo = sliver_total.lo + first_enc.lo
+    total_hi = sliver_total.hi + first_enc.hi
+    heap = [(-(first_enc.hi - first_enc.lo), 0, in_lo, in_hi, first_enc)]
+    counter = 1
+    splits = 0
+
+    while True:
+        cur_iv = IV(total_lo, total_hi)
+        if sign < 0:
+            cur_iv = _iv_neg(cur_iv)
+        mid_q = (cur_iv.lo + cur_iv.hi) / 2
+        if (cur_iv.hi - cur_iv.lo) / 2 <= atol_q + rtol_q * abs(mid_q):
+            return ("integral", (cur_iv.lo, cur_iv.hi, splits + 1, order, bits))
+        if splits >= max_steps or not heap:
+            return ("unresolved", ("iteration limit", cur_iv, splits + 1))
+        neg_w, _, u, v, old_enc = heapq.heappop(heap)
+        if neg_w == 0 or u == v:
+            return ("unresolved", ("enclosure precision limit", cur_iv, splits + 1))
+        engine.tick(at)
+        mid = (u + v) / 2
+        if mid <= u or mid >= v:
+            return ("unresolved", ("enclosure precision limit", cur_iv, splits + 1))
+        try:
+            left_enc = _quadrature_subinterval(expr, x, u, mid, order, bits)
+            right_enc = _quadrature_subinterval(expr, x, mid, v, order, bits)
+        except EnclosureUnsupported:
+            return ("unresolved", ("integrand unsupported by interval arithmetic", cur_iv, splits + 1))
+        total_lo = total_lo - old_enc.lo + left_enc.lo + right_enc.lo
+        total_hi = total_hi - old_enc.hi + left_enc.hi + right_enc.hi
+        heapq.heappush(heap, (-(left_enc.hi - left_enc.lo), counter, u, mid, left_enc))
+        counter += 1
+        heapq.heappush(heap, (-(right_enc.hi - right_enc.lo), counter, mid, v, right_enc))
+        counter += 1
+        splits += 1
