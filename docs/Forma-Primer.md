@@ -369,6 +369,7 @@ Choose a question below. Each link opens a short exercise with its own definitio
 ### Core methods
 
 - [Check an integral](tutorials.md#check-an-integral) · How much area lies under `x^2` from 0 to 1? Ask for evidence, then read `info(area).evidence`.
+- [Predict a vector length](tutorials.md#predict-a-vector-length) · Can Forma know the length before computing a result? Use `Vec[n, Real]` to link the vector to its first argument.
 
 ## Keep going
 

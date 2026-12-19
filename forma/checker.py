@@ -17,14 +17,17 @@ from .types import (
     REAL,
     STR,
     UNIT,
+    SymDim,
     Type,
     arithmetic,
     array,
     bind_args,
+    bind_shape_dims,
     common,
     compatible_shape,
     expect,
     number_type,
+    substitute_dims,
     unlift,
 )
 
@@ -89,6 +92,42 @@ def _discharged(target, facts):
     return any(_fact_implies(fact, target) for fact in facts)
 
 
+def _eval_cmp(a, op, b):
+    if op == "=":
+        return a == b
+    if op == "!=":
+        return a != b
+    if op == "<":
+        return a < b
+    if op == "<=":
+        return a <= b
+    if op == ">":
+        return a > b
+    if op == ">=":
+        return a >= b
+    return True
+
+
+def _unreachable(facts):
+    return any(
+        isinstance(a, (int, Fraction))
+        and isinstance(b, (int, Fraction))
+        and not _eval_cmp(a, op, b)
+        for a, op, b in facts
+    )
+
+
+def _collect_sym_dims(typ, out):
+    for d in typ.dims:
+        if isinstance(d, SymDim):
+            out.add(d)
+    for arg in typ.args:
+        _collect_sym_dims(arg, out)
+    if typ.fields:
+        for val in typ.fields.values():
+            _collect_sym_dims(val, out)
+
+
 def _item_type(collection):
     if collection.dims:
         return array(collection.dims[1:], collection.element)
@@ -108,6 +147,7 @@ class Judgment:
     at: object = None
     declared: Type = ANY
     symbolic: bool = False
+    int_value: int | None = None
 
 
 def prelude():
@@ -211,8 +251,16 @@ class Checker:
                 if d.tag == "dim" and d.value.isdecimal():
                     dims.append(int(d.value))
                 elif d.tag == "type" and not d.args:
-                    expect(scope.lookup(d.at, d.value).type, INT, d.at)
-                    dims.append(d.value)
+                    binding = scope.lookup(d.at, d.value)
+                    expect(binding.type, INT, d.at)
+                    if binding.cell is None and binding.int_value is not None:
+                        if binding.int_value < 0:
+                            raise FormaError(
+                                d.at, "E_SHAPE", "Array dimensions must be nonnegative integers."
+                            )
+                        dims.append(binding.int_value)
+                    else:
+                        dims.append(SymDim(d.value, self.binding_key(binding)))
                 else:
                     invalid()
             return array(dims, self.annotation(parts[-1], scope))
@@ -235,12 +283,44 @@ class Checker:
         invalid()
 
     def parameters(self, params, inner):
-        types = []
+        types, keys = [], []
         for p in params:
             typ = self.annotation(p.args[0], inner)
             inner.add(p.at, p.value, Judgment(typ))
             types.append(typ)
-        return signature_params(params, types)
+            keys.append(self.binding_key(inner.names[p.value]))
+        return signature_params(params, types), tuple(keys)
+
+    def param_dim_facts(self, params):
+        dims = set()
+        for _, typ in params:
+            _collect_sym_dims(typ, dims)
+        return [(d.key, ">=", 0) for d in dims]
+
+    def static_int(self, node, scope):
+        value = _literal(node)
+        if value is not None:
+            return int(value) if value.denominator == 1 else None
+        if node.tag == "name":
+            binding = scope.lookup(node.at, node.value)
+            if binding.cell is None and binding.int_value is not None:
+                return binding.int_value
+            return None
+        if node.tag == "unary" and node.value in ("+", "-"):
+            inner = self.static_int(node.args[0], scope)
+            if inner is not None:
+                return -inner if node.value == "-" else inner
+            return None
+        if node.tag == "binary" and node.value in ("+", "-", "*"):
+            left = self.static_int(node.args[0], scope)
+            right = self.static_int(node.args[1], scope)
+            if left is not None and right is not None:
+                if node.value == "+":
+                    return left + right
+                if node.value == "-":
+                    return left - right
+                return left * right
+        return None
 
     def visit(self, n, s):
         g, e = len(self.guards), len(self.effects)
@@ -278,7 +358,10 @@ class Checker:
         if value is not None:
             return value
         if n.tag == "name":
-            return self.binding_key(scope.lookup(n.at, n.value))
+            binding = scope.lookup(n.at, n.value)
+            if binding.cell is None and binding.int_value is not None:
+                return Fraction(binding.int_value)
+            return self.binding_key(binding)
         if n.tag in ("unary", "binary", "index"):
             return (n.tag, n.value, tuple(self.key(a, scope) for a in n.args))
         if n.tag == "call" and len(n.args) == 2:
@@ -328,13 +411,13 @@ class Checker:
             self.guards[start:] = [prefix + g for g in self.guards[start:]]
         return result
 
-    def isolated(self, fn, pure=True):
+    def isolated(self, fn, pure=True, facts=()):
         context = self.pure, self.depth, self.guards, self.hypotheses, self.effects
         self.pure, self.depth, self.guards, self.hypotheses, self.effects = (
             pure,
             self.depth + 1,
             [],
-            [],
+            list(facts),
             [],
         )
         try:
@@ -365,10 +448,20 @@ class Checker:
                 self.graph[id(p)] = s.names[p.value]
             return UNIT
         if k == "record":
-            fields = dict(self.parameters(a, Scope(s)))
+            params, param_keys = self.parameters(a, Scope(s))
+            fields = dict(params)
             result = Type(name, tuple(ANY for t in fields.values() if t == ANY), fields=fields)
             s.add(
-                at, name, Judgment(Type("Constructor", (result,), signature=tuple(fields.items())))
+                at,
+                name,
+                Judgment(
+                    Type(
+                        "Constructor",
+                        (result,),
+                        signature=tuple(fields.items()),
+                        param_keys=param_keys,
+                    )
+                ),
             )
             return UNIT
         if k in ("def", "var") and (k == "var" or a[0] is None):
@@ -377,37 +470,60 @@ class Checker:
             if actual.builtin in SPECIAL:
                 raise FormaError(at, "E_TYPE", "A special form requires its argument syntax.")
             expect(actual, typ, at)
+            bound = actual if typ == ANY else typ
+            expr_judgment = self.graph[id(a[-1])]
+            int_value = None
+            if (
+                k == "def"
+                and bound.name in ("Int", "Binary")
+                and not expr_judgment.guards
+                and not expr_judgment.effects
+            ):
+                int_value = self.static_int(a[-1], s)
             s.add(
                 at,
                 name,
                 Judgment(
-                    actual if typ == ANY else typ,
-                    self.graph[id(a[-1])].guards,
+                    bound,
+                    expr_judgment.guards,
                     cell=self.depth if k == "var" else None,
+                    int_value=int_value,
                 ),
             )
             return UNIT
         if k in ("def", "fn", "proc", "unknown", "model", "theorem"):
             inner = Scope(s)
-            params = self.parameters(a[0], inner)
+            params, param_keys = self.parameters(a[0], inner)
+            dim_facts = self.param_dim_facts(params)
             if k == "theorem":
-                self.isolated(lambda: self.proof(n, inner))
+                self.isolated(lambda: self.proof(n, inner), facts=dim_facts)
                 s.add(at, name, Judgment(Type("Theorem")))
                 return UNIT
             result = self.annotation(a[1], inner)
             if k == "model":
                 result = Type("Model")
             kind = "Procedure" if k == "proc" else "Function"
-            typ = Type(kind, tuple(t for _, t in params) + (result,), signature=params)
+            typ = Type(
+                kind,
+                tuple(t for _, t in params) + (result,),
+                signature=params,
+                param_keys=param_keys,
+            )
             if name:
                 s.add(at, name, Judgment(typ))
             if k == "model":
-                self.isolated(lambda: self.model(a[2], inner))
+                self.isolated(lambda: self.model(a[2], inner), facts=dim_facts)
             elif k != "unknown":
-                body = self.isolated(lambda: self.visit(a[2], inner), k != "proc")
+                body = self.isolated(
+                    lambda: self.visit(a[2], inner), k != "proc", facts=dim_facts
+                )
                 expect(body, result, at)
                 if result == ANY:
-                    template = (a[2], s) if body.element == ANY and k != "proc" else None
+                    template = (
+                        (a[2], s)
+                        if k != "proc" and (body.element == ANY or "?" in body.dims)
+                        else None
+                    )
                     typ = replace(typ, args=(*typ.args[:-1], body), template=template)
                     if name:
                         s.names[name].type = typ
@@ -432,12 +548,12 @@ class Checker:
             domain_type = self.binder(binder, inner)
             if domain_type.name == "Set":
                 raise FormaError(at, "E_TYPE", "An ordered iteration needs a sequence.")
+            facts = self.range_facts(inner.names[binder.value], binder.args[0], s)
+            outer = self.static_length(binder.args[0], domain_type, s) if k == "collect" else "?"
             self.invalidate_loop_writes(body, inner)
-            facts = self.range_facts(inner.names[binder.value], binder.args[0])
             result = self.visit_under(body, inner, facts)
             if k == "for":
                 return UNIT
-            outer = self.static_length(binder.args[0], domain_type)
             return array((outer, *result.dims), result.element)
         if k in ("if", "while", "assuming"):
             if k == "while":
@@ -470,14 +586,27 @@ class Checker:
             if not base.dims or len(base.dims) != len(a) - 1:
                 raise FormaError(at, "E_INDEX", f"Expected one index per axis of {base}.")
             for i, d in zip(a[1:], base.dims):
-                idx_val = _static_int(i)
-                if isinstance(d, int) and idx_val is not None:
-                    if not 1 <= idx_val <= d:
+                lit_val = _static_int(i)
+                idx_val = self.static_int(i, s)
+                if isinstance(d, int) and lit_val is not None:
+                    if not 1 <= lit_val <= d:
                         raise FormaError(i.at, "E_INDEX", f"Expected an index from 1 through {d}.")
                 elif isinstance(d, int):
+                    if idx_val is not None and 1 <= idx_val <= d:
+                        continue
                     idx = self.key(i, s)
                     self.add_guard(
                         f"1 <= {i.text.strip()} <= {d}", [(idx, ">=", 1), (idx, "<=", d)]
+                    )
+                elif isinstance(d, SymDim):
+                    if lit_val is not None and lit_val < 1:
+                        raise FormaError(
+                            i.at, "E_INDEX", f"Expected an index from 1 through {d.name}."
+                        )
+                    idx = self.key(i, s)
+                    self.add_guard(
+                        f"1 <= {i.text.strip()} <= {d.name}",
+                        [(idx, ">=", 1), (idx, "<=", d.key)],
                     )
             return base.element
         if k == "field":
@@ -542,24 +671,49 @@ class Checker:
             return self.call(n, s)
         raise FormaError(at, "E_UNSUPPORTED", f"Cannot check {k}.")
 
-    def literal_range(self, node):
+    def literal_range(self, node, scope):
         if node.tag == "binary" and node.value == "..":
-            return _static_int(node.args[0]), _static_int(node.args[1]), 1
+            return self.static_int(node.args[0], scope), self.static_int(node.args[1], scope), 1
         if node.tag == "call" and self.graph[id(node.args[0])].type.builtin == "range":
             pos = [v for v in node.args[1:] if v.tag != "option"]
             kw = {v.value: v.args[0] for v in node.args[1:] if v.tag == "option"}
             if len(pos) == 2:
-                step = _static_int(kw["step"]) if "step" in kw else 1
-                return _static_int(pos[0]), _static_int(pos[1]), step
+                step = self.static_int(kw["step"], scope) if "step" in kw else 1
+                return self.static_int(pos[0], scope), self.static_int(pos[1], scope), step
         return None, None, None
 
-    def range_facts(self, binding, domain):
-        lo, hi, step = self.literal_range(domain)
-        if lo is None or hi is None or not step or (hi - lo) // step < 0:
-            return []
-        last = lo + ((hi - lo) // step) * step
-        key = self.binding_key(binding)
-        return [(key, ">=", min(lo, last)), (key, "<=", max(lo, last))]
+    def symbolic_range(self, node, scope):
+        if self.graph[id(node)].effects:
+            return None, None, None
+        if node.tag == "binary" and node.value == "..":
+            return node.args[0], node.args[1], 1
+        if node.tag == "call" and self.graph[id(node.args[0])].type.builtin == "range":
+            pos = [v for v in node.args[1:] if v.tag != "option"]
+            kw = {v.value: v.args[0] for v in node.args[1:] if v.tag == "option"}
+            if len(pos) == 2:
+                step = self.static_int(kw["step"], scope) if "step" in kw else 1
+                if step in (1, -1):
+                    return pos[0], pos[1], step
+        return None, None, None
+
+    def range_facts(self, binding, domain, scope):
+        lo, hi, step = self.literal_range(domain, scope)
+        if lo is not None and hi is not None:
+            if not step or (hi - lo) // step < 0:
+                return []
+            last = lo + ((hi - lo) // step) * step
+            key = self.binding_key(binding)
+            return [(key, ">=", min(lo, last)), (key, "<=", max(lo, last))]
+        lo_node, hi_node, sym_step = self.symbolic_range(domain, scope)
+        if lo_node is not None and hi_node is not None:
+            key = self.binding_key(binding)
+            if sym_step == -1:
+                lo_node, hi_node = hi_node, lo_node
+            return [
+                (key, ">=", self.key(lo_node, scope)),
+                (key, "<=", self.key(hi_node, scope)),
+            ]
+        return []
 
     def binder(self, b, scope):
         t = self.visit(b.args[0], scope)
@@ -568,10 +722,21 @@ class Checker:
         scope.add(b.at, b.value, Judgment(_item_type(t)))
         return t
 
-    def static_length(self, node, typ):
-        lo, hi, step = self.literal_range(node)
+    def static_length(self, node, typ, scope):
+        lo, hi, step = self.literal_range(node, scope)
         if lo is not None and hi is not None and step:
             return max(0, (hi - lo) // step + 1)
+        lo_node, hi_node, sym_step = self.symbolic_range(node, scope)
+        if lo_node is not None and hi_node is not None:
+            if sym_step == -1:
+                lo_node, hi_node = hi_node, lo_node
+            if self.static_int(lo_node, scope) == 1 and hi_node.tag == "name":
+                hi_binding = scope.lookup(hi_node.at, hi_node.value)
+                hi_key = self.binding_key(hi_binding)
+                if hi_binding.type.name in ("Int", "Binary") and _discharged(
+                    (hi_key, ">=", 0), self.hypotheses
+                ):
+                    return SymDim(hi_node.value, hi_key)
         if typ.dims:
             return typ.dims[0]
         if node.tag == "call" and self.graph[id(node.args[0])].type.builtin == "seq":
@@ -667,18 +832,22 @@ class Checker:
                 if any(node is binding for node in self.graph.values()):
                     binding.type = REAL
 
-    def specialize(self, t, bindings):
+    def specialize(self, t, bindings, int_values=None):
         body, captured = t.template
         if id(body) in self.specializing or len(self.specializing) >= 16:
             return ANY
         # Each call gets fresh parameter types and a separate graph. The closure's
         # own graph remains generic, so calls at other types stay independent.
         inner = Scope(captured)
-        inner.names = {k: Judgment(v) for k, v in bindings.items()}
+        int_values = int_values or {}
+        inner.names = {
+            k: Judgment(v, int_value=int_values.get(k)) for k, v in bindings.items()
+        }
         checker = Checker({}, self.load)
         checker.specializing = self.specializing | {id(body)}
         checker.pure = True
         checker.mode = self.mode
+        checker.hypotheses = self.param_dim_facts(bindings.items())
         return checker.visit(body, inner)
 
     def call(self, n, s):
@@ -740,8 +909,8 @@ class Checker:
                 raise FormaError(b.at, "E_ARG", "Expected an index such as i in 1..n.")
             inner = Scope(s)
             self.binder(replace(b, args=b.args[1:], value=b.args[0].value), inner)
+            facts = self.range_facts(inner.names[b.args[0].value], b.args[1], s)
             self.invalidate_loop_writes(body, inner)
-            facts = self.range_facts(inner.names[b.args[0].value], b.args[1])
             body_type = self.visit_under(body, inner, facts)
             if name == "mean" and body_type.element.name in ("Int", "Binary"):
                 return array(body_type.dims, Type("Rat"))
@@ -775,18 +944,61 @@ class Checker:
             raise FormaError(at, "E_TYPE", "Special forms cannot be passed as values.")
         if not name:
             if t.signature is not None:
-                bindings = bind_args([key for key, _ in t.signature], vals, opts, at)
+                param_names = [key for key, _ in t.signature]
+                bindings = bind_args(param_names, vals, opts, at)
+                arg_nodes = bind_args(param_names, pos, kw, at)
+                param_syms = {SymDim(k, pk) for (k, _), pk in zip(t.signature, t.param_keys)}
+                dim_map = {}
+                int_values = {}
+                for (key, typ), pk in zip(t.signature, t.param_keys):
+                    if typ.name in ("Int", "Binary", "?"):
+                        iv = self.static_int(arg_nodes[key], s)
+                        if iv is not None:
+                            int_values[key] = iv
+                            dim_map[SymDim(key, pk)] = iv
+                        elif (
+                            arg_nodes[key].tag == "name"
+                            and bindings[key].name in ("Int", "Binary")
+                        ):
+                            b = s.lookup(arg_nodes[key].at, arg_nodes[key].value)
+                            dim_map[SymDim(key, pk)] = SymDim(
+                                arg_nodes[key].value, self.binding_key(b)
+                            )
                 for key, typ in t.signature:
-                    expect(bindings[key], typ, at)
-                if t.template and bindings and any(v != ANY for v in bindings.values()):
-                    return self.specialize(t, bindings)
+                    bind_shape_dims(bindings[key], typ, dim_map, at, param_syms)
+                check_map = {
+                    k: v for k, v in dim_map.items() if not isinstance(v, int) or v >= 0
+                }
+                for key, typ in t.signature:
+                    expect(bindings[key], substitute_dims(typ, check_map), at)
+                return_map = dict(check_map)
+                for ps in param_syms:
+                    if ps not in return_map:
+                        return_map[ps] = "?"
+                fallback = substitute_dims(t.args[-1], return_map) if t.args else ANY
+                if (
+                    t.template
+                    and bindings
+                    and (
+                        int_values
+                        or any(orig == ANY and bindings[k] != ANY for k, orig in t.signature)
+                    )
+                ):
+                    spec = self.specialize(t, bindings, int_values)
+                    if spec != ANY:
+                        return spec
+                    return fallback
                 if t.name == "Constructor":
-                    fields = {k: bindings[k] if typ == ANY else typ for k, typ in t.signature}
+                    fields = {
+                        k: bindings[k] if typ == ANY else substitute_dims(typ, return_map)
+                        for k, typ in t.signature
+                    }
                     return replace(
                         t.args[-1],
                         fields=fields,
                         args=tuple(fields[k] for k, v in t.signature if v == ANY),
                     )
+                return fallback
             return t.args[-1] if t.args else ANY
         x = vals[0] if vals else ANY
         if name in ("sqrt", "log") and x.name not in ("Complex", "Imaginary"):
@@ -886,7 +1098,7 @@ class Checker:
             fn_t, seq_t = vals[0], vals[1]
             if not seq_t.dims and seq_t.name not in ("?", "Seq", "Range"):
                 raise FormaError(at, "E_TYPE", "Map requires a finite ordered collection.")
-            dim = self.static_length(pos[1], seq_t)
+            dim = self.static_length(pos[1], seq_t, s)
             elem_in = _item_type(seq_t)
             if fn_t.builtin:
                 lo, hi, _ = SIGNATURES[fn_t.builtin]
@@ -903,7 +1115,11 @@ class Checker:
             elif fn_t.builtin:
                 elem_out = self.builtin_unary_return(fn_t.builtin, elem_in, at)
             elif fn_t.args:
-                elem_out = fn_t.args[-1]
+                param_syms = {
+                    SymDim(k, pk)
+                    for (k, _), pk in zip(fn_t.signature or (), fn_t.param_keys)
+                }
+                elem_out = substitute_dims(fn_t.args[-1], {ps: "?" for ps in param_syms})
             else:
                 elem_out = ANY
             if seq_t != ANY:
@@ -931,23 +1147,56 @@ class Checker:
             return ANY
         if name == "reshape":
             dim_nodes = pos[1].args if len(pos) == 2 and pos[1].tag == "array" else pos[1:]
-            dims = [_static_int(d) for d in dim_nodes]
-            if not dims or any(d is not None and d < 0 for d in dims):
+            dead = _unreachable(self.hypotheses)
+            dims = []
+            for d in dim_nodes:
+                lit = _static_int(d)
+                iv = self.static_int(d, s)
+                if lit is not None:
+                    dims.append(lit)
+                elif iv is not None and not dead:
+                    dims.append(iv)
+                elif d.tag == "name":
+                    b = s.lookup(d.at, d.value)
+                    bk = self.binding_key(b)
+                    if b.type.name in ("Int", "Binary") and _discharged(
+                        (bk, ">=", 0), self.hypotheses
+                    ):
+                        dims.append(SymDim(d.value, bk))
+                    else:
+                        dims.append(None)
+                else:
+                    dims.append(None)
+            if not dims or any(isinstance(d, int) and d < 0 for d in dims):
                 raise FormaError(at, "E_SHAPE", "reshape must preserve the element count.")
             if all(d is not None for d in dims):
-                if (
-                    x != ANY
-                    and all(isinstance(d, int) for d in x.dims)
-                    and prod(dims) != prod(x.dims)
-                ):
-                    raise FormaError(at, "E_SHAPE", "reshape must preserve the element count.")
+                if x != ANY and all(isinstance(d, (int, SymDim)) for d in x.dims):
+                    t_ints = prod(d for d in dims if isinstance(d, int))
+                    x_ints = prod(d for d in x.dims if isinstance(d, int))
+                    t_syms = sorted(
+                        (d for d in dims if isinstance(d, SymDim)), key=lambda d: (d.name, d.key)
+                    )
+                    x_syms = sorted(
+                        (d for d in x.dims if isinstance(d, SymDim)), key=lambda d: (d.name, d.key)
+                    )
+                    if not t_syms and not x_syms:
+                        if t_ints != x_ints:
+                            raise FormaError(
+                                at, "E_SHAPE", "reshape must preserve the element count."
+                            )
+                    elif (
+                        t_syms == x_syms
+                        and t_ints != x_ints
+                        and all(_discharged((d.key, ">", 0), self.hypotheses) for d in t_syms)
+                    ):
+                        raise FormaError(at, "E_SHAPE", "reshape must preserve the element count.")
                 return array(dims, x.element)
             return ANY
         if name == "contract":
             a_t, b_t = vals[0], vals[1]
             if pos[2].tag == "array" and pos[3].tag == "array":
-                ax_raw = [_static_int(d) for d in pos[2].args]
-                ay_raw = [_static_int(d) for d in pos[3].args]
+                ax_raw = [self.static_int(d, s) for d in pos[2].args]
+                ay_raw = [self.static_int(d, s) for d in pos[3].args]
                 if all(d is not None for d in ax_raw) and all(d is not None for d in ay_raw):
                     ax = [d - 1 for d in ax_raw]
                     ay = [d - 1 for d in ay_raw]

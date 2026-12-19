@@ -178,6 +178,7 @@ Follow each link for the definitions, a complete example and the expected result
 | Exercise | Example |
 | --- | --- |
 | [Check an integral](docs/tutorials.md#check-an-integral) | `integrate(x^2, x, 0, 1, guarantee: "verified")` |
+| [Predict a vector length](docs/tutorials.md#predict-a-vector-length) | `typeOf(twice(3, [2, 4, 6]))` |
 
 ## Implementation status
 

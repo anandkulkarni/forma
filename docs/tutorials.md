@@ -42,3 +42,20 @@ print(area, info(area).evidence)
 For a numerical enclosure try `q := integrate(exp(-x^2), x, 0, 1, method: "interval", atol: 1e-6)` and inspect `info(q).error.bound`. A limit can leave the request unresolved.
 
 A verified exact result must pass the derivative and endpoint checks. An interval estimate carries `checked_enclosure` only when a bound was established.
+
+## Predict a vector length
+
+Can Forma know the length before computing a result? Use `Vec[n, Real]` to link the vector to its first argument.
+
+```forma
+twice(n: Int, v: Vec[n, Real]) := [2*v[i] for i in 1..n]
+print(typeOf(twice(3, [2, 4, 6])))
+print(twice(3, [2, 4, 6]))
+```
+
+```text
+Vec[3, Real]
+[4, 8, 12]
+```
+
+A call with a known length of 3 must reject a two-element input with `E_SHAPE`. Unknown dimensions can leave index obligations open.
