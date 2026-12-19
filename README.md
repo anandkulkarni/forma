@@ -199,6 +199,7 @@ Follow each link for the definitions, a complete example and the expected result
 | Exercise | Example |
 | --- | --- |
 | [Solve two equations together](docs/tutorials.md#solve-two-equations-together) | `solve([x+y=5, x*y=6], [x,y])` |
+| [Choose a whole number](docs/tutorials.md#choose-a-whole-number) | `solve(Stock(), guarantee: "verified")` |
 
 ## Implementation status
 

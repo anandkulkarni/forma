@@ -1011,6 +1011,7 @@ Each example uses the definitions in its linked tutorial. These cases extend the
 #### Equations and models
 
 - [Solve two equations together](tutorials.md#solve-two-equations-together) · `solve([x+y=5, x*y=6], [x,y])`. A complete result must cover every admissible solution of the original equations. Unresolved factors, rank or domain tests must prevent a claim of completeness.
+- [Choose a whole number](tutorials.md#choose-a-whole-number) · `solve(Stock(), guarantee: "verified")`. A checked integer quadratic optimum needs a feasible integer point and bounds covering all branches. An interrupted search cannot claim a complete certificate.
 
 ### Diagnostics that teach the syntax
 

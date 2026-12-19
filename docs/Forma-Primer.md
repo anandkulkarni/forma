@@ -386,6 +386,7 @@ Choose a question below. Each link opens a short exercise with its own definitio
 ### Equations and models
 
 - [Solve two equations together](tutorials.md#solve-two-equations-together) · Two numbers add to 5 and multiply to 6. Does reversing the two numbers count? Read the coordinates in the order `[x,y]`.
+- [Choose a whole number](tutorials.md#choose-a-whole-number) · How many whole items come closest to `7/3`? Make the decision integer before minimizing the squared error.
 
 ## Keep going
 

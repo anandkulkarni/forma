@@ -250,3 +250,24 @@ complete set([2, 3], [3, 2])
 The numbers solve `t^2 - 5*t + 6 = 0`, so both orderings occur. Set order itself has no meaning.
 
 A complete result must cover every admissible solution of the original equations. Unresolved factors, rank or domain tests must prevent a claim of completeness.
+
+## Choose a whole number
+
+How many whole items come closest to `7/3`? Make the decision integer before minimizing the squared error.
+
+```forma
+model Stock() {
+    decision n: Int
+    minimize miss: (n - 7/3)^2
+}
+r := solve(Stock(), guarantee: "verified")
+print(r.point.n, r.objectives.miss, r.evidence)
+```
+
+```text
+2 1/9 checked_certificate
+```
+
+Here 2 is one third away and 3 is two thirds away. With several coupled decisions, rounding each coordinate of a continuous solution can miss the optimum.
+
+A checked integer quadratic optimum needs a feasible integer point and bounds covering all branches. An interrupted search cannot claim a complete certificate.
