@@ -4,6 +4,8 @@ Start with the [installation guide](../README.md#run-forma-on-different-machines
 
 For a longer project, [build a handwriting recognizer from a single neuron](handwriting.md). The guide covers automatic differentiation, downloading IAM, minibatches, training and reading a picture.
 
+To illustrate a model, try [network diagrams for papers](network-diagrams.md). Start with a list of layer widths, trace a Forma function or draw a branched architecture with named layers.
+
 ## Preview a figure
 
 Install the renderer once with `python -m pip install -e ".[plots]"` in the activated environment. Try a square sheet with 12-unit sides.

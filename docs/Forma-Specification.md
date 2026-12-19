@@ -835,11 +835,21 @@ show(fig, width: 800, height: 800)
 
 The perspective renderer resolves overlap with a depth buffer and keeps the background transparent. The script matches the palette of the version 15 image. Specular reflections and antialiasing can differ between renderers.
 
+### Neural network diagrams
+
+`networkDiagram` returns a pure `Figure`. For a vector of dense widths, assume full connectivity and one bias per destination unit. For a list of block names, `edges` specifies one-based directed pairs and defaults to a chain. Reject invalid indices and cycles. Neither form requires a trained network.
+
+For a Forma trace, pure trace function or loaded recognizer, visit each reachable node once and count shared weights once. `input` gives the sample dimensions in channel, height, width order. Bind `classes` to the last function argument when provided. `detail: "ops"` shows individual operations. The default `"blocks"` view groups compatible convolution stages and falls back to the graph when grouping would lose branches. `palette: "mono"` requests grayscale. The [worked examples](network-diagrams.md) cover vector PDF, editable SVG and PNG output.
+
 ### Handwritten line figures
 
 `readImage(path)` reads a local raster file as a grayscale `Figure`. The optional handwriting runtime accepts a figure through `decodeCTC(reader, figure)` and returns `text` and `confidence`. Decode one line by selecting the highest-probability symbol at each time step, merging consecutive identical symbols and removing blanks. Confidence is the mean peak probability of emitted runs, with zero for an empty result. It is a heuristic.
 
 The [handwriting tutorial](handwriting.md) starts with `tracked` scalars and `backward`, constructs a convolutional network in Forma and fits it with minibatch Adam. `prepareIAM`, `readImage`, `trainCTC`, `loadCTC` and `evaluateCTC` have I/O effects. Static checking must leave datasets and checkpoints untouched. The [CLI reference](language.md#reverse-mode-differentiation-and-handwriting) specifies the graph operations and training options.
+
+In `trainCTC`, `augment: "elastic"` adds randomized training-only variations in line width, local displacement and stroke thickness. Use `ema` in `[0,1)` to average weights and running statistics for validation and checkpoint selection. The default 0 disables averaging. Validation uses a single view.
+
+`decodeCTC` and `evaluateCTC` accept `views: 1` (default) or `views: 3`. The three-view decoder averages class probabilities over the unmodified image and two translations by opposite offsets of one row and 1.5 columns with zero fill. Multiply only the blank score by `exp(-0.6)` before selecting the winning label. Confidence uses the unmodified mean probabilities of emitted symbols.
 
 ## 13 Proofs and type checking
 

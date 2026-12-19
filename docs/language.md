@@ -231,6 +231,10 @@ Use `show(fig, target: "viewer", width: 1000, height: 600)` for a full-color pre
 
 The [Mathematica 15 Spikey tutorial](tutorials.md#render-mathematica-15-spikey) uses `beveledMesh(frames, tiles, rise: 0.01475, inset: 0.475)`. Each 3 by 3 frame holds an origin and two edge vectors. The rows of each 3 by 2 tile are local triangle coordinates. `rim`, `fill` and `shine` take RGB triples in the unit interval. `view` and `up` control perspective and orientation. Use the `plots` extra to render or save.
 
+### Network diagrams
+
+`networkDiagram([4,8,2], title: "Classifier")` makes a figure for a fully connected architecture. Pass a trace, a trace function or a loaded reader for automatic inspection. Use `networkDiagram(ink.deep, input: [1,48,768], classes: 80)` for the [current reader](../examples/handwriting/Ink.forma). Select `detail: "ops"` for individual operations or `palette: "mono"` for grayscale. For arbitrary topologies, pass a list of layer names and `edges` as directed index pairs. See the [illustrated guide](network-diagrams.md).
+
 ## Reverse-mode differentiation and handwriting
 
 Begin with [one neuron](../examples/handwriting/neuron.forma) or follow the [full tutorial](handwriting.md). The scalar operations are part of core Forma. Tensor execution and image input require `python -m pip install -e ".[handwriting]"`. Checking the examples requires no data or packages beyond core.
@@ -257,6 +261,8 @@ Trace arithmetic supports `+`, `-`, `*`, `/` and constant powers. A named parame
 Training options default to `epochs: 30`, `batch: 16`, `rate: 0.001`, `seed: 42` and `device: "auto"`. The [full example](../examples/handwriting/train.forma) overrides epochs and batch size. Loading also supports `device`. Use `"cpu"` or `"cuda"` to choose explicitly. Evaluation defaults to `split: "test"` and `batch: 16`. The available splits are `"train"`, `"validation"`, `"validation2"` and `"test"`. A positive `limit` caps the number of lines per split for training or evaluation.
 
 Run `prepareIAM`, `readImage`, `trainCTC`, `loadCTC` and `evaluateCTC` at the top level or in procedures. They perform I/O. In-memory decoding is pure. Neural arithmetic uses floating point and cannot be requested inside `exact`.
+
+The default augmentation is `augment: "affine"`. Use `augment: "elastic"` for varied letter widths, baseline and stroke thickness. The optional `ema` in `[0,1)` averages weights and running statistics for inference. Zero disables averaging. `decodeCTC` and `evaluateCTC` use one view by default. Pass `views: 3` for the [three-view decoder](handwriting.md#read-your-own-handwriting).
 
 ## Verification
 

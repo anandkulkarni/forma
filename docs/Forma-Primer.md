@@ -171,6 +171,8 @@ A single height for every coordinate pair works well for the membrane. The [Math
 
 If you’d like to turn a picture into a value, try the [handwriting tutorial](handwriting.md). First you’ll use `backward` to find how much one weight changes a prediction error. Then you’ll train a network and pass a handwritten line to `extractText(figure)`.
 
+You can also draw the network before training. In a fresh REPL, enter `show(networkDiagram([4,8,2]))` to see four inputs, eight hidden units and two outputs. The [diagram guide](network-diagrams.md) shows how to label a model and save it for a paper.
+
 ## 5. Print each critical point
 
 ### Find the type of an expression
