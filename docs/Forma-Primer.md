@@ -399,6 +399,7 @@ Choose a question below. Each link opens a short exercise with its own definitio
 - [Differentiate a path](tutorials.md#differentiate-a-path) · Where does a moving point head next? Differentiate both coordinates of `[t,t^2]`, then evaluate at 2.
 - [Find a peak with exponential decay](tutorials.md#find-a-peak-with-exponential-decay) · When does `x*exp(-x)` stop growing? Compare the stationary point with both endpoints.
 - [Track coupled motion](tutorials.md#track-coupled-motion) · With constant acceleration `a`, what is the position after one second? Use `motion.solution(1)` to read both unknowns in declaration order.
+- [Break a tie with a quadratic objective](tutorials.md#break-a-tie-with-a-quadratic-objective) · Use `lex("cost", "energy")` to find the cheapest plan first, then the lowest energy among those plans. Which split wins when both inputs cost the same?
 
 ## Keep going
 

@@ -214,6 +214,7 @@ Follow each link for the definitions, a complete example and the expected result
 | [Differentiate a path](docs/tutorials.md#differentiate-a-path) | `diff([t,t^2], t)` |
 | [Find a peak with exponential decay](docs/tutorials.md#find-a-peak-with-exponential-decay) | `exact(solve(Peak()))` |
 | [Track coupled motion](docs/tutorials.md#track-coupled-motion) | `motion.solution(1)` |
+| [Break a tie with a quadratic objective](docs/tutorials.md#break-a-tie-with-a-quadratic-objective) | `lex("cost", "energy")` |
 
 ## Implementation status
 

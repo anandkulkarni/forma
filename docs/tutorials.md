@@ -454,3 +454,27 @@ print(motion.solution(1))
 The acceleration stays at 2. Starting from rest, the velocity is `2*t` and the position is `t^2`. The solver uses the velocity internally, so the two entries in the result are position and acceleration.
 
 For a mixed-order ODE system, `solution(t)` returns one value per declared unknown in order. Internal derivative coordinates are omitted. Explicit numerical methods apply to the full first-order system.
+
+## Break a tie with a quadratic objective
+
+Use `lex("cost", "energy")` to find the cheapest plan first, then the lowest energy among those plans. Which split wins when both inputs cost the same?
+
+```forma
+model Split() {
+    decision x: Real
+    decision y: Real
+    constraint demand: x + y >= 2
+    minimize cost: x + y
+    minimize energy: x^2 + y^2
+}
+r := exact(solve(Split(), policy: lex("cost", "energy")))
+print(r.point.x, r.point.y, r.objectives.energy)
+```
+
+```text
+1 1 2
+```
+
+Every split with `x+y=2` has the same minimum cost. Substituting `y=2-x` gives `2*(x-1)^2+2`, so sharing the work equally minimizes energy. The order of the names in `lex` sets the priority.
+
+For exact lexicographic optimization with closed rational linear constraints, each linear priority fixes its optimal face. A strictly convex quadratic minimization on that face fixes a unique point for all later priorities.

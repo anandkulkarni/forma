@@ -419,6 +419,11 @@ class Search:
             return bfgs(self, goals[0]) if self.method == "bfgs" else train(self, goals[0])
         if goals is None:
             return self.pareto()
+        if len(goals) > 1:
+            from .multiobj_qp import is_lex_quadratic, solve_lex_quadratic
+
+            if is_lex_quadratic(self, goals):
+                return solve_lex_quadratic(self, goals)
         if backend == "scipy" or self.method == "highs":
             from .highs import solve
 
