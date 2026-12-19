@@ -474,16 +474,76 @@ class Problem:
                     )
                 init_vals = [by_order[k] for k in range(order)]
                 return self.rk4(engine, rhs, x, init_vals, options, at)
-            try:
-                solution = sp.dsolve(eq, self.applied, ics=ics)
-            except (NotImplementedError, ValueError):
-                return unsupported("no explicit symbolic solution")
-            candidates = solution if isinstance(solution, list) else [solution]
+            inexact_ode = (
+                self.equation.approximate
+                or any(c.approximate for c in self.data)
+                or self.domains[0][1].approximate
+            )
+            dom0 = self.domains[0][1]
+            is_two_point_bvp = (
+                order == 2
+                and len(parsed) == 2
+                and dom0.lo != dom0.hi
+                and any(sp.simplify(pt - dom0.lo) == 0 for _, pt, _ in parsed)
+                and any(sp.simplify(pt - dom0.hi) == 0 for _, pt, _ in parsed)
+            )
+            can_bvp = (
+                is_two_point_bvp
+                and explicit
+                and not params
+                and engine.mode != "exact"
+                and backend == "auto"
+                and method == "auto"
+            )
+            if inexact_ode and can_bvp:
+                from .bvp import solve_ode_bvp
+
+                return solve_ode_bvp(
+                    self, engine, rhs, coeff, x, parsed, at, reason="approximate inputs"
+                )
             valid = []
-            for item in candidates:
-                if isinstance(item, sp.Equality) and item.lhs == self.applied:
-                    valid.append(item.rhs)
+            try:
+                skip_dsolve = False
+                if order == 2:
+                    raw_hints = sp.classify_ode(eq, self.applied)
+                    closed_hints = [
+                        h
+                        for h in raw_hints
+                        if not h.endswith("_Integral")
+                        and h
+                        not in (
+                            "2nd_nonlinear_autonomous_conserved",
+                            "2nd_power_series_ordinary",
+                            "2nd_power_series_regular",
+                        )
+                    ]
+                    skip_dsolve = not closed_hints
+                if not skip_dsolve:
+                    solution = sp.dsolve(eq, self.applied, ics=ics)
+                    candidates = solution if isinstance(solution, list) else [solution]
+                    for item in candidates:
+                        if (
+                            isinstance(item, sp.Equality)
+                            and item.lhs == self.applied
+                            and not item.rhs.has(sp.Integral, sp.Order)
+                        ):
+                            valid.append(item.rhs)
+            except (NotImplementedError, ValueError):
+                pass
             if not valid:
+                if can_bvp:
+                    from .bvp import solve_ode_bvp
+
+                    return solve_ode_bvp(
+                        self,
+                        engine,
+                        rhs,
+                        coeff,
+                        x,
+                        parsed,
+                        at,
+                        reason="no explicit symbolic solution",
+                    )
                 return unsupported("no explicit symbolic solution")
             if len(valid) > 1:
                 # Filter branches against all residual & condition checks; require unique branch.
