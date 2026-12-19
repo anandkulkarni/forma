@@ -803,20 +803,32 @@ class Checker:
                 f"-1 <= {arg_txt} <= 1",
                 [(arg_key, ">=", -1), (arg_key, "<=", 1)],
             )
-        if name in ("diff", "integrate", "limit", "root") and vals[1].name in (
-            "Binary",
-            "Int",
-            "Rat",
-            "Complex",
-            "Imaginary",
+        callable_diff = name == "diff" and (
+            x.signature is not None or bool(x.builtin) or x.name == "Function"
+        )
+        if (
+            name in ("diff", "integrate", "limit", "root")
+            and not callable_diff
+            and vals[1].name in ("Binary", "Int", "Rat", "Complex", "Imaginary")
         ):
             raise FormaError(at, "E_TYPE", f"{name} needs a continuous real variable.")
+        if callable_diff and vals[1].name in ("Complex", "Imaginary"):
+            raise FormaError(at, "E_TYPE", "diff on a function needs a real evaluation point.")
         if name in ("diff", "integrate", "limit"):
+            if callable_diff and "convention" in kw:
+                return ANY
             return Type("Complex") if x.name in ("Complex", "Imaginary") else REAL
         if name == "grad" and vals[1].dims:
             return array(vals[1].dims, REAL)
         if name in ("jacobian", "hessian") and vals[1].dims:
-            rows = vals[1].dims if name == "hessian" else x.dims
+            if name == "hessian":
+                rows = vals[1].dims
+            elif x.signature is not None or x.name == "Function":
+                rows = x.args[-1].dims if x.args and x.args[-1].dims else None
+                if rows is None:
+                    return ANY
+            else:
+                rows = x.dims
             return array((*rows, *vals[1].dims), REAL)
         if name == "exact" and x.name == "Approx":
             raise FormaError(at, "E_INEXACT", "An approximation cannot be made exact.")

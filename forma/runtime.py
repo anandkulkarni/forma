@@ -139,6 +139,7 @@ class Cell:
 class Native:
     fn: object
     label: str = "<function>"
+    composed: tuple | None = None
 
 
 def constants():
@@ -605,7 +606,10 @@ class Engine:
         if name in ("seq", "set"):
             return Collection(name, tuple(dict.fromkeys(args)) if name == "set" else tuple(args))
         if name == "compose":
-            return Native(lambda a: self.apply(x, [self.apply(args[1], [a], {}, at)], {}, at))
+            return Native(
+                lambda a: self.apply(x, [self.apply(args[1], [a], {}, at)], {}, at),
+                composed=(x, args[1]),
+            )
         if name == "map":
             return checked_array((self.apply(x, [v], {}, at) for v in iterate(args[1], at)), at)
         if name in ("dot", "linearSolve", "transpose", "adjoint", "reshape", "contract"):
