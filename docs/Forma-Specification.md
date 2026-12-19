@@ -92,7 +92,7 @@ The exact spellings, scope rules, type refinements, evaluation limits, return ty
 | --- | --- |
 | `x := 2` | Bind a name once in this scope. |
 | `f(x) := x^2` | Define a pure function. The parameter is local. |
-| `f(x) = 4` | Construct a mathematical equality. A closed equality may reduce to a truth value. |
+| `f(x) = 4` or `f(x) == 4` | Construct a mathematical equality. A closed equality may reduce to a truth value. |
 | `x != 0` | Assert a disequality as a proposition. |
 | `symbol x: Real` | Introduce an unknown in a specified domain. |
 | `var k := 0`, then `k <- k + 1` | Create and update a local cell inside a block. |
@@ -101,14 +101,14 @@ The exact spellings, scope rules, type refinements, evaluation limits, return ty
 | `f(x)`, `v[i]`, `r.point` | Call, index and select a field. |
 | `1..6`, `interval(1, 6)` | Enumerate six integers or describe a closed real interval. |
 
-There is one mathematical equality operator. The left side of `=` can be any expression. Equality never introduces a name or changes a value. Writing `==` is a syntax error. When a proposition is decidable it can drive control flow directly.
+Forma accepts two spellings of mathematical equality, `=` and `==`. They have the same meaning and precedence everywhere, including in comparison chains, symbolic equations and substitutions. Either side can be any expression. Equality never introduces a name or changes a value. When a proposition is decidable it can drive control flow directly.
 
 ```forma
 square(t) := t^2
 symbol x: Real
 eq := square(x) = 9
 roots := solve(eq, x)
-checkNine := square(3) = 9       # true
+checkNine := square(3) == 9      # true
 ```
 
 Juxtaposition has no multiplication meaning. `2x` is a syntax error. `xy` is one name. `x(y)` is always a call, so calling a scalar suggests inserting `*`. Spaces can separate tokens. The longest operator wins, so `x<-1` is an update to 1 in a block. Write `x < -1` to compare against negative one.
@@ -133,7 +133,7 @@ From strongest to weakest, repeated binary operations associate to the left unle
 | 4 | `*` `/` `.*` `./` | Multiplication and division. |
 | 5 | `+` `-` | Addition and subtraction. |
 | 6 | `..` | One inclusive integer range. |
-| 7 | `=` `!=` `<` `<=` `>` `>=` `in` | Compare adjacent operands in a chain. Evaluate each operand at most once. |
+| 7 | `=` `==` `!=` `<` `<=` `>` `>=` `in` | Compare adjacent operands in a chain. Evaluate each operand at most once. |
 | 8–10 | `not`, then `and`, then `or` | Logical operators. |
 | 11 | `if … then … else …`, `fn(…) => …` | Extend to the end of the enclosing expression. |
 
@@ -909,7 +909,7 @@ disjunction  = conjunction { "or" conjunction } ;
 conjunction  = negation { "and" negation } ;
 negation     = "not" negation | comparison ;
 comparison   = range { relop range } ;
-relop        = "=" | "!=" | "<" | "<=" | ">" | ">=" | "in" ;
+relop        = "=" | "==" | "!=" | "<" | "<=" | ">" | ">=" | "in" ;
 range        = sum [ ".." sum ] ;
 sum          = product { ( "+" | "-" ) product } ;
 product      = unary { ( "*" | "/" | ".*" | "./" ) unary } ;

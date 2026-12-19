@@ -39,6 +39,25 @@ class RuntimeTests(unittest.TestCase):
             with self.subTest(src=src):
                 self.assertEqual(show(Session().submit(src)), expected)
 
+    def test_equality_alias_does_not_bind_or_update(self):
+        s = Session()
+        with self.assertRaisesRegex(FormaError, "E_NAME"):
+            s.submit("a == 2")
+        s.submit("a := 2")
+        self.assertEqual(show(s.submit("a == 3")), "false")
+        self.assertEqual(show(s.submit("if a==2 then a else 0")), "2")
+        self.assertEqual(show(s.submit("0 < a == 2 = 2")), "true")
+        self.assertEqual(show(s.submit("do { var k := a; k == 3; k <- k + 1; k }")), "3")
+        self.assertEqual(show(s.submit("a")), "2")
+
+    def test_equality_alias_in_symbolic_forms(self):
+        s = Session()
+        s.submit("symbol x: Real")
+        self.assertEqual(show(s.submit("x^2 == 4")), show(s.submit("x^2 = 4")))
+        self.assertEqual(show(s.submit("solve(x^2==4, x in interval(-3,3)).values")), "set(-2, 2)")
+        self.assertEqual(show(s.submit("subst(x^2, x == 3)")), "9")
+        self.assertEqual(show(s.submit("check(if x == 0 then 0 else 1/x).obligations")), "[]")
+
     def test_assumptions_do_not_leak(self):
         s = Session()
         s.submit("symbol x: Real")

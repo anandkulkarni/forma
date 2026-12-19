@@ -11,7 +11,7 @@ symbol x: Real
 print(f(2), diff(f(x), x))
 ```
 
-- `:=` introduces a binding. `=` constructs an equation or tests equality. `<-` updates a local cell. Write `x < -1` with a space to compare.
+- `:=` defines a name or function. `=` and `==` both test equality or construct a symbolic equation. `<-` updates a local variable declared with `var`. Write `x < -1` with a space to compare.
 - Use `2*x` for multiplication and `2^3^2` for a right-associated power. The sign in `-2^2` applies after exponentiation.
 - Numbers, including finite decimal and scientific literals, start exact. `pi`, `e` and `im` are built in. Real square roots require nonnegative inputs. Select complex arithmetic explicitly with `sqrt(complex(-1))`.
 - Declare unknowns with `symbol`. Use `Int`, `Rat`, `Real`, `Imaginary`, `Complex` or `Binary` when the domain matters. Real calculus can constrain an unannotated symbol. A domain-sensitive equation may require an annotation.

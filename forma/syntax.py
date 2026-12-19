@@ -46,7 +46,7 @@ true false do assuming
 """.split()
 )
 NUMBER = re.compile(r"[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?")
-OPERATORS = (":=", "<-", "=>", ".*", "./", ".^", "..", "!=", "<=", ">=")
+OPERATORS = (":=", "<-", "=>", ".*", "./", ".^", "..", "==", "!=", "<=", ">=")
 ESCAPES = {"\\": "\\", '"': '"', "n": "\n", "t": "\t", "r": "\r"}
 
 
@@ -108,11 +108,11 @@ def tokenize(source, file="<input>"):
             if i == len(source):
                 raise FormaError(t, "E_PARSE", "Unterminated string.")
             i += 1
-        elif source.startswith("==", pos):
-            raise FormaError(t, "E_PARSE", "Use = for equality or := for a definition.")
         elif source.startswith(OPERATORS, pos):
             i += 1
-            name = kind = source[pos:i]
+            name = source[pos:i]
+            # Keep the source spelling for diagnostics while sharing one equality operator.
+            kind = "=" if name == "==" else name
         elif c in "()[]{}.,:+-*/^=<>":
             name = kind = c
         else:
@@ -379,7 +379,7 @@ class Parser:
             if p == 4:
                 ops, terms = [], [left]
                 while PREC.get(self.kind) == 4:
-                    ops.append(self.take().text)
+                    ops.append(self.take().kind)
                     terms.append(self.expr(5))
                 left = self.make("compare", t, *terms, value=" ".join(ops))
             else:

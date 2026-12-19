@@ -27,9 +27,20 @@ class SyntaxTests(unittest.TestCase):
         with self.assertRaisesRegex(FormaError, r"trial.forma:2:2: E_PARSE.*2\*x"):
             parse("symbol x\n2x", "trial.forma")
 
+    def test_equality_alias_in_a_comparison_chain(self):
+        source = "0 < 1+1==2 = 2"
+        (chain,) = parse(source)
+        self.assertEqual((chain.tag, chain.value), ("compare", "< = ="))
+        self.assertEqual(chain.args[1].value, "+")
+        self.assertEqual(chain.text, source)
+        self.assertEqual(chain.args[2].at.column, source.index("2") + 1)
+
     def test_invalid_programs(self):
         for bad in [
             "==",
+            "1 ==",
+            "1 === 1",
+            "1 = = 1",
             "v[1)",
             '"\\a"',
             '"a\nb"',
