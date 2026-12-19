@@ -274,3 +274,150 @@ class SolverTests(unittest.TestCase):
         ):
             with self.subTest(src=src):
                 self.assertEqual(Session().submit(src)["termination"], "unsupported")
+
+    def test_training_and_bfgs_second_order_curvature_and_saddle_detection(self):
+        # 1. Strict local minimizer: eigenvalues 2 and 6.
+        convex = Session().submit(
+            """
+            model Q() {
+                decision x: Real
+                decision y: Real
+                minimize f: (x - 2)^2 + 3*(y + 1)^2
+            }
+            solve(Q(), method: "bfgs", start: point(x: 0, y: 0))
+            """
+        )
+        self.assertEqual(convex["status"], "stationary")
+        self.assertEqual(convex["trace"]["secondOrder"], "positive_definite")
+        self.assertFalse(convex["trace"]["saddleDetected"])
+        self.assertAlmostEqual(convex["trace"]["hessianMinEigenvalue"], 2.0, places=6)
+        self.assertAlmostEqual(convex["trace"]["hessianMaxEigenvalue"], 6.0, places=6)
+
+        # 2. Indefinite saddle at (0, 0) detected by both BFGS and Adam.
+        for method in ("bfgs", "adam"):
+            with self.subTest(method=method):
+                saddle = Session().submit(
+                    f"""
+                    model S() {{
+                        decision x: Real
+                        decision y: Real
+                        minimize f: x^2 - y^2
+                    }}
+                    solve(S(), method: "{method}", start: point(x: 0, y: 0))
+                    """
+                )
+                self.assertEqual(saddle["status"], "stationary")
+                self.assertEqual(saddle["trace"]["secondOrder"], "indefinite")
+                self.assertTrue(saddle["trace"]["saddleDetected"])
+                self.assertAlmostEqual(saddle["trace"]["hessianMinEigenvalue"], -2.0, places=6)
+                self.assertAlmostEqual(saddle["trace"]["hessianMaxEigenvalue"], 2.0, places=6)
+
+        # 3. Local maximum (negative definite) and degenerate flat quartic (positive semidefinite).
+        neg = Session().submit(
+            """
+            model Neg() {
+                decision x: Real
+                decision y: Real
+                minimize f: -x^2 - 4*y^2
+            }
+            solve(Neg(), method: "gradient_descent", start: point(x: 0, y: 0))
+            """
+        )
+        self.assertEqual(neg["trace"]["secondOrder"], "negative_definite")
+        self.assertFalse(neg["trace"]["saddleDetected"])
+
+        flat = Session().submit(
+            """
+            model Flat() {
+                decision x: Real
+                minimize f: x^4
+            }
+            solve(Flat(), method: "bfgs", start: point(x: 0))
+            """
+        )
+        self.assertEqual(flat["trace"]["secondOrder"], "positive_semidefinite")
+        self.assertFalse(flat["trace"]["saddleDetected"])
+
+    @unittest.skipUnless(find_spec("scipy"), "requires the solvers extra")
+    def test_slsqp_second_order_reduced_hessian_and_multipliers(self):
+        # 1. Unit disk maximum: active inequality + positive definite 1D reduced Hessian.
+        disk = Session().submit(
+            """
+            model Disk() {
+                decision x: Real
+                decision y: Real
+                constraint unit: x^2 + y^2 <= 1
+                maximize sumxy: x + y
+            }
+            solve(Disk(), method: "slsqp", start: point(x: 1/2, y: 1/2))
+            """
+        )
+        self.assertEqual(disk["status"], "stationary")
+        self.assertEqual(disk["trace"]["activeConstraintCount"], 1)
+        self.assertEqual(disk["trace"]["tangentSpaceDimension"], 1)
+        self.assertEqual(disk["trace"]["secondOrder"], "positive_definite")
+        self.assertFalse(disk["trace"]["saddleDetected"])
+        self.assertGreater(disk["trace"]["reducedHessianMinEigenvalue"], 1.0)
+        self.assertAlmostEqual(disk["trace"]["lagrangeMultipliers"][0], 2**-0.5, places=5)
+
+        # 2. Constrained indefinite saddle on the plane z = 0.
+        saddle = Session().submit(
+            """
+            model ConstrainedSaddle() {
+                decision x: Real
+                decision y: Real
+                decision z: Real
+                constraint plane: z = 0
+                minimize f: x^2 - y^2 + z^2
+            }
+            solve(ConstrainedSaddle(), method: "slsqp", start: point(x: 0, y: 0, z: 0))
+            """
+        )
+        self.assertEqual(saddle["status"], "stationary")
+        self.assertEqual(saddle["trace"]["tangentSpaceDimension"], 2)
+        self.assertEqual(saddle["trace"]["secondOrder"], "indefinite")
+        self.assertTrue(saddle["trace"]["saddleDetected"])
+        self.assertAlmostEqual(saddle["trace"]["reducedHessianMinEigenvalue"], -2.0, places=6)
+        self.assertAlmostEqual(saddle["trace"]["reducedHessianMaxEigenvalue"], 2.0, places=6)
+
+        # 3. Vertex-determined optimum (0D tangent space).
+        vertex = Session().submit(
+            """
+            model Corner() {
+                decision x: Real
+                decision y: Real
+                constraint nonneg: x >= 0 and y >= 0
+                minimize f: x + y
+            }
+            solve(Corner(), method: "slsqp", start: point(x: 1, y: 1))
+            """
+        )
+        self.assertEqual(vertex["status"], "stationary")
+        self.assertEqual(vertex["trace"]["tangentSpaceDimension"], 0)
+        self.assertEqual(vertex["trace"]["secondOrder"], "vertex_determined")
+        self.assertFalse(vertex["trace"]["saddleDetected"])
+
+    @unittest.skipUnless(find_spec("scipy"), "requires the solvers extra")
+    def test_highs_lp_duals_and_verified_farkas_infeasibility(self):
+        r = Session().submit(WORKSHOP + 'solve(Workshop(10, 9), method: "highs")')
+        self.assertEqual(r["status"], "optimal")
+        self.assertEqual(len(r["trace"]["dualMarginals"]), 4)
+        self.assertLess(r["trace"]["dualStationarityResidual"], 1e-9)
+        self.assertLess(r["trace"]["dualComplementarityResidual"], 1e-9)
+        self.assertLess(r["trace"]["dualityGap"], 1e-9)
+
+        inf = Session().submit(
+            """
+            model Bad() {
+                decision x: Real
+                constraint lo: x >= 2
+                constraint hi: x <= 1
+                minimize f: x
+            }
+            solve(Bad(), method: "highs", guarantee: "verified")
+            """
+        )
+        self.assertEqual(inf["status"], "infeasible")
+        self.assertEqual(inf["evidence"], "checked_certificate")
+        self.assertEqual(inf["trace"]["certificate"]["kind"], "farkas_infeasibility")
+        self.assertTrue(inf["trace"]["certificate"]["verified"])

@@ -191,6 +191,7 @@ Follow each link for the definitions, a complete example and the expected result
 | [Differentiate a linear system](docs/tutorials.md#differentiate-a-linear-system) | `diff(first, 2)` |
 | [Recognize dependent equations](docs/tutorials.md#recognize-dependent-equations) | `linearSolve(A, [3, 6]).status` |
 | [Inspect without running](docs/tutorials.md#inspect-without-running) | `:check 1/x` |
+| [Spot a saddle point](docs/tutorials.md#spot-a-saddle-point) | `r.trace.saddleDetected` |
 
 ## Implementation status
 

@@ -189,3 +189,25 @@ The first command reports `obligation: x != 0`. In the JSON result, the last ite
 Use `:env` for the names in the session, `:verify` for its theorems and `:help` for all the commands.
 
 The REPL command `:check 1/x` checks without running effects. `:reset` clears session bindings. The CLI supports `--json` for `check` and `verify`.
+
+## Spot a saddle point
+
+Is a flat gradient enough to find a minimum? Start `bfgs` at the origin, where both first derivatives vanish.
+
+```forma
+model Saddle() {
+    decision x
+    decision y
+    minimize cost: x^2 - y^2
+}
+r := solve(Saddle(), method: "bfgs", start: point(x: 0, y: 0))
+print(r.status, r.trace.secondOrder, r.trace.saddleDetected)
+```
+
+```text
+stationary indefinite true
+```
+
+Move a small distance along each coordinate. The cost rises along x and falls along y. For a continuous LP, the optional HiGHS adapter can also check dual information or a Farkas infeasibility certificate.
+
+Opposite curvature signs indicate a saddle in this example. A negative definite Hessian alone does not show a saddle. A stationarity report is not an optimality certificate.
