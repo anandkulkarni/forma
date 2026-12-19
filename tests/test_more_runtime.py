@@ -179,11 +179,102 @@ class CollectionTests(unittest.TestCase):
         self.assertEqual(run("reshape([1,2,3,4,5,6],[2,3])"), "[[1, 2, 3], [4, 5, 6]]")
 
     def test_linear_solve_statuses(self):
-        # Spec 05: unique / affine family / inconsistency reported.
+        # Spec 05: unique / affine family / inconsistency / unresolved rank test.
         self.assertEqual(run("linearSolve([[1,1],[2,2]],[3,6]).status"), "affine")
         self.assertEqual(
             run("linearSolve([[1,1],[2,2]],[3,7]).status"), "inconsistent"
         )
+        # Affine report exposes rank, particular solution, and nullspace basis.
+        s = Session()
+        aff = s.submit("linearSolve([[1, 2, 1], [0, 1, -1]], [4, 1])")
+        self.assertEqual(aff["status"], "affine")
+        self.assertEqual(int(aff["rank"].term), 2)
+        self.assertEqual(len(aff["nullspace"].items), 1)
+        self.assertEqual(
+            show(s.submit("[[1, 2, 1], [0, 1, -1]] * linearSolve([[1, 2, 1], [0, 1, -1]], [4, 1]).particular")),
+            "[4, 1]",
+        )
+        self.assertEqual(
+            show(s.submit("[[1, 2, 1], [0, 1, -1]] * linearSolve([[1, 2, 1], [0, 1, -1]], [4, 1]).nullspace[1]")),
+            "[0, 0]",
+        )
+
+    def test_linear_solve_symbolic_guarded_and_approximate(self):
+        s = Session()
+        s.submit("symbol k: Real")
+        # Constant matrix with symbolic RHS: exact left-nullspace consistency test.
+        self.assertEqual(
+            s.submit("linearSolve([[1, 1], [2, 2]], [k, 2*k]).status"), "affine"
+        )
+        self.assertEqual(
+            s.submit("linearSolve([[1, 1], [2, 2]], [k, 2*k + 1]).status"), "inconsistent"
+        )
+        unres_rhs = s.submit("linearSolve([[1, 1], [2, 2]], [k, 5])")
+        self.assertEqual(unres_rhs["status"], "unresolved")
+        self.assertEqual(unres_rhs["reason"], "unresolved_consistency_test")
+        self.assertEqual(int(unres_rhs["rank"].term), 1)
+        self.assertEqual(len(unres_rhs["conditions"]), 1)
+
+        # Unconditionally invertible symbolic square matrices solve uniquely.
+        self.assertEqual(
+            show(s.submit("linearSolve([[1, k], [0, 1]], [3, 2]).solution")),
+            "[3 - 2*k, 2]",
+        )
+        self.assertEqual(
+            show(s.submit("linearSolve([[k^2 + 1, 1], [0, 1]], [3, 2]).solution")),
+            "[1/(k^2 + 1), 2]",
+        )
+        # Parameter-dependent determinant stays unresolved unless guarded.
+        unres_mat = s.submit("linearSolve([[k, 1], [0, 2]], [3, 4])")
+        self.assertEqual(unres_mat["status"], "unresolved")
+        self.assertEqual(unres_mat["reason"], "unresolved_rank_test")
+        self.assertEqual(show(unres_mat["condition"]), "2*k != 0")
+        s.submit("c := assuming k != 0 { k }")
+        guarded = s.submit("linearSolve([[c, 1], [0, 2]], [3, 4])")
+        self.assertEqual(guarded["status"], "unique")
+        self.assertEqual(show(guarded["solution"][0]), "1/k where k != 0")
+        self.assertEqual(show(guarded["solution"][1]), "2 where k != 0")
+
+        # Guarded constant systems preserve guards on output entries.
+        s.submit("g := assuming k > 0 { 2 }")
+        g_sol = s.submit("linearSolve([[g, 1], [1, 3]], [5, 10])")
+        self.assertEqual(g_sol["status"], "unique")
+        self.assertEqual(show(g_sol["solution"][0]), "1 where k > 0")
+        self.assertEqual(show(g_sol["solution"][1]), "3 where k > 0")
+
+        # Well-conditioned approximate real & complex systems solve via mpmath_lu.
+        approx_rep = s.submit("linearSolve([[numeric(2), 1], [1, 3]], [5, 10])")
+        self.assertEqual(approx_rep["status"], "unique")
+        self.assertEqual(approx_rep["trace"]["method"], "mpmath_lu")
+        self.assertTrue(approx_rep["solution"][0].approximate)
+        self.assertAlmostEqual(float(approx_rep["solution"][0].term), 1.0, places=12)
+        self.assertAlmostEqual(float(approx_rep["solution"][1].term), 3.0, places=12)
+
+        approx_c = s.submit("linearSolve([[numeric(1) + im, im], [1, 2 - im]], [1, im])")
+        self.assertEqual(approx_c["status"], "unique")
+        self.assertEqual(approx_c["solution"][0].domain, "Complex")
+        c0 = complex(approx_c["solution"][0].term)
+        c1 = complex(approx_c["solution"][1].term)
+        self.assertAlmostEqual((1 + 1j) * c0 + 1j * c1, 1.0, places=12)
+        self.assertAlmostEqual(c0 + (2 - 1j) * c1, 1j, places=12)
+
+        # Ill-conditioned or rectangular approximate systems stay honestly unresolved.
+        ill = s.submit("linearSolve([[numeric(1), 1], [1, numeric(1) + numeric(1e-16)]], [2, 2])")
+        self.assertEqual(ill["status"], "unresolved")
+        self.assertEqual(ill["reason"], "ill_conditioned_approximate_rank")
+        rect = s.submit("linearSolve([[numeric(1), 1]], [2])")
+        self.assertEqual(rect["status"], "unresolved")
+        self.assertEqual(rect["reason"], "approximate_rank_test")
+
+    def test_membership_guards_and_radical_singular_inverse(self):
+        self.assertEqual(run("3/2 in 1..3"), "false")
+        self.assertEqual(run("symbol k: Int; k in 1..3"), "(k >= 1) and (k <= 3)")
+        self.assertEqual(
+            run("symbol z: Real; a := assuming z > 0 { 2 }; conditions(a in interval(0, 3))"),
+            "z > 0",
+        )
+        with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+            Session().submit("[[sqrt(2), 1], [2, sqrt(2)]]^-1")
 
 
 class ReductionTests(unittest.TestCase):
