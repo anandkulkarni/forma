@@ -322,12 +322,12 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(
             Session().submit("model M() {decision x; minimize f:x}; solve(M()).status"), "unbounded"
         )
-        self.assertEqual(
-            Session().submit(
-                "model M() {decision x; constraint c:x>0; minimize f:x}; solve(M()).termination"
-            ),
-            "unsupported",
-        )
+        r = Session().submit("model M() {decision x; constraint c:x>0; minimize f:x}; solve(M())")
+        self.assertEqual(r["termination"], "completed")
+        self.assertEqual(r["status"], "unknown")
+        self.assertFalse(r["hasPoint"])
+        self.assertEqual(r["bound"].term, 0)
+        self.assertEqual(r["diagnostics"], "unattained")
 
     def test_verified_certificates_lp_farkas_quadratic_and_box(self):
         # 1. Section 10 Workshop LP optimality dual certificate (multipliers 4/3 and 1/3 -> 49/3).
@@ -574,3 +574,268 @@ class ModelTests(unittest.TestCase):
             """
         )
         self.assertEqual(nonconv["termination"], "unsupported")
+
+    def test_strict_inequalities_guards_and_unattained_bounds(self):
+        # 1. Spec §10: x/x on [-1, 1] excludes 0, attains 1 at a verified nonzero point.
+        punct = Session().submit(
+            """
+            model Punctured() {
+                decision x: Real
+                constraint box: -1 <= x <= 1
+                minimize f: x / x
+            }
+            solve(Punctured(), guarantee: "verified")
+            """
+        )
+        self.assertEqual(punct["status"], "optimal")
+        self.assertEqual(punct["evidence"], "checked_certificate")
+        self.assertNotEqual(punct["point"]["x"].term, 0)
+        self.assertEqual(punct["objectives"]["f"].term, 1)
+
+        # 2. Spec §10–11: guard x != 0 excludes the only boundary minimizer => unattained bound 0.
+        unatt_guard = Session().submit(
+            """
+            model PuncturedZero() {
+                decision x: Real
+                constraint box: 0 <= x <= 1
+                minimize f: x + (x / x - 1)
+            }
+            solve(PuncturedZero())
+            """
+        )
+        self.assertEqual(unatt_guard["status"], "unknown")
+        self.assertEqual(unatt_guard["termination"], "completed")
+        self.assertFalse(unatt_guard["hasPoint"])
+        self.assertEqual(unatt_guard["bound"].term, 0)
+        self.assertEqual(unatt_guard["trace"]["boundDirection"], "lower")
+        self.assertEqual(unatt_guard["diagnostics"], "unattained")
+
+        # 3. Strict upper bound on maximization reports upper bound and unattained reason.
+        unatt_max = Session().submit(
+            """
+            model OpenMax() {
+                decision x: Real
+                constraint c: x < 5
+                maximize gain: x
+            }
+            solve(OpenMax())
+            """
+        )
+        self.assertEqual(unatt_max["status"], "unknown")
+        self.assertEqual(unatt_max["termination"], "completed")
+        self.assertFalse(unatt_max["hasPoint"])
+        self.assertEqual(unatt_max["bound"].term, 5)
+        self.assertEqual(unatt_max["trace"]["boundDirection"], "upper")
+        self.assertEqual(unatt_max["diagnostics"], "unattained")
+
+        # 4. Multivariable LP with strict constraint: attained face vs unattained face vs unbounded.
+        lp_att = Session().submit(
+            """
+            model AttainedFace() {
+                decision x: Real
+                decision y: Real
+                constraint c1: x > 0
+                constraint c2: y >= 0
+                constraint c3: x + y <= 4
+                minimize f: y
+            }
+            solve(AttainedFace(), guarantee: "verified")
+            """
+        )
+        self.assertEqual(lp_att["status"], "optimal")
+        self.assertEqual(lp_att["evidence"], "checked_certificate")
+        self.assertGreater(lp_att["point"]["x"].term, 0)
+        self.assertEqual(lp_att["point"]["y"].term, 0)
+        self.assertEqual(lp_att["objectives"]["f"].term, 0)
+
+        lp_unatt = Session().submit(
+            """
+            model UnattainedLP() {
+                decision x: Real
+                decision y: Real
+                constraint c1: x > 0
+                constraint c2: y >= 0
+                minimize f: x + y
+            }
+            solve(UnattainedLP(), guarantee: "global")
+            """
+        )
+        self.assertEqual(lp_unatt["status"], "unknown")
+        self.assertEqual(lp_unatt["termination"], "completed")
+        self.assertFalse(lp_unatt["hasPoint"])
+        self.assertEqual(lp_unatt["bound"].term, 0)
+        self.assertIn("unattained", lp_unatt["diagnostics"])
+        self.assertIn("unmet guarantee global", lp_unatt["diagnostics"])
+
+        lp_unb = Session().submit(
+            """
+            model OpenUnbounded() {
+                decision x: Real
+                constraint c: x > 0
+                maximize f: x
+            }
+            solve(OpenUnbounded())
+            """
+        )
+        self.assertEqual(lp_unb["status"], "unbounded")
+        self.assertFalse(lp_unb["hasPoint"])
+
+        # 5. Strict/disequality infeasibility produces verified Motzkin certificates.
+        motz = Session().submit(
+            """
+            model StrictInfeas() {
+                decision x: Real
+                constraint c1: x <= 0
+                constraint c2: x > 0
+                minimize f: x
+            }
+            solve(StrictInfeas(), guarantee: "verified")
+            """
+        )
+        self.assertEqual(motz["status"], "infeasible")
+        self.assertEqual(motz["evidence"], "checked_certificate")
+        self.assertEqual(motz["trace"]["certificate"]["kind"], "motzkin_infeasibility")
+
+        motz_neq = Session().submit(
+            """
+            model NeqInfeas() {
+                decision x: Real
+                constraint c1: x = 0
+                minimize f: x / x
+            }
+            solve(NeqInfeas(), guarantee: "verified")
+            """
+        )
+        self.assertEqual(motz_neq["status"], "infeasible")
+        self.assertEqual(motz_neq["evidence"], "checked_certificate")
+        self.assertEqual(
+            motz_neq["trace"]["certificate"]["kind"], "motzkin_disequality_infeasibility"
+        )
+
+        # 6. Pure-integer strict inequalities and disequalities tighten exactly without margins.
+        int_strict = Session().submit(
+            """
+            model IntStrict() {
+                decision x: Int
+                constraint c: x > 1
+                minimize f: x
+            }
+            solve(IntStrict())
+            """
+        )
+        self.assertEqual(int_strict["status"], "optimal")
+        self.assertEqual(int_strict["point"]["x"].term, 2)
+
+        int_neq = Session().submit(
+            """
+            model IntNeq() {
+                decision x: Int
+                constraint c: 0 <= x <= 3
+                minimize f: x + (x / x - 1)
+            }
+            solve(IntNeq())
+            """
+        )
+        self.assertEqual(int_neq["status"], "optimal")
+        self.assertEqual(int_neq["point"]["x"].term, 1)
+
+        # 7. Convex QP and 1D polynomial over open/punctured domains.
+        open_qp = Session().submit(
+            """
+            model OpenQP() {
+                decision x: Real
+                decision y: Real
+                constraint c: x + y > 2
+                minimize f: x^2 + y^2
+            }
+            solve(OpenQP())
+            """
+        )
+        self.assertEqual(open_qp["status"], "unknown")
+        self.assertEqual(open_qp["termination"], "completed")
+        self.assertEqual(open_qp["bound"].term, 2)
+        self.assertEqual(open_qp["diagnostics"], "unattained")
+
+        open_qp_att = Session().submit(
+            """
+            model OpenQPAtt() {
+                decision x: Real
+                decision y: Real
+                constraint c: x + y > 2
+                minimize f: (x - 2)^2 + (y - 2)^2
+            }
+            solve(OpenQPAtt(), guarantee: "verified")
+            """
+        )
+        self.assertEqual(open_qp_att["status"], "optimal")
+        self.assertEqual(open_qp_att["evidence"], "checked_certificate")
+        self.assertEqual(show(open_qp_att["point"]), "{x: 2, y: 2}")
+
+        box_open_max = Session().submit(
+            """
+            model OpenBox() {
+                decision x: Real
+                constraint c: 0 < x < 6
+                maximize vol: x * (12 - 2*x)^2
+            }
+            solve(OpenBox(), guarantee: "verified")
+            """
+        )
+        self.assertEqual(box_open_max["status"], "optimal")
+        self.assertEqual(box_open_max["evidence"], "checked_certificate")
+        self.assertEqual(box_open_max["point"]["x"].term, 2)
+        self.assertEqual(box_open_max["objectives"]["vol"].term, 128)
+
+        box_open_min = Session().submit(
+            """
+            model OpenBoxMin() {
+                decision x: Real
+                constraint c: 0 < x < 6
+                minimize vol: x * (12 - 2*x)^2
+            }
+            solve(OpenBoxMin())
+            """
+        )
+        self.assertEqual(box_open_min["status"], "unknown")
+        self.assertEqual(box_open_min["termination"], "completed")
+        self.assertEqual(box_open_min["bound"].term, 0)
+        self.assertEqual(box_open_min["diagnostics"], "unattained")
+
+        punct_poly = Session().submit(
+            """
+            model PunctPoly() {
+                decision x: Real
+                constraint c1: 0 <= x <= 4
+                constraint c2: x != 2
+                minimize f: (x - 2)^2
+            }
+            solve(PunctPoly())
+            """
+        )
+        self.assertEqual(punct_poly["status"], "unknown")
+        self.assertEqual(punct_poly["termination"], "completed")
+        self.assertEqual(punct_poly["bound"].term, 0)
+        self.assertEqual(punct_poly["diagnostics"], "unattained")
+
+    def test_open_certificate_verifiers_reject_boundary_points(self):
+        import sympy as sp
+
+        from forma.certificate import (
+            verify_convex_qp_kkt,
+            verify_lp_optimal,
+            verify_motzkin_infeasible,
+        )
+
+        # LP: minimize 0 on [-1, 1] with x != 0. x = 0 fails neqs; x = 1 succeeds.
+        self.assertIsNone(verify_lp_optimal([(1, 1), (-1, 1)], [0], 1, [0], [0, 0], neqs=[((1,), 0)]))
+        self.assertIsNotNone(
+            verify_lp_optimal([(1, 1), (-1, 1)], [0], 1, [1], [0, 0], neqs=[((1,), 0)])
+        )
+        # Strict inequality x > 0 (-x < 0): x = 0 must be rejected.
+        self.assertIsNone(verify_lp_optimal([(-1, 0)], [1], 0, [0], [1], strict_rows=[(-1, 0)]))
+        # Motzkin: x <= 0 and -x < 0 (y_w=1, y_s=1 gives 0 <= 0 with strict weight 1 > 0).
+        self.assertIsNotNone(verify_motzkin_infeasible([(1, 0)], [(-1, 0)], [1], [1]))
+        self.assertIsNone(verify_motzkin_infeasible([(1, 0)], [(-1, 0)], [0], [0]))
+        # QP: minimize x^2 with x != 0. x = 0 must be rejected.
+        x = sp.Symbol("x")
+        self.assertIsNone(verify_convex_qp_kkt(x**2, [x], (), [0], (), neqs=[((1,), 0)]))

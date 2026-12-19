@@ -147,14 +147,20 @@ class ModelSweepTests(unittest.TestCase):
         for key in ("[3]: 3", "[1]: 1", "[2]: 2"):
             self.assertIn(key, show(r["point"]))
 
-    def test_guarded_objective_is_unsupported_not_strengthened(self):
-        # x/x excludes 0 (spec section 10); the solver must not silently
-        # replace it with the constant 1 on the whole interval.
+    def test_guarded_objective_preserves_zero_exclusion(self):
+        # x/x excludes 0 (spec section 10); the solver must preserve x != 0
+        # rather than silently returning 0 or dropping the guard.
         r = Session().submit(
             "model M(){decision x; constraint c:-1<=x<=1; minimize f:x/x}; solve(M())"
         )
-        self.assertEqual((r["termination"], r["status"], r["hasPoint"]),
-                         ("unsupported", "unknown", False))
+        self.assertEqual((r["termination"], r["status"], r["hasPoint"]), ("completed", "optimal", True))
+        self.assertNotEqual(r["point"]["x"].term, 0)
+        self.assertEqual(r["objectives"]["f"].term, 1)
+        # Narrowing the box to {0} must be infeasible because x/x excludes 0.
+        r0 = Session().submit(
+            "model M0(){decision x; constraint c:x=0; minimize f:x/x}; solve(M0())"
+        )
+        self.assertEqual((r0["termination"], r0["status"], r0["hasPoint"]), ("completed", "infeasible", False))
 
     def test_weighted_policy_converts_maximization_sign(self):
         # Weighted sum is -a + b = -x + x = 0 everywhere on [0,4]; any

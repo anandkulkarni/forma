@@ -102,7 +102,7 @@ def relaxation(rows, c):
     return Result("optimal", tuple(values[:-1]), lower)
 
 
-def minimize(rows, c, discrete, stop):
+def minimize(rows, c, discrete, stop, discrete_neqs=()):
     todo = [rows]
     best = None
     while todo:
@@ -119,7 +119,20 @@ def minimize(rows, c, discrete, stop):
             continue
         branch = next((j for j in discrete if r.point[j].is_integer is not True), None)
         if branch is None:
-            best = r
+            violated = next(
+                (
+                    (cs, rhs)
+                    for cs, rhs in discrete_neqs
+                    if sum(a * x for a, x in zip(cs, r.point)) == rhs
+                ),
+                None,
+            )
+            if violated is None:
+                best = r
+                continue
+            cs, rhs = violated
+            todo.append([*current, (*negate(cs), -rhs - 1)])
+            todo.append([*current, (*cs, rhs - 1)])
             continue
         row = tuple(sp.S.One if i == branch else sp.S.Zero for i in range(len(c)))
         cut = sp.Integer(floor(r.point[branch]))
