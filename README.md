@@ -2,6 +2,8 @@
 
 Forma is a command-line language for applied mathematics. Define a function once, differentiate it, solve an equation, draw a curve and optimize a model with the same expression.
 
+**New to Forma?** [Set up the CLI on your machine](#run-forma-on-different-machines), then follow the [Forma Primer](docs/Forma-Primer.md) to turn a square sheet into a box with the largest possible volume.
+
 Explore the diagrams and syntax checker in the [interactive Forma companion](https://faridani.github.io/forma/) or download the [standalone HTML file](docs/Forma-Companion.html) for offline use. The [Forma 0.1 draft specification](docs/Forma-Specification.md) describes the language, and the [CLI guide](docs/language.md) covers the implemented features.
 
 ```forma
@@ -22,26 +24,86 @@ Cut a square from each corner of a 12 × 12 sheet and fold up the sides. The [bo
 
 The [box proof](examples/box-bound.forma) checks the upper bound, feasibility and attainment separately.
 
-## Install
+## Run Forma on different machines
 
-Use Python 3.11 or later from a checkout of this repository. The optional `plots` extra enables file rendering. The optional `solvers` extra enables SciPy/HiGHS. The core installation, `python -m pip install -e .`, includes symbolic math, exact optimization and the proof checker.
+### Install
 
-**Windows PowerShell**
+Forma runs locally with **Python 3.11 or newer**. Use a separate virtual environment on each computer. You can share your `.forma` files and any modules they import. Leave `.venv` on the machine that created it.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[plots,solvers]"
-forma run examples/box.forma
-```
-
-If activation is unavailable, use `.\.venv\Scripts\python.exe -m pip install -e ".[plots,solvers]"` and `.\.venv\Scripts\forma.exe run examples/box.forma`.
-
-**Linux and macOS**
+On a new machine with Git installed, open a terminal and get the source. If you already have the repository, open its folder and skip these two commands. The correct folder contains `pyproject.toml`.
 
 ```sh
+git clone https://github.com/faridani/forma.git
+cd forma
+```
+
+### Windows · PowerShell
+
+```powershell
+python --version
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e .
+forma run -e "1/3 + 1/6"
+forma repl
+```
+
+If `python` is unavailable, use `py -3` for the first two commands. If PowerShell blocks activation, use the executables directly. These commands also work in a new terminal without changing the execution policy.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\forma.exe run examples\critical-points.forma
+.\.venv\Scripts\forma.exe repl
+```
+
+### macOS and Linux · Terminal
+
+Open Terminal on macOS or a shell on Linux. Check that `python3` is 3.11 or newer. If it is older, use an installed version such as `python3.12` for the first two commands. On Linux, if the environment creation step reports a missing `venv` module, install the matching Python virtual environment package from your distribution.
+
+```sh
+python3 --version
 python3 -m venv .venv
-source .venv/bin/activate
+. .venv/bin/activate
+python -m pip install -e .
+forma run -e "1/3 + 1/6"
+forma repl
+```
+
+### Check the installation
+
+The arithmetic command prints `1/2`. At the `>>>` prompt, try `2^3` and expect `8`. Enter `:quit` to return to the terminal. With the environment active, try the [primer example](examples/critical-points.forma) on any platform.
+
+```sh
+forma check examples/critical-points.forma
+forma run examples/critical-points.forma
+```
+
+The first command reports `OK`. The second prints the cut and volume at each stationary point, followed by the left endpoint.
+
+```text
+cut volume
+2 128
+6 0
+left endpoint 0 0
+```
+
+### Return to Forma later
+
+From the project directory, activate the environment again or start Forma directly.
+
+| Shell | Activate, then run `forma repl` | Start without activation |
+| --- | --- | --- |
+| Windows PowerShell | `.\.venv\Scripts\Activate.ps1` | `.\.venv\Scripts\forma.exe repl` |
+| Windows Command Prompt | `.venv\Scripts\activate.bat` | `.venv\Scripts\forma.exe repl` |
+| macOS or Linux (bash or zsh) | `. .venv/bin/activate` | `.venv/bin/forma repl` |
+
+If the `forma` command is missing after activation, try `python -m forma repl`. To leave an activated environment, run `deactivate` in the terminal.
+
+### Optional features
+
+The core installation includes the [Forma Primer](docs/Forma-Primer.md) examples, symbolic math, exact optimization and the proof checker. Install `plots` for rendering figures and `solvers` for SciPy, HiGHS and SLSQP. To enable both, run the following in the activated environment.
+
+```sh
 python -m pip install -e ".[plots,solvers]"
 forma run examples/box.forma
 ```
@@ -89,6 +151,7 @@ forma run examples/graphs.forma
 
 ## What to try
 
+- [Critical points](examples/critical-points.forma) orders a small set of real roots and prints each cut with its volume. It runs with the core installation.
 - [Box](examples/box.forma) combines exact algebra, a plot, polynomial optimization and a factored gap.
 - [Supply](examples/supply.forma) chooses production lines. Its exact cost is 75/2. Add `method: "highs"` to `solve` to compare a numerical result.
 - [Box bound](examples/box-bound.forma) has three proofs. Remove a hypothesis to see how `verify` handles missing evidence.
