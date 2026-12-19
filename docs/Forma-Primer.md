@@ -378,6 +378,7 @@ Choose a question below. Each link opens a short exercise with its own definitio
 ### Matrices and inspection
 
 - [Differentiate a linear system](tutorials.md#differentiate-a-linear-system) · How quickly does a solution change when its coefficient changes? Use `diff` on the first component.
+- [Recognize dependent equations](tutorials.md#recognize-dependent-equations) · What if the second row repeats the first at double scale? Inspect `r.status` before using the solution.
 
 ## Keep going
 

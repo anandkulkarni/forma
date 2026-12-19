@@ -1003,6 +1003,7 @@ Each example uses the definitions in its linked tutorial. These cases extend the
 #### Matrices and inspection
 
 - [Differentiate a linear system](tutorials.md#differentiate-a-linear-system) · `diff(first, 2)`. Automatic differentiation must account for the changing matrix. Inverting or solving a singular matrix cannot justify a unique derivative.
+- [Recognize dependent equations](tutorials.md#recognize-dependent-equations) · `linearSolve(A, [3, 6]).status`. An affine report supplies a particular solution and null directions. Any linear combination of those directions can be added to the particular solution.
 
 ### Diagnostics that teach the syntax
 

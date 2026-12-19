@@ -189,6 +189,7 @@ Follow each link for the definitions, a complete example and the expected result
 | Exercise | Example |
 | --- | --- |
 | [Differentiate a linear system](docs/tutorials.md#differentiate-a-linear-system) | `diff(first, 2)` |
+| [Recognize dependent equations](docs/tutorials.md#recognize-dependent-equations) | `linearSolve(A, [3, 6]).status` |
 
 ## Implementation status
 

@@ -154,3 +154,23 @@ print(first(2), diff(first, 2))
 The equation is `t*x = 6`. Differentiate `6/t` by hand and substitute 2 to check the result.
 
 Automatic differentiation must account for the changing matrix. Inverting or solving a singular matrix cannot justify a unique derivative.
+
+## Recognize dependent equations
+
+What if the second row repeats the first at double scale? Inspect `r.status` before using the solution.
+
+```forma
+A := [[1,1],[2,2]]
+r := linearSolve(A, [3,6])
+print(r.status, r.rank)
+print(A*r.particular, A*r.nullspace[1])
+```
+
+```text
+affine 1
+[3, 6] [0, 0]
+```
+
+Change the second entry of the right side from 6 to 7. The two equations then contradict each other.
+
+An affine report supplies a particular solution and null directions. Any linear combination of those directions can be added to the particular solution.
