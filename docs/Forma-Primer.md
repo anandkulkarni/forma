@@ -375,6 +375,10 @@ Choose a question below. Each link opens a short exercise with its own definitio
 - [Prove a distance bound](tutorials.md#prove-a-distance-bound) · Can a distance be negative? Ask `verify` to check both signs of a real number.
 - [Plot a pole](tutorials.md#plot-a-pole) · What should happen at `pi/2`? A tangent graph needs two separate paths on the interval from 0 to `pi`.
 
+### Matrices and inspection
+
+- [Differentiate a linear system](tutorials.md#differentiate-a-linear-system) · How quickly does a solution change when its coefficient changes? Use `diff` on the first component.
+
 ## Keep going
 
 Save Forma code as a UTF-8 file with the extension `.forma`. Lines beginning with `#` are comments. To work with the sample file, try these commands in the terminal.

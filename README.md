@@ -184,6 +184,12 @@ Follow each link for the definitions, a complete example and the expected result
 | [Prove a distance bound](docs/tutorials.md#prove-a-distance-bound) | `verify(distance).status` |
 | [Plot a pole](docs/tutorials.md#plot-a-pole) | `show(wave, target: "text")` |
 
+### Matrices and inspection
+
+| Exercise | Example |
+| --- | --- |
+| [Differentiate a linear system](docs/tutorials.md#differentiate-a-linear-system) | `diff(first, 2)` |
+
 ## Implementation status
 
 This is an early implementation of the Forma 0.1 draft. The Python compiler produces a source-located syntax tree and a graph of type, shape, effect and guard judgments. The runtime interprets the checked program. SymPy and mpmath provide mathematical operations. The CLI does not emit native binaries.

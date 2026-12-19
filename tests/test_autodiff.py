@@ -299,10 +299,205 @@ class AutodiffTests(unittest.TestCase):
                 "E_UNSUPPORTED",
                 'hessian(fn(a, b) => a*b, [1, 2], method: "finite_difference", step: 1e-4, scheme: "forward")',
             ),
+            ("E_UNSUPPORTED", 'diff(f, 1, 7, method: "finite_difference", step: 1e-2)'),
             ("E_DOMAIN", "diff(f, 1, -1)"),
         ]:
             with self.subTest(src=src), self.assertRaisesRegex(FormaError, code):
                 s.submit(src)
+
+    def test_matrix_powers_inverse_and_implicit_linear_solve(self):
+        s = Session()
+        s.submit(
+            """
+            symbol z: Real
+            invEntry(t: Real) := ([[t, 1], [1, 2]]^-1)[1, 1]
+            invSqEntry(t: Real) := ([[t, 1], [1, 2]]^-2)[1, 1]
+            powZero(t: Real) := ([[t, 1], [1, 2]]^0)[1, 1]
+            powCube(t: Real) := ([[t, 1], [0, 2]]^3)[1, 2]
+            solveVec(t: Real) := linearSolve([[t, 1], [1, 2]], [1, t]).solution
+            solveFirst(t: Real) := solveVec(t)[1]
+            solveSecond(t: Real) := solveVec(t)[2]
+            solveParam(a: Real, b: Real) := linearSolve([[a, 1], [1, b]], [1, 2]).solution
+            solveObj(a: Real, b: Real) := do {
+                sol := solveParam(a, b)
+                sol[1]^2 + sol[2]^2
+            }
+            """
+        )
+        # ([[t, 1], [1, 2]]^-1)[1, 1] = 2 / (2*t - 1)
+        self.assertEqual(s.submit("diff(invEntry, 3)").term, sp.Rational(-4, 25))
+        self.assertEqual(s.submit("diff(invEntry, 3, 2)").term, sp.Rational(16, 125))
+        self.assertEqual(s.submit("diff(invEntry, 3, 3)").term, sp.Rational(-96, 625))
+        # ([[t, 1], [1, 2]]^-2)[1, 1] = 5 / (2*t - 1)^2 => derivative -20 / (2*t - 1)^3
+        self.assertEqual(s.submit("diff(invSqEntry, 3)").term, sp.Rational(-4, 25))
+        self.assertEqual(s.submit("diff(powZero, 3)").term, 0)
+        # ([[t, 1], [0, 2]]^3)[1, 2] = t^2 + 2*t + 4 => derivative 2*t + 2
+        self.assertEqual(s.submit("diff(powCube, 3)").term, 8)
+        # Singular matrix at t = 1/2 raises E_DOMAIN for negative power, E_FIELD on unresolved .solution.
+        with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+            s.submit("diff(invEntry, 1/2)")
+        with self.assertRaisesRegex(FormaError, "E_FIELD"):
+            s.submit("diff(solveFirst, 1/2)")
+        # Symbolic point attaches det != 0 guard.
+        d_sym = s.submit("diff(invEntry, z)")
+        self.assertEqual(sp.simplify(d_sym.term - (-4 / (2 * s.env["z"].term - 1) ** 2)), 0)
+        self.assertTrue(any(sp.simplify(g.lhs - g.rhs - (2 * s.env["z"].term - 1)) == 0 for g in d_sym.guards if isinstance(g, sp.Ne)))
+
+        # Implicit differentiation through linearSolve: x1 = (2 - t)/(2t - 1), x2 = (t^2 - 1)/(2t - 1).
+        self.assertEqual(s.submit("diff(solveFirst, 3)").term, sp.Rational(-3, 25))
+        self.assertEqual(s.submit("diff(solveFirst, 3, 2)").term, sp.Rational(12, 125))
+        self.assertEqual(s.submit("diff(solveSecond, 3)").term, sp.Rational(14, 25))
+        d_solve_sym = s.submit("diff(solveFirst, z)")
+        self.assertEqual(sp.simplify(d_solve_sym.term - (-3 / (2 * s.env["z"].term - 1) ** 2)), 0)
+        self.assertTrue(d_solve_sym.guards)
+
+        # Multivariate jacobian and hessian through linearSolve.
+        # sol = [(b - 2)/(a*b - 1), (2*a - 1)/(a*b - 1)]. At (3, 4): det = 11, sol = [2/11, 5/11].
+        # J = [[-8/121, 5/121], [2/121, -15/121]]
+        self.assertEqual(
+            show(s.submit("jacobian(solveParam, [3, 4])")),
+            "[[-8/121, 5/121], [2/121, -15/121]]",
+        )
+        # grad(sol1^2 + sol2^2) at (3, 4) = 2 * J^T * [2/11, 5/11] = [-12/1331, -130/1331]
+        self.assertEqual(show(s.submit("grad(solveObj, [3, 4])")), "[-12/1331, -130/1331]")
+        # Compare Hessian against exact symbolic second partials at (3, 4).
+        s.submit(
+            """
+            symbol pa: Real, pb: Real
+            symObj := ((pb - 2)/(pa*pb - 1))^2 + ((2*pa - 1)/(pa*pb - 1))^2
+            """
+        )
+        ad_h = s.submit("hessian(solveObj, [3, 4])")
+        sym_h = s.submit("subst(hessian(symObj, [pa, pb]), pa = 3, pb = 4)")
+        for i in range(2):
+            for j in range(2):
+                self.assertEqual(sp.simplify(ad_h[i][j].term - sym_h[i][j].term), 0)
+
+    def test_reshape_adjoint_and_contract_autodiff(self):
+        s = Session()
+        s.submit(
+            """
+            frob(x: Real) := do {
+                m := reshape([x, 2*x, x^2, 3], [2, 2])
+                contract(m, adjoint(m), [1, 2], [2, 1])
+            }
+            tensorBilinear(u: Real, v: Real) := do {
+                t := [[[u, v], [2*u, 1]], [[v, u + v], [1, u*v]]]
+                w := [u, v]
+                c := contract(t, w, [3], [1])
+                contract(c, [[1, 0], [0, 1]], [1, 2], [1, 2])
+            }
+            """
+        )
+        # frob(x) = x^2 + 4*x^2 + x^4 + 9 = x^4 + 5*x^2 + 9 => f'(2) = 32 + 20 = 52, f''(2) = 48 + 10 = 58.
+        self.assertEqual(s.submit("diff(frob, 2)").term, 52)
+        self.assertEqual(s.submit("diff(frob, 2, 2)").term, 58)
+        # tensorBilinear(u, v) = (u^2 + v^2) + (u + u*v^2) = u^2 + v^2 + u + u*v^2
+        # grad at (2, 3) = [2*2 + 1 + 9, 2*3 + 2*2*3] = [14, 18]
+        self.assertEqual(show(s.submit("grad(tensorBilinear, [2, 3])")), "[14, 18]")
+        self.assertEqual(show(s.submit("hessian(tensorBilinear, [2, 3])")), "[[2, 6], [6, 6]]")
+
+        # Differentiated dimensions / axes must be rejected as E_TYPE.
+        with self.assertRaisesRegex(FormaError, "E_TYPE"):
+            s.submit("diff(fn(x) => reshape([1, 2], [x])[1], 2)")
+        with self.assertRaisesRegex(FormaError, "E_TYPE"):
+            s.submit("diff(fn(x) => contract([1, 2], [3, 4], [x], [1]), 1)")
+
+    def test_interval_membership_subst_assuming_and_algebraic_builtins(self):
+        s = Session()
+        s.submit(
+            """
+            symbol u: Real, z: Real
+            polyExpr := u^3 + sin(u^2) + abs(u - 1)
+            cancelled := simplify((u^2 - 4) / (u - 2))
+            inBox(x: Real) := if x in interval(0, 2) then x^2 else 4
+            vecHole(x: Real) := if [x, x^2] = [0, 0] then 0 else x^2
+            fromSubst(t: Real) := subst(polyExpr, u = t)
+            fromCancelled(t: Real) := subst(cancelled, u = t)
+            localSym(t: Real) := do {
+                symbol w: Real
+                subst(expand((w + 1)^3), w = t)
+            }
+            withAlgebra(x: Real) := real(simplify((x + 1)^2)) + imag(x) + conjugate(x)
+            withAssuming(x: Real) := assuming z > 0 { log(z * x) }
+            withExact(x: Real) := exact(x^2)
+            withNumeric(x: Real) := numeric(sin(x), digits: 20)
+            """
+        )
+        # Interval membership tracks both endpoints as branch boundaries.
+        self.assertEqual(s.submit("diff(inBox, 1)").term, 2)
+        self.assertEqual(s.submit("diff(inBox, 3)").term, 0)
+        with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+            s.submit("diff(inBox, 2)")
+        self.assertEqual(s.submit('diff(inBox, 2, side: "left")').term, 4)
+        self.assertEqual(s.submit('diff(inBox, 2, side: "right")').term, 0)
+        self.assertEqual(
+            s.submit('diff(inBox, 2, convention: "clarke")'),
+            Interval(sp.Integer(0), sp.Integer(4)),
+        )
+        # Jump at left endpoint 0 (0 vs 4): right-continuous side succeeds, strict/left/clarke fail.
+        with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+            s.submit("diff(inBox, 0)")
+        self.assertEqual(s.submit('diff(inBox, 0, side: "right")').term, 0)
+        self.assertEqual(s.submit("diff(vecHole, 0)").term, 0)
+
+        # subst lifts symbolic expressions and domain guards into exact Taylor jets.
+        # d/du (u^3 + sin(u^2) + (u - 1)) at 2 = 12 + 4*cos(4) + 1 = 13 + 4*cos(4)
+        self.assertEqual(
+            sp.simplify(s.submit("diff(fromSubst, 2)").term - (13 + 4 * sp.cos(4))), 0
+        )
+        with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+            s.submit("diff(fromSubst, 1)")
+        self.assertEqual(
+            sp.simplify(s.submit('diff(fromSubst, 1, side: "left")').term - (2 + 2 * sp.cos(1))), 0
+        )
+        self.assertEqual(
+            sp.simplify(s.submit('diff(fromSubst, 1, side: "right")').term - (4 + 2 * sp.cos(1))), 0
+        )
+        self.assertEqual(s.submit("diff(fromCancelled, 3)").term, 1)
+        with self.assertRaisesRegex(FormaError, "E_DOMAIN"):
+            s.submit("diff(fromCancelled, 2)")
+        d_canc_sym = s.submit("diff(fromCancelled, z)")
+        self.assertEqual(d_canc_sym.term, 1)
+        self.assertIn(sp.Ne(s.env["z"].term - 2, 0), d_canc_sym.guards)
+
+        # Local symbol + expand/simplify/real/imag/conjugate.
+        self.assertEqual(s.submit("diff(localSym, 2)").term, 27)
+        self.assertEqual(s.submit("diff(withAlgebra, 3)").term, 9)  # 2*(3+1) + 0 + 1
+
+        # Symbolic assuming refines log domain and preserves guard on derivative.
+        d_assm = s.submit("diff(withAssuming, 2)")
+        self.assertEqual(d_assm.term, sp.Rational(1, 2))
+        self.assertIn(s.env["z"].term > 0, d_assm.guards)
+        with self.assertRaisesRegex(FormaError, "E_CONFLICT"):
+            s.submit("diff(fn(x) => assuming z > 0 { assuming z < 0 { x^2 } }, 2)")
+
+        # exact / numeric inside differentiable programs.
+        self.assertEqual(s.submit("diff(withExact, 3)").term, 6)
+        with self.assertRaisesRegex(FormaError, "E_INEXACT"):
+            s.submit("diff(withExact, numeric(3))")
+        dn = s.submit("diff(withNumeric, 1)")
+        self.assertTrue(dn.approximate)
+        self.assertAlmostEqual(float(dn.term), float(sp.cos(1).evalf(20)), places=14)
+
+    def test_higher_order_finite_differences(self):
+        s = Session()
+        s.submit("quartic(t: Real) := t^4; cubic(t: Real) := t^3")
+        fd3 = s.submit('diff(quartic, 2, 3, method: "finite_difference", step: 1/1000)')
+        self.assertAlmostEqual(float(fd3.term), 48.0, delta=1e-6)
+        self.assertEqual(fd3.trace["order"], 3)
+        fd4 = s.submit('diff(quartic, 2, 4, method: "finite_difference", step: 1/100)')
+        self.assertAlmostEqual(float(fd4.term), 24.0, delta=1e-6)
+        fd_sin3 = s.submit('diff(sin, 0, 3, method: "finite_difference", step: 1/1000)')
+        self.assertAlmostEqual(float(fd_sin3.term), -1.0, delta=1e-5)
+        fd_fwd3 = s.submit(
+            'diff(cubic, 2, 3, method: "finite_difference", step: 1/1000, scheme: "forward")'
+        )
+        self.assertAlmostEqual(float(fd_fwd3.term), 6.0, delta=1e-5)
+        fd_bwd3 = s.submit(
+            'diff(cubic, 2, 3, method: "finite_difference", step: 1/1000, scheme: "backward")'
+        )
+        self.assertAlmostEqual(float(fd_bwd3.term), 6.0, delta=1e-5)
 
 
 if __name__ == "__main__":

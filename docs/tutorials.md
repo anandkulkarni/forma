@@ -137,3 +137,20 @@ Figure
 Install the plots extra, then run `show(wave, target: "text")` or `show(wave, target: "viewer")`. Use `display(wave)` to see a count of gaps. An accumulation of poles may remain unsupported.
 
 Rendering must split at the pole. A finite grid alone cannot establish continuity across a gap.
+
+## Differentiate a linear system
+
+How quickly does a solution change when its coefficient changes? Use `diff` on the first component.
+
+```forma
+first(t: Real) := linearSolve([[t,0],[0,1]], [6,1]).solution[1]
+print(first(2), diff(first, 2))
+```
+
+```text
+3 -3/2
+```
+
+The equation is `t*x = 6`. Differentiate `6/t` by hand and substitute 2 to check the result.
+
+Automatic differentiation must account for the changing matrix. Inverting or solving a singular matrix cannot justify a unique derivative.

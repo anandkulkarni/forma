@@ -1000,6 +1000,10 @@ Each example uses the definitions in its linked tutorial. These cases extend the
 - [Prove a distance bound](tutorials.md#prove-a-distance-bound) · `verify(distance).status`. The checker splits the absolute value by sign. A missing domain condition must remain open even if simplification would hide it.
 - [Plot a pole](tutorials.md#plot-a-pole) · `show(wave, target: "text")`. Rendering must split at the pole. A finite grid alone cannot establish continuity across a gap.
 
+#### Matrices and inspection
+
+- [Differentiate a linear system](tutorials.md#differentiate-a-linear-system) · `diff(first, 2)`. Automatic differentiation must account for the changing matrix. Inverting or solving a singular matrix cannot justify a unique derivative.
+
 ### Diagnostics that teach the syntax
 
 A diagnostic should include a stable code, the primary source span, relevant declarations, the violated rule and a fix when known. For a numerical failure include the last valid state and stopping reason when available. Do not expose a foreign stack trace as the primary message.
