@@ -163,3 +163,44 @@ class CheckerTests(unittest.TestCase):
         ):
             with self.subTest(expr=expr), self.assertRaisesRegex(FormaError, code):
                 Compiler().compile(f"typeOf({expr})")
+
+    def test_branch_sensitive_and_partial_static_obligations(self):
+        from forma.runtime import Session
+
+        s = Session()
+        s.submit("symbol x: Real, y: Real, k: Int; v := [10, 20, 30]")
+
+        # Section 04: guard in else branch discharged by `not (x = 0)` -> `x != 0`.
+        self.assertEqual(s.submit("check(if x = 0 then 0 else x/x).obligations"), ())
+        self.assertEqual(s.submit("check(if x > 0 then log(x) else 0).obligations"), ())
+        self.assertEqual(s.submit("check(if true then 4 else 1/0).obligations"), ())
+        self.assertEqual(s.submit("check(if false then 1/0 else 4).obligations"), ())
+
+        # Unresolved obligations in conditional branches carry their branch condition.
+        self.assertEqual(
+            s.submit("check(if x > 0 then 1/y else 0).obligations"),
+            ("(x > 0) => y != 0",),
+        )
+        self.assertEqual(
+            s.submit("check(if x = 0 then 0 else 1/y).obligations"),
+            ("not (x = 0) => y != 0",),
+        )
+
+        # Lexical `assuming` discharges implied static obligations without leaking.
+        self.assertEqual(s.submit("check(assuming x >= 0 { sqrt(x) }).obligations"), ())
+        self.assertEqual(s.submit("check(assuming x >= 1 { log(x) + 1/x }).obligations"), ())
+        self.assertEqual(s.submit("check(sqrt(x)).obligations"), ("x >= 0",))
+
+        # Partial functions and nonpositive powers generate explicit obligations.
+        self.assertEqual(s.submit("check(tan(x)).obligations"), ("cos(x) != 0",))
+        self.assertEqual(s.submit("check(asin(x)).obligations"), ("-1 <= x <= 1",))
+        self.assertEqual(s.submit("check(assuming -1 <= x <= 1 { acos(x) }).obligations"), ())
+        self.assertEqual(s.submit("check(x^-1).obligations"), ("x != 0",))
+        self.assertEqual(s.submit("check(2^-3).obligations"), ())
+
+        # Dynamic array index range obligations are emitted and discharged by range binders/assuming.
+        self.assertEqual(s.submit("check(v[k]).obligations"), ("1 <= k <= 3",))
+        self.assertEqual(s.submit("check(assuming 1 <= k <= 3 { v[k] }).obligations"), ())
+        self.assertEqual(s.submit("check(sum(j in 1..3, v[j]^2)).obligations"), ())
+        self.assertEqual(s.submit("check(sum(j in 1..2, v[j])).obligations"), ())
+        self.assertEqual(s.submit("check([v[j] for j in 1..3]).obligations"), ())

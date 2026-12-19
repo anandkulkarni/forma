@@ -28,6 +28,118 @@ from .types import (
 )
 
 
+def _norm_text(text):
+    return " ".join(text.split())
+
+
+def _is_nonzero_literal(node):
+    if node.tag == "number":
+        return float(node.value) != 0.0
+    if node.tag == "unary" and node.value in ("+", "-"):
+        return _is_nonzero_literal(node.args[0])
+    return False
+
+
+def _flip_op(op):
+    return {"=": "!=", "!=": "=", "<": ">=", "<=": ">", ">": "<=", ">=": "<"}.get(op)
+
+
+def _swap_op(op):
+    return {"=": "=", "!=": "!=", "<": ">", "<=": ">=", ">": "<", ">=": "<="}.get(op)
+
+
+def _extract_facts(node, negated=False):
+    """Extract normalized atomic comparison facts `(lhs, op, rhs)` from a condition AST."""
+    if node.tag == "unary" and node.value == "not":
+        return _extract_facts(node.args[0], not negated)
+    if node.tag == "binary":
+        if node.value == "and" and not negated:
+            return _extract_facts(node.args[0], False) + _extract_facts(node.args[1], False)
+        if node.value == "or" and negated:
+            return _extract_facts(node.args[0], True) + _extract_facts(node.args[1], True)
+        return []
+    if node.tag == "compare":
+        ops = node.value.split()
+        if negated:
+            if len(ops) != 1:
+                return []
+            flipped = _flip_op(ops[0])
+            if not flipped:
+                return []
+            return [(_norm_text(node.args[0].text), flipped, _norm_text(node.args[1].text))]
+        out = []
+        for op, a, b in zip(ops, node.args, node.args[1:]):
+            if op in ("=", "!=", "<", "<=", ">", ">="):
+                out.append((_norm_text(a.text), op, _norm_text(b.text)))
+        return out
+    return []
+
+
+def _parse_int_str(s):
+    try:
+        return int(s)
+    except ValueError:
+        return None
+
+
+def _fact_implies(fact, target):
+    """Return True if normalized atomic fact `(a, op1, b)` entails `(x, op2, y)`."""
+    a, op1, b = fact
+    x, op2, y = target
+    pairs = [(a, op1, b)]
+    swapped = _swap_op(op1)
+    if swapped:
+        pairs.append((b, swapped, a))
+    for lhs, op, rhs in pairs:
+        if lhs != x:
+            continue
+        if rhs == y:
+            if op == op2:
+                return True
+            if op == ">" and op2 in (">=", "!="):
+                return True
+            if op == "<" and op2 in ("<=", "!="):
+                return True
+        c1, c2 = _parse_int_str(rhs), _parse_int_str(y)
+        if c1 is not None and c2 is not None:
+            if op == "=":
+                if op2 == "=" and c1 == c2:
+                    return True
+                if op2 == "!=" and c1 != c2:
+                    return True
+                if op2 == ">=" and c1 >= c2:
+                    return True
+                if op2 == ">" and c1 > c2:
+                    return True
+                if op2 == "<=" and c1 <= c2:
+                    return True
+                if op2 == "<" and c1 < c2:
+                    return True
+            elif op == ">=":
+                if op2 == ">=" and c1 >= c2:
+                    return True
+                if op2 in (">", "!=") and c1 > c2:
+                    return True
+            elif op == ">":
+                if op2 in (">", ">=", "!=") and c1 >= c2:
+                    return True
+            elif op == "<=":
+                if op2 == "<=" and c1 <= c2:
+                    return True
+                if op2 in ("<", "!=") and c1 < c2:
+                    return True
+            elif op == "<" and op2 in ("<", "<=", "!=") and c1 <= c2:
+                return True
+    return False
+
+
+def _discharged(obligation_targets, facts):
+    """Return True iff every required atomic target is entailed by the active facts."""
+    return bool(obligation_targets) and all(
+        any(_fact_implies(f, tgt) for f in facts) for tgt in obligation_targets
+    )
+
+
 def _static_int(node):
     if node.tag == "number":
         try:
@@ -97,6 +209,7 @@ class Checker:
         self.graph = graph
         self.load = load
         self.guards = []
+        self.hypotheses = []
         self.effects = []
         self.pure = False
         self.depth = 0
@@ -203,13 +316,24 @@ class Checker:
             self.graph[id(n)].declared = s.names[n.value].type
         return result
 
+    def add_guard(self, text, targets=()):
+        if targets and _discharged(targets, self.hypotheses):
+            return
+        self.guards.append(text)
+
     def isolated(self, fn, pure=True):
-        context = self.pure, self.depth, self.guards, self.effects
-        self.pure, self.depth, self.guards, self.effects = pure, self.depth + 1, [], []
+        context = self.pure, self.depth, self.guards, self.hypotheses, self.effects
+        self.pure, self.depth, self.guards, self.hypotheses, self.effects = (
+            pure,
+            self.depth + 1,
+            [],
+            [],
+            [],
+        )
         try:
             return fn()
         finally:
-            self.pure, self.depth, self.guards, self.effects = context
+            self.pure, self.depth, self.guards, self.hypotheses, self.effects = context
 
     def infer(self, n, s):
         at, k, a, name = n.at, n.tag, n.args, n.value
@@ -300,17 +424,65 @@ class Checker:
             domain_type = self.binder(binder, inner)
             if domain_type.name == "Set":
                 raise FormaError(at, "E_TYPE", "An ordered iteration needs a sequence.")
-            result = self.visit(body, inner)
+            prev_hyp = len(self.hypotheses)
+            self._add_range_facts(binder.value, binder.args[0])
+            try:
+                result = self.visit(body, inner)
+            finally:
+                del self.hypotheses[prev_hyp:]
             if k == "for":
                 return UNIT
             outer = self.static_length(binder.args[0], domain_type)
             return array((outer, *result.dims), result.element)
-        if k in ("if", "while", "assuming"):
+        if k == "if":
             expect(self.visit(a[0], s), PROP, at)
-            t = self.visit(a[1], s)
-            if k == "if":
-                return common(t, self.visit(a[2], s), at)
-            return t if k == "assuming" else UNIT
+            cond_text = _norm_text(a[0].text)
+            g_then = len(self.guards)
+            h_len = len(self.hypotheses)
+            self.hypotheses.extend(_extract_facts(a[0], negated=False))
+            try:
+                t_yes = self.visit(a[1], s)
+            finally:
+                del self.hypotheses[h_len:]
+            then_guards = self.guards[g_then:]
+            del self.guards[g_then:]
+
+            g_else = len(self.guards)
+            self.hypotheses.extend(_extract_facts(a[0], negated=True))
+            try:
+                t_no = self.visit(a[2], s)
+            finally:
+                del self.hypotheses[h_len:]
+            else_guards = self.guards[g_else:]
+            del self.guards[g_else:]
+
+            if a[0].tag == "true":
+                self.guards.extend(then_guards)
+            elif a[0].tag == "false":
+                self.guards.extend(else_guards)
+            else:
+                for g in then_guards:
+                    self.guards.append(f"({cond_text}) => {g}")
+                for g in else_guards:
+                    self.guards.append(f"not ({cond_text}) => {g}")
+            return common(t_yes, t_no, at)
+        if k == "assuming":
+            expect(self.visit(a[0], s), PROP, at)
+            h_len = len(self.hypotheses)
+            self.hypotheses.extend(_extract_facts(a[0], negated=False))
+            try:
+                return self.visit(a[1], s)
+            finally:
+                del self.hypotheses[h_len:]
+        if k == "while":
+            expect(self.visit(a[0], s), PROP, at)
+            h_len = len(self.hypotheses)
+            self.hypotheses.extend(_extract_facts(a[0], negated=False))
+            try:
+                self.visit(a[1], s)
+            finally:
+                del self.hypotheses[h_len:]
+            return UNIT
         if k == "array":
             ts = [self.visit(v, s) for v in a]
             t = ts[0] if ts else ANY
@@ -330,8 +502,19 @@ class Checker:
             if not base.dims or len(base.dims) != len(a) - 1:
                 raise FormaError(at, "E_INDEX", f"Expected one index per axis of {base}.")
             for i, d in zip(a[1:], base.dims):
-                if i.tag == "number" and isinstance(d, int) and not 1 <= float(i.value) <= d:
+                idx_val = _static_int(i)
+                if isinstance(d, int) and idx_val is not None:
+                    if not 1 <= idx_val <= d:
+                        raise FormaError(i.at, "E_INDEX", f"Expected an index from 1 through {d}.")
+                elif i.tag == "number" and isinstance(d, int) and not 1 <= float(i.value) <= d:
                     raise FormaError(i.at, "E_INDEX", f"Expected an index from 1 through {d}.")
+                elif isinstance(d, int):
+                    idx_text = i.text.strip()
+                    idx_norm = _norm_text(idx_text)
+                    self.add_guard(
+                        f"1 <= {idx_text} <= {d}",
+                        [("1", "<=", idx_norm), (idx_norm, "<=", str(d))],
+                    )
             return base.element
         if k == "field":
             t = self.visit(a[0], s)
@@ -364,12 +547,14 @@ class Checker:
             return PROP
         if k == "binary":
             left, right = (self.visit(x, s) for x in a)
-            if (
-                name in ("/", "./")
-                and not right.dims
-                and (a[1].tag != "number" or not float(a[1].value))
-            ):
-                self.guards.append(a[1].text.strip() + " != 0")
+            if name in ("/", "./") and not right.dims and not _is_nonzero_literal(a[1]):
+                den = a[1].text.strip()
+                self.add_guard(den + " != 0", [(_norm_text(den), "!=", "0")])
+            if name == "^" and not left.dims and not right.dims:
+                exp_int = _static_int(a[1])
+                if exp_int is not None and exp_int <= 0 and not _is_nonzero_literal(a[0]):
+                    base_txt = a[0].text.strip()
+                    self.add_guard(base_txt + " != 0", [(_norm_text(base_txt), "!=", "0")])
             if name == "^" and a[1].tag == "unary" and a[1].value == "-" and left == INT:
                 left = Type("Rat")
             if (
@@ -383,6 +568,13 @@ class Checker:
         if k == "call":
             return self.call(n, s)
         raise FormaError(at, "E_UNSUPPORTED", f"Cannot check {k}.")
+
+    def _add_range_facts(self, var_name, domain_node):
+        if domain_node.tag == "binary" and domain_node.value == "..":
+            lo, hi = _static_int(domain_node.args[0]), _static_int(domain_node.args[1])
+            if lo is not None and hi is not None and lo <= hi:
+                self.hypotheses.append((str(lo), "<=", var_name))
+                self.hypotheses.append((var_name, "<=", str(hi)))
 
     def binder(self, b, scope):
         t = self.visit(b.args[0], scope)
@@ -570,7 +762,12 @@ class Checker:
                 raise FormaError(b.at, "E_ARG", "Expected an index such as i in 1..n.")
             inner = Scope(s)
             self.binder(replace(b, args=b.args[1:], value=b.args[0].value), inner)
-            body_type = self.visit(body, inner)
+            h_len = len(self.hypotheses)
+            self._add_range_facts(b.args[0].value, b.args[1])
+            try:
+                body_type = self.visit(body, inner)
+            finally:
+                del self.hypotheses[h_len:]
             if name == "mean" and body_type.element.name in ("Int", "Binary"):
                 return array(body_type.dims, Type("Rat"))
             return body_type
@@ -616,7 +813,19 @@ class Checker:
             return t.args[-1] if t.args else ANY
         x = vals[0] if vals else ANY
         if name in ("sqrt", "log") and x.name not in ("Complex", "Imaginary"):
-            self.guards.append(pos[0].text.strip() + (" >= 0" if name == "sqrt" else " > 0"))
+            arg_txt = pos[0].text.strip()
+            op = ">=" if name == "sqrt" else ">"
+            self.add_guard(f"{arg_txt} {op} 0", [(_norm_text(arg_txt), op, "0")])
+        if name == "tan":
+            arg_txt = pos[0].text.strip()
+            self.add_guard(f"cos({arg_txt}) != 0", [(f"cos({_norm_text(arg_txt)})", "!=", "0")])
+        if name in ("asin", "acos") and x.name not in ("Complex", "Imaginary"):
+            arg_txt = pos[0].text.strip()
+            arg_norm = _norm_text(arg_txt)
+            self.add_guard(
+                f"-1 <= {arg_txt} <= 1",
+                [("-1", "<=", arg_norm), (arg_norm, "<=", "1")],
+            )
         if name in ("diff", "integrate", "limit", "root") and vals[1].name in (
             "Binary",
             "Int",

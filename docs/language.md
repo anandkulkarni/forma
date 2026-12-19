@@ -28,7 +28,7 @@ print(assuming x >= 0 { simplify(sqrt(x^2)) })
 print(simplify(sqrt(x^2)))
 ```
 
-A simplified quotient still requires a nonzero denominator. Replacing x by zero in `ratio` raises `E_DOMAIN`. A lexical assumption travels with the value it justifies. Contradiction detection covers single-variable inequalities and conjunctions of rational linear equalities, inequalities and disequalities in up to eight real variables. General nonlinear consistency checking, branch-sensitive static obligations and arbitrary complex branch analysis remain incomplete.
+A simplified quotient still requires a nonzero denominator. Replacing x by zero in `ratio` raises `E_DOMAIN`. A lexical assumption travels with the value it justifies. Contradiction detection covers single-variable inequalities and conjunctions of rational linear equalities, inequalities and disequalities in up to eight real variables. Static `check(...)` tracks branch-sensitive obligations for `if` and `assuming`, partial-function obligations (`sqrt`, `log`, `tan`, `asin`, `acos`, division and nonpositive powers) and dynamic array index bounds (discharged automatically over literal ranges). General nonlinear consistency checking and arbitrary complex branch analysis remain incomplete.
 
 ```forma
 symbol t: Real
