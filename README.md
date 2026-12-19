@@ -182,6 +182,7 @@ Follow each link for the definitions, a complete example and the expected result
 | [Approach an open boundary](docs/tutorials.md#approach-an-open-boundary) | `solve(Cut()).bound` |
 | [Compare two time steppers](docs/tutorials.md#compare-two-time-steppers) | `solve(decay, method: "rk45")` |
 | [Prove a distance bound](docs/tutorials.md#prove-a-distance-bound) | `verify(distance).status` |
+| [Plot a pole](docs/tutorials.md#plot-a-pole) | `show(wave, target: "text")` |
 
 ## Implementation status
 

@@ -998,6 +998,7 @@ Each example uses the definitions in its linked tutorial. These cases extend the
 - [Approach an open boundary](tutorials.md#approach-an-open-boundary) · `solve(Cut()).bound`. A strict constraint excludes its boundary. Forma may report the infimum 0 here, but must never return 0 as a feasible cut.
 - [Compare two time steppers](tutorials.md#compare-two-time-steppers) · `solve(decay, method: "rk45")`. RK45 adapts its steps using a local error estimate. The implicit trapezoidal method solves for each new state. Neither trace certifies global accuracy.
 - [Prove a distance bound](tutorials.md#prove-a-distance-bound) · `verify(distance).status`. The checker splits the absolute value by sign. A missing domain condition must remain open even if simplification would hide it.
+- [Plot a pole](tutorials.md#plot-a-pole) · `show(wave, target: "text")`. Rendering must split at the pole. A finite grid alone cannot establish continuity across a gap.
 
 ### Diagnostics that teach the syntax
 

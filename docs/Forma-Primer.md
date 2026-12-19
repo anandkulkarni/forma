@@ -373,6 +373,7 @@ Choose a question below. Each link opens a short exercise with its own definitio
 - [Approach an open boundary](tutorials.md#approach-an-open-boundary) · Does a smallest positive cut exist? Compare `r.bound` with `r.hasPoint` before reading a point.
 - [Compare two time steppers](tutorials.md#compare-two-time-steppers) · How much remains after one time unit? Use `near` to compare two numerical solutions with `exp(-1)`.
 - [Prove a distance bound](tutorials.md#prove-a-distance-bound) · Can a distance be negative? Ask `verify` to check both signs of a real number.
+- [Plot a pole](tutorials.md#plot-a-pole) · What should happen at `pi/2`? A tangent graph needs two separate paths on the interval from 0 to `pi`.
 
 ## Keep going
 

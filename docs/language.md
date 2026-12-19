@@ -211,7 +211,7 @@ save(curve + labels(title: "Two waves"), "waves.svg")
 
 The optional renderer works without a GUI. See [preview modes](tutorials.md#preview-a-figure) for automatic, viewer, Sixel and text output. Formula plots and parametric paths accept a constant color such as `color: "crimson"`. For a single table column, use `plot(readings, x: "temp") + histogram(bins: 20)`. Other table geometries include `line()`, `points()`, `bars()` and `band(...)`. Add `facet("run")`, `labels(...)`, `scale(y: "log")` or a theme such as `theme("minimal")`, `theme("classic")` or `theme("paper")`.
 
-Heatmaps, contours and surfaces mask excluded samples and count them in `gaps`. Curves split at known exclusions and intervals where adaptive refinement runs out of steps. A finite grid can miss features between samples. Some periodic discontinuities or symbolic domains cannot be isolated. A chart has no proof status.
+Heatmaps, contours and surfaces mask excluded samples (including finite 1D periodic poles such as `cos(x) != 0` in `tan(x)*y`) and count them in `gaps`. Curves split across finite poles (including periodic poles such as `tan(x)`, `1/sin(x)` and `log(sin(x))` on bounded intervals), piecewise `if` branches, affine `floor`/`ceil` step discontinuities, and intervals where adaptive refinement runs out of steps. A finite grid can miss features between samples. Accumulating discontinuities (such as `tan(1/x)` near 0) or symbolic domains cannot be isolated. A chart has no proof status.
 
 ## Verification
 

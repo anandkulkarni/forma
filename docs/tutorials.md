@@ -119,3 +119,21 @@ verified
 Change `>=` to `>` and try `verify(distance, refute: true)` in a fresh session. Zero is a counterexample.
 
 The checker splits the absolute value by sign. A missing domain condition must remain open even if simplification would hide it.
+
+## Plot a pole
+
+What should happen at `pi/2`? A tangent graph needs two separate paths on the interval from 0 to `pi`.
+
+```forma
+symbol x: Real
+wave := plot(tan(x), x in interval(0, pi))
+print(typeOf(wave))
+```
+
+```text
+Figure
+```
+
+Install the plots extra, then run `show(wave, target: "text")` or `show(wave, target: "viewer")`. Use `display(wave)` to see a count of gaps. An accumulation of poles may remain unsupported.
+
+Rendering must split at the pole. A finite grid alone cannot establish continuity across a gap.

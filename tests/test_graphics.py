@@ -136,3 +136,67 @@ class GraphicsTests(unittest.TestCase):
                     + Path(folder, "empty.svg").as_posix()
                     + '")'
                 )
+
+    def test_periodic_poles_piecewise_and_step_discontinuities(self):
+        import math
+
+        s = Session()
+        s.submit("symbol x: Real")
+
+        # 1. tan(x) across [-2*pi, 2*pi] isolates all 4 asymptotes (-3pi/2, -pi/2, pi/2, 3pi/2).
+        fig_tan = s.submit("plot(tan(x), x in interval(-2*pi, 2*pi))")
+        x_sym, dom = fig_tan.domains[0]
+        paths, gaps = segments(fig_tan.data, x_sym.term, dom, None)
+        self.assertEqual(len(paths), 5)
+        self.assertGreater(gaps, 0)
+        poles = (-1.5 * math.pi, -0.5 * math.pi, 0.5 * math.pi, 1.5 * math.pi)
+        for left_path, right_path, pole in zip(paths, paths[1:], poles):
+            self.assertLess(left_path[-1][0], pole)
+            self.assertGreater(right_path[0][0], pole)
+
+        # 2. 1/sin(x) on [-pi, pi] splits cleanly at -pi, 0, pi into 2 paths.
+        fig_csc = s.submit("plot(1/sin(x), x in interval(-pi, pi))")
+        paths_csc, gaps_csc = segments(fig_csc.data, fig_csc.domains[0][0].term, fig_csc.domains[0][1], None)
+        self.assertEqual(len(paths_csc), 2)
+        self.assertLess(paths_csc[0][-1][0], 0.0)
+        self.assertGreater(paths_csc[1][0][0], 0.0)
+        self.assertGreater(gaps_csc, 0)
+
+        # 3. log(sin(x)) on [0, 3*pi] isolates both positive periods (0, pi) and (2*pi, 3*pi).
+        fig_ls = s.submit("plot(log(sin(x)), x in interval(0, 3*pi))")
+        paths_ls, gaps_ls = segments(fig_ls.data, fig_ls.domains[0][0].term, fig_ls.domains[0][1], None)
+        self.assertEqual(len(paths_ls), 2)
+        self.assertLess(paths_ls[0][-1][0], math.pi)
+        self.assertGreater(paths_ls[1][0][0], 2 * math.pi)
+        self.assertGreater(gaps_ls, 0)
+
+        # 4. Piecewise jump discontinuity splits at x = 0 with no vertical connector.
+        fig_pw = s.submit("plot(if x < 0 then -1 else 1, x in interval(-2, 2))")
+        paths_pw, gaps_pw = segments(fig_pw.data, fig_pw.domains[0][0].term, fig_pw.domains[0][1], None)
+        self.assertEqual(len(paths_pw), 2)
+        self.assertTrue(all(y == -1.0 for _, y in paths_pw[0]))
+        self.assertTrue(all(y == 1.0 for _, y in paths_pw[1]))
+        self.assertGreater(gaps_pw, 0)
+
+        # 5. floor(x) and ceil(x) split cleanly at integer jump points.
+        fig_fl = s.submit("plot(floor(x), x in interval(0, 3))")
+        paths_fl, gaps_fl = segments(fig_fl.data, fig_fl.domains[0][0].term, fig_fl.domains[0][1], None)
+        self.assertEqual(len(paths_fl), 3)
+        for k, path in enumerate(paths_fl):
+            self.assertTrue(all(y == float(k) for _, y in path))
+        self.assertGreater(gaps_fl, 0)
+
+        # 6. Infinitely many accumulating poles (tan(1/x) on [0, 1]) stay E_UNSUPPORTED.
+        fig_acc = s.submit("plot(tan(1/x), x in interval(0, 1))")
+        with self.assertRaisesRegex(FormaError, "E_UNSUPPORTED"):
+            segments(fig_acc.data, fig_acc.domains[0][0].term, fig_acc.domains[0][1], None)
+
+    @unittest.skipUnless(find_spec("matplotlib"), "requires the plots extra")
+    def test_periodic_2d_field_pole_masking(self):
+        with TemporaryDirectory() as folder:
+            out = []
+            s = Session(output_dir=folder, output=out.append)
+            s.submit("symbol x: Real, y: Real")
+            s.submit("display(heatmap(tan(x)*y, x in interval(0, pi), y in interval(-1, 1)))")
+            # The vertical asymptote line x = pi/2 (101 y-samples) is explicitly masked.
+            self.assertTrue(out[-1].endswith("gaps 101"))

@@ -1,7 +1,8 @@
 """Pure figure descriptions and an optional headless Matplotlib renderer."""
 
 from dataclasses import dataclass, replace
-from math import isfinite
+from itertools import pairwise
+from math import ceil, floor, isfinite
 from pathlib import Path
 
 import sympy as sp
@@ -10,6 +11,7 @@ from .syntax import FormaError
 from .values import Scalar, fmt, integer, show, term
 
 THEMES = ("paper", "minimal", "classic")
+_MAX_CHUNKS = 256
 
 
 @dataclass(frozen=True)
@@ -138,25 +140,295 @@ def graphic(engine, name, args, kw, at):
     return None
 
 
+def _as_intervals(domain_set):
+    """Extract sorted nondegenerate sp.Interval pieces, or None if unisolated sets remain."""
+    if domain_set is sp.EmptySet:
+        return []
+    if isinstance(domain_set, sp.Interval):
+        return [domain_set] if domain_set.start < domain_set.end else []
+    if isinstance(domain_set, sp.FiniteSet):
+        return []
+    if isinstance(domain_set, sp.Union):
+        out = []
+        for arg in domain_set.args:
+            if isinstance(arg, sp.Interval):
+                if arg.start < arg.end:
+                    out.append(arg)
+            elif isinstance(arg, sp.FiniteSet):
+                continue
+            else:
+                return None
+        out.sort(key=lambda iv: (float(iv.start), float(iv.end)))
+        return out
+    return None
+
+
+def _split_chunk_at_points(chunk, points, *, open_holes=True, left_closed=True):
+    """Split an Interval at sorted interior points."""
+    pts = [p for p in points if (p > chunk.start) is sp.true and (p < chunk.end) is sp.true]
+    if not pts:
+        if open_holes:
+            lo_open = chunk.left_open or any(sp.simplify(p - chunk.start) == 0 for p in points)
+            hi_open = chunk.right_open or any(sp.simplify(p - chunk.end) == 0 for p in points)
+            return [sp.Interval(chunk.start, chunk.end, lo_open, hi_open)]
+        return [chunk]
+    pts.sort(key=float)
+    bounds = [chunk.start, *pts, chunk.end]
+    out = []
+    for idx, (a, b) in enumerate(pairwise(bounds)):
+        if open_holes:
+            lo_open = (
+                chunk.left_open or any(sp.simplify(p - chunk.start) == 0 for p in points)
+                if idx == 0
+                else True
+            )
+            hi_open = (
+                chunk.right_open or any(sp.simplify(p - chunk.end) == 0 for p in points)
+                if idx == len(bounds) - 2
+                else True
+            )
+        else:
+            lo_hit = any(sp.simplify(p - chunk.start) == 0 for p in points)
+            hi_hit = any(sp.simplify(p - chunk.end) == 0 for p in points)
+            lo_open = (chunk.left_open or (lo_hit and not left_closed)) if idx == 0 else not left_closed
+            hi_open = (
+                (chunk.right_open or (hi_hit and left_closed))
+                if idx == len(bounds) - 2
+                else left_closed
+            )
+        out.append(sp.Interval(a, b, lo_open, hi_open))
+    return out
+
+
+def _subtract_chunks(chunks, removed):
+    """Subtract a list of intervals from chunks without merging distinct chunks."""
+    if not removed:
+        return list(chunks)
+    rem_union = sp.Union(*removed)
+    out = []
+    for chunk in chunks:
+        diff = _as_intervals(chunk - rem_union)
+        if diff is None:
+            raise NotImplementedError
+        out.extend(diff)
+    return out
+
+
+def _eval_rel_at(guard, x, pt):
+    sub = guard.subs(x, pt)
+    if sub is sp.true:
+        return True
+    if sub is sp.false:
+        return False
+    lhs = float(guard.lhs.subs(x, pt).evalf())
+    rhs = float(guard.rhs.subs(x, pt).evalf())
+    if not (isfinite(lhs) and isfinite(rhs)):
+        return False
+    if isinstance(guard, sp.GreaterThan):
+        return lhs >= rhs
+    if isinstance(guard, sp.StrictGreaterThan):
+        return lhs > rhs
+    if isinstance(guard, sp.LessThan):
+        return lhs <= rhs
+    if isinstance(guard, sp.StrictLessThan):
+        return lhs < rhs
+    if isinstance(guard, sp.Equality):
+        return lhs == rhs
+    if isinstance(guard, sp.Unequality):
+        return lhs != rhs
+    return False
+
+
+def _apply_guard_chunks(guard, x, chunks):
+    """Intersect a 1D guard with a list of finite Interval chunks, preserving finite pole splits."""
+    if guard is sp.true:
+        return list(chunks)
+    if guard is sp.false or not chunks:
+        return []
+    if isinstance(guard, sp.And):
+        cur = list(chunks)
+        for arg in guard.args:
+            cur = _apply_guard_chunks(arg, x, cur)
+        return cur
+    if isinstance(guard, sp.Or):
+        out = []
+        for chunk in chunks:
+            pieces = []
+            for arg in guard.args:
+                pieces.extend(_apply_guard_chunks(arg, x, [chunk]))
+            if pieces:
+                merged = _as_intervals(sp.Union(*pieces))
+                if merged is None:
+                    raise NotImplementedError
+                out.extend(merged)
+        return out
+    if isinstance(guard, sp.Not):
+        inner = _apply_guard_chunks(guard.args[0], x, chunks)
+        return _subtract_chunks(chunks, inner)
+    if isinstance(guard, sp.Unequality):
+        out = []
+        for chunk in chunks:
+            holes = sp.solveset(guard.lhs - guard.rhs, x, chunk)
+            if holes is sp.EmptySet:
+                out.append(chunk)
+            elif isinstance(holes, sp.FiniteSet):
+                if len(holes) > _MAX_CHUNKS:
+                    raise NotImplementedError
+                out.extend(_split_chunk_at_points(chunk, list(holes), open_holes=True))
+            else:
+                raise NotImplementedError
+            if len(out) > _MAX_CHUNKS:
+                raise NotImplementedError
+        return out
+    if isinstance(
+        guard,
+        (sp.Equality, sp.LessThan, sp.StrictLessThan, sp.GreaterThan, sp.StrictGreaterThan),
+    ):
+        out = []
+        for chunk in chunks:
+            try:
+                inter = _as_intervals(chunk.intersect(guard.as_set()))
+                if inter is None:
+                    raise NotImplementedError
+                out.extend(inter)
+                continue
+            except NotImplementedError:
+                pass
+            if isinstance(guard, sp.Equality):
+                raise NotImplementedError
+            zeros = sp.solveset(guard.lhs - guard.rhs, x, chunk)
+            if zeros is not sp.EmptySet and not (
+                isinstance(zeros, sp.FiniteSet) and len(zeros) <= _MAX_CHUNKS
+            ):
+                raise NotImplementedError
+            pts = [] if zeros is sp.EmptySet else list(zeros)
+            sub_chunks = _split_chunk_at_points(chunk, pts, open_holes=True)
+            inclusive = isinstance(guard, (sp.LessThan, sp.GreaterThan))
+            for sub in sub_chunks:
+                mid = (sub.start + sub.end) / 2
+                if _eval_rel_at(guard, x, mid):
+                    lo_open = sub.left_open if not inclusive else (
+                        chunk.left_open if sub.start == chunk.start else False
+                    )
+                    hi_open = sub.right_open if not inclusive else (
+                        chunk.right_open if sub.end == chunk.end else False
+                    )
+                    out.append(sp.Interval(sub.start, sub.end, lo_open, hi_open))
+            if len(out) > _MAX_CHUNKS:
+                raise NotImplementedError
+        return out
+    raise NotImplementedError
+
+
+def _split_expr_chunks(expr, x, chunks):
+    """Partition finite Interval chunks across Piecewise branches, floor/ceil steps and poles."""
+    if not chunks:
+        return []
+    if expr.has(sp.Piecewise):
+        pw = next(iter(expr.atoms(sp.Piecewise)))
+        out = []
+        for chunk in chunks:
+            rem = [chunk]
+            for branch_expr, branch_cond in pw.args:
+                if not rem:
+                    break
+                branch_dom = (
+                    rem
+                    if branch_cond in (True, sp.true)
+                    else _apply_guard_chunks(branch_cond, x, rem)
+                )
+                if branch_dom:
+                    out.extend(_split_expr_chunks(expr.xreplace({pw: branch_expr}), x, branch_dom))
+                    rem = _subtract_chunks(rem, branch_dom)
+                if len(out) > _MAX_CHUNKS:
+                    raise NotImplementedError
+        out.sort(key=lambda iv: (float(iv.start), float(iv.end)))
+        return out
+    if expr.has(sp.floor, sp.ceiling):
+        step_fn = next(iter(expr.atoms(sp.floor, sp.ceiling)))
+        arg = step_fn.args[0]
+        a = sp.simplify(arg.diff(x))
+        b = sp.simplify(arg - a * x)
+        if a.has(x) or b.has(x) or a.is_real is not True or b.is_real is not True or a == 0:
+            raise NotImplementedError
+        is_floor = isinstance(step_fn, sp.floor)
+        left_closed = is_floor if (a > 0) is sp.true else not is_floor
+        out = []
+        for chunk in chunks:
+            v_lo = float((a * chunk.start + b).evalf())
+            v_hi = float((a * chunk.end + b).evalf())
+            if not (isfinite(v_lo) and isfinite(v_hi)):
+                raise NotImplementedError
+            k_min = floor(min(v_lo, v_hi)) - 1
+            k_max = ceil(max(v_lo, v_hi)) + 1
+            if k_max - k_min > _MAX_CHUNKS:
+                raise NotImplementedError
+            pts = [sp.simplify((sp.Integer(k) - b) / a) for k in range(k_min, k_max + 1)]
+            sub_chunks = _split_chunk_at_points(
+                chunk, pts, open_holes=False, left_closed=left_closed
+            )
+            for sub in sub_chunks:
+                mid = (sub.start + sub.end) / 2
+                const_val = sp.simplify(step_fn.subs(x, mid))
+                if not const_val.is_Integer:
+                    raise NotImplementedError
+                out.extend(_split_expr_chunks(expr.xreplace({step_fn: const_val}), x, [sub]))
+                if len(out) > _MAX_CHUNKS:
+                    raise NotImplementedError
+        out.sort(key=lambda iv: (float(iv.start), float(iv.end)))
+        return out
+    for lg in expr.atoms(sp.log):
+        arg = lg.args[0]
+        if arg.has(sp.sin, sp.cos, sp.tan, sp.cot, sp.sec, sp.csc):
+            sub = _split_expr_chunks(arg, x, chunks)
+            sub = _apply_guard_chunks(arg > 0, x, sub)
+            if sp.fraction(expr)[1].has(lg):
+                sub = _apply_guard_chunks(sp.Ne(arg, 1), x, sub)
+            return _split_expr_chunks(expr.xreplace({lg: sp.S.One}), x, sub)
+    for pw_node in expr.atoms(sp.Pow):
+        base, exp = pw_node.args
+        if (
+            isinstance(exp, sp.Rational)
+            and exp.q % 2 == 0
+            and base.has(sp.sin, sp.cos, sp.tan, sp.cot, sp.sec, sp.csc)
+        ):
+            sub = _split_expr_chunks(base, x, chunks)
+            sub = _apply_guard_chunks(base > 0 if exp < 0 else base >= 0, x, sub)
+            if sp.fraction(expr)[1].has(pw_node):
+                sub = _apply_guard_chunks(sp.Ne(base, 0), x, sub)
+            return _split_expr_chunks(expr.xreplace({pw_node: sp.S.One}), x, sub)
+    out = []
+    for chunk in chunks:
+        dom = sp.calculus.util.continuous_domain(expr, x, chunk)
+        pieces = _as_intervals(dom)
+        if pieces is None:
+            raise NotImplementedError
+        out.extend(pieces)
+        if len(out) > _MAX_CHUNKS:
+            raise NotImplementedError
+    out.sort(key=lambda iv: (float(iv.start), float(iv.end)))
+    return out
+
+
 def segments(values, x, interval, at, parametric=False):
     """Partition at exclusions first. Midpoint refinement never reconnects separate paths."""
-    domain = sp.Interval(interval.lo, interval.hi)
+    full_interval = sp.Interval(interval.lo, interval.hi)
+    chunks = [full_interval]
     for v in values:
         if v.term.free_symbols - {x}:
             raise FormaError(at, "E_ARG", "Supply values for the other plot parameters.")
         try:
-            domain = domain.intersect(sp.calculus.util.continuous_domain(v.term, x, sp.S.Reals))
+            chunks = _split_expr_chunks(v.term, x, chunks)
             for guard in v.guards:
                 if guard.free_symbols - {x}:
                     raise FormaError(at, "E_ARG", "Unresolved plot condition.")
-                domain = domain.intersect(guard.as_set())
+                chunks = _apply_guard_chunks(guard, x, chunks)
         except NotImplementedError as exc:
             raise FormaError(
                 at, "E_UNSUPPORTED", "Cannot isolate the curve's discontinuities."
             ) from exc
-    chunks = domain.args if isinstance(domain, sp.Union) else (domain,)
     funcs = [sp.lambdify(x, v.term, "math", dummify=True) for v in values]
-    gaps = int(domain != sp.Interval(interval.lo, interval.hi))
+    gaps = int(len(chunks) != 1 or chunks[0] != full_interval)
     paths = []
 
     def sample(t):
@@ -223,7 +495,7 @@ def segments(values, x, interval, at, parametric=False):
     return paths, gaps
 
 
-def _guard_mask(guard, x_sym, y_sym, xs, ys, np, at):
+def _guard_mask(guard, x_sym, y_sym, xs, ys, np, at, ix=None, iy=None):
     """Evaluate a 2D scalar guard expression to a boolean numpy mask over (xs, ys)."""
     if guard is sp.true:
         return np.ones(xs.shape, dtype=bool)
@@ -232,15 +504,15 @@ def _guard_mask(guard, x_sym, y_sym, xs, ys, np, at):
     if isinstance(guard, sp.And):
         mask = np.ones(xs.shape, dtype=bool)
         for arg in guard.args:
-            mask &= _guard_mask(arg, x_sym, y_sym, xs, ys, np, at)
+            mask &= _guard_mask(arg, x_sym, y_sym, xs, ys, np, at, ix=ix, iy=iy)
         return mask
     if isinstance(guard, sp.Or):
         mask = np.zeros(xs.shape, dtype=bool)
         for arg in guard.args:
-            mask |= _guard_mask(arg, x_sym, y_sym, xs, ys, np, at)
+            mask |= _guard_mask(arg, x_sym, y_sym, xs, ys, np, at, ix=ix, iy=iy)
         return mask
     if isinstance(guard, sp.Not):
-        return ~_guard_mask(guard.args[0], x_sym, y_sym, xs, ys, np, at)
+        return ~_guard_mask(guard.args[0], x_sym, y_sym, xs, ys, np, at, ix=ix, iy=iy)
     if isinstance(
         guard,
         (
@@ -261,7 +533,24 @@ def _guard_mask(guard, x_sym, y_sym, xs, ys, np, at):
             finite &= np.isreal(left) & np.isreal(right)
             left, right = np.real(left), np.real(right)
             if isinstance(guard, sp.Unequality):
-                return finite & (left != right)
+                mask = finite & (left != right)
+                if ix is not None and guard.free_symbols == {x_sym}:
+                    try:
+                        holes = sp.solveset(guard.lhs - guard.rhs, x_sym, sp.Interval(ix.lo, ix.hi))
+                    except (NotImplementedError, ValueError):
+                        holes = None
+                    if isinstance(holes, sp.FiniteSet) and len(holes) <= _MAX_CHUNKS:
+                        for h in holes:
+                            mask &= xs != float(h)
+                elif iy is not None and guard.free_symbols == {y_sym}:
+                    try:
+                        holes = sp.solveset(guard.lhs - guard.rhs, y_sym, sp.Interval(iy.lo, iy.hi))
+                    except (NotImplementedError, ValueError):
+                        holes = None
+                    if isinstance(holes, sp.FiniteSet) and len(holes) <= _MAX_CHUNKS:
+                        for h in holes:
+                            mask &= ys != float(h)
+                return mask
             if isinstance(guard, sp.Equality):
                 return finite & (left == right)
             if isinstance(guard, sp.GreaterThan):
@@ -428,7 +717,7 @@ def render(fig, path, size, at):
             )
             valid = np.ones(xs.shape, dtype=bool)
             for guard in datum.guards:
-                valid &= _guard_mask(guard, x.term, y.term, xs, ys, np, at)
+                valid &= _guard_mask(guard, x.term, y.term, xs, ys, np, at, ix=ix, iy=iy)
             f = sp.lambdify((x.term, y.term), datum.term, "numpy", dummify=True)
             with np.errstate(all="ignore"):
                 raw = np.broadcast_to(np.asarray(f(xs, ys)), xs.shape)
