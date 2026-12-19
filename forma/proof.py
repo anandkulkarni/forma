@@ -21,11 +21,13 @@ from .values import scalar
 
 VERSION = "forma-polynomial-1"
 REFUTATION_VERSION = "forma-counterexample-1"
-MAPPING = "ordered-polynomial-2"
+MAPPING = "ordered-polynomial-3"
 ORDERED_TYPES = ("Real", "Int", "Rat")
 TRUSTED = ("ordered field laws", "exact rational arithmetic", "linear projection")
 _REPORT_CACHE = {}
 _CACHE_MAX = 512
+_MAX_CASES = 64
+_MAX_REDUCTION = 64
 
 
 class Unsupported(Exception):
@@ -77,6 +79,47 @@ class Polynomial:
 class Claim:
     diff: Polynomial
     relation: str
+
+
+def _claims_consistent(facts):
+    """Check whether a conjunction of claims is consistent over relaxed monomials."""
+    if not facts:
+        return True
+    keys = sorted({k for f in facts for k, _ in f.diff.terms if k})
+    if len(keys) > 24:
+        return True
+
+    def coefficients(p):
+        amounts = dict(p.terms)
+        return tuple(sp.Rational(amounts.get(k, 0)) for k in keys)
+
+    rows, strict, neqs = [], [], []
+    for fact in facts:
+        if not keys:
+            c = fact.diff.constant()
+            if (
+                (fact.relation == ">" and not c > 0)
+                or (fact.relation == ">=" and not c >= 0)
+                or (fact.relation == "=" and c != 0)
+                or (fact.relation == "!=" and c == 0)
+            ):
+                return False
+            continue
+        row = (*linear.negate(coefficients(fact.diff)), sp.Rational(fact.diff.constant()))
+        if fact.relation == ">":
+            strict.append(row)
+        elif fact.relation == "!=":
+            neqs.append((row[:-1], row[-1]))
+        else:
+            rows.append(row)
+            if fact.relation == "=":
+                rows.append(linear.negate(row))
+    if not keys:
+        return True
+    try:
+        return linear.consistent(rows, strict, neqs)
+    except linear.Capacity:
+        return True
 
 
 def order_consequence(claim, facts):
@@ -166,6 +209,24 @@ def discharge(claim, hint, facts):
     return False
 
 
+def discharge_dnf(dnf, hint, facts):
+    """Verify a DNF (disjunction of claim conjunctions) from facts using the requested hint."""
+    if not dnf:
+        return False
+    for conj in dnf:
+        if all(discharge(c, hint, facts) for c in conj):
+            return True
+    if hint == "order" and all(len(conj) == 1 for conj in dnf):
+        if not _claims_consistent(facts):
+            raise Unsupported("inconsistent hypotheses")
+        negated = [_negate_claim(conj[0]) for conj in dnf]
+        keys = sorted({k for f in [*facts, *negated] for k, _ in f.diff.terms if k})
+        if len(keys) > 24:
+            raise Unsupported("order elimination limit")
+        return not _claims_consistent([*facts, *negated])
+    return False
+
+
 def eval_polynomial(p: Polynomial, assignment: dict) -> Fraction:
     total = Fraction(0)
     for monomial, coeff in p.terms:
@@ -189,6 +250,18 @@ def claim_holds(claim: Claim, assignment: dict) -> bool:
     return False
 
 
+def _as_dnf(claims):
+    if not claims:
+        return ((),)
+    if isinstance(claims[0], Claim):
+        return (tuple(claims),)
+    return tuple(tuple(c) for c in claims)
+
+
+def _dnf_holds(dnf, assignment: dict) -> bool:
+    return any(all(claim_holds(c, assignment) for c in conj) for conj in dnf)
+
+
 def check_counterexample(param_types: dict, given_claims, target_claims, assignment: dict) -> bool:
     """Independently verify in pure Fraction arithmetic that assignment refutes the theorem."""
     if not isinstance(assignment, dict) or assignment.keys() != param_types.keys():
@@ -199,11 +272,14 @@ def check_counterexample(param_types: dict, given_claims, target_claims, assignm
             return False
         if typ == "Int" and val.denominator != 1:
             return False
-    if any(c.relation not in ("=", "!=", ">", ">=") for c in (*given_claims, *target_claims)):
+    given_dnf = _as_dnf(given_claims) if given_claims else ((),)
+    target_dnf = _as_dnf(target_claims) if target_claims else ()
+    for conj in (*given_dnf, *target_dnf):
+        if any(c.relation not in ("=", "!=", ">", ">=") for c in conj):
+            return False
+    if not _dnf_holds(given_dnf, assignment):
         return False
-    if not all(claim_holds(h, assignment) for h in given_claims):
-        return False
-    return any(not claim_holds(c, assignment) for c in target_claims)
+    return not _dnf_holds(target_dnf, assignment)
 
 
 def _is_linear_claim(claim: Claim) -> bool:
@@ -241,9 +317,8 @@ def _sp_to_fraction(val) -> Fraction | None:
     return None
 
 
-def _try_linear_witness(param_types: dict, given_claims, target_claim: Claim):
+def _try_linear_witness_all(param_types: dict, all_claims):
     names = list(param_types)
-    all_claims = [*given_claims, _negate_claim(target_claim)]
     if not all(_is_linear_claim(c) for c in all_claims):
         return None
     rows, strict, neqs = [], [], []
@@ -261,7 +336,6 @@ def _try_linear_witness(param_types: dict, given_claims, target_claim: Claim):
         if all(v is not None for v in cand.values()):
             return cand
         return None
-    # Integer parameters: check rounded neighbors of the real witness first.
     coord_opts = []
     for i, (n, v) in enumerate(zip(names, pt)):
         q = _sp_to_fraction(v)
@@ -278,9 +352,8 @@ def _try_linear_witness(param_types: dict, given_claims, target_claim: Claim):
     if len(names) <= 4:
         for combo in product(*coord_opts):
             cand = dict(zip(names, combo))
-            if check_counterexample(param_types, given_claims, [target_claim], cand):
+            if all(claim_holds(c, cand) for c in all_claims):
                 return cand
-    # Tighten integer-only strict inequalities (a*n < b -> a*n <= b - 1) and run exact B&B.
     if len(discrete) == len(names) and not neqs:
         int_rows = list(rows)
         ok = True
@@ -308,6 +381,10 @@ def _try_linear_witness(param_types: dict, given_claims, target_claim: Claim):
                 if all(v is not None for v in cand.values()):
                     return cand
     return None
+
+
+def _try_linear_witness(param_types: dict, given_claims, target_claim: Claim):
+    return _try_linear_witness_all(param_types, [*given_claims, _negate_claim(target_claim)])
 
 
 def _univariate_candidates(poly: Polynomial, var: str, is_int: bool) -> list:
@@ -370,16 +447,36 @@ def _substitute_poly(poly: Polynomial, fixed: dict) -> Polynomial:
 def find_counterexample(param_types: dict, given_claims, target_claims):
     """Search for an exact rational/integer counterexample and independently check it."""
     names = list(param_types)
+    given_dnf = _as_dnf(given_claims) if given_claims else ((),)
+    target_dnf = _as_dnf(target_claims) if target_claims else ()
     if not names:
-        return {} if check_counterexample(param_types, given_claims, target_claims, {}) else None
-    # 1. Exact linear witness search per target claim.
-    for c in target_claims:
-        cand = _try_linear_witness(param_types, given_claims, c)
-        if cand is not None and check_counterexample(
-            param_types, given_claims, target_claims, cand
-        ):
-            return cand
+        return {} if check_counterexample(param_types, given_dnf, target_dnf, {}) else None
+    # 1. Exact linear witness search per given disjunct and falsified target choice.
+    if target_dnf:
+        for g_conj in given_dnf:
+            if len(target_dnf) == 1:
+                for c in target_dnf[0]:
+                    cand = _try_linear_witness(param_types, g_conj, c)
+                    if cand is not None and check_counterexample(
+                        param_types, given_dnf, target_dnf, cand
+                    ):
+                        return cand
+            else:
+                combos = 1
+                for conj in target_dnf:
+                    combos *= len(conj)
+                    if combos > 32:
+                        break
+                if combos <= 32:
+                    for choice in product(*target_dnf):
+                        neg_targets = [_negate_claim(c) for c in choice]
+                        cand = _try_linear_witness_all(param_types, [*g_conj, *neg_targets])
+                        if cand is not None and check_counterexample(
+                            param_types, given_dnf, target_dnf, cand
+                        ):
+                            return cand
     # 2. Construct domain-respecting candidate values per variable from bounds, roots and defaults.
+    all_flat = [c for conj in (*given_dnf, *target_dnf) for c in conj]
     per_var = {}
     base_ints = [Fraction(k) for k in (0, 1, -1, 2, -2, 3, -3, 5, -5, 10, -10)]
     base_rats = base_ints + [
@@ -396,9 +493,8 @@ def find_counterexample(param_types: dict, given_claims, target_claims):
     for v in names:
         is_int = param_types[v] == "Int"
         vals = list(base_ints if is_int else base_rats)
-        for cl in (*given_claims, *target_claims):
+        for cl in all_flat:
             vals.extend(_univariate_candidates(cl.diff, v, is_int))
-        # Deduplicate while preserving order and cap per-variable grid size.
         dedup = list(dict.fromkeys(vals))
         limit = 32 if len(names) == 1 else 14 if len(names) == 2 else 7 if len(names) == 3 else 4
         per_var[v] = dedup[:limit]
@@ -410,25 +506,33 @@ def find_counterexample(param_types: dict, given_claims, target_claims):
             if checks > 2000:
                 break
             cand = dict(zip(names, combo))
-            if check_counterexample(param_types, given_claims, target_claims, cand):
+            if check_counterexample(param_types, given_dnf, target_dnf, cand):
                 return cand
     # 4. Partial-substitution linear witness (fix 1 nonlinear variable, solve remaining linearly).
-    if 2 <= len(names) <= 5:
+    if 2 <= len(names) <= 5 and len(given_dnf) == 1 and len(target_dnf) == 1:
+        g0, t0 = given_dnf[0], target_dnf[0]
         for pivot in names:
             rem_types = {v: param_types[v] for v in names if v != pivot}
             for val in per_var[pivot][:10]:
                 fixed = {pivot: val}
-                sub_given = [
-                    Claim(_substitute_poly(h.diff, fixed), h.relation) for h in given_claims
-                ]
-                for c in target_claims:
+                sub_given = [Claim(_substitute_poly(h.diff, fixed), h.relation) for h in g0]
+                for c in t0:
                     sub_c = Claim(_substitute_poly(c.diff, fixed), c.relation)
                     sub_cand = _try_linear_witness(rem_types, sub_given, sub_c)
                     if sub_cand is not None:
                         full = {**sub_cand, pivot: val}
-                        if check_counterexample(param_types, given_claims, target_claims, full):
+                        if check_counterexample(param_types, given_dnf, target_dnf, full):
                             return full
     return None
+
+
+def _is_shadowed(name, variables, context):
+    if name in variables:
+        return True
+    if name not in context:
+        return False
+    val = context[name]
+    return not (type(val).__name__ == "Builtin" and getattr(val, "name", None) == name)
 
 
 class Kernel:
@@ -442,44 +546,201 @@ class Kernel:
         self.hints = []
         self.counterexample = None
 
-    def expression(self, n, variables, context, active=()):
+    def _const_int(self, n, variables, context, active):
+        branches = self.expr_branches(n, variables, context, active)
+        if len(branches) != 1 or branches[0][0]:
+            raise Unsupported("range bounds must be constant integers")
+        poly = branches[0][1]
+        if any(k for k, _ in poly.terms) or poly.constant().denominator != 1:
+            raise Unsupported("range bounds must be constant integers")
+        return int(poly.constant())
+
+    def _range_values(self, domain, variables, context, active):
+        if domain.tag == "binary" and domain.value == "..":
+            lo = self._const_int(domain.args[0], variables, context, active)
+            hi = self._const_int(domain.args[1], variables, context, active)
+            step = 1
+        elif (
+            domain.tag == "call"
+            and domain.args[0].tag == "name"
+            and domain.args[0].value == "range"
+            and not _is_shadowed("range", variables, context)
+        ):
+            pos = [v for v in domain.args[1:] if v.tag != "option"]
+            kw = {v.value: v.args[0] for v in domain.args[1:] if v.tag == "option"}
+            if len(pos) != 2 or kw.keys() - {"step"}:
+                raise Unsupported("reduction requires a finite literal integer range")
+            lo = self._const_int(pos[0], variables, context, active)
+            hi = self._const_int(pos[1], variables, context, active)
+            step = self._const_int(kw["step"], variables, context, active) if "step" in kw else 1
+        else:
+            raise Unsupported("reduction requires a finite literal integer range")
+        if step == 0:
+            raise Unsupported("range step must be nonzero")
+        count = max(0, (hi - lo) // step + 1)
+        if count > _MAX_REDUCTION:
+            raise Unsupported("reduction expansion limit")
+        return [lo + k * step for k in range(count)]
+
+    def _combine_branches(self, left_b, right_b, combine_fn):
+        out = []
+        for lc, lp in left_b:
+            for rc, rp in right_b:
+                conds = (*lc, *rc)
+                if conds and not _claims_consistent(conds):
+                    continue
+                out.append((conds, combine_fn(lp, rp)))
+                if len(out) > _MAX_CASES:
+                    raise Unsupported("case-split limit")
+        return out
+
+    def expr_branches(self, n, variables, context, active=()):
         self.steps += 1
         if self.steps > 5000:
             raise Unsupported("translation limit")
         op, args = n.value, n.args
 
         def rec(node):
-            return self.expression(node, variables, context, active)
+            return self.expr_branches(node, variables, context, active)
 
         if n.tag == "number":
-            return Polynomial.atom(Fraction(op))
-        if n.tag == "name" and op in variables:
-            return variables[op]
+            return [((), Polynomial.atom(Fraction(op)))]
+        if n.tag == "name":
+            if op in variables:
+                val = variables[op]
+                return [((), val)] if isinstance(val, Polynomial) else val
+            if op in context:
+                defn = context[op]
+                if hasattr(defn, "node") and defn.node.tag == "def" and defn.node.args[0] is None:
+                    if id(defn) in active:
+                        raise Obligation(f"termination of {op}")
+                    ann = defn.node.args[-2]
+                    if ann and ann.value not in ORDERED_TYPES:
+                        raise Unsupported("only real, int or rat polynomial definitions")
+                    self.sources.append(defn.node.text.strip())
+                    return self.expr_branches(defn.node.args[-1], {}, defn.env, (*active, id(defn)))
+            raise Unsupported("outside the exact polynomial fragment")
+        if n.tag == "block":
+            if not args:
+                raise Unsupported("empty block outside the exact polynomial fragment")
+            local_vars = dict(variables)
+            for item in args[:-1]:
+                if item.tag != "def" or item.args[0] is not None:
+                    raise Unsupported("only pure local bindings are supported in proofs")
+                ann = item.args[-2]
+                if ann and ann.value not in ORDERED_TYPES:
+                    raise Unsupported("only real, int or rat local bindings")
+                local_vars[item.value] = self.expr_branches(
+                    item.args[-1], local_vars, context, active
+                )
+            return self.expr_branches(args[-1], local_vars, context, active)
+        if n.tag == "if":
+            cond, yes, no = args
+            if cond.tag == "true":
+                return rec(yes)
+            if cond.tag == "false":
+                return rec(no)
+            pos_dnf = self.prop_to_dnf(cond, variables, context, active, negated=False)
+            neg_dnf = self.prop_to_dnf(cond, variables, context, active, negated=True)
+            yes_b = rec(yes)
+            no_b = rec(no)
+            out = []
+            for branch_dnf, branch_vals in ((pos_dnf, yes_b), (neg_dnf, no_b)):
+                for c_cond in branch_dnf:
+                    for b_cond, poly in branch_vals:
+                        conds = (*c_cond, *b_cond)
+                        if conds and not _claims_consistent(conds):
+                            continue
+                        out.append((conds, poly))
+                        if len(out) > _MAX_CASES:
+                            raise Unsupported("case-split limit")
+            return out
         if n.tag == "unary" and op in ("+", "-"):
             operand = rec(args[0])
-            return operand if op == "+" else Polynomial.atom(-1).combine(operand, "*")
+            if op == "+":
+                return operand
+            return [(c, Polynomial.atom(-1).combine(p, "*")) for c, p in operand]
         if n.tag == "binary" and op in ("+", "-", "*", "/", "^"):
-            left, right = map(rec, args)
+            left_b, right_b = rec(args[0]), rec(args[1])
             if op in ("+", "-", "*"):
-                return left.combine(right, op)
+                return self._combine_branches(left_b, right_b, lambda a, b: a.combine(b, op))
             if op == "/":
-                if any(k for k, _ in right.terms) or not right.constant():
-                    raise Obligation(args[1].text.strip() + " != 0")
-                return left.combine(Polynomial.atom(1 / right.constant()), "*")
-            if any(k for k, _ in right.terms):
-                raise Unsupported("nonconstant exponent")
-            exp_val = right.constant()
-            if exp_val <= 0:
-                if any(k for k, _ in left.terms) or not left.constant():
-                    raise Obligation(args[0].text.strip() + " != 0")
-                if exp_val == 0:
-                    return Polynomial.atom(1)
-                if exp_val.denominator != 1 or exp_val < -64:
-                    raise Unsupported("only integer powers up to 64")
-                return Polynomial.atom(1 / left.constant()).power(-exp_val)
-            return left.power(exp_val)
+
+                def div_op(left, right):
+                    if any(k for k, _ in right.terms) or not right.constant():
+                        raise Obligation(args[1].text.strip() + " != 0")
+                    return left.combine(Polynomial.atom(1 / right.constant()), "*")
+
+                return self._combine_branches(left_b, right_b, div_op)
+
+            def pow_op(left, right):
+                if any(k for k, _ in right.terms):
+                    raise Unsupported("nonconstant exponent")
+                exp_val = right.constant()
+                if exp_val <= 0:
+                    if any(k for k, _ in left.terms) or not left.constant():
+                        raise Obligation(args[0].text.strip() + " != 0")
+                    if exp_val == 0:
+                        return Polynomial.atom(1)
+                    if exp_val.denominator != 1 or exp_val < -64:
+                        raise Unsupported("only integer powers up to 64")
+                    return Polynomial.atom(1 / left.constant()).power(-exp_val)
+                return left.power(exp_val)
+
+            return self._combine_branches(left_b, right_b, pow_op)
         if n.tag == "call" and args[0].tag == "name":
             name = args[0].value
+            if name == "abs" and not _is_shadowed(name, variables, context):
+                pos = [v for v in args[1:] if v.tag != "option"]
+                if len(pos) != 1 or len(args) != 2:
+                    raise Unsupported("abs expects one argument")
+                inner = rec(pos[0])
+                out = []
+                for conds, poly in inner:
+                    if all(not k for k, _ in poly.terms):
+                        out.append((conds, Polynomial.atom(abs(poly.constant()))))
+                        continue
+                    neg_poly = Polynomial.atom(0).combine(poly, "-")
+                    c_pos = (*conds, Claim(poly, ">="))
+                    c_neg = (*conds, Claim(neg_poly, ">"))
+                    if _claims_consistent(c_pos):
+                        out.append((c_pos, poly))
+                    if _claims_consistent(c_neg):
+                        out.append((c_neg, neg_poly))
+                    if len(out) > _MAX_CASES:
+                        raise Unsupported("case-split limit")
+                return out
+            if name in ("sum", "product", "mean") and not _is_shadowed(name, variables, context):
+                pos = [v for v in args[1:] if v.tag != "option"]
+                if len(pos) != 2 or len(args) != 3:
+                    raise Unsupported(f"{name} expects a binder and body")
+                binder, body = pos
+                if binder.tag != "compare" or binder.value != "in" or binder.args[0].tag != "name":
+                    raise Unsupported(f"{name} expects an index such as i in 1..4")
+                idx_name = binder.args[0].value
+                vals = self._range_values(binder.args[1], variables, context, active)
+                if not vals:
+                    if name == "mean":
+                        raise Obligation("nonempty mean range")
+                    return [((), Polynomial.atom(0 if name == "sum" else 1))]
+                acc = None
+                comb_op = "*" if name == "product" else "+"
+                for k in vals:
+                    term_b = self.expr_branches(
+                        body,
+                        {**variables, idx_name: [((), Polynomial.atom(Fraction(k)))]},
+                        context,
+                        active,
+                    )
+                    acc = (
+                        term_b
+                        if acc is None
+                        else self._combine_branches(acc, term_b, lambda a, b: a.combine(b, comb_op))
+                    )
+                if name == "mean":
+                    scale = Polynomial.atom(Fraction(1, len(vals)))
+                    acc = [(c, p.combine(scale, "*")) for c, p in acc]
+                return acc
             if name in variables or name not in context:
                 raise Unsupported(f"no checked polynomial definition of {name}")
             fn = context[name]
@@ -496,32 +757,91 @@ class Kernel:
             kw = {v.value: rec(v.args[0]) for v in args[1:] if v.tag == "option"}
             bound = bind_args([p.value for p in params], pos, kw, n.at)
             self.sources.append(fn.node.text.strip())
-            return self.expression(body, bound, fn.env, (*active, id(fn)))
+            return self.expr_branches(body, bound, fn.env, (*active, id(fn)))
         raise Unsupported("outside the exact polynomial fragment")
 
-    def claims(self, n, variables, negated=False):
-        if n.tag == "binary" and n.value == ("or" if negated else "and"):
-            return self.claims(n.args[0], variables, negated) + self.claims(
-                n.args[1], variables, negated
-            )
+    def prop_branches(self, n, variables, context=None, active=(), negated=False):
+        """Elaborate a proposition to guarded expression branches [(guard_conds, pure_dnf)]."""
+        ctx = self.context if context is None else context
+        if n.tag in ("true", "false"):
+            holds = (n.tag == "true") != negated
+            return [((), [()])] if holds else [((), [])]
+        if n.tag == "block":
+            if not n.args:
+                raise Unsupported("empty block outside the exact polynomial fragment")
+            local_vars = dict(variables)
+            for item in n.args[:-1]:
+                if item.tag != "def" or item.args[0] is not None:
+                    raise Unsupported("only pure local bindings are supported in proofs")
+                ann = item.args[-2]
+                if ann and ann.value not in ORDERED_TYPES:
+                    raise Unsupported("only real, int or rat local bindings")
+                local_vars[item.value] = self.expr_branches(item.args[-1], local_vars, ctx, active)
+            return self.prop_branches(n.args[-1], local_vars, ctx, active, negated)
         if n.tag == "unary" and n.value == "not":
-            return self.claims(n.args[0], variables, not negated)
+            return self.prop_branches(n.args[0], variables, ctx, active, not negated)
+        if n.tag == "binary" and n.value in ("and", "or"):
+            eff_or = (n.value == "or") != negated
+            lb = self.prop_branches(n.args[0], variables, ctx, active, negated)
+            rb = self.prop_branches(n.args[1], variables, ctx, active, negated)
+            out = []
+            for lc, ld in lb:
+                for rc, rd in rb:
+                    conds = (*lc, *rc)
+                    if conds and not _claims_consistent(conds):
+                        continue
+                    if eff_or:
+                        dnf = ld + rd
+                    else:
+                        dnf = [(*a, *b) for a in ld for b in rd]
+                    if len(dnf) > _MAX_CASES:
+                        raise Unsupported("case-split limit")
+                    out.append((conds, dnf))
+                    if len(out) > _MAX_CASES:
+                        raise Unsupported("case-split limit")
+            return out
         if n.tag != "compare":
             raise Unsupported("expected a polynomial comparison")
-        if negated and len(n.args) != 2:
-            raise Unsupported("a negated chain requires a disjunction")
-        values = [self.expression(v, variables, self.context) for v in n.args]
-        result = []
-        for op, x, y in zip(n.value.split(), values, values[1:]):
-            if negated:
-                op = {"<": ">=", "<=": ">", ">": "<=", ">=": "<", "=": "!=", "!=": "="}[op]
-            if op in ("<", "<="):
-                x, y = y, x
-                op = ">" if op == "<" else ">="
-            if op not in (">", ">=", "=", "!="):
-                raise Unsupported("unsupported relation")
-            result.append(Claim(x.combine(y, "-"), op))
-        return result
+        operand_b = [self.expr_branches(v, variables, ctx, active) for v in n.args]
+        ops = n.value.split()
+        combos = [((), [])]
+        for ob in operand_b:
+            next_combos = []
+            for c_acc, vals_acc in combos:
+                for c_item, poly in ob:
+                    conds = (*c_acc, *c_item)
+                    if conds and not _claims_consistent(conds):
+                        continue
+                    next_combos.append((conds, [*vals_acc, poly]))
+                    if len(next_combos) > _MAX_CASES:
+                        raise Unsupported("case-split limit")
+            combos = next_combos
+        flip = {"<": ">=", "<=": ">", ">": "<=", ">=": "<", "=": "!=", "!=": "="}
+        out = []
+        for conds, values in combos:
+            claims = []
+            for op, x, y in zip(ops, values, values[1:]):
+                if negated:
+                    op = flip[op]
+                if op in ("<", "<="):
+                    x, y = y, x
+                    op = ">" if op == "<" else ">="
+                if op not in (">", ">=", "=", "!="):
+                    raise Unsupported("unsupported relation")
+                claims.append(Claim(x.combine(y, "-"), op))
+            dnf = [(c,) for c in claims] if negated and len(claims) > 1 else [tuple(claims)]
+            out.append((conds, dnf))
+        return out
+
+    def prop_to_dnf(self, n, variables, context=None, active=(), negated=False):
+        branches = self.prop_branches(n, variables, context, active, negated)
+        out = []
+        for conds, dnf in branches:
+            for conj in dnf:
+                out.append((*conds, *conj))
+                if len(out) > _MAX_CASES:
+                    raise Unsupported("case-split limit")
+        return out
 
     def statement(self):
         """Elaborate the original hypotheses and conclusion without using proof steps."""
@@ -529,31 +849,59 @@ class Kernel:
         if any(not p.args[0] or p.args[0].value not in ORDERED_TYPES for p in params):
             raise Unsupported("declare ordered scalar parameters")
         self.param_types = {p.value: p.args[0].value for p in params}
-        variables = {p.value: Polynomial.atom(1, (p.value,)) for p in params}
-        self.given_claims = tuple(self.claims(given, variables)) if given else ()
-        self.target_claims = tuple(self.claims(goal, variables))
+        variables = {p.value: [((), Polynomial.atom(1, (p.value,)))] for p in params}
+        self.given_dnf = tuple(self.prop_to_dnf(given, variables)) if given else ((),)
+        self.goal_branches = self.prop_branches(goal, variables)
+        self.target_dnf = tuple(
+            (*conds, *conj) for conds, dnf in self.goal_branches for conj in dnf
+        )
         return variables
 
     def accepts_counterexample(self, assignment):
         return check_counterexample(
-            self.param_types, self.given_claims, self.target_claims, assignment
+            self.param_types, self.given_dnf, self.target_dnf, assignment
         )
+
+    def _verify_branches(self, step_branches, hint, worlds):
+        for w in worlds:
+            w_ok = _claims_consistent(w)
+            for guard_conds, pure_dnf in step_branches:
+                if guard_conds and w_ok and not _claims_consistent((*w, *guard_conds)):
+                    continue
+                if not discharge_dnf(pure_dnf, hint, [*w, *guard_conds]):
+                    return False
+        return True
+
+    def _extend_worlds(self, step_branches, worlds):
+        next_worlds = []
+        for w in worlds:
+            w_ok = _claims_consistent(w)
+            for guard_conds, pure_dnf in step_branches:
+                if guard_conds and w_ok and not _claims_consistent((*w, *guard_conds)):
+                    continue
+                for conj in pure_dnf:
+                    nw = (*w, *guard_conds, *conj)
+                    if not w_ok or _claims_consistent(nw):
+                        next_worlds.append(nw)
+                        if len(next_worlds) > _MAX_CASES:
+                            raise Unsupported("case-split limit")
+        return next_worlds or worlds
 
     def check(self):
         _, _, goal, plan = self.node.args
         variables = self.statement()
-        self.facts.extend(self.given_claims)
+        worlds = list(self.given_dnf)
         if not plan:
             return "open", [goal.text.strip()]
         for step in plan[:-1]:
             node, hint = step.args
-            pending = self.claims(node, variables)
-            if not all(discharge(claim, hint.text, self.facts) for claim in pending):
+            pending = self.prop_branches(node, variables)
+            if not self._verify_branches(pending, hint.text, worlds):
                 return "failed", [step.value + " failed: " + node.text.strip(), goal.text.strip()]
             self.hints.append(hint.text)
-            self.facts.extend(pending)
+            worlds = self._extend_worlds(pending, worlds)
         hint = plan[-1].text
-        if not all(discharge(c, hint, self.facts) for c in self.target_claims):
+        if not self._verify_branches(self.goal_branches, hint, worlds):
             return "failed", [goal.text.strip()]
         self.hints.append(hint)
         return "verified", []
@@ -564,7 +912,7 @@ class Kernel:
         try:
             status, goals = self.check()
             if self.refute and status in ("open", "failed"):
-                cex = find_counterexample(self.param_types, self.given_claims, self.target_claims)
+                cex = find_counterexample(self.param_types, self.given_dnf, self.target_dnf)
                 if cex is not None and self.accepts_counterexample(cex):
                     self.counterexample = cex
                     status, goals = "refuted", []
@@ -632,7 +980,7 @@ def verify_program(program, refute=False):
     """Collect definitions, never executing imports, initializers or other effects."""
     context, reports = {}, {}
     for n in program.nodes:
-        if n.tag == "def" and n.args[0] is not None:
+        if n.tag == "def":
             fn = Definition(n, dict(context))
             fn.env[n.value] = fn
             context[n.value] = fn
