@@ -1,0 +1,8 @@
+# Input is channels × height × width. The recognizer has 79 symbols and one blank.
+import Ink as ink
+
+architecture := networkDiagram(ink.deep, input: [1, 48, 768], classes: 80,
+    title: "Handwritten line recognizer")
+save(architecture, "reader-architecture.svg")
+save(architecture, "reader-architecture.pdf")
+save(architecture, "reader-architecture.png")

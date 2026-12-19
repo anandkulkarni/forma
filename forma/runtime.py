@@ -718,6 +718,7 @@ class Engine:
         if name in (
             "save",
             "beveledMesh",
+            "networkDiagram",
             "display",
             "show",
             "table",

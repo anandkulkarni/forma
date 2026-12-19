@@ -1085,6 +1085,13 @@ class Checker:
                     item = ANY
                     break
             return Type(name.title(), (item,))
+        if name == "networkDiagram":
+            for key, typ in opts.items():
+                if key in ("title", "detail", "palette"):
+                    expect(typ, STR, at)
+                elif key == "classes":
+                    expect(typ, INT, at)
+            return Type("Figure")
         if name == "beveledMesh":
             for value, cols in zip(vals, (3, 2)):
                 if value != ANY and (

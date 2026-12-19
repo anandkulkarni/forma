@@ -35,7 +35,7 @@ class Figure:
     layers: tuple = ()
 
     def add_layer(self, layer, at):
-        if self.kind in ("mesh", "image"):
+        if self.kind in ("mesh", "image", "network"):
             raise FormaError(at, "E_TYPE", "Plot layers require a chart.")
         if not isinstance(layer, Layer):
             raise FormaError(at, "E_TYPE", "Append a geometry, mapping or style to a plot.")
@@ -100,6 +100,10 @@ def plot(engine, name, pos, kw, at, env):
 
 
 def graphic(engine, name, args, kw, at):
+    if name == "networkDiagram":
+        from .architecture import diagram
+
+        return diagram(engine, args[0], kw, at)
     if name == "beveledMesh":
         from .facets import mesh
 
@@ -120,6 +124,12 @@ def graphic(engine, name, args, kw, at):
     if not isinstance(fig, Figure):
         raise FormaError(at, "E_TYPE", "Expected a figure.")
     size = [integer(kw.get(k, d), at) for k, d in (("width", 860), ("height", 480))]
+    if fig.kind == "network":
+        w, h = fig.data.size
+        if "width" not in kw:
+            size[0] = min(8192, max(100, round(w * (300 if name == "save" else 180) / 72)))
+        if "height" not in kw:
+            size[1] = min(8192, max(100, round(size[0] * h / w)))
     if min(size) < 100 or max(size) > 8192:
         raise FormaError(at, "E_ARG", "Use dimensions between 100 and 8192 pixels.")
     if name == "show":
@@ -653,6 +663,10 @@ def render(fig, path, size, at):
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure as Canvas
 
+    if fig.kind == "network":
+        from .network_plot import render_network
+
+        return render_network(fig.data, path, size)
     if fig.kind == "mesh":
         from .facets import draw as draw_mesh
 
