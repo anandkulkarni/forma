@@ -706,3 +706,179 @@ class DifferentialTests(unittest.TestCase):
             """
         )
         self.assertEqual(bad["termination"], "unsupported")
+
+    def test_ode_adaptive_rk45_scalar_higher_order_and_system(self):
+        # 1. Scalar decay at high precision with cubic Hermite dense interpolation.
+        s = Session()
+        s.submit(
+            DECAY
+            + 'a := numeric(solve(decay, method: "rk45", atol: 1e-18, rtol: 1e-18), digits: 24)'
+        )
+        self.assertEqual(s.submit("a.trace.method"), "rk45")
+        self.assertEqual(s.submit("a.trace.backend"), "forma")
+        self.assertEqual(s.submit("a.trace.interpolant"), "cubic_hermite")
+        self.assertEqual(s.submit("a.trace.precision"), 24)
+        self.assertIsNone(s.submit("a.trace.error"))
+        self.assertEqual(s.submit("info(a.solution(0)).sample"), "node")
+        self.assertEqual(s.submit("info(a.solution(4)).sample"), "node")
+        self.assertEqual(s.submit("info(a.solution(1)).sample"), "interpolated")
+        exact_end = 3 * sp.exp(-8)
+        exact_mid = 3 * sp.exp(-2)
+        self.assertLess(abs(float(s.submit("a.solution(4)").term - exact_end)), 1e-15)
+        self.assertLess(abs(float(s.submit("a.solution(1)").term - exact_mid)), 1e-12)
+
+        # 2. Second-order harmonic oscillator y'' + y = 0 => cos(t).
+        s2 = Session()
+        s2.submit(
+            """
+            symbol t: Real
+            unknown y(t: Real): Real
+            osc := ode(diff(y(t), t, 2) + y(t) = 0, y, t in interval(0, pi),
+                       [y(0) = 1, subst(diff(y(t), t), t = 0) = 0])
+            b := numeric(solve(osc, method: "rk45", atol: 1e-11, rtol: 1e-11))
+            """
+        )
+        self.assertEqual(s2.submit("b.trace.order"), 2)
+        self.assertAlmostEqual(float(s2.submit("b.solution(pi)").term), -1.0, delta=1e-9)
+        self.assertAlmostEqual(float(s2.submit("b.solution(1)").term), math.cos(1.0), delta=1e-9)
+
+        # 3. Nonlinear Lotka-Volterra coupled system preserves Hamiltonian invariant H(x,y).
+        lv = Session()
+        lv.submit(
+            """
+            symbol t: Real
+            unknown x(t: Real): Real
+            unknown y(t: Real): Real
+            prey := ode([diff(x(t), t) = x(t)*(1 - y(t)),
+                         diff(y(t), t) = y(t)*(x(t) - 1)],
+                        [x, y], t in interval(0, 4), [x(0) = 2, y(0) = 1])
+            r := numeric(solve(prey, method: "rk45", atol: 1e-11, rtol: 1e-11))
+            """
+        )
+        self.assertEqual(lv.submit("r.trace.systemSize"), 2)
+        x4 = float(lv.submit("r.solutions.x(4)").term)
+        y4 = float(lv.submit("r.solutions.y(4)").term)
+        h0 = 2.0 - math.log(2.0) + 1.0 - math.log(1.0)
+        h4 = x4 - math.log(x4) + y4 - math.log(y4)
+        self.assertAlmostEqual(h4, h0, delta=1e-9)
+
+        # 4. Blowup ODE y' = y^2, y(0) = 1 (pole at t = 1) does not return a bogus solution.
+        blowup = Session().submit(
+            """
+            symbol t: Real
+            unknown y(t: Real): Real
+            p := ode(diff(y(t), t) = y(t)^2, y, t in interval(0, 2), [y(0) = 1])
+            solve(p, method: "rk45", steps: 200)
+            """
+        )
+        self.assertIn(blowup["termination"], ("unsupported", "limit"))
+        self.assertNotIn("solution", blowup)
+
+    def test_ode_implicit_trapezoidal_stiff_scalar_and_system(self):
+        # 1. Stiff scalar ODE y' = -1000*(y - cos(t)) - sin(t), y(0) = 1 => y(t) = cos(t).
+        # At step 1/20, h*lambda = -50 is far outside RK4 stability; trapezoidal is A-stable.
+        s = Session()
+        s.submit(
+            """
+            symbol t: Real
+            unknown y(t: Real): Real
+            stiff := ode(diff(y(t), t) = -1000*(y(t) - cos(t)) - sin(t), y,
+                         t in interval(0, 1), [y(0) = 1])
+            tr := numeric(solve(stiff, method: "trapezoidal", step: 1/20))
+            tr2 := numeric(solve(stiff, method: "trapezoidal", step: 1/40))
+            """
+        )
+        self.assertEqual(s.submit("tr.trace.method"), "trapezoidal")
+        self.assertEqual(s.submit("tr.trace.interpolant"), "cubic_hermite")
+        self.assertEqual(s.submit("tr.trace.nodes"), 21)
+        self.assertEqual(s.submit("info(tr.solution(1)).sample"), "node")
+        self.assertEqual(s.submit("info(tr.solution(1/3)).sample"), "interpolated")
+        err1 = abs(float(s.submit("tr.solution(1)").term) - math.cos(1.0))
+        err2 = abs(float(s.submit("tr2.solution(1)").term) - math.cos(1.0))
+        self.assertLess(err1, 5e-4)
+        self.assertLess(err2, err1 / 3.0)  # O(h^2) convergence
+
+        # 2. Stiff coupled 2D linear system: y' = -y + 999*z, z' = -1000*z, y(0)=2, z(0)=1.
+        # Exact solution: y(t) = 3*exp(-t) - exp(-1000*t), z(t) = exp(-1000*t).
+        s2 = Session()
+        s2.submit(
+            """
+            symbol t: Real
+            unknown y(t: Real): Real
+            unknown z(t: Real): Real
+            stiffSys := ode([diff(y(t), t) = -y(t) + 999*z(t),
+                             diff(z(t), t) = -1000*z(t)],
+                            [y, z], t in interval(0, 1), [y(0) = 2, z(0) = 1])
+            r := numeric(solve(stiffSys, method: "trapezoidal", step: 1/40))
+            """
+        )
+        self.assertEqual(s2.submit("r.trace.systemSize"), 2)
+        self.assertAlmostEqual(
+            float(s2.submit("r.solutions.y(1)").term), 3.0 * math.exp(-1.0), delta=2e-3
+        )
+        self.assertLess(abs(float(s2.submit("r.solutions.z(1)").term)), 1e-2)
+
+        # 3. Nonlinear stiff Riccati ODE y' = -50*(y^2 - 1), y(0) = 2 => coth(50*t + acoth(2)).
+        ric = Session().submit(
+            """
+            symbol t: Real
+            unknown y(t: Real): Real
+            p := ode(diff(y(t), t) = -50*(y(t)^2 - 1), y, t in interval(0, 1), [y(0) = 2])
+            r := numeric(solve(p, method: "trapezoidal", step: 1/40))
+            r.solution(1)
+            """
+        )
+        self.assertAlmostEqual(float(ric.term), 1.0, delta=1e-6)
+
+    def test_ode_stepper_limits_validation_and_conflicts(self):
+        s = Session()
+        s.submit(DECAY)
+        # Step limit termination returns limit without partial solution.
+        for method, extra in (
+            ("rk4", "step: 1/20, steps: 2"),
+            ("rk45", "step: 1/100, steps: 2"),
+            ("trapezoidal", "step: 1/20, steps: 2"),
+        ):
+            with self.subTest(method=method):
+                r = s.submit(f'solve(decay, method: "{method}", {extra})')
+                self.assertEqual(r["termination"], "limit")
+                self.assertEqual(r["status"], "unknown")
+                self.assertNotIn("solution", r)
+
+        # Exact mode rejects numerical steppers.
+        for method in ("rk45", "trapezoidal"):
+            with self.subTest(method=method), self.assertRaisesRegex(FormaError, "E_MODE"):
+                s.submit(f'exact(solve(decay, method: "{method}"))')
+
+        # Invalid tolerances, step, and steps raise E_ARG.
+        for bad in (
+            'solve(decay, method: "rk45", atol: -1)',
+            'solve(decay, method: "rk45", atol: 0, rtol: 0)',
+            'solve(decay, method: "rk45", step: 0)',
+            'solve(decay, method: "rk45", steps: 0)',
+            'solve(decay, method: "trapezoidal", step: -1)',
+            'solve(decay, method: "trapezoidal", atol: -1)',
+        ):
+            with self.subTest(bad=bad), self.assertRaisesRegex(FormaError, "E_ARG"):
+                s.submit(bad)
+
+        # Incompatible options, backend, singular leading coefficient and BVP stay unsupported.
+        for src in (
+            DECAY + 'solve(decay, method: "rk4", atol: 1e-6)',
+            DECAY + 'solve(decay, method: "rk45", backend: "sympy")',
+            DECAY + 'solve(decay, method: "trapezoidal", backend: "sympy")',
+            (
+                "symbol t: Real; unknown y(t: Real): Real; "
+                "solve(ode((2*t - 1)*diff(y(t), t) = 2*t - 1, y, t in interval(0, 1), [y(0) = 0]), "
+                'method: "rk45")'
+            ),
+            (
+                "symbol t: Real; unknown y(t: Real): Real; "
+                "solve(ode(diff(y(t), t, 2) + y(t) = 0, y, t in interval(0, 1), "
+                '[y(0) = 0, y(1) = 1]), method: "rk45")'
+            ),
+        ):
+            with self.subTest(src=src):
+                r = Session().submit(src)
+                self.assertEqual(r["termination"], "unsupported")
+                self.assertNotIn("solution", r)

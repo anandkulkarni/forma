@@ -158,9 +158,13 @@ print(a.solution(1))
 print(a.solutions.z(1))
 ```
 
-This prints `[3/2, 2]` and `2`. For numerical integration use `solve(p, method: "rk4", step: 1/100)`. RK4 shortens the last step at the endpoint and uses linear interpolation.
+This prints `[3/2, 2]` and `2`. For numerical integration of scalar higher-order IVPs and coupled first-order systems, Forma supports three steppers with `backend: "forma"`:
 
-Use `subst(diff(y(t),t),t=0)=1` to prescribe an initial slope of 1. Forward RK4 requires the complete initial state at the left endpoint. Symbolic solutions can use conditions elsewhere in the interval.
+- `method: "rk4"` — classical fixed-step fourth-order Runge–Kutta (`step`, `steps`) with endpoint shortening and linear interpolation.
+- `method: "rk45"` — adaptive Dormand–Prince 5(4) (`atol`, `rtol`, optional initial `step`, `steps`) in working `mpmath` precision with $C^1$ cubic Hermite interpolation (`interpolant: "cubic_hermite"`). The trace reports `acceptedSteps`, `rejectedSteps`, step bounds and `maxLocalErrorRatio` (a local estimate, not a global error certificate).
+- `method: "trapezoidal"` — A-stable implicit trapezoidal (Crank–Nicolson) stepper (`step`, `atol`, `rtol`, `steps`) using exact symbolic Jacobians and Newton iteration for stiff ODEs, with cubic Hermite interpolation.
+
+Use `subst(diff(y(t),t),t=0)=1` to prescribe an initial slope of 1. Forward numerical steppers require the complete initial state at the left endpoint and reject vanishing leading coefficients over the interval. Symbolic solutions can use conditions elsewhere in the interval.
 
 ### Partial differential equations
 

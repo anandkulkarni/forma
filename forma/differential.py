@@ -1,6 +1,7 @@
 """Single-function and coupled-system differential equations with residual and data checks."""
 
 import math
+from bisect import bisect_left
 from dataclasses import dataclass, replace
 from fractions import Fraction
 from itertools import pairwise
@@ -15,7 +16,60 @@ from .calculus import residual, variable
 from .enclosure import IV, EnclosureUnsupported, eval_interval
 from .runtime import Native
 from .syntax import FormaError
-from .values import scalar, term
+from .values import integer, scalar, term
+
+_ODE_NUMERICAL = ("rk4", "rk45", "trapezoidal")
+_PDE_NUMERICAL = ("crank_nicolson", "leapfrog")
+_ALLOWED_OPTIONS = {
+    "auto": {"method", "backend"},
+    "rk4": {"method", "backend", "step", "steps"},
+    "rk45": {"method", "backend", "step", "atol", "rtol", "steps"},
+    "trapezoidal": {"method", "backend", "step", "atol", "rtol", "steps"},
+    "crank_nicolson": {"method", "backend", "step"},
+    "leapfrog": {"method", "backend", "step"},
+}
+
+# Exact Dormand-Prince 5(4) Butcher tableau (Hairer, Norsett, Wanner, Table 5.2).
+_DP_C = (
+    Fraction(0),
+    Fraction(1, 5),
+    Fraction(3, 10),
+    Fraction(4, 5),
+    Fraction(8, 9),
+    Fraction(1),
+    Fraction(1),
+)
+_DP_A = (
+    (),
+    (Fraction(1, 5),),
+    (Fraction(3, 40), Fraction(9, 40)),
+    (Fraction(44, 45), Fraction(-56, 15), Fraction(32, 9)),
+    (Fraction(19372, 6561), Fraction(-25360, 2187), Fraction(64448, 6561), Fraction(-212, 729)),
+    (
+        Fraction(9017, 3168),
+        Fraction(-355, 33),
+        Fraction(46732, 5247),
+        Fraction(49, 176),
+        Fraction(-5103, 18656),
+    ),
+    (
+        Fraction(35, 384),
+        Fraction(0),
+        Fraction(500, 1113),
+        Fraction(125, 192),
+        Fraction(-2187, 6784),
+        Fraction(11, 84),
+    ),
+)
+_DP_E = (
+    Fraction(71, 57600),
+    Fraction(0),
+    Fraction(-71, 16695),
+    Fraction(71, 1920),
+    Fraction(-17253, 339200),
+    Fraction(22, 525),
+    Fraction(-1, 40),
+)
 
 
 def problem(engine, name, pos, at, env):
@@ -47,6 +101,39 @@ def unsupported(reason):
         "diagnostics": reason,
         "trace": {"kind": "unresolved", "reason": reason},
     }
+
+
+def _limit_report(reason, trace):
+    return {
+        "termination": "limit",
+        "status": "unknown",
+        "diagnostics": reason,
+        "trace": trace,
+    }
+
+
+def _parse_ode_tolerances(options, at):
+    atol_sym = term(options.get("atol", scalar(sp.Rational(1, 10**9))), at)
+    rtol_sym = term(options.get("rtol", scalar(sp.Rational(1, 10**6))), at)
+    for val in (atol_sym, rtol_sym):
+        if val.free_symbols or val.is_finite is not True or val.is_nonnegative is not True:
+            raise FormaError(at, "E_ARG", "ODE tolerances must be finite and nonnegative.")
+    if atol_sym == 0 and rtol_sym == 0:
+        raise FormaError(at, "E_ARG", "At least one ODE tolerance must be positive.")
+    return atol_sym, rtol_sym
+
+
+def _parse_step_limit(options, default, at):
+    if "steps" not in options:
+        return default
+    limit = integer(options["steps"], at)
+    if limit <= 0:
+        raise FormaError(at, "E_ARG", "ODE step limit must be a positive integer.")
+    return limit
+
+
+def _mp_frac(q):
+    return mp.mpf(q.numerator) / mp.mpf(q.denominator)
 
 
 def _extract_ode_conditions(conditions, applied, x, domain, order):
@@ -393,13 +480,12 @@ class Problem:
     def solve(self, engine, options, at):
         method = options.get("method", "auto")
         backend = options.get("backend", "auto")
-        if options.keys() - {"method", "step", "backend"}:
+        if method not in _ALLOWED_OPTIONS:
+            return unsupported("unsupported differential equation method")
+        if options.keys() - _ALLOWED_OPTIONS[method]:
             return unsupported("incompatible differential equation options")
-        if (
-            method not in ("auto", "rk4", "crank_nicolson", "leapfrog")
-            or ("step" in options and method not in ("rk4", "crank_nicolson", "leapfrog"))
-            or (self.kind == "ode" and method in ("crank_nicolson", "leapfrog"))
-            or (self.kind == "pde" and method == "rk4")
+        if (self.kind == "ode" and method in _PDE_NUMERICAL) or (
+            self.kind == "pde" and method in _ODE_NUMERICAL
         ):
             return unsupported("unsupported differential equation method")
         if backend not in ("auto", "sympy" if method == "auto" else "forma"):
@@ -463,17 +549,28 @@ class Problem:
                 explicit = False
             if order == 1 and (not explicit or rhs.has(sp.Derivative)):
                 return unsupported("expected an explicit first order equation")
-            if method == "rk4":
+            if method in _ODE_NUMERICAL:
                 if not explicit:
-                    return unsupported("RK4 requires an explicit highest derivative")
+                    return unsupported(f"{method} requires an explicit highest derivative")
+                if coeff.is_zero is not False:
+                    if coeff.has(AppliedUndef, sp.Derivative) or coeff.free_symbols - {x}:
+                        return unsupported("cannot establish a nonzero leading coefficient")
+                    try:
+                        zeros = sp.solveset(
+                            coeff, x, domain=sp.Interval(self.domains[0][1].lo, self.domains[0][1].hi)
+                        )
+                    except (NotImplementedError, ValueError, BasePolynomialError):
+                        return unsupported("cannot establish a nonzero leading coefficient")
+                    if zeros is not sp.EmptySet:
+                        return unsupported("singular leading coefficient on the requested interval")
                 start = self.domains[0][1].lo
                 by_order = {k: val for k, pt, val in parsed if sp.simplify(pt - start) == 0}
                 if len(by_order) != order or set(by_order) != set(range(order)):
                     return unsupported(
-                        "RK4 requires initial conditions for orders 0 through order-1 at the start"
+                        f"{method} requires initial conditions for orders 0 through order-1 at the start"
                     )
                 init_vals = [by_order[k] for k in range(order)]
-                return self.rk4(engine, rhs, x, init_vals, options, at)
+                return self._integrate_scalar(engine, rhs, x, init_vals, options, at, method)
             try:
                 solution = sp.dsolve(eq, self.applied, ics=ics)
             except (NotImplementedError, ValueError):
@@ -752,7 +849,7 @@ class Problem:
             guards.append(ok)
         return guards
 
-    def rk4(self, engine, rhs, x, init_vals, options, at):
+    def _integrate_scalar(self, engine, rhs, x, init_vals, options, at, method):
         order = len(init_vals)
         state_syms = [sp.Dummy(f"y{k}", real=True) for k in range(order)]
         # Replace highest-order derivatives first so lower orders do not clash.
@@ -761,9 +858,9 @@ class Problem:
             subs_expr = subs_expr.xreplace({self.applied.diff(x, k): state_syms[k]})
         subs_expr = subs_expr.xreplace({self.applied: state_syms[0]})
         if subs_expr.has(AppliedUndef, sp.Derivative, sp.Subs):
-            return unsupported("RK4 needs an explicit first-order system")
-        return self._rk4_system(
-            engine, [*state_syms[1:], subs_expr], x, state_syms, init_vals, options, at
+            return unsupported(f"{method} needs an explicit first-order system")
+        return self._integrate_system(
+            engine, [*state_syms[1:], subs_expr], x, state_syms, init_vals, options, at, method
         )
 
     def _assemble_wave(self, steady, disp_modes, vel_modes, c2, t, t0, c2_pos):
@@ -1300,13 +1397,15 @@ class Problem:
                 return unsupported("supply one condition per unknown function")
             ic_by_func[atom.func] = (point, val)
 
-        if method == "rk4":
+        if method in _ODE_NUMERICAL:
             if any(sp.simplify(ic_by_func[u.func][0] - domain.lo) != 0 for u in unknowns):
                 return unsupported(
-                    "RK4 requires all initial conditions at the start of the interval"
+                    f"{method} requires all initial conditions at the start of the interval"
                 )
             init_vals = [ic_by_func[u.func][1] for u in unknowns]
-            return self._rk4_system(engine, rhs, x, unknowns, init_vals, options, at)
+            return self._integrate_system(
+                engine, rhs, x, unknowns, init_vals, options, at, method
+            )
 
         try:
             # Evaluate integrals before applying initial values. In particular,
@@ -1398,28 +1497,114 @@ class Problem:
             },
         }
 
-    def _rk4_system(self, engine, rhs, x, unknowns, init_vals, options, at):
-        domain = self.domains[0][1]
+    def _integrate_system(self, engine, rhs, x, unknowns, init_vals, options, at, method):
+        if method == "rk4":
+            return self._rk4_system(engine, rhs, x, unknowns, init_vals, options, at)
+        if method == "rk45":
+            return self._rk45_system(engine, rhs, x, unknowns, init_vals, options, at)
+        return self._trapezoidal_system(engine, rhs, x, unknowns, init_vals, options, at)
+
+    def _compile_ode_rhs(self, rhs, x, unknowns):
         m = len(unknowns)
-        vector = isinstance(self.applied, tuple)
-        step = term(options.get("step", scalar((domain.hi - domain.lo) / 100)), at)
-        if step.free_symbols or step.is_positive is not True or step.is_finite is not True:
-            raise FormaError(at, "E_ARG", "RK4 step must be positive.")
         state_syms = [sp.Dummy(f"s{k}", real=True) for k in range(m)]
         sub_map = dict(zip(unknowns, state_syms))
         exprs = [r.xreplace(sub_map) for r in rhs]
         if any(r.has(AppliedUndef, sp.Derivative, sp.Subs) for r in exprs):
-            return unsupported("RK4 needs an explicit first-order system")
+            return None, None, None
         compiled = sp.lambdify((x, *state_syms), exprs, "mpmath", dummify=True)
+        return state_syms, exprs, compiled
+
+    def _hermite_solution(
+        self, domain, node_t_mp, exact_index, node_vals, mp_vals, mp_derivs, digits, trace, vector, at
+    ):
+        def sample_at(arg):
+            self.check_domain((arg,), at)
+            q = term(arg, at)
+            if q.free_symbols:
+                raise FormaError(at, "E_ARG", "Supply a numerical time.")
+            if q in exact_index:
+                idx = exact_index[q]
+                return tuple(
+                    scalar(v, arg, guards=self.guards, trace={**trace, "sample": "node"})
+                    for v in node_vals[idx]
+                )
+            with mp.workdps(digits + 8):
+                q_mp = mp.mpf(str(q.evalf(digits + 8)))
+                idx = bisect_left(node_t_mp, q_mp)
+                if idx < len(node_t_mp) and node_t_mp[idx] == q_mp:
+                    return tuple(
+                        scalar(v, arg, guards=self.guards, trace={**trace, "sample": "node"})
+                        for v in node_vals[idx]
+                    )
+                idx = max(1, min(idx, len(node_t_mp) - 1))
+                ta, tb = node_t_mp[idx - 1], node_t_mp[idx]
+                if q_mp == ta:
+                    return tuple(
+                        scalar(v, arg, guards=self.guards, trace={**trace, "sample": "node"})
+                        for v in node_vals[idx - 1]
+                    )
+                if q_mp == tb:
+                    return tuple(
+                        scalar(v, arg, guards=self.guards, trace={**trace, "sample": "node"})
+                        for v in node_vals[idx]
+                    )
+                h = tb - ta
+                s = (q_mp - ta) / h
+                s2 = s * s
+                s3 = s2 * s
+                h00 = 2 * s3 - 3 * s2 + 1
+                h10 = s3 - 2 * s2 + s
+                h01 = -2 * s3 + 3 * s2
+                h11 = s3 - s2
+                ya, fa = mp_vals[idx - 1], mp_derivs[idx - 1]
+                yb, fb = mp_vals[idx], mp_derivs[idx]
+                vals = tuple(
+                    sp.Float(str(h00 * a + h10 * h * da + h01 * b + h11 * h * db), digits)
+                    for a, da, b, db in zip(ya, fa, yb, fb)
+                )
+            return tuple(
+                scalar(v, arg, guards=self.guards, trace={**trace, "sample": "interpolated"})
+                for v in vals
+            )
+
+        def make_comp(idx):
+            return Native(lambda arg: sample_at(arg)[idx])
+
+        report = {
+            "solution": Native(sample_at) if vector else make_comp(0),
+            "trace": trace,
+            "termination": "completed",
+            "status": "solved",
+        }
+        if vector:
+            report["solutions"] = {label: make_comp(i) for i, label in enumerate(self.names)}
+        return report
+
+    def _rk4_system(self, engine, rhs, x, unknowns, init_vals, options, at):
+        domain = self.domains[0][1]
+        m = len(unknowns)
+        vector = isinstance(self.applied, tuple)
+        step_limit = _parse_step_limit(options, None, at)
+        default_step = (domain.hi - domain.lo) / 100 if domain.hi > domain.lo else sp.S.One
+        step = term(options.get("step", scalar(default_step)), at)
+        if step.free_symbols or step.is_positive is not True or step.is_finite is not True:
+            raise FormaError(at, "E_ARG", "RK4 step must be positive.")
+        _, _, compiled = self._compile_ode_rhs(rhs, x, unknowns)
+        if compiled is None:
+            return unsupported("RK4 needs an explicit first-order system")
         digits = engine.digits
 
         def deriv(z, state):
-            return compiled(z, *state)
+            out = [mp.mpf(v) for v in compiled(z, *state)]
+            if not all(mp.isfinite(s) for s in out):
+                raise ArithmeticError("nonfinite derivative")
+            return out
 
         def snapshot(state):
             values = state if vector else state[:1]
             return tuple(sp.Float(str(s), digits) for s in values)
 
+        taken = 0
         with mp.workdps(digits + 8):
 
             def mpnum(val):
@@ -1427,17 +1612,35 @@ class Problem:
 
             t = domain.lo
             state = [mpnum(v) for v in init_vals]
+            if not all(mp.isfinite(s) for s in state):
+                return unsupported("nonfinite RK4 initial state")
             nodes = {t: snapshot(state)}
             while t < domain.hi:
+                if step_limit is not None and taken >= step_limit:
+                    return _limit_report(
+                        "ODE step limit reached",
+                        {
+                            "kind": "approximate",
+                            "method": "rk4",
+                            "backend": "forma",
+                            "domain": domain,
+                            "step": scalar(step),
+                            "stepLimit": step_limit,
+                            "steps": taken,
+                        },
+                    )
                 engine.tick(at)
                 end = min(t + step, domain.hi)
                 if end == t:
                     return unsupported("RK4 step is too small to advance time")
                 h, z = mpnum(end - t), mpnum(t)
-                k1 = deriv(z, state)
-                k2 = deriv(z + h / 2, [y + h * a / 2 for y, a in zip(state, k1)])
-                k3 = deriv(z + h / 2, [y + h * a / 2 for y, a in zip(state, k2)])
-                k4 = deriv(z + h, [y + h * a for y, a in zip(state, k3)])
+                try:
+                    k1 = deriv(z, state)
+                    k2 = deriv(z + h / 2, [y + h * a / 2 for y, a in zip(state, k1)])
+                    k3 = deriv(z + h / 2, [y + h * a / 2 for y, a in zip(state, k2)])
+                    k4 = deriv(z + h, [y + h * a for y, a in zip(state, k3)])
+                except (ZeroDivisionError, ValueError, TypeError, ArithmeticError):
+                    return unsupported("nonfinite RK4 iterate")
                 state = [
                     y + h * (a + 2 * b + 2 * c + d) / 6
                     for y, a, b, c, d in zip(state, k1, k2, k3, k4)
@@ -1445,6 +1648,7 @@ class Problem:
                 if not all(mp.isfinite(s) for s in state):
                     return unsupported("nonfinite RK4 iterate")
                 t = end
+                taken += 1
                 nodes[t] = snapshot(state)
 
         trace = {
@@ -1459,6 +1663,8 @@ class Problem:
             "interpolant": "linear",
             "error": None,
         }
+        if step_limit is not None:
+            trace["stepLimit"] = step_limit
 
         if vector:
             trace["systemSize"] = m
@@ -1500,3 +1706,392 @@ class Problem:
         if vector:
             report["solutions"] = {label: make_comp(i) for i, label in enumerate(self.names)}
         return report
+
+    def _rk45_system(self, engine, rhs, x, unknowns, init_vals, options, at):
+        """Adaptive Dormand-Prince 5(4) stepper with cubic Hermite dense output."""
+        domain = self.domains[0][1]
+        m = len(unknowns)
+        vector = isinstance(self.applied, tuple)
+        atol_sym, rtol_sym = _parse_ode_tolerances(options, at)
+        step_limit = _parse_step_limit(options, 10000, at)
+        init_step_sym = None
+        if "step" in options:
+            init_step_sym = term(options["step"], at)
+            if (
+                init_step_sym.free_symbols
+                or init_step_sym.is_positive is not True
+                or init_step_sym.is_finite is not True
+            ):
+                raise FormaError(at, "E_ARG", "RK45 initial step must be positive.")
+        _, _, compiled = self._compile_ode_rhs(rhs, x, unknowns)
+        if compiled is None:
+            return unsupported("rk45 needs an explicit first-order system")
+        digits = engine.digits
+
+        def deriv(z, state):
+            out = [mp.mpf(v) for v in compiled(z, *state)]
+            if not all(mp.isfinite(s) for s in out):
+                raise ArithmeticError("nonfinite derivative")
+            return out
+
+        def snapshot(state):
+            values = state if vector else state[:1]
+            return tuple(sp.Float(str(s), digits) for s in values)
+
+        def kept(vec):
+            return tuple(vec if vector else vec[:1])
+
+        accepted = 0
+        rejected = 0
+        min_h = None
+        max_h = None
+        last_h = None
+        max_err_ratio = mp.mpf(0)
+
+        with mp.workdps(digits + 8):
+
+            def mpnum(val):
+                return mp.mpf(str(val.evalf(digits + 8)))
+
+            c_mp = [_mp_frac(q) for q in _DP_C]
+            a_mp = [tuple(_mp_frac(q) for q in row) for row in _DP_A]
+            e_mp = [_mp_frac(q) for q in _DP_E]
+            atol = mpnum(atol_sym)
+            rtol = mpnum(rtol_sym)
+            t = mpnum(domain.lo)
+            t_end = mpnum(domain.hi)
+            span = t_end - t
+            state = [mpnum(v) for v in init_vals]
+            if not all(mp.isfinite(s) for s in state):
+                return unsupported("nonfinite RK45 initial state")
+            try:
+                k1 = deriv(t, state)
+            except (ZeroDivisionError, ValueError, TypeError, ArithmeticError):
+                return unsupported("nonfinite RK45 initial derivative")
+
+            node_t_mp = [t]
+            exact_index = {domain.lo: 0}
+            node_vals = [snapshot(state)]
+            mp_vals = [kept(state)]
+            mp_derivs = [kept(k1)]
+
+            if span > 0:
+                if init_step_sym is not None:
+                    h = min(mpnum(init_step_sym), span)
+                else:
+                    # Standard Hairer-Norsett-Wanner initial step size heuristic.
+                    d0 = mp.sqrt(
+                        sum((y / (atol + rtol * abs(y))) ** 2 for y in state) / m
+                    )
+                    d1 = mp.sqrt(
+                        sum((f / (atol + rtol * abs(y))) ** 2 for y, f in zip(state, k1)) / m
+                    )
+                    if d0 < mp.mpf("1e-5") or d1 < mp.mpf("1e-5"):
+                        h = min(span / 100, mp.mpf("1e-4"))
+                    else:
+                        h = min(span / 10, mp.mpf("0.01") * d0 / d1)
+                    if h <= 0:
+                        h = span / 100
+
+                attempts = 0
+                while t < t_end:
+                    if accepted >= step_limit or attempts >= 4 * step_limit:
+                        return _limit_report(
+                            "ODE step limit reached",
+                            {
+                                "kind": "approximate",
+                                "method": "rk45",
+                                "backend": "forma",
+                                "domain": domain,
+                                "atol": scalar(atol_sym),
+                                "rtol": scalar(rtol_sym),
+                                "stepLimit": step_limit,
+                                "acceptedSteps": accepted,
+                                "rejectedSteps": rejected,
+                            },
+                        )
+                    engine.tick(at)
+                    attempts += 1
+                    hit_end = t + h >= t_end
+                    h_step = t_end - t if hit_end else h
+                    t_next = t_end if hit_end else t + h_step
+                    if t_next <= t:
+                        return unsupported("RK45 step is too small to advance time")
+                    try:
+                        ks = [k1]
+                        for stage in range(1, 7):
+                            row = a_mp[stage]
+                            y_s = [
+                                state[j] + h_step * sum(row[r] * ks[r][j] for r in range(stage))
+                                for j in range(m)
+                            ]
+                            if not all(mp.isfinite(v) for v in y_s):
+                                raise ArithmeticError("nonfinite stage")
+                            t_s = t_next if stage >= 5 else t + c_mp[stage] * h_step
+                            if stage == 6:
+                                y_next = y_s
+                                k7 = deriv(t_next, y_next)
+                                ks.append(k7)
+                            else:
+                                ks.append(deriv(t_s, y_s))
+                    except (ZeroDivisionError, ValueError, TypeError, ArithmeticError):
+                        rejected += 1
+                        h = h_step * mp.mpf("0.25")
+                        if t + h <= t:
+                            return unsupported("nonfinite RK45 iterate")
+                        continue
+
+                    err_sq = mp.mpf(0)
+                    for j in range(m):
+                        err_j = h_step * sum(e_mp[r] * ks[r][j] for r in range(7))
+                        scale_j = atol + rtol * max(abs(state[j]), abs(y_next[j]))
+                        ratio = err_j / scale_j
+                        err_sq += ratio * ratio
+                    err_norm = mp.sqrt(err_sq / m)
+                    if not mp.isfinite(err_norm):
+                        return unsupported("nonfinite RK45 error estimate")
+
+                    if err_norm <= 1:
+                        accepted += 1
+                        t = t_next
+                        state = y_next
+                        k1 = ks[6]
+                        min_h = h_step if min_h is None else min(min_h, h_step)
+                        max_h = h_step if max_h is None else max(max_h, h_step)
+                        last_h = h_step
+                        max_err_ratio = max(max_err_ratio, err_norm)
+                        idx = len(node_t_mp)
+                        node_t_mp.append(t)
+                        if hit_end:
+                            exact_index[domain.hi] = idx
+                        node_vals.append(snapshot(state))
+                        mp_vals.append(kept(state))
+                        mp_derivs.append(kept(k1))
+                        if err_norm == 0:
+                            factor = mp.mpf(5)
+                        else:
+                            factor = min(
+                                mp.mpf(5),
+                                max(mp.mpf("0.2"), mp.mpf("0.9") * (err_norm ** mp.mpf("-0.2"))),
+                            )
+                        h = h_step * factor
+                    else:
+                        rejected += 1
+                        factor = max(
+                            mp.mpf("0.1"),
+                            min(mp.mpf("0.5"), mp.mpf("0.9") * (err_norm ** mp.mpf("-0.2"))),
+                        )
+                        h = h_step * factor
+                        if t + h <= t:
+                            return unsupported("RK45 step underflowed tolerance target")
+
+        trace = {
+            "kind": "approximate",
+            "method": "rk45",
+            "backend": "forma",
+            "mpmath": mp.__version__,
+            "domain": domain,
+            "precision": digits,
+            "atol": scalar(atol_sym),
+            "rtol": scalar(rtol_sym),
+            "stepLimit": step_limit,
+            "acceptedSteps": accepted,
+            "rejectedSteps": rejected,
+            "nodes": len(node_vals),
+            "interpolant": "cubic_hermite",
+            "maxLocalErrorRatio": float(max_err_ratio),
+            "error": None,
+        }
+        if min_h is not None:
+            trace["minStep"] = scalar(sp.Float(str(min_h), digits))
+            trace["maxStep"] = scalar(sp.Float(str(max_h), digits))
+            trace["lastStep"] = scalar(sp.Float(str(last_h), digits))
+        if vector:
+            trace["systemSize"] = m
+        elif m > 1:
+            trace["order"] = m
+        return self._hermite_solution(
+            domain, node_t_mp, exact_index, node_vals, mp_vals, mp_derivs, digits, trace, vector, at
+        )
+
+    def _trapezoidal_system(self, engine, rhs, x, unknowns, init_vals, options, at):
+        """A-stable implicit trapezoidal (Crank-Nicolson) ODE stepper with exact Jacobian Newton."""
+        domain = self.domains[0][1]
+        m = len(unknowns)
+        vector = isinstance(self.applied, tuple)
+        atol_sym, rtol_sym = _parse_ode_tolerances(options, at)
+        step_limit = _parse_step_limit(options, None, at)
+        default_step = (domain.hi - domain.lo) / 100 if domain.hi > domain.lo else sp.S.One
+        step = term(options.get("step", scalar(default_step)), at)
+        if step.free_symbols or step.is_positive is not True or step.is_finite is not True:
+            raise FormaError(at, "E_ARG", "Trapezoidal step must be positive.")
+        state_syms, exprs, compiled = self._compile_ode_rhs(rhs, x, unknowns)
+        if compiled is None:
+            return unsupported("trapezoidal needs an explicit first-order system")
+        jac_exprs = [[expr.diff(sym) for sym in state_syms] for expr in exprs]
+        jac_compiled = sp.lambdify((x, *state_syms), jac_exprs, "mpmath", dummify=True)
+        digits = engine.digits
+
+        def deriv(z, state):
+            out = [mp.mpf(v) for v in compiled(z, *state)]
+            if not all(mp.isfinite(s) for s in out):
+                raise ArithmeticError("nonfinite derivative")
+            return out
+
+        def jacobian(z, state):
+            raw = jac_compiled(z, *state)
+            mat = [[mp.mpf(raw[i][j]) for j in range(m)] for i in range(m)]
+            if not all(mp.isfinite(v) for row in mat for v in row):
+                raise ArithmeticError("nonfinite Jacobian")
+            return mat
+
+        def snapshot(state):
+            values = state if vector else state[:1]
+            return tuple(sp.Float(str(s), digits) for s in values)
+
+        def kept(vec):
+            return tuple(vec if vector else vec[:1])
+
+        taken = 0
+        newton_total = 0
+        last_step_sym = None
+        with mp.workdps(digits + 8):
+
+            def mpnum(val):
+                return mp.mpf(str(val.evalf(digits + 8)))
+
+            atol = mpnum(atol_sym)
+            rtol = mpnum(rtol_sym)
+            t = domain.lo
+            t_mp = mpnum(t)
+            state = [mpnum(v) for v in init_vals]
+            if not all(mp.isfinite(s) for s in state):
+                return unsupported("nonfinite trapezoidal initial state")
+            try:
+                f_cur = deriv(t_mp, state)
+            except (ZeroDivisionError, ValueError, TypeError, ArithmeticError):
+                return unsupported("nonfinite trapezoidal initial derivative")
+
+            node_t_mp = [t_mp]
+            exact_index = {t: 0}
+            node_vals = [snapshot(state)]
+            mp_vals = [kept(state)]
+            mp_derivs = [kept(f_cur)]
+
+            while t < domain.hi:
+                if step_limit is not None and taken >= step_limit:
+                    return _limit_report(
+                        "ODE step limit reached",
+                        {
+                            "kind": "approximate",
+                            "method": "trapezoidal",
+                            "backend": "forma",
+                            "domain": domain,
+                            "step": scalar(step),
+                            "stepLimit": step_limit,
+                            "steps": taken,
+                        },
+                    )
+                engine.tick(at)
+                end = min(t + step, domain.hi)
+                if end == t:
+                    return unsupported("trapezoidal step is too small to advance time")
+                h = mpnum(end - t)
+                t_next = mpnum(end)
+                u = list(state)
+                converged = False
+                f_next = None
+                for it in range(30):
+                    try:
+                        f_u = deriv(t_next, u)
+                    except (ZeroDivisionError, ValueError, TypeError, ArithmeticError):
+                        return unsupported("nonfinite trapezoidal iterate")
+                    res = [
+                        u[j] - state[j] - h * (f_cur[j] + f_u[j]) / 2
+                        for j in range(m)
+                    ]
+                    res_norm = max(
+                        abs(res[j]) / (atol + rtol * max(abs(state[j]), abs(u[j])))
+                        for j in range(m)
+                    )
+                    if res_norm <= 1 and it > 0:
+                        f_next = f_u
+                        converged = True
+                        break
+                    try:
+                        J = jacobian(t_next, u)
+                        A = mp.matrix(
+                            [
+                                [(1 if i == j else 0) - (h / 2) * J[i][j] for j in range(m)]
+                                for i in range(m)
+                            ]
+                        )
+                        rhs_vec = mp.matrix([-r for r in res])
+                        delta = [mp.mpf(v) for v in mp.lu_solve(A, rhs_vec)]
+                    except (ZeroDivisionError, ValueError, TypeError, ArithmeticError):
+                        return unsupported("implicit trapezoidal Jacobian is singular")
+                    if not all(mp.isfinite(d) for d in delta):
+                        return unsupported("nonfinite trapezoidal Newton step")
+                    u = [u[j] + delta[j] for j in range(m)]
+                    newton_total += 1
+                    step_norm = max(
+                        abs(delta[j]) / (atol + rtol * max(abs(state[j]), abs(u[j])))
+                        for j in range(m)
+                    )
+                    if step_norm <= 1:
+                        try:
+                            f_u2 = deriv(t_next, u)
+                        except (ZeroDivisionError, ValueError, TypeError, ArithmeticError):
+                            return unsupported("nonfinite trapezoidal iterate")
+                        res2 = [
+                            u[j] - state[j] - h * (f_cur[j] + f_u2[j]) / 2
+                            for j in range(m)
+                        ]
+                        res_norm2 = max(
+                            abs(res2[j]) / (atol + rtol * max(abs(state[j]), abs(u[j])))
+                            for j in range(m)
+                        )
+                        if res_norm2 <= 1:
+                            f_next = f_u2
+                            converged = True
+                            break
+                if not converged or f_next is None or not all(mp.isfinite(s) for s in u):
+                    return unsupported("implicit trapezoidal Newton iteration failed to converge")
+                last_step_sym = end - t
+                t = end
+                state = u
+                f_cur = f_next
+                taken += 1
+                idx = len(node_t_mp)
+                node_t_mp.append(t_next)
+                exact_index[t] = idx
+                node_vals.append(snapshot(state))
+                mp_vals.append(kept(state))
+                mp_derivs.append(kept(f_cur))
+
+        trace = {
+            "kind": "approximate",
+            "method": "trapezoidal",
+            "backend": "forma",
+            "mpmath": mp.__version__,
+            "domain": domain,
+            "precision": digits,
+            "step": scalar(step),
+            "atol": scalar(atol_sym),
+            "rtol": scalar(rtol_sym),
+            "nodes": len(node_vals),
+            "newtonIterations": newton_total,
+            "interpolant": "cubic_hermite",
+            "error": None,
+        }
+        if last_step_sym is not None:
+            trace["lastStep"] = scalar(last_step_sym)
+        if step_limit is not None:
+            trace["stepLimit"] = step_limit
+        if vector:
+            trace["systemSize"] = m
+        elif m > 1:
+            trace["order"] = m
+        return self._hermite_solution(
+            domain, node_t_mp, exact_index, node_vals, mp_vals, mp_derivs, digits, trace, vector, at
+        )
