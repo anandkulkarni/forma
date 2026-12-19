@@ -1,8 +1,16 @@
 """Symbolic calculus, exact solution sets and bounded numerical fallback."""
 
+from fractions import Fraction
+
 import mpmath as mp
 import sympy as sp
 
+from .enclosure import (
+    build_enclosure_report,
+    certify_root_bracket,
+    interval_bisect_root,
+    prove_no_root,
+)
 from .syntax import FormaError
 from .values import Collection, Interval, Scalar, fmt, integer, scalar, term
 
@@ -251,13 +259,22 @@ def equations(engine, name, v, arg, options, at):
         ):
             raise FormaError(at, "E_UNSUPPORTED", "Unsupported equation solver options.")
     else:
-        allowed = {"method", "backend", "atol", "rtol", "steps"}
+        allowed = {"method", "backend", "atol", "rtol", "steps", "guarantee"}
         if options.keys() - allowed:
             raise FormaError(at, "E_UNSUPPORTED", "Unsupported root solver options.")
         method = options.get("method", "auto")
         backend = options.get("backend", "auto")
-        if method not in ("auto", "bisection", "brent") or backend not in ("auto", "mpmath"):
+        guarantee = options.get("guarantee", "none")
+        if (
+            method not in ("auto", "bisection", "brent", "interval")
+            or backend not in ("auto", "mpmath", "forma")
+            or guarantee not in ("none", "verified")
+        ):
             raise FormaError(at, "E_UNSUPPORTED", "Unsupported root solver method or backend.")
+        if method == "interval" and backend == "mpmath":
+            raise FormaError(at, "E_UNSUPPORTED", "method interval uses the forma backend.")
+        if method in ("bisection", "brent") and backend == "forma":
+            raise FormaError(at, "E_UNSUPPORTED", f"method {method} uses the mpmath backend.")
         explicit_numeric = (
             method != "auto"
             or backend != "auto"
@@ -342,18 +359,49 @@ def equations(engine, name, v, arg, options, at):
                 return report(values)
             if not values:
                 raise FormaError(at, "E_NO_ROOT", "No admissible root in the requested domain.")
-            return values[0]
+            chosen_root = values[0]
+            if options.get("guarantee", "none") == "verified":
+                if sp.simplify(expr.subs(x, chosen_root.term)) == 0:
+                    extra = {
+                        **chosen_root.trace,
+                        "guarantee": "verified",
+                        "evidence": "checked_exact",
+                    }
+                    return scalar(chosen_root.term, chosen_root, trace=extra, at=at)
+            else:
+                return chosen_root
         if name == "solve" and not solutions.has(sp.ConditionSet) and not v.guards:
             return {"values": solutions, "coverage": "complete", "trace": {"method": "solveset"}}
         reason = "symbolic solution pending"
     if name == "solve":
         return report([], "unknown", reason)
+    if (
+        engine.mode == "exact"
+        and interval
+        and arg.domain in ("Real", "")
+        and not interval.lo.free_symbols
+        and not interval.hi.free_symbols
+        and not v.approximate
+        and engine.session.budget >= effort(expr)
+        and continuous(expr, x, region, v.guards)
+        and prove_no_root(engine, expr, x, interval, v.guards, at)
+    ):
+        raise FormaError(at, "E_NO_ROOT", "No admissible root in the requested domain.")
+    unmet = (
+        {"guarantee": "verified", "evidence": "unmet"}
+        if options.get("guarantee", "none") == "verified"
+        else {}
+    )
     if engine.mode == "exact" or not interval or arg.domain not in ("Real", ""):
-        return pending(engine, x, expr, v, reason)
+        return pending(engine, x, expr, v, reason, **unmet)
     if interval.lo.free_symbols or interval.hi.free_symbols:
-        return pending(engine, x, expr, v, "numerical root needs concrete endpoints")
+        return pending(engine, x, expr, v, "numerical root needs concrete endpoints", **unmet)
     if not continuous(expr, x, region, v.guards):
-        return pending(engine, x, expr, v, "continuity or domain not established")
+        return pending(engine, x, expr, v, "continuity or domain not established", **unmet)
+    if options.get("method", "auto") == "interval" or (
+        options.get("method", "auto") == "auto" and options.get("backend", "auto") == "forma"
+    ):
+        return interval_root(engine, x, expr, v, interval, options, at, reason)
     return bracket_root(engine, x, expr, v, interval, options, at, reason)
 
 
@@ -427,6 +475,9 @@ def bracket_root(engine, x, expr, v, interval, options, at, reason):
             "stopping": "half width <= atol + rtol * abs(estimate) or zero sample",
         }
 
+        guarantee = options.get("guarantee", "none")
+        unmet = {"guarantee": "verified", "evidence": "unmet"} if guarantee == "verified" else {}
+
         def limited(left, right):
             return pending(
                 engine,
@@ -438,11 +489,14 @@ def bracket_root(engine, x, expr, v, interval, options, at, reason):
                 bracket=tuple(map(str, sorted((left, right)))),
                 iterations=max_steps,
                 **controls,
+                **unmet,
             )
 
         found = _find_bracket(engine, fn, lo, hi, at)
         if found is None:
-            return pending(engine, x, expr, v, "no sign-changing bracket", chosen, **controls)
+            if not v.approximate and prove_no_root(engine, expr, x, interval, v.guards, at):
+                raise FormaError(at, "E_NO_ROOT", "No admissible root in the requested domain.")
+            return pending(engine, x, expr, v, "no sign-changing bracket", chosen, **controls, **unmet)
         a, b, fa, fb = found
         iterations = 0
         if a == b:
@@ -494,7 +548,7 @@ def bracket_root(engine, x, expr, v, interval, options, at, reason):
                 b = b + d if abs(d) > tol else b + (tol if xm > 0 else -tol)
                 fb = fn(b)
                 if not mp.isfinite(fb):
-                    return pending(engine, x, expr, v, "nonfinite sample")
+                    return pending(engine, x, expr, v, "nonfinite sample", chosen, **unmet)
             a, b = (b, c) if b <= c else (c, b)
         else:
             root_val = None
@@ -509,7 +563,7 @@ def bracket_root(engine, x, expr, v, interval, options, at, reason):
                     break
                 fm = fn(mid)
                 if not mp.isfinite(fm):
-                    return pending(engine, x, expr, v, "nonfinite sample")
+                    return pending(engine, x, expr, v, "nonfinite sample", chosen, **unmet)
                 if fm == 0 or (b - a) / 2 <= atol + rtol * abs(mid):
                     root_val = mid
                     break
@@ -521,6 +575,44 @@ def bracket_root(engine, x, expr, v, interval, options, at, reason):
                 return limited(a, b)
         value = sp.Float(str(root_val), digits)
         residual_value = abs(fn(mp.mpf(value)))
+        cert = (
+            None
+            if v.approximate
+            else certify_root_bracket(
+                expr,
+                x,
+                interval,
+                a,
+                b,
+                value,
+                str(residual_value),
+                guards=v.guards,
+                digits=digits,
+            )
+        )
+        if guarantee == "verified" and cert is None:
+            return pending(
+                engine,
+                x,
+                expr,
+                v,
+                "enclosure certification unavailable",
+                chosen,
+                guarantee="verified",
+                evidence="unmet",
+                bracket=(str(a), str(b)),
+                iterations=iterations,
+                **controls,
+            )
+        extra = {}
+        if cert is not None:
+            enclosure_iv, err_info = cert
+            extra["enclosure"] = enclosure_iv
+            extra["evidence"] = "checked_enclosure"
+            if guarantee == "verified":
+                extra["guarantee"] = "verified"
+        else:
+            err_info = {"kind": "observed residual", "value": str(residual_value)}
         record = trace(
             engine,
             expr,
@@ -533,6 +625,106 @@ def bracket_root(engine, x, expr, v, interval, options, at, reason):
             bracket=(str(a), str(b)),
             iterations=iterations,
             tolerance=str(atol),
-            error={"kind": "observed residual", "value": str(residual_value)},
+            error=err_info,
+            **extra,
         )
         return scalar(value, trace=record, at=at)
+
+
+def _tol_fraction(raw, digits, at):
+    if isinstance(raw, sp.Rational):
+        return Fraction(int(raw.p), int(raw.q))
+    r = sp.Rational(raw.evalf(digits + 14))
+    if r < 0 or not r.is_finite:
+        raise FormaError(at, "E_ARG", "Root tolerances must be finite and nonnegative.")
+    return Fraction(int(r.p), int(r.q))
+
+
+def interval_root(engine, x, expr, v, interval, options, at, reason):
+    digits = engine.digits
+    default_steps = 8 * digits + 256
+    max_steps = integer(options.get("steps", default_steps), at)
+    has_tol = "atol" in options or "rtol" in options
+    if has_tol:
+        atol_q = _tol_fraction(term(options.get("atol", scalar(0)), at), digits, at)
+        rtol_q = _tol_fraction(term(options.get("rtol", scalar(0)), at), digits, at)
+    else:
+        default_tol = Fraction(1, 10 ** (digits + 2))
+        atol_q = default_tol
+        rtol_q = default_tol
+    guarantee = options.get("guarantee", "none")
+    controls = {
+        "backend": "forma",
+        "domain": interval,
+        "atol": fmt(sp.Rational(atol_q.numerator, atol_q.denominator)),
+        "rtol": fmt(sp.Rational(rtol_q.numerator, rtol_q.denominator)),
+        "stepLimit": max_steps,
+        "stopping": "certified enclosure half width <= atol + rtol * abs(midpoint) or exact zero",
+    }
+    if v.approximate:
+        extra = {"guarantee": "verified", "evidence": "unmet"} if guarantee == "verified" else {}
+        return pending(
+            engine,
+            x,
+            expr,
+            v,
+            "interval method requires exact inputs",
+            "interval",
+            **controls,
+            **extra,
+        )
+    status, payload = interval_bisect_root(
+        engine, expr, x, interval, v.guards, atol_q, rtol_q, max_steps, digits, at
+    )
+    if status == "no_root":
+        raise FormaError(at, "E_NO_ROOT", "No admissible root in the requested domain.")
+    if status == "unresolved":
+        ureason, br, iters = payload
+        extra = {"iterations": iters}
+        if br is not None:
+            lo_sp = sp.Rational(br[0].numerator, br[0].denominator)
+            hi_sp = sp.Rational(br[1].numerator, br[1].denominator)
+            extra["bracket"] = (fmt(lo_sp), fmt(hi_sp))
+            extra["enclosure"] = Interval(lo_sp, hi_sp)
+        if guarantee == "verified":
+            extra["guarantee"] = "verified"
+            extra["evidence"] = "unmet"
+        return pending(engine, x, expr, v, ureason, "interval", **controls, **extra)
+    lo_q, hi_q, out_lo, out_hi, iters, used_bits = payload
+    mid_q = (lo_q + hi_q) / 2
+    fn = sp.lambdify(x, expr, "mpmath", dummify=True)
+    with mp.workdps(digits + 14):
+        mid_mp = mp.mpf(mid_q.numerator) / mp.mpf(mid_q.denominator)
+        value = sp.Float(str(mid_mp), digits)
+        residual_value = abs(fn(mp.mpf(value)))
+    enclosure_iv, err_info = build_enclosure_report(
+        expr,
+        x,
+        lo_q,
+        hi_q,
+        out_lo,
+        out_hi,
+        value,
+        str(residual_value),
+        v.guards,
+        used_bits,
+    )
+    extra = {"guarantee": "verified"} if guarantee == "verified" else {}
+    record = trace(
+        engine,
+        expr,
+        "interval",
+        kind="approximate",
+        precision=digits,
+        reason=reason if engine.mode == "auto" and options.get("method", "auto") == "auto" else "requested",
+        **controls,
+        estimate=str(mid_mp),
+        bracket=(fmt(enclosure_iv.lo), fmt(enclosure_iv.hi)),
+        enclosure=enclosure_iv,
+        iterations=iters,
+        tolerance=controls["atol"],
+        evidence="checked_enclosure",
+        error=err_info,
+        **extra,
+    )
+    return scalar(value, trace=record, at=at)
