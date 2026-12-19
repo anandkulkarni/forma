@@ -526,7 +526,11 @@ class Problem:
                     diffusivity.has(AppliedUndef, sp.Derivative)
                     or sp.simplify(eq - eq.coeff(ut) * (ut - diffusivity * uxx)) != 0
                 ):
-                    return unsupported("expected a 1D heat equation")
+                    from .parabolic import solve_parabolic_1d
+
+                    return solve_parabolic_1d(
+                        self, engine, eq, conditions, x, t, space, time, params, options, at
+                    )
                 extracted, error = _extract_heat_conditions(
                     conditions, self.applied, x, t, space, time
                 )
