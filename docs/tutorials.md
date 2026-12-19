@@ -174,3 +174,18 @@ affine 1
 Change the second entry of the right side from 6 to 7. The two equations then contradict each other.
 
 An affine report supplies a particular solution and null directions. Any linear combination of those directions can be added to the particular solution.
+
+## Inspect without running
+
+Which inputs make division safe? In the REPL enter `symbol x: Real`, then `:type 1/x` and `:check 1/x`. Try the same check from a terminal.
+
+```sh
+forma check --obligations -e "symbol x: Real; 1/x"
+forma check --json -e "symbol x: Real; 1/x"
+```
+
+The first command reports `obligation: x != 0`. In the JSON result, the last item has type `Real` and lists the same obligation.
+
+Use `:env` for the names in the session, `:verify` for its theorems and `:help` for all the commands.
+
+The REPL command `:check 1/x` checks without running effects. `:reset` clears session bindings. The CLI supports `--json` for `check` and `verify`.

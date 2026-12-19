@@ -1,6 +1,7 @@
 """The Forma command line."""
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -32,6 +33,18 @@ def parser():
             inputs.add_argument("file", nargs="?", help="UTF-8 script or - for standard input")
             inputs.add_argument("-e", "--eval", metavar="SOURCE", help="inline source")
         sub.add_argument("-I", "--module-path", action="append", default=[], metavar="DIR")
+        if name in ("check", "verify"):
+            sub.add_argument(
+                "--json",
+                action="store_true",
+                help="emit machine-readable JSON output",
+            )
+        if name == "check":
+            sub.add_argument(
+                "--obligations",
+                action="store_true",
+                help="print open static obligations and effects",
+            )
         if name == "verify":
             sub.add_argument(
                 "--emit-lean",
@@ -56,10 +69,159 @@ def parser():
     return p
 
 
+def _to_json(val):
+    if val is None or isinstance(val, (bool, int, float, str)):
+        return val
+    if isinstance(val, dict):
+        return {str(k): _to_json(v) for k, v in val.items()}
+    if isinstance(val, (tuple, list)):
+        return [_to_json(v) for v in val]
+    return show(val)
+
+
+def _error_json(exc):
+    tok = exc.token
+    payload = {"status": "error", "code": exc.code, "message": exc.message}
+    if hasattr(tok, "line"):
+        payload["file"] = tok.file
+        payload["line"] = tok.line
+        payload["column"] = tok.column
+    else:
+        payload["file"] = str(tok)
+    return payload
+
+
+def _check_summary(program, file):
+    items = []
+    obligations = []
+    effects = []
+    for node in program.nodes:
+        j = program.graph.get(id(node))
+        guards = list(j.guards) if j else []
+        effs = list(j.effects) if j else []
+        item = {
+            "kind": node.tag,
+            "line": node.at.line,
+            "column": node.at.column,
+            "type": str(j.type) if j else "?",
+            "obligations": guards,
+            "effects": effs,
+        }
+        if node.value:
+            item["name"] = node.value
+        items.append(item)
+        obligations.extend(guards)
+        effects.extend(effs)
+    return {
+        "status": "ok",
+        "file": file,
+        "items": items,
+        "obligations": list(dict.fromkeys(obligations)),
+        "effects": list(dict.fromkeys(effects)),
+    }
+
+
+def _user_bindings(session):
+    seen = {}
+    current = session.scope
+    base = session.compiler.base
+    while current is not None and current is not base:
+        for name, binding in current.names.items():
+            if name not in seen:
+                seen[name] = binding
+        current = current.parent
+    return seen
+
+
+def _repl_command(session, line):
+    """Handle a single-line REPL meta-command. Return (done, session)."""
+    parts = line.split(None, 1)
+    cmd = parts[0]
+    arg = parts[1].strip() if len(parts) > 1 else ""
+    if cmd in (":q", ":quit", ":exit"):
+        return True, session
+    if cmd in (":help", ":?"):
+        print(
+            "Commands:\n"
+            "  :help, :?                  show this help\n"
+            "  :type EXPR, :t EXPR        show static type without executing\n"
+            "  :check EXPR, :c EXPR       show type, obligations, and effects\n"
+            "  :verify [--refute] [NAME]  verify one theorem or all session theorems\n"
+            "  :refute [NAME]             verify with counterexample search\n"
+            "  :env                       list user bindings in this session\n"
+            "  :reset                     reset session bindings\n"
+            "  :quit, :q, :exit           exit the REPL"
+        )
+        return False, session
+    if cmd == ":reset":
+        fresh = Session(
+            roots=session.compiler.roots,
+            budget=session.budget,
+            steps=session.limit,
+            output_dir=session.output_dir,
+        )
+        print("Session reset.")
+        return False, fresh
+    if cmd == ":env":
+        bindings = _user_bindings(session)
+        if not bindings:
+            print("No user bindings.")
+        else:
+            for name in sorted(bindings):
+                b = bindings[name]
+                print(f"{name}: {b.type}")
+        return False, session
+    if cmd in (":type", ":t", ":check", ":c"):
+        if not arg:
+            print(f"Usage: {cmd} <expression>", file=sys.stderr)
+            return False, session
+        prog = session.submit(arg, "<repl>", mode="check")
+        if prog.nodes:
+            j = prog.graph[id(prog.nodes[-1])]
+            if cmd in (":type", ":t"):
+                print(j.type)
+            else:
+                print(show({"type": str(j.type), "obligations": j.guards, "effects": j.effects}))
+        return False, session
+    if cmd in (":verify", ":v", ":refute"):
+        from .proof import verify
+
+        do_refute = cmd == ":refute"
+        tokens = arg.split()
+        if "--refute" in tokens:
+            do_refute = True
+            tokens = [t for t in tokens if t != "--refute"]
+        if len(tokens) > 1:
+            print(f"Usage: {cmd} [--refute] [theorem]", file=sys.stderr)
+            return False, session
+        if tokens:
+            target = tokens[0]
+            val = session.env.get(target)
+            if getattr(getattr(val, "node", None), "tag", None) != "theorem":
+                print(f"E_NAME: No theorem named {target}.", file=sys.stderr)
+                return False, session
+            report = verify(val, val.node.at, refute=do_refute)
+            print(target, show(report))
+            return False, session
+        theorems = [
+            (k, v)
+            for k, v in session.env.items()
+            if getattr(getattr(v, "node", None), "tag", None) == "theorem"
+        ]
+        if not theorems:
+            print("No theorems.")
+            return False, session
+        for name, val in theorems:
+            print(name, show(verify(val, val.node.at, refute=do_refute)))
+        return False, session
+    print(f"Unknown command {cmd}. Use :help for available commands.", file=sys.stderr)
+    return False, session
+
+
 def repl(session):
     tty = sys.stdin.isatty()
     if tty:
-        print("Forma 0.1.0     :quit to exit")
+        print("Forma 0.1.0     :help for commands, :quit to exit")
     buf = ""
     while True:
         try:
@@ -73,8 +235,15 @@ def repl(session):
             buf = ""
             print()
             continue
-        if not buf and line.strip() in (":q", ":quit", ":exit"):
-            return 0
+        stripped = line.strip()
+        if not buf and stripped.startswith(":"):
+            try:
+                done, session = _repl_command(session, stripped)
+                if done:
+                    return 0
+            except FormaError as exc:
+                print(exc, file=sys.stderr)
+            continue
         buf += line + "\n"
         try:
             try:
@@ -125,13 +294,30 @@ def main(argv=None):
         else:
             result = session.submit(source, file, args.command)
         if args.command == "check":
-            print(f"{file}: OK")
+            if args.json:
+                print(json.dumps(_check_summary(result, file), indent=2, ensure_ascii=False))
+            else:
+                print(f"{file}: OK")
+                if args.obligations:
+                    summary = _check_summary(result, file)
+                    for ob in summary["obligations"]:
+                        print(f"obligation: {ob}")
+                    for eff in summary["effects"]:
+                        print(f"effect: {eff}")
         elif args.command == "verify":
             reports = sys.stderr if args.emit_lean == "-" else sys.stdout
-            for label, report in result.items():
-                print(label, show(report), file=reports)
-            if not result:
-                print("No theorems.", file=reports)
+            if args.json:
+                payload = {
+                    "file": file,
+                    "ok": all(r["status"] == "verified" for r in result.values()),
+                    "theorems": _to_json(result),
+                }
+                print(json.dumps(payload, indent=2, ensure_ascii=False), file=reports)
+            else:
+                for label, report in result.items():
+                    print(label, show(report), file=reports)
+                if not result:
+                    print("No theorems.", file=reports)
             if args.emit_lean:
                 from fractions import Fraction
 
@@ -165,7 +351,11 @@ def main(argv=None):
             print(show(result))
         return 0
     except FormaError as exc:
-        print(exc, file=sys.stderr)
+        if getattr(args, "json", False):
+            stream = sys.stderr if getattr(args, "emit_lean", None) == "-" else sys.stdout
+            print(json.dumps(_error_json(exc), indent=2, ensure_ascii=False), file=stream)
+        else:
+            print(exc, file=sys.stderr)
         return 1
     except (OSError, UnicodeError) as exc:
         print(f"E_IO: {exc}", file=sys.stderr)
