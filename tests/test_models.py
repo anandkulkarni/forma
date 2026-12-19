@@ -449,3 +449,128 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(weighted["trace"]["certificate"]["minimizedBound"].term, -5)
         frontier = s.submit('solve(T(),policy:pareto(limit:3),guarantee:"verified")')
         self.assertIn("unmet guarantee verified", frontier["diagnostics"])
+
+    def test_qp_certificate_negative_checks(self):
+        import sympy as sp
+
+        from forma.certificate import verify_convex_qp_kkt
+
+        # §11. For min x² on x >= 1, stationarity at 1 requires lambda=2.
+        x = sp.Symbol("x")
+        valid = verify_convex_qp_kkt(x**2, [x], [(-1, -1)], [1], [2])
+        self.assertEqual(valid["minimizedBound"].term, 1)
+        for row, point, multiplier in (
+            ((-1, -1), 1, 1),  # incorrect gradient balance
+            ((-1, -1), 0, 0),  # infeasible
+            ((-1, -1), 2, 4),  # nonzero multiplier on a slack constraint
+            ((1, 1), 1, -2),  # invalid sign
+            ((-1, -1), 1.0, 2),
+            ((-1, 0, -1), 1, 2),
+            ((), 1, 2),
+        ):
+            with self.subTest(row=row, point=point, multiplier=multiplier):
+                self.assertIsNone(verify_convex_qp_kkt(x**2, [x], [row], [point], [multiplier]))
+
+    def test_half_line_qp_and_iteration_limits(self):
+        s = Session()
+        s.submit("model M(){decision x; constraint lower:x>=1; maximize gain:5-x^2}")
+        r = s.submit('solve(M(),guarantee:"verified")')
+        self.assertEqual(r["evidence"], "checked_certificate")
+        self.assertEqual(r["point"]["x"].term, 1)
+        self.assertEqual(r["bound"].term, 4)
+        self.assertEqual(r["trace"]["boundDirection"], "upper")
+        self.assertEqual(r["trace"]["certificate"]["minimizedBound"].term, -4)
+        limited = s.submit('solve(M(),method:"qp",steps:1,guarantee:"verified")')
+        self.assertEqual(limited["termination"], "limit")
+        self.assertFalse(limited["hasPoint"])
+        self.assertIn("unmet guarantee verified", limited["diagnostics"])
+
+    def test_exact_constrained_convex_qp_and_kkt_certificate(self):
+        # 1. Projection onto a half-space: min (x-3)^2 + (y-4)^2 s.t. x+y<=4, x>=0, y>=0 => (3/2, 5/2), obj 9/2.
+        proj = Session().submit(
+            """
+            model Proj() {
+                decision x
+                decision y
+                constraint c1: x + y <= 4
+                constraint c2: x >= 0 and y >= 0
+                minimize dist2: (x - 3)^2 + (y - 4)^2
+            }
+            solve(Proj(), guarantee: "verified")
+            """
+        )
+        self.assertEqual(proj["status"], "optimal")
+        self.assertEqual(proj["evidence"], "checked_certificate")
+        self.assertEqual(proj["diagnostics"], ())
+        self.assertEqual(show(proj["point"]), "{x: 3/2, y: 5/2}")
+        self.assertEqual(show(proj["objectives"]["dist2"]), "9/2")
+        self.assertEqual(proj["trace"]["certificate"]["kind"], "convex_qp_kkt")
+        self.assertTrue(proj["trace"]["certificate"]["verified"])
+
+        # 2. Equality-constrained minimum-norm QP: min x^2 + 2*y^2 + 3*z^2 s.t. x+y+z=11 => (6, 3, 2), obj 66.
+        eq_qp = Session().submit(
+            """
+            model Norm() {
+                decision x
+                decision y
+                decision z
+                constraint budget: x + y + z = 11
+                minimize energy: x^2 + 2*y^2 + 3*z^2
+            }
+            solve(Norm(), guarantee: "verified")
+            """
+        )
+        self.assertEqual(eq_qp["status"], "optimal")
+        self.assertEqual(eq_qp["evidence"], "checked_certificate")
+        self.assertEqual(show(eq_qp["point"]), "{x: 6, y: 3, z: 2}")
+        self.assertEqual(show(eq_qp["objectives"]["energy"]), "66")
+
+        # 3. Simplex projection with degenerate/boundary active face => (1, 0, 0).
+        simp = Session().submit(
+            """
+            model Simplex() {
+                decision x
+                decision y
+                decision z
+                constraint nonneg: x >= 0 and y >= 0 and z >= 0
+                constraint sum1: x + y + z = 1
+                minimize f: (x - 2)^2 + (y + 1)^2 + z^2
+            }
+            solve(Simplex(), method: "qp", guarantee: "verified")
+            """
+        )
+        self.assertEqual(simp["status"], "optimal")
+        self.assertEqual(simp["evidence"], "checked_certificate")
+        self.assertEqual(show(simp["point"]), "{x: 1, y: 0, z: 0}")
+        self.assertEqual(show(simp["objectives"]["f"]), "2")
+
+        # 4. Infeasible QP produces Farkas certificate under guarantee: "verified".
+        inf = Session().submit(
+            """
+            model BadQP() {
+                decision x
+                decision y
+                constraint c1: x + y <= 1
+                constraint c2: x + y >= 3
+                minimize f: x^2 + y^2
+            }
+            solve(BadQP(), guarantee: "verified")
+            """
+        )
+        self.assertEqual(inf["status"], "infeasible")
+        self.assertEqual(inf["evidence"], "checked_certificate")
+        self.assertEqual(inf["trace"]["certificate"]["kind"], "farkas_infeasibility")
+
+        # 5. Non-convex quadratic with linear constraints stays unsupported.
+        nonconv = Session().submit(
+            """
+            model Saddle() {
+                decision x
+                decision y
+                constraint box: 0 <= x <= 1 and 0 <= y <= 1
+                minimize f: x^2 - y^2
+            }
+            solve(Saddle())
+            """
+        )
+        self.assertEqual(nonconv["termination"], "unsupported")

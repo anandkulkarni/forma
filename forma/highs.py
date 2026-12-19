@@ -1,7 +1,6 @@
 """Optional numerical adapter. Recheck rounded points against the Forma model."""
 
 from math import isfinite
-from time import monotonic
 
 import sympy as sp
 
@@ -108,7 +107,7 @@ def solve(search, goals):
     def remaining_controls():
         if search.seconds is None:
             return {}
-        left = search.seconds - (monotonic() - search.started)
+        left = search.time_left()
         if left <= 0:
             return None
         return {"time_limit": left}
@@ -170,7 +169,9 @@ def solve(search, goals):
             sign, orig_expr = m.objectives[name]
             orig_val = orig_expr.xreplace(sub)
             achieved = sum(float(ci) * float(vi) for ci, vi in zip(c, point))
-            dual = result.mip_dual_bound if search.discrete else result.fun if step_optimal else None
+            dual = (
+                result.mip_dual_bound if search.discrete else result.fun if step_optimal else None
+            )
             orig_bound = None
             step_gap = None
             if dual is not None and isfinite(dual):
@@ -209,7 +210,9 @@ def solve(search, goals):
         solved_all = (
             termination == "completed" and len(priorities) == len(order) and not conditional
         )
-        output = search.report("optimal" if solved_all else "feasible", incumbent, termination, detail)
+        output = search.report(
+            "optimal" if solved_all else "feasible", incumbent, termination, detail
+        )
         if output["hasPoint"] and len(order) == 1 and priorities:
             entry = priorities[0]
             output["bound"] = entry["bound"]
