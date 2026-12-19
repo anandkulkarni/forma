@@ -211,3 +211,24 @@ stationary indefinite true
 Move a small distance along each coordinate. The cost rises along x and falls along y. For a continuous LP, the optional HiGHS adapter can also check dual information or a Farkas infeasibility certificate.
 
 Opposite curvature signs indicate a saddle in this example. A negative definite Hessian alone does not show a saddle. A stationarity report is not an optimality certificate.
+
+## Inspect a collection
+
+Does rounding a single entry matter? Use `info` on the entire vector, then compare a vector containing a symbol.
+
+```forma
+symbol x: Real
+print(info([numeric(pi), 1]).kind)
+print(info([x, 1]).kind)
+print(info([simplify(x/x), 1]).conditions)
+```
+
+```text
+approximate
+symbolic
+x != 0
+```
+
+The static type from `typeOf` answers a different question. Use `info` to inspect a value that has already been evaluated.
+
+Compound values retain approximation and domain information. Simplifying `x/x` to 1 must retain the exclusion of zero.

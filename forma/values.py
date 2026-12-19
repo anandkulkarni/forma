@@ -6,7 +6,7 @@ import sympy as sp
 from sympy.printing.str import StrPrinter
 
 from .syntax import FormaError
-from .types import ANY, BOOL, INT, REAL, STR, UNIT, Type, array
+from .types import ANY, BOOL, INT, REAL, STR, UNIT, Type, array, common
 
 
 class Printer(StrPrinter):
@@ -157,15 +157,39 @@ def map_values(fn, v):
 
 
 def optional_guard(x, p, at):
+    if p is sp.true or p is True:
+        return x
+    if p is sp.false or p is False:
+        raise FormaError(at, "E_DOMAIN", "A required domain condition is false.")
     if isinstance(x, Scalar):
         return scalar(x.term, x, guards=(p,), domain=x.domain, trace=x.trace, at=at)
     if isinstance(x, tuple):
         return map_values(lambda v: optional_guard(v, p, at), x)
+    if isinstance(x, Interval):
+        return replace(x, guards=tuple(dict.fromkeys((*x.guards, p))))
+    if isinstance(x, Collection):
+        return replace(x, items=tuple(optional_guard(v, p, at) for v in x.items))
+    if isinstance(x, Record):
+        return Record(x.type, {k: optional_guard(v, p, at) for k, v in x.fields.items()})
+    if isinstance(x, Family):
+        return Family({k: optional_guard(v, p, at) for k, v in x.entries.items()})
     if hasattr(x, "with_guard"):
         return x.with_guard(p)
-    if p is not sp.true:
-        raise FormaError(at, "E_UNSUPPORTED", "Cannot attach a condition to this value.")
-    return x
+    raise FormaError(at, "E_UNSUPPORTED", "Cannot attach a condition to this value.")
+
+
+def _common_element_type(items):
+    elem = ANY
+    for item in items:
+        t = typeof(item)
+        if elem == ANY:
+            elem = t
+        else:
+            try:
+                elem = common(elem, t, None)
+            except FormaError:
+                return ANY
+    return elem
 
 
 def typeof(x):
@@ -191,11 +215,12 @@ def typeof(x):
             typ = ANY
         return Type("Approx", (typ,)) if x.approximate else typ
     if isinstance(x, tuple):
-        return array(shape(x), typeof(next(flatten(x), None)) if x else ANY)
+        return array(shape(x), _common_element_type(flatten(x)) if x else ANY)
     if isinstance(x, Record):
         return x.type
     if isinstance(x, Collection):
-        return Type(x.name.title())
+        elem = _common_element_type(x.items) if x.items else ANY
+        return Type(x.name.title(), (elem,)) if elem != ANY else Type(x.name.title())
     return {bool: BOOL, str: STR, int: INT, type(None): UNIT, Interval: Type("Interval")}.get(
         type(x), ANY
     )
@@ -218,7 +243,12 @@ def show(x):
     if isinstance(x, (tuple, list)):
         return "[" + ", ".join(map(show, x)) + "]"
     if isinstance(x, Interval):
-        return f"interval({fmt(x.lo)}, {fmt(x.hi)})"
+        text = f"interval({fmt(x.lo)}, {fmt(x.hi)})"
+        if x.approximate:
+            text = "≈ " + text
+        if x.guards:
+            text += " where " + " and ".join(map(fmt, x.guards))
+        return text
     if isinstance(x, Collection):
         return x.name + "(" + ", ".join(map(show, x.items)) + ")"
     if isinstance(x, Record):
@@ -240,10 +270,62 @@ def show(x):
     return getattr(x, "label", f"<{type(x).__name__}>")
 
 
+def _compound_leaves(x):
+    if isinstance(x, (Scalar, Interval)):
+        yield x
+    elif isinstance(x, tuple):
+        for item in x:
+            yield from _compound_leaves(item)
+    elif isinstance(x, Collection):
+        for item in x.items:
+            yield from _compound_leaves(item)
+    elif isinstance(x, Record):
+        for val in x.fields.values():
+            yield from _compound_leaves(val)
+    elif isinstance(x, Family):
+        for val in x.entries.values():
+            yield from _compound_leaves(val)
+
+
 def info(x):
     if not isinstance(x, Scalar):
         if isinstance(x, dict) and "trace" in x:
             return x["trace"]
+        if isinstance(x, (tuple, Interval, Collection, Record, Family)):
+            leaves = list(_compound_leaves(x))
+            guards = []
+            precisions = []
+            unresolved = False
+            approx = False
+            symbolic = False
+            for leaf in leaves:
+                guards.extend(leaf.guards)
+                if isinstance(leaf, Interval):
+                    approx |= leaf.approximate
+                    symbolic |= bool(leaf.lo.free_symbols or leaf.hi.free_symbols)
+                else:
+                    if leaf.trace.get("kind") == "unresolved":
+                        unresolved = True
+                    approx |= leaf.approximate
+                    symbolic |= bool(leaf.term.free_symbols)
+                    p = leaf.trace.get("precision")
+                    if p is not None:
+                        precisions.append(p)
+            kind = (
+                "unresolved"
+                if unresolved
+                else "approximate"
+                if approx
+                else "symbolic"
+                if symbolic
+                else "exact"
+            )
+            return {
+                "kind": kind,
+                "conditions": scalar(sp.And(*dict.fromkeys(guards))),
+                "precision": min(precisions) if precisions else None,
+                "reproducibility": {"sympy": sp.__version__},
+            }
         return {"kind": "unresolved" if x is None else "exact"}
     kind = "approximate" if x.approximate else "symbolic" if x.term.free_symbols else "exact"
     return {
@@ -326,6 +408,13 @@ def rounded(x, digits, at):
         )
     if isinstance(x, Collection):
         return replace(x, items=rounded(x.items, digits, at))
+    if isinstance(x, Record):
+        return Record(x.type, {k: rounded(v, digits, at) for k, v in x.fields.items()})
+    if isinstance(x, Interval):
+        lo = x.lo if x.lo.free_symbols else x.lo.evalf(digits)
+        hi = x.hi if x.hi.free_symbols else x.hi.evalf(digits)
+        changed = not x.lo.free_symbols or not x.hi.free_symbols
+        return replace(x, lo=lo, hi=hi, approximate=x.approximate or changed)
     if (
         not isinstance(x, Scalar)
         or x.term in (sp.true, sp.false)

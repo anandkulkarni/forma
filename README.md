@@ -192,6 +192,7 @@ Follow each link for the definitions, a complete example and the expected result
 | [Recognize dependent equations](docs/tutorials.md#recognize-dependent-equations) | `linearSolve(A, [3, 6]).status` |
 | [Inspect without running](docs/tutorials.md#inspect-without-running) | `:check 1/x` |
 | [Spot a saddle point](docs/tutorials.md#spot-a-saddle-point) | `r.trace.saddleDetected` |
+| [Inspect a collection](docs/tutorials.md#inspect-a-collection) | `info([numeric(pi), 1]).kind` |
 
 ## Implementation status
 

@@ -1006,6 +1006,7 @@ Each example uses the definitions in its linked tutorial. These cases extend the
 - [Recognize dependent equations](tutorials.md#recognize-dependent-equations) · `linearSolve(A, [3, 6]).status`. An affine report supplies a particular solution and null directions. Any linear combination of those directions can be added to the particular solution.
 - [Inspect without running](tutorials.md#inspect-without-running) · `:check 1/x`. The REPL command `:check 1/x` checks without running effects. `:reset` clears session bindings. The CLI supports `--json` for `check` and `verify`.
 - [Spot a saddle point](tutorials.md#spot-a-saddle-point) · `r.trace.saddleDetected`. Opposite curvature signs indicate a saddle in this example. A negative definite Hessian alone does not show a saddle. A stationarity report is not an optimality certificate.
+- [Inspect a collection](tutorials.md#inspect-a-collection) · `info([numeric(pi), 1]).kind`. Compound values retain approximation and domain information. Simplifying `x/x` to 1 must retain the exclusion of zero.
 
 ### Diagnostics that teach the syntax
 

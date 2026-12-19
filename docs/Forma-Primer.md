@@ -381,6 +381,7 @@ Choose a question below. Each link opens a short exercise with its own definitio
 - [Recognize dependent equations](tutorials.md#recognize-dependent-equations) · What if the second row repeats the first at double scale? Inspect `r.status` before using the solution.
 - [Inspect without running](tutorials.md#inspect-without-running) · Which inputs make division safe? In the REPL enter `symbol x: Real`, then `:type 1/x` and `:check 1/x`. Try the same check from a terminal.
 - [Spot a saddle point](tutorials.md#spot-a-saddle-point) · Is a flat gradient enough to find a minimum? Start `bfgs` at the origin, where both first derivatives vanish.
+- [Inspect a collection](tutorials.md#inspect-a-collection) · Does rounding a single entry matter? Use `info` on the entire vector, then compare a vector containing a symbol.
 
 ## Keep going
 

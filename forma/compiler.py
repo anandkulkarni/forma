@@ -51,7 +51,7 @@ class Compiler:
                 finally:
                     self.loading.remove(path)
             module = self.modules[path]
-            if module.nodes[0].value != name:
+            if not module.nodes or module.nodes[0].tag != "module" or module.nodes[0].value != name:
                 raise FormaError(n.at, "E_MODULE", f"Expected module {name}.")
             imports[n.value] = (path, module)
             return module.exports
